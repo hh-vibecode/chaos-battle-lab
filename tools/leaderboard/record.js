@@ -21,6 +21,7 @@ const latest = k => { const L = loadHistory().renders.filter(e => same(e.k, k));
 //    · ③ trận nào KHÔNG CHẮC thì HỎI anh: cùng tên mà các lần quay ra người thắng khác nhau (anh chưa nói) → trả {conflict:n}, chưa tính,
 //    make.js ghi vào "Thieu ket qua.txt" mục CẦN HỎI ANH (vd Ninja Cat vs Sans: quay 3 lần, lần cuối Ninja thắng nhưng anh bảo Sans thắng).
 //    ⚠️ KHÔNG khớp lần quay theo độ dài video: anh luôn rút gọn video trước khi đăng (`dur` trong history.json chỉ là độ dài video trên kênh, để tham khảo).
+// pubAt: ngày make.js thấy Short trên kênh và khoá vào bảng (báo cáo tuần: "trận mới tính")
 function publish(k, id) {
   const db = load(), cur = db.matches[k]; if (cur && cur.pub) return cur;
   const L = loadHistory().renders.filter(e => same(e.k, k)), wins = new Set(L.map(e => [...(e.win || [])].sort().join(',')));
@@ -28,5 +29,5 @@ function publish(k, id) {
   const h = latest(k); let r = cur;
   if (h && (!cur || !cur.at || h.at.slice(0, 10) >= cur.at)) r = { title: h.title, win: h.win, seed: h.seed, t: h.t, src: h.src, at: h.at.slice(0, 10) };
   if (!r) return null;
-  r.pub = id; db.matches[k] = r; fs.writeFileSync(FILE, JSON.stringify(db, null, 1) + '\n'); return r; }
+  r.pub = id; r.pubAt = new Date().toISOString().slice(0, 10); db.matches[k] = r; fs.writeFileSync(FILE, JSON.stringify(db, null, 1) + '\n'); return r; }
 module.exports = { record, publish, load, loadHistory, latest, norm, FILE, HFILE };

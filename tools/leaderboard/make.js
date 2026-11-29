@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '../..'), args = process.argv.slice(2), opt
 const CHANNEL = 'https://www.youtube.com/@meme-autobattler/shorts';
 const START_ID = 'mijHGZlNGV0';   // "Gigachad vs Infinity Doge" — Short đầu tiên của 01/11/2026 (anh chỉ mốc)
 const OUT_DIR = opt('--out', path.join(os.homedir(), 'Desktop/Meme Battles/0. Leaderboard'));
-const { load, norm, publish } = require('./record.js');
+const { load, norm, publish, latest } = require('./record.js');
 
 // tên trong tiêu đề → key meme: lấy defaultName trong CHAR_DEFS (phần trước " - ") + vài tên gọi tắt anh hay dùng
 const G = fs.readFileSync(path.join(ROOT, 'js/game.js'), 'utf8'), DEFS = {};
@@ -22,7 +22,7 @@ for (const m of G.matchAll(/(\w+):\s*\{\s*key:'(\w+)',\s*defaultName:'([^']*)'/g
 const short = n => n.split(' - ')[0].trim();
 const BY_NAME = {}; for (const k in DEFS) BY_NAME[short(DEFS[k]).toLowerCase()] = k;
 Object.assign(BY_NAME, { 'stalin': 'stalincat', 'drooling cat': 'droolingcat', 'jonin cheems': 'samuraicheems', 'joninn cheems': 'samuraicheems',
-  'fine dog': 'finedog', 'skyrim guard': 'windguy', 'commeowder': 'commandercat', 'joseph catlin': 'stalincat', 'gojo cat': 'mewingcat', 'giant friend': 'friendeldritch', 'friend eldritch': 'friendeldritch', 'mosquito violin': 'mosquitoviolin' });
+  'fine dog': 'finedog', 'skyrim guard': 'windguy', 'commeowder': 'commandercat', 'joseph catlin': 'stalincat', 'gojo cat': 'mewingcat', 'giant friend': 'friendeldritch', 'friend eldritch': 'friendeldritch', 'mosquito violin': 'mosquitoviolin', 'u i a cat': 'uiacat' });
 // ⚠️ (23/11 anh: "giant friend chưa thua trận nào") "Friend" trong tiêu đề = Friend THƯỜNG (`friend`, "Maybe Not A Friend"). Giant Friend (`friendeldritch`) cũng hay đặt tiêu đề "Friend"
 //    → video nào là Giant Friend thì ghi đội cụ thể vào results.json: "teams":[["friendeldritch"],…] (make.js ưu tiên teams hơn tiêu đề). Soát bằng khung đầu trận (tên phụ dưới tên).
 const NAME = { friendeldritch: 'Giant Friend', finedog: 'Fine Dog', samuraicheems: 'Jonin Cheems', droolingcat: 'Drooling Cats' };   // tên hiện trên bảng
@@ -44,23 +44,27 @@ function shorts() {
   return (JSON.parse(raw).entries || []).map(e => ({ id: e.id, title: e.title || '' }));
 }
 // "A & B vs C - Meme Battle" → [['a','b'],['c']] (null = tên lạ)
-const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/\s+-\s+(Meme Battle|Last One Standing(?: Mode)?).*$/i, '')
+const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+.*$/, '')   // (29/11) bỏ tiền tố "High speed battle:", hashtag, mọi đuôi " - …"
   .split(/\s+vs\.?\s+/i).map(s => s.split(/\s*&\s*/).map(n => BY_NAME[n.trim().toLowerCase()] || null));
 
 (async () => {
   const all = shorts(), cut = all.findIndex(e => e.id === START_ID);
+  try { const KD = path.join(ROOT, 'out', 'bao-cao-kenh'); fs.mkdirSync(KD, { recursive: true }); fs.writeFileSync(path.join(KD, 'shorts-latest.json'), JSON.stringify(all)); } catch (e) {}   // tiêu đề Short cho báo cáo kênh (tools/kenh/build.js)
   if (cut < 0) throw new Error('không thấy Short mốc 01/11 (' + START_ID + ') trong danh sách kênh');
-  const db = load().matches, st = {}, missing = [], seenId = new Set(), seenTitle = new Set(); let counted = 0;
+  const db = load().matches, st = {}, missing = [], seenId = new Set(), seenTitle = new Set(), list = []; let counted = 0;
   for (const e of all.slice(0, cut + 1)) {
     if (/lore/i.test(e.title) || seenId.has(e.id)) continue; seenId.add(e.id);
-    const nt = norm(e.title); if (seenTitle.has(nt)) { missing.push(`TRÙNG TIÊU ĐỀ (đếm 1 lần): ${e.title}  [${e.id}]`); continue; } seenTitle.add(nt);
+    let nt = norm(e.title);
+    { const c = norm(e.title.replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+(?!Meme Battle\s*$).*$/i, ''));   // (29/11) tiêu đề có đuôi lạ (hashtag, "- The Meme Battle You Need…") → khớp sổ theo phần "A vs B"
+      if (!db[nt] && !latest(nt) && (db[c] || latest(c))) nt = c; }
+    if (seenTitle.has(nt)) { missing.push(`TRÙNG TIÊU ĐỀ (đếm 1 lần): ${e.title}  [${e.id}]`); continue; } seenTitle.add(nt);
     const r = publish(nt, e.id) || db[nt], teams = r && r.teams || teamsOf(e.title);   // ✅ Short đã lên kênh → lấy lần quay trong history.json vào leaderboard (khoá theo mã video) · teams ghi tay > tiêu đề
     if (teams.length < 2 || teams.flat().some(k => !k)) { missing.push(`TÊN MEME LẠ: ${e.title}  [${e.id}]`); continue; }
     if (r && r.conflict) { missing.push(`CẦN HỎI ANH AI THẮNG (quay ${r.conflict} lần, người thắng khác nhau — anh bảo rồi ghi "win" + src:"anh" vào results.json): ${e.title}  [${e.id}]`); continue; }
     if (!r) { missing.push(`CHƯA CÓ KẾT QUẢ: ${e.title}  [${e.id}]`); continue; }
     const W = new Set(r.win || []);
     if (W.size && !teams.some(t => t.every(k => W.has(k)))) { missing.push(`KẾT QUẢ KHÔNG KHỚP TIÊU ĐỀ (thắng: ${[...W].join(',')}): ${e.title}  [${e.id}]`); continue; }
-    counted++;
+    counted++; list.push({ id: e.id, title: e.title, teams, win: [...W], src: r.src || null, seed: r.seed ?? null, at: r.at || null, pubAt: r.pubAt || null, chk: r.chk || null });
     for (const t of teams) for (const k of t) { const s = st[k] || (st[k] = { w: 0, l: 0, d: 0 }); if (!W.size) s.d++; else if (W.has(k)) s.w++; else s.l++; }
   }
   // MỌI meme trong game (anh 18/11: "t có nhiều hơn 43 meme") — con chưa đấu trận nào đứng cuối, không xếp hạng
@@ -91,6 +95,14 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/\s+-\s+(
     await pg.waitForTimeout(400);
     const png = path.join(OUT_DIR, `Leaderboard ${stamp} (${page}-2).png`); await pg.screenshot({ path: png }); pngs.push(png); }
   await br.close(); }
+  // 📋 (anh 29/11) chi tiết để anh SOÁT: trận nào được tính, ai thắng, trận nào MỚI tính từ lần chạy trước — Studio tab 📊 Kênh đọc file này
+  try { const KD = path.join(ROOT, 'out', 'bao-cao-kenh'); fs.mkdirSync(KD, { recursive: true });
+    const LF = path.join(KD, 'leaderboard-latest.json'), prev = (() => { try { return JSON.parse(fs.readFileSync(LF, 'utf8')); } catch (e) { return null; } })();
+    const old = new Set(prev ? prev.matches.map(m => m.id) : []), nm = k => NAME[k] || short(DEFS[k] || k);
+    const det = { updated: `${dd}/${mm}/${d.getFullYear()}`, at: d.toISOString(), prevAt: prev ? prev.at : null, counted, rows: rows.map(({ img, ...x }) => x),
+      matches: list.map(m => ({ ...m, names: m.teams.map(t => t.map(nm)), winNames: m.win.map(nm), isNew: (!!prev && !old.has(m.id)) || (!!m.pubAt && (d - new Date(m.pubAt)) < 7 * 864e5) })), missing };
+    fs.writeFileSync(LF, JSON.stringify(det, null, 1)); fs.writeFileSync(path.join(KD, `leaderboard-${stamp}.json`), JSON.stringify(det, null, 1)); }
+  catch (e) { console.log('⚠️ không ghi được chi tiết leaderboard:', e.message); }
   const png = pngs.join('\n   ');
   const miss = path.join(OUT_DIR, 'Thieu ket qua.txt');
   if (missing.length) fs.writeFileSync(miss, `Leaderboard ${stamp} — ${missing.length} Short CHƯA được tính (bổ sung kết quả vào tools/leaderboard/results.json rồi chạy lại):\n\n` + missing.join('\n') + '\n');

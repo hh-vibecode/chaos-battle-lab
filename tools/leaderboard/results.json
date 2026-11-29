@@ -463,7 +463,9 @@
    "seed": 3623338611,
    "t": 30.6,
    "src": "render",
-   "at": "2026-11-18"
+   "at": "2026-11-18",
+   "pub": "GSZ3Y0uylGE",
+   "pubAt": "2026-11-29"
   },
   "drooling cats wet cat vs fine dog stalin cat meme battle": {
    "title": "Drooling Cats & Wet Cat vs Fine Dog & Stalin Cat - Meme Battle",
@@ -570,6 +572,42 @@
    "at": "2026-11-23",
    "pub": "zWEbCQfl9B0",
    "chk": "2026-11-23 xem video"
+  },
+  "gigacat vs gigachad": {
+   "title": "Gigacat vs Gigachad",
+   "win": [
+    "gigachadcat"
+   ],
+   "seed": 457063477,
+   "t": 24.3,
+   "src": "render",
+   "at": "2026-11-27",
+   "pub": "_KsHjwLef1g",
+   "pubAt": "2026-11-29"
+  },
+  "cat exe vs a lotta dame guy": {
+   "title": "Cat.exe vs A Lotta Dame Guy",
+   "win": [
+    "catexe"
+   ],
+   "seed": 370750257,
+   "t": 37.3,
+   "src": "render",
+   "at": "2026-11-26",
+   "pub": "SWxMh7tfnhQ",
+   "pubAt": "2026-11-29"
+  },
+  "angry cat vs troll face": {
+   "title": "Angry Cat vs Troll Face",
+   "win": [
+    "trollface"
+   ],
+   "seed": 370663153,
+   "t": 34.3,
+   "src": "render",
+   "at": "2026-11-26",
+   "pub": "sA4kZWc4XjY",
+   "pubAt": "2026-11-29"
   }
  }
 }

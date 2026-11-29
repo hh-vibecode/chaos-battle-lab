@@ -68,6 +68,18 @@ const srv = http.createServer(async (req, res) => {
       const o = {}; for (const k of ['film', 'match', 'commenter']) { const j = readJ(path.join(SDIR, k + '.json')); if (j) { j.alive = j.pid ? alive(j.pid) : false; j.hasLive = fs.existsSync(path.join(SDIR, k + '-live.jpg')); } o[k] = j; }
       return send(res, 200, { ...o, procs: procs(), now: Date.now() });
     }
+    // 📊 BÁO CÁO KÊNH (anh 29/11) — đọc out/bao-cao-kenh/<ngày>/report.json + advice.md (riêng tư, chỉ trên máy anh)
+    if (u.pathname === '/api/kenh') {
+      const KD = path.join(ROOT, 'out', 'bao-cao-kenh'); let days = []; try { days = fs.readdirSync(KD).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && fs.existsSync(path.join(KD, d, 'report.json'))).sort().reverse(); } catch (e) {}
+      const d = days.includes(q.d) ? q.d : days[0]; if (!d) return send(res, 200, { days });
+      let advice = ''; try { advice = fs.readFileSync(path.join(KD, d, 'advice.md'), 'utf8'); } catch (e) {}
+      const j = readJ(path.join(SDIR, 'kenh.json')); let log = ''; try { log = fs.readFileSync(path.join(SDIR, 'kenh-run.log'), 'utf8').split('\n').slice(-30).join('\n'); } catch (e) {}
+      return send(res, 200, { days, d, report: readJ(path.join(KD, d, 'report.json')), advice, run: { pid: j && j.pid, alive: !!(j && j.pid && alive(j.pid)), log } });
+    }
+    if (u.pathname === '/api/kenh/run' && req.method === 'POST') {   // làm lại báo cáo (leaderboard + vidIQ ~40 credit + lời khuyên) — tools/kenh/weekly.sh
+      const j = readJ(path.join(SDIR, 'kenh.json')); if (j && j.pid && alive(j.pid)) return send(res, 409, { err: 'báo cáo đang chạy (pid ' + j.pid + ')' });
+      const pid = run('kenh', '/bin/bash', ['tools/kenh/weekly.sh']); fs.writeFileSync(path.join(SDIR, 'kenh.json'), JSON.stringify({ pid, started: Date.now() })); return send(res, 200, { pid });
+    }
     if (u.pathname === '/api/live') return serveFile(req, res, path.join(SDIR, (q.kind || 'commenter') + '-live.jpg'));
     if (u.pathname === '/api/videos') return send(res, 200, videos());
     if (u.pathname === '/api/memes') return send(res, 200, memes());
