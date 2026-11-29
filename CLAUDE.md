@@ -35,6 +35,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - 🖼️ (anh 26/11) Làm xong nhân vật → chụp các KHUNG VFX chính (`shotclip` vùng sân) vào `out/review/<key>/` rồi CHÈN ẢNH thẳng vào tin nhắn (`![](out/review/<key>/x.png)`) để anh duyệt trong phiên — không cần xuất video.
 - 🏟️ (anh 26/11) 5 SÂN: Space (gốc) · Beach · Christmas · Grass Field · Volcano — `ARENA_THEMES` trong js/game.js (cùng khối sân, chỉ đổi màu + nền + chuyển động riêng; vỡ sàn / lỗ thủng tự ăn theo).
   Đổi: nút 🏟️ ở màn đấu · URL `?arena=<key>` · render-match / render-duo `--arena <key>`. Sân mới → thêm 1 mục vào ARENA_THEMES + nhánh trong `_atSkyExtra/_atSkyAnim/_atFloorExtra`.
+  🎄 (anh 29/11) THÁNG 12: ưu tiên quay MỌI trận ở sân Christmas (`--arena xmas`), trừ khi anh chỉ sân khác.
   🎨 (anh 26/11) Chọn sân cho video: CHỈ chọn sân ĐỐI MÀU với cả 2 meme, KHÔNG chọn sân trùng / gần màu meme (vd Gigacat màu kem KHÔNG đấu ở Beach — sàn cát + nền gần y màu lông).
   Nhìn màu chủ đạo của meme so với sàn + nền sân: Space tím than · Beach cát xám be + biển xanh ngọc · Christmas xám lạnh + tuyết trắng · Grass xanh lá xám · Volcano bazan tối + đỏ cam. Phân vân → chụp 1 khung thử 2 sân rồi chọn sân meme NỔI hơn.
 - 🤸 (anh 26/11) Meme TƯƠNG TÁC với môi trường / đối thủ thì THÂN phải có CHUYỂN ĐỘNG tương ứng (cúi xuống nhổ sàn, vươn người nhấc, ngả người lấy đà rồi lao tới khi ném, giật lùi khi trúng…) — không để ảnh đứng im mà đồ vật tự bay. Áp cho MỌI meme (cũ chưa có → ghi vào docs/notes/memes.md mục "Cần thêm động tác" rồi làm dần).
