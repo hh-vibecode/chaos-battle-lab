@@ -780,8 +780,8 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     loadingcat: { key:'loadingcat', defaultName:'Loading Cat', emoji:'⏳', color:'#90a4ae', hp:1000, speed:5, size:47, skill:'Có 1 mũi tên Yaka (kiểu Yondu) vĩnh viễn. Xen kẽ ngẫu nhiên: Loading 3-7s (đứng yên, vòng loading xoay giữa trán, điều khiển mũi tên bay theo quán tính lượn vòng đâm xuyên địch — mỗi lượt xuyên qua 80 dame + thủng 1 lỗ nhỏ, phải lượn vòng lại mới đâm tiếp) rồi Di chuyển 3-5s (mũi tên cắm im vào tường, đi lang thang bình thường).' },
     capybara: { key:'capybara', emoji:'🐹', color:'#8d6e63', hp:1000, speed:5, size:52, defaultName:'Capybara', skill:'Vào trận đã ở DẠNG DUNG HỢP (2 con cưỡi nhau) 1000 máu, CHỈ có đúng 1 chiêu: cứ 2.5s lại đứng yên tích lực 1s rồi lao húc về phía địch — trúng thì 150 dmg và đẩy văng rất mạnh (chỉ đẩy văng, không có dame đập tường). Không có đòn cận chiến nào ở dạng này. Khi ăn đòn chí mạng, thay vì chết thì BẬT VĂNG ra làm 2 con — con dùng AVATAR CHÍNH 300 máu (không đánh, chỉ lạch bạch đi qua đi lại), con CẦM DAO (ô ảnh phụ) 200 máu và còn đánh cận chiến 45 dmg. Sống sót qua 5s ở dạng tách thì 2 con hợp lại làm 1 với 500 máu (rồi lại tụt xuống 0 là tách tiếp, lặp vô hạn); mất 1 con trong 5s đó thì không hợp lại được nữa.' },
     catexe: { key:'catexe', defaultName:'Cat.exe', emoji:'💻', color:'#2f6fe0', hp:1000, speed:5, size:46, skill:'Không đánh thường — chỉ HÚC (55 dame / cú). Mỗi lần va chạm địch hoặc tường +20% RAM (thanh dưới chân), lúc thường đi mượt. RAM 100% → NOT RESPONDING 10s: mặt ngáo phát sáng, RỚT KHUNG HÌNH — lao thẳng nhưng cứ 0.3s mới giật cóc tới chỗ mới 1 lần, có lúc giật LÙI, sát tường có lúc lag văng ra ngoài sân rồi giật về (hết 10s mà đang ở ngoài là rơi xuống vũ trụ, thua luôn); địch húc vào nó lúc này bị MÉO MẶT, mỗi cú lõm thêm 1 chỗ + bầm đỏ; cứ 0.6s để lại 1 bản sao treo hình (giữ 3 bản, húc vào bị nảy như tường + 45 dame), mọi cú húc KHÔNG gây dame ngay mà treo Loading… trên đầu địch (65 / cú); hết 10s nổ dồn toàn bộ + 20% sát thương chuẩn rồi về mặt nghiêm túc, RAM về 0.' },
-    gigachadcat: { key:'gigachadcat', defaultName:'Gigacat', emoji:'😼', color:'#e8ddd0', hp:1000, speed:5, size:46, skill:'Mèo mặt người cằm vuông. DẠNG MÈO: không đánh thường — mỗi lần ăn đòn kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận. Còn 60% máu: hồi 25% máu, HOÁ GIGACHAD (thân Gigachad, đầu mèo) to gấp đôi. DẠNG GIGACHAD (2 chiêu riêng, mỗi chiêu hồi 3s, meow to trước mỗi chiêu): địch đang sát bên → TÓM, BÊ qua đầu rồi ĐỔ NGƯỜI RA SAU quật cắm xuống sàn kiểu WWE suplex (250 dame, nứt sàn); không ai sát → cắm tay xuống NHỔ 1 MẢNH SÀN (chỉ lớp mặt, để lại hố lõi đất đá) ném vào địch (150 dame vùng).' },
-    meowl: { key:'meowl', defaultName:'Meowl', emoji:'🦉', color:'#c9a46a', hp:1000, speed:5, size:45, skill:'Mèo đầu cú (ảnh ghép 2013, viral lại 2025 với bài New Soul). CÚ VỒ: mỗi 1.9s cất cánh, lượn tới trên đầu địch gần nhất (tầm 300) rồi bổ nhào cắm móng 120 dame (dấu chân cú in trên sàn) + hất lùi, lông vũ văng. NEW SOUL: lần đầu ở giây 7 hoặc khi còn 60% máu, sau đó mỗi 15s — đậu yên hát 4.2s (lần đầu máy quay áp sát mặt), lông tơ rơi như tuyết: MỌI địch ngẩn ngơ đứng đơ, bị kéo dần về phía nó, lông vũ dính dần lên người, mỗi 0.5s ăn 45 dame, Meowl hồi 30 máu mỗi nhịp. Hết bài kêu "hoot", bung lông vũ hất văng địch quanh nó.' },
+    gigachadcat: { key:'gigachadcat', defaultName:'Gigacat', emoji:'😼', color:'#e8ddd0', hp:1000, speed:5, size:46, skill:'Mèo mặt người cằm vuông. DẠNG MÈO: không đánh thường — mỗi lần ăn đòn kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận. Còn 60% máu: hồi 25% máu, HOÁ GIGACHAD (thân Gigachad, đầu mèo) to gấp đôi. DẠNG GIGACHAD (2 chiêu riêng, mỗi chiêu hồi 3s; thỉnh thoảng kêu meow trầm, cách nhau ít nhất 6s): địch đang sát bên → TÓM, BÊ qua đầu rồi ĐỔ NGƯỜI RA SAU quật kiểu WWE suplex (250 dame): địch CẮM NGƯỢC ĐẦU, 1/3 thân lún xuống hố vỡ mặt sàn, đứng đơ tới hết choáng rồi bật lên; không ai sát → cúi xuống NHỔ 1 MẢNH SÀN (chỉ lớp mặt, để lại hố) ném bám theo địch (150 dame vùng + đẩy lùi), cả động tác ~1.2s. Đang nhổ / ném đá thì không bê địch.' },
+    meowl: { key:'meowl', defaultName:'Meowl', emoji:'🦉', color:'#c9a46a', hp:1000, speed:5, size:45, skill:'Mèo đầu cú (ảnh ghép 2013, viral lại 2025 với bài New Soul). CÚ VỒ: mỗi 1.9s cất cánh, lượn tới trên đầu địch gần nhất (tầm 300) rồi bổ nhào cắm móng 120 dame (dấu chân cú in trên sàn) + hất lùi, lông vũ văng. NEW SOUL: lần đầu ở giây 6 hoặc khi còn 60% máu, hát xong 11s thì hát lại (trận 28s hát được 2 lần) — đậu yên hát 4.2s (lần đầu máy quay áp sát mặt), lông tơ rơi như tuyết: MỌI địch ngẩn ngơ đứng đơ, bị kéo dần về phía nó, lông vũ dính dần lên người, mỗi 0.5s ăn 30 dame, Meowl hồi 10 máu mỗi nhịp. Hết bài kêu "hoot", bung lông vũ hất văng địch quanh nó.' },
     battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats. 1000 máu. Cứ 10s kêu "meow". Không đánh thường — CHẠM địch là CẮN 75 dame (hồi 0.7s). Máu tụt qua mốc 800 / 400 / 200 → SÓNG XUNG KÍCH kiểu boss (hất văng mọi địch quanh nó, bất tử 1s) rồi gọi 1 con mèo — mốc 800 và 400 lần lượt ra Wall Cat (500 máu, chỉ ăn 75% dame, địch ưu tiên đánh nó, chạm 10 dame) và 2 con Crazed Macho Cat (mỗi con 100 máu, lao vào địch gần nhất, mỗi 2s HUÝCH combo 2 cú trái–phải 63 + đẩy lùi), con nào trước thì ngẫu nhiên · mốc 200 KHÔNG hất văng mà gọi thẳng CAT GOD (cả trận đứng hình, thần hạ xuống, meow rồi CHƯỞNG THỦNG 1 lỗ tròn lớn giữa sân: meme nào đứng trên lỗ — CẢ PHE MÌNH, kể cả Battle Cat — rơi thẳng vào vũ trụ; đứng ngoài thì sống → có thể hoà / tự hại đội).' },
     sans: { key:'sans', defaultName:'Sans - The Unknown', emoji:'💀', color:'#5b8fd6', hp:1, speed:5, size:46, skill:'Không có đòn đánh thường. CHỈ CÓ 1 MÁU nhưng có 25 LẦN NÉ (MISS): mọi dạng dame — cận chiến, đạn thường, đạn dò đường, tia, nổ, AOE, aura, cháy, độc — đều MISS và trừ 1 lần né (dame liên tục cùng 1 nguồn tính tối đa 1 lần / 0.5s); hết 25 lần né thì dính 1 đòn là gục. Vào trận cả sân là THẾ GIỚI UNDERTALE (nền đen, khung trắng, thanh máu vàng/đỏ) và Sans ở dạng pixel. Mỗi 4s gọi đầu rồng Gaster Blaster ngoài mép sàn, mỗi lần thêm 1 đầu (4s: 1 đầu, 8s: 2 đầu, 12s: 3 đầu…); mỗi đầu chốt vị trí địch lúc hiện, tích tụ 1s rồi bắn tia plasma trắng khổng lồ 100 dmg (chạy khỏi chỗ đã chốt là né được); trúng tia thì bị LỬA XANH thiêu như cháy của Adolf (10 dame mỗi 0.5s trong 4s). Vào trận 8s: màn hình Undertale vỡ tan, sàn thường hiện lại, Sans thoát ra thế giới thật và thổi kèn Megalovania — Electric Guitar Cat và Bongo Cat hiện ra chơi cùng; Địch thua Sans cháy thành tro.' },
     fanchar: { key:'fanchar', defaultName:'Fan', emoji:'🧑', color:'#8ab4ff', hp:1000, speed:5, size:48, skill:'Nhân vật của người bình luận — skill riêng do chính họ nghĩ ra (xem FAN_SKILLS).' },
@@ -804,7 +804,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     ninjacat: { key:'ninjacat', defaultName:'Ninja Cat', emoji:'🥷', color:'#546e7a', hp:1000, speed:5, size:45, skill:'' },
     saiyanmarmot: { key:'saiyanmarmot', defaultName:'Scream Marmot - The Last Saiyan', emoji:'🦫', color:'#ffca28', hp:1000, speed:5, size:40.5, skill:'Cận chiến ĐẨY: chạm địch là xô văng ra như mấy con marmot xô nhau (45 dame). Cứ đi 2s lại đứng gồng 1.5s; lần gồng thứ 3 hét AAAH dài 3s rồi hoá SUPER SAIYAN tới hết trận. Super Saiyan: mỗi lần chạm để đẩy thì khựng 0.5s rồi bắn địch thẳng vào tường cực nhanh, ghim vào tường (160 dame), tường chỗ đó nứt vỡ, rơi mảnh còn lại mép lởm chởm. Lỗ tường vỡ đủ to mà địch bị bắn trúng đúng chỗ đó → văng ra khỏi sàn, thua luôn.' },
     breadcat: { key:'breadcat', defaultName:'Bread Cat - The Infinity Cosmic Power', emoji:'🍞', color:'#e0a96d', hp:1000, speed:5, size:44, skill:'KHÔNG có đòn đánh thường. Mỗi 3s 1 lát bánh mì bơ từ thiên đường rơi xuống 1 điểm bất kì trên sàn. Mèo đi tới nhặt: +100 máu rồi bắt đầu BREAD PARADOX: xoay 3D ngày càng khủng bố trong 5s (dính 3 đòn là gãy, phải đi nhặt lát khác). Xoay đủ 5s → sét xé sân thành 5 tảng lớn, vỡ vụn, mảnh vụn và mọi địch bị cuốn vào tâm xoáy → BIG BANG xoá sổ mọi địch (cả quân triệu hồi), cả màn trắng tinh, chỉ còn mèo ổ bánh mì với máu vô hạn.' },
-    bruceleecat: { key:'bruceleecat', defaultName:'Bruce Lee Cat', emoji:'🥋', color:'#ffd600', hp:1000, speed:5, size:46, skill:'Mèo kung fu (clip TikTok). Phát NGUYÊN clip (hình + tiếng hô), lặp vòng. Không đánh thường: mỗi cú đấm trong clip (7 cú / vòng) = cả thân LAO tới đấm địch gần nhất. COMBO: trong 1 vòng clip, cú thứ n trúng gây 22 + 13×(số cú đã trúng trước đó) — càng dính nhiều càng đau; cú cuối vòng WATAAA! hất văng mạnh. Đoạn cuối clip mèo GỒNG NGƯỜI há mồm: đứng yên hồi 3×60 máu.' },
+    bruceleecat: { key:'bruceleecat', defaultName:'Bruce Lee Cat', emoji:'🥋', color:'#ffd600', hp:1000, speed:5, size:46, skill:'Mèo kung fu (clip TikTok). Phát NGUYÊN clip (hình + tiếng hô), lặp vòng. Không đánh thường: mỗi cú đấm trong clip (7 cú / vòng) = cả thân LAO tới đấm địch gần nhất. COMBO: trong 1 vòng clip, cú đầu trúng gây 10, mỗi cú trúng sau +30 (10 · 40 · 70 · … · 190), vòng clip mới đếm lại từ 10; hiện số combo x1 x2… kiểu game đối kháng; DẢI MỰC thuỷ mặc bám theo nắm đấm (uốn theo đường tay như ngự khí), mỗi cú đấm quất 1 luồng mực về phía địch, cú cuối vẽ vòng ensō quanh mình; cú cuối vòng WATAAA! hất văng mạnh. Đoạn cuối clip mèo GỒNG NGƯỜI há mồm: đứng yên hồi 3×60 máu.' },
     azel: { key:'azel', defaultName:'Azel', emoji:'🎧', color:'#26c6da', hp:1000, speed:4, size:46, skill:'Không đánh thường. Phát NGUYÊN clip beatbox dubstep của Azel (hình + tiếng, khớp nhịp, tốc ×1.15). Mỗi nhịp của bài = 1 đòn: đoạn build-up lưỡi sóng neon chém (14), đoạn đếm ngón tay: giơ ngón nào thì số đó (1→5) bật ra từ bàn tay bay tới địch (14), đoạn vung tay sóng WUB xuyên địch (14); nhịp bass mạnh = sóng chấn động quanh người 32 + hất văng. Trúng cả quân triệu hồi.' },
     duolingo: { key:'duolingo', defaultName:'Duolingo', emoji:'🦉', color:'#58cc02', hp:1000, speed:5, size:44, skill:'Bắn câu chào nhiều thứ tiếng, mỗi tiếng 1 kiểu bay (¡Hola! thẳng 35 · Bonjour~ lượn sóng 35 · こんにちは tách 3 chữ 15/chữ · HALLO! to chậm 50 + đẩy lùi · Привет nảy tường 30). Đồng hồ học muộn 23s: 23→12s dạng thường, 12→0s khoanh tay (bắn nhanh ×1.5, 2 tiếng/lần), mỗi lần trúng đồng hồ tụt 0.3s, hết giờ mà chưa thắng → dạng tối thượng LAST CHANCE tới hết trận: laser mắt quét 120/s, 3s/lần laser lớn 200, bắn 5 tiếng cùng lúc. Mỗi 4s rơi 1 Streak Freeze (tối đa 1 khối trên sàn, Duo không phá được): địch nhặt được thì đồng hồ dừng + Duo bị nhốt trong khối băng 2s.' },
     slapcat: { key:'slapcat', defaultName:'Slap Cat', emoji:'🐈', color:'#7c4dff', hp:1000, speed:5, size:44, skill:'Vừa chạy vừa tích lực, cứ 2s lại đứng khựng lại VẢ một phát. Cú vả mở 2 cổng không gian: một cổng ngay cạnh Slap Cat và một cổng SAU LƯNG đối thủ — tay thò qua cổng vả trúng địch dù nó đứng bất kỳ đâu trên sàn. Sát thương gốc 120, ĐỨNG CÀNG XA ĐÁNH CÀNG ĐAU (xa tối đa +100%). 30% tỉ lệ gây choáng.' },
@@ -1073,7 +1073,7 @@ function _selSideRender(slot){
   const av=ch.avatarUrl?`<div class="sel-av-flip" style="transform:scaleX(${flip?-1:1})"><img src="${esc(ch.avatarUrl)}" alt=""></div>`:`<div class="sel-av-emoji">${def.emoji}</div>`;
   el.innerHTML=`<div class="sel-side-tag">${slot===0?'🔵 PLAYER 1':'🔴 PLAYER 2'}</div><div class="sel-av">${av}</div>
     <div class="sel-name">${esc(ch.name)}</div>${CHAR_BLURB_SHORT[k]?`<div class="sel-short">“${esc(CHAR_BLURB_SHORT[k])}”</div>`:''}
-    <div class="sel-skill-h">SKILL</div><div class="sel-skill">${esc(CHAR_BLURB[k]||CHAR_BLURB._default||'')}</div>`;
+    <div class="sel-skill-h">SKILL</div><div class="sel-skill">${esc((CHAR_DEFS[k]&&CHAR_DEFS[k].skill)||CHAR_BLURB[k]||CHAR_BLURB._default||'')}</div>`;
   el.classList.add('show'); }
 function updatePickBar(slot){
   const idx = picks[slot];
@@ -12521,9 +12521,14 @@ function cxPendSummons(){ const out=[]; for(const a of _hpSummonArrays()) for(co
 const KF_N=116, KF_FPS=15, KF_LEN=7.733, KF_VIS=1.2;
 const KF_HITS=[0.33,1.33,1.73,2.40,3.07,4.50,4.97];   // giây trong clip — khung tay vươn ra
 const KF_FLEX0=5.30, KF_HEALS=[5.9,6.6,7.3];
-const KF_BASE=22, KF_STEP=13, KF_HEAL=60, KF_REACH=3.0, KF_LUNGE=22, KF_PEND=10;
+const KF_BASE=10, KF_STEP=30, KF_HEAL=60, KF_REACH=3.0, KF_LUNGE=22, KF_PEND=10;
 const KF_V=Array.from({length:KF_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._kfv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/bruceleecat/KF_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
 let kfFx=[];
+// 👊 vị trí NẮM ĐẤM đang vung trong clip (toạ độ 0..1 trên khung ảnh, chấm tay theo lưới 29/11) — [khung, u, v], giữa các mốc nội suy
+const KF_FIST_K=[[0,.6,.45],[2,.7,.3],[4,.95,.07],[6,.98,.48],[8,.75,.65],[10,.62,.68],[12,.48,.42],[14,.55,.45],[16,.6,.6],[18,.6,.62],[20,.68,.55],[22,.72,.4],[24,.68,.47],[26,.7,.42],[28,.58,.33],[30,.55,.45],[32,.72,.55],[34,.65,.38],[36,.62,.62],[38,.6,.6],[40,.62,.55],[42,.6,.6],[44,.85,.6],[46,.95,.33],[48,.92,.6],[50,.65,.43],[52,.63,.43],[56,.6,.43],[60,.6,.43],[64,.62,.45],[66,.82,.55],[68,.95,.18],[70,.6,.05],[72,.68,.03],[74,.95,.04],[76,.98,.27],[78,1.0,.43],[80,.9,.5]];
+function _kfFist(f){ const V=f._kfVis; if(!V) return null; const fr=Math.min(80,_kfClipT(f)*KF_FPS); let i=0; while(i<KF_FIST_K.length-2 && KF_FIST_K[i+1][0]<=fr) i++;
+  const A=KF_FIST_K[i], B=KF_FIST_K[i+1], t=Math.max(0,Math.min(1,(fr-A[0])/(B[0]-A[0]))), u=A[1]+(B[1]-A[1])*t, v=A[2]+(B[2]-A[2])*t;
+  return [V.x+(u-0.5)*V.w*(V.fl?-1:1), V.y+(v-0.5)*V.h]; }
 const _kfAllAudio=new Set();
 function _kfClipT(f){ const a=f._kfAudio; return (a && a!=='fail' && (!a.paused || a._mwHush)) ? (a.currentTime||0)%KF_LEN : ((tick-(f._kfT0||0))/60)%KF_LEN; }
 function _kfFrame(f){ return Math.min(KF_N-1,Math.floor(_kfClipT(f)*KF_FPS)); }
@@ -12553,20 +12558,20 @@ function _kfTick(f){
 function _kfStrike(f,fin){ const e=_kfTarget(f); if(!e) return;
   const a=Math.atan2(e.y-f.y,e.x-f.x), d=Math.hypot(e.x-f.x,e.y-f.y), reach=f.size+(e.size||20)+MELEE_REACH;
   f._lastFacingLeft=e.x<f.x; f._kfLg=8; f._kfLa=a; f._kfSeed=(tick*7)%997;
-  if(d>=reach*KF_REACH){ kfFx.push({k:'whiff',x:f.x+Math.cos(a)*f.size,y:f.y-f.size*0.2+Math.sin(a)*f.size,a,t:0,T:12}); playSample('se_whoosh_fast',0.35,0.3); return; }
+  if(d>=reach*KF_REACH){ kfFx.push({k:'whiff',x:f.x+Math.cos(a)*f.size,y:f.y-f.size*0.2+Math.sin(a)*f.size,a,t:0,T:22,s:f.size,seed:(tick*13)%997}); playSample('se_whoosh_fast',0.35,0.3); return; }
   f._kfPend={e,fin,t:KF_PEND}; }
 function _kfPendTick(f){ const P=f._kfPend, e=P.e; if(!e || e.dead || e.hp<=0){ f._kfPend=null; return; }
   const a=Math.atan2(e.y-f.y,e.x-f.x), d=Math.hypot(e.x-f.x,e.y-f.y), reach=f.size+(e.size||20)+MELEE_REACH;
   if(d<reach){ f._kfPend=null; _kfLand(f,e,P.fin,a); return; }
   const st=Math.min(KF_LUNGE,d-reach*0.9); f.x=Math.max(f.size,Math.min(W-f.size,f.x+Math.cos(a)*st)); f.y=Math.max(f.size,Math.min(H-f.size,f.y+Math.sin(a)*st)); f._kfLg=8; f._kfLa=a;   // dời thẳng vị trí (vận tốc bị moveLogic ghì lại)
-  if(--P.t<=0){ f._kfPend=null; kfFx.push({k:'whiff',x:f.x+Math.cos(a)*f.size,y:f.y-f.size*0.2+Math.sin(a)*f.size,a,t:0,T:12}); playSample('se_whoosh_fast',0.35,0.3); } }
+  if(--P.t<=0){ f._kfPend=null; kfFx.push({k:'whiff',x:f.x+Math.cos(a)*f.size,y:f.y-f.size*0.2+Math.sin(a)*f.size,a,t:0,T:22,s:f.size,seed:(tick*13)%997}); playSample('se_whoosh_fast',0.35,0.3); } }
 function _kfLand(f,e,fin,a){
   f.vx*=0.2; f.vy*=0.2;
   const n=f._kfCombo||0, dmg=KF_BASE+KF_STEP*n; f._kfCombo=n+1;
   if(fighters.includes(e)) e.takeDamage(dmg,f); else _summonTakeDamage(e,dmg,f);
   const kb=fin?16:4+n*1.2; e.vx=Math.cos(a)*kb; e.vy=Math.sin(a)*kb;
-  const hx=e.x-Math.cos(a)*(e.size||20)*0.55, hy=e.y-(e.size||20)*0.25-Math.sin(a)*(e.size||20)*0.4;
-  kfFx.push({k:'hit',x:hx,y:hy,a,n:n+1,fin,t:0,T:fin?60:40,s:(e.size||40)*(1+0.12*n),seed:(tick*13)%997});   // mực loang + tan thành khói ~0.7s
+  const fp=_kfFist(f), x0=fp?fp[0]:f.x+Math.cos(a)*f.size*0.45, y0=fp?fp[1]:f.y-f.size*0.2+Math.sin(a)*f.size*0.45, L=Math.hypot(e.x-x0,e.y-y0)+(e.size||20)*(fin?2.4:1.3);
+  kfFx.push({k:'hit',x0,y0,a:Math.atan2(e.y-y0,e.x-x0),L,n:n+1,fin,t:0,T:fin?44:28,s:f.size,bx:f.x,by:f.y,seed:(tick*13)%997});   // 🖌️ LUỒNG MỰC phóng ra từ nắm đấm (anh 29/11: "hiệu ứng ở đòn tấn công, không phải lúc va vào địch")
   kfFx.push({k:'combo',x:e.x,y:e.y-(e.size||40)*1.5,n:n+1,fin,t:0,T:fin?50:34});
   addShake(fin?12:3+n,fin?16:6+n); hitStopFrames=Math.max(hitStopFrames,fin?8:Math.min(5,1+n));
   playSample(fin?'se_super_hit':'se_punch_high',fin?0.95:0.5+0.06*n,fin?0.6:0.3);
@@ -12575,7 +12580,10 @@ function _kfHeal(f,k){ if(f.dead) return; const h=Math.min(KF_HEAL,f.maxHp-f.hp)
   kfFx.push({k:'chi',f,t:0,T:55,n:k}); }
 function _kfWorldTick(){
   for(const f of fighters){ if(f.type!=='bruceleecat') continue; if(f.dead){ if(f._kfAudio) _kfStop(f); continue; }
-    if(f._kfLg>0) f._kfLg--; if(f._kfPend) _kfPendTick(f); }   // 💨 lao người chạy MỖI tick (doAbility không gọi đều mỗi tick)
+    if(f._kfLg>0) f._kfLg--; if(f._kfPend) _kfPendTick(f);
+    const T=f._kfTrail||(f._kfTrail=[]), p=(_kfClipT(f)<KF_FLEX0 && !f._isHardCC())?_kfFist(f):null;   // 🌊 vết nắm đấm cho dải mực
+    if(!p){ if(T.length) T.shift(); if(T.length) T.shift(); }
+    else { const r=[p[0]-f.x,p[1]-f.y], q=T[T.length-1]; if(q && Math.hypot(r[0]-q[0],r[1]-q[1])>f.size*2.2) T.length=0; T.push(r); if(T.length>16) T.shift(); } }   // lưu theo THÂN (không kéo vệt khi lao người)   // 💨 lao người chạy MỖI tick (doAbility không gọi đều mỗi tick)
   for(let i=kfFx.length-1;i>=0;i--){ if(++kfFx[i].t>=kfFx[i].T) kfFx.splice(i,1); } }
 // 🖌️ (anh 29/11: VFX cũ "trẻ con, đơn giản quá", muốn "chất, anime") — PHONG CÁCH MỰC TÀU (thuỷ mặc) kiểu anime kung fu:
 //    nét bút lông mực đen (đuôi xơ khô) + lớp vàng Game of Death bên dưới, mực bắn tung toé, combo = CON DẤU TRIỆN đỏ,
@@ -12625,41 +12633,64 @@ function _kfDrawUnder(){
     ctx.save(); ctx.translate(cx,cy); ctx.scale(1,0.32); const g=ctx.createRadialGradient(0,0,0,0,0,s*1.6); g.addColorStop(0,`rgba(10,10,10,${0.5*k})`); g.addColorStop(0.6,`rgba(10,10,10,${0.22*k})`); g.addColorStop(1,'rgba(10,10,10,0)');
     ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,s*1.6,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
 // TRÊN meme: mực nổ loang + khói mực · tia mực, giọt mực · ensō · khói mực xoáy lúc gồng · triện combo
+// 🖌️ luồng mực: phần pts[tail..head], dày nhất ở ĐẦU (tròn), thon dần về đuôi — vẽ 1 hình kín
+function _kfStream(c,pts,w,seed,h0,h1,al,pk){ const n=pts.length, i0=Math.max(0,Math.floor(h0)), i1=Math.min(n-1,Math.ceil(h1)); if(i1-i0<1 || al<=0) return; const Lp=[], Rp=[];
+  for(let i=i0;i<=i1;i++){ const p=pts[i], q=pts[Math.min(n-1,i+1)], o=pts[Math.max(0,i-1)], dx=q[0]-o[0], dy=q[1]-o[1], dl=Math.hypot(dx,dy)||1, nx=-dy/dl, ny=dx/dl;
+    const r=(i-i0)/(i1-i0), pr=pk?(r<pk?Math.pow(r/pk,1.1):Math.pow((1-r)/(1-pk),0.7)):r<0.82?Math.pow(r/0.82,1.3):Math.sqrt(Math.max(0,1-Math.pow((r-0.82)/0.18,2))), hw=w*0.5*(0.04+0.96*pr)*(0.88+0.24*_skH(seed+i*3.7));
+    Lp.push([p[0]+nx*hw,p[1]+ny*hw]); Rp.push([p[0]-nx*hw*(0.85+0.3*_skH(seed+i*5.3)),p[1]-ny*hw*(0.85+0.3*_skH(seed+i*5.3))]); }
+  c.globalAlpha=al; c.fillStyle='#0b0b0b'; c.beginPath(); c.moveTo(Lp[0][0],Lp[0][1]); for(const p of Lp) c.lineTo(p[0],p[1]); for(let i=Rp.length-1;i>=0;i--) c.lineTo(Rp[i][0],Rp[i][1]); c.closePath(); c.fill(); c.globalAlpha=1; }
+// xơ bút khô: vài sợi mảnh đứt quãng ở nửa đuôi luồng (vẽ sắc, mỗi đoạn liền 1 nét)
+function _kfBristles(pts,w,seed,h0,h1,al){ const n=pts.length, i0=Math.max(0,Math.floor(h0)), i1=Math.min(n-1,Math.ceil(h1)); if(i1-i0<3 || al<=0) return;
+  ctx.save(); ctx.strokeStyle='#0b0b0b'; ctx.lineCap='round'; ctx.globalAlpha=al;
+  for(let b=0;b<5;b++){ const off=(b/4-0.5)*w*0.55, e0=i0+Math.floor(_skH(seed+b*9)*(i1-i0)*0.25), e1=i0+Math.floor((i1-i0)*(0.45+0.25*_skH(seed+b*13))); let run=false;
+    ctx.lineWidth=Math.max(0.8,w*0.045*(0.6+_skH(seed+b*17)));
+    for(let i=e0;i<=e1;i++){ const p=pts[i], q=pts[Math.min(n-1,i+1)], o=pts[Math.max(0,i-1)], dx=q[0]-o[0], dy=q[1]-o[1], dl=Math.hypot(dx,dy)||1, r=(i-i0)/(i1-i0), x=p[0]-dy/dl*off*r*1.6, y=p[1]+dx/dl*off*r*1.6;
+      if(_skH(seed+b*31+i*7)<0.22){ if(run){ ctx.stroke(); run=false; } continue; } if(!run){ ctx.beginPath(); ctx.moveTo(x,y); run=true; } else ctx.lineTo(x,y); }
+    if(run) ctx.stroke(); }
+  ctx.restore(); }
+// 🎮 (anh 29/11) đếm combo kiểu game đối kháng: "x3" nghiêng, chữ vàng-cam viền đen dày, bật to rồi thu lại; dưới là "COMBO"
+function _kfCombo(x,y,n,fin,u){ const pop=u<0.14?1.7-0.7*(u/0.14):1, al=u<0.72?1:1-(u-0.72)/0.28, sz=(fin?50:30+n*2.5)*W/480*pop;
+  ctx.save(); ctx.translate(x,y); ctx.transform(1,0,-0.18,1,0,0); ctx.globalAlpha=al; ctx.textAlign='center'; ctx.textBaseline='alphabetic'; ctx.lineJoin='round';
+  ctx.font=`italic 900 ${Math.round(sz)}px Impact,"Arial Black",sans-serif`; const gr=ctx.createLinearGradient(0,-sz*0.85,0,0); gr.addColorStop(0,'#fff59d'); gr.addColorStop(0.5,fin?'#ff9100':'#ffd600'); gr.addColorStop(1,fin?'#d50000':'#ff6d00');
+  ctx.lineWidth=Math.max(3,sz*0.2); ctx.strokeStyle='#000'; ctx.strokeText('x'+n,0,0); ctx.fillStyle=gr; ctx.fillText('x'+n,0,0);
+  const s2=Math.round(sz*0.36); ctx.font=`italic 900 ${s2}px Impact,"Arial Black",sans-serif`; ctx.lineWidth=Math.max(2,s2*0.28); ctx.strokeText(fin?'MAX COMBO':'COMBO',0,s2*1.15); ctx.fillStyle='#fff'; ctx.fillText(fin?'MAX COMBO':'COMBO',0,s2*1.15);
+  ctx.restore(); }
 function _kfDrawOver(){
-  for(const f of fighters){ if(f.type!=='bruceleecat' || f.dead || !(f._kfLg>0)) continue; const k=f._kfLg/8, a=f._kfLa||0, s=f.size, g=_kfInkG();   // 💨 lao người: vệt mực loang phía sau
-    for(let j=0;j<6;j++){ const d=s*(0.5+j*0.32), x=f.x-Math.cos(a)*d+(_skH(j*7+(f._kfSeed||0))-0.5)*s*0.3, y=f.y-Math.sin(a)*d+(_skH(j*11+(f._kfSeed||0))-0.5)*s*0.3; _kfBlob(g,x,y,s*(0.32-0.035*j),j*17+(f._kfSeed||0),a+Math.PI,0.4,0.35*k*(1-j/7)); } }
+  for(const f of fighters){ let T=f._kfTrail; if(f.type!=='bruceleecat' || f.dead || !T || T.length<3) continue;   // 🌊 DẢI MỰC bám nắm đấm kiểu ngự khí: đầu dày ở nắm đấm, đuôi thon theo đường tay vừa đi
+    for(let pass=0;pass<3;pass++) T=T.map((p,i)=>{ if(i===0||i===T.length-1) return p; const a=T[i-1], c=T[i+1]; return [(a[0]+2*p[0]+c[0])/4,(a[1]+2*p[1]+c[1])/4]; });   // làm MƯỢT đường tay (khỏi gãy khúc)
+    const g=_kfInkG(), n=T.length, sz=f.size, ct=_kfClipT(f); let near=0; for(const h of KF_HITS){ const d=Math.abs(ct-h); if(d<0.18) near=Math.max(near,1-d/0.18); }
+    for(let b=0;b<4;b++){ const o=(b-1.5)*sz*0.075, wb=sz*(0.1+0.07*_skH(b*5+1))*(1+0.7*near), Lp=[], Rp=[];
+      for(let i=0;i<n;i++){ const p=[T[i][0]+f.x,T[i][1]+f.y], q=T[Math.min(n-1,i+1)], r0=T[Math.max(0,i-1)], dx=q[0]-r0[0], dy=q[1]-r0[1], dl=Math.hypot(dx,dy)||1, nx=-dy/dl, ny=dx/dl, k=i/(n-1), hw=wb*0.5*Math.pow(k,0.9), oo=o*k;
+        Lp.push([p[0]+nx*(oo+hw),p[1]+ny*(oo+hw)]); Rp.push([p[0]+nx*(oo-hw),p[1]+ny*(oo-hw)]); }
+      g.globalAlpha=0.82; g.fillStyle='#0b0b0b'; g.beginPath(); g.moveTo(Lp[0][0],Lp[0][1]); for(const p of Lp) g.lineTo(p[0],p[1]); for(let i=n-1;i>=0;i--) g.lineTo(Rp[i][0],Rp[i][1]); g.closePath(); g.fill(); }
+    const h=[T[n-1][0]+f.x,T[n-1][1]+f.y]; _kfBlob(g,h[0],h[1],sz*(0.11+0.06*near),(tick>>2)*7,0,0.3,0.85); g.globalAlpha=1; }
   for(const q of kfFx){ const u=q.t/q.T;
-    if(q.k==='hit'){ const s=q.s*(q.fin?1.6:1), a=q.a, g=_kfInkG(), grow=1-Math.pow(1-Math.min(1,u*4.5),3), fade=Math.pow(1-u,0.8);
-      const cx=q.x+Math.cos(a)*s*0.18, cy=q.y+Math.sin(a)*s*0.18;   // tâm vết mực lệch về phía đòn đi xuyên → không phủ kín mặt địch
-      _kfBlob(g,cx,cy,s*0.6*(0.6+0.55*grow),q.seed+3,a,0.7,0.3*fade);   // quầng mực loang
-      _kfBlob(g,cx,cy,s*0.36*(0.35+0.65*grow),q.seed,a,1.5,0.82*Math.pow(1-u,1.3));   // lõi mực ĐẶC, vết bắn kéo dài theo hướng đấm
-      for(let j=0;j<7;j++){ const sp=(_skH(q.seed+j*3.3)-0.5)*1.8, d=s*(0.35+1.1*u)*(0.6+0.6*_skH(q.seed+j*5.1)), x=q.x+Math.cos(a+sp)*d, y=q.y+Math.sin(a+sp)*d-u*s*0.35*_skH(j+q.seed);   // khói mực trôi ra rồi tan
-        _kfBlob(g,x,y,s*(0.12+0.3*u)*(0.7+0.5*_skH(j*9+q.seed)),q.seed+j*29,a+sp,0.4,0.62*Math.max(0,1-u*1.15)); }
-      if(q.fin){ const R=q.s*1.08, sweep=Math.min(1,q.t/10), N=64, A0=a+Math.PI*0.6, n=Math.floor(N*sweep);   // ⭕ ENSŌ bút lông: đầu đặc, đuôi XƠ BÚT KHÔ (sợi mảnh đứt quãng)
-        const pt=(t,off)=>{ const an=A0+t*Math.PI*1.8, r=R*(1+0.04*Math.sin(t*7))+off; return [q.x+Math.cos(an)*r,q.y+Math.sin(an)*r*0.92]; };
-        if(n>1){ const hw=t=>q.s*(0.16*Math.pow(Math.max(0,1-t/0.55),0.8)), m=Math.min(n,Math.floor(N*0.55));   // thân nét đặc: 1 hình kín (mép trong + mép ngoài) → không chồng mực
-          if(m>1){ g.globalAlpha=0.88*fade; g.fillStyle='#0b0b0b'; g.beginPath(); for(let i=0;i<=m;i++){ const t=i/N, p=pt(t,hw(t)); i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }
-            for(let i=m;i>=0;i--){ const t=i/N, p=pt(t,-hw(t)); g.lineTo(p[0],p[1]); } g.closePath(); g.fill(); }
+    if(q.k==='hit' || q.k==='whiff'){ const wf=q.k==='whiff', g=_kfInkG(), fin=!!q.fin, n=q.n||1, sz=q.s||46*W/480, a=q.a;   // 🖌️ LUỒNG MỰC bút lông phóng từ nắm đấm
+      const x0=wf?q.x-Math.cos(a)*sz*0.5:q.x0, y0=wf?q.y-Math.sin(a)*sz*0.5:q.y0, L=wf?sz*2.2:q.L, N=22, bend=((n%2)?1:-1)*(fin?0.06:0.11);
+      const x1=x0+Math.cos(a)*L, y1=y0+Math.sin(a)*L, pts=_kfArc(x0,y0,x1,y1,bend*1.6,N), w=wf?sz*0.4:sz*(fin?1.3:0.55+0.07*n), nx=-Math.sin(a), ny=Math.cos(a);
+      const head=N*(1-Math.pow(1-Math.min(1,q.t/4),2)), tail=N*Math.pow(Math.max(0,(q.t-5)/(q.T-5)),0.75), al=0.92*Math.pow(1-u,0.45);
+      for(let b=0;b<7;b++){ const o=(b/6-0.5)*w*0.8, hs=_skH(q.seed+b*7.7), sp=_kfArc(x0+nx*o*0.25,y0+ny*o*0.25,x1+nx*o*0.5,y1+ny*o*0.5,bend*1.6*(1+0.25*(b-3)/3),N);   // 🖌️ nhiều SỢI mực song song (có khe hở) = nét cọ quét
+        _kfStream(g,sp,w*(0.2+0.16*hs)*(1+0.3*u),q.seed+b*53,tail+hs*2,Math.max(0,head-hs*2.5),al*(0.75+0.25*hs),0.55+0.15*hs); }
+      if(u<0.7) _kfBristles(pts,w,q.seed,tail,head,0.85*(1-u/0.7));   // xơ bút khô sắc ở nửa đuôi
+      if(u>0.25) for(let j=0;j<(fin?9:5);j++){ const tt=(j+0.5)/(fin?9:5), ii=Math.min(N,Math.floor(tail+(head-tail)*tt)), p=pts[ii], dr=(u-0.25)*sz*0.9;   // tan thành sương mực
+        _kfBlob(g,p[0]-Math.sin(a)*dr*(j%2?1:-1)*0.6,p[1]+Math.cos(a)*dr*(j%2?1:-1)*0.6-dr*0.3,w*(0.22+0.5*(u-0.25)),q.seed+j*31,a,0.3,0.45*(1-u)); }
+      if(!wf && q.t>=3){ const hp=pts[N]; ctx.save(); ctx.fillStyle='#0b0b0b';   // giọt mực bắn ra từ ĐẦU luồng
+        for(let j=0;j<(fin?14:6);j++){ const sp=(_skH(q.seed+j*9.7)-0.5)*1.4, v=sz*(0.5+1.4*_skH(q.seed+j*3.9)), k=(q.t-3)/(q.T-3), d=v*(1-Math.pow(1-Math.min(1,k*2),2)), dr=sz*(0.02+0.035*_skH(j*5.3+q.seed));
+          ctx.globalAlpha=Math.max(0,1-k*1.3); ctx.beginPath(); ctx.ellipse(hp[0]+Math.cos(a+sp)*d,hp[1]+Math.sin(a+sp)*d+k*k*sz*0.4,dr*1.6,dr,a+sp,0,Math.PI*2); ctx.fill(); }
+        ctx.restore(); }
+      if(fin){ const R=sz*1.35, cx=q.bx, cy=q.by, sweep=Math.min(1,q.t/9), M=64, A0=a+Math.PI*0.6, m=Math.floor(M*sweep), fade=Math.pow(1-u,0.8);   // ⭕ cú cuối: ENSŌ bút lông quanh CHÍNH Bruce Lee
+        const pt=(t,off)=>{ const an=A0+t*Math.PI*1.8, r=R*(1+0.04*Math.sin(t*7))+off; return [cx+Math.cos(an)*r,cy+Math.sin(an)*r*0.92]; };
+        if(m>1){ const hw=t=>sz*(0.2*Math.pow(Math.max(0,1-t/0.55),0.8)), mm=Math.min(m,Math.floor(M*0.55));
+          if(mm>1){ g.globalAlpha=0.88*fade; g.fillStyle='#0b0b0b'; g.beginPath(); for(let i=0;i<=mm;i++){ const t=i/M, p=pt(t,hw(t)); i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }
+            for(let i=mm;i>=0;i--){ const t=i/M, p=pt(t,-hw(t)); g.lineTo(p[0],p[1]); } g.closePath(); g.fill(); }
           g.strokeStyle='#0b0b0b'; g.lineCap='round'; g.lineJoin='round';
-          for(let b=0;b<6;b++){ const off=(b-2.5)*q.s*0.05, bw=q.s*(0.016+0.014*_skH(b*3+q.seed)), stop=0.6+0.4*_skH(b*7+q.seed);   // sợi xơ: mỗi đoạn liền = 1 nét vẽ 1 lần
-            let run=false; g.globalAlpha=0.8*fade; g.lineWidth=bw;
-            for(let i=Math.floor(N*0.3);i<=n;i++){ const t=i/N; if(t>stop) break; const gap=t>0.5 && _skH(q.seed+b*97+Math.floor(i/3)*13)<(t-0.5)*1.2;
-              const p=pt(t,off*(0.6+0.8*t)); if(gap){ if(run){ g.stroke(); run=false; } continue; } if(!run){ g.beginPath(); g.moveTo(p[0],p[1]); run=true; } else g.lineTo(p[0],p[1]); }
+          for(let b=0;b<6;b++){ const off=(b-2.5)*sz*0.06, stop=0.6+0.4*_skH(b*7+q.seed); let run=false; g.globalAlpha=0.8*fade; g.lineWidth=sz*(0.02+0.016*_skH(b*3+q.seed));
+            for(let i=Math.floor(M*0.3);i<=m;i++){ const t=i/M; if(t>stop) break; const gap=t>0.5 && _skH(q.seed+b*97+Math.floor(i/3)*13)<(t-0.5)*1.2, p=pt(t,off*(0.6+0.8*t));
+              if(gap){ if(run){ g.stroke(); run=false; } continue; } if(!run){ g.beginPath(); g.moveTo(p[0],p[1]); run=true; } else g.lineTo(p[0],p[1]); }
             if(run) g.stroke(); } }
         g.globalAlpha=1; }
-      for(let j=0;j<(q.fin?8:5);j++){ const sp=(_skH(q.seed+j*4.7)-0.5)*1.6, L=s*(0.4+0.6*_skH(q.seed+j*6.1))*Math.min(1,u*5), r0=s*0.3, ax=a+sp, bend=(_skH(q.seed+j*2.9)-0.5)*0.9, al=Math.min(1,(1-u)*1.6), W0=s*(0.04+0.025*_skH(j*1.7+q.seed));   // ✒️ vệt mực văng CONG thon dần: 1 hình kín
-        if(L<=1) continue; const M=12, A=[], B=[];
-        for(let m=0;m<=M;m++){ const t=m/M, ang=ax+bend*t*t, d=r0+L*t, x=q.x+Math.cos(ang)*d, y=q.y+Math.sin(ang)*d+t*t*u*s*0.25, w=W0*Math.pow(1-t,0.9)+s*0.004, nx=-Math.sin(ang)*w, ny=Math.cos(ang)*w; A.push([x+nx,y+ny]); B.push([x-nx,y-ny]); }
-        g.globalAlpha=0.9*al; g.fillStyle='#0b0b0b'; g.beginPath(); g.moveTo(A[0][0],A[0][1]); for(const p of A) g.lineTo(p[0],p[1]); for(let m=M;m>=0;m--) g.lineTo(B[m][0],B[m][1]); g.closePath(); g.fill();
-        const ang=ax+bend, d=r0+L*1.12; _kfBlob(g,q.x+Math.cos(ang)*d,q.y+Math.sin(ang)*d+u*s*0.25,s*(0.03+0.035*_skH(j*8.9+q.seed)),q.seed+j*41,ang,0.6,0.9*al); }
-      g.globalAlpha=1;
-      ctx.save(); ctx.fillStyle='#0b0b0b';   // giọt mực li ti
-      for(let j=0;j<(q.fin?18:10);j++){ const sp=(_skH(q.seed+j*9.7)-0.5)*2.2, v=s*(0.6+1.6*_skH(q.seed+j*3.9)), d=v*(1-Math.pow(1-Math.min(1,u*2.2),2)), dr=s*(0.015+0.035*_skH(j*5.3+q.seed));
-        ctx.globalAlpha=Math.min(1,(1-u)*1.4); ctx.beginPath(); ctx.arc(q.x+Math.cos(a+sp)*d,q.y+Math.sin(a+sp)*d+u*u*s*0.4,dr,0,Math.PI*2); ctx.fill(); }
-      ctx.restore(); continue; }
-    if(q.k==='combo'){ const pop=u<0.12?1.6-0.6*(u/0.12):1, al=u<0.75?1:1-(u-0.75)/0.25, sz=(q.fin?58:30+q.n*2.2)*W/480*pop;   // 🔴 đóng dấu triện
-      _kfSeal(q.x+(q.fin?0:sz*0.6),q.y,sz,(q.n%2?-0.12:0.1),String(q.n),q.fin?'連擊':'連',al); continue; }
-    if(q.k==='whiff'){ const g=_kfInkG(); for(let j=0;j<3;j++) _kfBlob(g,q.x+Math.cos(q.a)*j*8*W/480,q.y+Math.sin(q.a)*j*8*W/480,(7-j*1.5)*W/480*(0.6+u),j*31+7,q.a,0.3,0.3*(1-u)); continue; }
+      continue; }
+    if(q.k==='combo'){ _kfCombo(q.x,q.y,q.n,q.fin,u); continue; }
     if(q.k==='chi'){ const f=q.f; if(f.dead) continue; const s=f.size, al=u<0.7?1:1-(u-0.7)/0.3, g=_kfInkG();   // 🐉 khói mực xoáy bay lên quanh thân
       for(let r=0;r<2;r++) for(let i=0;i<14;i++){ const t=i/14; if(t>u*1.8) break; const ang=t*Math.PI*2.4+r*Math.PI+q.n, x=f.x+Math.cos(ang)*s*(0.95-0.35*t), y=f.y+s*0.9-t*s*2.6-u*s*0.4;
         _kfBlob(g,x,y,s*(0.16-0.07*t)*(0.8+0.4*u),q.n*5+r*19+i*7,ang,0.3,0.34*al*(1-t*0.4)); }
@@ -13271,8 +13302,8 @@ let gkPits=[], gkSlabs=[], gkFx=[];
 const MWL_TPS=60*GAME_SPEED*TIME_SCALE;
 const MWL_SW_CD=Math.round(1.9*MWL_TPS), MWL_SW_UP=Math.round(0.3*MWL_TPS), MWL_SW_GLIDE=Math.round(0.65*MWL_TPS), MWL_SW_DIVE=Math.round(0.16*MWL_TPS), MWL_SW_LAND=Math.round(0.22*MWL_TPS),
       MWL_SW_DMG=120, MWL_SW_RANGE=300, MWL_SW_KB=8;
-const MWL_SONG_FIRST=Math.round(7*MWL_TPS), MWL_SONG_CD=Math.round(15*MWL_TPS), MWL_SONG_T=Math.round(4.2*MWL_TPS), MWL_SONG_BEAT=Math.round(0.5*MWL_TPS),
-      MWL_SONG_DMG=45, MWL_SONG_HEAL=30, MWL_SONG_AT=0.6, MWL_SONG_KB=11, MWL_CAM_T=Math.round(1.5*MWL_TPS), MWL_CAM_Z=1.85, MWL_STUCK_MAX=16;
+const MWL_SONG_FIRST=Math.round(6*MWL_TPS), MWL_SONG_CD=Math.round(11*MWL_TPS), MWL_SONG_T=Math.round(4.2*MWL_TPS), MWL_SONG_BEAT=Math.round(0.5*MWL_TPS),
+      MWL_SONG_DMG=30, MWL_SONG_HEAL=10, MWL_SONG_AT=0.6, MWL_SONG_KB=11, MWL_CAM_T=Math.round(1.5*MWL_TPS), MWL_CAM_Z=1.85, MWL_STUCK_MAX=16;
 let mwlFx=[], mwlSong=null;
 const _mwH=a=>{ const s=Math.sin(a*12.9898+78.233)*43758.5453; return s-Math.floor(s); };
 function _mwlS(f){ return f._mwl||(f._mwl={ph:null,t:0,cd:Math.round(1.0*MWL_TPS),songCd:MWL_SONG_FIRST,songs:0,h:0,tgt:null,dir:1,land:0}); }
@@ -15447,7 +15478,7 @@ const CHAR_FACTS = {
 };
 // giới thiệu ngắn 2-3 dòng cho màn chờ (tiếng Anh, game full English) — viết tay dựa trên cơ chế thật, không tự động cắt câu
 const CHAR_BLURB = {
-  bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 22 + 13 for every strike that already landed, so the more hits connect, the harder it gets. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
+  bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 10, and every strike after it deals 30 more (10, 40, 70 … up to 190), so the more hits connect, the harder it gets. The combo resets when the clip loops. Every punch fires a black ink brush stream. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
   summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls. 5% of the time it reaches into The Battle Cats instead: Titan Cat (400 HP, huge, claws its way up the rim like a demon, stomps for 80 area damage with knockback) or Bahamut Cat (400 HP, huge, bursts out of the circle, rushes in for a 6-hit flurry of 22).",
   meowl: "Every 1.9s it takes off, glides over the nearest enemy and dives talons first (120, knockback), leaving owl footprints. NEW SOUL: at 7s or 60% HP, then every 15s, it perches and sings for 4.2s while down drifts like snow: every enemy stands entranced and is pulled toward it, taking 45 every half second as feathers stick to it, while Meowl heals 30 per beat. The song ends with a HOOT: the feathers burst off and throw enemies back.",
   gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 60% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Two separate moves, each on its own 3s cooldown, with a loud meow: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (300); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (200 area).",
@@ -26664,6 +26695,7 @@ class Fighter {
       // 📏 ẢNH HẸP NGANG (bề ngang < 80% chiều cao, đã cắt sát nội dung): cạnh dài bị kéo bằng 2×size nên con ảnh dọc
       //    trông bé hơn hẳn con ảnh vuông cùng size → phóng phần HÌNH thêm 10% (hitbox giữ nguyên). Chill Guy đã tăng size riêng.
       if(dw/dh < SLIM_ASP && this.type!=='chillguy' && !(fanCtx && this.slotIdx===0)){ dw*=SLIM_K; dh*=SLIM_K; }
+      if(this.type==='bruceleecat') this._kfVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 🥋 khung clip vừa vẽ → dải mực bám nắm đấm
       if(this.type==='gigachad') this._gcVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft, punch:img===GC_PUNCH};   // 🗿 khung hình THẬT vừa vẽ → máy quay / chân chạm sàn / VFX nắm đấm dùng
       // 👁️ MR. FOLK: chốt TOẠ ĐỘ THẾ GIỚI của 2 con mắt để tia laze bắn ra ĐÚNG từ mắt. Tỉ lệ (u,v) đo THẲNG
       // từ pixel ảnh avatar (lọc đúng đám pixel vàng cam của mắt trong hộp crop) chứ không ước lượng bằng mắt.
