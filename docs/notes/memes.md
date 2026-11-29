@@ -239,7 +239,7 @@
   ④ lỗ thủng Cat God nuốt CẢ Battle Cat = cảnh "tự hại" rất dễ viral nếu đúng lúc sắp thắng → lọc seed chọn cảnh này.
 
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, 26/11/2026) — khối `GK_*` / `_gk*` trong js/game.js — việc dở: docs/notes/viec-do-26-11.md
-- ✅ (anh 29/11, Ver 783) bê quật 300 · ném sàn 200 · hoá Gigachad khi còn 60% máu · bê quật và ném sàn là 2 CHIÊU RIÊNG, mỗi chiêu hồi 3s (không chung hồi). Sim: thắng Huh Cat 8/8, Gigachad 6/6, Doge 3/6 (đo Pop Cat vô hạn máu không hợp: không bao giờ tụt 60% nên không hoá).
+- ✅ (anh 29/11, Ver 784) bê quật 250 · ném sàn 150 (Ver 783 thử 300/200) · hoá Gigachad khi còn 60% máu · bê quật và ném sàn là 2 CHIÊU RIÊNG, mỗi chiêu hồi 3s (không chung hồi). Sim 250/150: thắng Huh Cat 8/8, Gigachad 8/8, Doge 5/8 (đo Pop Cat vô hạn máu không hợp: không bao giờ tụt 60% nên không hoá).
 - ⚠️ (anh 27/11) MÁU 1000 (anh: "1k máu thôi" — phiên Mac 26/11 tự nâng 2400 là SAI). Dame bê quật 400 / ném sàn 300, hồi 3s: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0/6 · Ricardo 0/6). Thử 520/400 → 8/24 (chỉ thắng Gigachad); hồi 2s không đỡ. Cần anh quyết hướng cân.
 - Ảnh mèo = ảnh anh gửi (157px) → GPT vẽ lại phông xanh. Dạng khổng lồ: GPT vẽ 5 DÁNG thân Gigachad khổng lồ (đen trắng, cùng tấm → cùng tỉ lệ), nhuộm màu lông kem,
   ĐẦU MÈO MEME GỐC ghép bằng code (mặt nạ bầu dục + cổ mờ dần + bóng dưới cằm, dáng suplex xoay đầu quanh cằm). Anh chê bản GPT vẽ cả thân + đầu ("không tự nhiên, AI").
