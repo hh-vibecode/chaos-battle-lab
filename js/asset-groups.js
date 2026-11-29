@@ -119,6 +119,11 @@ window.ASSET_GROUP={
 "assets/img/bruceleecat/KF_V_115.webp": "bruceleecat",
 "assets/img/bruceleecat/KF_V_116.webp": "bruceleecat",
 "assets/audio/kf_clip.mp3": "bruceleecat",
+"assets/avatars/meowl/avatarUrl.webp": "meowl",
+"assets/avatars/meowl/thumb.webp": "critical",
+"assets/audio/owl_newsoul.mp3": "meowl",
+"assets/audio/owl_hoot.mp3": "meowl",
+"assets/audio/owl_flap.mp3": "meowl",
 "assets/avatars/gigachadcat/avatarUrl.webp": "gigachadcat",
 "assets/avatars/gigachadcat/thumb.webp": "critical",
 "assets/img/gigachadcat/GK_STAND.webp": "gigachadcat",
@@ -1374,6 +1379,7 @@ window.ASSET_GROUP={
 "assets/vfxlib/vfx_slash3_color5.webp": "critical"
 };
 window.AVATAR_THUMB={
+"assets/avatars/meowl/avatarUrl.webp": "assets/avatars/meowl/thumb.webp",
 "assets/avatars/gigachadcat/avatarUrl.webp": "assets/avatars/gigachadcat/thumb.webp",
 "assets/avatars/battlecat/avatarUrl.webp": "assets/avatars/battlecat/thumb.webp",
 "assets/avatars/catexe/avatarUrl.webp": "assets/avatars/catexe/thumb.webp",

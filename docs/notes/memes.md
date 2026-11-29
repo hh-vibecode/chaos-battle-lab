@@ -269,3 +269,10 @@
 - VFX riêng tông VÀNG–ĐEN (bộ đồ Game of Death): sao nổ răng cưa vàng viền đen + vạch lực theo hướng đấm, số combo x2/x3… cú cuối "N HIT COMBO", vệt lao người vàng viền đen, khí vàng bốc lên lúc gồng.
 - Đo kiểu mới (Popcat, 2 bên bất tử, 25s): TB 1157 dame. Huh Cat 2/4. ⚠️ KF_VIS (phóng khung clip) = 1.2 — để 2.05 mèo to gấp 3 meme khác.
 - Ảnh duyệt: out/review/bruceleecat/.
+
+## 🦉 Meowl (Ver 787, anh 29/11)
+- Ảnh = ảnh GỐC trên mạng (mèo đầu cú trên khúc gỗ, nền cỏ), tách nền rembg BiRefNet (CPU) — KHÔNG vẽ GPT (anh dặn: ưu tiên ảnh nguyên bản, GPT chỉ hỗ trợ).
+- Tiếng: `owl_newsoul` (myinstants "meowl", New Soul tăng tốc, đoạn 0.7–4.9s) · `owl_hoot` · `owl_flap`. Khối code `MWL_*` / `_mwl*`.
+- VFX RIÊNG = LÔNG VŨ (anh bắt lỗi: tia nắng / loé sáng nhiều meme đã có; khuông nhạc là của Violin Bumblebee): lông bay, lông tơ rơi như tuyết, lông DÍNH dần lên địch lúc hát rồi bung ra, dấu chân cú chữ X.
+- Số tự đặt: cú vồ 120 / 1.9s tầm 300 · New Soul giây 7 hoặc 60% máu rồi mỗi 15s, 4.2s, 45 dame / 0.5s, hồi 30 / nhịp · ngẩn ngơ = HARD CC (`_hardCC`). Sim: 1260 dame/25s, thắng Huh Cat 8/8, Gigachad 4/8, Doge 0/8.
+- Info chọn: "Came to this strange world. Brought talons." (nháp khác: "It's a new soul. Same old claws." · "Nine lives, zero neck limits." · "Half cat, half owl, fully confused.")
