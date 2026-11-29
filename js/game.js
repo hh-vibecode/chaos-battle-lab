@@ -5621,70 +5621,127 @@ function _bxPunchFx(f,hx,hy,a,dmg){ const tier=_bxTierB(dmg);
     bxQuake.push({x:hx,y:hy,t:0,f}); koZoom=Math.max(koZoom,0.6);
     _floorShatter(hx,hy,W*0.2,{n:26,hold:330}); }
 }
-// 💀 (anh 29/11) CÚ ĐẤM ≥1000 = DEATH PUNCH: 1 KHUNG cutscene chữ DEATH → đấm trúng (loé) → KHỰNG → SÓNG CHẤN ĐỘNG lan ra, sàn nứt theo sóng,
-//    rào vỡ → giữa tâm NỔ to (vòm cel 3 tông lớn dần, vòng bụi, đá nhấc) → TRẮNG XOÁ → tan trắng: 1vs1 kết liễu thì chỉ còn 1 MẢNH SÂN nhỏ
-//    dưới chân Boxing Cat, phần sân còn lại vỡ rơi xuống vũ trụ (địch biến mất theo). Cả trận đứng hình suốt cảnh; dame gây lúc trắng xoá.
-const BXD_DMG=1000, BXD={cut:800, aim:1350, imp:1450, stop:2450, boom:3350, white:4150, kill:4300, fade:5100, end:5500};   // aim→imp→toon theo video mẫu anh gửi (Pinterest, giây 4–5)
-let bxDeath=null;
-function _bxDeathStart(f,u,dmg,a,hx,hy){
-  const others=fighters.filter(o=>!o.dead && o!==f && o!==u);
-  bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},keep:{x:f.x,y:f.y+f.size*0.55,r:f.size*1.45},island:dmg>=(u.hp||0) && !others.length && !duoCtx && !ffa3Ctx && !fanCtx && !bossCtx};
+// 💀 (anh 29/11) CÚ ĐẤM ≥1000 = DEATH PUNCH — cả trận đứng hình ~4.5s:
+//   ① 1 KHUNG chữ DEATH · ② 2s cú đấm GIỐNG MẪU anh gửi (Pinterest 409053578669939911, giây 4–5): cảnh tối + TÂM NGẮM nét cọ ở nắm đấm (giữ 2 khung/hình)
+//      → khung ĐEN chỉ còn nét trắng nắm đấm → tranh 4 MÀU (chụp nguyên cảnh ép tông) mục tiêu phình méo, lệch màu hồng/xanh, SÉT uốn lượn → khung TRẮNG vệt quệt đen
+//   ③ NỔ theo NHỊP mẫu Anime Lab (docs/mau-phim/film-vfxboom.js): LẶNG → CHỚP → SÓNG ÂM đi trước (r = K·t^0.4) → SÀN BẬT từng ô ngay sau mép sóng, từ tâm ra hết sân
+//      → NỔ TO = tấm MÔ PHỎNG BLENDER (cầu lửa → nấm khói, BX_BOOM_SIM ← assets/img/cine/VFX_BOOM_SIM_FIRE) + loá trắng
+//   ④ tan trắng: 1vs1 kết liễu → cả sân vỡ rơi xuống vũ trụ, chỉ còn 1 MẢNH SÂN dưới chân Boxing Cat (nấm khói vẫn bốc). Dame gây lúc trắng xoá.
+const BXD_DMG=1000, BXD={cut:800, aim:1350, blk:1450, toon:2350, smear:2550, boom:2750, big:3083, white:3950, kill:4100, fade:4900, end:6800};
+const BXD_SIM={frames:50, cols:6, cw:768, ch:549, fps:15};
+let bxDeath=null, BXD_SIMIMG=null, _bxdSimC=null;
+// 🏝️ sau DEATH PUNCH (1vs1 kết liễu): TOÀN BỘ sàn đấu (mặt sàn, móng đá, pha lê, rào, tiêu đề) biến mất — chỉ còn NỀN (canvas) + 1 MẢNH SÂN lơ lửng + Boxing Cat. Sân và nền là 2 vật thể riêng.
+let bxIsle=null;
+function _bxIsleDraw(){ const I=bxIsle, u=W/480, AT=_AT(); if(!_floorCache || _floorCache.th!==ARENA_THEME) _floorCache=_floorBuild(); const F=_floorCache;
+  const top=I.P.map(([a,b])=>[I.x+a,I.y+b]); let x0=1e9,x1=-1e9,yb=-1e9; for(const p of top){ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); yb=Math.max(yb,p[1]); }
+  ctx.save(); const tip=[I.x+(_bxH(I.sd)-0.5)*I.r*0.3, I.y+I.r*1.5];   // 🪨 khối đá nhọn bên dưới (low-poly, mặt trái sáng, phải tối)
+  const lo=top.filter(p=>p[1]>=I.y-I.r*0.05).sort((a,b)=>a[0]-b[0]);
+  for(let i=0;i<lo.length-1;i++){ const t=i/(lo.length-1), mid=[(lo[i][0]+lo[i+1][0])/2+(tip[0]-(lo[i][0]+lo[i+1][0])/2)*0.45, (lo[i][1]+lo[i+1][1])/2+(tip[1]-(lo[i][1]+lo[i+1][1])/2)*0.5+(_bxH(I.sd+i)-0.5)*u*6];
+    for(const [A,B,C,k] of [[lo[i],lo[i+1],mid,0],[mid,lo[i+1],tip,0.35]]){ const b=0.75-0.5*t-k; ctx.fillStyle=b>0.45?AT.rockL:AT.rockD; ctx.globalAlpha=1; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...C); ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(10,6,20,0.35)'; ctx.lineWidth=u*0.8; ctx.stroke(); } }
+  ctx.fillStyle=AT.ledge; ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]+u*3):ctx.moveTo(p[0],p[1]+u*3)); ctx.closePath(); ctx.fill();   // gờ dày của mảnh sân
+  ctx.save(); ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.clip(); ctx.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB); ctx.restore();   // mặt trên = đúng hoạ tiết sàn
+  ctx.strokeStyle='rgba(20,12,30,0.8)'; ctx.lineWidth=u*1.4; ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke(); ctx.restore(); }
+function _bxdSimLoad(){ if(!BXD_SIMIMG){ BXD_SIMIMG=new Image(); BXD_SIMIMG._noMask=true; BXD_SIMIMG.src='assets/img/boxingcat/BX_BOOM_SIM.webp'; } }   // chỉ tải khi có Boxing Cat trong trận
+function _bxDeathStart(f,u,dmg,a,hx,hy){ _bxdSimLoad();
+  const others=fighters.filter(o=>!o.dead && o!==f && o!==u), Rf=Math.max(Math.hypot(hx,hy),Math.hypot(W-hx,hy),Math.hypot(hx,H-hy),Math.hypot(W-hx,H-hy));
+  bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},K:Rf/Math.pow(0.85,0.4),keep:{x:f.x,y:f.y+f.size*0.55,r:f.size*1.45},
+    island:dmg>=(u.hp||0) && !others.length && !duoCtx && !ffa3Ctx && !fanCtx && !bossCtx};
   battleFreezeTimer=Math.max(battleFreezeTimer,2); playSample('se_impact_stop',1.0); }
-function _bxDeathTick(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, E=D.ev, f=D.f, u=D.u;
+function _bxDeathTick(){ if(bxIsle && bxIsle.f && !bxIsle.f.dead){ const f=bxIsle.f; f.x=bxIsle.fx; f.y=bxIsle.fy; f.vx=0; f.vy=0; }   // 🏝️ đứng yên trên mảnh sân
+  const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, E=D.ev, f=D.f, u=D.u;
   if(ms<BXD.fade) battleFreezeTimer=Math.max(battleFreezeTimer,2);
-  if(!E.aim && ms>=BXD.cut){ E.aim=true; playSample('se_charge',0.8); }   // 🎯 ngắm: cảnh tối, tâm ngắm co dần ở nắm đấm
-  if(!E.hit && ms>=BXD.aim){ E.hit=true; playSample('cine_strongpunch',1.0); playSample('se_super_hit',1.0); addShake(14,10); f.actionState='attack'; f.actionTimer=80; }
-  if(!E.zap && ms>=BXD.imp){ E.zap=true; playSample('zap',0.5,0.5); }
-  if(!E.wave && ms>=BXD.stop){ E.wave=true; playSample('se_shockwave',1.0); playSample('se_quake',0.9); bxQuake.push({x:D.x,y:D.y,t:0,f}); _floorShatter(D.x,D.y,W*0.16,D.island?{n:20,hold:1e6,keep:D.keep}:{n:20,hold:330}); addShake(20,50); }
-  if(!E.boom && ms>=BXD.boom){ E.boom=true; playSample('se_big_explode',1.0); addShake(30,60); }
-  if(!E.kill && ms>=BXD.kill){ E.kill=true;
-    if(D.island && !u.dead){ _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:D.keep}); f.vx=0; f.vy=0; _susEject(u,f); }
-    else if(!u.dead){ u.takeDamage(D.dmg,f); u.vx=Math.cos(D.a)*20; u.vy=Math.sin(D.a)*20; } }
+  const at=(k,t,fn)=>{ if(!E[k] && ms>=t){ E[k]=true; fn(); } };
+  at('aim',BXD.cut,()=>playSample('se_charge',0.8,(BXD.blk-BXD.cut)/1000));
+  at('blk',BXD.blk,()=>{ playSample('cine_strongpunch',1.0); playSample('ed_hit5',0.7,0.35); addShake(14,10); f.actionState='attack'; f.actionTimer=90; });
+  at('zap',BXD.blk+60,()=>playSample('zap',0.5,0.6));
+  at('smear',BXD.toon,()=>playSample('se_super_hit',1.0));
+  at('boom',BXD.boom,()=>{ playSample('ep3_explode',1.0,0.7); bxQuake.push({x:D.x,y:D.y,t:0,f}); addShake(18,30); });
+  at('rock',BXD.boom+120,()=>{ playSample('se_rock_break',0.75,0.6); playSample('se_tremor',0.6,1.4); });
+  at('big',BXD.big,()=>{ playSample('l2p_explode',1.0,2.6); playSample('kn_boom_low',0.8,2.0); addShake(26,60); });
+  at('kill',BXD.kill,()=>{
+    if(D.island && !u.dead){ _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:D.keep}); f.vx=0; f.vy=0; _susEject(u,f);
+      const K=D.keep, sd=(tick*7)%997, P=[]; for(let i=0;i<12;i++){ const an=i/12*6.283, rr=K.r*(0.9+0.3*_bxH(sd+i)); P.push([Math.cos(an)*rr*1.1,Math.sin(an)*rr*0.5]); }
+      bxIsle={x:K.x,y:K.y,r:K.r,P,sd,f,fx:f.x,fy:f.y}; }
+    else if(!u.dead){ u.takeDamage(D.dmg,f); u.vx=Math.cos(D.a)*20; u.vy=Math.sin(D.a)*20; } });
   if(ms>=BXD.end) bxDeath=null; }
 const _bxdE=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 let _bxdSc=null;
-function _bxdSil(o,col,sc,dx,dy){ const S=o && o._lastSprite; if(!S || !S.img) return; sc=sc||1; const w=S.dw*sc, h=S.dh*sc, k=_ARENA_SS, cw=Math.ceil(w*k)+2, ch=Math.ceil(h*k)+2;   // bóng 1 màu của meme (khung vừa vẽ)
+// bóng 1 màu của meme (khung vừa vẽ) — sc: phóng, sx/sy: méo (phình), dx/dy: lệch; 1 canvas dùng lại
+function _bxdSil(o,col,sc,dx,dy,sx,sy){ const S=o && o._lastSprite; if(!S || !S.img) return; sc=sc||1; const w=S.dw*sc*(sx||1), h=S.dh*sc*(sy||1), k=_ARENA_SS, cw=Math.ceil(w*k)+2, ch=Math.ceil(h*k)+2;
   const c=_bxdSc||(_bxdSc=document.createElement('canvas')); if(c.width<cw||c.height<ch){ c.width=Math.max(c.width,cw); c.height=Math.max(c.height,ch); }
   const g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.clearRect(0,0,cw,ch);
   if(S.fl||S.flip){ g.translate(w*k,0); g.scale(-1,1); } try{ g.drawImage(S.img,S.sx,S.sy,S.sw,S.sh,0,0,w*k,h*k); }catch(_){ return; }
   g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-in'; g.fillStyle=col; g.fillRect(0,0,cw,ch); g.globalCompositeOperation='source-over';
   ctx.drawImage(c,0,0,cw,ch,o.x-w/2+(dx||0),o.y-h/2+(dy||0),cw/k,ch/k); }
-function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, u=W/480, x=D.x, y=D.y, Rm=Math.hypot(W,H);
-  const f=D.f, e=D.u, live=fighters.filter(o=>!o.dead);
-  if(ms>=BXD.cut && ms<BXD.aim){ const k=(ms-BXD.cut)/(BXD.aim-BXD.cut);   // 🎯 (mẫu giây 4) cảnh tối sầm, Boxing Cat thành bóng TRẮNG, TÂM NGẮM co dần ở nắm đấm
-    ctx.save(); ctx.fillStyle='rgba(0,0,0,0.72)'; ctx.fillRect(-W*2,-H*2,W*5,H*5); _bxdSil(f,'#fff'); ctx.strokeStyle='#fff'; ctx.lineCap='round';
-    const r=u*(70-50*_bxdE(k)), L=u*(60+260*_bxdE(k*1.4)); ctx.lineWidth=u*3; ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.stroke();
-    ctx.lineWidth=u*1.6; ctx.beginPath(); ctx.arc(x,y,r*1.9,-0.9,0.9); ctx.stroke(); ctx.beginPath(); ctx.arc(x,y,r*1.9,2.2,4.1); ctx.stroke();
-    ctx.lineWidth=u*1.4; ctx.beginPath(); ctx.moveTo(x-L,y); ctx.lineTo(x+L,y); ctx.moveTo(x,y-L*1.3); ctx.lineTo(x,y+L*1.3); ctx.stroke();
-    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,u*(5+3*Math.sin(ms*0.05)),0,6.283); ctx.fill(); ctx.restore(); }
-  else if(ms>=BXD.aim && ms<BXD.imp){ ctx.save(); ctx.fillStyle='#000'; ctx.fillRect(-W*2,-H*2,W*5,H*5); _bxdSil(f,'#fff'); ctx.restore(); }   // ⬛ khung đen: chỉ còn bóng trắng cú đấm
-  else if(ms>=BXD.imp && ms<BXD.stop){ const k=(ms-BXD.imp)/(BXD.stop-BXD.imp), fr=Math.floor(ms/50);   // 🟧 (mẫu giây 4.5–5) tranh 3 MÀU: nền cam, người bóng đen lệch màu, mục tiêu sáng trắng, SÉT trắng giật
-    ctx.save(); ctx.fillStyle='#f27a10'; ctx.fillRect(-W*2,-H*2,W*5,H*5); ctx.fillStyle='#e0600a'; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='rgba(60,20,0,0.55)'; ctx.lineWidth=u*2; ctx.beginPath(); for(let gx=0;gx<=W;gx+=u*48){ ctx.moveTo(gx,0); ctx.lineTo(gx,H); } for(let gy=0;gy<=H;gy+=u*48){ ctx.moveTo(0,gy); ctx.lineTo(W,gy); } ctx.stroke();
-    ctx.fillStyle='rgba(255,170,40,0.9)'; ctx.beginPath(); ctx.ellipse(x,y,u*170,u*120,D.a,0,6.283); ctx.fill();   // vầng sáng vàng quanh điểm đấm
-    const sh=u*(3+2*Math.sin(ms*0.07));
-    for(const o of live){ if(o===e){ _bxdSil(o,'#ffcc00',1.12); _bxdSil(o,'#fffdf6',1.0); continue; } _bxdSil(o,'#ff2fd0',1,sh,0); _bxdSil(o,'#21e6ff',1,-sh,0); _bxdSil(o,'#000'); }
-    ctx.fillStyle='#7ff9ff'; ctx.beginPath(); for(let i=0;i<16;i++){ const an=i/16*6.283+D.a, rr=u*(i%2?8:26+10*_bxH(fr+i)); i?ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr):ctx.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } ctx.closePath(); ctx.fill();   // sao va chạm xanh
-    ctx.lineJoin='round'; ctx.lineCap='round';
-    for(let b=0;b<6;b++){ const sd=Math.floor(fr/2)*17+b*31; if(_bxH(sd)<0.25) continue; let px=-W*0.2+_bxH(sd+1)*W*1.4, py=-H*0.2, pts=[[px,py]];   // ⚡ sét trắng (đổi hình mỗi 2 khung)
-      while(py<H*1.2){ py+=u*(30+40*_bxH(sd+pts.length)); px+=(_bxH(sd+pts.length*3)-0.5)*u*90; pts.push([px,py]); }
-      for(const [lw,c] of [[u*9,'#000'],[u*5,'#fff']]){ ctx.lineWidth=lw; ctx.strokeStyle=c; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); } }
+// 🎨 chụp NGUYÊN cảnh → tranh 4 tông như mẫu (đen · cam đậm · cam vàng · trắng tím), mảng xanh → hồng / xanh neon (tính 1 lần / cú)
+function _bxdPoster(){ const cv=ctx.canvas, c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const g=c.getContext('2d'); g.drawImage(cv,0,0);
+  let id; try{ id=g.getImageData(0,0,c.width,c.height); }catch(e){ return null; } const d=id.data;
+  for(let i=0;i<d.length;i+=4){ const r=d[i], gg=d[i+1], b=d[i+2], L=(0.3*r+0.59*gg+0.11*b)/255, blue=b>r+25 && b>=gg-15; let c3;
+    if(L<0.26) c3=[16,6,2]; else if(L<0.5) c3=[196,82,12]; else if(L<0.72) c3=blue?[226,108,20]:[245,160,26]; else c3=[246,236,255];   // xanh (biển / trời) cũng về tông cam — hồng / xanh chỉ ở mép lệch màu + vệt loá
+    d[i]=c3[0]; d[i+1]=c3[1]; d[i+2]=c3[2]; d[i+3]=255; }
+  g.putImageData(id,0,0); return c; }
+// nét CỌ: vạch thon 2 đầu · cung thon 2 đầu
+function _bxdBrush(x0,y0,x1,y1,w){ const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, nx=-dy/L*w/2, ny=dx/L*w/2, mx=(x0+x1)/2, my=(y0+y1)/2; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo(mx+nx*2,my+ny*2,x1,y1); ctx.quadraticCurveTo(mx-nx*2,my-ny*2,x0,y0); ctx.fill(); }
+function _bxdArc(cx,cy,r,a0,a1,w){ const N=24, P=[], Q=[]; for(let i=0;i<=N;i++){ const t=i/N, a=a0+(a1-a0)*t, hw=w/2*Math.sin(Math.PI*t)*(0.75+0.25*Math.sin(t*9)); P.push([cx+Math.cos(a)*(r+hw),cy+Math.sin(a)*(r+hw)]); Q.push([cx+Math.cos(a)*(r-hw),cy+Math.sin(a)*(r-hw)]); }
+  ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=N;i>=0;i--) ctx.lineTo(Q[i][0],Q[i][1]); ctx.closePath(); ctx.fill(); }
+// ⚡ sét UỐN LƯỢN có nhánh (đường cong mượt qua các điểm)
+function _bxdBolt(pts,lw,col,edge){ const path=()=>{ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length-1;i++){ const m=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2]; ctx.quadraticCurveTo(pts[i][0],pts[i][1],m[0],m[1]); } const l=pts[pts.length-1]; ctx.lineTo(l[0],l[1]); };
+  if(edge){ ctx.strokeStyle=edge; ctx.lineWidth=lw*1.7; path(); ctx.stroke(); } ctx.strokeStyle=col; ctx.lineWidth=lw; path(); ctx.stroke(); }
+function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, u=W/480, x=D.x, y=D.y, Rm=Math.hypot(W,H), f=D.f, e=D.u, live=fighters.filter(o=>!o.dead), a=D.a;
+  if(ms>=BXD.cut && D.snap===undefined) D.snap=_bxdPoster();   // chụp cảnh ĐÚNG khung đầu (trước khi tối sầm)
+  const stp=Math.floor(ms/83);   // "vẽ trên 2" (12 hình/giây)
+  if(ms>=BXD.cut && ms<BXD.blk){ const k=(ms-BXD.cut)/(BXD.blk-BXD.cut), s=stp-Math.floor(BXD.cut/83);   // 🎯 cảnh tối, bóng trắng, TÂM NGẮM nét cọ
+    ctx.save(); ctx.fillStyle='rgba(0,0,0,0.72)'; ctx.fillRect(-W*2,-H*2,W*5,H*5); ctx.fillStyle='#fff';
+    if(s<1){ const r=u*26; ctx.beginPath(); for(let i=0;i<8;i++){ const an=i/8*6.283+0.4, rr=i%2?r*0.18:r; i?ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr):ctx.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } ctx.closePath(); ctx.fill(); }   // ✦ sao 4 cánh khung đầu
+    else { _bxdSil(f,'#fff'); const R=[0,58,34,46,26,38,30,22][Math.min(7,s)]*u, jx=(_bxH(s+3)-0.5)*u*6, jy=(_bxH(s+4)-0.5)*u*6, cx=x+jx, cy=y+jy;
+      _bxdArc(cx,cy,R,0,6.283,u*7); _bxdArc(cx,cy,R*2.1,-1.1+_bxH(s)*0.6,0.9+_bxH(s+1)*0.5,u*5); _bxdArc(cx,cy,R*2.1,2.0+_bxH(s+2)*0.5,3.9,u*4);
+      const Lh=u*(150+60*_bxH(s+5)), Lv=u*(200+80*_bxH(s+6)); _bxdBrush(cx-Lh,cy,cx+Lh,cy,u*5); _bxdBrush(cx,cy-Lv,cx,cy+Lv,u*5);
+      ctx.beginPath(); ctx.arc(cx,cy,R*0.38,0,6.283); ctx.fill(); }
+    ctx.restore(); return; }
+  if(ms>=BXD.blk && ms<BXD.blk+100){ ctx.save(); ctx.fillStyle='#000'; ctx.fillRect(-W*2,-H*2,W*5,H*5);   // ⬛ khung ĐEN: chỉ nét trắng nắm đấm + vạch ngắm
+    ctx.save(); ctx.beginPath(); ctx.arc(x-Math.cos(a)*u*18,y-Math.sin(a)*u*18,u*46,0,6.283); ctx.clip(); _bxdSil(f,'#fff'); ctx.restore();
+    ctx.fillStyle='#fff'; _bxdArc(x,y,u*22,0,6.283,u*6); _bxdBrush(x-u*110,y,x+u*110,y,u*3); _bxdBrush(x,y-u*150,x,y+u*150,u*3); ctx.restore(); return; }
+  if(ms>=BXD.blk+100 && ms<BXD.toon){ const s=Math.floor(stp/2), sh=u*(3+2*(stp%2));   // 🟧 tranh 4 MÀU như mẫu
+    ctx.save(); if(D.snap){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(D.snap,0,0); ctx.restore(); } else { ctx.fillStyle='#c4520c'; ctx.fillRect(-W*2,-H*2,W*5,H*5); }
+    for(let i=0;i<4;i++){ const px=x+(_bxH(i+60)-0.3)*u*200, py=y+u*(60+50*_bxH(i+61)), rr=u*(40+40*_bxH(i+62));   // vệt loá hồng / vàng / xanh trên sàn
+      for(const [kk,c] of [[1,'#ff2fd0'],[0.7,'#f5c21a'],[0.42,'#28e6ff']]){ ctx.fillStyle=c; ctx.beginPath(); ctx.ellipse(px,py,rr*kk,rr*kk*0.35,0,0,6.283); ctx.fill(); } }
+    for(const o of live){ if(o===e) continue; _bxdSil(o,'#ff2fd0',1,sh,0); _bxdSil(o,'#28e6ff',1,-sh,0); _bxdSil(o,'#000'); }
+    const sq=stp%2?[0.9,1.12]:[1.1,0.92];   // mục tiêu PHÌNH MÉO giật theo khung
+    _bxdSil(e,'#ff2fd0',1.06,sh*1.6,0,sq[0],sq[1]); _bxdSil(e,'#28e6ff',1.06,-sh*1.6,0,sq[0],sq[1]); _bxdSil(e,'#000',1.13,0,0,sq[0],sq[1]); _bxdSil(e,'#f5a01a',1.07,0,0,sq[0],sq[1]); _bxdSil(e,'#f6ecff',0.98,0,0,sq[0],sq[1]);
+    ctx.fillStyle='#000'; ctx.beginPath(); for(let i=0;i<14;i++){ const an=a+(i/14-0.5)*2.6, L=(e.size||40)*(0.45+0.5*_bxH(i+s*7)), dA=0.05+0.05*_bxH(i+90); ctx.moveTo(x+Math.cos(an)*u*8,y+Math.sin(an)*u*8); ctx.lineTo(x+Math.cos(an-dA)*L,y+Math.sin(an-dA)*L); ctx.lineTo(x+Math.cos(an+dA)*L,y+Math.sin(an+dA)*L); ctx.closePath(); } ctx.fill();   // tia nứt đen toả trên thân mục tiêu
+    ctx.fillStyle='#28e6ff'; ctx.beginPath(); for(let i=0;i<16;i++){ const an=i/16*6.283+a, rr=u*(i%2?7:22+8*_bxH(stp+i)); i?ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr):ctx.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } ctx.closePath(); ctx.fill();
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    for(let b=0;b<3;b++){ const sd=s*29+b*53; const vert=_bxH(sd+1)<0.6, pts=[]; let px=vert?(_bxH(sd+2)*1.4-0.2)*W:-W*0.2, py=vert?-H*0.2:(_bxH(sd+2))*H;
+      for(let i=0;i<14;i++){ pts.push([px,py]); if(vert){ py+=H*0.11; px+=Math.sin(i*1.3+sd)*u*40+(_bxH(sd+i*3)-0.5)*u*50; } else { px+=W*0.13; py+=Math.sin(i*1.2+sd)*u*40+(_bxH(sd+i*3)-0.5)*u*50; } }
+      const col=(b===2 && s%2)?'#28e6ff':'#fff'; _bxdBolt(pts,u*(6.5+2.5*_bxH(sd+9)),col,'rgba(40,10,0,0.75)');
+      const j=3+Math.floor(_bxH(sd+11)*6), br=[pts[j]]; for(let i=1;i<5;i++) br.push([pts[j][0]+i*u*22*(_bxH(sd+12)<0.5?-1:1),pts[j][1]+i*u*16+(_bxH(sd+i)-0.5)*u*20]); _bxdBolt(br,u*3.5,col,'rgba(40,10,0,0.6)'); }
+    ctx.restore(); return; }
+  if(ms>=BXD.toon && ms<BXD.smear){ ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(-W*2,-H*2,W*5,H*5);   // ⬜ khung TRẮNG + vệt quệt đen (nhoè cú đấm)
+    for(let i=5;i>=0;i--){ ctx.globalAlpha=i?0.25:1; _bxdSil(f,'#000',1,-Math.cos(a)*u*14*i,-Math.sin(a)*u*14*i); } ctx.globalAlpha=1; ctx.fillStyle='#000';
+    for(let i=0;i<9;i++){ const off=(_bxH(i+70)-0.5)*u*260, L=u*(60+120*_bxH(i+71)), cx=x-Math.cos(a)*u*(40+90*_bxH(i+72))-Math.sin(a)*off, cy=y-Math.sin(a)*u*(40+90*_bxH(i+72))+Math.cos(a)*off;
+      _bxdBrush(cx-Math.cos(a)*L/2,cy-Math.sin(a)*L/2,cx+Math.cos(a)*L/2,cy+Math.sin(a)*L/2,u*(2+5*_bxH(i+73))); }
+    ctx.restore(); return; }
+  if(ms>=BXD.smear && ms<BXD.boom){ const k=(ms-BXD.smear)/(BXD.boom-BXD.smear); ctx.save(); ctx.fillStyle=`rgba(0,0,0,${0.35*k})`; ctx.fillRect(-W*2,-H*2,W*5,H*5);   // 🤫 LẶNG: tối dần, lõi sáng nhỏ ở tâm
+    ctx.fillStyle='#fffbe8'; ctx.beginPath(); ctx.arc(x,y,u*(4+10*k),0,6.283); ctx.fill(); ctx.restore(); }
+  if(ms>=BXD.boom && ms<BXD.fade && !bxIsle){ const t=(ms-BXD.boom)/1000, R=D.K*Math.pow(Math.max(t,0.001),0.4);   // 🌊 SÓNG ÂM r = K·t^0.4 + SÀN BẬT từng ô ngay sau mép sóng
+    if(!_floorCache) _floorCache=_floorBuild(); const F=_floorCache, sxK=F.c.width/(W+F.ML*2), syK=F.c.height/(H+F.MT+F.MB), TS=W/8;
+    ctx.save();
+    for(let gy=0;gy<H;gy+=TS) for(let gx=0;gx<W;gx+=TS){ const cx=gx+TS/2, cy=gy+TS/2, d=Math.hypot(cx-x,cy-y), ta=Math.pow(d/D.K,2.5)+0.04, tt=t-ta; if(tt<0) continue;
+      const k=Math.min(1,tt/0.55), hz=_bxH(gx*0.13+gy*0.71), lift=Math.max(0,Math.sin(Math.PI*k))*u*(18+30*hz)*(1-d/Rm*0.6), rot=(hz-0.5)*0.5*Math.sin(Math.PI*k), drift=k*u*10*(1-d/Rm);
+      const dx=(cx-x)/(d||1)*drift, dy=(cy-y)/(d||1)*drift;
+      ctx.fillStyle='rgba(8,5,16,0.85)'; ctx.fillRect(gx,gy,TS,TS);   // khe tối chỗ ô vừa bật
+      ctx.save(); ctx.translate(cx+dx,cy+dy-lift); ctx.rotate(rot); const sc=1+lift/(u*400);
+      ctx.fillStyle='#2a2238'; ctx.fillRect(-TS/2*sc,-TS/2*sc+u*4,TS*sc,TS*sc);   // bề dày ô
+      ctx.drawImage(F.c,(gx+F.ML)*sxK,(gy+F.MT)*syK,TS*sxK,TS*syK,-TS/2*sc,-TS/2*sc,TS*sc,TS*sc);
+      ctx.strokeStyle='rgba(20,12,30,0.9)'; ctx.lineWidth=u*1.4; ctx.strokeRect(-TS/2*sc,-TS/2*sc,TS*sc,TS*sc); ctx.restore(); }
+    if(t<0.9){ ctx.globalAlpha=1-t/0.9; ctx.strokeStyle='#fffdf0'; ctx.lineWidth=u*(10-6*t); ctx.beginPath(); ctx.ellipse(x,y,R,R*0.9,0,0,6.283); ctx.stroke();   // mép sóng âm
+      ctx.strokeStyle='rgba(200,220,255,0.5)'; ctx.lineWidth=u*22*(1-t); ctx.beginPath(); ctx.ellipse(x,y,R*0.93,R*0.84,0,0,6.283); ctx.stroke(); ctx.globalAlpha=1; }
     ctx.restore(); }
-  if(ms>=BXD.stop && ms<BXD.kill){ const R=_bxdE((ms-BXD.stop)/900)*Rm; ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); ctx.lineCap='round'; ctx.lineJoin='round';   // chỉ trong mặt sân
-      // 🕸️ sàn NỨT theo sóng chấn động
-    for(let i=0;i<20;i++){ const an=i/20*6.283+(_bxH(i+50)-0.5)*0.3, L=Rm*(0.5+0.5*_bxH(i+51)), n=9; ctx.beginPath(); ctx.moveTo(x,y);
-      for(let j=1;j<=n;j++){ const d=L*j/n; if(d>R) break; const aj=an+(_bxH(i*13+j)-0.5)*0.35; ctx.lineTo(x+Math.cos(aj)*d,y+Math.sin(aj)*d); }
-      ctx.strokeStyle='rgba(12,8,20,0.85)'; ctx.lineWidth=u*(3.2-1.4*_bxH(i+52)); ctx.stroke(); ctx.strokeStyle='rgba(255,230,200,0.35)'; ctx.lineWidth=u*0.9; ctx.stroke(); }
-    ctx.restore(); }
-  if(ms>=BXD.boom && ms<BXD.fade){ const t=ms-BXD.boom, fr=Math.floor(t/83), k=_bxdE(t/(BXD.white-BXD.boom+250)), rr=Rm*(0.05+1.05*k);   // 💥 vòm nổ CEL 3 tông lớn dần từ tâm (nét giật "vẽ trên 2")
-    ctx.save(); const dr=Rm*(0.12+1.6*_bxdE(t/700)); ctx.globalAlpha=0.65*Math.max(0,1-t/1100); ctx.fillStyle='#c9c0b6'; ctx.beginPath();   // vòng bụi dẹt toé trên sàn
-    for(let i=0;i<=36;i++){ const an=i/36*6.283, w=dr*(0.85+0.3*_bxH(i*7+fr%3)); i?ctx.lineTo(x+Math.cos(an)*w,y+Math.sin(an)*w*0.45):ctx.moveTo(x+Math.cos(an)*w,y+Math.sin(an)*w*0.45); } ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
-    for(let i=0;i<18;i++){ const an=_bxH(i+200)*6.283, kk=Math.min(1,t/900), d=Rm*(0.1+0.7*kk)*(0.6+0.5*_bxH(i+201)), lift=Math.sin(Math.PI*Math.min(1,kk*1.3))*u*60*(0.4+_bxH(i+202)), sz=u*(5+9*_bxH(i+203));   // đá bị nhấc văng
-      ctx.fillStyle=i%2?'#5b5470':'#3d3850'; ctx.beginPath(); for(let j=0;j<5;j++){ const aa=j/5*6.283+kk*4*(_bxH(i)-0.5), q=sz*(0.7+0.5*_bxH(i*5+j)); const px=x+Math.cos(an)*d+Math.cos(aa)*q, py=y+Math.sin(an)*d*0.6-lift+Math.sin(aa)*q; j?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.closePath(); ctx.fill(); }
-    ctx.globalAlpha=ms<BXD.kill?1:Math.max(0,1-(ms-BXD.kill)/500);
-    for(const [L,c] of [[0,'#ff6a00'],[1,'#ffb21a'],[2,'#ffe98a'],[3,'#fffef2']]){ const r=rr*[1,0.84,0.64,0.4][L]; ctx.fillStyle=c; ctx.beginPath();
-      for(let i=0;i<=26;i++){ const an=i/26*6.283, w=r*(1+0.07*(_bxH(fr*31+i+L*5)-0.5)); i?ctx.lineTo(x+Math.cos(an)*w,y+Math.sin(an)*w*0.92):ctx.moveTo(x+Math.cos(an)*w,y+Math.sin(an)*w*0.92); } ctx.closePath(); ctx.fill(); }
-    ctx.restore(); } }
+  if(ms>=BXD.big && BXD_SIMIMG && BXD_SIMIMG.complete && BXD_SIMIMG.naturalWidth){ const M=BXD_SIM, fi=Math.min(M.frames-1,Math.floor((ms-BXD.big)/1000*M.fps)), al=ms<BXD.end-600?1:Math.max(0,(BXD.end-ms)/600);   // 💥 NỔ TO: tấm mô phỏng Blender (đứng ở tâm nổ, đáy = mặt sàn)
+    const c=_bxdSimC||(_bxdSimC=document.createElement('canvas')); if(c.width!==M.cw){ c.width=M.cw; c.height=M.ch; } const g=c.getContext('2d'); g.globalCompositeOperation='source-over'; g.clearRect(0,0,M.cw,M.ch);
+    g.drawImage(BXD_SIMIMG,(fi%M.cols)*M.cw,Math.floor(fi/M.cols)*M.ch,M.cw,M.ch,0,0,M.cw,M.ch);
+    if(bxIsle){ g.globalCompositeOperation='destination-out'; const gr=g.createLinearGradient(0,M.ch*0.62,0,M.ch); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); g.fillStyle=gr; g.fillRect(0,0,M.cw,M.ch); g.globalCompositeOperation='source-over'; }   // sân đã mất → đáy khói tan dần (không còn mặt đất)
+    const sw=W*1.1, sh=sw*M.ch/M.cw; ctx.save(); ctx.globalAlpha=al; ctx.drawImage(c,x-sw/2,y-sh*0.97,sw,sh); ctx.restore(); } }
 const BXD_IMG=BX_FR[24];   // khung gif tung đấm thẳng về máy (ảnh gốc)
 function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, vw=_viewW||W, vh=_viewH||H;
   ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0);
@@ -5696,11 +5753,13 @@ function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.
     const fs=Math.round(vw*0.29*z); ctx.save(); ctx.translate(vw/2,vh*0.2); ctx.rotate(-0.07); ctx.font=`900 ${fs}px Impact,"Arial Black",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
     ctx.lineWidth=fs*0.17; ctx.strokeStyle='#000'; ctx.strokeText('DEATH',0,0); ctx.fillStyle='#fff'; ctx.fillText('DEATH',0,0); ctx.restore();
     ctx.lineWidth=vw*0.035; ctx.strokeStyle='#000'; ctx.strokeRect(0,0,vw,vh); }
-  let wk=0; if(ms>=BXD.white-300 && ms<BXD.kill+150) wk=Math.min(1,(ms-(BXD.white-300))/300); else if(ms>=BXD.kill+150 && ms<BXD.fade) wk=1-(ms-BXD.kill-150)/(BXD.fade-BXD.kill-150);
-  if(wk>0){ ctx.globalAlpha=wk; ctx.fillStyle='#fffdf2'; ctx.fillRect(0,0,vw,vh); }   // ⚪ trắng xoá
+  let wk=0; if(ms>=BXD.boom && ms<BXD.boom+160) wk=1-(ms-BXD.boom)/160;   // ⚡ chớp nổ
+  if(ms>=BXD.white-350 && ms<BXD.kill+150) wk=Math.max(wk,Math.min(1,(ms-(BXD.white-350))/350)); else if(ms>=BXD.kill+150 && ms<BXD.fade) wk=Math.max(wk,1-(ms-BXD.kill-150)/(BXD.fade-BXD.kill-150));   // ⚪ loá trắng xoá
+  if(wk>0){ ctx.globalAlpha=wk; ctx.fillStyle='#fffdf2'; ctx.fillRect(0,0,vw,vh); }
   ctx.restore(); }
 function _bxTick(f){   // gọi trong doAbility
   const B=f._bx||(f._bx={st:'wait',t:BX_START,inc:BX_INC0,dmg:BX_BASE,w:0});
+  _bxdSimLoad();   // 💥 tải sẵn tấm nổ Blender cho DEATH PUNCH
   _bxMusic(f);
   if(B.st==='wait'||B.st==='rest'){ if(--B.t<=0){ B.st='warm'; B.dmg=BX_BASE; B.w=0; } return; }
   if(f._bxT0===undefined) f._bxT0=tick;
@@ -18200,6 +18259,7 @@ function _buildArenaEdge(){
     g.beginPath(); g.moveTo(0,-r); g.lineTo(r,0); g.lineTo(0,r); g.lineTo(-r,0); g.closePath(); g.fill(); g.shadowBlur=0; g.strokeStyle='#1a1436'; g.lineWidth=1*u; g.stroke(); g.restore(); });
 }
 function _camDrawArenaEdge(){
+  if(bxIsle) return;   // 🏝️ rào viền đã biến mất cùng sân
   if(_sxUt()) return;   // 💀 Undertale: viền đá ẩn, khung trắng vẽ trong _floorDraw
   if(_rfOn()) return;   // 👁️ Friend Raid: sân tròn, viền vẽ trong _rfFloor
   if(!_edgeCache) _buildArenaEdge();
@@ -18424,6 +18484,7 @@ function _floorBuild(){ const u=W/480, ML=60*u, MT=30*u, MB=210*u;
   return {c,ML,MT,MB,th:ARENA_THEME};
 }
 function _floorDraw(){   // toạ độ WORLD (sau camera)
+  if(bxIsle){ _bxIsleDraw(); return; }   // 🏝️ sau DEATH PUNCH: chỉ còn mảnh sân lơ lửng
   if(_sxFloorUT()) return;   // 💀 thế giới Undertale: đen tuyền + khung trắng
   if(_rfOn()){ _rfFloor(); return; }   // 👁️ Friend Raid: tảng đá xám tròn lơ lửng
   if(!_floorCache || _floorCache.th!==ARENA_THEME) _floorCache=_floorBuild(); const F=_floorCache, AT=_AT();
@@ -18506,7 +18567,7 @@ function _floorFxDraw(){ if(!flBreaks.length) return; const u=W/480;
   for(let i=flBreaks.length-1;i>=0;i--){ const B=flBreaks[i]; B.t++; if(B.t>B.crack+B.hold+B.heal+30){ flBreaks.splice(i,1); continue; } }
   // 1) lỗ: gộp mọi mảnh đã bong → 1 lần tô trời
   const open=[]; for(const B of flBreaks) for(const s of B.shards){ const tt=B.t-B.crack-s.dl; if(tt>=0 && B.t<B.crack+B.hold+B.heal) open.push([B,s]); }
-  if(open.length){ _skyRepaint(()=>{ ctx.beginPath(); for(const [,s] of open){ s.P.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); } });
+  if(open.length && !bxIsle){ _skyRepaint(()=>{ ctx.beginPath(); for(const [,s] of open){ s.P.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); } });
     _flHoleShade(open.map(o=>o[1]),u); }
   for(const B of flBreaks){ const T0=B.crack, T1=B.crack+B.hold, T2=T1+B.heal;
     if(B.t<T0+6){ const k=Math.min(1,B.t/T0)*(B.t<T0?1:1-(B.t-T0)/6); ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(225,210,255,${0.9*k})`; ctx.lineWidth=1.6*u; ctx.shadowColor='rgba(170,130,255,0.9)'; ctx.shadowBlur=8*u;   // ⚡ vết nứt loé trước khi rơi
@@ -18848,6 +18909,7 @@ function _camDrawWorldUI(){
   const S=_ARENA_SS;
   for(const b of _uiBands){
     if(gcTitleBrk && b===_uiBands[0]) continue;   // 🗿💥 tiêu đề đã bị Gigachad húc vỡ
+    if(bxIsle && (b===_uiBands[0] || (b===_uiBands[2] && !_ctaOn))) continue;   // 🏝️ sân biến mất: bỏ tiêu đề + info dưới sân (giữ watermark + CTA cuối trận)
     ctx.drawImage(_uiCache, (b.x+_uiOX)*S, (b.y+_uiOY)*S, b.w*S, b.h*S, b.x, b.y, b.w, b.h);
   }
   _gcTitleShardsDraw();
@@ -28961,7 +29023,7 @@ function startGame(skipVsIntro){
   document.getElementById('pauseOverlay').classList.remove('visible');
   stopAllBattleMusic();
   _gameTickAccum=0;
-  bhFarEat=0; bxQuake=[]; bxDeath=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   _matchStats=Array.from({length:8},()=>({dmg:0,hits:0,healed:0,attempted:0}));
   screenShake={x:0,y:0,dur:0,str:0}; afterImages=[]; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0; _camReset();
   loop._koTimer=null; loop._resInit=false; loop._resT=null; loop._resClick=false; loop._rtDone=false; loop._statsT=0; loop._lbPrompted=false; loop._ctaText=null; loop._mechShown=false; loop._fanDone=false; loop._wcMeowDone=false;
@@ -29398,7 +29460,7 @@ function resetGame(){
   document.getElementById('pauseOverlay').classList.remove('visible');
   _gameTickAccum=0;
   stopAllBattleMusic();
-  bhFarEat=0; bxQuake=[]; bxDeath=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
   showVsWaitScreen();
 }
@@ -35793,7 +35855,7 @@ function closeFan(){
   document.getElementById('mainMenuScreen').classList.add('active');
 }
 function _ffa3ClearArrays(){
-  bhFarEat=0; bxQuake=[]; bxDeath=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
 }
 function ffa3Start(){

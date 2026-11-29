@@ -411,6 +411,7 @@ window.ASSET_GROUP={
 "assets/img/loooongcat/LC_HEAD.png": "loooongcat",
 "assets/audio/lc_link.mp3": "loooongcat",
 "assets/audio/lc_chomp.mp3": "loooongcat",
+"assets/img/boxingcat/BX_BOOM_SIM.webp": "boxingcat",
 "assets/img/boxingcat/BX_V_01.webp": "boxingcat",
 "assets/img/boxingcat/BX_V_02.webp": "boxingcat",
 "assets/img/boxingcat/BX_V_03.webp": "boxingcat",
