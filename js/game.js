@@ -12820,7 +12820,7 @@ const BTC_MACHO_HP=100, BTC_MACHO_DMG=125, BTC_MACHO_CD=Math.round(2.0*BTC_TPS);
 // 💪 (anh 27/11: "nó có 2 tay", "đấm bằng cách huých mạnh vào địch") Crazed Macho Cat: mỗi lượt COMBO 2 cú trái–phải, mỗi cú cả người HUÝCH lao vào địch (63 + đẩy lùi, cú 2 đẩy mạnh hơn)
 const BTC_PUNCH_DMG=Math.round(BTC_MACHO_DMG/2), BTC_PUNCH_GAP=Math.round(0.16*BTC_TPS), BTC_PUNCH_T=Math.round(0.13*BTC_TPS), BTC_PUNCH_KB=[1.5,3.5];
 // (anh 27/11) bỏ tỉ lệ 49/49/2: mốc 800 + 400 = Wall Cat + Crazed Macho Cat LẦN LƯỢT (mỗi loại 1 con, con nào trước thì ngẫu nhiên), mốc 200 = CAT GOD chắc chắn, KHÔNG hất văng (mốc thấp hơn thì Friend cắn 1 phát chết luôn, không kịp gọi)
-const BTC_GOD_DESC_MS=4200, BTC_GOD_MEOW_MS=4500, BTC_GOD_HIT_MS=5300, BTC_GOD_KILL_MS=6300, BTC_GOD_END_MS=6600;   // hạ xuống 4.2s → meow → đòn (cột sáng) → thần bay lên tan vào sáng → địch mới gục (camera kết trận không cắt ngang thần)
+const BTC_GOD_DESC_MS=2000, BTC_GOD_MEOW_MS=2200, BTC_GOD_HIT_MS=2900, BTC_GOD_KILL_MS=3900, BTC_GOD_END_MS=4200;   // (anh 29/11: tăng tốc) hạ xuống 2s (trước 4.2s, cả cảnh 6.6s → 4.2s) → meow → đòn (cột sáng) → thần bay lên tan vào sáng → địch mới gục (camera kết trận không cắt ngang thần)
 const _btcImg=n=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/battlecat/'+n+'.webp'; return im; };
 const BTC_WALL_IMG=_btcImg('BTC_WALL'), BTC_MACHO_IMG=_btcImg('BTC_MACHO'), BTC_GOD_IMG=_btcImg('BTC_GOD');
 let btcCats=[], btcFx=[], btcGod=null, _btcGodBgm=null;
