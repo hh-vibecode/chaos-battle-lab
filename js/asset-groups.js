@@ -119,6 +119,10 @@ window.ASSET_GROUP={
 "assets/img/bruceleecat/KF_V_115.webp": "bruceleecat",
 "assets/img/bruceleecat/KF_V_116.webp": "bruceleecat",
 "assets/audio/kf_clip.mp3": "bruceleecat",
+"assets/avatars/summonercat/avatarUrl.webp": "summonercat",
+"assets/avatars/summonercat/thumb.webp": "critical",
+"assets/img/battlecat/BTC_TITAN.webp": "summonercat",
+"assets/img/battlecat/BTC_BAHAMUT.webp": "summonercat",
 "assets/avatars/meowl/avatarUrl.webp": "meowl",
 "assets/avatars/meowl/thumb.webp": "critical",
 "assets/audio/owl_newsoul.mp3": "meowl",
@@ -1379,6 +1383,7 @@ window.ASSET_GROUP={
 "assets/vfxlib/vfx_slash3_color5.webp": "critical"
 };
 window.AVATAR_THUMB={
+"assets/avatars/summonercat/avatarUrl.webp": "assets/avatars/summonercat/thumb.webp",
 "assets/avatars/meowl/avatarUrl.webp": "assets/avatars/meowl/thumb.webp",
 "assets/avatars/gigachadcat/avatarUrl.webp": "assets/avatars/gigachadcat/thumb.webp",
 "assets/avatars/battlecat/avatarUrl.webp": "assets/avatars/battlecat/thumb.webp",

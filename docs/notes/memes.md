@@ -280,3 +280,11 @@
 ## 🥋 Bruce Lee Cat — VFX làm lại (Ver 788, anh 29/11: "trông trẻ con, đơn giản quá… muốn anime")
 - Bỏ sao nổ răng cưa vàng / chữ combo pixel / quầng sáng vàng. Thay bằng phong cách MỰC TÀU (thuỷ mặc): `_kfBrushPath` (nét bút lông: chấm đậm đầu → thon đuôi, xơ bút khô), nét vàng mảnh lệch sau nét mực,
   mực bắn theo hướng đấm, combo = con dấu triện đỏ (`_kfSeal`, số + 連 / 連擊), cú cuối = vòng ENSŌ bút lông, gồng hồi máu = 2 dải mực đen–vàng xoắn lên + vũng mực loang dưới chân, lao người = vệt bút khô.
+
+## 📖 Summoner Cat (Ver 792, anh 29/11) — tách từ Holy Cat (Holy Cat giữ nguyên, anh sẽ rework sau)
+- Ảnh: ảnh anh gửi (mèo Xiêm đứng cầm sách) → GPT vẽ lại phông xanh (bỏ 2 con mèo thừa) → gkey. Khối code `SMN_*` / `_smn*`.
+- Mỗi 6s (lần đầu giây 3): sách sáng + chữ cổ bay → vòng ma thuật (tím + ngọc, chữ cổ xoay, sao 6 cánh xoay ngược; to theo cỡ meme) → meme phe tốt trong Lore chui lên = MEME THẬT (Fighter ở ô phụ 40+, `_slotCharOverride`, ảnh nạp sẵn trong loadAvatars) 200 máu, tối đa 3, chủ chết thì tan.
+  Pool `SMN_POOL` (15 con) = GOOD của phim Lore BỎ các con hiệu ứng toàn sân (nhạc nền chung, domain Stalin, mặt trời LeSunshine, big bang Bread Cat, khí độc Adolf, Gigachad khổng lồ, Duolingo…).
+- 5%: Titan Cat (bò lên: 2 bàn tay cắt từ ảnh gốc bám mép vòng rồi kéo thân lên; dậm 80 vùng + hất lùi / 2.4s) hoặc Bahamut Cat (vọt lên kèm bóng mờ; lao + 6 cú × 22 / 1.8s), 400 máu, to — chạy trong hệ `btcCats` (ảnh từ wiki Battle Cats).
+- ⚠️ Sửa kèm: luật 1vs1 "có con chết thì khoá dame" bỏ qua quân triệu hồi (`!f._smnOwner`); sim-inject cũng không dừng khi quân triệu hồi chết. `window.__smnForce='titan'|'bahamut'` = công tắc thử.
+- Sim: thắng Huh Cat 6/6 (trận dài 30–46s), Gigachad 2/6, Doge 0/6.

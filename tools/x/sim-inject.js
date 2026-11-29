@@ -49,7 +49,7 @@
     const t0 = RT.now(), v0 = __vt, max = o.max || 90; let koAt = null;
     while (__vt - v0 < max) {
       step(o.immortal ? 6 : 120); if (o.immortal) _imm(); await yieldReal(0);
-      const dead = fighters.some(f => f.dead);
+      const dead = fighters.some(f => f.dead && !f._smnOwner);   // 📖 quân triệu hồi Summoner Cat chết không tính là hết trận
       if (dead && koAt == null) koAt = __vt - v0;
       if (!o.dummy && koAt != null && __vt - v0 > koAt + 0.2) break;
       if (o.dummy && fighters.find(f => f.slotIdx === 0 && f.dead)) break;
