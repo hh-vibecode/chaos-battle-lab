@@ -184,3 +184,10 @@ Mục tiêu anh đặt: Claude dựng được ~70–75% cảnh bất kỳ anh y
   → Hollow Purple sinh ở đệm chân Gojo, tường Shinra từ đệm chân Pain, hất văng dùng ảnh KB; đứng dậy cuối phim dùng ảnh thường (anh bỏ ảnh thở dốc: "vẫn nhẹ nhàng"). Lệnh vẽ luôn ghi rõ chân mèo thật, không tay người.
 - Khung dọc hẹp: hất văng chỉ tới ±170 (máy dist 740), cảnh kết 2 con tiến lại ±128 rồi quay chính diện.
 - Đã áp MẸO COMBAT (skill `dung-phim`): hit-stop `HSTOP`/`hs()`, lấy đà `dash()`, đà sau đòn `backOut`. Đoạn tay đôi 17–20s dùng 10 tư thế anh vẽ (`MVD_G1–G5` Gojo, `MVD_P1–P5` Pain: thủ thế / lấy đà / ra đòn / trúng đòn / né; G3 là bản vẽ lại vì bản trên tấm lỗi tay), biên đạo bằng keyframe `TRK` + `track()`: va ngang → Pain lao, Gojo cúi né → Gojo phản đòn → Pain trả đòn → tách ra. Tấm nhiều tư thế đứng sát nhau → tách theo VÙNG LIỀN KHỐI (không cắt cột được).
+
+## 📜 Lore ngắn · Holy Cat & The Forbidden Grimoire (29/11/2026) — `tools/lore/holycat_grimoire.py` (Python thuần, 9:16 4K 50fps, 13.6s)
+- Anh dặn: "dùng python mà làm, vẽ tay đơn giản, cảnh vật chi tiết, không đánh nhau". KHÔNG dùng cine-kit / GPT: nền vẽ bằng PIL (tô phẳng 2–3 tông + viền mực run tay `jag()` + lớp giấy), mọi chuyển động (mây, sương, lửa đuốc, bụi, xích rơi, rune, vòng ma thuật) do code.
+- 4 cảnh: cổng lăng mộ dưới trăng (Holy Cat leo bậc, tan vào bóng cửa) → hành lang đuốc 1 điểm tụ, tranh tường mèo cầm sách → phòng mộ: sách đen bị xích trên bệ, sáng tím, xích đứt, sách bung, rune xoáy → cận Summoner Cat ôm SÁCH CẤM (ảnh gốc, chỉ tô tím đúng quyển sách `corrupt_book`) + chữ "THE FORBIDDEN GRIMOIRE / Summoner Cat".
+- Meme nướng vào cảnh bằng `toned()` (bớt rực, nhân màu môi trường, tối về chân, ánh hắt phía nguồn sáng) + bóng bầu dục.
+- Tiếng: nhạc nền TỔNG HỢP bằng numpy (drone Rê + pad Dm → Bb, nhịp tim trầm) + tiếng có sẵn (bước chân ep4, l2p_rumble, sn_fire, ep3_chain, l2p_chains, ep3_dark, l2p_sub, l2p_riser); hợp xướng Holy Cat `hl_choir` lúc xuất hiện, cảnh cuối phát ĐẢO + hạ tông = "sa ngã".
+- Chụp thử khung: `--w 720 --t 8.5 --t 11` (png cạnh --out). Khuôn này dùng lại được cho lore ngắn khác (đổi bg*/scene*).
