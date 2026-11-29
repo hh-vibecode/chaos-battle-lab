@@ -12566,13 +12566,13 @@ function _kfLand(f,e,fin,a){
   if(fighters.includes(e)) e.takeDamage(dmg,f); else _summonTakeDamage(e,dmg,f);
   const kb=fin?16:4+n*1.2; e.vx=Math.cos(a)*kb; e.vy=Math.sin(a)*kb;
   const hx=e.x-Math.cos(a)*(e.size||20)*0.55, hy=e.y-(e.size||20)*0.25-Math.sin(a)*(e.size||20)*0.4;
-  kfFx.push({k:'hit',x:hx,y:hy,a,n:n+1,fin,t:0,T:fin?26:18,s:(e.size||40)*(1+0.12*n)});
+  kfFx.push({k:'hit',x:hx,y:hy,a,n:n+1,fin,t:0,T:fin?60:40,s:(e.size||40)*(1+0.12*n),seed:(tick*13)%997});   // mực loang + tan thành khói ~0.7s
   kfFx.push({k:'combo',x:e.x,y:e.y-(e.size||40)*1.5,n:n+1,fin,t:0,T:fin?50:34});
   addShake(fin?12:3+n,fin?16:6+n); hitStopFrames=Math.max(hitStopFrames,fin?8:Math.min(5,1+n));
   playSample(fin?'se_super_hit':'se_punch_high',fin?0.95:0.5+0.06*n,fin?0.6:0.3);
   if(fin) floatTexts.push({x:f.x,y:f.y-f.size-36,text:'WATAAA!',color:'#ffd600',life:55,big:true}); }
 function _kfHeal(f,k){ if(f.dead) return; const h=Math.min(KF_HEAL,f.maxHp-f.hp); if(h>0){ f.hp+=h; _healFloat(f.x,f.y,f.size,Math.round(h),f); }
-  kfFx.push({k:'chi',f,t:0,T:40,n:k}); }
+  kfFx.push({k:'chi',f,t:0,T:55,n:k}); }
 function _kfWorldTick(){
   for(const f of fighters){ if(f.type!=='bruceleecat') continue; if(f.dead){ if(f._kfAudio) _kfStop(f); continue; }
     if(f._kfLg>0) f._kfLg--; if(f._kfPend) _kfPendTick(f); }   // 💨 lao người chạy MỖI tick (doAbility không gọi đều mỗi tick)
@@ -12603,36 +12603,68 @@ function _kfSeal(x,y,sz,rot,txt,sub,al){ ctx.save(); ctx.translate(x,y); ctx.rot
   ctx.font=`900 ${Math.round(sz*(sub?0.42:0.5))}px Georgia,"Times New Roman",serif`; ctx.fillText(txt,0,sub?-sz*0.1:0);
   if(sub){ ctx.font=`700 ${Math.round(sz*0.22)}px "Hiragino Mincho ProN","Songti SC","SimSun",serif`; ctx.fillText(sub,0,sz*0.23); }
   ctx.restore(); }
-// DƯỚI meme: vệt bút khô lúc lao người · vũng mực loang dưới chân lúc gồng
+// 🌫️ (anh 29/11: "cứng quá, trông không mềm", muốn THUỶ MẶC thật như ảnh mẫu mực loang) — LỚP MỰC MỀM: mảng mực vẽ vào canvas phụ
+//    độ phân giải thấp (tạo 1 lần), làm nhoè 1 lần / khung rồi phủ lên sân → mép loang như mực thấm nước, chỗ chồng nhau đậm hơn.
+//    Tia mực + giọt mực vẽ thẳng (sắc) cho có chi tiết như vết mực văng thật.
+const KF_INK_S=1.4, KF_INK_M=60;
+let _kfInkA=null, _kfInkB=null, _kfInkUsed=false;
+function _kfInkG(){ const bw=Math.ceil((W+2*KF_INK_M)*KF_INK_S), bh=Math.ceil((H+2*KF_INK_M)*KF_INK_S);
+  if(!_kfInkA || _kfInkA.width!==bw || _kfInkA.height!==bh){ _kfInkA=document.createElement('canvas'); _kfInkA.width=bw; _kfInkA.height=bh; _kfInkB=document.createElement('canvas'); _kfInkB.width=bw; _kfInkB.height=bh; }
+  const g=_kfInkA.getContext('2d'); if(!_kfInkUsed){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,bw,bh); g.setTransform(KF_INK_S,0,0,KF_INK_S,KF_INK_M*KF_INK_S,KF_INK_M*KF_INK_S); _kfInkUsed=true; } return g; }
+function _kfInkFlush(){ if(!_kfInkUsed) return; _kfInkUsed=false; const g2=_kfInkB.getContext('2d'); g2.setTransform(1,0,0,1,0,0); g2.clearRect(0,0,_kfInkB.width,_kfInkB.height);
+  g2.filter='blur(1.6px)'; g2.drawImage(_kfInkA,0,0); g2.filter='none';
+  ctx.drawImage(_kfInkB,-KF_INK_M,-KF_INK_M,W+2*KF_INK_M,H+2*KF_INK_M); }
+// mảng mực hình dạng tự nhiên: viền gợn + vài nhánh loang (lệch theo hướng a)
+function _kfBlob(g,x,y,R,seed,a,spike,al,col){ if(R<=0.5 || al<=0) return; const N=44, s1=_skH(seed)*6.28, s2=_skH(seed+1)*6.28, s3=_skH(seed+2)*6.28, s4=_skH(seed+3)*6.28, P=[];   // viền uốn MƯỢT (tổng sóng sin), vết bắn kéo dài theo hướng a
+  for(let i=0;i<N;i++){ const t=i/N*Math.PI*2, d=Math.max(0,Math.cos(t-a)), r=R*(1+0.16*Math.sin(3*t+s1)+0.09*Math.sin(5*t+s2)+0.05*Math.sin(9*t+s3))+R*spike*Math.pow(d,6)*(0.7+0.3*Math.sin(7*t+s4)); P.push([x+Math.cos(t)*r,y+Math.sin(t)*r]); }
+  g.globalAlpha=al; g.fillStyle=col||'#0b0b0b'; g.beginPath(); g.moveTo((P[N-1][0]+P[0][0])/2,(P[N-1][1]+P[0][1])/2);
+  for(let i=0;i<N;i++){ const p=P[i], q=P[(i+1)%N]; g.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2); } g.closePath(); g.fill(); g.globalAlpha=1; }
+// DƯỚI meme: vũng mực loang dưới chân lúc gồng (gradient mềm)
 function _kfDrawUnder(){
-  for(const f of fighters){ if(f.type!=='bruceleecat' || f.dead) continue;
-    if(f._kfLg>0){ const k=f._kfLg/8, a=f._kfLa||0, s=f.size;
-      for(let j=0;j<4;j++){ const off=(j-1.5)*s*0.34, L=s*(1.3+0.9*_skH(j*13+(f._kfSeed||0))), bx=f.x-Math.cos(a)*s*0.5-Math.sin(a)*off, by=f.y-Math.sin(a)*s*0.5+Math.cos(a)*off;
-        const P=_kfArc(bx,by,bx-Math.cos(a)*L,by-Math.sin(a)*L,(j-1.5)*0.05,10); _kfBrushPath(P,s*(0.16-0.03*Math.abs(j-1.5)),j*31+(f._kfSeed||0),1,j%3===1?'#e6b800':'#0d0d0d',0.75*k,4); } }
-    if(_kfFlexing(f)){ const ct=_kfClipT(f), k=Math.min(1,(ct-KF_FLEX0)/0.4)*Math.min(1,(KF_LEN-ct)/0.3), s=f.size, cx=f.x, cy=f.y+s*0.9;
-      ctx.save(); ctx.globalAlpha=0.32*k; ctx.fillStyle='#0d0d0d'; ctx.beginPath(); const N=28;   // vũng mực mép loang
-      for(let i=0;i<N;i++){ const a=i/N*Math.PI*2, r=s*(1.2+0.25*_skH(i*5.1)+0.1*Math.sin(tick*0.05+i)); const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r*0.34; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.closePath(); ctx.fill(); ctx.restore(); } } }
-// TRÊN meme: nét mực trúng đòn · mực bắn · triện combo · ensō cú cuối · dải mực hồi máu · đấm hụt
+  for(const f of fighters){ if(f.type!=='bruceleecat' || f.dead || !_kfFlexing(f)) continue; const ct=_kfClipT(f), k=Math.min(1,(ct-KF_FLEX0)/0.4)*Math.min(1,(KF_LEN-ct)/0.3), s=f.size, cx=f.x, cy=f.y+s*0.9;
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(1,0.32); const g=ctx.createRadialGradient(0,0,0,0,0,s*1.6); g.addColorStop(0,`rgba(10,10,10,${0.5*k})`); g.addColorStop(0.6,`rgba(10,10,10,${0.22*k})`); g.addColorStop(1,'rgba(10,10,10,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,s*1.6,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
+// TRÊN meme: mực nổ loang + khói mực · tia mực, giọt mực · ensō · khói mực xoáy lúc gồng · triện combo
 function _kfDrawOver(){
+  for(const f of fighters){ if(f.type!=='bruceleecat' || f.dead || !(f._kfLg>0)) continue; const k=f._kfLg/8, a=f._kfLa||0, s=f.size, g=_kfInkG();   // 💨 lao người: vệt mực loang phía sau
+    for(let j=0;j<6;j++){ const d=s*(0.5+j*0.32), x=f.x-Math.cos(a)*d+(_skH(j*7+(f._kfSeed||0))-0.5)*s*0.3, y=f.y-Math.sin(a)*d+(_skH(j*11+(f._kfSeed||0))-0.5)*s*0.3; _kfBlob(g,x,y,s*(0.32-0.035*j),j*17+(f._kfSeed||0),a+Math.PI,0.4,0.35*k*(1-j/7)); } }
   for(const q of kfFx){ const u=q.t/q.T;
-    if(q.k==='hit'){ const s=q.s, big=q.fin?1.5:1, sw=Math.min(1,q.t/4), fade=u<0.6?1:1-(u-0.6)/0.4, a=q.a, px=-Math.sin(a), py=Math.cos(a);
-      const L=s*(1.05+0.08*q.n)*big, x0=q.x-px*L*0.55-Math.cos(a)*s*0.25, y0=q.y-py*L*0.55-Math.sin(a)*s*0.25, x1=q.x+px*L*0.55+Math.cos(a)*s*0.25, y1=q.y+py*L*0.55+Math.sin(a)*s*0.25;
-      const P=_kfArc(x0,y0,x1,y1,(q.n%2?0.22:-0.22),20), w=s*(0.2+0.018*q.n)*big;
-      _kfBrushPath(P.map(p=>[p[0]+Math.cos(a)*w*0.55,p[1]+Math.sin(a)*w*0.55]),w*0.42,q.n*11+7,Math.min(1,q.t/5),'#ffc400',fade*0.95,0);   // nét vàng MẢNH lệch theo hướng đấm (sau nét mực)
-      _kfBrushPath(P,w,q.n*11,sw,'#0d0d0d',fade*0.92,6);   // nét mực chính
-      for(let j=0;j<(q.fin?16:9);j++){ const sp=(_skH(q.n*7+j*3.3)-0.5)*1.1, d=s*(0.4+1.4*_skH(q.n+j*5.7))*Math.min(1,u*3.2), r=s*(0.025+0.06*_skH(j*9.1+q.n))*big;   // mực bắn theo hướng đấm
-        const x=q.x+Math.cos(a+sp)*d, y=q.y+Math.sin(a+sp)*d; ctx.save(); ctx.globalAlpha=fade*0.9; ctx.fillStyle=j%5===0?'#e6b800':'#0d0d0d'; ctx.beginPath(); ctx.ellipse(x,y,r*1.6,r,a+sp,0,Math.PI*2); ctx.fill(); ctx.restore(); }
-      if(q.fin){ const R=s*1.35, sweep=Math.min(1,q.t/7), A0=a+Math.PI*0.6, N=40, E=[];   // ⭕ ENSŌ: vòng bút lông quét gần kín quanh địch
-        for(let i=0;i<=N;i++){ const t=i/N, ang=A0+t*Math.PI*1.85, rr=R*(1+0.06*Math.sin(t*9+q.n)); E.push([q.x+Math.cos(ang)*rr,q.y+Math.sin(ang)*rr*0.92]); }
-        _kfBrushPath(E.map(p=>[p[0]+s*0.06,p[1]+s*0.06]),s*0.09,131,sweep,'#ffc400',fade*0.9,0); _kfBrushPath(E,s*0.21,97,sweep,'#0d0d0d',fade*0.9,7); }
-      continue; }
-    if(q.k==='combo'){ const pop=u<0.12?1.6-0.6*(u/0.12):1, al=u<0.75?1:1-(u-0.75)/0.25, sz=(q.fin?62:34+q.n*2.5)*W/480*pop;   // 🔴 đóng dấu triện
+    if(q.k==='hit'){ const s=q.s*(q.fin?1.6:1), a=q.a, g=_kfInkG(), grow=1-Math.pow(1-Math.min(1,u*4.5),3), fade=Math.pow(1-u,0.8);
+      const cx=q.x+Math.cos(a)*s*0.18, cy=q.y+Math.sin(a)*s*0.18;   // tâm vết mực lệch về phía đòn đi xuyên → không phủ kín mặt địch
+      _kfBlob(g,cx,cy,s*0.6*(0.6+0.55*grow),q.seed+3,a,0.7,0.3*fade);   // quầng mực loang
+      _kfBlob(g,cx,cy,s*0.36*(0.35+0.65*grow),q.seed,a,1.5,0.82*Math.pow(1-u,1.3));   // lõi mực ĐẶC, vết bắn kéo dài theo hướng đấm
+      for(let j=0;j<7;j++){ const sp=(_skH(q.seed+j*3.3)-0.5)*1.8, d=s*(0.35+1.1*u)*(0.6+0.6*_skH(q.seed+j*5.1)), x=q.x+Math.cos(a+sp)*d, y=q.y+Math.sin(a+sp)*d-u*s*0.35*_skH(j+q.seed);   // khói mực trôi ra rồi tan
+        _kfBlob(g,x,y,s*(0.12+0.3*u)*(0.7+0.5*_skH(j*9+q.seed)),q.seed+j*29,a+sp,0.4,0.62*Math.max(0,1-u*1.15)); }
+      if(q.fin){ const R=q.s*1.08, sweep=Math.min(1,q.t/10), N=64, A0=a+Math.PI*0.6, n=Math.floor(N*sweep);   // ⭕ ENSŌ bút lông: đầu đặc, đuôi XƠ BÚT KHÔ (sợi mảnh đứt quãng)
+        const pt=(t,off)=>{ const an=A0+t*Math.PI*1.8, r=R*(1+0.04*Math.sin(t*7))+off; return [q.x+Math.cos(an)*r,q.y+Math.sin(an)*r*0.92]; };
+        if(n>1){ const hw=t=>q.s*(0.16*Math.pow(Math.max(0,1-t/0.55),0.8)), m=Math.min(n,Math.floor(N*0.55));   // thân nét đặc: 1 hình kín (mép trong + mép ngoài) → không chồng mực
+          if(m>1){ g.globalAlpha=0.88*fade; g.fillStyle='#0b0b0b'; g.beginPath(); for(let i=0;i<=m;i++){ const t=i/N, p=pt(t,hw(t)); i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }
+            for(let i=m;i>=0;i--){ const t=i/N, p=pt(t,-hw(t)); g.lineTo(p[0],p[1]); } g.closePath(); g.fill(); }
+          g.strokeStyle='#0b0b0b'; g.lineCap='round'; g.lineJoin='round';
+          for(let b=0;b<6;b++){ const off=(b-2.5)*q.s*0.05, bw=q.s*(0.016+0.014*_skH(b*3+q.seed)), stop=0.6+0.4*_skH(b*7+q.seed);   // sợi xơ: mỗi đoạn liền = 1 nét vẽ 1 lần
+            let run=false; g.globalAlpha=0.8*fade; g.lineWidth=bw;
+            for(let i=Math.floor(N*0.3);i<=n;i++){ const t=i/N; if(t>stop) break; const gap=t>0.5 && _skH(q.seed+b*97+Math.floor(i/3)*13)<(t-0.5)*1.2;
+              const p=pt(t,off*(0.6+0.8*t)); if(gap){ if(run){ g.stroke(); run=false; } continue; } if(!run){ g.beginPath(); g.moveTo(p[0],p[1]); run=true; } else g.lineTo(p[0],p[1]); }
+            if(run) g.stroke(); } }
+        g.globalAlpha=1; }
+      for(let j=0;j<(q.fin?8:5);j++){ const sp=(_skH(q.seed+j*4.7)-0.5)*1.6, L=s*(0.4+0.6*_skH(q.seed+j*6.1))*Math.min(1,u*5), r0=s*0.3, ax=a+sp, bend=(_skH(q.seed+j*2.9)-0.5)*0.9, al=Math.min(1,(1-u)*1.6), W0=s*(0.04+0.025*_skH(j*1.7+q.seed));   // ✒️ vệt mực văng CONG thon dần: 1 hình kín
+        if(L<=1) continue; const M=12, A=[], B=[];
+        for(let m=0;m<=M;m++){ const t=m/M, ang=ax+bend*t*t, d=r0+L*t, x=q.x+Math.cos(ang)*d, y=q.y+Math.sin(ang)*d+t*t*u*s*0.25, w=W0*Math.pow(1-t,0.9)+s*0.004, nx=-Math.sin(ang)*w, ny=Math.cos(ang)*w; A.push([x+nx,y+ny]); B.push([x-nx,y-ny]); }
+        g.globalAlpha=0.9*al; g.fillStyle='#0b0b0b'; g.beginPath(); g.moveTo(A[0][0],A[0][1]); for(const p of A) g.lineTo(p[0],p[1]); for(let m=M;m>=0;m--) g.lineTo(B[m][0],B[m][1]); g.closePath(); g.fill();
+        const ang=ax+bend, d=r0+L*1.12; _kfBlob(g,q.x+Math.cos(ang)*d,q.y+Math.sin(ang)*d+u*s*0.25,s*(0.03+0.035*_skH(j*8.9+q.seed)),q.seed+j*41,ang,0.6,0.9*al); }
+      g.globalAlpha=1;
+      ctx.save(); ctx.fillStyle='#0b0b0b';   // giọt mực li ti
+      for(let j=0;j<(q.fin?18:10);j++){ const sp=(_skH(q.seed+j*9.7)-0.5)*2.2, v=s*(0.6+1.6*_skH(q.seed+j*3.9)), d=v*(1-Math.pow(1-Math.min(1,u*2.2),2)), dr=s*(0.015+0.035*_skH(j*5.3+q.seed));
+        ctx.globalAlpha=Math.min(1,(1-u)*1.4); ctx.beginPath(); ctx.arc(q.x+Math.cos(a+sp)*d,q.y+Math.sin(a+sp)*d+u*u*s*0.4,dr,0,Math.PI*2); ctx.fill(); }
+      ctx.restore(); continue; }
+    if(q.k==='combo'){ const pop=u<0.12?1.6-0.6*(u/0.12):1, al=u<0.75?1:1-(u-0.75)/0.25, sz=(q.fin?58:30+q.n*2.2)*W/480*pop;   // 🔴 đóng dấu triện
       _kfSeal(q.x+(q.fin?0:sz*0.6),q.y,sz,(q.n%2?-0.12:0.1),String(q.n),q.fin?'連擊':'連',al); continue; }
-    if(q.k==='whiff'){ const P=_kfArc(q.x,q.y,q.x+Math.cos(q.a)*30*W/480,q.y+Math.sin(q.a)*30*W/480,0.15,8); _kfBrushPath(P,7*W/480,q.t*0+5,Math.min(1,q.t/3),'#0d0d0d',(1-u)*0.8,3); continue; }
-    if(q.k==='chi'){ const f=q.f; if(f.dead) continue; const s=f.size, al=u<0.7?1:1-(u-0.7)/0.3;   // 🐉 2 dải mực đen–vàng xoắn bay lên quanh thân
-      for(let r=0;r<2;r++){ const P=[]; for(let i=0;i<=22;i++){ const t=i/22, ang=t*Math.PI*2.4+r*Math.PI+q.n; P.push([f.x+Math.cos(ang)*s*(0.95-0.35*t), f.y+s*0.9-t*s*2.6-u*s*0.4]); }
-        _kfBrushPath(P,s*(r?0.09:0.14),q.n*5+r*19,Math.min(1,u*2.2),r?'#ffc400':'#0d0d0d',al*0.85,4); }
-      continue; } } }
+    if(q.k==='whiff'){ const g=_kfInkG(); for(let j=0;j<3;j++) _kfBlob(g,q.x+Math.cos(q.a)*j*8*W/480,q.y+Math.sin(q.a)*j*8*W/480,(7-j*1.5)*W/480*(0.6+u),j*31+7,q.a,0.3,0.3*(1-u)); continue; }
+    if(q.k==='chi'){ const f=q.f; if(f.dead) continue; const s=f.size, al=u<0.7?1:1-(u-0.7)/0.3, g=_kfInkG();   // 🐉 khói mực xoáy bay lên quanh thân
+      for(let r=0;r<2;r++) for(let i=0;i<14;i++){ const t=i/14; if(t>u*1.8) break; const ang=t*Math.PI*2.4+r*Math.PI+q.n, x=f.x+Math.cos(ang)*s*(0.95-0.35*t), y=f.y+s*0.9-t*s*2.6-u*s*0.4;
+        _kfBlob(g,x,y,s*(0.16-0.07*t)*(0.8+0.4*u),q.n*5+r*19+i*7,ang,0.3,0.34*al*(1-t*0.4)); }
+      continue; } }
+  _kfInkFlush(); }
 // ===================== 🐕🦊 BIBILABU — làm lại 27/11 (anh): HỢP ĐỒNG QUỶ CÁO kiểu Aki Hayakawa (Chainsaw Man), hô "KON!" =====================
 // • Cận chiến: chém DAO 45 / 1s (giữ dao cả trận) (vệt chém dao phay vẽ bằng code). Còn KHIÊN thì 25% CHẶN đòn: giật lùi + tiếng keng + tia lửa ở khiên (ảnh gốc).
 // • Mỗi 5s: ĐỨNG LẠI, bàn tay làm DẤU CÁO hiện ở chỗ địch, vẽ 1 vòng quanh nó → LỖ TRIỆU HỒI, hô "KON!" → bộ phận DOGE KHỔNG LỒ (vẽ kiểu Quỷ Cáo) đánh 200.
@@ -20426,14 +20458,14 @@ const CHARS_OWN_HIT_VFX = new Set(['epicsaxguy', 'loadingcat',   // 🏹 Loading
 
   'bibilabu','drivercat','grumpycat','loooongcat','catvader','chillguy','capybara','holycat','evillarry','infinitydoge',
   'feuerkatze','coughcat','rubikcat','mosquitoviolin','pianocat','electricguitarcat','damdamdidi','bongocat',
-  'vampirecat','mlemcat','violinbee']);
+  'vampirecat','mlemcat','violinbee','bruceleecat']);   // 🥋 Bruce Lee: mực thuỷ mặc riêng (_kfDrawOver)
 // 🎵 các char có NHẠC NỀN DÀI (phát liên tục, không phải SFX ngắn 1 phát) — dùng để tự lặn nhạc Damdam khi
 // đụng độ char khác cũng đang phát nhạc dài, tránh 2 bài chồng lên nhau. KHÔNG đụng tới SFX ngắn (Yelling
 // Women, hit sound...) vì mấy cái đó không nằm trong nhánh check này.
 const MUSIC_LOOP_CHARS = new Set(['pianocat','electricguitarcat','mosquitoviolin','damdamdidi','violinbee']);
 const CHARS_OWN_SOUND = new Set(['bruceleecat','gigachadcat','meowl','battlecat','angrycat','loooongcat','duolingo','azel','poordog','ninjacat','morsecat','alottadameguy','cornelius','epicsaxguy','yuki','infinitydoge','mosquitoviolin','popcat','holycat','screamcat','flyingcat','beluga','thevoid','huhcat','applecat','cheems','pakistanguy','spidercat',
   'feuerkatze','uiacat','loooongcat','catvader','kingcheems','kermit','mewingcat','smartguy','hecker','evillarry','suscat','flowercat','depressedcat','damdamdidi','pianocat','electricguitarcat','bongocat',
-  'vampirecat','mlemcat','violinbee']);
+  'vampirecat','mlemcat','violinbee','bruceleecat']);   // 🥋 Bruce Lee: mực thuỷ mặc riêng (_kfDrawOver)
 // tìm Image trong kho theo tên hiển thị (đã có _cols/_rows/_frames/_additive sẵn)
 // ⚡ CACHE tra cứu theo TÊN: hàm này bị gọi mỗi frame trong nhiều nhánh vẽ (aura choáng/khiên/hố đen/mũi tên...),
 // mà bản gốc quét tuyến tính cả kho + tạo chuỗi trim()/toLowerCase() mới mỗi lần → tốn CPU + rác GC vô ích.
