@@ -133,11 +133,13 @@
     <div class="kgrid">
       <div>
         <div class="card"><h2>View thật theo ngày</h2><div class="legend"><span><i style="background:#4b5063"></i>Tuần trước</span><span><i style="background:var(--blue)"></i>Tuần này</span></div><div class="bars" id="kBars"></div><div class="barlbl" id="kBarL"></div></div>
+        <div class="card"><h2>🇺🇸 View từ Mỹ · 10 nước nhiều view nhất</h2><table class="kt" id="kGeo"></table><h2 style="margin-top:14px">Short người Mỹ xem nhiều nhất tuần</h2><table class="kt" id="kUsV"></table></div>
         <div class="card"><h2>Nguồn view (view thật)</h2><table class="kt" id="kTraffic"></table></div>
         <div class="card"><h2>Short trong tuần · ở lại xem (mốc kênh 72%)</h2><table class="kt" id="kShorts"></table></div>
       </div>
       <div>
         <div class="card advice"><h2 style="font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu)">Đánh giá + lời khuyên</h2><div id="kAdvice"></div></div>
+        <div class="card advice" id="kIdeasCard" style="display:none"><h2 style="font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu)">💬 Ý tưởng người xem (bình luận)</h2><div id="kIdeas"></div></div>
         <div class="card"><h2>Leaderboard · trận được tính</h2><div class="sub" id="kLbSum"></div><table class="kt" id="kLb" style="margin-top:8px"></table></div>
         <div class="card"><h2>Leaderboard · chưa tính được (cần anh bổ sung)</h2><div id="kMiss"></div></div>
         <div class="card"><h2>Bảng xếp hạng</h2><table class="kt" id="kRank"></table></div>
@@ -245,6 +247,7 @@ function md(src) {   // markdown tối giản: ## tiêu đề · - / 1. danh sá
   let h = '', list = null; const close = () => { if (list) { h += `</${list}>`; list = null; } };
   for (const ln of src.split('\n')) { let m;
     if ((m = ln.match(/^##\s+(.*)/))) { close(); h += `<h2>${inl(m[1])}</h2>`; }
+    else if ((m = ln.match(/^>\s?(.*)/))) { close(); h += `<p class="sub" style="font-size:13px">${inl(m[1])}</p>`; }
     else if ((m = ln.match(/^\s*[-*]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
     else if ((m = ln.match(/^\s*\d+\.\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
     else if (ln.trim()) { close(); h += `<p>${inl(ln)}</p>`; } else close(); }
@@ -260,13 +263,18 @@ async function loadKenh(d) {
   const st = r.stw || {};
   $('#kKpi').innerHTML = `<div class="kpi hero"><div class="l">Ở lại xem (Shorts feed) — mốc tốt ≥72%</div><div class="v">${st.this == null ? '—' : nf(st.this, 1) + '%'}</div><div class="p">tuần trước ${st.prev == null ? '—' : nf(st.prev, 1) + '%'} · ${st.this != null && st.prev != null ? `<span class="${st.this >= st.prev ? 'up' : 'down'}">${st.this >= st.prev ? '▲' : '▼'} ${nf(Math.abs(st.this - st.prev), 1)} điểm</span>` : ''}</div></div>`
     + `<div class="kpi hero"><div class="l">Lần hiện trên feed Shorts</div><div class="v">${nf(st.impThis)}</div><div class="p">tuần trước ${nf(st.impPrev)} · ${dl(st.impDelta)}</div></div>`
+    + (r.us ? `<div class="kpi hero" style="border-color:#24456e"><div class="l">🇺🇸 View thật từ Mỹ — hạng ${r.us.rankThis || '—'} (tuần trước hạng ${r.us.rankPrev || '—'})</div><div class="v">${nf(r.us.this)}</div><div class="p">${nf(r.us.shareThis, 1)}% kênh (trước ${nf(r.us.sharePrev, 1)}%) · trước ${nf(r.us.prev)} · ${dl(r.us.delta)}</div></div>` : '')
     + r.kpi.map(k => `<div class="kpi"><div class="l">${esc(k.label)}</div><div class="v">${fmtK(k.this, k.fmt)}</div><div class="p">trước ${fmtK(k.prev, k.fmt)} · ${dl(k.delta)}</div></div>`).join('');
   const mx = Math.max(...r.daily.map(x => x.engagedViews));
   $('#kBars').innerHTML = r.daily.map((x, i) => `<div class="${i >= r.daily.length - 7 ? 'w' : ''}" style="height:${100 * x.engagedViews / mx}%" data-tip="${ddmm(x.day)}: ${nf(x.engagedViews)} view thật · $${nf(x.rev, 2)}"></div>`).join('');
   $('#kBarL').innerHTML = r.daily.map(x => `<span>${ddmm(x.day).slice(0, 2)}</span>`).join('');
+  const FLAG = { US: '🇺🇸 Mỹ', VN: '🇻🇳 Việt Nam', BR: '🇧🇷 Brazil', ID: '🇮🇩 Indonesia', TH: '🇹🇭 Thái Lan', PH: '🇵🇭 Philippines', RU: '🇷🇺 Nga', KR: '🇰🇷 Hàn', MX: '🇲🇽 Mexico', MY: '🇲🇾 Malaysia', IN: '🇮🇳 Ấn Độ', DE: '🇩🇪 Đức', GB: '🇬🇧 Anh', TR: '🇹🇷 Thổ Nhĩ Kỳ', PK: '🇵🇰 Pakistan' };
+  $('#kGeo').innerHTML = (r.geo || []).length ? '<tr><th class="n">#</th><th>Nước</th><th class="n">Tuần này</th><th class="n">% kênh</th><th class="n">Đổi</th></tr>' + r.geo.map(g => `<tr${g.c === 'US' ? ' style="background:#16263b"' : ''}><td class="n">${g.rank}</td><td>${esc(FLAG[g.c] || g.c)}</td><td class="n">${nf(g.this)}</td><td class="n">${nf(g.share, 1)}%</td><td class="n">${dl(g.delta)}</td></tr>`).join('') : '<span class="empty">Chưa có số nước.</span>';
+  $('#kUsV').innerHTML = (r.usVideos || []).length ? '<tr><th>Short</th><th class="n">View Mỹ</th><th class="n">% view từ Mỹ</th><th class="n">Ở lại xem</th></tr>' + r.usVideos.map(v => `<tr><td>${yt(v.id, v.title)}</td><td class="n">${nf(v.us)}</td><td class="n">${v.usShare == null ? '—' : nf(v.usShare, 0) + '%'}</td><td class="n">${stwPill(v.stw)}</td></tr>`).join('') : '';
   $('#kTraffic').innerHTML = '<tr><th>Nguồn</th><th class="n">Tuần này</th><th class="n">Tuần trước</th><th class="n">Đổi</th></tr>' + r.traffic.map(t => `<tr><td>${esc(t.label)}</td><td class="n">${nf(t.this)}</td><td class="n">${nf(t.prev)}</td><td class="n">${dl(t.delta)}</td></tr>`).join('');
   $('#kShorts').innerHTML = '<tr><th>Short</th><th class="n">Ở lại xem</th><th class="n">Lần hiện</th><th class="n">View</th></tr>' + r.shorts.map(x => `<tr><td>${yt(x.id, x.title)}</td><td class="n">${stwPill(x.stw)}</td><td class="n">${nf(x.imp)}</td><td class="n">${nf(x.views)}</td></tr>`).join('');
   $('#kAdvice').innerHTML = j.advice ? md(j.advice) : '<span class="empty">Chưa có lời khuyên.</span>';
+  $('#kIdeasCard').style.display = j.ideas ? '' : 'none'; $('#kIdeas').innerHTML = j.ideas ? md(j.ideas) : '';
   const lb = r.lb;
   if (lb) {
     const nw = lb.matches.filter(m => m.isNew);
