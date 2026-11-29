@@ -60,6 +60,11 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 - Trận phải có DIỄN BIẾN riêng (vd Bread Cat bị huỷ đúng 2 lần mới thắng, Mewing xoá địch bằng Hollow Purple): `--inject f.js` định nghĩa `window.__director=()=>'breaks='+N` (móc vào hàm game qua `window._bcBreak=...`) + `--dirok 'breaks=2$'` → chỉ nhận trận có dòng đạo diễn khớp mẫu.
   ⛔ `--inject` CHỈ để ĐỌC/đếm diễn biến — KHÔNG được sửa hàm game để ép kết quả (anh cấm 10/11). Không ra trận đúng ý → báo anh.
 - Ví dụ: `node tools/render-match.js out/marmot-vs-ninja.mp4 --a saiyanmarmot --b ninjacat --hw`
+### 🎬 MỞ ĐẦU SHORT "cận mặt → kéo ra" (anh DUYỆT 29/11 — áp MỌI trận quay Shorts)
+- Quay LUÔN kèm `--inject tools/x/tl-inject.js` → ra `<video>.tl.json` (vị trí + máu từng khung; chỉ đọc, không đổi trận). Có `--inject` khác (vd inject-diemnhan.js) thì nối 2 file thành 1 rồi truyền.
+- Quay xong: `python3 tools/x/short-open.py out/X.mp4 --lead 0.2 --fill 0.95 --hold 0.25 --out "out/X - mo dau.mp4"` → video vào thẳng lúc còn 0.2s là 2 con chạm, khung đầu CẬN 2 mặt (~x1.5), giữ cận qua cú chạm đầu rồi kéo ra toàn sân, xong trong 1.5s; phần sau y video gốc. Bản đưa anh = bản " - mo dau".
+- Video trận đưa anh: TỐI ĐA 28s (trừ trận có cutscene đặc biệt).
+
 2vs2: DÙNG `render-match.js out.mp4 --a k1,k2 --b k3,k4 [--win a|b|any] [--domain 4.5] [--inject f.js]` (11/11: có nhạc ảo → meme nhạc như Azel/Guitar/Muỗi khớp tiếng; chọn trận đội thắng còn ít máu nhất). `render-duo.js` cũ cho nhạc chạy giờ thật → meme nhạc lệch tiếng, đừng dùng.
 Đấu 4 (LAST ONE STANDING): `render-match.js out.mp4 --ffa k1,k2,k3,k4 --win <key|any>` (chạy thử có tính cả cảnh kết → con thắng chắc chắn sống tới cuối video). Boss Raid: `tools/render-boss.js out.mp4 [--sec 13]`.
 
