@@ -25,6 +25,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
 - Sound KHÔNG quá đà (anh 17/11): tiếng va chạm / đập tường hết cú va là NGẮT (`playSample(key,vol,giây)`), không để vang đuôi dài; đòn lặp liên tục thì nhỏ lại.
 - TWIST (`VfxGL.fx.twist`) là hiệu ứng độc quyền của Kamui. Ý tưởng chờ: 1 meme mới dùng twist (xoáy, hố đen, thôi miên).
+- ⛔ (anh 29/11, đã nhắc RẤT NHIỀU LẦN) HARD CC (đóng băng, bị bê / tóm, cắm đầu xuống sàn, khống chế cứng…) = CỨNG ĐƠ: ảnh động gif / sprite đứng 1 khung, không đổi ảnh, không nhún. Kiểu khống chế cứng mới → thêm điều kiện vào `_hardCC()` (js/game.js). Làm xong PHẢI chụp 2 khung cách nhau ~0.3s lúc bị khống chế, so xem ảnh có đứng yên không.
 - Đừng tự thêm tính năng / hiệu ứng anh không yêu cầu.
 - 🎯 (anh 26/11) MỌI việc nhắm tối ưu cho YOUTUBE (giữ chân người xem, khác biệt, không lặp).
 - ✨ (anh 26/11) MỖI MEME VFX RIÊNG — không dùng lại VFX / shader / kiểu hiệu ứng của meme khác (YouTube chấm thấp nội dung lặp). Sáng tạo theo đúng nguồn gốc meme.

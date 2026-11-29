@@ -13052,6 +13052,9 @@ const GK_WAVE_K=0.5, GK_WAVE_R=190, GK_WAVE_KB=[13,7];
 const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS);
 const GK_CD=Math.round(3*GK_TPS), GK_GRAB_DMG=250, GK_GRAB_RANGE=30, GK_SLAB_DMG=150,   /* ⚖️ (anh 29/11) bê quật 250 · ném sàn 150 · hoá Gigachad ở 60% máu · 2 chiêu hồi RIÊNG (cdG / cdS, mỗi chiêu 3s) · (anh 27/11) máu về 1000 (anh: "1k máu thôi") + dame 280/210→400/300: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0 · Ricardo 0) — YẾU, chờ anh quyết · (Mac 26/11) máu 3000→2400 + dame 200/150→280/210: trận 22–46s như meme cũ, thắng Doge 6/10 · Ricardo 4/10 · Cheems 9/10 (sim.js) */ GK_SLAB_R=70;
 const GK_SLAM_T=Math.round(0.3*GK_TPS), GK_CROUCH_T=Math.round(0.45*GK_TPS), GK_RIP_T=Math.round(0.35*GK_TPS), GK_HOLD_T=Math.round(0.25*GK_TPS), GK_FLY_T=Math.round(0.55*GK_TPS), GK_THROW_SPD=24;
+// 🪨 (anh 29/11: "đá đáp ra nhanh hơn và chuẩn hơn", "làm trong 1.5s thôi") nhịp RIÊNG của ném sàn: cúi 0.35s · nhổ 0.3s · giữ 0.15s · bay 0.35s (~1.15s cả chiêu), tảng đá bám theo địch lúc bay
+const GK_SLAB_KB=14;   // lực đẩy lùi khi trúng đá
+const GK_S_CROUCH_T=Math.round(0.35*GK_TPS), GK_S_RIP_T=Math.round(0.3*GK_TPS), GK_S_HOLD_T=Math.round(0.15*GK_TPS), GK_S_FLY_T=Math.round(0.35*GK_TPS), GK_S_HOME=0.22;
 const GK_FR=['GK_STAND','GK_LIFT','GK_THROW','GK_CARRY','GK_SUPLEX'].map(n=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/gigachadcat/'+n+'.webp'; return im; });
 let gkPits=[], gkSlabs=[], gkFx=[];
 const _gkH=a=>{ const s=Math.sin(a*91.7+17.3)*43758.5453; return s-Math.floor(s); };
@@ -13066,7 +13069,7 @@ function _gkOnHurt(f,real,attacker,dot){ const G=_gkS(f); if(f.dead || G.form!==
 function _gkTick(f){ const G=_gkS(f); if(f.dead) return;
   if(G.lunge>0) G.lunge--; if(G.waveT>0) G.waveT--; if(G.back>0) G.back--;
   if(G.form==='cat'){
-    if(G.hurt>0){ const d=Math.round(G.hurt*GK_WAVE_K); G.hurt=0; if(d>=1) _gkWave(f,d); }
+    if(G.hurt>0){ const d=Math.round(G.hurt*GK_WAVE_K); G.hurt=0; if(d>=1) _gkWave(f,d, f.hp>0 && f.hp<=f.maxHp*GK_GIGA_AT); }   // đòn làm nó hoá → sóng vẫn đánh nhưng KHÔNG meow (để tiếng meow dài lúc hoá đứng một mình)
     if(f.hp>0 && f.hp<=f.maxHp*GK_GIGA_AT) _gkTransform(f);
     return; }
   if(G.grow>0){ G.grow--; const k=1-G.grow/GK_GROW_T, e=1-Math.pow(1-k,3); f.size=G.base*(1+e); if(G.grow===0) playSample('gk_theme',0.9); }   // to dần gấp đôi · to xong hẳn → nhạc Gigachad (Can You Feel My Heart) vang lên
@@ -13076,11 +13079,15 @@ function _gkTick(f){ const G=_gkS(f); if(f.dead) return;
   if((f.stun||0)>0) return;
   // địch SÁT bên + bê quật sẵn → tóm suplex · không thì ném sàn sẵn → nhổ sàn ném
   let near=null, nd=1e9; for(const o of fighters){ if(o.team===f.team || o.dead || o.hp<=0 || _sdGone(o) || o._gkHeld || o._gkStuck) continue; const d=Math.hypot(o.x-f.x,o.y-f.y)-f.size-o.size; if(d<nd){ nd=d; near=o; } }
-  if(G.cdG<=0 && near && nd<=GK_GRAB_RANGE) _gkGrabStart(f,G,near); else if(G.cdS<=0){ const t=_findClosestEnemy(f.team,f.x,f.y); if(t) _gkSlabStart(f,G,t); }
+  const _slabFly=gkSlabs.some(S=>S.f===f);   // (anh 29/11) đang dùng chiêu ném đá (đá còn bay) → KHÔNG được bê địch
+  if(G.cdG<=0 && !_slabFly && near && nd<=GK_GRAB_RANGE) _gkGrabStart(f,G,near);
+  else if(G.cdS<=0 && !(near && nd<=GK_GRAB_RANGE+f.size*0.6)){ const t=_findClosestEnemy(f.team,f.x,f.y); if(t) _gkSlabStart(f,G,t); }   // (anh 29/11) địch đứng sát → KHÔNG nhổ sàn (trông như bê luôn địch lên)
 }
-function _gkMeowBig(f){ playSample('gk_meow_big',1.0); addShake(5,10); gkFx.push({k:'roar',f,t:0,T:Math.round(0.6*GK_TPS)}); }
+// 🔊 (anh 29/11) sau khi hoá chỉ THỈNH THOẢNG meow: cách lần kêu trước ≥6s (2 chiêu riêng hồi chiêu → trước kia kêu dồn dập)
+const GK_MEOW_GAP=Math.round(6*GK_TPS);
+function _gkMeowBig(f){ const G=f._gk; if(G && G.lastMeow!=null && tick-G.lastMeow<GK_MEOW_GAP) return; if(G) G.lastMeow=tick; playSample('gk_meow_big',1.0); addShake(5,10); gkFx.push({k:'roar',f,t:0,T:Math.round(0.6*GK_TPS)}); }
 // 🔊 sóng âm dạng mèo
-function _gkWave(f,d){ playSample('gk_meow',0.85); addShake(4,8); f._gk.waveT=12;
+function _gkWave(f,d,quiet){ if(!quiet) playSample('gk_meow',0.85); addShake(4,8); f._gk.waveT=12;
   gkFx.push({k:'wave',x:f.x,y:f.y,f,t:0,T:Math.round(0.55*GK_TPS),d});
   for(const o of _gkFoes(f.team)){ const dx=o.x-f.x, dy=o.y-f.y, dist=Math.hypot(dx,dy)||1; if(dist>GK_WAVE_R+(o.size||20)) continue;
     const k=GK_WAVE_KB[0]+(GK_WAVE_KB[1]-GK_WAVE_KB[0])*Math.min(1,dist/GK_WAVE_R); o.vx=dx/dist*k; o.vy=dy/dist*k; _gkHit(o,d,f); }
@@ -13089,7 +13096,8 @@ function _gkWave(f,d){ playSample('gk_meow',0.85); addShake(4,8); f._gk.waveT=12
 // 💪 hoá Gigachad
 function _gkTransform(f){ const G=f._gk; G.form='giga'; G.base=f.size; G.grow=GK_GROW_T; G.cdG=G.cdS=Math.round(1.0*GK_TPS); G.ph=null;
   const h=Math.round(f.maxHp*GK_HEAL); f.hp=Math.min(f.maxHp,f.hp+h); _healFloat(f.x,f.y,f.size,h,f);
-  playSample('gk_meow_long',1.0,null,0.82); addShake(12,26); f.flash=Math.max(f.flash||0,14); gkFx.push({k:'roar',f,t:0,T:Math.round(2.6*GK_TPS)});   // 😼 MEOWWWW trầm DÀI (anh 26/11)
+  G.lastMeow=tick+Math.round(2.6*GK_TPS)-GK_MEOW_GAP+Math.round(3*GK_TPS);   // tiếng meow dài vang ~2.6s → chiêu đầu sau hoá KHÔNG chồng meow
+  playSample('gk_meow_long',1.0); addShake(12,26);   // (anh 29/11) giữ nguyên 1 tiếng gốc, không đổi cao độ f.flash=Math.max(f.flash||0,14); gkFx.push({k:'roar',f,t:0,T:Math.round(2.6*GK_TPS)});   // 😼 MEOWWWW trầm DÀI (anh 26/11)
   gkFx.push({k:'giga',f,t:0,T:Math.round(1.0*GK_TPS)});
   floatTexts.push({x:f.x,y:f.y-f.size*2-30,text:'GIGACAT',color:'#f3e9dc',life:80,huge:true});
 }
@@ -13098,7 +13106,9 @@ function _gkGrabStart(f,G,e){ G.ph='grab'; G.t=0; G.tgt=e; G.dir=Math.sign(e.x-f
 // 🪨 nhổ sàn: chọn chỗ ngay trước mặt (phía địch), khoét hố lõi, nhấc mảnh sàn
 function _gkSlabStart(f,G,t){ G.ph='crouch'; G.t=0; G.tgt=t; G.dir=Math.sign(t.x-f.x)||1; _gkMeowBig(f);
   const a=Math.atan2(t.y-f.y,t.x-f.x), dd=f.size*0.9, sz=Math.max(26,f.size*0.55);
-  G.px=Math.max(sz,Math.min(W-sz,f.x+Math.cos(a)*dd)); G.py=Math.max(sz,Math.min(H-sz,f.y+f.size*0.55+Math.sin(a)*dd*0.5)); G.psz=sz; G.seed=(tick*7+gkPits.length*13)%997; }
+  G.px=Math.max(sz,Math.min(W-sz,f.x+Math.cos(a)*dd)); G.py=Math.max(sz,Math.min(H-sz,f.y+f.size*0.55+Math.sin(a)*dd*0.5));
+  for(const o of fighters){ if(o.team===f.team || o.dead) continue; if(Math.hypot(o.x-G.px,o.y+o.size*0.5-G.py)<o.size+sz){ G.px=Math.max(sz,Math.min(W-sz,f.x-Math.cos(a)*dd)); G.py=Math.max(sz,Math.min(H-sz,f.y+f.size*0.55-Math.sin(a)*dd*0.5)); break; } }   // chỗ nhổ dính chân địch → nhổ phía sau lưng
+  G.psz=sz; G.seed=(tick*7+gkPits.length*13)%997; }
 function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
   if(G.ph==='grab'){ const e=G.tgt;
     if(!e || e.dead){ G.ph=null; G.cdG=GK_CD; return; }
@@ -13117,20 +13127,23 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
       gkFx.push({k:'smash',x:G.sx1,y:G.sy1+e.size*0.4,s:e.size*0.8,seed:tick%97,t:0,T:Math.round(0.5*GK_TPS)});
       G.ph=null; G.cdG=GK_CD; G.tgt=null; G.back=22; }
     return; }
-  if(G.ph==='crouch'){ if(G.t===Math.round(GK_CROUCH_T*0.6)){ spawnParticles(G.px,G.py,'#8d7b68',10,false,false); addShake(4,8); }
-    if(G.t>=GK_CROUCH_T){ G.ph='rip'; G.t=0; playSample('se_rock_break',0.7,0.45); addShake(8,12);
+  if(G.ph==='crouch'){ if(G.t===Math.round(GK_S_CROUCH_T*0.6)){ spawnParticles(G.px,G.py,'#8d7b68',10,false,false); addShake(4,8); }
+    if(G.t>=GK_S_CROUCH_T){ G.ph='rip'; G.t=0; playSample('se_rock_break',0.7,0.45); addShake(8,12);
       gkPits.push({x:G.px,y:G.py,s:G.psz,seed:G.seed,t0:tick}); if(gkPits.length>10) gkPits.shift();   // hố lõi đá ở lại
       G.slab={x:G.px,y:G.py,s:G.psz,seed:G.seed,rot:0}; for(let i=0;i<10;i++) spawnParticles(G.px+(_gkH(i+G.seed)-0.5)*G.psz*2,G.py+(_gkH(i*3+G.seed)-0.5)*G.psz,'#6d5f52',1,false,false); }
     return; }
-  if(G.ph==='rip'){ const k=Math.min(1,G.t/GK_RIP_T), e=1-Math.pow(1-k,2), S=G.slab;   // mảnh sàn nhấc dần lên trên đầu
+  if(G.ph==='rip'){ const k=Math.min(1,G.t/GK_S_RIP_T), e=1-Math.pow(1-k,2), S=G.slab;   // mảnh sàn nhấc dần lên trên đầu
     S.x=G.px+(f.x-G.px)*e; S.y=G.py+((f.y-f.size*1.35)-G.py)*e; S.rot=0.25*Math.sin(k*Math.PI);
-    if(G.t>=GK_RIP_T+GK_HOLD_T){ const t=G.tgt&&!G.tgt.dead?G.tgt:_findClosestEnemy(f.team,f.x,f.y);
-      const lead=GK_FLY_T*0.8, tx=t?Math.max(20,Math.min(W-20,t.x+(t.vx||0)*lead)):W-f.x, ty=t?Math.max(20,Math.min(H-20,t.y+(t.vy||0)*lead)):H/2;   // ném ĐÓN ĐẦU chỗ địch sắp tới
-      gkSlabs.push({x:S.x,y:S.y,x0:S.x,y0:S.y,x1:tx,y1:ty,s:S.s,seed:S.seed,t:0,T:GK_FLY_T,f,team:f.team,rot:0});
+    if(G.t>=GK_S_RIP_T+GK_S_HOLD_T){ const t=G.tgt&&!G.tgt.dead?G.tgt:_findClosestEnemy(f.team,f.x,f.y);
+      const lead=GK_S_FLY_T*0.6, tx=t?Math.max(20,Math.min(W-20,t.x+(t.vx||0)*lead)):W-f.x, ty=t?Math.max(20,Math.min(H-20,t.y+(t.vy||0)*lead)):H/2;   // ném ĐÓN ĐẦU chỗ địch sắp tới
+      gkSlabs.push({x:S.x,y:S.y,x0:S.x,y0:S.y,x1:tx,y1:ty,s:S.s,seed:S.seed,t:0,T:GK_S_FLY_T,f,team:f.team,rot:0,tgt:t});
       playSample('punch1',0.55); G.slab=null; G.ph=null; G.cdS=GK_CD; G.tgt=null; G.lunge=14; G.dir=Math.sign(tx-f.x)||G.dir||1; }
     return; }
 }
 // 🌍 thế giới (sau _bounceFighters): địch bị nhấc · bị ném bay vào tường · mảnh sàn bay
+// ⛔ (anh 29/11, nhắc NHIỀU LẦN) HARD CC = CỨNG ĐƠ: ảnh động (gif / sprite sheet) đứng ở 1 khung, không đổi ảnh tấn công, không nhún bước.
+//    Mọi kiểu khống chế cứng mới (đóng băng, bị bê, cắm đầu xuống sàn…) → thêm điều kiện vào đây.
+function _hardCC(f){ return !!f && (((f._mlemFreezeT||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0)); }
 const GK_POP_T=Math.round(0.35*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
 function _gkWorldTick(){
   for(const e of fighters){ const S=e._gkStuck; if(!S) continue; if(e.dead){ e._gkStuck=null; continue; }
@@ -13156,9 +13169,11 @@ function _gkWorldTick(){
         playSample('hit_heavy',0.6,0.35); playSample('se_rock_break',0.5,0.35); addShake(14,18);
         gkFx.push({k:'wall',x:F.vx>0?W:0,y:e.y,s:e.size,t:0,T:Math.round(0.7*GK_TPS)}); spawnParticles(e.x,e.y,'#9e9e9e',14,false,false); } } }
   for(let i=gkSlabs.length-1;i>=0;i--){ const S=gkSlabs[i]; S.t++; const k=Math.min(1,S.t/S.T);
+    if(S.tgt && !S.tgt.dead && k<0.75){ S.x1+=(S.tgt.x-S.x1)*GK_S_HOME; S.y1+=(S.tgt.y-S.y1)*GK_S_HOME; }   // 🎯 bám theo địch
     S.x=S.x0+(S.x1-S.x0)*k; S.y=S.y0+(S.y1-S.y0)*k-Math.sin(k*Math.PI)*S.s*2.2; S.rot+=0.22;
     if(k>=1){ gkSlabs.splice(i,1);
-      for(const o of _gkFoes(S.team)) if(Math.hypot(o.x-S.x1,o.y-S.y1)<GK_SLAB_R+(o.size||20)*0.7) _gkHit(o,GK_SLAB_DMG,S.f);
+      for(const o of _gkFoes(S.team)) if(Math.hypot(o.x-S.x1,o.y-S.y1)<GK_SLAB_R+(o.size||20)*0.7){ _gkHit(o,GK_SLAB_DMG,S.f);
+        if(!o._gkStuck && !o._gkHeld){ const dx=o.x-S.x1, dy=o.y-S.y1, dd=Math.hypot(dx,dy)||1, ax=dd<4?(S.x1-S.x0):dx, ay=dd<4?(S.y1-S.y0):dy, al=Math.hypot(ax,ay)||1; o.vx=ax/al*GK_SLAB_KB; o.vy=ay/al*GK_SLAB_KB; } }   // (anh 29/11) trúng đá → bị ĐẨY LÙI (theo hướng đá bay nếu trúng ngay tâm)
       playSample('se_rock_break',0.8,0.6); addShake(12,16);
       gkFx.push({k:'smash',x:S.x1,y:S.y1,s:S.s,seed:S.seed,t:0,T:Math.round(0.6*GK_TPS)});
       for(let j=0;j<16;j++) spawnParticles(S.x1,S.y1,j%2?'#7a6a5c':'#b8a898',1,false,false); } }
@@ -13221,11 +13236,11 @@ function _gkDrawOver(){ const u=W/480;
 // 🤸 ĐỘNG TÁC THÂN (anh 26/11: tương tác sàn / đối thủ thì thân phải chuyển động tương ứng) — trả [scaleX, scaleY, offX, offY, rotation], chân giữ trên sàn
 //    cúi xuống lấy tay cắm đất (dồn thấp + ngả về phía mục tiêu) → bật người vươn lên nhấc (duỗi cao, ngả nhẹ ra sau) → ném: lao người tới trước · dạng mèo: phồng ngực gồng lúc gầm sóng âm
 function _gkPose(f){ const G=f._gk; if(!G) return null; const sz=f.size, dir=G.dir||1; let sx=1, sy=1, ox=0, rot=0;
-  if(G.ph==='crouch'){ const e=Math.min(1,G.t/GK_CROUCH_T), k=1-Math.pow(1-e,2); sy=1-0.2*k; sx=1+0.1*k; rot=dir*0.18*k; ox=dir*sz*0.12*k; }
+  if(G.ph==='crouch'){ const e=Math.min(1,G.t/GK_S_CROUCH_T), k=1-Math.pow(1-e,2); sy=1-0.2*k; sx=1+0.1*k; rot=dir*0.18*k; ox=dir*sz*0.12*k; }
   else if(G.ph==='grab'){ const e=Math.min(1,G.t/(GK_RIP_T+GK_HOLD_T)), k=e*e; sy=0.9+0.12*Math.min(1,G.t/GK_RIP_T); sx=1.05-0.06*Math.min(1,G.t/GK_RIP_T); rot=-dir*0.1*k; }   // bê địch lên, ngả nhẹ ra sau lấy đà
   else if(G.ph==='slam'){ const k=Math.min(1,G.t/GK_SLAM_T); rot=-dir*0.18*k; ox=-dir*sz*0.12*k; sy=1-0.06*k; }   // đổ người ra sau (ảnh suplex) + ngả thêm
   else if(G.back>0){ const k=G.back/22; rot=-dir*0.18*k; ox=-dir*sz*0.12*k; sy=1-0.08*Math.sin(k*Math.PI); sx=1+0.05*Math.sin(k*Math.PI); }   // nằm cầu xong bật dậy
-  else if(G.ph==='rip'){ const e=Math.min(1,G.t/GK_RIP_T), k=1-Math.pow(1-e,3); sy=0.8+0.27*k; sx=1.1-0.14*k; rot=dir*(0.18-0.26*k); if(G.t>GK_RIP_T){ const w=Math.sin(G.t*0.5)*0.015; sy+=w; } }   // vươn lên, ngả ra sau lấy đà
+  else if(G.ph==='rip'){ const e=Math.min(1,G.t/GK_S_RIP_T), k=1-Math.pow(1-e,3); sy=0.8+0.27*k; sx=1.1-0.14*k; rot=dir*(0.18-0.26*k); if(G.t>GK_S_RIP_T){ const w=Math.sin(G.t*0.5)*0.015; sy+=w; } }   // vươn lên, ngả ra sau lấy đà
   else if(G.lunge>0){ const k=Math.sin(G.lunge/14*Math.PI); rot=dir*0.22*k; ox=dir*sz*0.28*k; sy=1-0.06*k; sx=1+0.05*k; }   // ném: lao người tới
   else if(G.waveT>0){ const k=Math.sin(G.waveT/12*Math.PI); sx=1+0.1*k; sy=1-0.07*k; }
   else return null;
@@ -25925,9 +25940,10 @@ class Fighter {
     const _noWalk=(this.type==='ricardo'&&this.ricardoDanceTimer>0)||this.dead||this.type==='scootercat';   // 🛵 xe chạy chứ không bước
     const _bAmpMax=s*0.16;
     let _bounce=0;
+    const _hcc=_hardCC(this);
     if(!_noWalk){
       this._walkPhase=(this._walkPhase||0)+Math.min(0.62,_spd*0.085);
-      _bounce=Math.abs(Math.sin(this._walkPhase))*Math.min(_bAmpMax,_spd*1.1);
+      _bounce=_hcc?0:Math.abs(Math.sin(this._walkPhase))*Math.min(_bAmpMax,_spd*1.1);
     }
     // ☭ Stalin Cat đang mở domain: nhún nhảy nhẹ theo nhạc — cộng thêm vào nhịp nhún đi bộ, kể cả lúc đứng yên
     if(this.type==='stalincat' && (this._slDomainT||0)>0 && !this.dead){
@@ -26259,7 +26275,7 @@ class Fighter {
     if(this.type==='sans') this._sxImg=img;   // 💀 ảnh cho khung phim 24 bước + bóng mờ lách đạn
     if(this.type==='duolingo'){ const _e=_duoPick(this); if(_e.im && _e.im.naturalWidth) img=_e.im; }   // 🦉 dạng theo đồng hồ học muộn
     // 🧊 bị đóng băng (hard CC): giữ NGUYÊN ảnh lúc bị đóng — không đổi dáng/ảnh tấn công, ảnh động cũng đứng ở 1 khung (xem _frzIdx)
-    if((this._mlemFreezeT||0)>0){ if(!this._frzSel) this._frzSel=img; else img=this._frzSel; } else this._frzSel=null;
+    if(_hardCC(this)){ if(!this._frzSel) this._frzSel=img; else img=this._frzSel; } else this._frzSel=null;
     if(img){
       // Ricardo: thu nhỏ avatar lúc tấn công 15% | Screaming Marmot: GIF hét phóng to thêm 95% (1.5x rồi +30% nữa)
       if(_FR_TYPES.has(this.type) && (this._frBites||0)>0 && !((img._frames||1)>1)) img=_frBloody(img,Math.min(6,this._frBites));
@@ -26305,7 +26321,7 @@ class Fighter {
         // 🧊 bị Mlem Cat đóng băng → ĐỨNG HÌNH ở đúng khung lúc bị đóng (ảnh động không chạy tiếp; không thì lớp tuyết
         //    dựng theo cả tấm sheet đổi theo từng khung → nháy liên tục như tia sét)
         let _gI=_gIdx;
-        if((this._mlemFreezeT||0)>0){ if(this._frzImg!==img){ this._frzImg=img; this._frzIdx=_gIdx; } _gI=this._frzIdx%img._frames; }
+        if(_hardCC(this)){ if(this._frzImg!==img){ this._frzImg=img; this._frzIdx=_gIdx; } _gI=this._frzIdx%img._frames; }
         else this._frzImg=null;
         const asp=_gFw/_gFh;
         if(asp>=1){ dw=_d; dh=_d/asp; } else { dh=_d; dw=_d*asp; }
