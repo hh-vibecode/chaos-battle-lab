@@ -113,17 +113,15 @@ Bài học công cụ: `--arena` dùng mã `space / beach / xmas / grass / volca
   → Mô tả 1 dòng có tên 2 meme + hashtag riêng từng con (vd `#evillarry #adolfcatler #memes #memebattle #shorts`), bỏ `#autobattler`.
   → Từ khoá đang lên (ý tưởng meme mới): huss huss huss (~750K/tháng, đã gắn LeSunshine Ver 749) · crab rave ~350K · gta 6 meme ~306K · jensen huang meme ~211K · ahh almost almost ~188K · while they're out partying ~189K.
 
-## 📅 KẾ HOẠCH 1–10/12 (29/11, CHỜ ANH DUYỆT, CHƯA QUAY) — anh chốt: 1 video/ngày, đăng 19h
-Chuẩn quay mới: mở đầu cận mặt (`tools/x/short-open.py`), meme nhỏ 10%, ≤28s, có điểm nhấn. Chưa sim (trừ Azel vs Battle Cat). Lọc seed tối đa 20 lần, không ra thì báo anh.
-| Ngày | Trận | Điểm nhấn | THẮNG | Sân |
+## 📅 LỊCH 1–8/12 (anh CHỐT 29/11) — 1 video/ngày, đăng 19h · đang quay lô `out/batch-2911/run.sh` (≤50 seed / trận, không ra thì để lại)
+Chuẩn: mở đầu cận mặt (short-open.py), meme nhỏ 10%, 20–28s. Bỏ Cornelius vs Catvader, Gigacat vs A Lotta, Doorbell Chud vs Troll Face, Boxing vs Gigachad, Bruce Lee vs Morse, LeSunshine vs Poor Dog.
+| Ngày | Trận | THẮNG | Sân | Ghi chú |
 |---|---|---|---|---|
-| 1/12 | Meowl vs Ricardo Milos | Meowl ra mắt, Ricardo ngẩn ngơ, lông dính rồi bung | Meowl | space |
-| 2/12 | Azel vs Battle Cat (anh yêu cầu) | 2 Macho Cat mới; Cat God chưởng lỗ nhưng KHÔNG AI RƠI HỐ | Battle Cat | volcano |
-| 3/12 | Electric Guitar Cat vs Sans | Megalovania đấu Megalovania (bình luận 144 like) | Sans | grass |
-| 4/12 | Gigacat vs A Lotta Dame Guy | quật cắm đầu vs cưa máy | A Lotta | volcano |
-| 5/12 | Doorbell Chud vs Troll Face | meme Mỹ + Troll Face 79% | Doorbell Chud | beach |
-| 6/12 | Bread Cat vs Ninja Cat | người xem đòi (38 like) | Ninja Cat | space |
-| 7/12 | Boxing Cat vs Gigachad | người xem đòi, meme Mỹ | Gigachad | grass |
-| 8/12 | Bruce Lee Cat vs Morse Code Cat | VFX mực tàu mới | Morse | xmas |
-| 9/12 | **Troll Face vs LeSunshine** (anh đổi 29/11, thay LeSunshine vs Poor Dog) | huss huss | **Troll Face** (anh chốt) | space |
-| 10/12 | Cornelius vs Catvader | người xem đòi (16 like) | Cornelius | xmas |
+| 1/12 | Meowl vs Ricardo Milos | Meowl | space | Meowl ra mắt, phải có New Soul |
+| 2/12 | Azel vs Battle Cat | Battle Cat | volcano | KHÔNG AI RƠI HỐ (ưu tiên có Cat God) · 2 Macho Cat |
+| 3/12 | Electric Guitar Cat vs Sans | Sans | grass | Megalovania vs Megalovania |
+| 4/12 | Gigacat vs Doorbell Chud | Gigacat | volcano | phải có quật cắm đầu |
+| 5/12 | Bread Cat vs Ninja Cat | Ninja Cat | xmas | |
+| 6/12 | Bruce Lee Cat vs Boxing Cat | Bruce Lee | grass | VFX mực tàu |
+| 7/12 | Poor Dog vs Scream Cat | ngẫu nhiên, trận sát nhất | space | |
+| 8/12 | Troll Face vs LeSunshine | Troll Face | beach | |
