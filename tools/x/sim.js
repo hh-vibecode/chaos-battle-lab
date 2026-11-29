@@ -37,7 +37,7 @@ const up = async (u) => { try { const r = await fetch(u, { signal: AbortSignal.t
     if (line.startsWith('R ')) { const r = JSON.parse(line.slice(2)); res.push(r);
       const hp = r.hp.map(h => `${h[0]} ${h[1]}/${h[2]}${h[3] ? '✝' : ''}`).join(' · ');
       if (DPS) { console.log(`dame ${String(r.dealt).padStart(5)} trong ${String(r.t).padStart(4)}s  seed ${r.seed}  (${r.realSec}s thật)${r.extra !== undefined ? '  ' + JSON.stringify(r.extra) : ''}${r.errs && r.errs.length ? '  ⚠️ ' + r.errs.join(' | ') : ''}`); continue; }
-      console.log(`${(r.win || 'hoà').padEnd(18)} ${String(r.t).padStart(5)}s  seed ${r.seed}  ${hp}  (${r.realSec}s thật)${r.extra !== undefined ? '  ' + JSON.stringify(r.extra) : ''}${r.errs && r.errs.length ? '  ⚠️ ' + r.errs.join(' | ') : ''}`); }
+      console.log(`${(r.win || 'hoà').padEnd(18)} ${r.t.toFixed(2).padStart(6)}s  seed ${r.seed}  ${hp}  (${r.realSec}s thật)${r.extra !== undefined ? '  ' + JSON.stringify(r.extra) : ''}${r.errs && r.errs.length ? '  ⚠️ ' + r.errs.join(' | ') : ''}`); }
     else if (/EXC|Error|no page/.test(line)) console.log(line.slice(0, 300)); } });
   ch.stderr.on('data', d => process.stderr.write(d));
   await new Promise(r => ch.on('close', r));

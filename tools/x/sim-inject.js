@@ -58,6 +58,6 @@
     const a = fighters.find(f => f.slotIdx === 0), b = fighters.find(f => f.slotIdx === 1);
     let win = null; if (a && b) { if (a.dead && !b.dead) win = B; else if (b.dead && !a.dead) win = A; else if (!a.dead && !b.dead) win = (a.hp / a.maxHp >= b.hp / b.maxHp ? A : B) + '?'; }
     const dealt = Math.round((_matchStats[0] && _matchStats[0].dmg) || 0);
-    return { A, B, seed: o.seed, dealt, win, t: +(koAt != null ? koAt : __vt - v0).toFixed(1), hp, realSec: +((RT.now() - t0) / 1000).toFixed(1), errs: S.errs.slice(0, 4), extra: o.extra ? (() => { try { return (0, eval)(o.extra); } catch (e) { return 'extra: ' + e.message; } })() : undefined };
+    return { A, B, seed: o.seed, dealt, win, t: +(koAt != null ? koAt : __vt - v0).toFixed(2), hp, realSec: +((RT.now() - t0) / 1000).toFixed(1), errs: S.errs.slice(0, 4), extra: o.extra ? (() => { try { return (0, eval)(o.extra); } catch (e) { return 'extra: ' + e.message; } })() : undefined };
   };
 })();
