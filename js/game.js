@@ -13188,6 +13188,7 @@ function _mwlDrawOver(){ const u=W/480;
     else if(q.k==='down'){ ctx.save(); ctx.globalAlpha=0.85*Math.min(1,(q.T-q.t)/20); ctx.strokeStyle='#f7f2e8'; ctx.lineWidth=Math.max(0.6,q.s*0.22); ctx.lineCap='round';   // lông tơ: vài sợi toả từ 1 điểm
       for(let j=0;j<5;j++){ const a=j/5*Math.PI*2+q.ph+q.t*0.01; ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineTo(q.x+Math.cos(a)*q.s,q.y+Math.sin(a)*q.s); ctx.stroke(); } ctx.restore(); } } }
 
+const _gkH=a=>{ const s=Math.sin(a*91.7+17.3)*43758.5453; return s-Math.floor(s); };
 function _gkS(f){ return f._gk||(f._gk={form:'cat', hurt:0, hurtFrom:null, cd:Math.round(1.2*GK_TPS), ph:null, t:0, grow:0, base:f.size}); }
 function _gkGiga(f){ return !!(f && f._gk && f._gk.form==='giga'); }
 function _gkBusy(f){ return !!(f && f._gk && f._gk.ph); }
