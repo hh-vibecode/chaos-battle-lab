@@ -779,7 +779,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     loadingcat: { key:'loadingcat', defaultName:'Loading Cat', emoji:'⏳', color:'#90a4ae', hp:1000, speed:5, size:47, skill:'Có 1 mũi tên Yaka (kiểu Yondu) vĩnh viễn. Xen kẽ ngẫu nhiên: Loading 3-7s (đứng yên, vòng loading xoay giữa trán, điều khiển mũi tên bay theo quán tính lượn vòng đâm xuyên địch — mỗi lượt xuyên qua 80 dame + thủng 1 lỗ nhỏ, phải lượn vòng lại mới đâm tiếp) rồi Di chuyển 3-5s (mũi tên cắm im vào tường, đi lang thang bình thường).' },
     capybara: { key:'capybara', emoji:'🐹', color:'#8d6e63', hp:1000, speed:5, size:52, defaultName:'Capybara', skill:'Vào trận đã ở DẠNG DUNG HỢP (2 con cưỡi nhau) 1000 máu, CHỈ có đúng 1 chiêu: cứ 2.5s lại đứng yên tích lực 1s rồi lao húc về phía địch — trúng thì 150 dmg và đẩy văng rất mạnh (chỉ đẩy văng, không có dame đập tường). Không có đòn cận chiến nào ở dạng này. Khi ăn đòn chí mạng, thay vì chết thì BẬT VĂNG ra làm 2 con — con dùng AVATAR CHÍNH 300 máu (không đánh, chỉ lạch bạch đi qua đi lại), con CẦM DAO (ô ảnh phụ) 200 máu và còn đánh cận chiến 45 dmg. Sống sót qua 5s ở dạng tách thì 2 con hợp lại làm 1 với 500 máu (rồi lại tụt xuống 0 là tách tiếp, lặp vô hạn); mất 1 con trong 5s đó thì không hợp lại được nữa.' },
     catexe: { key:'catexe', defaultName:'Cat.exe', emoji:'💻', color:'#2f6fe0', hp:1000, speed:5, size:46, skill:'Không đánh thường — chỉ HÚC (55 dame / cú). Mỗi lần va chạm địch hoặc tường +20% RAM (thanh dưới chân), lúc thường đi mượt. RAM 100% → NOT RESPONDING 10s: mặt ngáo phát sáng, RỚT KHUNG HÌNH — lao thẳng nhưng cứ 0.3s mới giật cóc tới chỗ mới 1 lần, có lúc giật LÙI, sát tường có lúc lag văng ra ngoài sân rồi giật về (hết 10s mà đang ở ngoài là rơi xuống vũ trụ, thua luôn); địch húc vào nó lúc này bị MÉO MẶT, mỗi cú lõm thêm 1 chỗ + bầm đỏ; cứ 0.6s để lại 1 bản sao treo hình (giữ 3 bản, húc vào bị nảy như tường + 45 dame), mọi cú húc KHÔNG gây dame ngay mà treo Loading… trên đầu địch (65 / cú); hết 10s nổ dồn toàn bộ + 20% sát thương chuẩn rồi về mặt nghiêm túc, RAM về 0.' },
-    gigachadcat: { key:'gigachadcat', defaultName:'Gigacat', emoji:'😼', color:'#e8ddd0', hp:1000, speed:5, size:46, skill:'Mèo mặt người cằm vuông. DẠNG MÈO: không đánh thường — mỗi lần ăn đòn kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận. Còn 40% máu: hồi 25% máu, HOÁ GIGACHAD (thân Gigachad, đầu mèo) to gấp đôi. DẠNG GIGACHAD (hồi chiêu 3s, meow to trước mỗi chiêu): địch đang sát bên → TÓM, BÊ qua đầu rồi ĐỔ NGƯỜI RA SAU quật cắm xuống sàn kiểu WWE suplex (400 dame, nứt sàn); không ai sát → cắm tay xuống NHỔ 1 MẢNH SÀN (chỉ lớp mặt, để lại hố lõi đất đá) ném vào địch (300 dame vùng).' },
+    gigachadcat: { key:'gigachadcat', defaultName:'Gigacat', emoji:'😼', color:'#e8ddd0', hp:1000, speed:5, size:46, skill:'Mèo mặt người cằm vuông. DẠNG MÈO: không đánh thường — mỗi lần ăn đòn kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận. Còn 60% máu: hồi 25% máu, HOÁ GIGACHAD (thân Gigachad, đầu mèo) to gấp đôi. DẠNG GIGACHAD (2 chiêu riêng, mỗi chiêu hồi 3s, meow to trước mỗi chiêu): địch đang sát bên → TÓM, BÊ qua đầu rồi ĐỔ NGƯỜI RA SAU quật cắm xuống sàn kiểu WWE suplex (300 dame, nứt sàn); không ai sát → cắm tay xuống NHỔ 1 MẢNH SÀN (chỉ lớp mặt, để lại hố lõi đất đá) ném vào địch (200 dame vùng).' },
     battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats. 1000 máu. Cứ 10s kêu "meow". Không đánh thường — CHẠM địch là CẮN 75 dame (hồi 0.7s). Máu tụt qua mốc 800 / 400 / 200 → SÓNG XUNG KÍCH kiểu boss (hất văng mọi địch quanh nó, bất tử 1s) rồi gọi 1 con mèo — mốc 800 và 400 lần lượt ra Wall Cat (500 máu, chỉ ăn 75% dame, địch ưu tiên đánh nó, chạm 10 dame) và Crazed Macho Cat (100 máu, lao vào địch gần nhất, mỗi 2s HUÝCH combo 2 cú trái–phải 63 + đẩy lùi), con nào trước thì ngẫu nhiên · mốc 200 KHÔNG hất văng mà gọi thẳng CAT GOD (cả trận đứng hình, thần hạ xuống, meow rồi CHƯỞNG THỦNG 1 lỗ tròn lớn giữa sân: meme nào đứng trên lỗ — CẢ PHE MÌNH, kể cả Battle Cat — rơi thẳng vào vũ trụ; đứng ngoài thì sống → có thể hoà / tự hại đội).' },
     sans: { key:'sans', defaultName:'Sans - The Unknown', emoji:'💀', color:'#5b8fd6', hp:1, speed:5, size:46, skill:'Không có đòn đánh thường. CHỈ CÓ 1 MÁU nhưng có 25 LẦN NÉ (MISS): mọi dạng dame — cận chiến, đạn thường, đạn dò đường, tia, nổ, AOE, aura, cháy, độc — đều MISS và trừ 1 lần né (dame liên tục cùng 1 nguồn tính tối đa 1 lần / 0.5s); hết 25 lần né thì dính 1 đòn là gục. Vào trận cả sân là THẾ GIỚI UNDERTALE (nền đen, khung trắng, thanh máu vàng/đỏ) và Sans ở dạng pixel. Mỗi 4s gọi đầu rồng Gaster Blaster ngoài mép sàn, mỗi lần thêm 1 đầu (4s: 1 đầu, 8s: 2 đầu, 12s: 3 đầu…); mỗi đầu chốt vị trí địch lúc hiện, tích tụ 1s rồi bắn tia plasma trắng khổng lồ 100 dmg (chạy khỏi chỗ đã chốt là né được); trúng tia thì bị LỬA XANH thiêu như cháy của Adolf (10 dame mỗi 0.5s trong 4s). Vào trận 8s: màn hình Undertale vỡ tan, sàn thường hiện lại, Sans thoát ra thế giới thật và thổi kèn Megalovania — Electric Guitar Cat và Bongo Cat hiện ra chơi cùng; Địch thua Sans cháy thành tro.' },
     fanchar: { key:'fanchar', defaultName:'Fan', emoji:'🧑', color:'#8ab4ff', hp:1000, speed:5, size:48, skill:'Nhân vật của người bình luận — skill riêng do chính họ nghĩ ra (xem FAN_SKILLS).' },
@@ -13049,8 +13049,8 @@ function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const 
 //   Hố lõi đá ở lại tới hết trận (sàn 3 lớp: mặt · lõi · trời — chỉ đòn thủng như Cat God mới lộ trời).
 const GK_TPS=60*GAME_SPEED*TIME_SCALE;
 const GK_WAVE_K=0.5, GK_WAVE_R=190, GK_WAVE_KB=[13,7];
-const GK_GIGA_AT=0.4, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS);
-const GK_CD=Math.round(3*GK_TPS), GK_GRAB_DMG=400, GK_GRAB_RANGE=30, GK_SLAB_DMG=300,   /* ⚖️ (anh 27/11) máu về 1000 (anh: "1k máu thôi") + dame 280/210→400/300: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0 · Ricardo 0) — YẾU, chờ anh quyết · (Mac 26/11) máu 3000→2400 + dame 200/150→280/210: trận 22–46s như meme cũ, thắng Doge 6/10 · Ricardo 4/10 · Cheems 9/10 (sim.js) */ GK_SLAB_R=70;
+const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS);
+const GK_CD=Math.round(3*GK_TPS), GK_GRAB_DMG=300, GK_GRAB_RANGE=30, GK_SLAB_DMG=200,   /* ⚖️ (anh 29/11) bê quật 300 · ném sàn 200 · hoá Gigachad ở 60% máu · 2 chiêu hồi RIÊNG (cdG / cdS, mỗi chiêu 3s) · (anh 27/11) máu về 1000 (anh: "1k máu thôi") + dame 280/210→400/300: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0 · Ricardo 0) — YẾU, chờ anh quyết · (Mac 26/11) máu 3000→2400 + dame 200/150→280/210: trận 22–46s như meme cũ, thắng Doge 6/10 · Ricardo 4/10 · Cheems 9/10 (sim.js) */ GK_SLAB_R=70;
 const GK_SLAM_T=Math.round(0.3*GK_TPS), GK_CROUCH_T=Math.round(0.45*GK_TPS), GK_RIP_T=Math.round(0.35*GK_TPS), GK_HOLD_T=Math.round(0.25*GK_TPS), GK_FLY_T=Math.round(0.55*GK_TPS), GK_THROW_SPD=24;
 const GK_FR=['GK_STAND','GK_LIFT','GK_THROW','GK_CARRY','GK_SUPLEX'].map(n=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/gigachadcat/'+n+'.webp'; return im; });
 let gkPits=[], gkSlabs=[], gkFx=[];
@@ -13070,12 +13070,13 @@ function _gkTick(f){ const G=_gkS(f); if(f.dead) return;
     if(f.hp>0 && f.hp<=f.maxHp*GK_GIGA_AT) _gkTransform(f);
     return; }
   if(G.grow>0){ G.grow--; const k=1-G.grow/GK_GROW_T, e=1-Math.pow(1-k,3); f.size=G.base*(1+e); if(G.grow===0) playSample('gk_theme',0.9); }   // to dần gấp đôi · to xong hẳn → nhạc Gigachad (Can You Feel My Heart) vang lên
+  if(G.cdG==null){ G.cdG=G.cd||0; G.cdS=G.cd||0; }
+  if(G.cdG>0) G.cdG--; if(G.cdS>0) G.cdS--;   // (anh 29/11) bê quật + ném sàn là 2 CHIÊU RIÊNG → mỗi chiêu 1 đồng hồ hồi chiêu
   if(G.ph){ _gkPhase(f,G); return; }   // (grab → slam = suplex)
-  if(G.cd>0){ G.cd--; return; }
   if((f.stun||0)>0) return;
-  // chiêu sẵn sàng: địch SÁT bên → tóm ném tường · không thì nhổ sàn ném
+  // địch SÁT bên + bê quật sẵn → tóm suplex · không thì ném sàn sẵn → nhổ sàn ném
   let near=null, nd=1e9; for(const o of fighters){ if(o.team===f.team || o.dead || o.hp<=0 || _sdGone(o) || o._gkHeld) continue; const d=Math.hypot(o.x-f.x,o.y-f.y)-f.size-o.size; if(d<nd){ nd=d; near=o; } }
-  if(near && nd<=GK_GRAB_RANGE) _gkGrabStart(f,G,near); else { const t=_findClosestEnemy(f.team,f.x,f.y); if(t) _gkSlabStart(f,G,t); }
+  if(G.cdG<=0 && near && nd<=GK_GRAB_RANGE) _gkGrabStart(f,G,near); else if(G.cdS<=0){ const t=_findClosestEnemy(f.team,f.x,f.y); if(t) _gkSlabStart(f,G,t); }
 }
 function _gkMeowBig(f){ playSample('gk_meow_big',1.0); addShake(5,10); gkFx.push({k:'roar',f,t:0,T:Math.round(0.6*GK_TPS)}); }
 // 🔊 sóng âm dạng mèo
@@ -13086,7 +13087,7 @@ function _gkWave(f,d){ playSample('gk_meow',0.85); addShake(4,8); f._gk.waveT=12
   floatTexts.push({x:f.x,y:f.y-f.size-26,text:'MEOW',color:'#e8ddd0',life:34,big:true});
 }
 // 💪 hoá Gigachad
-function _gkTransform(f){ const G=f._gk; G.form='giga'; G.base=f.size; G.grow=GK_GROW_T; G.cd=Math.round(1.0*GK_TPS); G.ph=null;
+function _gkTransform(f){ const G=f._gk; G.form='giga'; G.base=f.size; G.grow=GK_GROW_T; G.cdG=G.cdS=Math.round(1.0*GK_TPS); G.ph=null;
   const h=Math.round(f.maxHp*GK_HEAL); f.hp=Math.min(f.maxHp,f.hp+h); _healFloat(f.x,f.y,f.size,h,f);
   playSample('gk_meow_long',1.0,null,0.82); addShake(12,26); f.flash=Math.max(f.flash||0,14); gkFx.push({k:'roar',f,t:0,T:Math.round(2.6*GK_TPS)});   // 😼 MEOWWWW trầm DÀI (anh 26/11)
   gkFx.push({k:'giga',f,t:0,T:Math.round(1.0*GK_TPS)});
@@ -13100,20 +13101,20 @@ function _gkSlabStart(f,G,t){ G.ph='crouch'; G.t=0; G.tgt=t; G.dir=Math.sign(t.x
   G.px=Math.max(sz,Math.min(W-sz,f.x+Math.cos(a)*dd)); G.py=Math.max(sz,Math.min(H-sz,f.y+f.size*0.55+Math.sin(a)*dd*0.5)); G.psz=sz; G.seed=(tick*7+gkPits.length*13)%997; }
 function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
   if(G.ph==='grab'){ const e=G.tgt;
-    if(!e || e.dead){ G.ph=null; G.cd=GK_CD; return; }
+    if(!e || e.dead){ G.ph=null; G.cdG=GK_CD; return; }
     e.stun=Math.max(e.stun||0,3); e.vx=0; e.vy=0;   // bị nhấc lên: đứng trơ (vị trí ghim ở _gkWorldTick)
     if(G.t>=GK_RIP_T+GK_HOLD_T){ G.ph='slam'; G.t=0; G.sx0=e.x; G.sy0=e.y;   // ĐỔ NGƯỜI RA SAU: địch vẽ vòng cung qua đầu cắm xuống sàn SAU LưNG
       const b=-(G.dir||1); G.sx1=Math.max(e.size,Math.min(W-e.size,f.x+b*(f.size*0.9+e.size))); G.sy1=Math.max(e.size,Math.min(H-e.size,f.y+f.size*0.35)); playSample('punch1',0.5); }
     return; }
   if(G.ph==='slam'){ const e=G.tgt;
-    if(!e || e.dead){ G.ph=null; G.cd=GK_CD; G.back=18; return; }
+    if(!e || e.dead){ G.ph=null; G.cdG=GK_CD; G.back=18; return; }
     e.stun=Math.max(e.stun||0,3); e.vx=0; e.vy=0;
     if(G.t>=GK_SLAM_T){ e._gkHeld=null; e.x=G.sx1; e.y=G.sy1;   // 💥 CẮM XUỐNG SÀN
       e.takeDamage(GK_GRAB_DMG,f); e.stun=Math.max(e.stun||0,Math.round(1.0*GK_TPS));   // (anh 26/11) bị nện xuống sàn choáng 1s
       playSample('hit_heavy',0.7,0.4); playSample('se_rock_break',0.6,0.4); playSample('gk_bell',0.75,1.4); addShake(16,20);   // 🔔 ding ding ding kiểu WWE
       gkPits.push({k:'crack',x:G.sx1,y:G.sy1+e.size*0.5,s:e.size*1.1,seed:(tick*3)%997,t0:tick}); if(gkPits.length>12) gkPits.shift();   // nứt mặt sàn chỗ bị quật
       gkFx.push({k:'smash',x:G.sx1,y:G.sy1+e.size*0.4,s:e.size*0.8,seed:tick%97,t:0,T:Math.round(0.5*GK_TPS)});
-      G.ph=null; G.cd=GK_CD; G.tgt=null; G.back=22; }
+      G.ph=null; G.cdG=GK_CD; G.tgt=null; G.back=22; }
     return; }
   if(G.ph==='crouch'){ if(G.t===Math.round(GK_CROUCH_T*0.6)){ spawnParticles(G.px,G.py,'#8d7b68',10,false,false); addShake(4,8); }
     if(G.t>=GK_CROUCH_T){ G.ph='rip'; G.t=0; playSample('se_rock_break',0.7,0.45); addShake(8,12);
@@ -13125,7 +13126,7 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
     if(G.t>=GK_RIP_T+GK_HOLD_T){ const t=G.tgt&&!G.tgt.dead?G.tgt:_findClosestEnemy(f.team,f.x,f.y);
       const lead=GK_FLY_T*0.8, tx=t?Math.max(20,Math.min(W-20,t.x+(t.vx||0)*lead)):W-f.x, ty=t?Math.max(20,Math.min(H-20,t.y+(t.vy||0)*lead)):H/2;   // ném ĐÓN ĐẦU chỗ địch sắp tới
       gkSlabs.push({x:S.x,y:S.y,x0:S.x,y0:S.y,x1:tx,y1:ty,s:S.s,seed:S.seed,t:0,T:GK_FLY_T,f,team:f.team,rot:0});
-      playSample('punch1',0.55); G.slab=null; G.ph=null; G.cd=GK_CD; G.tgt=null; G.lunge=14; G.dir=Math.sign(tx-f.x)||G.dir||1; }
+      playSample('punch1',0.55); G.slab=null; G.ph=null; G.cdS=GK_CD; G.tgt=null; G.lunge=14; G.dir=Math.sign(tx-f.x)||G.dir||1; }
     return; }
 }
 // 🌍 thế giới (sau _bounceFighters): địch bị nhấc · bị ném bay vào tường · mảnh sàn bay
@@ -15118,7 +15119,7 @@ const CHAR_FACTS = {
 // giới thiệu ngắn 2-3 dòng cho màn chờ (tiếng Anh, game full English) — viết tay dựa trên cơ chế thật, không tự động cắt câu
 const CHAR_BLURB = {
   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 22 + 13 for every strike that already landed, so the more hits connect, the harder it gets. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
-  gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 40% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Every 3s it meows loud: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (400); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (300 area).",
+  gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 60% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Two separate moves, each on its own 3s cooldown, with a loud meow: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (300); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (200 area).",
   battlecat: "1000 HP. Meows every 10s. No attacks: it bites anything it touches (75). At 800, 400 and 200 HP it releases a boss shockwave that throws every enemy back (immune for 1s), then calls a cat. At 800 and 400 it calls Wall Cat (500 HP, takes 75% damage, enemies target it first) and Crazed Macho Cat (100 HP, charges the nearest enemy and every 2s shoves it twice, left then right, 63 each with knockback), one each in random order. At 200 there is no shockwave: the Cat God comes straight away (time stops, he descends, meows and blasts a huge round hole in the middle of the arena; every meme standing on it, friend or foe, Battle Cat included, falls into space).",
   catexe: "No attacks, only body slams. Every bump fills its RAM. At 100% it stops responding for 10s: it lags across the arena in jerks (sometimes right off it), frozen copies block like walls and every hit gets stuck Loading..., then it all lands at once +20%.",
   boxingcat: "Shadow-boxes to warm up — every jab adds to the damage counter over its head and the fire around it grows. The first two times you step in, it blinks away to keep charging; then the bell rings, and the third time you get everything stored in one punch.",
