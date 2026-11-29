@@ -276,3 +276,7 @@
 - VFX RIÊNG = LÔNG VŨ (anh bắt lỗi: tia nắng / loé sáng nhiều meme đã có; khuông nhạc là của Violin Bumblebee): lông bay, lông tơ rơi như tuyết, lông DÍNH dần lên địch lúc hát rồi bung ra, dấu chân cú chữ X.
 - Số tự đặt: cú vồ 120 / 1.9s tầm 300 · New Soul giây 7 hoặc 60% máu rồi mỗi 15s, 4.2s, 45 dame / 0.5s, hồi 30 / nhịp · ngẩn ngơ = HARD CC (`_hardCC`). Sim: 1260 dame/25s, thắng Huh Cat 8/8, Gigachad 4/8, Doge 0/8.
 - Info chọn: "Came to this strange world. Brought talons." (nháp khác: "It's a new soul. Same old claws." · "Nine lives, zero neck limits." · "Half cat, half owl, fully confused.")
+
+## 🥋 Bruce Lee Cat — VFX làm lại (Ver 788, anh 29/11: "trông trẻ con, đơn giản quá… muốn anime")
+- Bỏ sao nổ răng cưa vàng / chữ combo pixel / quầng sáng vàng. Thay bằng phong cách MỰC TÀU (thuỷ mặc): `_kfBrushPath` (nét bút lông: chấm đậm đầu → thon đuôi, xơ bút khô), nét vàng mảnh lệch sau nét mực,
+  mực bắn theo hướng đấm, combo = con dấu triện đỏ (`_kfSeal`, số + 連 / 連擊), cú cuối = vòng ENSŌ bút lông, gồng hồi máu = 2 dải mực đen–vàng xoắn lên + vũng mực loang dưới chân, lao người = vệt bút khô.

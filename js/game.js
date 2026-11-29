@@ -12550,7 +12550,7 @@ function _kfTick(f){
 // 💨 mỗi cú: cả thân LAO tới địch (tối đa KF_PEND tick) — chạm tới tầm thì đấm trúng, hết giờ chưa tới = đấm hụt
 function _kfStrike(f,fin){ const e=_kfTarget(f); if(!e) return;
   const a=Math.atan2(e.y-f.y,e.x-f.x), d=Math.hypot(e.x-f.x,e.y-f.y), reach=f.size+(e.size||20)+MELEE_REACH;
-  f._lastFacingLeft=e.x<f.x; f._kfLg=8; f._kfLa=a;
+  f._lastFacingLeft=e.x<f.x; f._kfLg=8; f._kfLa=a; f._kfSeed=(tick*7)%997;
   if(d>=reach*KF_REACH){ kfFx.push({k:'whiff',x:f.x+Math.cos(a)*f.size,y:f.y-f.size*0.2+Math.sin(a)*f.size,a,t:0,T:12}); playSample('se_whoosh_fast',0.35,0.3); return; }
   f._kfPend={e,fin,t:KF_PEND}; }
 function _kfPendTick(f){ const P=f._kfPend, e=P.e; if(!e || e.dead || e.hp<=0){ f._kfPend=null; return; }
@@ -12575,45 +12575,62 @@ function _kfWorldTick(){
   for(const f of fighters){ if(f.type!=='bruceleecat') continue; if(f.dead){ if(f._kfAudio) _kfStop(f); continue; }
     if(f._kfLg>0) f._kfLg--; if(f._kfPend) _kfPendTick(f); }   // 💨 lao người chạy MỖI tick (doAbility không gọi đều mỗi tick)
   for(let i=kfFx.length-1;i>=0;i--){ if(++kfFx[i].t>=kfFx[i].T) kfFx.splice(i,1); } }
-// 🟡⚫ sao nổ răng cưa vàng viền đen (kiểu truyện tranh võ thuật)
-function _kfStar(x,y,R,r,N,rot,fill,stroke,lw){ ctx.beginPath(); for(let j=0;j<N*2;j++){ const a=rot+j*Math.PI/N, rr=j%2?r:R*(0.85+0.3*_skH(j*7+R)); const px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr; j?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.closePath();
-  ctx.lineJoin='miter'; ctx.lineWidth=lw; ctx.strokeStyle=stroke; ctx.stroke(); ctx.fillStyle=fill; ctx.fill(); }
-// DƯỚI meme: khí vàng dưới chân lúc gồng + vệt lao người
+// 🖌️ (anh 29/11: VFX cũ "trẻ con, đơn giản quá", muốn "chất, anime") — PHONG CÁCH MỰC TÀU (thuỷ mặc) kiểu anime kung fu:
+//    nét bút lông mực đen (đuôi xơ khô) + lớp vàng Game of Death bên dưới, mực bắn tung toé, combo = CON DẤU TRIỆN đỏ,
+//    cú cuối = vòng ENSŌ bút lông quét quanh địch. Không loé sáng / quầng sáng (meme khác đã có), không shadowBlur.
+// nét bút lông theo đường gấp khúc pts: rộng w, thon 2 đầu, mép răng cưa theo seed; grow = phần đã quét (0..1); dry = số sợi xơ ở đuôi
+function _kfBrushPath(pts,w,seed,grow,color,alpha,dry){ const n=pts.length; if(n<2 || grow<=0) return;
+  const L=[], R=[], m=Math.max(2,Math.floor((n-1)*Math.min(1,grow))+1);
+  for(let i=0;i<m;i++){ const p=pts[i], q=pts[Math.min(n-1,i+1)], o=pts[Math.max(0,i-1)], dx=q[0]-o[0], dy=q[1]-o[1], dl=Math.hypot(dx,dy)||1, nx=-dy/dl, ny=dx/dl;
+    const t=i/(n-1), tp=t<0.18?0.55+2.5*t:1.0*Math.pow(1-(t-0.18)/0.82,0.75)+0.04, hw=w*0.5*tp*(0.88+0.24*_skH(seed+i*3.7));   // lực bút: chấm đậm đầu nét → thon dài về đuôi
+    L.push([p[0]+nx*hw,p[1]+ny*hw]); R.push([p[0]-nx*hw*(0.8+0.35*_skH(seed+i*5.3)),p[1]-ny*hw*(0.8+0.35*_skH(seed+i*5.3))]); }
+  ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(L[0][0],L[0][1]); for(const p of L) ctx.lineTo(p[0],p[1]); for(let i=R.length-1;i>=0;i--) ctx.lineTo(R[i][0],R[i][1]); ctx.closePath(); ctx.fill();
+  if(dry && m>3){ ctx.strokeStyle=color; ctx.lineCap='round'; const st=Math.floor(m*0.55);   // xơ bút khô: sợi mảnh tách ra ở nửa sau nét
+    for(let k=0;k<dry;k++){ const off=(k/(dry-1)-0.5)*w*0.8, e0=st+Math.floor(_skH(seed+k*9)*(m-st)*0.4), e1=Math.min(m-1,e0+2+Math.floor(_skH(seed+k*13)*(m-e0)));
+      ctx.lineWidth=Math.max(0.8,w*0.06*(0.6+_skH(seed+k*17))); ctx.beginPath();
+      for(let i=e0;i<=e1;i++){ const p=pts[i], q=pts[Math.min(n-1,i+1)], o=pts[Math.max(0,i-1)], dx=q[0]-o[0], dy=q[1]-o[1], dl=Math.hypot(dx,dy)||1, x=p[0]-dy/dl*off, y=p[1]+dx/dl*off; i===e0?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke(); } }
+  ctx.restore(); }
+// đường cong bậc 2 từ (x0,y0) tới (x1,y1), lệch ngang bend
+function _kfArc(x0,y0,x1,y1,bend,N){ const mx=(x0+x1)/2-(y1-y0)*bend, my=(y0+y1)/2+(x1-x0)*bend, P=[]; for(let i=0;i<=N;i++){ const t=i/N, u=1-t; P.push([u*u*x0+2*u*t*mx+t*t*x1, u*u*y0+2*u*t*my+t*t*y1]); } return P; }
+// 🔴 con dấu triện: ô vuông đỏ mép sần, chữ trắng
+function _kfSeal(x,y,sz,rot,txt,sub,al){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.globalAlpha=al;
+  ctx.fillStyle='#b71c1c'; ctx.beginPath(); const N=16; for(let i=0;i<N*4;i++){ const side=Math.floor(i/N), t=(i%N)/N, j=(_skH(i*7.3+sz)-0.5)*sz*0.05, h=sz/2;
+    const p=side===0?[-h+t*sz,-h+j]:side===1?[h+j,-h+t*sz]:side===2?[h-t*sz,h+j]:[-h+j,h-t*sz]; i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); } ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='#fff3e0'; ctx.lineWidth=Math.max(1,sz*0.05); ctx.strokeRect(-sz*0.38,-sz*0.38,sz*0.76,sz*0.76);
+  ctx.fillStyle='#fff3e0'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font=`900 ${Math.round(sz*(sub?0.42:0.5))}px Georgia,"Times New Roman",serif`; ctx.fillText(txt,0,sub?-sz*0.1:0);
+  if(sub){ ctx.font=`700 ${Math.round(sz*0.22)}px "Hiragino Mincho ProN","Songti SC","SimSun",serif`; ctx.fillText(sub,0,sz*0.23); }
+  ctx.restore(); }
+// DƯỚI meme: vệt bút khô lúc lao người · vũng mực loang dưới chân lúc gồng
 function _kfDrawUnder(){
   for(const f of fighters){ if(f.type!=='bruceleecat' || f.dead) continue;
-    if(f._kfLg>0){ const k=f._kfLg/8, a=f._kfLa||0; ctx.save(); ctx.globalAlpha=0.55*k; ctx.lineCap='round';
-      for(let j=0;j<5;j++){ const off=(j-2)*f.size*0.28, L=f.size*(1.4+0.8*_skH(j*13+tick)); const bx=f.x-Math.cos(a)*f.size*0.6-Math.sin(a)*off, by=f.y-Math.sin(a)*f.size*0.6+Math.cos(a)*off;
-        ctx.lineWidth=5; ctx.strokeStyle='#111'; ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx-Math.cos(a)*L,by-Math.sin(a)*L); ctx.stroke();
-        ctx.lineWidth=2.5; ctx.strokeStyle='#ffd600'; ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx-Math.cos(a)*L,by-Math.sin(a)*L); ctx.stroke(); } ctx.restore(); }
-    if(_kfFlexing(f)){ const ct=_kfClipT(f), k=Math.min(1,(ct-KF_FLEX0)/0.4)*Math.min(1,(KF_LEN-ct)/0.3), s=f.size;
-      ctx.save(); const g=ctx.createRadialGradient(f.x,f.y+s*0.9,0,f.x,f.y+s*0.9,s*1.6); g.addColorStop(0,`rgba(255,214,0,${0.45*k})`); g.addColorStop(1,'rgba(255,214,0,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(f.x,f.y+s*0.9,s*1.6,s*0.55,0,0,Math.PI*2); ctx.fill(); ctx.restore(); } } }
-// TRÊN meme: sao nổ trúng đòn · vạch lực · số combo · khí vàng hồi máu · đấm hụt
+    if(f._kfLg>0){ const k=f._kfLg/8, a=f._kfLa||0, s=f.size;
+      for(let j=0;j<4;j++){ const off=(j-1.5)*s*0.34, L=s*(1.3+0.9*_skH(j*13+(f._kfSeed||0))), bx=f.x-Math.cos(a)*s*0.5-Math.sin(a)*off, by=f.y-Math.sin(a)*s*0.5+Math.cos(a)*off;
+        const P=_kfArc(bx,by,bx-Math.cos(a)*L,by-Math.sin(a)*L,(j-1.5)*0.05,10); _kfBrushPath(P,s*(0.16-0.03*Math.abs(j-1.5)),j*31+(f._kfSeed||0),1,j%3===1?'#e6b800':'#0d0d0d',0.75*k,4); } }
+    if(_kfFlexing(f)){ const ct=_kfClipT(f), k=Math.min(1,(ct-KF_FLEX0)/0.4)*Math.min(1,(KF_LEN-ct)/0.3), s=f.size, cx=f.x, cy=f.y+s*0.9;
+      ctx.save(); ctx.globalAlpha=0.32*k; ctx.fillStyle='#0d0d0d'; ctx.beginPath(); const N=28;   // vũng mực mép loang
+      for(let i=0;i<N;i++){ const a=i/N*Math.PI*2, r=s*(1.2+0.25*_skH(i*5.1)+0.1*Math.sin(tick*0.05+i)); const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r*0.34; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.closePath(); ctx.fill(); ctx.restore(); } } }
+// TRÊN meme: nét mực trúng đòn · mực bắn · triện combo · ensō cú cuối · dải mực hồi máu · đấm hụt
 function _kfDrawOver(){
-  for(const f of fighters){ if(f.type!=='bruceleecat' || f.dead || !_kfFlexing(f)) continue; const ct=_kfClipT(f), k=Math.min(1,(ct-KF_FLEX0)/0.4)*Math.min(1,(KF_LEN-ct)/0.3), s=f.size;
-    ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
-    for(let j=0;j<9;j++){ const ph=((tick*0.035+_skH(j*17))%1), x=f.x+(_skH(j*31)-0.5)*s*1.8, y=f.y+s*0.9-ph*s*2.6, L=s*(0.25+0.3*_skH(j*5)), al=k*Math.sin(ph*Math.PI)*0.8;   // khí vàng bốc lên
-      ctx.strokeStyle=`rgba(255,214,0,${al})`; ctx.lineWidth=Math.max(2,s*0.07); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.sin(tick*0.2+j)*3,y-L); ctx.stroke(); }
-    ctx.restore(); }
   for(const q of kfFx){ const u=q.t/q.T;
-    if(q.k==='hit'){ const s=q.s, big=q.fin?1.7:1, R=s*(0.55+0.5*Math.sqrt(u))*big, al=u<0.55?1:1-(u-0.55)/0.45;
-      ctx.save(); ctx.globalAlpha=al;
-      if(u<0.2){ ctx.fillStyle='#fffde7'; ctx.beginPath(); ctx.arc(q.x,q.y,s*0.7*big*(1-u*2),0,Math.PI*2); ctx.fill(); }   // loé trắng
-      _kfStar(q.x,q.y,R,R*0.45,q.fin?12:9,q.a+q.n,'#ffd600','#111',Math.max(2.5,s*0.07));
-      _kfStar(q.x,q.y,R*0.55,R*0.25,q.fin?12:9,q.a+q.n+0.3,'#fff59d','#111',Math.max(1.5,s*0.04));
-      ctx.lineCap='butt';
-      for(let j=0;j<(q.fin?9:6);j++){ const aa=q.a+(j-(q.fin?4:2.5))*0.22, r0=R*0.9, r1=r0+s*(0.6+0.5*u)*big;   // vạch lực bắn THEO hướng đấm
-        ctx.lineWidth=Math.max(3,s*0.09)*(1-u); ctx.strokeStyle='#111'; ctx.beginPath(); ctx.moveTo(q.x+Math.cos(aa)*r0,q.y+Math.sin(aa)*r0); ctx.lineTo(q.x+Math.cos(aa)*r1,q.y+Math.sin(aa)*r1); ctx.stroke();
-        ctx.lineWidth=Math.max(1.5,s*0.045)*(1-u); ctx.strokeStyle='#ffd600'; ctx.beginPath(); ctx.moveTo(q.x+Math.cos(aa)*r0,q.y+Math.sin(aa)*r0); ctx.lineTo(q.x+Math.cos(aa)*r1,q.y+Math.sin(aa)*r1); ctx.stroke(); }
-      ctx.restore(); continue; }
-    if(q.k==='combo'){ const pop=u<0.15?0.6+0.7*(u/0.15):1.3-0.3*Math.min(1,(u-0.15)/0.2), al=u<0.7?1:1-(u-0.7)/0.3, sz=Math.round((15+q.n*2.2)*(q.fin?1.4:1)*pop);
-      ctx.save(); ctx.globalAlpha=al; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font=`900 ${sz}px "Press Start 2P",monospace`; ctx.lineJoin='round';
-      const txt=q.fin?q.n+' HIT COMBO':'x'+q.n; ctx.lineWidth=Math.max(3,sz*0.28); ctx.strokeStyle='#111'; ctx.strokeText(txt,q.x,q.y-u*10); ctx.fillStyle=q.fin?'#ff3d00':'#ffd600'; ctx.fillText(txt,q.x,q.y-u*10); ctx.restore(); continue; }
-    if(q.k==='whiff'){ ctx.save(); ctx.globalAlpha=1-u; ctx.strokeStyle='#ffd600'; ctx.lineWidth=2; ctx.lineCap='round'; for(let j=0;j<3;j++){ const aa=q.a+(j-1)*0.25, r0=10+u*20, r1=r0+18; ctx.beginPath(); ctx.moveTo(q.x+Math.cos(aa)*r0,q.y+Math.sin(aa)*r0); ctx.lineTo(q.x+Math.cos(aa)*r1,q.y+Math.sin(aa)*r1); ctx.stroke(); } ctx.restore(); continue; }
-    if(q.k==='chi'){ const f=q.f; if(f.dead) continue; const s=f.size, al=1-u; ctx.save(); ctx.globalCompositeOperation='lighter';
-      if(u<0.25){ ctx.fillStyle=`rgba(255,241,118,${0.55*(1-u/0.25)})`; ctx.beginPath(); ctx.ellipse(f.x,f.y,s*1.3,s*1.6,0,0,Math.PI*2); ctx.fill(); }   // bừng sáng cả thân
-      ctx.strokeStyle=`rgba(255,214,0,${al})`; ctx.lineWidth=Math.max(2.5,s*0.08); ctx.lineCap='round';
-      for(let j=0;j<6;j++){ const x=f.x+(j-2.5)*s*0.38, y0=f.y+s*0.6-u*s*1.2, L=s*(0.6+0.4*_skH(j*9+q.n)); ctx.beginPath(); ctx.moveTo(x,y0); ctx.quadraticCurveTo(x+Math.sin(j+u*6)*6,y0-L*0.5,x,y0-L); ctx.stroke(); }
-      ctx.restore(); continue; } } }
+    if(q.k==='hit'){ const s=q.s, big=q.fin?1.5:1, sw=Math.min(1,q.t/4), fade=u<0.6?1:1-(u-0.6)/0.4, a=q.a, px=-Math.sin(a), py=Math.cos(a);
+      const L=s*(1.05+0.08*q.n)*big, x0=q.x-px*L*0.55-Math.cos(a)*s*0.25, y0=q.y-py*L*0.55-Math.sin(a)*s*0.25, x1=q.x+px*L*0.55+Math.cos(a)*s*0.25, y1=q.y+py*L*0.55+Math.sin(a)*s*0.25;
+      const P=_kfArc(x0,y0,x1,y1,(q.n%2?0.22:-0.22),20), w=s*(0.2+0.018*q.n)*big;
+      _kfBrushPath(P.map(p=>[p[0]+Math.cos(a)*w*0.55,p[1]+Math.sin(a)*w*0.55]),w*0.42,q.n*11+7,Math.min(1,q.t/5),'#ffc400',fade*0.95,0);   // nét vàng MẢNH lệch theo hướng đấm (sau nét mực)
+      _kfBrushPath(P,w,q.n*11,sw,'#0d0d0d',fade*0.92,6);   // nét mực chính
+      for(let j=0;j<(q.fin?16:9);j++){ const sp=(_skH(q.n*7+j*3.3)-0.5)*1.1, d=s*(0.4+1.4*_skH(q.n+j*5.7))*Math.min(1,u*3.2), r=s*(0.025+0.06*_skH(j*9.1+q.n))*big;   // mực bắn theo hướng đấm
+        const x=q.x+Math.cos(a+sp)*d, y=q.y+Math.sin(a+sp)*d; ctx.save(); ctx.globalAlpha=fade*0.9; ctx.fillStyle=j%5===0?'#e6b800':'#0d0d0d'; ctx.beginPath(); ctx.ellipse(x,y,r*1.6,r,a+sp,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+      if(q.fin){ const R=s*1.35, sweep=Math.min(1,q.t/7), A0=a+Math.PI*0.6, N=40, E=[];   // ⭕ ENSŌ: vòng bút lông quét gần kín quanh địch
+        for(let i=0;i<=N;i++){ const t=i/N, ang=A0+t*Math.PI*1.85, rr=R*(1+0.06*Math.sin(t*9+q.n)); E.push([q.x+Math.cos(ang)*rr,q.y+Math.sin(ang)*rr*0.92]); }
+        _kfBrushPath(E.map(p=>[p[0]+s*0.06,p[1]+s*0.06]),s*0.09,131,sweep,'#ffc400',fade*0.9,0); _kfBrushPath(E,s*0.21,97,sweep,'#0d0d0d',fade*0.9,7); }
+      continue; }
+    if(q.k==='combo'){ const pop=u<0.12?1.6-0.6*(u/0.12):1, al=u<0.75?1:1-(u-0.75)/0.25, sz=(q.fin?62:34+q.n*2.5)*W/480*pop;   // 🔴 đóng dấu triện
+      _kfSeal(q.x+(q.fin?0:sz*0.6),q.y,sz,(q.n%2?-0.12:0.1),String(q.n),q.fin?'連擊':'連',al); continue; }
+    if(q.k==='whiff'){ const P=_kfArc(q.x,q.y,q.x+Math.cos(q.a)*30*W/480,q.y+Math.sin(q.a)*30*W/480,0.15,8); _kfBrushPath(P,7*W/480,q.t*0+5,Math.min(1,q.t/3),'#0d0d0d',(1-u)*0.8,3); continue; }
+    if(q.k==='chi'){ const f=q.f; if(f.dead) continue; const s=f.size, al=u<0.7?1:1-(u-0.7)/0.3;   // 🐉 2 dải mực đen–vàng xoắn bay lên quanh thân
+      for(let r=0;r<2;r++){ const P=[]; for(let i=0;i<=22;i++){ const t=i/22, ang=t*Math.PI*2.4+r*Math.PI+q.n; P.push([f.x+Math.cos(ang)*s*(0.95-0.35*t), f.y+s*0.9-t*s*2.6-u*s*0.4]); }
+        _kfBrushPath(P,s*(r?0.09:0.14),q.n*5+r*19,Math.min(1,u*2.2),r?'#ffc400':'#0d0d0d',al*0.85,4); }
+      continue; } } }
 // ===================== 🐕🦊 BIBILABU — làm lại 27/11 (anh): HỢP ĐỒNG QUỶ CÁO kiểu Aki Hayakawa (Chainsaw Man), hô "KON!" =====================
 // • Cận chiến: chém DAO 45 / 1s (giữ dao cả trận) (vệt chém dao phay vẽ bằng code). Còn KHIÊN thì 25% CHẶN đòn: giật lùi + tiếng keng + tia lửa ở khiên (ảnh gốc).
 // • Mỗi 5s: ĐỨNG LẠI, bàn tay làm DẤU CÁO hiện ở chỗ địch, vẽ 1 vòng quanh nó → LỖ TRIỆU HỒI, hô "KON!" → bộ phận DOGE KHỔNG LỒ (vẽ kiểu Quỷ Cáo) đánh 200.
