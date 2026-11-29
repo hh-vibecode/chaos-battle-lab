@@ -35,3 +35,10 @@
   về gần 0, cuối pha mờ hẳn, chết thì BIẾN MẤT không vỡ mảnh (anh 26/11) — `draw()` bọc `_drawBody()`, cờ `_fellAway` chặn `_fighterDeathFx`.
 
 ## 🏟️ Sân (Ver 755–756) — xong. ✅ Ver 763 (anh 26/11 tối): sân Biển sàn cát tối lại (ngang sân Cỏ) cho sóng / vòng trắng nổi; biển ĐỘNG: ngọn sóng bạc đầu gợn trôi ngang + nhấp nhô + nổi lên rồi tan, dải sóng lừng trôi từ chân trời vào, vệt lấp lánh dưới mặt trời (`_atSkyAnim` nhánh beach, ~0.35 ms/khung).
+
+## ⏸️ Battle Cat làm lại (29/11, anh: "để lại tí làm sau") — patch + ảnh ở `docs/wip/battlecat-2911/`
+- Anh duyệt hướng: BỎ mốc triệu hồi theo máu → VÍ TIỀN ¢ như game gốc (tự đầy theo giây + thêm khi phe nó gây dame), đủ tiền xuất quân theo giá:
+  2 Macho → Titan Cat (~giây 11) → Bahamut Cat (~giây 17) → Wall Cat; mua hết thì bù Macho/Wall chết. CAT GOD khi máu < 100.
+- Ảnh gốc từ wiki Battle Cats (API fandom `File:008_1.png` Titan, `File:025_1.png` Bahamut), tách nền rembg → `BTC_TITAN.webp`, `BTC_BAHAMUT.webp`.
+- Code xong (ví tiền + UI dưới chân, Titan dậm đất vùng + hất lùi, Bahamut lao + 6 cú liên hoàn + bóng mờ), nhưng CHƯA CÂN: bản rate 100¢/s thắng sạch Huh / Azel / Gigachad 18/18 trong 14–24s.
+  Bản cuối trong patch: rate 80¢/s, cắn 60, Titan 400 máu / dậm 60, Bahamut 300 máu / cú 16 — CHƯA sim. Làm tiếp: `git apply docs/wip/battlecat-2911/battlecat.patch`, chép 2 ảnh vào `assets/img/battlecat/`, sim tới ~50–60% vs Huh Cat, trận 20–28s.

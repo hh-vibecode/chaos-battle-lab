@@ -1,0 +1,209 @@
+diff --git a/js/game.js b/js/game.js
+index 801a932..519e142 100644
+--- a/js/game.js
++++ b/js/game.js
+@@ -781,7 +781,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
+     catexe: { key:'catexe', defaultName:'Cat.exe', emoji:'💻', color:'#2f6fe0', hp:1000, speed:5, size:46, skill:'Không đánh thường — chỉ HÚC (55 dame / cú). Mỗi lần va chạm địch hoặc tường +20% RAM (thanh dưới chân), lúc thường đi mượt. RAM 100% → NOT RESPONDING 10s: mặt ngáo phát sáng, RỚT KHUNG HÌNH — lao thẳng nhưng cứ 0.3s mới giật cóc tới chỗ mới 1 lần, có lúc giật LÙI, sát tường có lúc lag văng ra ngoài sân rồi giật về (hết 10s mà đang ở ngoài là rơi xuống vũ trụ, thua luôn); địch húc vào nó lúc này bị MÉO MẶT, mỗi cú lõm thêm 1 chỗ + bầm đỏ; cứ 0.6s để lại 1 bản sao treo hình (giữ 3 bản, húc vào bị nảy như tường + 45 dame), mọi cú húc KHÔNG gây dame ngay mà treo Loading… trên đầu địch (65 / cú); hết 10s nổ dồn toàn bộ + 20% sát thương chuẩn rồi về mặt nghiêm túc, RAM về 0.' },
+     gigachadcat: { key:'gigachadcat', defaultName:'Gigacat', emoji:'😼', color:'#e8ddd0', hp:1000, speed:5, size:46, skill:'Mèo mặt người cằm vuông. DẠNG MÈO: không đánh thường — mỗi lần ăn đòn kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận. Còn 60% máu: hồi 25% máu, HOÁ GIGACHAD (thân Gigachad, đầu mèo) to gấp đôi. DẠNG GIGACHAD (2 chiêu riêng, mỗi chiêu hồi 3s, meow to trước mỗi chiêu): địch đang sát bên → TÓM, BÊ qua đầu rồi ĐỔ NGƯỜI RA SAU quật cắm xuống sàn kiểu WWE suplex (250 dame, nứt sàn); không ai sát → cắm tay xuống NHỔ 1 MẢNH SÀN (chỉ lớp mặt, để lại hố lõi đất đá) ném vào địch (150 dame vùng).' },
+     meowl: { key:'meowl', defaultName:'Meowl', emoji:'🦉', color:'#c9a46a', hp:1000, speed:5, size:45, skill:'Mèo đầu cú (ảnh ghép 2013, viral lại 2025 với bài New Soul). CÚ VỒ: mỗi 1.9s cất cánh, lượn tới trên đầu địch gần nhất (tầm 300) rồi bổ nhào cắm móng 120 dame (dấu chân cú in trên sàn) + hất lùi, lông vũ văng. NEW SOUL: lần đầu ở giây 7 hoặc khi còn 60% máu, sau đó mỗi 15s — đậu yên hát 4.2s (lần đầu máy quay áp sát mặt), lông tơ rơi như tuyết: MỌI địch ngẩn ngơ đứng đơ, bị kéo dần về phía nó, lông vũ dính dần lên người, mỗi 0.5s ăn 45 dame, Meowl hồi 30 máu mỗi nhịp. Hết bài kêu "hoot", bung lông vũ hất văng địch quanh nó.' },
+-    battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats. 1000 máu. Cứ 10s kêu "meow". Không đánh thường — CHẠM địch là CẮN 75 dame (hồi 0.7s). Máu tụt qua mốc 800 / 400 / 200 → SÓNG XUNG KÍCH kiểu boss (hất văng mọi địch quanh nó, bất tử 1s) rồi gọi 1 con mèo — mốc 800 và 400 lần lượt ra Wall Cat (500 máu, chỉ ăn 75% dame, địch ưu tiên đánh nó, chạm 10 dame) và 2 con Crazed Macho Cat (mỗi con 100 máu, lao vào địch gần nhất, mỗi 2s HUÝCH combo 2 cú trái–phải 63 + đẩy lùi), con nào trước thì ngẫu nhiên · mốc 200 KHÔNG hất văng mà gọi thẳng CAT GOD (cả trận đứng hình, thần hạ xuống, meow rồi CHƯỞNG THỦNG 1 lỗ tròn lớn giữa sân: meme nào đứng trên lỗ — CẢ PHE MÌNH, kể cả Battle Cat — rơi thẳng vào vũ trụ; đứng ngoài thì sống → có thể hoà / tự hại đội).' },
++    battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats. 1000 máu. Cứ 10s kêu "meow". Không đánh thường — CHẠM địch là CẮN 75 dame (hồi 0.7s). VÍ TIỀN ¢ như game gốc: tự đầy 120¢/s + mỗi dame phe nó gây thêm 0.4¢; đủ tiền thì xuất quân theo giá: 2 Crazed Macho Cat (300¢, mỗi con 100 máu, lao vào địch, mỗi 2s huých 2 cú 63) → Wall Cat (300¢, 500 máu, chỉ ăn 75% dame, địch ưu tiên đánh nó) → TITAN CAT (600¢, ~giây 10: 600 máu, to và chậm, mỗi 2.4s giơ người dậm đất 90 dame vùng + hất lùi) → BAHAMUT CAT (900¢, ~giây 17: 500 máu, lao cực nhanh, dồn 6 cú liên hoàn × 28, cú cuối hất văng). Mua hết thì 400¢ bù Macho / Wall đã chết. Máu dưới 100 → CAT GOD (cả trận đứng hình, thần hạ xuống, CHƯỞNG THỦNG 1 lỗ tròn lớn giữa sân: meme nào đứng trên lỗ — CẢ PHE MÌNH, kể cả Battle Cat — rơi thẳng vào vũ trụ).' },
+     sans: { key:'sans', defaultName:'Sans - The Unknown', emoji:'💀', color:'#5b8fd6', hp:1, speed:5, size:46, skill:'Không có đòn đánh thường. CHỈ CÓ 1 MÁU nhưng có 25 LẦN NÉ (MISS): mọi dạng dame — cận chiến, đạn thường, đạn dò đường, tia, nổ, AOE, aura, cháy, độc — đều MISS và trừ 1 lần né (dame liên tục cùng 1 nguồn tính tối đa 1 lần / 0.5s); hết 25 lần né thì dính 1 đòn là gục. Vào trận cả sân là THẾ GIỚI UNDERTALE (nền đen, khung trắng, thanh máu vàng/đỏ) và Sans ở dạng pixel. Mỗi 4s gọi đầu rồng Gaster Blaster ngoài mép sàn, mỗi lần thêm 1 đầu (4s: 1 đầu, 8s: 2 đầu, 12s: 3 đầu…); mỗi đầu chốt vị trí địch lúc hiện, tích tụ 1s rồi bắn tia plasma trắng khổng lồ 100 dmg (chạy khỏi chỗ đã chốt là né được); trúng tia thì bị LỬA XANH thiêu như cháy của Adolf (10 dame mỗi 0.5s trong 4s). Vào trận 8s: màn hình Undertale vỡ tan, sàn thường hiện lại, Sans thoát ra thế giới thật và thổi kèn Megalovania — Electric Guitar Cat và Bongo Cat hiện ra chơi cùng; Địch thua Sans cháy thành tro.' },
+     fanchar: { key:'fanchar', defaultName:'Fan', emoji:'🧑', color:'#8ab4ff', hp:1000, speed:5, size:48, skill:'Nhân vật của người bình luận — skill riêng do chính họ nghĩ ra (xem FAN_SKILLS).' },
+     yuki: { key:'yuki', defaultName:'Yuki - The Round One', emoji:'🦭', color:'#90caf9', hp:1000, speed:5, size:48, skill:'Hải cẩu tròn béo, KHÔNG có đòn đánh nào. Có đúng 2 chiêu. (1) VA ĐẬP: chạm vào ai là gây 50 sát thương, lúc nào cũng vậy. (2) PHẢN ĐÒN: mọi đòn đánh trúng nó gom thành 40% sát thương PHẢN, nhưng dame đó không nổ ngay mà bay theo nó — húc trúng ai mới giao tận nơi, bay hết đà không chạm được ai thì mất trắng. Trong lúc đang bay nó cứng người hơn, chịu ít hơn 25% sát thương. Cú đánh đồng thời hất chính nó bay VĂNG RA XA kẻ vừa đánh như quả bóng bi-a — đòn càng nặng bay càng nhanh và càng lâu — rồi nó cứ thế nảy tưng tưng dội hết tường này sang tường khác, đường bay hoàn toàn tuỳ vào góc dội chứ nó KHÔNG tự lái về phía ai. Ai xui nằm đúng đường nảy thì ăn trọn. Cú va đập SAU KHI đã dội tường mới hất văng được đối thủ, và mỗi lần hất văng thì từ chính con địch đó BẮN RA 1 con cá bay vòng cung rồi nằm lại — Yuki nhặt cá thì hồi 50 máu. Đòn càng nặng thì nó bay càng xa và rung như thạch càng dữ.' },
+@@ -12813,28 +12813,38 @@ function _bbDrawOver(){
+ //   – Cat God: cả trận ĐỨNG HÌNH, sân tối, nhạc boss u ám, thần hạ xuống từ trời thật chậm, kêu "meow" rồi CHƯỞNG THỦNG 1 lỗ tròn
+ //     lớn giữa sân (anh 26/11): AI đứng trên lỗ (cả phe mình, kể cả Battle Cat) rơi vào vũ trụ; đứng ngoài thì sống.
+ const BTC_TPS=60*GAME_SPEED*TIME_SCALE;
+-const BTC_BITE_DMG=75, BTC_BITE_CD=Math.round(0.7*BTC_TPS), BTC_MEOW_T=Math.round(10*BTC_TPS);
++const BTC_BITE_DMG=60, BTC_BITE_CD=Math.round(0.7*BTC_TPS), BTC_MEOW_T=Math.round(10*BTC_TPS);
+ const BTC_MARKS=[800,400,200], BTC_SHOCK_T=Math.round(1.0*BTC_TPS), BTC_SHOCK_R=270, BTC_SHOCK_KB=[16,9];
+ const BTC_WALL_HP=500, BTC_WALL_TAKE=0.75, BTC_WALL_DMG=10, BTC_WALL_CD=Math.round(0.8*BTC_TPS), BTC_TAUNT=0.4;   // BTC_TAUNT: địch "thấy" Wall Cat gần gấp 2.5 lần thật
+ const BTC_MACHO_HP=100, BTC_MACHO_DMG=125, BTC_MACHO_CD=Math.round(2.0*BTC_TPS);
+ // 💪 (anh 27/11: "nó có 2 tay", "đấm bằng cách huých mạnh vào địch") Crazed Macho Cat: mỗi lượt COMBO 2 cú trái–phải, mỗi cú cả người HUÝCH lao vào địch (63 + đẩy lùi, cú 2 đẩy mạnh hơn)
+ const BTC_PUNCH_DMG=Math.round(BTC_MACHO_DMG/2), BTC_PUNCH_GAP=Math.round(0.16*BTC_TPS), BTC_PUNCH_T=Math.round(0.13*BTC_TPS), BTC_PUNCH_KB=[1.5,3.5];
+ // (anh 27/11) bỏ tỉ lệ 49/49/2: mốc 800 + 400 = Wall Cat + Crazed Macho Cat LẦN LƯỢT (mỗi loại 1 con, con nào trước thì ngẫu nhiên), mốc 200 = CAT GOD chắc chắn, KHÔNG hất văng (mốc thấp hơn thì Friend cắn 1 phát chết luôn, không kịp gọi)
++// 💰 (anh 29/11) BỎ mốc triệu hồi theo máu — VÍ TIỀN ¢ như game gốc: tự đầy theo giây + cộng khi phe nó gây dame, đủ tiền thì XUẤT QUÂN theo giá
++//    (2 Macho → Wall → TITAN CAT ~giây 10 → BAHAMUT CAT ~giây 17), sau đó bù Macho / Wall đã chết. CAT GOD khi máu < 100.
++const BTC_GOD_AT=100, BTC_MONEY_RATE=80, BTC_MONEY_DMG=0.15, BTC_MONEY_CAP=2000, BTC_RE_COST=600;
++const BTC_SHOP=[{k:'macho',cost:350},{k:'titan',cost:550},{k:'bahamut',cost:450},{k:'wall',cost:450}];   // ~giây 4 · ~11 · ~17 · ~22
++// 🦍 Titan Cat: 600 máu, to, chậm — mỗi 2.4s giơ người lấy đà 0.35s rồi DẬM đất: 90 dame vùng + hất lùi (dạng cuối Jamiera có hất lùi)
++const BTC_TITAN_HP=400, BTC_TITAN_DMG=60, BTC_TITAN_CD=Math.round(2.4*BTC_TPS), BTC_TITAN_WIND=Math.round(0.35*BTC_TPS), BTC_TITAN_KB=12;
++// 🐉 Bahamut Cat: 500 máu, LAO cực nhanh (Awakened Bahamut = con rush mạnh nhất game) — vào tầm là dồn 6 cú liên hoàn × 28, cú cuối hất văng, hồi 1.8s
++const BTC_BAHA_HP=300, BTC_BAHA_HIT=16, BTC_BAHA_N=6, BTC_BAHA_GAP=Math.round(0.09*BTC_TPS), BTC_BAHA_CD=Math.round(1.8*BTC_TPS), BTC_BAHA_KB=14;
+ const BTC_GOD_DESC_MS=2000, BTC_GOD_MEOW_MS=2200, BTC_GOD_HIT_MS=2900, BTC_GOD_KILL_MS=3900, BTC_GOD_END_MS=4200;   // (anh 29/11: tăng tốc) hạ xuống 2s (trước 4.2s, cả cảnh 6.6s → 4.2s) → meow → đòn (cột sáng) → thần bay lên tan vào sáng → địch mới gục (camera kết trận không cắt ngang thần)
+ const _btcImg=n=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/battlecat/'+n+'.webp'; return im; };
+-const BTC_WALL_IMG=_btcImg('BTC_WALL'), BTC_MACHO_IMG=_btcImg('BTC_MACHO'), BTC_GOD_IMG=_btcImg('BTC_GOD');
++const BTC_WALL_IMG=_btcImg('BTC_WALL'), BTC_MACHO_IMG=_btcImg('BTC_MACHO'), BTC_GOD_IMG=_btcImg('BTC_GOD'), BTC_TITAN_IMG=_btcImg('BTC_TITAN'), BTC_BAHAMUT_IMG=_btcImg('BTC_BAHAMUT');
+ let btcCats=[], btcFx=[], btcGod=null, _btcGodBgm=null;
+ const _btcH=a=>{ const s=Math.sin(a*127.1+311.7)*43758.5453; return s-Math.floor(s); };   // băm (hiệu ứng nhìn — không đụng Math.random)
+-function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, mk:0, shock:0, pend:0, sq:0, sumN:0, wallFirst:false}); }
++function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, mk:0, shock:0, pend:0, sq:0, sumN:0, wallFirst:false, money:0, shop:0, god:false}); }
+ function _btcImmune(f){ return !!(f && f.type==='battlecat' && ((f._btc && f._btc.shock>0) || (btcGod && btcGod.f===f))); }
+ function _btcFoes(team){ const out=[]; for(const o of fighters) if(o.team!==team && !o.dead && o.hp>0 && !_sdGone(o)) out.push(o); for(const u of _summonFoes(team)) out.push(u); return out; }
+-function _btcHit(o,d,src){ if(!o || o.dead || o.hp<=0) return; if(fighters.includes(o)) o.takeDamage(d,src); else _summonTakeDamage(o,d,src); }
++function _btcHit(o,d,src){ if(!o || o.dead || o.hp<=0) return; if(fighters.includes(o)) o.takeDamage(d,src); else _summonTakeDamage(o,d,src);
++  const O=src && (src.type==='battlecat'?src:src.owner); if(O && O._btc) O._btc.money=Math.min(BTC_MONEY_CAP,(O._btc.money||0)+d*BTC_MONEY_DMG); }   // 💰 phe Battle Cat gây dame → thêm tiền
+ function _btcBiteSnd(vol){ const c=playSample('btc_bite',vol); if(c){ try{ c.currentTime=0.3; }catch(e){} } }   // file gốc lặng 0.34s đầu → tua qua cho tiếng khớp cú cắn
+ // ⏱️ gọi trong _updateCore (mỗi tick, cả lúc choáng — choáng chỉ chặn cú cắn)
+ function _btcTick(f){ const B=_btcS(f); if(f.dead) return;
+   if(B.sq>0) B.sq--;
+   if(--B.meow<=0){ B.meow=BTC_MEOW_T; playSample('btc_meow',0.75); B.sq=Math.max(B.sq,16); }
+-  while(B.mk<BTC_MARKS.length && f.hp>0 && f.hp<=BTC_MARKS[B.mk]){ B.mk++; B.pend++; if(B.shock<=0){ if(B.mk>=BTC_MARKS.length){ B.shock=1; f.vx=0; f.vy=0; } else _btcShock(f); } }   // 1 đòn lố qua 2 mốc → gọi 2 con · mốc CUỐI (Cat God, anh 27/11): KHÔNG sóng xung kích / hất văng → thần xuống ngay, địch đang cắn sát rơi chung lỗ
++  B.money=Math.min(BTC_MONEY_CAP,(B.money||0)+BTC_MONEY_RATE/BTC_TPS); _btcShopTick(f,B);   // 💰 ví tiền → xuất quân
++  if(!B.god && !btcGod && f.hp>0 && f.hp<BTC_GOD_AT){ B.god=true; f.vx=0; f.vy=0; _btcGodStart(f); }   // ⚡ CAT GOD khi máu < 100 (anh 29/11)
+   if(B.shock>0){ f.vx*=0.6; f.vy*=0.6;
+     if(--B.shock<=0){ while(B.pend>0){ B.pend--; _btcSummon(f); } }
+     return; }
+@@ -12853,34 +12863,55 @@ function _btcShock(f){ const B=_btcS(f); B.shock=BTC_SHOCK_T; B.sq=BTC_SHOCK_T;
+   spawnParticles(f.x,f.y+f.size*0.8,'#d7ccc8',14,false,false);
+   floatTexts.push({x:f.x,y:f.y-f.size-30,text:'SHOCKWAVE',color:'#ffffff',life:50,big:true});
+ }
+-// 🐾 gọi mèo theo thứ tự mốc: lần 1 + 2 = Wall Cat & Crazed Macho Cat lần lượt (loại ra trước ngẫu nhiên), lần 3 (mốc cuối) = CAT GOD
+-function _btcSummon(f){ const B=_btcS(f), n=B.sumN++;
+-  if(n>=2){ _btcGodStart(f); return; }
+-  if(n===0) B.wallFirst=Math.random()<0.5;
+-  const wall=(n===0)===B.wallFirst, e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI);
+-  const sz=f.size*(wall?1.0:0.82), cx0=f.x+Math.cos(a)*f.size*2, cy0=f.y+Math.sin(a)*f.size*2;
+-  const hp=wall?BTC_WALL_HP:BTC_MACHO_HP, NC=wall?1:2;   // (anh 29/11) Crazed Macho Cat ra 2 CON (đứng 2 bên hướng địch)
+-  let x=cx0, y=cy0;
++// 💰 xuất quân theo giá: lần lượt BTC_SHOP, mua hết rồi thì bù Macho (giữ 2 con) / Wall (1 con) đã chết
++function _btcShopTick(f,B){ if(btcGod) return;
++  if(B.shop<BTC_SHOP.length){ const it=BTC_SHOP[B.shop]; if(B.money>=it.cost){ B.money-=it.cost; B.shop++; _btcSpawn(f,it.k); } return; }
++  if(B.money<BTC_RE_COST) return; let nm=0, nw=0; for(const c of btcCats){ if(c.owner!==f || c.dead) continue; if(c.kind==='macho') nm++; else if(c.kind==='wall') nw++; }
++  if(nm<2){ B.money-=BTC_RE_COST; _btcSpawn(f,'macho',2-nm); } else if(nw<1){ B.money-=BTC_RE_COST; _btcSpawn(f,'wall',1); } }
++function _btcSummon(f){ }   // (cũ: gọi theo mốc máu — anh bỏ 29/11)
++const BTC_KIND={ wall:{hp:()=>BTC_WALL_HP, sz:1.0, txt:'WALL CAT', col:'#ffffff', type:'btcwall'}, macho:{hp:()=>BTC_MACHO_HP, sz:0.82, txt:'CRAZED MACHO CAT', col:'#ff5252', type:'btcmacho'},
++  titan:{hp:()=>BTC_TITAN_HP, sz:1.55, txt:'TITAN CAT', col:'#ffffff', type:'btctitan'}, bahamut:{hp:()=>BTC_BAHA_HP, sz:1.25, txt:'BAHAMUT CAT', col:'#d1c4e9', type:'btcbahamut'} };
++function _btcSpawn(f,kind,count){ const K=BTC_KIND[kind], NC=count||(kind==='macho'?2:1), e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI);
++  const sz=f.size*K.sz, cx0=f.x+Math.cos(a)*f.size*2, cy0=f.y+Math.sin(a)*f.size*2, hp=K.hp(); let x=cx0, y=cy0;
+   for(let ci=0;ci<NC;ci++){ const off=NC>1?(ci?1:-1)*sz*1.15:0; x=Math.max(sz,Math.min(W-sz,cx0-Math.sin(a)*off)); y=Math.max(sz,Math.min(H-sz,cy0+Math.cos(a)*off));
+-  btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:wall?'wall':'macho', type:wall?'btcwall':'btcmacho',
+-    x, y, hp, maxHp:hp, size:sz, vx:Math.cos(a)*2, vy:Math.sin(a)*2, flash:0, dead:false, stun:0, _atkCD:Math.round(0.4*BTC_TPS), _lastAngle:a, born:0, sq:0,
+-    takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ if(this.kind==='wall' && dmg>0 && !_killSilent) dmg=Math.max(1,Math.round(dmg*BTC_WALL_TAKE));   // 🧱 chỉ ăn 75% (đòn giết thẳng thì vẫn chết)
+-      _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
+-  spawnParticles(x,y+sz*0.7,'#ffffff',12,false,false); }
+-  addShake(4,7);
+-  floatTexts.push({x:cx0, y:cy0-sz-26, text:wall?'WALL CAT':'CRAZED MACHO CAT ×2', color:wall?'#ffffff':'#ff5252', life:55, big:true});
+-  playSample('btc_meow',0.55,null,wall?0.85:1.2);
++    btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind, type:K.type,
++      x, y, hp, maxHp:hp, size:sz, vx:Math.cos(a)*2, vy:Math.sin(a)*2, flash:0, dead:false, stun:0, _atkCD:Math.round(0.4*BTC_TPS), _lastAngle:a, born:0, sq:0,
++      takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ if(this.kind==='wall' && dmg>0 && !_killSilent) dmg=Math.max(1,Math.round(dmg*BTC_WALL_TAKE));   // 🧱 chỉ ăn 75% (đòn giết thẳng thì vẫn chết)
++        _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
++    spawnParticles(x,y+sz*0.7,'#ffffff',kind==='titan'||kind==='bahamut'?20:12,false,false); }
++  const big=kind==='titan'||kind==='bahamut'; addShake(big?10:4,big?16:7);
++  floatTexts.push({x:cx0, y:cy0-sz-26, text:K.txt+(NC>1?' ×'+NC:''), color:K.col, life:big?75:55, big:true, huge:big});
++  if(kind==='titan'){ playSample('btc_meow',0.9,null,0.55); playSample('hit_heavy',0.6,0.4); }   // Titan đáp đất: meow trầm + dậm
++  else if(kind==='bahamut'){ playSample('btc_meow',0.9,null,0.75); playSample('btc_savage',0.7); }   // Bahamut: gầm
++  else playSample('btc_meow',0.55,null,kind==='wall'?0.85:1.2);
+ }
+ // 💪 combo huých 2 cú: t=0 cú trái, t=GAP cú phải — mỗi cú thân lao vào địch (vẽ ở _btcDrawCats theo c.lg), trúng thì dame + đẩy lùi + tia va chạm
+ function _btcPunchTick(c){ const P=c.pn, o=P.o;
+   if(P.t===0 || P.t===BTC_PUNCH_GAP){ const n=P.t?1:0, side=n?-1:1, a=o?Math.atan2(o.y-c.y,o.x-c.x):c._lastAngle;
+     c.lg={t:0,a,side}; c.vx+=Math.cos(a)*3; c.vy+=Math.sin(a)*3; playSample('se_whoosh_fast',0.25,0.2);
+     if(o && !o.dead && o.hp>0 && Math.hypot(o.x-c.x,o.y-c.y) < (c.size+(o.size||20)+MELEE_REACH)*1.6){
+-      _btcHit(o,BTC_PUNCH_DMG,{team:c.team,x:c.x,y:c.y}); const kb=BTC_PUNCH_KB[n]; o.vx=Math.cos(a)*kb; o.vy=Math.sin(a)*kb;
++      _btcHit(o,BTC_PUNCH_DMG,{team:c.team,x:c.x,y:c.y,owner:c.owner}); const kb=BTC_PUNCH_KB[n]; o.vx=Math.cos(a)*kb; o.vy=Math.sin(a)*kb;
+       const cx=o.x-Math.cos(a)*(o.size||20)*0.8, cy=o.y-Math.sin(a)*(o.size||20)*0.8; btcFx.push({k:'shove',x:cx,y:cy,a,side,n,t:0,T:16,s:c.size});
+       playSample('se_punch_heavy',n?0.75:0.6,0.3); addShake(n?3:2,n?6:4); } }
+   if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
+   if(++P.t>BTC_PUNCH_GAP+BTC_PUNCH_T) c.pn=null; }
++// 🦍 Titan dậm đất: giơ người lấy đà (WIND) → dậm: 90 dame vùng + hất lùi, bụi tung
++function _btcTitanTick(c){ const S=c.st; S.t++; c.vx*=0.6; c.vy*=0.6;
++  if(S.t===BTC_TITAN_WIND){ const R=c.size*1.7; let hit=false;
++    for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(o.size||20)) continue; hit=true; _btcHit(o,BTC_TITAN_DMG,{team:c.team,x:c.x,y:c.y,owner:c.owner});
++      if(fighters.includes(o) && !o._gkStuck && !o._gkHeld){ o.vx=dx/d*BTC_TITAN_KB; o.vy=dy/d*BTC_TITAN_KB; } }
++    btcFx.push({k:'stomp',x:c.x,y:c.y+c.size*0.95,s:c.size,t:0,T:Math.round(0.6*BTC_TPS),seed:tick%97}); playSample('hit_heavy',hit?0.75:0.5,0.4); addShake(hit?11:6,hit?15:9); c.sq=12; }
++  if(S.t>=BTC_TITAN_WIND+Math.round(0.25*BTC_TPS)){ c.st=null; c._atkCD=BTC_TITAN_CD; } }
++// 🐉 Bahamut dồn 6 cú liên hoàn, cú cuối hất văng
++function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
++  if(!o || o.dead || o.hp<=0){ c.fl=null; c._atkCD=Math.round(0.4*BTC_TPS); return; }
++  if(F.t%BTC_BAHA_GAP===1){ const a=Math.atan2(o.y-c.y,o.x-c.x), last=F.n===BTC_BAHA_N-1; c.lg={t:0,a,side:F.n%2?1:-1};
++    if(Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.4){ _btcHit(o,BTC_BAHA_HIT,{team:c.team,x:c.x,y:c.y,owner:c.owner});
++      if(fighters.includes(o) && !o._gkStuck && !o._gkHeld){ const kb=last?BTC_BAHA_KB:1.2; o.vx=Math.cos(a)*kb; o.vy=Math.sin(a)*kb; }
++      btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5+(_btcH(tick)-0.5)*o.size*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.4+(_btcH(tick*3)-0.5)*o.size*0.6,a,big:last,t:0,T:last?16:10,s:c.size});
++      playSample(last?'se_punch_heavy':'se_punch_high',last?0.8:0.35,0.2); if(last) addShake(6,9); }
++    if(++F.n>=BTC_BAHA_N){ c.fl=null; c._atkCD=BTC_BAHA_CD; } }
++  if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null; }
+ // 🧱 Wall Cat được ƯU TIÊN nhắm: khoảng cách tới nó tính ×BTC_TAUNT (gọi trong get enemy() + _findClosestEnemy)
+ function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
+ // 🌍 mèo triệu hồi: đi lang thang như meme thường, chạm địch là đánh
+@@ -12895,7 +12926,7 @@ function _btcWorldTick(){
+     for(const _t of ['_slowTimer','_iceSlowTimer','_maxwellSlowTimer','_droolSlowTimer','_cvSlowTimer','_pakistanSlowTimer','_sgSlowTimer','_depressDebuffTimer','_ldSawSlowT']) c[_t]=Math.max(0,(c[_t]||0)-1);
+     const slow=((c._slowTimer>0)?0.75:1)*((c._depressDebuffTimer>0)?0.8:1)*((c._iceSlowTimer>0)?0.75:1)*((c._maxwellSlowTimer>0)?0.75:1)*((c._droolSlowTimer>0)?0.75:1)
+       *((c._cvSlowTimer>0)?0.75:1)*((c._ldSawSlowT>0)?LD_SLOW:1)*((c._pakistanSlowTimer>0)?0.75:1)*((c._sgSlowTimer>0)?0.75:1)*_soulSlowMul(c)*_saSlowMul(c);
+-    const top=5*MOVE_MULT*(c.kind==='wall'?0.6:1.15)*slow;
++    const top=5*MOVE_MULT*(c.kind==='wall'?0.6:c.kind==='titan'?0.5:c.kind==='bahamut'?(c.fl?0.2:2.0):1.15)*slow;   // Titan chậm · Bahamut lao rất nhanh (đứng lại lúc dồn đòn)
+     if((c._vertBounceCount||0)>2){ const k=(Math.random()<0.5?1:-1)*(Math.PI/9+Math.random()*Math.PI/9), sp=Math.hypot(c.vx,c.vy)||top*0.5; c.vx=Math.cos(c._lastAngle+k)*sp; c.vy=Math.sin(c._lastAngle+k)*sp; c._vertBounceCount=0; }
+     c.vx*=0.992; c.vy*=0.992; const v=Math.hypot(c.vx,c.vy); if(v>0.05) c._lastAngle=Math.atan2(c.vy,c.vx);
+     c._atkCD=Math.max(0,c._atkCD-1);
+@@ -12904,13 +12935,18 @@ function _btcWorldTick(){
+       if(v<top*0.55){ c.vx=Math.cos(c._lastAngle)*top*0.5; c.vy=Math.sin(c._lastAngle)*top*0.5; }
+       if(v>top){ c.vx=c.vx/v*top; c.vy=c.vy/v*top; }
+       const en=_findClosestEnemy(c.team,c.x,c.y); if(en) c._facingRight=en.x>c.x;
+-      if(en && c.kind==='macho'){ const a=Math.atan2(en.y-c.y,en.x-c.x); c.vx+=(Math.cos(a)*top-c.vx)*0.12; c.vy+=(Math.sin(a)*top-c.vy)*0.12; }   // 💪 (anh 27/11: "con mèo này không tác dụng gì") Crazed Macho Cat LAO THẲNG vào địch gần nhất — trước đi lang thang nảy tường, 1vs1 gần như không bao giờ chạm địch
+-      if(c.kind==='macho'){ if(c.pn) _btcPunchTick(c);
++      if(en && (c.kind==='macho' || c.kind==='titan' || c.kind==='bahamut') && !c.st){ const a=Math.atan2(en.y-c.y,en.x-c.x), kk=c.kind==='bahamut'?0.22:0.12; c.vx+=(Math.cos(a)*top-c.vx)*kk; c.vy+=(Math.sin(a)*top-c.vy)*kk; }
++      if(c.kind==='bahamut' && !c.fl && Math.hypot(c.vx,c.vy)>top*0.6 && c.born%3===0) btcFx.push({k:'ghost',x:c.x,y:c.y,fr:!!c._facingRight,s:c.size,t:0,T:10});   // 🐉 bóng mờ khi lao   // 💪 (anh 27/11: "con mèo này không tác dụng gì") Crazed Macho Cat LAO THẲNG vào địch gần nhất — trước đi lang thang nảy tường, 1vs1 gần như không bao giờ chạm địch
++      if(c.kind==='titan'){ if(c.st) _btcTitanTick(c);
++        else if(c._atkCD<=0){ for(const u of _btcFoes(c.team)){ if(Math.hypot(u.x-c.x,u.y-c.y)<c.size+(u.size||20)+MELEE_REACH*1.6){ c.st={t:0}; c.vx*=0.2; c.vy*=0.2; break; } } } }
++      else if(c.kind==='bahamut'){ if(c.fl) _btcBahaTick(c);
++        else if(c._atkCD<=0){ let o=null, bd=1e9; for(const u of _btcFoes(c.team)){ const d=Math.hypot(u.x-c.x,u.y-c.y); if(d<c.size+(u.size||20)+MELEE_REACH && d<bd){ bd=d; o=u; } } if(o){ c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; } } }
++      else if(c.kind==='macho'){ if(c.pn) _btcPunchTick(c);
+         else if(c._atkCD<=0){ let o=null, bd=1e9; for(const u of _btcFoes(c.team)){ const d=Math.hypot(u.x-c.x,u.y-c.y); if(d<c.size+(u.size||20)+MELEE_REACH && d<bd){ bd=d; o=u; } }
+           if(o){ c.pn={t:0,o}; c._atkCD=BTC_MACHO_CD; _btcPunchTick(c); } } }
+       else if(c._atkCD<=0){ let hit=false;
+         for(const o of _btcFoes(c.team)){ if(o===c || Math.hypot(o.x-c.x,o.y-c.y) >= c.size+(o.size||20)+MELEE_REACH) continue;
+-          _btcHit(o, BTC_WALL_DMG, {team:c.team,x:c.x,y:c.y}); hit=true; }
++          _btcHit(o, BTC_WALL_DMG, {team:c.team,x:c.x,y:c.y,owner:c.owner}); hit=true; }
+         if(hit){ c._atkCD=BTC_WALL_CD; c.sq=12; playSample('hit_light',0.2); } }
+     }
+     c.x+=c.vx; c.y+=c.vy; const D=0.85, vert=Math.abs(c.vx)<Math.abs(c.vy)*0.6;
+@@ -12980,12 +13016,15 @@ function _btcDrawUnder(){ const Ho=btcHole; if(!Ho) return; const now=performanc
+ // ── VẼ ──
+ // mèo triệu hồi (gọi cùng chỗ vẽ quân triệu hồi khác, TRÊN sàn)
+ function _btcDrawCats(){
+-  for(const c of btcCats){ const im=c.kind==='wall'?BTC_WALL_IMG:BTC_MACHO_IMG;
++  for(const q of btcFx){ if(q.k!=='ghost' || !BTC_BAHAMUT_IMG._crop) continue; const k=q.t/q.T, h=q.s*2.25, w=h*BTC_BAHAMUT_IMG.naturalWidth/BTC_BAHAMUT_IMG.naturalHeight;   // 🐉 bóng mờ Bahamut lúc lao
++    ctx.save(); ctx.globalAlpha=0.32*(1-k); ctx.translate(q.x,q.y); ctx.scale(q.fr?-1:1,1); ctx.drawImage(BTC_BAHAMUT_IMG,-w/2,-h/2,w,h); ctx.restore(); }
++  for(const c of btcCats){ const im=c.kind==='wall'?BTC_WALL_IMG:c.kind==='titan'?BTC_TITAN_IMG:c.kind==='bahamut'?BTC_BAHAMUT_IMG:BTC_MACHO_IMG;
+     ctx.save(); if(c.flash>0 && !_lowTier(c)) ctx.filter='brightness(2.2)';
+     _drawUnitHpBar(c);
+     const pop=Math.min(1,c.born/10)*Math.max(0.05,1-(c._btcFallK||0)*0.95), sq=c.sq>0?Math.sin(c.sq/12*Math.PI)*0.12:0, bob=Math.abs(Math.sin((tick+c.x)*0.18))*0.04;
+-    const h=c.size*(c.kind==='wall'?2.3:2.0), foot=h/2;   // ảnh căn giữa thân (đúng tâm va chạm), chân ở y+h/2
++    const h=c.size*(c.kind==='wall'?2.3:c.kind==='titan'?2.5:c.kind==='bahamut'?2.25:2.0), foot=h/2;   // ảnh căn giữa thân (đúng tâm va chạm), chân ở y+h/2
+     let lx=0, ly=0, lr=0; if(c.lg){ const k=Math.sin(Math.min(1,c.lg.t/BTC_PUNCH_T)*Math.PI); lx=Math.cos(c.lg.a)*c.size*0.4*k; ly=Math.sin(c.lg.a)*c.size*0.25*k; lr=c.lg.side*0.22*k+Math.cos(c.lg.a)*0.12*k; }   // 💪 huých: cả thân lao vào địch, nghiêng vai trái / phải
++    if(c.st){ const w=Math.min(1,c.st.t/BTC_TITAN_WIND); if(c.st.t<BTC_TITAN_WIND){ ly-=c.size*0.25*w*w; lr+=(c._facingRight?1:-1)*0.12*w; } }   // 🦍 giơ người lấy đà trước khi dậm
+     ctx.save(); ctx.translate(c.x+lx,c.y+ly+foot); ctx.rotate(lr); ctx.scale((c._facingRight?-1:1)*pop*(1+sq),pop*(1-sq*0.8-bob)); ctx.translate(0,-foot);   // nhún quanh CHÂN
+     ctx.fillStyle='rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(0,foot,c.size*0.75,c.size*0.16,0,0,Math.PI*2); ctx.fill();   // bóng tiếp đất
+     if(im._crop){ const w=h*im.naturalWidth/im.naturalHeight, tc=_teamColor(c.team);
+@@ -13000,7 +13039,20 @@ function _btcDrawCats(){
+ 
+ let _btcWaveTmp=null;
+ function _btcDrawOver(){
++  for(const f of fighters){ if(f.type!=='battlecat' || f.dead || !f._btc) continue; const B=f._btc, it=B.shop<BTC_SHOP.length?BTC_SHOP[B.shop]:null, cost=it?it.cost:BTC_RE_COST;   // 💰 ví tiền dưới chân (kiểu UI game gốc)
++    const x=f.x, y=f.y+f.size*1.18, u=W/480, wd=f.size*1.6, k=Math.min(1,(B.money||0)/cost);
++    ctx.save(); ctx.fillStyle='rgba(0,0,0,0.55)'; ctx.fillRect(x-wd/2,y,wd,5*u); ctx.fillStyle='#ffd54f'; ctx.fillRect(x-wd/2,y,wd*k,5*u);
++    ctx.font=`900 ${Math.round(9*u)}px "Press Start 2P",monospace`; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.lineWidth=3*u; ctx.strokeStyle='#000'; ctx.fillStyle='#ffd54f';
++    const tx=Math.floor(B.money||0)+'/'+cost+'¢'+(it?' '+(it.k==='titan'?'TITAN':it.k==='bahamut'?'BAHAMUT':''):''); ctx.strokeText(tx,x,y+7*u); ctx.fillText(tx,x,y+7*u); ctx.restore(); }
+   for(const q of btcFx){
++    if(q.k==='stomp'){ const u=q.t/q.T, s=q.s; ctx.save();   // 🦍 dậm đất: vết lõm + bụi tung 2 bên + đá vụn
++      ctx.globalAlpha=0.35*(1-u); ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(q.x,q.y,s*1.2,s*0.3,0,0,Math.PI*2); ctx.fill();
++      for(let j=0;j<10;j++){ const sd=j%2?1:-1, d=s*(0.5+1.6*Math.sqrt(u))*(0.7+0.5*_btcH(q.seed+j)), r=s*(0.25+0.25*_btcH(j*7+q.seed))*(0.6+u); ctx.globalAlpha=0.55*(1-u);
++        ctx.fillStyle=j%3?'#d7ccc8':'#a1887f'; ctx.beginPath(); ctx.ellipse(q.x+sd*d,q.y-s*0.15-u*s*0.4*_btcH(j+q.seed),r*1.3,r*0.8,0,0,Math.PI*2); ctx.fill(); }
++      for(let j=0;j<8;j++){ const a=-Math.PI*(0.15+0.7*_btcH(j*3+q.seed)), v=s*(1.2+_btcH(j*5)*1.2)*u; ctx.globalAlpha=1-u; ctx.fillStyle='#5d4037'; ctx.fillRect(q.x+Math.cos(a)*v-2,q.y+Math.sin(a)*v+u*u*s*1.2-2,4,4); }
++      ctx.restore(); continue; }
++    if(q.k==='spark'){ const u=q.t/q.T, R=q.s*(q.big?0.9:0.5)*(0.5+0.7*Math.sqrt(u)); ctx.save(); ctx.globalAlpha=1-u; ctx.fillStyle=q.big?'#fff59d':'#ffffff'; ctx.strokeStyle='#000'; ctx.lineWidth=2;   // 🐉 tia đòn 4 cánh kiểu Battle Cats
++      ctx.beginPath(); for(let j=0;j<8;j++){ const a=q.a+j*Math.PI/4, r=j%2?R*0.28:R; const px=q.x+Math.cos(a)*r, py=q.y+Math.sin(a)*r; j?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); continue; }
+     if(q.k==='shove'){ const u=q.t/q.T, al=1-u, R=q.s*(0.35+0.9*Math.sqrt(u)), ca=Math.cos(q.a), sa=Math.sin(q.a);   // 💪 cú huých: lõi trắng chát + vạch lực bắn THEO HƯỚNG huých (nửa trước), cú 2 to hơn
+       ctx.save(); ctx.translate(q.x,q.y); ctx.globalCompositeOperation='lighter'; const big=q.n?1.3:1;
+       if(u<0.35){ ctx.fillStyle=`rgba(255,255,255,${1-u/0.35})`; ctx.beginPath(); ctx.arc(0,0,q.s*0.32*big*(1+u),0,Math.PI*2); ctx.fill(); }
+@@ -15271,7 +15323,7 @@ const CHAR_BLURB = {
+   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 22 + 13 for every strike that already landed, so the more hits connect, the harder it gets. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
+   meowl: "Every 1.9s it takes off, glides over the nearest enemy and dives talons first (120, knockback), leaving owl footprints. NEW SOUL: at 7s or 60% HP, then every 15s, it perches and sings for 4.2s while down drifts like snow: every enemy stands entranced and is pulled toward it, taking 45 every half second as feathers stick to it, while Meowl heals 30 per beat. The song ends with a HOOT: the feathers burst off and throw enemies back.",
+   gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 60% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Two separate moves, each on its own 3s cooldown, with a loud meow: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (300); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (200 area).",
+-  battlecat: "1000 HP. Meows every 10s. No attacks: it bites anything it touches (75). At 800, 400 and 200 HP it releases a boss shockwave that throws every enemy back (immune for 1s), then calls a cat. At 800 and 400 it calls Wall Cat (500 HP, takes 75% damage, enemies target it first) and TWO Crazed Macho Cats (100 HP each, they charge the nearest enemy and every 2s shoves it twice, left then right, 63 each with knockback), one each in random order. At 200 there is no shockwave: the Cat God comes straight away (time stops, he descends, meows and blasts a huge round hole in the middle of the arena; every meme standing on it, friend or foe, Battle Cat included, falls into space).",
++  battlecat: "1000 HP. Meows every 10s. No attacks: it bites anything it touches (75). It has a cat-food wallet like the original game: 120¢ per second plus 0.4¢ per point of damage its side deals, and it deploys cats as soon as it can afford them: two Crazed Macho Cats (300¢, they charge and shove twice for 63), Wall Cat (300¢, 500 HP, takes 75% damage, enemies target it first), TITAN CAT (600¢, around 10s: 600 HP, slow, stomps every 2.4s for 90 area damage with knockback) and BAHAMUT CAT (900¢, around 17s: 500 HP, rushes in and lands a 6-hit flurry of 28, the last hit knocks back). After that it spends 400¢ to replace fallen Machos or Wall Cat. Below 100 HP the Cat God descends and blasts a huge hole in the middle of the arena: anyone standing on it, even Battle Cat and its own cats, falls into space",
+   catexe: "No attacks, only body slams. Every bump fills its RAM. At 100% it stops responding for 10s: it lags across the arena in jerks (sometimes right off it), frozen copies block like walls and every hit gets stuck Loading..., then it all lands at once +20%.",
+   boxingcat: "Shadow-boxes to warm up — every jab adds to the damage counter over its head and the fire around it grows. The first two times you step in, it blinks away to keep charging; then the bell rings, and the third time you get everything stored in one punch.",
+   breadcat: "No basic attack. Every 3s a slice of buttered toast falls from heaven onto a random spot. Picking one up heals 100 HP and starts the Buttered Cat Paradox: it spins for 5s, getting more terrifying each second. Hit it 3 times to break the spin; if it survives, lightning tears the arena apart, everything is pulled into its vortex and the Big Bang erases every enemy.",
