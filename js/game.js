@@ -5734,11 +5734,15 @@ function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.
 function _khoDraw(id,ms,D){
   const K=_khoLoad(id); if(!K) return; const fi=Math.min(K.n-1,Math.floor(ms/1000*K.fps)), im=K.plates[fi]; if(!im || !im.naturalWidth) return;
   const vw=_viewW||W, vh=_viewH||H, k=Math.max(vw/im.naturalWidth,vh/im.naturalHeight), w=im.naturalWidth*k, h=im.naturalHeight*k, ox=(vw-w)/2, oy=(vh-h)/2;
-  ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0); ctx.fillStyle='#000'; ctx.fillRect(0,0,vw,vh);
+  ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.filter='none';   // đặt lại chế độ vẽ chuẩn (hiệu ứng trước có thể để lại 'lighter' → đối thủ bị cộng sáng)
+  ctx.fillStyle='#000'; ctx.fillRect(0,0,vw,vh);
   if(D.mir){ ctx.translate(vw,0); ctx.scale(-1,1); } ctx.drawImage(im,ox,oy,w,h);
   const T=K.track, sl=T && T.frames[fi] && T.frames[fi].slots && T.frames[fi].slots.enemy;
-  if(sl && sl.c){ const A=_bxdEnemyArt(D,sl); if(A){ const c0=T.crop[0], c1=T.crop[1], sx=ox+sl.c[0]*w, sy=oy+(sl.c[1]-c0)/(c1-c0)*h, sc=sl.s*w/A.bw;   // (anh 30/11) KHÔNG giật phình — meme đứng yên liền mạch, chỉ hiệu ứng đổi
-      ctx.drawImage(A.c,sx-(A.bw/2+A.pad)*sc,sy-(A.bh/2+A.pad)*sc,A.c.width*sc,A.c.height*sc); } }
+  if(sl && (sl.c || sl.lx!=null)){ const A=_bxdEnemyArt(D,sl); if(A){ const c0=T.crop[0], c1=T.crop[1], fh=h/(c1-c0); let sc, x0, y0;   // (anh 30/11) KHÔNG giật phình — meme đứng yên liền mạch
+      if(sl.lx!=null){ sc=sl.hf*fh/A.bh; if(sl.mw) sc=Math.min(sc,sl.mw*w/A.bw); x0=ox+sl.lx*w-A.pad*sc; y0=oy+(sl.by-c0)*fh-(A.bh+A.pad)*sc;   // mw: bề ngang tối đa (ảnh vuông không bè ra ngoài màn, mặt luôn lọt khung)
+        if(sl.style==='flat'){ ctx.fillStyle='rgba(20,8,4,0.9)'; ctx.beginPath(); ctx.ellipse(x0+(A.pad+A.bw*0.5)*sc,oy+(sl.by-c0)*fh,A.bw*sc*0.46,A.bw*sc*0.07,0,0,6.283); ctx.fill(); } }   // bóng đổ toon dưới chân → chạm sàn   // THẾ CHỖ vật cũ (anh 30/11): mép trái ở nắm đấm, đáy chạm sàn / ra ngoài khung, cao hf × khung
+      else { sc=sl.s*w/A.bw; x0=ox+sl.c[0]*w-(A.bw/2+A.pad)*sc; y0=oy+(sl.c[1]-c0)*fh-(A.bh/2+A.pad)*sc; }
+      ctx.drawImage(A.c,x0,y0,A.c.width*sc,A.c.height*sc); } }
   const hit=T && T.frames[fi] && T.frames[fi].hit;   // 💥 điểm đấm (khung tranh 4 tông): gai đen toả về phía đối thủ + sao XANH lõi trắng — vốn nằm trên bao cát, bị xoá theo bao nên vẽ lại đè lên đối thủ
   if(hit){ const c0=T.crop[0], c1=T.crop[1], hx=ox+hit[0]*w, hy=oy+(hit[1]-c0)/(c1-c0)*h, R=w*0.068;   // sao cố định cỡ (không nhấp nháy chẵn lẻ)
     ctx.fillStyle='#140602'; ctx.beginPath(); for(let i=0;i<11;i++){ const an=(i/10-0.5)*2.3, L=R*(1.6+1.4*_bxH(i+Math.floor(fi/2)*5)), dA=0.07+0.05*_bxH(i+40);

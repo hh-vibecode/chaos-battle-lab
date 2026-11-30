@@ -94,11 +94,24 @@ function styleMeme(img,dw,dh,flip,A,a,F){ const c=document.createElement('canvas
 function placeMeme(F,img,bx,flip,A,a){ const W=F.width, H=F.height; let dw, dh, X, Y;
   if(a.pt && a.h){ dh=a.h*H; dw=dh*img.width/img.height; const ap=a.anchorPt||[0.5,1], ax=flip?1-ap[0]:ap[0]; X=a.pt[0]*W-ax*dw; Y=a.pt[1]*H-ap[1]*dh; }
   else { const [x0,y0,x1,y1]=bx, bw=x1-x0, bh=y1-y0, sc=a.scale||1.08, k=Math.min(bw*sc/img.width, bh*sc/img.height); dw=img.width*k; dh=img.height*k; X=(x0+x1)/2+(a.dx||0)*bw-dw/2; Y=(a.anchor==='center'?(y0+y1)/2+dh/2:y1+(a.dy||0)*bh)-dh; }
-  if(a.c && a.s){ dw=a.s*W; dh=dw*img.height/img.width; X=a.c[0]*W-dw/2; Y=a.c[1]*H-dh/2; }   // ô đối thủ: tâm c, rộng s × khung (đúng cách game đặt)
+  if(a.lx!=null && a.by!=null && a.hf){ dh=a.hf*H; dw=dh*img.width/img.height; X=a.lx*W; Y=a.by*H-dh; }   // ô đối thủ THẾ CHỖ vật cũ: mép trái lx (chỗ nắm đấm), đáy by (chạm sàn / ra ngoài khung), cao hf × khung
+  else if(a.c && a.s){ dw=a.s*W; dh=dw*img.height/img.width; X=a.c[0]*W-dw/2; Y=a.c[1]*H-dh/2; }   // ô đối thủ: tâm c, rộng s × khung (đúng cách game đặt)
   const S=styleMeme(img,dw,dh,flip,A,a,F), pad=(S.width-Math.round(dw))/2, g=F.getContext('2d');
   if(a.dark!=null){ g.save(); g.filter=`brightness(${a.dark})`; g.drawImage(S,X-pad,Y-pad); g.restore(); return; }   // khung ảnh tối: meme tối theo cảnh
   if(a.fringe){ for(const [col,dx] of [['#ff2fd0',1],['#28e6ff',-1]]){ const t=document.createElement('canvas'); t.width=S.width; t.height=S.height; const gt=t.getContext('2d'); gt.drawImage(S,0,0); gt.globalCompositeOperation='source-in'; gt.fillStyle=col; gt.fillRect(0,0,t.width,t.height); g.drawImage(t,X-pad+dx*W*0.012,Y-pad); } }   // lệch màu hồng / xanh như bao cát
   g.drawImage(S,X-pad,Y-pad); }
+// 🧱 NỐI ĐƯỜNG KẺ TƯỜNG qua vùng vá (anh 30/11: không để tấm cam phẳng nửa màn): tìm các đường kẻ tối nằm ngang ở 2 bên vùng (dải 4–30 px ngoài mép),
+//    ghép cặp trái ↔ phải theo thứ tự trên xuống (gần nhau theo chiều dọc), vẽ đường thẳng nối qua — chỉ tô lên điểm đã vá (mặt nạ m)
+function wallLines(d,W,H,bx,m){ const [X0,Y0,X1,Y1]=bx.map(Math.round), L=i=>0.3*d[i*4]+0.59*d[i*4+1]+0.11*d[i*4+2];
+  const rows=(xa,xb)=>{ const R=[]; let run=null; for(let y=Math.max(0,Y0);y<Math.min(H,Y1);y++){ let n=0,c=0; for(let x=Math.max(0,xa);x<Math.min(W,xb);x++){ c++; if(L(y*W+x)<75) n++; }
+      if(c && n/c>0.55){ if(!run) run={a:y,b:y}; else run.b=y; } else if(run){ R.push(run); run=null; } } if(run) R.push(run); return R.filter(r=>r.b-r.a<=18).map(r=>({y:(r.a+r.b)/2,t:Math.max(2,r.b-r.a+1)})); };
+  const LL=rows(X0-30,X0-4), RR=rows(X1+4,X1+30), used=new Set(), ink=[24,10,4];
+  for(const l of LL){ let best=null, bd=H*0.09; RR.forEach((r,j)=>{ if(used.has(j)) return; const dd=Math.abs(r.y-l.y); if(dd<bd){ bd=dd; best=j; } }); const r=best!=null?RR[best]:{y:l.y,t:l.t}; if(best!=null) used.add(best);
+    const t=(l.t+r.t)/2; for(let x=Math.max(0,X0-4);x<Math.min(W,X1+4);x++){ const k=(x-(X0-4))/((X1+4)-(X0-4)), yc=l.y+(r.y-l.y)*k; for(let y=Math.round(yc-t/2);y<=Math.round(yc+t/2);y++){ if(y<0||y>=H) continue; const i=y*W+x; if(!m[i]) continue; d[i*4]=ink[0]; d[i*4+1]=ink[1]; d[i*4+2]=ink[2]; } } }
+  // đường kẻ DỌC phần tường trên: đo vị trí các cột tối ở dải tường bên trái (đỉnh vùng → 0.45 khung), lấy khoảng cách trung vị, kẻ tiếp qua vùng vá
+  { const ya=Math.max(0,Y0), yb=Math.min(H,Math.round(H*0.45)), xa=Math.max(0,Math.round(X0-W*0.4)), sc=[]; for(let x=xa;x<X0-2;x++){ let n=0,c=0; for(let y=ya;y<yb;y+=2){ c++; if(L(y*W+x)<75) n++; } sc.push([x,c?n/c:0]); }
+    const pk=[]; for(let i=1;i<sc.length-1;i++) if(sc[i][1]>0.35 && sc[i][1]>=sc[i-1][1] && sc[i][1]>=sc[i+1][1] && (!pk.length || sc[i][0]-pk[pk.length-1]>W*0.05)) pk.push(sc[i][0]);
+    if(pk.length>=2){ const ds=pk.slice(1).map((p,i)=>p-pk[i]).sort((p,q)=>p-q), sp=ds[ds.length>>1]; for(let x=pk[pk.length-1]+sp;x<X1;x+=sp){ if(x<X0) continue; for(let y=ya;y<yb;y++) for(let dx=-1;dx<=1;dx++){ const xx=Math.round(x)+dx, i=y*W+xx; if(xx<0||xx>=W||!m[i]) continue; d[i*4]=ink[0]; d[i*4+1]=ink[1]; d[i*4+2]=ink[2]; } } } } }
 // ---------- chạy ----------
 (async()=>{ try{
   const mode=q.get('mode')||'sheet';
@@ -131,19 +144,20 @@ function placeMeme(F,img,bx,flip,A,a){ const W=F.width, H=F.height; let dw, dh, 
   const FILL={};
   for(const a0 of cfg.actors) for(const K0 of a0.keys){ const fr0=K0.fillRef; if(fr0==null || FILL[a0.name+'@'+fr0]) continue;
     const fr=await grab(fr0), W=fr.width, H=fr.height, gg=fr.getContext('2d',{willReadFrequently:true}), id=gg.getImageData(0,0,W,H), d=id.data, K=keyAt(a0.keys,fr0)||K0, a={...a0,...K};   // vá như thường (khung tô phẳng → ép về các mảng màu nền chính, cùng kiểu cảnh)
-    const b=K.box, bx=[b[0]*W,b[1]*H,b[2]*W,b[3]*H], A=analyse(d,W,H,bx.map(Math.round),a); eraseActor(d,W,H,bx,A,a);
+    const b=K.box, bx=[b[0]*W,b[1]*H,b[2]*W,b[3]*H], A=analyse(d,W,H,bx.map(Math.round),a); const m2=eraseActor(d,W,H,bx,A,a); if(a.wallLines) wallLines(d,W,H,bx,m2);
     FILL[a0.name+'@'+fr0]={d:new Uint8ClampedArray(d),W,H}; fr.width=fr.height=0; }
   const stabC=(C,o,Z)=>{ const W=C.width, H=C.height, c=document.createElement('canvas'); c.width=W; c.height=H; const gg=c.getContext('2d'); gg.translate(W/2,H/2); gg.scale(Z,Z); gg.translate(-W/2-o[0]*W,-H/2-o[1]*H); gg.drawImage(C,0,0); return c; };
   const mapP=(p,Z)=>p && [0.5+(p[0]-0.5)*Z, 0.5+(p[1]-0.5)*Z];   // toạ độ khung ref → toạ độ khung đã chống rung (phóng Z quanh tâm)
   for(let fi=0;fi<ts.length;fi++){ const t=ts[fi], F=await grab(t), W=F.width, H=F.height, g=F.getContext('2d',{willReadFrequently:true}); const id=g.getImageData(0,0,W,H), d=id.data, todo=[], rec={t:+(t-cfg.a).toFixed(4),slots:{}};
     const o=OFF[fi], Z=SEG[fi]?SEG[fi].Z:1;
     for(const a0 of cfg.actors){ const K=keyAt(a0.keys,t); if(!K || !K.box) continue; const a={...a0,...K}, b=[K.box[0]+o[0],K.box[1]+o[1],K.box[2]+o[0],K.box[3]+o[1]], bx=[b[0]*W,b[1]*H,b[2]*W,b[3]*H], A=analyse(d,W,H,bx.map(Math.round),a);
-      a.pt=mapP(a.pt,Z); a.c=mapP(a.c,Z); if(a.h) a.h*=Z; if(a.s!=null) a.s*=Z;
+      a.pt=mapP(a.pt,Z); a.c=mapP(a.c,Z); if(a.lx!=null) a.lx=0.5+(a.lx-0.5)*Z; if(a.by!=null) a.by=0.5+(a.by-0.5)*Z; if(a.hf) a.hf*=Z; if(a.h) a.h*=Z; if(a.s!=null) a.s*=Z;
       if(a.erase!==false){ const m=eraseActor(d,W,H,bx,A,a), FP=a.fillRef!=null && FILL[a0.name+'@'+a.fillRef];
         if(FP && m){ const sx=Math.round(o[0]*W), sy=Math.round(o[1]*H); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!m[i]) continue; const xx=x-sx, yy=y-sy; if(xx<0||yy<0||xx>=FP.W||yy>=FP.H) continue; const j=(yy*FP.W+xx)*4; d[i*4]=FP.d[j]; d[i*4+1]=FP.d[j+1]; d[i*4+2]=FP.d[j+2]; } } }
       todo.push([a,bx,A]);
       if(a.hitStar && a.pt) rec.hit=a.pt.map(v=>+v.toFixed(4));   // điểm đấm (nắm đấm chạm ô đối thủ) → game vẽ sao + gai đè lên đối thủ
       if(a.dynamic) rec.slots[a.name||'enemy']={box:b.map(v=>+v.toFixed(4)), c:a.c&&a.c.map(v=>+v.toFixed(4)), s:a.s!=null?+a.s.toFixed(4):undefined,   // ô ĐỐI THỦ: game vẽ meme thật vào tâm c, rộng s × khung
+        lx:a.lx!=null?+a.lx.toFixed(4):undefined, by:a.by!=null?+a.by.toFixed(4):undefined, hf:a.hf?+a.hf.toFixed(4):undefined, mw:a.mw,
         pal:(a.palette||A.own.map(o=>o.c)).map(c=>c.map(Math.round)), style:a.style||(A.flat?'flat':'photo'), dark:a.dark, fringe:!!a.fringe, outline:a.outline!==false}; }
     g.putImageData(id,0,0);
     const P0=document.createElement('canvas'); P0.width=W; P0.height=H; P0.getContext('2d').drawImage(F,0,0);   // khung sạch (đã xoá, chưa dán) — cho game: ô đối thủ vẽ lúc chạy
