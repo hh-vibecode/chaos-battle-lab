@@ -1,3 +1,5 @@
+> ✅ (anh báo 30/11: đã làm hết) File này giờ chỉ là LỊCH SỬ — các mục ⏸️ / "chờ anh" bên dưới ĐÃ XONG, đừng báo lại.
+
 # VIỆC DỞ — Final Part 1
 
 ## ✅ 23/11 tối — fin1c7 BẢN 4.1 (60.3s, 34 shot) — anh sửa đoạn giữa + aura Chill Guy + 47 meme — CHỜ ANH XEM

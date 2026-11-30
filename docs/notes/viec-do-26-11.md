@@ -1,3 +1,5 @@
+> ✅ (anh báo 30/11: đã làm hết) File này giờ chỉ là LỊCH SỬ — các mục ⏸️ / "chờ anh" bên dưới ĐÃ XONG, đừng báo lại.
+
 # Việc dở 26/11/2026 (phiên Windows → anh làm tiếp trên Mac)
 
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, Ver 757) — ĐÃ CÓ trong game, CHƯA DUYỆT XONG

@@ -1,3 +1,5 @@
+> ✅ (anh báo 30/11: đã làm hết) File này giờ chỉ là LỊCH SỬ — các mục ⏸️ / "chờ anh" bên dưới ĐÃ XONG, đừng báo lại.
+
 # Việc dở: Megalovania — ban nhạc 6 meme (video 16:9, 20/11/2026)
 
 ## Anh dặn (20/11)
