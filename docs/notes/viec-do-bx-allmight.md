@@ -31,9 +31,9 @@ Anh xem bản Mac quay trận Boxing Cat vs Evil Larry seed 283 (`~/Desktop/Meme
 - ⚠️ Đổi diễn biến (gồng từ xa) có thể làm seed 283 ra trận khác → lọc lại seed tự nhiên, báo anh.
 
 ## ✅ ĐÃ LÀM (Windows 30/11, Ver 810)
-- Nhạc: `bx_ysr_drop.mp3` = bản YouTube iYZIUtDAFIw cắt 130.734s → 223.6s (92.9s, tới chỗ bài tự tắt; -0.9 dB cho bằng bản cũ, khớp bản cũ lệch 0.25ms).
+- Nhạc: (anh 30/11 16h07) GIỮ bản myinstants 19s — anh chỉ cần ĐOẠN CAO TRÀO, bản dài 92.9s (YouTube) đã bỏ + xoá. Việc cần chỉ là cho file 19s phát HẾT, không bị cắt.
   Nhịp dồn đo lại theo biên độ mẫu: **16.49s** (BXD_DROP cũ 16.46 → nhạc bùng trễ ~30ms). Cú DEATH PUNCH kết thúc trận → `_bxFin`: nhạc phát tiếp qua hết trận (`_bxEndMus`, `stopAllBattleMusic(true)` giữ lại), ra menu / trận mới mới tắt.
-  ⚠️ Máy quay lab-video vẫn dừng ~6.5s sau cú đấm như cũ (bài còn ~70s) — anh tự cắt / fade khi edit.
+  File 19s hết ~2.5s sau nhịp dồn → tắt hẳn trong video (máy quay chạy tới 6.5s sau cú đấm).
 - Mốc cảnh theo LƯỚI PHÁCH (116.7 BPM, 514ms, phách 0 = toon 480): white 1508 · wave 1588 · still 2022 · boom 2537 · end 3565.
 - "Plus Ultra" J-Dub: Demucs htdemucs (venv `D:/tools/demucs-venv`, CPU, torch ở `D:/tools/torch-home`) tách 2 lượt — lượt 3 dò lại còn giọng ≤ -82 dB. Cắt 3 file:
   `bx_pu_charge` (5–12.6s ầm dâng, phát 1 lần lúc vượt 800) · `bx_pu_smash` (cú va 12.81s, phách 2 thay se_super_hit) · `bx_pu_boom` (cú va 13.68s + đuôi, chồng lên BÙM).
