@@ -137,5 +137,22 @@
    "at": "2026-11-23 09:37 (giờ VN)",
    "dur": 20.15
   }
+ },
+ "lab-bxdeath": {
+  "w": 720,
+  "hgt": 1280,
+  "dur": 7.1,
+  "fps": 30,
+  "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-bxdeath-5f717a223a.mp4",
+  "h": "5f717a223a",
+  "bytes": 3112600,
+  "at": "2026-11-30 10:24 (giờ VN)",
+  "prev": {
+   "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-bxdeath-3c42dcd48c.mp4",
+   "h": "3c42dcd48c",
+   "bytes": 2895514,
+   "at": "2026-11-30 10:16 (giờ VN)",
+   "dur": 7.1
+  }
  }
 }

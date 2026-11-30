@@ -2871,7 +2871,7 @@ const AUDIO_SAMPLES = {};
       sx_megalovania: 'assets/audio/sx_megalovania.mp3', sx_blaster: 'assets/audio/sx_blaster.mp3', sx_dust: 'assets/audio/sx_dust.mp3',   // 💀 Sans: Megalovania sax cover (anh tải 20/11, 0.1→60s) · myinstants "Undertale Gaster blaster" (0.12→2.1s, đỉnh 0.91s = lúc bắn) · myinstants "Undertale - Dust Swoosh"
       sn_dream: 'assets/audio/sn_dream.mp3', sn_heaven: 'assets/audio/sn_heaven.mp3', sn_laugh: 'assets/audio/sn_laugh.mp3', sn_fire: 'assets/audio/sn_fire.mp3', sn_sizzle: 'assets/audio/sn_sizzle.mp3', sn_splash: 'assets/audio/sn_splash.mp3', sn_pop: 'assets/audio/sn_pop.mp3',   // 😴💭 giấc mơ Snooze: đàn hạc vào mơ ("Dreamy Harp 1") · hợp xướng thiên đường ("Angel choirrr") · quỷ cười ("Evil Laugh - Deep") · lửa · dầu xèo · tõm vào vạc (myinstants)
       bx_bell: 'assets/audio/bx_bell.mp3',
-      bx_nostalgia: 'assets/audio/bx_nostalgia.mp3',   // 🥊🎵 nhạc lúc Boxing Cat đấm gió tích dame — liljan2k1 "nostalgia.mp3" (SoundCloud, anh chọn 15/11; CÓ bản quyền → video dễ dính Content ID)     // 🥊🔔 Boxing Cat hết 2 lần né: chuông võ đài 3 tiếng — myinstants "Boxing Bell" (cắt 0–1.8s)
+      bx_nostalgia: 'assets/audio/bx_nostalgia.mp3', bx_ysr: 'assets/audio/bx_ysr.mp3', bx_ysr_drop: 'assets/audio/bx_ysr_drop.mp3',   // 🥊🎵 You Say Run (My Hero Academia OST, All Might — myinstants) khi DEATH PUNCH sẵn sàng / đoạn dồn lúc cutscene (anh 30/11)   // 🥊🎵 nhạc lúc Boxing Cat đấm gió tích dame — liljan2k1 "nostalgia.mp3" (SoundCloud, anh chọn 15/11; CÓ bản quyền → video dễ dính Content ID)     // 🥊🔔 Boxing Cat hết 2 lần né: chuông võ đài 3 tiếng — myinstants "Boxing Bell" (cắt 0–1.8s)
       lc_link: 'assets/audio/lc_link.mp3',     // 🐱📟 Loooong Cat nối đuôi vào cổng góc — myinstants "8 bit sound" (cắt 0.09–0.5s)
       lc_chomp: 'assets/audio/lc_chomp.mp3',   // 🐱 Loooong Cat cắn — myinstants "9. Cartoon Chomp" (cắt 0–0.3s)
       vamp_bite1: 'assets/audio/vamp_bite1.mp3',
@@ -5621,15 +5621,21 @@ function _bxPunchFx(f,hx,hy,a,dmg){ const tier=_bxTierB(dmg);
     bxQuake.push({x:hx,y:hy,t:0,f}); koZoom=Math.max(koZoom,0.6);
     _floorShatter(hx,hy,W*0.2,{n:26,hold:330}); }
 }
-// 💀 (anh 29/11) CÚ ĐẤM ≥1000 = DEATH PUNCH — cả trận đứng hình ~4.5s:
-//   ① 1 KHUNG chữ DEATH · ② 2s cú đấm GIỐNG MẪU anh gửi (Pinterest 409053578669939911, giây 4–5): cảnh tối + TÂM NGẮM nét cọ ở nắm đấm (giữ 2 khung/hình)
-//      → khung ĐEN chỉ còn nét trắng nắm đấm → tranh 4 MÀU (chụp nguyên cảnh ép tông) mục tiêu phình méo, lệch màu hồng/xanh, SÉT uốn lượn → khung TRẮNG vệt quệt đen
-//   ③ NỔ theo NHỊP mẫu Anime Lab (docs/mau-phim/film-vfxboom.js): LẶNG → CHỚP → SÓNG ÂM đi trước (r = K·t^0.4) → SÀN BẬT từng ô ngay sau mép sóng, từ tâm ra hết sân
-//      → NỔ TO = tấm MÔ PHỎNG BLENDER (cầu lửa → nấm khói, BX_BOOM_SIM ← assets/img/cine/VFX_BOOM_SIM_FIRE) + loá trắng
-//   ④ tan trắng: 1vs1 kết liễu → cả sân vỡ rơi xuống vũ trụ, chỉ còn 1 MẢNH SÂN dưới chân Boxing Cat (nấm khói vẫn bốc). Dame gây lúc trắng xoá.
-const BXD_DMG=1000, BXD={cut:800, aim:1350, blk:1450, toon:2350, smear:2550, boom:2750, big:3083, white:3950, kill:4100, fade:4900, end:6800};
-const BXD_SIM={frames:50, cols:6, cw:768, ch:549, fps:15};
-let bxDeath=null, BXD_SIMIMG=null, _bxdSimC=null;
+// 💀 (anh 29/11, LÀM LẠI 30/11) CÚ ĐẤM ≥1000 = DEATH PUNCH — khung CUTSCENE ngay trên GÓC NHÌN SÂN 1vs1 (không đổi máy, không cảnh riêng), cả trận đứng hình.
+//   Mẫu: Pinterest 409053578669939911, anh chỉ lấy đoạn 4.0–5.5s (tools/x/_ref/dp-pin.mp4):
+//   ① TÂM NGẮM 0.46s: sân tối, Boxing Cat thành bóng trắng, tâm ngắm NÉT CỌ ở nắm đấm (vẽ trên 2, giật nhẹ) · ② 1 khung ĐEN chỉ còn nét trắng nắm đấm
+//   ③ TRANH 4 TÔNG ~1.1s: chụp CHÍNH sân ép tông cam (mảng phẳng + viền mực), Boxing Cat bóng đen viền cam, địch tô toon PHÌNH CONG theo cú đấm,
+//      lệch màu hồng / xanh, sao xanh ở điểm đấm, sét trắng bò khắp khung · ④ 1 khung TRẮNG vệt quệt đen
+//   ⑤ hết khung hiệu ứng = NHỊP NỔ anh dạy 19/11 (skill hoat-hoa-vfx): LẶNG 0.2s (lõi sáng ở tâm) → CHỚP → SÓNG ÂM đi trước (bóp méo + vỡ rào)
+//      → SÀN VỠ lần lượt từ tâm ra sau mép sóng (_floorShatter — mảnh cắt từ chính mặt sân, KHÔNG vẽ ô bằng code). KHÔNG nổ nấm nữa (anh 30/11: "chấn vỡ mọi thứ chỉ còn lại boxing cat").
+//      1vs1 kết liễu: sàn + móng + rào biến mất (sàn và nền là 2 vật thể riêng), địch văng ra vũ trụ, chỉ còn Boxing Cat trên 1 mảnh sân. Trận khác: vỡ 1 vùng + ăn dame lúc CHỚP.
+//   🎥 máy quay đẩy sát 2 con suốt cutscene (cùng góc sân), tới CHỚP thì kéo ra toàn sân để thấy cả sân vỡ.
+//   🎵 tích đủ 1000 → nhạc You Say Run (All Might, My Hero Academia); vào cutscene đổi sang đoạn dồn, nhịp dồn rơi ĐÚNG khung tranh 4 tông. Không lồng giọng (anh 30/11).
+//   Mọi "ngẫu nhiên" băm theo số (_bxH) — video khớp lúc thử. Ảnh chụp / tô toon tính 1 LẦN mỗi cú (không getImageData mỗi khung).
+const BXD_DMG=1000, BXD={blk:460, toon:540, white:1620, calm:1700, boom:1900, thaw:3100, end:3100}, BXD_CAM_Z=2.3;
+const BXD_DROP=16.46;   // giây NHỊP DỒN trong bx_ysr_drop.mp3 (đo 30/11: lặng -17 dB → bùng -8 dB)
+const BXD_FIST=[0.06,0.585], BXD_LUNGE=140;   // nắm đấm trong BX_V_25 (tỉ lệ ảnh, đo alpha 30/11: mép trái x 0.03–0.08, y 0.50–0.67) · lao tới trong 0.14s
+let bxDeath=null;
 // 🏝️ sau DEATH PUNCH (1vs1 kết liễu): TOÀN BỘ sàn đấu (mặt sàn, móng đá, pha lê, rào, tiêu đề) biến mất — chỉ còn NỀN (canvas) + 1 MẢNH SÂN lơ lửng + Boxing Cat. Sân và nền là 2 vật thể riêng.
 let bxIsle=null;
 function _bxIsleDraw(){ const I=bxIsle, u=W/480, AT=_AT(); if(!_floorCache || _floorCache.th!==ARENA_THEME) _floorCache=_floorBuild(); const F=_floorCache;
@@ -5641,125 +5647,149 @@ function _bxIsleDraw(){ const I=bxIsle, u=W/480, AT=_AT(); if(!_floorCache || _f
   ctx.fillStyle=AT.ledge; ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]+u*3):ctx.moveTo(p[0],p[1]+u*3)); ctx.closePath(); ctx.fill();   // gờ dày của mảnh sân
   ctx.save(); ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.clip(); ctx.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB); ctx.restore();   // mặt trên = đúng hoạ tiết sàn
   ctx.strokeStyle='rgba(20,12,30,0.8)'; ctx.lineWidth=u*1.4; ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke(); ctx.restore(); }
-function _bxdSimLoad(){ if(!BXD_SIMIMG){ BXD_SIMIMG=new Image(); BXD_SIMIMG._noMask=true; BXD_SIMIMG.src='assets/img/boxingcat/BX_BOOM_SIM.webp'; } }   // chỉ tải khi có Boxing Cat trong trận
-function _bxDeathStart(f,u,dmg,a,hx,hy){ _bxdSimLoad();
-  const others=fighters.filter(o=>!o.dead && o!==f && o!==u), Rf=Math.max(Math.hypot(hx,hy),Math.hypot(W-hx,hy),Math.hypot(hx,H-hy),Math.hypot(W-hx,H-hy));
-  bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},K:Rf/Math.pow(0.85,0.4),keep:{x:f.x,y:f.y+f.size*0.55,r:f.size*1.45},
-    island:dmg>=(u.hp||0) && !others.length && !duoCtx && !ffa3Ctx && !fanCtx && !bossCtx};
-  battleFreezeTimer=Math.max(battleFreezeTimer,2); playSample('se_impact_stop',1.0); }
+function _bxDeathStart(f,u,dmg,a,hx,hy){
+  const others=fighters.filter(o=>!o.dead && o!==f && o!==u);
+  bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},
+    island:dmg>=(u.hp||0) && !others.length && !duoCtx && !ffa3Ctx && !fanCtx && !bossCtx};   // 🏝️ 1vs1 kết liễu: chấn vỡ CẢ SÂN, chỉ còn Boxing Cat trên 1 mảnh sân
+  f._bxDropT=bxDeath.t0+(19.0-BXD_DROP)*1000+BXD.toon;   // đoạn dồn phát tới hết bài rồi mới về nhạc nostalgia
+  battleFreezeTimer=Math.max(battleFreezeTimer,2); playSample('se_impact_stop',1.0); _bxMusic(f); }
 function _bxDeathTick(){ if(bxIsle && bxIsle.f && !bxIsle.f.dead){ const f=bxIsle.f; f.x=bxIsle.fx; f.y=bxIsle.fy; f.vx=0; f.vy=0; }   // 🏝️ đứng yên trên mảnh sân
   const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, E=D.ev, f=D.f, u=D.u;
-  if(ms<BXD.fade) battleFreezeTimer=Math.max(battleFreezeTimer,2);
+  if(ms<BXD.thaw) battleFreezeTimer=Math.max(battleFreezeTimer,2);
   const at=(k,t,fn)=>{ if(!E[k] && ms>=t){ E[k]=true; fn(); } };
-  at('aim',BXD.cut,()=>playSample('se_charge',0.8,(BXD.blk-BXD.cut)/1000));
-  at('blk',BXD.blk,()=>{ playSample('cine_strongpunch',1.0); playSample('ed_hit5',0.7,0.35); addShake(14,10); f.actionState='attack'; f.actionTimer=90; });
-  at('zap',BXD.blk+60,()=>playSample('zap',0.5,0.6));
-  at('smear',BXD.toon,()=>playSample('se_super_hit',1.0));
-  at('boom',BXD.boom,()=>{ playSample('ep3_explode',1.0,0.7); bxQuake.push({x:D.x,y:D.y,t:0,f}); addShake(18,30); });
-  at('rock',BXD.boom+120,()=>{ playSample('se_rock_break',0.75,0.6); playSample('se_tremor',0.6,1.4); });
-  at('big',BXD.big,()=>{ playSample('l2p_explode',1.0,2.6); playSample('kn_boom_low',0.8,2.0); addShake(26,60); });
-  at('kill',BXD.kill,()=>{
-    if(D.island && !u.dead){ _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:D.keep}); f.vx=0; f.vy=0; _susEject(u,f);
-      const K=D.keep, sd=(tick*7)%997, P=[]; for(let i=0;i<12;i++){ const an=i/12*6.283, rr=K.r*(0.9+0.3*_bxH(sd+i)); P.push([Math.cos(an)*rr*1.1,Math.sin(an)*rr*0.5]); }
+  at('aim',0,()=>playSample('se_charge',0.7,BXD.blk/1000));
+  at('blk',BXD.blk,()=>{ playSample('cine_strongpunch',1.0); playSample('ed_hit5',0.7,0.3); addShake(10,6); f.actionState='attack'; f.actionTimer=150; });
+  at('zap',BXD.toon,()=>playSample('bc_zap',0.5,(BXD.white-BXD.toon)/1000));
+  at('wht',BXD.white,()=>playSample('se_super_hit',0.9,0.45));
+  at('boom',BXD.boom,()=>{ playSample('ep3_explode',1.0,0.9); playSample('se_shockwave',1.0,1.3);
+    bxQuake.push({x:D.x,y:D.y,t:0,f}); bxFx.push({k:'p',x:D.x,y:D.y,fx:f.x,fy:f.y,a:D.a,tier:4,t:0,T:60,R:f.size*2.6,sd:tick});   // SÓNG ÂM đi trước: vỡ rào theo mép sóng + bóp méo (của chính Boxing Cat)
+    addShake(20,40); koZoom=Math.max(koZoom,0.6);
+    if(D.island && !u.dead){   // 🏝️ SÀN VỠ lần lượt từ tâm ra theo sóng (mảnh cắt từ chính mặt sàn, rơi xuống vũ trụ, không liền lại) — sàn + móng + rào biến mất, chỉ còn NỀN + mảnh dưới chân Boxing Cat
+      const K={x:f.x,y:f.y+f.size*0.55,r:f.size*1.45};   // mảnh sân giữ lại: dưới chân Boxing Cat SAU cú lao
+      _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:K}); f.vx=0; f.vy=0; _susEject(u,f);
+      const sd=(tick*7)%997, P=[]; for(let i=0;i<12;i++){ const an=i/12*6.283, rr=K.r*(0.9+0.3*_bxH(sd+i)); P.push([Math.cos(an)*rr*1.1,Math.sin(an)*rr*0.5]); }
       bxIsle={x:K.x,y:K.y,r:K.r,P,sd,f,fx:f.x,fy:f.y}; }
-    else if(!u.dead){ u.takeDamage(D.dmg,f); u.vx=Math.cos(D.a)*20; u.vy=Math.sin(D.a)*20; } });
+    else { _floorShatter(D.x,D.y,W*0.3,{n:26,hold:330,crack:4});
+      if(!u.dead){ u.takeDamage(D.dmg,f); u.vx=Math.cos(D.a)*20; u.vy=Math.sin(D.a)*20; if(u.stun!==undefined) u.stun=Math.max(u.stun||0,BX_STUN_T); } } });
+  at('rock',BXD.boom+150,()=>{ playSample('se_rock_break',0.8,0.7); playSample('se_tremor',0.6,1.4); });
   if(ms>=BXD.end) bxDeath=null; }
 const _bxdE=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 let _bxdSc=null;
-// bóng 1 màu của meme (khung vừa vẽ) — sc: phóng, sx/sy: méo (phình), dx/dy: lệch; 1 canvas dùng lại
-function _bxdSil(o,col,sc,dx,dy,sx,sy){ const S=o && o._lastSprite; if(!S || !S.img) return; sc=sc||1; const w=S.dw*sc*(sx||1), h=S.dh*sc*(sy||1), k=_ARENA_SS, cw=Math.ceil(w*k)+2, ch=Math.ceil(h*k)+2;
+// phép biến đổi "ảnh → thế giới" của thân meme ở khung vừa vẽ (gồm dời / nhún / co giãn / xoay / lật): ảnh nằm ở (-dw/2,-dh/2,dw,dh) trong hệ này
+//   o._L = đã khoá sẵn (bản chụp lúc tranh 4 tông) · S.xf = ma trận canvas lúc vẽ thân (game ghi mỗi khung) · thiếu thì đặt giữa tâm như cũ
+function _bxdLocal(o){ if(o._L) return o._L; const S=o._lastSprite;
+  if(S && S.xf) return ctx.getTransform().inverse().multiply(S.xf);
+  const m=new DOMMatrix([1,0,0,1,o.x,o.y]); if(S && (S.fl||S.flip)) m.scaleSelf(-1,1); return m; }
+function _bxdPx(L){ const T=ctx.getTransform().multiply(L); return Math.max(0.5,Math.hypot(T.a,T.b)); }   // điểm ảnh canvas / 1 đơn vị ảnh
+// bóng 1 màu của meme (khung vừa vẽ) — sc: phóng quanh tâm, dx/dy: lệch (đơn vị thế giới); 1 canvas dùng lại
+function _bxdSil(o,col,sc,dx,dy){ const S=o && o._lastSprite; if(!S || !S.img) return; sc=sc||1; const L=_bxdLocal(o), k=_bxdPx(L), w=S.dw*sc, h=S.dh*sc, cw=Math.ceil(w*k)+2, ch=Math.ceil(h*k)+2;
   const c=_bxdSc||(_bxdSc=document.createElement('canvas')); if(c.width<cw||c.height<ch){ c.width=Math.max(c.width,cw); c.height=Math.max(c.height,ch); }
   const g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.clearRect(0,0,cw,ch);
-  if(S.fl||S.flip){ g.translate(w*k,0); g.scale(-1,1); } try{ g.drawImage(S.img,S.sx,S.sy,S.sw,S.sh,0,0,w*k,h*k); }catch(_){ return; }
-  g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-in'; g.fillStyle=col; g.fillRect(0,0,cw,ch); g.globalCompositeOperation='source-over';
-  ctx.drawImage(c,0,0,cw,ch,o.x-w/2+(dx||0),o.y-h/2+(dy||0),cw/k,ch/k); }
-// 🎨 chụp NGUYÊN cảnh → tranh 4 tông như mẫu (đen · cam đậm · cam vàng · trắng tím), mảng xanh → hồng / xanh neon (tính 1 lần / cú)
-function _bxdPoster(){ const cv=ctx.canvas, c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const g=c.getContext('2d'); g.drawImage(cv,0,0);
-  let id; try{ id=g.getImageData(0,0,c.width,c.height); }catch(e){ return null; } const d=id.data;
-  for(let i=0;i<d.length;i+=4){ const r=d[i], gg=d[i+1], b=d[i+2], L=(0.3*r+0.59*gg+0.11*b)/255, blue=b>r+25 && b>=gg-15; let c3;
-    if(L<0.26) c3=[16,6,2]; else if(L<0.5) c3=[196,82,12]; else if(L<0.72) c3=blue?[226,108,20]:[245,160,26]; else c3=[246,236,255];   // xanh (biển / trời) cũng về tông cam — hồng / xanh chỉ ở mép lệch màu + vệt loá
-    d[i]=c3[0]; d[i+1]=c3[1]; d[i+2]=c3[2]; d[i+3]=255; }
+  try{ g.drawImage(S.img,S.sx,S.sy,S.sw,S.sh,0,0,w*k,h*k); }catch(_){ return; }
+  g.globalCompositeOperation='source-in'; g.fillStyle=col; g.fillRect(0,0,cw,ch); g.globalCompositeOperation='source-over';
+  ctx.save(); ctx.transform(L.a,L.b,L.c,L.d,L.e+(dx||0),L.f+(dy||0)); ctx.drawImage(c,0,0,cw,ch,-w/2,-h/2,cw/k,ch/k); ctx.restore(); }
+// 🎨 chụp NGUYÊN khung đang vẽ → tranh 5 tông cam như mẫu: làm mịn trước (mảng PHẲNG, không lấm tấm), ngưỡng theo phân vị độ sáng (sân màu gì cũng ra đủ tông), viền mực chỗ tông nhảy ≥2 bậc
+function _bxdPoster(){ const cv=ctx.canvas, w=cv.width, h=cv.height;   // đủ độ phân giải → mép mảng mịn, không bậc thang (chỉ chạy 1 lần / cú)
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true});
+  g.filter=`blur(${Math.max(2,Math.round(w/280))}px)`; g.drawImage(cv,0,0,w,h); g.filter='none';
+  let id; try{ id=g.getImageData(0,0,w,h); }catch(e){ return null; } const d=id.data, n=w*h, L=new Uint8Array(n), hist=new Uint32Array(256);
+  for(let i=0;i<n;i++){ const l=Math.min(255,Math.round(0.3*d[i*4]+0.59*d[i*4+1]+0.11*d[i*4+2])); L[i]=l; hist[l]++; }
+  const pct=p=>{ let s=0; const lim=n*p; for(let v=0;v<256;v++){ s+=hist[v]; if(s>=lim) return v; } return 255; };
+  const th=[pct(0.12),pct(0.4),pct(0.76),pct(0.95)], PAL=[[24,9,3],[172,62,10],[226,108,20],[245,160,38],[250,236,222]], lv=new Uint8Array(n);
+  for(let i=0;i<n;i++){ const l=L[i]; lv[i]=l<=th[0]?0:l<=th[1]?1:l<=th[2]?2:l<=th[3]?3:4; }
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x, v=lv[i], ink=(x+1<w && Math.abs(v-lv[i+1])>=2) || (y+1<h && Math.abs(v-lv[i+w])>=2), p=ink?PAL[0]:PAL[v];
+    d[i*4]=p[0]; d[i*4+1]=p[1]; d[i*4+2]=p[2]; d[i*4+3]=255; }
   g.putImageData(id,0,0); return c; }
+// 🎨 tô TOON 1 meme (ảnh khung đang vẽ): 4 tông theo phân vị độ sáng của chính ảnh, mép cứng · pal: bảng 4 màu tối → sáng · ảnh KHÔNG lật (phép biến đổi L lo lật)
+function _bxdToon(o,pal){ const S=o && o._lastSprite; if(!S || !S.img) return null; const L=_bxdLocal(o), k=_bxdPx(L), cw=Math.max(2,Math.ceil(S.dw*k)), ch=Math.max(2,Math.ceil(S.dh*k));
+  const c=document.createElement('canvas'); c.width=cw; c.height=ch; const g=c.getContext('2d',{willReadFrequently:true});
+  try{ g.drawImage(S.img,S.sx,S.sy,S.sw,S.sh,0,0,cw,ch); }catch(e){ return null; }
+  let id; try{ id=g.getImageData(0,0,cw,ch); }catch(e){ return null; } const d=id.data, hist=new Uint32Array(256); let n=0;
+  for(let i=0;i<d.length;i+=4) if(d[i+3]>110){ hist[Math.min(255,Math.round(0.3*d[i]+0.59*d[i+1]+0.11*d[i+2]))]++; n++; }
+  const pct=p=>{ let s=0; const lim=n*p; for(let v=0;v<256;v++){ s+=hist[v]; if(s>=lim) return v; } return 255; }, th=[pct(0.16),pct(0.46),pct(0.8)];
+  for(let i=0;i<d.length;i+=4){ if(d[i+3]<=110){ d[i+3]=0; continue; } const l=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2], p=pal[l<=th[0]?0:l<=th[1]?1:l<=th[2]?2:3]; d[i]=p[0]; d[i+1]=p[1]; d[i+2]=p[2]; d[i+3]=255; }
+  g.putImageData(id,0,0);
+  const tint=col=>{ const b=document.createElement('canvas'); b.width=cw; b.height=ch; const gb=b.getContext('2d'); gb.drawImage(c,0,0); gb.globalCompositeOperation='source-in'; gb.fillStyle=col; gb.fillRect(0,0,cw,ch); return b; };
+  return {c,b:tint('#120602'),m:tint('#ff2fd0'),cy:tint('#28e6ff'),w:S.dw,h:S.dh,L}; }   // b = bản đen (viền mực) · m / cy = bóng lệch màu · L = phép biến đổi lúc chụp
+function _bxdDraw(T,img){ const L=T.L; ctx.save(); ctx.transform(L.a,L.b,L.c,L.d,L.e,L.f); ctx.drawImage(img,-T.w/2,-T.h/2,T.w,T.h); ctx.restore(); }
+// 🫨 vẽ ảnh toon PHÌNH CONG: cắt 16 dải ngang (theo trục ảnh), dải ngang điểm đấm bị đẩy theo hướng đấm + phình to → thân cong như bao cát trúng đấm
+function _bxdWarp(o,img,T,ix,iy,dirX,bend,sq,dx,dy){ const L=T.L, w=T.w, h=T.h, N=16, cw=img.width, ch=img.height, P=L.inverse().transformPoint(new DOMPoint(ix,iy)), ti=Math.max(0.15,Math.min(0.85,(P.y+h/2)/h)), lx=dirX*(L.a<0?-1:1);
+  ctx.save(); ctx.transform(L.a,L.b,L.c,L.d,L.e+(dx||0),L.f+(dy||0));
+  for(let i=0;i<N;i++){ const t=(i+0.5)/N, b=Math.exp(-Math.pow((t-ti)/0.32,2)), off=lx*bend*(b-0.32)*w, sc=1+sq*b;
+    ctx.drawImage(img,0,i*ch/N,cw,ch/N+1,-w*sc/2+off,-h/2+i*h/N,w*sc,h/N+0.6); }
+  ctx.restore(); }
 // nét CỌ: vạch thon 2 đầu · cung thon 2 đầu
 function _bxdBrush(x0,y0,x1,y1,w){ const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, nx=-dy/L*w/2, ny=dx/L*w/2, mx=(x0+x1)/2, my=(y0+y1)/2; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo(mx+nx*2,my+ny*2,x1,y1); ctx.quadraticCurveTo(mx-nx*2,my-ny*2,x0,y0); ctx.fill(); }
 function _bxdArc(cx,cy,r,a0,a1,w){ const N=24, P=[], Q=[]; for(let i=0;i<=N;i++){ const t=i/N, a=a0+(a1-a0)*t, hw=w/2*Math.sin(Math.PI*t)*(0.75+0.25*Math.sin(t*9)); P.push([cx+Math.cos(a)*(r+hw),cy+Math.sin(a)*(r+hw)]); Q.push([cx+Math.cos(a)*(r-hw),cy+Math.sin(a)*(r-hw)]); }
   ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=N;i>=0;i--) ctx.lineTo(Q[i][0],Q[i][1]); ctx.closePath(); ctx.fill(); }
-// ⚡ sét UỐN LƯỢN có nhánh (đường cong mượt qua các điểm)
-function _bxdBolt(pts,lw,col,edge){ const path=()=>{ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length-1;i++){ const m=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2]; ctx.quadraticCurveTo(pts[i][0],pts[i][1],m[0],m[1]); } const l=pts[pts.length-1]; ctx.lineTo(l[0],l[1]); };
-  if(edge){ ctx.strokeStyle=edge; ctx.lineWidth=lw*1.7; path(); ctx.stroke(); } ctx.strokeStyle=col; ctx.lineWidth=lw; path(); ctx.stroke(); }
-function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, u=W/480, x=D.x, y=D.y, Rm=Math.hypot(W,H), f=D.f, e=D.u, live=fighters.filter(o=>!o.dead), a=D.a;
-  if(ms>=BXD.cut && D.snap===undefined) D.snap=_bxdPoster();   // chụp cảnh ĐÚNG khung đầu (trước khi tối sầm)
-  const stp=Math.floor(ms/83);   // "vẽ trên 2" (12 hình/giây)
-  if(ms>=BXD.cut && ms<BXD.blk){ const k=(ms-BXD.cut)/(BXD.blk-BXD.cut), s=stp-Math.floor(BXD.cut/83);   // 🎯 cảnh tối, bóng trắng, TÂM NGẮM nét cọ
-    ctx.save(); ctx.fillStyle='rgba(0,0,0,0.72)'; ctx.fillRect(-W*2,-H*2,W*5,H*5); ctx.fillStyle='#fff';
-    if(s<1){ const r=u*26; ctx.beginPath(); for(let i=0;i<8;i++){ const an=i/8*6.283+0.4, rr=i%2?r*0.18:r; i?ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr):ctx.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } ctx.closePath(); ctx.fill(); }   // ✦ sao 4 cánh khung đầu
-    else { _bxdSil(f,'#fff'); const R=[0,58,34,46,26,38,30,22][Math.min(7,s)]*u, jx=(_bxH(s+3)-0.5)*u*6, jy=(_bxH(s+4)-0.5)*u*6, cx=x+jx, cy=y+jy;
-      _bxdArc(cx,cy,R,0,6.283,u*7); _bxdArc(cx,cy,R*2.1,-1.1+_bxH(s)*0.6,0.9+_bxH(s+1)*0.5,u*5); _bxdArc(cx,cy,R*2.1,2.0+_bxH(s+2)*0.5,3.9,u*4);
-      const Lh=u*(150+60*_bxH(s+5)), Lv=u*(200+80*_bxH(s+6)); _bxdBrush(cx-Lh,cy,cx+Lh,cy,u*5); _bxdBrush(cx,cy-Lv,cx,cy+Lv,u*5);
-      ctx.beginPath(); ctx.arc(cx,cy,R*0.38,0,6.283); ctx.fill(); }
+function _bxdStar(x,y,R,r,a){ ctx.beginPath(); for(let i=0;i<8;i++){ const an=a+i/8*6.283, rr=i%2?r:R; i?ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr):ctx.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } ctx.closePath(); ctx.fill(); }
+// ⚡ sét RĂNG CƯA mảnh (viền nâu sẫm + lõi trắng) + 1 nhánh
+function _bxdBolt(pts,lw,col){ const path=()=>{ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); };
+  ctx.strokeStyle='rgba(50,16,0,0.8)'; ctx.lineWidth=lw*2; path(); ctx.stroke(); ctx.strokeStyle=col; ctx.lineWidth=lw; path(); ctx.stroke(); }
+function _bxdView(){ const I=ctx.getTransform().inverse(), cv=ctx.canvas, P=[[0,0],[cv.width,0],[0,cv.height],[cv.width,cv.height]].map(([a,b])=>I.transformPoint(new DOMPoint(a,b)));
+  const xs=P.map(p=>p.x), ys=P.map(p=>p.y); return {x0:Math.min(...xs),y0:Math.min(...ys),x1:Math.max(...xs),y1:Math.max(...ys)}; }
+const BXD_TGT=[[22,8,4],[232,118,22],[248,186,88],[248,238,255]], BXD_CHAOS=[[22,8,4],[255,47,208],[40,226,255],[245,160,26]];
+function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, u=W/480, x=D.x, y=D.y, f=D.f, e=D.u, a=D.a, V=_bxdView(), VW=V.x1-V.x0, VH=V.y1-V.y0, BIG=()=>ctx.fillRect(V.x0-10,V.y0-10,VW+20,VH+20);
+  // 🥊 LAO TỚI: khung đầu thấy dáng tung đấm → đo nắm đấm (qua phép biến đổi thật của thân) → dời Boxing Cat cho NẮM ĐẤM CẮM đúng điểm chạm, ease-out 0.14s, rồi đứng hình
+  if(!D.lg){ const S=f._lastSprite; if(S && S.img===BX_FR[24]){ const L=_bxdLocal(f), p=L.transformPoint(new DOMPoint((BXD_FIST[0]-0.5)*S.dw,(BXD_FIST[1]-0.5)*S.dh)); D.lg={x0:f.x,y0:f.y,dx:x-p.x,dy:y-p.y,t:ms}; } }
+  if(D.lg && ms<BXD.boom){ const k=_bxdE((ms-D.lg.t)/BXD_LUNGE); f.x=D.lg.x0+D.lg.dx*k; f.y=D.lg.y0+D.lg.dy*k; f.vx=0; f.vy=0; }
+  if(D.snap===undefined && ms>=BXD.toon) D.snap=_bxdPoster();   // chụp sân ở khung ĐẦU của tranh 4 tông (máy đã đẩy sát xong → ảnh khớp vị trí 2 con) — lúc này khung chưa bị phủ gì
+  const fs=f.size||44, es=e.size||40;
+  if(ms<BXD.blk){ const s=Math.floor(ms/83);   // 🎯 ① TÂM NGẮM — sân tối, bóng trắng, nét cọ (giữ 2 khung / hình)
+    ctx.save(); ctx.fillStyle='rgba(0,0,0,0.74)'; BIG(); ctx.fillStyle='#fff'; _bxdSil(f,'#fff');
+    const jx=(_bxH(s+3)-0.5)*fs*0.08, jy=(_bxH(s+4)-0.5)*fs*0.08, cx=x+jx, cy=y+jy;
+    if(s<1){ _bxdStar(cx,cy,fs*0.95,fs*0.16,0.4); _bxdBrush(cx-fs*2.6,cy,cx+fs*2.6,cy,fs*0.09); _bxdBrush(cx,cy-fs*3.6,cx,cy+fs*3.6,fs*0.09); }   // ✦ khung đầu: loé sao
+    else { const R=fs*[0,1.35,0.85,1.1,0.95,1.0][Math.min(5,s)];
+      _bxdArc(cx,cy,R,0,6.283,fs*0.13);                                                           // vòng ngắm
+      _bxdArc(cx,cy,R*1.75,-1.2+_bxH(s)*0.5,0.7+_bxH(s+1)*0.4,fs*0.09); _bxdArc(cx,cy,R*1.75,2.0+_bxH(s+2)*0.4,3.7,fs*0.07);   // 2 cung ngoài đứt
+      const Lh=fs*(2.5+0.7*_bxH(s+5)), Lv=fs*(3.4+0.9*_bxH(s+6)); _bxdBrush(cx-Lh,cy,cx+Lh,cy,fs*0.08); _bxdBrush(cx,cy-Lv,cx,cy+Lv,fs*0.08);   // 2 vạch dài thon
+      ctx.beginPath(); ctx.arc(cx,cy,R*0.3,0,6.283); ctx.fill(); ctx.fillStyle='#000'; ctx.beginPath(); ctx.arc(cx,cy,R*0.17,0,6.283); ctx.fill(); }   // tâm 2 lớp
     ctx.restore(); return; }
-  if(ms>=BXD.blk && ms<BXD.blk+100){ ctx.save(); ctx.fillStyle='#000'; ctx.fillRect(-W*2,-H*2,W*5,H*5);   // ⬛ khung ĐEN: chỉ nét trắng nắm đấm + vạch ngắm
-    ctx.save(); ctx.beginPath(); ctx.arc(x-Math.cos(a)*u*18,y-Math.sin(a)*u*18,u*46,0,6.283); ctx.clip(); _bxdSil(f,'#fff'); ctx.restore();
-    ctx.fillStyle='#fff'; _bxdArc(x,y,u*22,0,6.283,u*6); _bxdBrush(x-u*110,y,x+u*110,y,u*3); _bxdBrush(x,y-u*150,x,y+u*150,u*3); ctx.restore(); return; }
-  if(ms>=BXD.blk+100 && ms<BXD.toon){ const s=Math.floor(stp/2), sh=u*(3+2*(stp%2));   // 🟧 tranh 4 MÀU như mẫu
-    ctx.save(); if(D.snap){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(D.snap,0,0); ctx.restore(); } else { ctx.fillStyle='#c4520c'; ctx.fillRect(-W*2,-H*2,W*5,H*5); }
-    for(let i=0;i<4;i++){ const px=x+(_bxH(i+60)-0.3)*u*200, py=y+u*(60+50*_bxH(i+61)), rr=u*(40+40*_bxH(i+62));   // vệt loá hồng / vàng / xanh trên sàn
-      for(const [kk,c] of [[1,'#ff2fd0'],[0.7,'#f5c21a'],[0.42,'#28e6ff']]){ ctx.fillStyle=c; ctx.beginPath(); ctx.ellipse(px,py,rr*kk,rr*kk*0.35,0,0,6.283); ctx.fill(); } }
-    for(const o of live){ if(o===e) continue; _bxdSil(o,'#ff2fd0',1,sh,0); _bxdSil(o,'#28e6ff',1,-sh,0); _bxdSil(o,'#000'); }
-    const sq=stp%2?[0.9,1.12]:[1.1,0.92];   // mục tiêu PHÌNH MÉO giật theo khung
-    _bxdSil(e,'#ff2fd0',1.06,sh*1.6,0,sq[0],sq[1]); _bxdSil(e,'#28e6ff',1.06,-sh*1.6,0,sq[0],sq[1]); _bxdSil(e,'#000',1.13,0,0,sq[0],sq[1]); _bxdSil(e,'#f5a01a',1.07,0,0,sq[0],sq[1]); _bxdSil(e,'#f6ecff',0.98,0,0,sq[0],sq[1]);
-    ctx.fillStyle='#000'; ctx.beginPath(); for(let i=0;i<14;i++){ const an=a+(i/14-0.5)*2.6, L=(e.size||40)*(0.45+0.5*_bxH(i+s*7)), dA=0.05+0.05*_bxH(i+90); ctx.moveTo(x+Math.cos(an)*u*8,y+Math.sin(an)*u*8); ctx.lineTo(x+Math.cos(an-dA)*L,y+Math.sin(an-dA)*L); ctx.lineTo(x+Math.cos(an+dA)*L,y+Math.sin(an+dA)*L); ctx.closePath(); } ctx.fill();   // tia nứt đen toả trên thân mục tiêu
-    ctx.fillStyle='#28e6ff'; ctx.beginPath(); for(let i=0;i<16;i++){ const an=i/16*6.283+a, rr=u*(i%2?7:22+8*_bxH(stp+i)); i?ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr):ctx.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); } ctx.closePath(); ctx.fill();
-    ctx.lineCap='round'; ctx.lineJoin='round';
-    for(let b=0;b<3;b++){ const sd=s*29+b*53; const vert=_bxH(sd+1)<0.6, pts=[]; let px=vert?(_bxH(sd+2)*1.4-0.2)*W:-W*0.2, py=vert?-H*0.2:(_bxH(sd+2))*H;
-      for(let i=0;i<14;i++){ pts.push([px,py]); if(vert){ py+=H*0.11; px+=Math.sin(i*1.3+sd)*u*40+(_bxH(sd+i*3)-0.5)*u*50; } else { px+=W*0.13; py+=Math.sin(i*1.2+sd)*u*40+(_bxH(sd+i*3)-0.5)*u*50; } }
-      const col=(b===2 && s%2)?'#28e6ff':'#fff'; _bxdBolt(pts,u*(6.5+2.5*_bxH(sd+9)),col,'rgba(40,10,0,0.75)');
-      const j=3+Math.floor(_bxH(sd+11)*6), br=[pts[j]]; for(let i=1;i<5;i++) br.push([pts[j][0]+i*u*22*(_bxH(sd+12)<0.5?-1:1),pts[j][1]+i*u*16+(_bxH(sd+i)-0.5)*u*20]); _bxdBolt(br,u*3.5,col,'rgba(40,10,0,0.6)'); }
+  if(ms<BXD.toon){ ctx.save(); ctx.fillStyle='#000'; BIG();   // ⬛ ② khung ĐEN: chỉ còn nét trắng nắm đấm
+    ctx.save(); ctx.beginPath(); ctx.arc(x-Math.cos(a)*fs*0.35,y-Math.sin(a)*fs*0.35,fs*0.85,0,6.283); ctx.clip(); _bxdSil(f,'#fff'); ctx.restore();
+    ctx.fillStyle='#fff'; _bxdArc(x,y,fs*0.5,-0.9,1.3,fs*0.12); _bxdBrush(x+fs*0.7,y,x+fs*1.6,y,fs*0.05); _bxdBrush(x,y-fs*1.9,x,y-fs*0.9,fs*0.05); ctx.restore(); return; }
+  if(ms<BXD.white){ const s=Math.floor((ms-BXD.toon)/83), k=(ms-BXD.toon)/(BXD.white-BXD.toon), jit=(s%2?1:-1)*u*1.2, dirX=Math.cos(a)>=0?1:-1;   // 🟧 ③ TRANH 4 TÔNG
+    // 🔒 KHOÁ tư thế 2 con đúng khung chụp nền (ảnh gif vẫn đổi khung trong lúc đứng hình → bóng lệch ảnh nền thành "bóng ma")
+    const fp=D.fP||(D.fP={x:f.x,y:f.y,size:f.size,_lastSprite:f._lastSprite&&{...f._lastSprite},_L:_bxdLocal(f)}), ep=D.eP||(D.eP={x:e.x,y:e.y,size:e.size,_lastSprite:e._lastSprite&&{...e._lastSprite},_L:_bxdLocal(e)});
+    if(!D.tT){ D.tT=_bxdToon(ep,BXD_TGT); D.tC=_bxdToon(fp,BXD_CHAOS); }
+    ctx.save(); ctx.translate(jit,-jit*0.6);
+    if(D.snap){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(D.snap,0,0,ctx.canvas.width,ctx.canvas.height); ctx.restore(); } else { ctx.fillStyle='#c4520c'; BIG(); }
+    for(const [px,py,rr,sd] of [[ep.x,ep.y+es*0.85,es*1.05,1],[fp.x-Math.cos(a)*fs*0.6,fp.y+fs*0.9,fs*0.9,2]]){   // vệt loá hồng / vàng / xanh dưới chân (như mẫu)
+      const ox=(_bxH(sd+s*3)-0.5)*u*4; for(const [kk,c] of [[1,'#ff2fd0'],[0.72,'#f5c21a'],[0.44,'#28e6ff']]){ ctx.fillStyle=c; ctx.beginPath(); ctx.ellipse(px+ox,py,rr*kk,rr*kk*0.32,0,0,6.283); ctx.fill(); } }
+    // Boxing Cat: 2 khung đầu tô LOẠN MÀU (hồng / xanh / cam) như mẫu 4.40s → sau đó BÓNG ĐEN viền cam
+    if(s<2 && D.tC){ _bxdSil(fp,'#28e6ff',1,-u*3,0); _bxdSil(fp,'#ff2fd0',1,u*3,0); _bxdDraw(D.tC,D.tC.c); }
+    else { if(s<5) _bxdSil(fp,'#ff2fd0',1,dirX*-u*2.4,0); _bxdSil(fp,'#f6a428',1,-u*1.6,-u*1.4); _bxdSil(fp,'#140602'); }
+    // địch: lệch màu hồng / xanh + viền mực + toon, PHÌNH CONG giật theo khung (đấm lún vào giữa thân)
+    if(D.tT){ const T=D.tT, bend=(s%2?0.2:0.15)*(1-k*0.35), sq=s%2?0.16:0.09, sh=u*(2.5+1.5*(s%2));
+      _bxdWarp(ep,T.m,T,x,y,dirX,bend,sq,sh*1.5,0); _bxdWarp(ep,T.cy,T,x,y,dirX,bend,sq,-sh*1.5,0);   // lệch màu hồng / xanh 2 bên
+      for(const [ox,oy] of [[-u*1.6,0],[u*1.6,0],[0,-u*1.6],[0,u*1.6]]) _bxdWarp(ep,T.b,T,x,y,dirX,bend,sq,ox,oy);   // viền mực dày
+      _bxdWarp(ep,T.c,T,x,y,dirX,bend,sq,0,0); }
+    else { _bxdSil(ep,'#000',1.08); _bxdSil(ep,'#f6ecff'); }
+    // gai đen toả trên thân địch từ điểm đấm + sao XANH lõi trắng
+    ctx.fillStyle='#120602'; ctx.beginPath(); for(let i=0;i<12;i++){ const an=a+(i/12-0.5)*2.4, L=es*(0.45+0.45*_bxH(i+s*7)), dA=0.05+0.05*_bxH(i+90);
+      ctx.moveTo(x+Math.cos(an)*es*0.12,y+Math.sin(an)*es*0.12); ctx.lineTo(x+Math.cos(an-dA)*L,y+Math.sin(an-dA)*L); ctx.lineTo(x+Math.cos(an+dA)*L,y+Math.sin(an+dA)*L); ctx.closePath(); } ctx.fill();
+    const sr=es*(s%2?0.55:0.42); ctx.fillStyle='#28e6ff'; _bxdStar(x,y,sr,sr*0.28,a+0.2); ctx.fillStyle='#fff'; _bxdStar(x,y,sr*0.5,sr*0.16,a+0.2);
+    // ⚡ sét trắng bò khắp khung (đổi hình mỗi 2 khung): 1 tia từ điểm đấm toả ra + 2 tia chạy dọc khung, đều có nhánh
+    ctx.lineCap='round'; ctx.lineJoin='round'; const sd0=Math.floor(s/2)*37;
+    for(let b=0;b<3;b++){ const sd=sd0+b*53, pts=[]; let px, py, dx, dy;
+      if(b===0){ px=x; py=y; const an=a+Math.PI+(_bxH(sd)-0.5)*2.2; dx=Math.cos(an)*VH*0.07; dy=Math.sin(an)*VH*0.07-VH*0.02; }
+      else { px=V.x0+VW*(0.08+0.84*_bxH(sd+1)); py=V.y0-VH*0.02; dx=(_bxH(sd+2)-0.5)*VW*0.06; dy=VH*0.085; }
+      for(let i=0;i<13;i++){ pts.push([px,py]); px+=dx+(_bxH(sd+i*3)-0.5)*fs*0.9; py+=dy+(_bxH(sd+i*3+1)-0.5)*fs*0.5; }
+      _bxdBolt(pts,u*(3.4+1.8*_bxH(sd+9)),b===2&&s%2?'#7ff3ff':'#fff');
+      const j=3+Math.floor(_bxH(sd+11)*6), br=[pts[j]]; let qx=pts[j][0], qy=pts[j][1]; const sg=_bxH(sd+12)<0.5?-1:1;
+      for(let i=1;i<5;i++){ qx+=sg*fs*0.5+(_bxH(sd+i+20)-0.5)*fs*0.4; qy+=fs*0.35+(_bxH(sd+i+30)-0.5)*fs*0.4; br.push([qx,qy]); } _bxdBolt(br,u*2.2,'#fff'); }
     ctx.restore(); return; }
-  if(ms>=BXD.toon && ms<BXD.smear){ ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(-W*2,-H*2,W*5,H*5);   // ⬜ khung TRẮNG + vệt quệt đen (nhoè cú đấm)
-    for(let i=5;i>=0;i--){ ctx.globalAlpha=i?0.25:1; _bxdSil(f,'#000',1,-Math.cos(a)*u*14*i,-Math.sin(a)*u*14*i); } ctx.globalAlpha=1; ctx.fillStyle='#000';
-    for(let i=0;i<9;i++){ const off=(_bxH(i+70)-0.5)*u*260, L=u*(60+120*_bxH(i+71)), cx=x-Math.cos(a)*u*(40+90*_bxH(i+72))-Math.sin(a)*off, cy=y-Math.sin(a)*u*(40+90*_bxH(i+72))+Math.cos(a)*off;
-      _bxdBrush(cx-Math.cos(a)*L/2,cy-Math.sin(a)*L/2,cx+Math.cos(a)*L/2,cy+Math.sin(a)*L/2,u*(2+5*_bxH(i+73))); }
+  if(ms<BXD.calm){ ctx.save(); ctx.fillStyle='#fff'; BIG();   // ⬜ ④ khung TRẮNG + vệt quệt đen theo hướng đấm, địch bóng đen bị đẩy đi
+    for(let i=4;i>=0;i--){ ctx.globalAlpha=i?0.18:1; _bxdSil(e,'#000',1,Math.cos(a)*es*0.5*(1-i*0.25),Math.sin(a)*es*0.5*(1-i*0.25)); } ctx.globalAlpha=1; ctx.fillStyle='#000';
+    for(let i=0;i<11;i++){ const off=(_bxH(i+70)-0.5)*es*5, L=es*(1.2+2.6*_bxH(i+71)), cx=x-Math.cos(a)*es*(0.6+1.8*_bxH(i+72))-Math.sin(a)*off, cy=y-Math.sin(a)*es*(0.6+1.8*_bxH(i+72))+Math.cos(a)*off;
+      _bxdBrush(cx-Math.cos(a)*L/2,cy-Math.sin(a)*L/2,cx+Math.cos(a)*L/2,cy+Math.sin(a)*L/2,u*(1.5+4*_bxH(i+73))); }
     ctx.restore(); return; }
-  if(ms>=BXD.smear && ms<BXD.boom){ const k=(ms-BXD.smear)/(BXD.boom-BXD.smear); ctx.save(); ctx.fillStyle=`rgba(0,0,0,${0.35*k})`; ctx.fillRect(-W*2,-H*2,W*5,H*5);   // 🤫 LẶNG: tối dần, lõi sáng nhỏ ở tâm
-    ctx.fillStyle='#fffbe8'; ctx.beginPath(); ctx.arc(x,y,u*(4+10*k),0,6.283); ctx.fill(); ctx.restore(); }
-  if(ms>=BXD.boom && ms<BXD.fade && !bxIsle){ const t=(ms-BXD.boom)/1000, R=D.K*Math.pow(Math.max(t,0.001),0.4);   // 🌊 SÓNG ÂM r = K·t^0.4 + SÀN BẬT từng ô ngay sau mép sóng
-    if(!_floorCache) _floorCache=_floorBuild(); const F=_floorCache, sxK=F.c.width/(W+F.ML*2), syK=F.c.height/(H+F.MT+F.MB), TS=W/8;
-    ctx.save();
-    for(let gy=0;gy<H;gy+=TS) for(let gx=0;gx<W;gx+=TS){ const cx=gx+TS/2, cy=gy+TS/2, d=Math.hypot(cx-x,cy-y), ta=Math.pow(d/D.K,2.5)+0.04, tt=t-ta; if(tt<0) continue;
-      const k=Math.min(1,tt/0.55), hz=_bxH(gx*0.13+gy*0.71), lift=Math.max(0,Math.sin(Math.PI*k))*u*(18+30*hz)*(1-d/Rm*0.6), rot=(hz-0.5)*0.5*Math.sin(Math.PI*k), drift=k*u*10*(1-d/Rm);
-      const dx=(cx-x)/(d||1)*drift, dy=(cy-y)/(d||1)*drift;
-      ctx.fillStyle='rgba(8,5,16,0.85)'; ctx.fillRect(gx,gy,TS,TS);   // khe tối chỗ ô vừa bật
-      ctx.save(); ctx.translate(cx+dx,cy+dy-lift); ctx.rotate(rot); const sc=1+lift/(u*400);
-      ctx.fillStyle='#2a2238'; ctx.fillRect(-TS/2*sc,-TS/2*sc+u*4,TS*sc,TS*sc);   // bề dày ô
-      ctx.drawImage(F.c,(gx+F.ML)*sxK,(gy+F.MT)*syK,TS*sxK,TS*syK,-TS/2*sc,-TS/2*sc,TS*sc,TS*sc);
-      ctx.strokeStyle='rgba(20,12,30,0.9)'; ctx.lineWidth=u*1.4; ctx.strokeRect(-TS/2*sc,-TS/2*sc,TS*sc,TS*sc); ctx.restore(); }
-    if(t<0.9){ ctx.globalAlpha=1-t/0.9; ctx.strokeStyle='#fffdf0'; ctx.lineWidth=u*(10-6*t); ctx.beginPath(); ctx.ellipse(x,y,R,R*0.9,0,0,6.283); ctx.stroke();   // mép sóng âm
-      ctx.strokeStyle='rgba(200,220,255,0.5)'; ctx.lineWidth=u*22*(1-t); ctx.beginPath(); ctx.ellipse(x,y,R*0.93,R*0.84,0,0,6.283); ctx.stroke(); ctx.globalAlpha=1; }
-    ctx.restore(); }
-  if(ms>=BXD.big && BXD_SIMIMG && BXD_SIMIMG.complete && BXD_SIMIMG.naturalWidth){ const M=BXD_SIM, fi=Math.min(M.frames-1,Math.floor((ms-BXD.big)/1000*M.fps)), al=ms<BXD.end-600?1:Math.max(0,(BXD.end-ms)/600);   // 💥 NỔ TO: tấm mô phỏng Blender (đứng ở tâm nổ, đáy = mặt sàn)
-    const c=_bxdSimC||(_bxdSimC=document.createElement('canvas')); if(c.width!==M.cw){ c.width=M.cw; c.height=M.ch; } const g=c.getContext('2d'); g.globalCompositeOperation='source-over'; g.clearRect(0,0,M.cw,M.ch);
-    g.drawImage(BXD_SIMIMG,(fi%M.cols)*M.cw,Math.floor(fi/M.cols)*M.ch,M.cw,M.ch,0,0,M.cw,M.ch);
-    if(bxIsle){ g.globalCompositeOperation='destination-out'; const gr=g.createLinearGradient(0,M.ch*0.62,0,M.ch); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); g.fillStyle=gr; g.fillRect(0,0,M.cw,M.ch); g.globalCompositeOperation='source-over'; }   // sân đã mất → đáy khói tan dần (không còn mặt đất)
-    const sw=W*1.1, sh=sw*M.ch/M.cw; ctx.save(); ctx.globalAlpha=al; ctx.drawImage(c,x-sw/2,y-sh*0.97,sw,sh); ctx.restore(); } }
-const BXD_IMG=BX_FR[24];   // khung gif tung đấm thẳng về máy (ảnh gốc)
-function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0, vw=_viewW||W, vh=_viewH||H;
-  ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0);
-  if(ms<BXD.cut){ const k=ms/BXD.cut, z=1+0.05*k, cx=vw/2, cy=vh*0.55, Rm=Math.hypot(vw,vh);   // 🎬 1 KHUNG "DEATH"
-    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Rm*0.6); g.addColorStop(0,'#ff3b1f'); g.addColorStop(0.45,'#9a0000'); g.addColorStop(1,'#120000'); ctx.fillStyle=g; ctx.fillRect(0,0,vw,vh);
-    ctx.fillStyle='#000'; ctx.beginPath(); for(let i=0;i<70;i++){ const an=i/70*6.283+_bxH(i+7)*0.08, r0=Rm*(0.16+0.12*_bxH(i+8)), dA=0.006+0.02*_bxH(i+9);
-      ctx.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0); ctx.lineTo(cx+Math.cos(an-dA)*Rm,cy+Math.sin(an-dA)*Rm); ctx.lineTo(cx+Math.cos(an+dA)*Rm,cy+Math.sin(an+dA)*Rm); ctx.closePath(); } ctx.fill();
-    if(BXD_IMG.naturalWidth){ const w=vw*1.12*z, h=w*BXD_IMG.naturalHeight/BXD_IMG.naturalWidth; ctx.filter='contrast(1.3) saturate(1.25)'; ctx.drawImage(BXD_IMG,vw*0.5-w*0.42,vh*1.02-h,w,h); ctx.filter='none'; }   // nắm đấm (bên trái ảnh) phải lọt khung
-    const fs=Math.round(vw*0.29*z); ctx.save(); ctx.translate(vw/2,vh*0.2); ctx.rotate(-0.07); ctx.font=`900 ${fs}px Impact,"Arial Black",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
-    ctx.lineWidth=fs*0.17; ctx.strokeStyle='#000'; ctx.strokeText('DEATH',0,0); ctx.fillStyle='#fff'; ctx.fillText('DEATH',0,0); ctx.restore();
-    ctx.lineWidth=vw*0.035; ctx.strokeStyle='#000'; ctx.strokeRect(0,0,vw,vh); }
-  let wk=0; if(ms>=BXD.boom && ms<BXD.boom+160) wk=1-(ms-BXD.boom)/160;   // ⚡ chớp nổ
-  if(ms>=BXD.white-350 && ms<BXD.kill+150) wk=Math.max(wk,Math.min(1,(ms-(BXD.white-350))/350)); else if(ms>=BXD.kill+150 && ms<BXD.fade) wk=Math.max(wk,1-(ms-BXD.kill-150)/(BXD.fade-BXD.kill-150));   // ⚪ loá trắng xoá
-  if(wk>0){ ctx.globalAlpha=wk; ctx.fillStyle='#fffdf2'; ctx.fillRect(0,0,vw,vh); }
-  ctx.restore(); }
+  if(ms<BXD.boom){ const k=(ms-BXD.calm)/(BXD.boom-BXD.calm), tw=1+0.25*Math.sin(ms*0.09);   // 🤫 ⑤ LẶNG 0.2s: sân tối dần, lõi sáng nhỏ ở tâm co giật
+    ctx.save(); ctx.fillStyle=`rgba(0,0,0,${0.45*k})`; BIG(); ctx.globalCompositeOperation='lighter';
+    const r=fs*(0.25+0.45*k)*tw, g=ctx.createRadialGradient(x,y,0,x,y,r*2.4); g.addColorStop(0,'rgba(255,252,235,1)'); g.addColorStop(0.35,'rgba(255,200,120,0.75)'); g.addColorStop(1,'rgba(255,90,20,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*2.4,0,6.283); ctx.fill(); ctx.restore(); return; } }
 function _bxTick(f){   // gọi trong doAbility
   const B=f._bx||(f._bx={st:'wait',t:BX_START,inc:BX_INC0,dmg:BX_BASE,w:0});
-  _bxdSimLoad();   // 💥 tải sẵn tấm nổ Blender cho DEATH PUNCH
   _bxMusic(f);
   if(B.st==='wait'||B.st==='rest'){ if(--B.t<=0){ B.st='warm'; B.dmg=BX_BASE; B.w=0; } return; }
   if(f._bxT0===undefined) f._bxT0=tick;
@@ -5779,9 +5809,15 @@ function _bxTick(f){   // gọi trong doAbility
 }
 const BX_DODGE_N=2;
 // 🎵 nhạc nostalgia: bật từ lần ĐẤM GIÓ đầu tiên, chạy liền cả bài (nghỉ giữa 2 lượt chỉ 0.5s — tắt rồi bật lại thì chỉ nghe mãi đoạn mở đầu), chết / hết trận thì tắt (anh chọn bài 15/11)
-function _bxMusic(f){ const on=!f.dead && f._bx && f._bx.st!=='wait';
-  if(on && !f._bxMus){ const a=playSample('bx_nostalgia',0.55); if(a){ a.loop=true; try{ _longSfx.add(a); }catch(e){} f._bxMus=a; } }
-  else if(!on && f._bxMus){ try{ f._bxMus.pause(); _longSfx.delete(f._bxMus); }catch(e){} f._bxMus=null; } }
+//    🎵 (anh 30/11) tích đủ 1000 (DEATH PUNCH sẵn sàng) → đổi sang You Say Run (All Might) · lúc cutscene → đoạn DỒN (nhịp dồn rơi đúng khung tranh 4 tông), phát hết bài rồi mới về nostalgia
+function _bxMusic(f){ const B=f._bx, mine=!!(bxDeath && bxDeath.f===f), on=(!f.dead && B && B.st!=='wait') || mine;
+  const want=!on ? null : (mine || performance.now()<(f._bxDropT||0)) ? 'drop' : (B.st==='warm' && B.dmg>=BXD_DMG) ? 'ysr' : 'nos';
+  if(want===f._bxMusK && (f._bxMus || !want)) return;
+  if(f._bxMus){ try{ f._bxMus.pause(); _longSfx.delete(f._bxMus); }catch(e){} f._bxMus=null; }
+  f._bxMusK=want; if(!want) return;
+  const a=playSample(want==='nos'?'bx_nostalgia':want==='ysr'?'bx_ysr':'bx_ysr_drop', want==='nos'?0.55:0.8); if(!a) return;
+  if(want==='drop'){ try{ a.currentTime=Math.max(0,BXD_DROP-(BXD.toon-(performance.now()-bxDeath.t0))/1000); }catch(e){} } else a.loop=true;
+  try{ _longSfx.add(a); }catch(e){} f._bxMus=a; }
 // dịch chuyển tới điểm trên sân XA mọi địch nhất (lưới 7×7 trong lòng sân, lấy điểm có khoảng cách tới địch gần nhất là lớn nhất)
 function _bxBlink(f){
   const foes=[...fighters.filter(o=>o!==f && !o.dead && o.team!==f.team), ..._summonFoes(f.team)], m=f.size+4;
@@ -18969,6 +19005,10 @@ function _gcCamBox(f){ if(!f || f.dead || f.type!=='gigachad' || f.size<(f._gcBa
 function _gcCamFitZ(x0,y0,x1,y1){ const p=24; return Math.min((_viewW||W)/((x1-x0)+p*2), (_viewH||H)/((y1-y0)+p*2)); }
 function _camUpdate(){
   if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=1; _camInit=true; }
+  if(bxDeath){ const ms=performance.now()-bxDeath.t0, a=bxDeath.f, b=bxDeath.u;   // 💀🥊 DEATH PUNCH: đẩy sát 2 con (cùng góc sân) → tới CHỚP kéo ra toàn sân thấy cả sân vỡ
+    if(ms<BXD.boom){ const p=Math.max(a.size,b.size||40)*2.2, x0=Math.min(a.x,b.x)-p, x1=Math.max(a.x,b.x)+p, y0=Math.min(a.y,b.y)-p*1.2, y1=Math.max(a.y,b.y)+p;
+      const z=Math.max(1,Math.min(BXD_CAM_Z,(_viewW||W)/(x1-x0),(_viewH||H)/(y1-y0))); _camZ+=(z-_camZ)*0.3; _camX+=((x0+x1)/2-_camX)*0.3; _camY+=((y0+y1)/2-_camY)*0.3; return; }
+    _camZ+=(1-_camZ)*0.14; _camX+=(W/2-_camX)*0.14; _camY+=(H/2-_camY)*0.14; return; }
   if(frRem && frRem.rec && !frRem.done){ const P=frRem.rec.P, C=frRem.rec.C; _camZ+=(2.1-_camZ)*0.06; _camX+=((P.x+C.x)/2-_camX)*0.08; _camY+=((P.y+C.y)/2-_camY)*0.08; return; }   // 🐈‍⬛ zoom vào đống mảnh Friend + cổng
   if(hmWin && hmWin.f){ const C=_hmWinL(); _camZ+=((hmWin.fr?HM_WIN_Z*0.72:HM_WIN_Z)-_camZ)*0.05; _camX+=(C.x-_camX)*0.12; _camY+=(C.y-_camY)*0.12; return; }   // 🐹 áp sát hamster
   if(saWin && saWin.f){ const F=_saFacePos(saWin.f); _camZ+=(SA_WIN_Z-_camZ)*0.05; _camX+=(F.x-_camX)*0.12; _camY+=(F.y-_camY)*0.12; return; }   // ⚡😼 áp sát khuôn mặt khinh khỉnh
@@ -26105,6 +26145,7 @@ class Fighter {
     if(this.type==='gigachad' && this.attackAvatarTimer>0 && GC_PUNCH.naturalWidth && this.size>=(this._gcBaseSize||this.size)*GIGACHAD_BIG_MUL) facingLeft=this._gcPunchDir ? this._gcPunchDir<0 : shouldFaceLeft;   // khoá theo hướng cú đấm vừa tung (địch gần nhất có thể đổi giữa chừng, vd Infinity Doge tách đôi)   // 🗿 ảnh đấm đánh sang PHẢI → lật về phía địch
     if(this.type==='alottadameguy' && LD_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
     if(this.type==='arabiccat' && AR_FR[0].naturalWidth) facingLeft=shouldFaceLeft;   // 🐱 tay xoa đèn thò về bên PHẢI ảnh → lật về phía địch
+    if(this.type==='boxingcat' && bxDeath && bxDeath.f===this) facingLeft = bxDeath.u.x > this.x;   // 💀🥊 khung TUNG ĐẤM BX_V_25: nắm đấm ở mép TRÁI ảnh → địch bên phải thì lật, để nắm đấm luôn cắm về phía địch
     if(this.type==='scaredhamster' && _hmPose(this).img) facingLeft=_hmPose(this).flip;   // 🐹 khung chạy ngang quay mặt PHẢI → lật theo hướng chạy
     if(_arIsChick(this)) facingLeft = (this.vx||0)<0;   // 🐔 con gà Wind Guy quay đầu PHẢI → lật theo hướng đang chạy   // 🪚 khung dựng sẵn quay mặt PHẢI   // 🔔 khung hoạt ảnh dựng sẵn quay mặt PHẢI
     if(_pdSprawled(this) && this._pdSprawl.flip!=null) facingLeft=this._pdSprawl.flip;   // 🍌 đang nằm ngửa: giữ nguyên hướng ảnh lúc ngã (lật ảnh giữa chừng là mặt úp xuống đất)
@@ -26601,6 +26642,7 @@ class Fighter {
       const _bxCC=(this.stun>0) || (this._isHardCC && this._isHardCC());   // bị choáng / khống chế: ĐỨNG HÌNH ở khung đang hiện (anh dặn 15/11)
       if(this._bxTk!==tick){ this._bxTk=tick; if(!_bxCC){ if(_bxw || this._bxA%_bxL!==0) this._bxA++; else this._bxA=0; } }
       let _bxT=this._bxA%_bxL, _bxI=0; while(_bxI<BX_DUR.length-1 && _bxT>=BX_DUR[_bxI]){ _bxT-=BX_DUR[_bxI]; _bxI++; }   /* khung nét giữ lâu, khung nhoè lướt nhanh */ img=BX_FR[_bxI].naturalWidth?BX_FR[_bxI]:BX_FR[0];
+      if(bxDeath && bxDeath.f===this) img=BX_FR[24];   // 💀 DEATH PUNCH: ĐỨNG HÌNH ở khung ĐANG TUNG ĐẤM (BX_V_25, anh chỉ 30/11) suốt cutscene — bóng / toon chụp đúng dáng này
     } else if(this.type==='slapcat' && (this._slapFreeze||0)>0){
       // 🐈 CHỈ chạy animation trong đúng 0.5s lúc vả (avatar → Khung 2 → Khung 3, chạy hết đúng 1 lượt).
       // Ngoài lúc đó đứng yên ở avatar như mọi meme bình thường.
@@ -26893,7 +26935,7 @@ class Fighter {
         ctx.restore();
       }
       // 🧩 ghi lại ẢNH ĐANG HIỆN để lúc chết cắt ra thành mảnh vỡ đúng hình này (xem _spawnDeathShards)
-      this._lastSprite={img, sx:_sx, sy:_sy, sw:_sw, sh:_sh, dw, dh, fl:!!facingLeft};   // fl = đang vẽ lật ngang
+      this._lastSprite={img, sx:_sx, sy:_sy, sw:_sw, sh:_sh, dw, dh, fl:!!facingLeft, xf:ctx.getTransform()};   // fl = đang vẽ lật ngang · xf = phép biến đổi THẬT lúc vẽ thân (dời / nhún / co giãn / xoay / lật) → bóng & toon của DEATH PUNCH trùng khít
       // 🐱 LOOOONG CAT: cả con mèo đã được VẼ KÉO DÀI dọc thân rắn ở khối riêng (xem chỗ vẽ _lcTrail),
       // nên ở đây không vẽ lại sprite nữa, không thì thành 2 cái đầu chồng nhau.
       const _lcRibbon = (this.type==='loooongcat' && (this._lcTrail || this._lcDiveT!==undefined));   // đang chui cổng / đã thành rắn: không vẽ ảnh đứng
@@ -28835,19 +28877,29 @@ function openCinema(){
       {id:'ck:fin1c4', ic:'⚔️', name:'Fight · Gojo Cat vs Pain Cat', desc:'Close combat, Shinra Tensei, Domain Expansion: Infinite Void and Hollow Purple. (16:9)', dur:54.1},
       {id:'ck:fin1c7', ic:'🌌', name:'Ending · The betrayal', desc:'Pain is left gasping while Gojo gathers three purple orbs above his head, until a red lightsaber runs him through from behind. as his top half falls away Catvader is standing right behind him. Catvader senses Buff Doge coming and raises a Force shield, but the Haki punch shatters it and sends him flying next to Pain; Ninja Cat summons the demon legion, Friend tears through the clouds and hangs over the battlefield, and Chill Guy, alone, erupts in a black and red rage. To be continued. (16:9)', dur:59.3},
       {id:'ck:fin1tr', ic:'📱', name:'Trailer 9:16', desc:'Vertical teaser: Friend rises over the city, Banana Cat screams, the Meowkatsuki step into the light.', dur:18}];
+  _mediaGallery('👁️ FINAL · PART 1', items, openCinema);
+}
+// 🧪 VFX LAB (anh 30/11 mở lại): mục để anh em XEM THỬ hiệu ứng / cutscene mới — mỗi mục 1 VIDEO quay sẵn (như rạp phim, không vẽ trực tiếp, không vào trận).
+//   Quay: tools/x/lab-video.js <id> (Windows + Mac) → tự đẩy lên GitHub Releases + ghi video/films.json. Thêm mục mới = thêm 1 dòng vào LAB_ITEMS + kịch bản trong lab-video.js.
+const LAB_ITEMS=[
+  {id:'ck:lab-bxdeath', ic:'🥊', name:'Boxing Cat · DEATH PUNCH', desc:'Charged to 1000: You Say Run kicks in, a brush-stroke crosshair locks on, one black frame, a posterized 4-tone frame with lightning, then the shockwave shatters the whole arena and only Boxing Cat is left. (9:16)', dur:7}];
+function openVfxLab(){ _cineGalleryClose(); _mediaGallery('🧪 VFX LAB', LAB_ITEMS, openVfxLab); }
+// lưới thẻ video dùng chung (Meme Cinema + VFX Lab) — bấm thẻ = phát video xuất sẵn, xem xong / đóng → về lại đúng danh sách đó
+function _mediaGallery(title, items, reopen){
   const ov=document.createElement('div'); ov.id='cinemaGallery';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at top,#2a1b3d,#0b0712 70%);overflow:auto;padding:28px 16px 40px;font-family:system-ui,Arial,sans-serif;color:#fff;';
   ov.innerHTML=`<div style="max-width:980px;margin:0 auto"><div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
     <button onclick="_cineGalleryClose()" style="font-size:20px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:6px 14px;cursor:pointer">◀</button>
-    <div style="font-size:28px;font-weight:900;letter-spacing:1px">👁️ FINAL · PART 1</div></div>
+    <div style="font-size:28px;font-weight:900;letter-spacing:1px"></div></div>
     <div id="cinemaGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px"></div></div>`;
+  ov.querySelector('div[style*="font-size:28px"]').textContent=title;
   document.body.appendChild(ov);
   const grid=ov.querySelector('#cinemaGrid');
   for(const it of items){ const c=document.createElement('button');
     c.style.cssText='text-align:left;background:linear-gradient(160deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03));border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:16px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:transform .12s,border-color .12s';
     c.onmouseenter=()=>{ c.style.transform='translateY(-3px)'; c.style.borderColor='#ffcc80'; }; c.onmouseleave=()=>{ c.style.transform=''; c.style.borderColor='rgba(255,255,255,0.18)'; };
     c.innerHTML=`<div style="font-size:38px">${it.ic}</div><div style="font-size:18px;font-weight:800">${it.name}</div><div style="font-size:13px;opacity:.75;line-height:1.35;flex:1">${it.desc}</div><div style="font-size:12px;opacity:.6">▶ ${it.dur}s</div>`;
-    c.onclick=()=>{ _cineGalleryClose(); playCineKit(it.id.slice(3),{onEnd:()=>openCinema(), title:it.name}); };   /* 16/11 anh: xem xong / đóng phim → về lại danh sách phim, không về menu */
+    c.onclick=()=>{ _cineGalleryClose(); playCineKit(it.id.slice(3),{onEnd:()=>reopen(), title:it.name}); };   /* 16/11 anh: xem xong / đóng phim → về lại danh sách, không về menu */
     grid.appendChild(c); }
 }
 function _cineGalleryClose(){ const g=document.getElementById('cinemaGallery'); if(g) g.remove(); }
@@ -34517,7 +34569,6 @@ function loop(){
   _saPressBlur();   // 😼 meme bị trọng lực Supreme đè: nhoè chuyển động rõ dần theo mức chậm + cả môi trường nhoè dọc
   if(_camOn) ctx.restore(); // 🎥
   _saWinText();     // "Pathetic."
-  _bxDeathScreen();   // 💀 Boxing Cat: khung DEATH + trắng xoá (toạ độ màn hình)
   _sxPost();   // 💀 màn Undertale vỡ kính + ban nhạc góc dưới + nhạc Megalovania
   _frDrawPianoCameo();   // 🎸 Guitar Cat gảy đàn ở góc khung hình — toạ độ màn hình, dính theo góc cam đóng camera — mọi thứ vẽ SAU đây (tint disco, overlay...) là toạ độ màn hình, không bám camera
 

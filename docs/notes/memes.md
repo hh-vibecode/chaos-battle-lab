@@ -107,6 +107,15 @@
 - ⚠️ iCloud trên Mac: Desktop đồng bộ iCloud + "Optimize Mac Storage" → iCloud DỌN file của repo (cả .git) thành file rỗng tải-khi-cần → trang game mở treo, git/release treo.
   Kiểm: `find . -type f -flags +dataless | wc -l`; tải lại: `brctl download <file>` từng file. Đã khuyên anh tắt Optimize Mac Storage / chuyển repo ra khỏi Desktop.
 
+### 💀 DEATH PUNCH ≥1000 — LÀM LẠI 30/11 (Windows) · khối `BXD*` / `_bxd*` / `_bxDeath*` trong js/game.js · clip VFX Lab `lab-bxdeath`
+- Anh chê bản Mac 29/11 "xấu vì dùng form sẵn" (khung chữ DEATH, nổ nấm Blender, ô sàn vẽ bằng code — trái luật skill hoat-hoa-vfx). Anh chỉ lấy ĐÚNG đoạn 4.0–5.5s mẫu Pinterest 409053578669939911.
+- Cutscene ngay trên GÓC NHÌN SÂN 1vs1 (anh: "phù hợp với góc nhìn từ sân đấu"), máy đẩy sát 2 con: ① tâm ngắm nét cọ 0.46s (sân tối, Boxing Cat bóng trắng)
+  ② 1 khung đen · ③ tranh 4 tông ~1.1s (chụp chính sân ép tông cam theo phân vị độ sáng, Boxing Cat bóng đen viền cam, địch toon phình cong, sao xanh, sét) · ④ 1 khung trắng vệt quệt
+  ⑤ nhịp anh dạy: lặng 0.2s → chớp → sóng âm (vỡ rào) → sàn vỡ từ tâm ra. Anh: "nổ không cần nữa, chấn vỡ mọi thứ chỉ còn lại boxing cat" + "sàn là vật thể riêng lơ lửng trên canvas, mọi thứ của sàn phải biến mất" → 1vs1 kết liễu: `bxIsle` (chỉ còn nền + mảnh sân dưới chân).
+- Bài học: bóng / toon phải dùng ĐÚNG phép biến đổi lúc vẽ thân (`_lastSprite.xf`) + khoá tư thế lúc chụp nền, không thì ra "bóng ma" lệch ảnh nền. Boxing Cat giữ khung 1 (tay duỗi) suốt cutscene.
+- 🎵 Tích đủ 1000 → `bx_ysr` (You Say Run, All Might — anh: "sound nhạc nền, không cần nói") · cutscene → `bx_ysr_drop` từ 15.92s để nhịp dồn (16.46s) rơi đúng khung tranh 4 tông. Nhạc OST có bản quyền → dễ dính Content ID.
+- ⏭️ Anh 30/11: SẮP TỚI mọi meme đều có KHUNG CUTSCENE trước chiêu quan trọng — Boxing Cat là bản thử. Mỗi meme VFX riêng (không chép khung tranh 4 tông này cho meme khác).
+
 ## 🐱 Loooong Cat làm lại (`loooongcat`, 13/11/2026) — khối `LC_*` / `_lc*` trong js/game.js (cạnh `_findClosestEnemy`)
 - Anh chốt (nhiều vòng trong ngày): vào trận là CON MÈO AVATAR đi bộ tới CỔNG LCD kiểu Nokia ở góc DƯỚI phía mình (`_lcPad`, `_lcPadsDraw`: nền #c7f0d8 + mực #43523d, khung + chấm mồi pixel nhấp nháy, tới gần sáng dần)
   → chui vào cổng 1s (`LC_DIVE_T`, ảnh đứng thu nhỏ trượt vào giữa màn + ô pixel hút vào) → trồi ra (`_lcInit`, tiếng 8-bit `lc_link`): ĐẦU ra trước, thân ra được 1 đoạn = con mèo trong ảnh (2×size) thì đuôi mới ra rồi CẮM ở cổng (đuôi ảo `st` âm = còn trong cổng, chỗ sát cổng mờ dần)

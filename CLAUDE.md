@@ -24,6 +24,10 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Hiệu ứng động của nền / sân không dùng `Math.random` (băm theo tick) để không xáo seed trận. Sàn có hoạ tiết → không tô `PAPER_BG` để xoá, dùng `_bgRepaint` / `_skyRepaint` / `_floorShatter`.
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
 - Sound KHÔNG quá đà (anh 17/11): tiếng va chạm / đập tường hết cú va là NGẮT (`playSample(key,vol,giây)`), không để vang đuôi dài; đòn lặp liên tục thì nhỏ lại.
+- 🎬 (anh 30/11) SẮP TỚI mọi meme có KHUNG CUTSCENE trước chiêu quan trọng — bản thử: Boxing Cat DEATH PUNCH (docs/notes/memes.md). Cutscene dựng NGAY TRÊN góc nhìn sân 1vs1 (máy đẩy sát, không cảnh riêng);
+  bóng / toon của meme dùng `_lastSprite.xf` (phép biến đổi thật lúc vẽ thân) + khoá tư thế lúc chụp, không thì lệch. Hết khung hiệu ứng → nhịp nổ anh dạy (skill hoat-hoa-vfx). SÀN là vật thể riêng: phá sàn = cả sàn / móng / rào biến mất, chỉ còn nền.
+- 🧪 (anh 30/11) VFX LAB (menu chính → VFX Lab): mỗi hiệu ứng / cutscene mới = 1 CLIP quay sẵn (không vào trận). Quay: `tools/x/lab-video.js <id>` (Windows + Mac, đồng hồ ảo, tự đẩy release + video/films.json);
+  mục mới = kịch bản trong `LAB` (lab-video.js) + 1 dòng `LAB_ITEMS` (js/game.js). Xong hiệu ứng: quay clip Lab + CHÈN PNG khung chính vào chat cho anh duyệt.
 - TWIST (`VfxGL.fx.twist`) là hiệu ứng độc quyền của Kamui. Ý tưởng chờ: 1 meme mới dùng twist (xoáy, hố đen, thôi miên).
 - ⛔ (anh 29/11, đã nhắc RẤT NHIỀU LẦN) HARD CC (đóng băng, bị bê / tóm, cắm đầu xuống sàn, khống chế cứng…) = CỨNG ĐƠ: ảnh động gif / sprite đứng 1 khung, không đổi ảnh, không nhún. Kiểu khống chế cứng mới → thêm điều kiện vào `_hardCC()` (js/game.js). Làm xong PHẢI chụp 2 khung cách nhau ~0.3s lúc bị khống chế, so xem ảnh có đứng yên không.
 - Đừng tự thêm tính năng / hiệu ứng anh không yêu cầu.
