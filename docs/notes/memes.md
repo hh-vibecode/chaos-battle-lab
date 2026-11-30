@@ -134,6 +134,9 @@
   Đuôi `LC_TAIL` (ngắn, chỉ nhỉnh hơn chân sau) + khúc thân lặp `LC_BODY` cắt từ 1 ảnh GPT nhìn từ trên xuống; thân gầy 15% (`LC_BODY_K=0.85`); lát ở khúc cua nới rộng theo độ gắt (hết răng lược). Tiếng cắn `lc_chomp`. Info: "Nokia 1280 called. It wants its snake back."
 
 ## ☀️ LeSunshine (`lebronsunshine`, 12/11/2026) — khối `LB_*` / `_lb*` trong js/game.js
+- ✅ (anh 30/11) vs TROLL FACE: bị NUỐT = CC CỨNG, ngắt hết (chài bóng / đập / úp rổ); trong bụng tới lượt chiêu thì CHỈ còn tiếng `lb_huss` + chữ HUSS văng ra từ MIỆNG Troll Face (`lbFx` huss có `m`). Bị NHỔ thì bay thẳng tới khi ĐẬP TƯỜNG (mọi meme: nhánh `_tfSpitT` xét đầu tiên trong moveLogic, không doAbility lúc bay, chốt 240 nhịp thay 45), cả 2 đều vào `_hardCC`.
+  Đang bay lên ÚP RỔ (`_lbLeap`) thì Troll Face KHÔNG nuốt được → cú úp rổ gây dame trước. Dạng MẶT TRỜI giữ như cũ (bị nuốt vẫn đốt, nhổ ra không bay). Troll Face: ngậm 1.5s (trước 2s), hồi nuốt 3.5s (trước 4s) cho trận nhanh hơn.
+  Trận Troll Face vs LeSunshine quay lại seed 8 → Lô 29-11.
 - Thường: nửa người cầu thủ ném bóng (ảnh GPT `LB_THROW`, hoạt cảnh lấy đà/bật tới bằng code) · bóng trúng 3 lần → mặt meme (`LB_FACE`) gom sáng 0.9s → loé trắng (`LB_FLARE` nền đen, cộng sáng) → địch loá 2.5s, CHỈ có tiếng hiệu ứng
   · về 0 máu (`_lbDamage` ở đầu _takeDamageCore) → lướt ra giữa sân thành mặt trời (`LB_SUN`), phát `lb_song` (cả bài, lặp), thiêu 100/s, còn 3 vạch (mỗi đòn 1 vạch, cháy/độc không tính).
 - (anh 27/11) BỎ chiêu loé sáng làm địch choáng (8s/lần) · mặt trời còn 2 VẠCH (đòn 1 → 500, đòn 2 thua) · sửa lỗi bóng đập MẤT (đứng sát mép trên → bóng tung quá mép, chạm tường bị xoá, không dame; giờ bóng đập bám mặt địch không xét tường — giả lập 9/24 trận lệch → 0/24) · info: "Everybody goes out partying. He dunks on you."
@@ -251,6 +254,8 @@
   ④ lỗ thủng Cat God nuốt CẢ Battle Cat = cảnh "tự hại" rất dễ viral nếu đúng lúc sắp thắng → lọc seed chọn cảnh này.
 
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, 26/11/2026) — khối `GK_*` / `_gk*` trong js/game.js — việc dở: docs/notes/viec-do-26-11.md
+- ✅ (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%, `GK_GIGA_K`) · lúc hoá KHÔNG còn tiếng (bỏ `gk_meow_long`, vẫn rút 1 số ngẫu nhiên để seed cũ giữ nguyên trận) · Gigacat THẮNG → 1 tiếng `gk_meow_big` (meow trầm thường của nó) lúc kết trận.
+  Sân Christmas đổi sàn xám → ĐEN THAN (xám chìm màu kem của Gigacat). Trận Gigacat vs Ricardo quay lại seed 16 (thắng còn 60 máu, video 26.4s) → Lô 29-11.
 - ✅ (anh 29/11, Ver 786) ảnh dạng Gigachad CẮT tới đầu đùi (cao 520, giống Gigachad) · ném đá: cúi 0.35 / nhổ 0.3 / giữ 0.15 / bay 0.35s (~1.15s), đá BÁM theo địch, trúng thì ĐẨY LÙI · địch đứng sát thì KHÔNG nhổ sàn, chỗ nhổ không nằm dưới chân địch, đá còn bay thì KHÔNG bê địch · tiếng: lúc hoá chỉ 1 tiếng meow dài gốc (không đổi cao độ, không chồng meow sóng âm), sau đó meow cách nhau ≥6s · HARD CC cứng đơ (`_hardCC`). Sim: thắng Huh Cat 8/8, Gigachad 8/8, Doge 7/8.
 - ✅ (anh 29/11, Ver 785) suplex = địch CẮM NGƯỢC ĐẦU: 1/3 thân phía đầu lún vào hố vỡ mặt sàn (nông, kiểu hố nhổ sàn; bỏ vết nứt), đá vụn phủ mép, ghim tại chỗ tới hết choáng 1s rồi bật lên lộn 1 vòng về tư thế cũ (`_gkStuck`). Ver 784: bê quật 250 · ném sàn 150 (Ver 783 thử 300/200) · hoá Gigachad khi còn 60% máu · bê quật và ném sàn là 2 CHIÊU RIÊNG, mỗi chiêu hồi 3s (không chung hồi). Sim 250/150: thắng Huh Cat 8/8, Gigachad 8/8, Doge 5/8 (đo Pop Cat vô hạn máu không hợp: không bao giờ tụt 60% nên không hoá).
 - ⚠️ (anh 27/11) MÁU 1000 (anh: "1k máu thôi" — phiên Mac 26/11 tự nâng 2400 là SAI). Dame bê quật 400 / ném sàn 300, hồi 3s: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0/6 · Ricardo 0/6). Thử 520/400 → 8/24 (chỉ thắng Gigachad); hồi 2s không đỡ. Cần anh quyết hướng cân.

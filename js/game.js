@@ -11549,6 +11549,15 @@ const _lbFace=f=>f._lastFacingLeft?-1:1;
 function _lbTick(f){
   if(f.dead) return;
   if(f._lbBallCD===undefined){ f._lbBallCD=40; f._lbHits=0; f._lbMeme=0; f._lbThrowT=0; }
+  // 😏 (anh 30/11) bị Troll Face NUỐT / đang bay vì bị NHỔ = CC CỨNG: ngắt hết (chài bóng, đập, úp rổ). Trong bụng tới lượt chiêu
+  //    (hoặc đang chài dở thì bị nuốt) → CHỈ còn tiếng huss + chữ HUSS văng ra từ MIỆNG Troll Face, không dame.
+  if(!f._lbSun){ const sw=f._tfSwallowed && !f._tfSwallowed.dead && f._tfSwallowed._tfVictim===f ? f._tfSwallowed : null;   // ☀️ dạng MẶT TRỜI giữ như cũ (ghim giữa sân, vẫn đốt)
+    if(sw || (f._tfSpitT||0)>0){ const mid=(f._lbSpT||0)>0 || !!f._lbLeap;
+      f._lbLeap=null; f._lbSpT=0; f._lbSpTg=null; f._lbThrowT=0; f.vx=0; f.vy=0;
+      if(f._lbSpCD===undefined) f._lbSpCD=LB_SP_FIRST;
+      if(f._lbSpCD>0) f._lbSpCD--;
+      if(sw && (mid || f._lbSpCD<=0)){ f._lbSpCD=LB_SP_CD; playSample('lb_huss',0.95); [4,13,22].forEach((d,n)=>lbFx.push({k:'huss',f,m:sw,t:-d,T:34,n})); }
+      return; } }
   const foes=[...fighters.filter(o=>o.team!==f.team && !o.dead), ..._summonFoes(f.team)];
   if(f._lbLeap){ if(f._lbSun) f._lbLeap=null; else { _lbLeapTick(f); return; } }   // 🏀 đang bay úp rổ
   // ☀️ MẶT TRỜI (sau khi về 0 máu): lướt ra giữa sân, đứng yên, thiêu mọi địch
@@ -11693,7 +11702,10 @@ function _lbHoopBoard(q){ ctx.save(); const X=_lbHoopXf(q); if(X){ const R=X.R, 
     ctx.fillStyle='#8a8a8a'; ctx.fillRect(-R*0.12,-R*0.25,R*0.24,R*0.3); }   // giá đỡ vành
   ctx.restore(); }
 function _lbSpFx(q,u,C){ ctx.save();
-  if(q.k==='huss'){ const f=q.f; if(!f || f.dead){ ctx.restore(); return; } const fc=_lbFace(f), s=f.size, P=_lbSpPose(f), x=f.x+P.ox+(q.n-1)*s*0.75*fc-fc*s*0.15, y=f.y+P.oy-s*1.75-(q.n%2)*s*0.28-u*s*0.55;   // 3 chữ toả 3 chỗ TRÊN thanh máu, bay lên rồi tan
+  if(q.k==='huss' && q.m){ const T=q.m; if(T.dead){ ctx.restore(); return; } const s=T.size, d=q.n-1, mx=T.x, my=T.y+s*0.22, x=mx+d*s*(0.25+0.95*u), y=my-s*(0.15+1.35*u)+Math.abs(d)*s*0.25*u;   // 😏 trong bụng Troll Face: chữ VĂNG RA TỪ MIỆNG nó (toả trái / thẳng / phải)
+    ctx.globalAlpha=Math.max(0,u<0.15?u/0.15:1-(u-0.15)/0.85); ctx.font=`900 ${Math.round(s*0.3)}px Impact, Arial Black, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.lineWidth=s*0.075; ctx.strokeStyle='#2a1600'; ctx.strokeText('HUSS',x,y); ctx.fillStyle='#fff4d6'; ctx.fillText('HUSS',x,y); }
+  else if(q.k==='huss'){ const f=q.f; if(!f || f.dead){ ctx.restore(); return; } const fc=_lbFace(f), s=f.size, P=_lbSpPose(f), x=f.x+P.ox+(q.n-1)*s*0.75*fc-fc*s*0.15, y=f.y+P.oy-s*1.75-(q.n%2)*s*0.28-u*s*0.55;   // 3 chữ toả 3 chỗ TRÊN thanh máu, bay lên rồi tan
     ctx.globalAlpha=Math.max(0,u<0.2?u/0.2:1-(u-0.2)/0.8); ctx.font=`900 ${Math.round(s*0.36)}px Impact, Arial Black, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.lineWidth=s*0.09; ctx.strokeStyle='#2a1600'; ctx.strokeText('HUSS',x,y); ctx.fillStyle='#fff4d6'; ctx.fillText('HUSS',x,y); }
   else if(q.k==='dust'){ const a=Math.max(0,0.32*(1-u)); ctx.fillStyle=`rgba(190,170,140,${a})`;
@@ -13519,7 +13531,7 @@ function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const 
 //   Hố lõi đá ở lại tới hết trận (sàn 3 lớp: mặt · lõi · trời — chỉ đòn thủng như Cat God mới lộ trời).
 const GK_TPS=60*GAME_SPEED*TIME_SCALE;
 const GK_WAVE_K=0.5, GK_WAVE_R=190, GK_WAVE_KB=[13,7];
-const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS), GK_GIGA_K=0.6, GK_SLAB_AFTER_GRAB=Math.round(2*GK_TPS);   // (anh 29/11) dạng Giga ×1.6 (trước ×2, nhỏ đi 20%) · bê xong phải đợi 2s mới được đáp đá
+const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS), GK_GIGA_K=0.76, GK_SLAB_AFTER_GRAB=Math.round(2*GK_TPS);   // (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%; 29/11 ×1.6, trước ×2) · bê xong phải đợi 2s mới được đáp đá
 const GK_CD=Math.round(3*GK_TPS), GK_GRAB_DMG=250, GK_GRAB_RANGE=30, GK_SLAB_DMG=150,   /* ⚖️ (anh 29/11) bê quật 250 · ném sàn 150 · hoá Gigachad ở 60% máu · 2 chiêu hồi RIÊNG (cdG / cdS, mỗi chiêu 3s) · (anh 27/11) máu về 1000 (anh: "1k máu thôi") + dame 280/210→400/300: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0 · Ricardo 0) — YẾU, chờ anh quyết · (Mac 26/11) máu 3000→2400 + dame 200/150→280/210: trận 22–46s như meme cũ, thắng Doge 6/10 · Ricardo 4/10 · Cheems 9/10 (sim.js) */ GK_SLAB_R=70;
 const GK_SLAM_T=Math.round(0.3*GK_TPS), GK_CROUCH_T=Math.round(0.45*GK_TPS), GK_RIP_T=Math.round(0.35*GK_TPS), GK_HOLD_T=Math.round(0.25*GK_TPS), GK_FLY_T=Math.round(0.55*GK_TPS), GK_THROW_SPD=24;
 // 🪨 (anh 29/11: "đá đáp ra nhanh hơn và chuẩn hơn", "làm trong 1.5s thôi") nhịp RIÊNG của ném sàn: cúi 0.35s · nhổ 0.3s · giữ 0.15s · bay 0.35s (~1.15s cả chiêu), tảng đá bám theo địch lúc bay
@@ -13673,7 +13685,8 @@ function _gkWave(f,d,quiet){ if(!quiet) playSample('gk_meow',0.85); addShake(4,8
 function _gkTransform(f){ const G=f._gk; G.form='giga'; G.base=f.size; G.grow=GK_GROW_T; G.cdG=G.cdS=Math.round(1.0*GK_TPS); G.ph=null;
   const h=Math.round(f.maxHp*GK_HEAL); f.hp=Math.min(f.maxHp,f.hp+h); _healFloat(f.x,f.y,f.size,h,f);
   G.lastMeow=tick+Math.round(2.6*GK_TPS)-GK_MEOW_GAP+Math.round(3*GK_TPS);   // tiếng meow dài vang ~2.6s → chiêu đầu sau hoá KHÔNG chồng meow
-  playSample('gk_meow_long',1.0); addShake(12,26);   // (anh 29/11) giữ nguyên 1 tiếng gốc, không đổi cao độ f.flash=Math.max(f.flash||0,14); gkFx.push({k:'roar',f,t:0,T:Math.round(2.6*GK_TPS)});   // 😼 MEOWWWW trầm DÀI (anh 26/11)
+  if(AUDIO_SAMPLES.gk_meow_long && !(typeof _rfSndVol==='function' && _rfSndVol('gk_meow_long',1.0)<=0)) Math.random();   // 🔇 (anh 30/11) lúc hoá KHÔNG kêu nữa — vẫn rút 1 số ngẫu nhiên như playSample cũ để seed đã lọc giữ nguyên trận
+  addShake(12,26);   // f.flash=Math.max(f.flash||0,14); gkFx.push({k:'roar',f,t:0,T:Math.round(2.6*GK_TPS)});   // 😼 MEOWWWW trầm DÀI (anh 26/11)
   gkFx.push({k:'giga',f,t:0,T:Math.round(1.0*GK_TPS)});
   floatTexts.push({x:f.x,y:f.y-f.size*2-30,text:'GIGACAT',color:'#f3e9dc',life:80,huge:true});
 }
@@ -13719,7 +13732,7 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
 // 🌍 thế giới (sau _bounceFighters): địch bị nhấc · bị ném bay vào tường · mảnh sàn bay
 // ⛔ (anh 29/11, nhắc NHIỀU LẦN) HARD CC = CỨNG ĐƠ: ảnh động (gif / sprite sheet) đứng ở 1 khung, không đổi ảnh tấn công, không nhún bước.
 //    Mọi kiểu khống chế cứng mới (đóng băng, bị bê, cắm đầu xuống sàn…) → thêm điều kiện vào đây.
-function _hardCC(f){ return !!f && (((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0)); }
+function _hardCC(f){ return !!f && (((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0)); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
 const GK_POP_T=Math.round(0.35*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
 function _gkWorldTick(){
   for(const e of fighters){ const S=e._gkStuck; if(!S) continue; if(e.dead){ e._gkStuck=null; continue; }
@@ -18395,11 +18408,11 @@ const ARENA_THEMES={
     glow:['rgba(40,200,220,0.30)','rgba(40,170,210,0.12)','rgba(40,170,210,0)'], rockD:'#3b2614', rockL:'#d8a865', rimLight:['rgba(120,230,240,0.7)','rgba(150,235,245,0.55)'],
     crys:['#fff1ea','#ff9b8a','#ff5a6e'], crysGlow:'rgba(255,140,130,0.8)', crysHalo:'255,150,140', block:['#9a6c3c','#b98754','#5c3c1f','#71492a'], side:['#8a5f34','#3e2814'], ledge:'#7a5530', ledgeHi:'rgba(255,236,200,0.6)',
     peb:['#b48452','#5c3c1f','rgba(140,230,240,0.55)'] },
-  xmas:{ ring:['#0e1a2e','#ffffff','#c0392b','rgba(255,255,255,0.9)','rgba(160,220,255,0.9)'], name:'Christmas', sky:['#0c1a36','#132a52','#1d3a66'], neb:[['70,200,150',0.10],['90,150,230',0.10]], stars:1, twinkle:1,
-    floor:['#868e97','#7d858e','#6c737c'], tileHi:'255,255,255', tileLo:'25,30,40', grid:'rgba(255,255,255,0.04)', edge:['rgba(230,238,248,0.18)','rgba(230,238,248,0.06)','rgba(230,238,248,0)'], inner:'rgba(235,242,250,0.30)',
+  xmas:{ /* (anh 30/11) sàn ĐEN THAN — xám cũ chìm màu Gigacat */ ring:['#0e1a2e','#ffffff','#c0392b','rgba(255,255,255,0.9)','rgba(160,220,255,0.9)'], name:'Christmas', sky:['#0c1a36','#132a52','#1d3a66'], neb:[['70,200,150',0.10],['90,150,230',0.10]], stars:1, twinkle:1,
+    floor:['#2a2c30','#26282c','#1f2125'], tileHi:'255,255,255', tileLo:'0,0,6', grid:'rgba(255,255,255,0.04)', edge:['rgba(230,238,248,0.18)','rgba(230,238,248,0.06)','rgba(230,238,248,0)'], inner:'rgba(235,242,250,0.30)',
     glow:['rgba(120,200,255,0.30)','rgba(90,160,230,0.12)','rgba(90,160,230,0)'], rockD:'#0e1a2e', rockL:'#7f9fc4', rimLight:['rgba(200,230,255,0.8)','rgba(220,238,255,0.6)'],
-    crys:['#ffffff','#bfe6ff','#5fb2ff'], crysGlow:'rgba(170,220,255,0.9)', crysHalo:'180,225,255', block:['#5d7697','#7a93b3','#2c3d57','#3a4f6d'], side:['#5a7393','#1c2a40'], ledge:'#e6eef7', ledgeHi:'rgba(255,255,255,0.8)',
-    peb:['#6f8db0','#24354f','rgba(220,238,255,0.6)'] },
+    crys:['#ffffff','#bfe6ff','#5fb2ff'], crysGlow:'rgba(170,220,255,0.9)', crysHalo:'180,225,255', block:['#3a3d43','#4a4e56','#17191c','#222428'], side:['#33363c','#111214'], ledge:'#e6eef7', ledgeHi:'rgba(255,255,255,0.8)',
+    peb:['#4a4e56','#17191c','rgba(220,238,255,0.6)'] },
   grass:{ ring:['#2c1d10','#fffbe0','#4f9a3c','rgba(255,240,140,0.9)','rgba(255,230,120,0.8)'], name:'Grass Field', sky:['#5ab4ea','#8fd0f2','#cdeefb'], neb:[], stars:0,
     floor:['#6c7a64','#64725c','#56634f'], tileHi:'240,250,230', tileLo:'20,30,15', grid:'rgba(20,30,15,0.04)', edge:['rgba(235,245,220,0.14)','rgba(235,245,220,0.05)','rgba(235,245,220,0)'], inner:'rgba(240,248,235,0.30)',
     glow:['rgba(120,230,120,0.22)','rgba(120,230,120,0.08)','rgba(120,230,120,0)'], rockD:'#2c1d10', rockL:'#a7804f', rimLight:['rgba(150,240,130,0.6)','rgba(170,240,150,0.5)'],
@@ -22389,7 +22402,7 @@ class Fighter {
     // 🚪 đang bị Da Wae lôi XUYÊN QUA TƯỜNG (hành quyết) — bounceWalls() sẽ kẹp toạ độ về lại trong sàn ngay
     // lập tức nếu gọi bình thường, phá mất cảnh "lôi xuyên tường". Bỏ qua đúng lúc này thôi.
     if(!(this._dawaeExecT>0)) this.bounceWalls();
-    if(!(this._confuseTimer>0) && !_fkDoomedFoe(this)) this.doAbility();
+    if(!(this._confuseTimer>0) && !_fkDoomedFoe(this) && !((this._tfSpitT||0)>0)) this.doAbility();   // 😏 (anh 30/11) đang bay vì bị nhổ: không dùng chiêu, bay thẳng vào tường
   }
 
   // 😏 TROLL FACE — NHỔ nạn nhân đang ngậm ra: bắn thẳng theo hướng nó đang bò tới (không có thì nhổ ra phía
@@ -22405,11 +22418,11 @@ class Fighter {
     }
     this._lastAngle=_sa;   // quay mặt về đúng hướng nhổ
     v._tfSwallowed=null;
-    v._tfSpitT=45; v._tfSpitVx=Math.cos(_sa)*24; v._tfSpitVy=Math.sin(_sa)*24; v._tfSpitSrc=this;
+    v._tfSpitT=(v.type==='lebronsunshine' && v._lbSun)?0:240; v._tfSpitVx=Math.cos(_sa)*24; v._tfSpitVy=Math.sin(_sa)*24; v._tfSpitSrc=this;
     v.x=this.x+Math.cos(_sa)*(this.size*0.5); v.y=this.y+Math.sin(_sa)*(this.size*0.5);
     this._tfVictim=null; this._tfSwallowT=0;
     if(this._tfChewSfx){ _stopLoopAudio(this._tfChewSfx); this._tfChewSfx=null; }   // 🔇 nhổ ra là tắt tiếng nhai ngay
-    this._tfCD=240;                                   // 4s mới nuốt được con tiếp theo, tính từ ĐÚNG lúc nhổ ra
+    this._tfCD=210;                                   // (anh 30/11) 3.5s mới nuốt được con tiếp theo (trước 4s), tính từ ĐÚNG lúc nhổ ra
     this.actionState='attack'; this.actionTimer=25; this.attackAvatarTimer=25; this._tfSpitPoseT=25;   // → hiện ảnh DẠNG NHỔ
     // ⚠️ KHÔNG phát tiếng hit ở đây: lúc nhổ chưa ai ăn dame cả. Tiếng chỉ nổ đúng khoảnh khắc nạn nhân
     // ĐẬP TƯỜNG và thật sự mất máu (xem nhánh _tfSpitT trong moveLogic) — phát cả 2 chỗ là nghe thành dup.
@@ -22418,11 +22431,8 @@ class Fighter {
     floatTexts.push({x:this.x,y:this.y-this.size-24,text:'😤 PTOOEY!',color:'#eceff1',life:44,big:true});
   }
   moveLogic(){
-    if(this.type==='angrycat' && _acMove(this)) return;   // 😾 bám tường, trượt dọc theo địch
-    if(this.type==='bibilabu' && this._bb && this._bb.cast){ this.vx=0; this.vy=0; return; }   // 🐕🦊 đang làm dấu cáo: đứng yên
-    if(this.type==='lebronsunshine' && (this._lbSun || this._lbMeme>0 || this._lbSpT>0)){ this.vx*=this._lbSpT>0?0.2:0; this.vy*=this._lbSpT>0?0.2:0; return; }   // 🏐 đang chài / đập bóng: đứng tại chỗ (vẫn bị hất được)   // ☀️ mặt trời ghim giữa sân · đang loé đứng yên
-    if((this._arKbT||0)>0){ this.vx=0; this.vy=0; return; }   // 👊 đang bay văng: AI không được tự đi
-    // 😏 vừa bị Troll Face NHỔ ra → bay thẳng theo vector nhổ, KHOÁ hẳn AI trong lúc bay. Phát hiện va tường
+    // 😏 (anh 30/11) xét ĐẦU TIÊN — trước mọi nhánh riêng của từng meme (LeSunshine đang chài bóng từng làm nó khựng giữa đường bay)
+    // vừa bị Troll Face NHỔ ra → bay thẳng theo vector nhổ, KHOÁ hẳn AI trong lúc bay. Phát hiện va tường
     // bằng cách so vị trí TRƯỚC và SAU khi kẹp vào lòng sàn (giống cách Da Wae bắt khoảnh khắc đập tường) —
     // đúng lúc đó mới cộng thêm 150 sát thương, rồi kết thúc cú bay.
     if((this._tfSpitT||0)>0){
@@ -22441,6 +22451,10 @@ class Fighter {
       }
       return;
     }
+    if(this.type==='angrycat' && _acMove(this)) return;   // 😾 bám tường, trượt dọc theo địch
+    if(this.type==='bibilabu' && this._bb && this._bb.cast){ this.vx=0; this.vy=0; return; }   // 🐕🦊 đang làm dấu cáo: đứng yên
+    if(this.type==='lebronsunshine' && (this._lbSun || this._lbMeme>0 || this._lbSpT>0)){ this.vx*=this._lbSpT>0?0.2:0; this.vy*=this._lbSpT>0?0.2:0; return; }   // 🏐 đang chài / đập bóng: đứng tại chỗ (vẫn bị hất được)   // ☀️ mặt trời ghim giữa sân · đang loé đứng yên
+    if((this._arKbT||0)>0){ this.vx=0; this.vy=0; return; }   // 👊 đang bay văng: AI không được tự đi
     // 🧛 VAMPIRE CAT: đang né (đã hoá thành đàn dơi nhỏ, xem VAMP_SWARM_VFX_IMG) — nội suy mượt từ điểm bắt đầu
     // tới điểm đích trong đúng khoảng _vampDashDur tick, khoá hẳn AI wander/chase trong lúc này.
     if(this.type==='vampirecat' && (this._vampDashT||0)>0){
@@ -22758,7 +22772,7 @@ class Fighter {
       floatTexts.push({x:this.x,y:this.y-this.size-26,text:'👹 NIGHTMARE',color:'#b0bec5',life:60,huge:true});
       playSample('tf_nightmare',0.9);   // tiếng gầm riêng lúc hoá ác mộng (thay holy_thunder dùng tạm trước đây)
     }
-    // 😏 TROLL FACE: đang NGẬM địch trong người — đếm ngược 2s, mỗi giây rút 50 máu nạn nhân + tự hồi 30 máu.
+    // 😏 TROLL FACE: đang NGẬM địch trong người — đếm ngược 1.5s, mỗi giây rút 50 máu nạn nhân + tự hồi 30 máu.
     // Đặt Ở ĐÂY (update(), chạy mỗi tick kể cả lúc bị choáng) chứ không phải doAbility(): nếu Troll Face dính
     // choáng giữa lúc đang ngậm thì doAbility() bị bỏ qua hoàn toàn → nạn nhân kẹt trong bụng vĩnh viễn.
     if(this.type==='trollface' && this._tfVictim){
@@ -23453,8 +23467,8 @@ class Fighter {
     // 😏 TROLL FACE: chạm được ai là ĐỔI DẠNG + NUỐT thẳng vào trong người (xem đồng hồ ngậm ở update(),
     // và _tfSpitOut() lo phần nhổ ra). Đang ngậm ai rồi thì không nuốt thêm.
     if(this.type==='trollface' && !this.dead && !this._tfNightmare && !this._tfVictim && touching && e && !e.dead
-       && !e._tfSwallowed && (this._tfCD||0)<=0){
-      this._tfVictim=e; this._tfSwallowT=120; this._tfDmgT=60;
+       && !e._tfSwallowed && !e._lbLeap && (this._tfCD||0)<=0){   // 🏀 (anh 30/11) LeSunshine đang bay úp rổ: cú úp rổ ĐẬP XUỐNG gây dame trước, xong mới nuốt được
+      this._tfVictim=e; this._tfSwallowT=90; this._tfDmgT=60;   // (anh 30/11) ngậm 1.5s (trước 2s)
       this._tfMorphT=30+Math.floor(Math.random()*13);   // 😈 ảnh DẠNG NUỐT chỉ hiện 0.5–0.7s rồi trả về avatar thường
       this._tfMorphMax=this._tfMorphT;
       this._tfLungeA=Math.atan2(e.y-this.y, e.x-this.x);   // hướng chồm tới — chốt TRƯỚC khi ghim nạn nhân vào người
@@ -34753,6 +34767,7 @@ function loop(){
         // con mắt khổng lồ giữa sàn) — zoom vào con thắng là cắt mất hết.
         const _hasLarry = fighters.some(f=>f.type==='evillarry');
         if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='duolingo')) playSample('duo_win',1.0);   // 🦉 Duolingo thắng: nhạc hoàn thành bài học của app
+        if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='gigachadcat')) playSample('gk_meow_big',1.0);   // 😼 (anh 30/11) Gigacat thắng: thêm 1 tiếng meow trầm thường của nó
         if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='catvader')){ const a=AUDIO_SAMPLES['cv_win']; if(a){ try{ const c=a.cloneNode(); c.volume=1; _mixRoute(c); c.play().catch(()=>{}); }catch(e){} } }   // ⚔️ Catvader thắng: "I am your father" (không ghi sổ tiếng dài → hết zoom không bị cắt ngang)
         if(loop._koTimer===EG_EXIT_START){ const _w=fighters.filter(f=>!f.dead); if(_w.length===1 && _w[0].type==='evilgary') _egExitStart(_w[0]); }   // 😈 Evil Gary thắng: màn biến mất
         if(loop._koTimer===42){ const _w=fighters.filter(f=>!f.dead); if(_w.length===1 && _w[0].type==='supremearbiter' && _camActive()) _saWinStart(_w[0]); if(_w.length===1 && _w[0].type==='scaredhamster' && _camActive()) _hmWinStart(_w[0]); { const _hm=_w.find(x=>x.type==='scaredhamster'), _fr=_w.find(x=>x.type==='friend'); if(_w.length===2 && _hm && _fr && _hm.team===_fr.team && _camActive()) _hmWinStart(_hm,_fr); } if(_w.length===1 && _w[0].type==='depressedcat') playSample('sad_cat_cry',0.9); }   // 😿 thắng: kêu meo   // ⚡ Arbiter thắng: màn "Pathetic."
