@@ -11,6 +11,13 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 
 ⛔ (anh dặn 18/11) Khi còn ~20% usage: CHỦ ĐỘNG viết note việc dở (docs/notes/…) + đẩy lên main → DỪNG, hỏi anh có làm tiếp được không.
 
+## 🛑 LUẬT RAM — QUAN TRỌNG NHẤT khi triển khai BẤT CỨ việc gì (anh 30/11: "thà làm chậm còn hơn lỗi máy tính")
+- 30/11 trang ghép cảnh giữ 36 khung lớn × 3 bản trong trình duyệt ngầm → Windows báo "The paging file is too small" (hết bộ nhớ ảo), app khác lỗi. Anh: "đến ngưỡng nhất định phải dừng".
+- TRƯỚC khi chạy việc nặng (trình duyệt ngầm, quay / xuất, xử lý ảnh / video hàng loạt): CÂN ĐO ước lượng RAM (số khung × cỡ khung × số bản giữ lại), xem RAM trống; mỗi lúc CHỈ 1 việc nặng.
+- Công cụ mở trình duyệt ngầm PHẢI gắn `tools/x/ram-guard.js` (cdp / lab-video / film-video đã gắn): RAM trống < 2500 MB → tự tắt trình duyệt của mình + dừng. Công cụ mới cũng gắn.
+- Code chạy trong trang: KHÔNG giữ cả loạt khung lớn trong bộ nhớ (canvas / dataURL PNG) — làm xong khung nào thu nhỏ / ghi ra ngay, bỏ bản lớn. Dùng xong trình duyệt ngầm / máy chủ tạm là TẮT NGAY.
+- Lỡ đầy: tắt ngay tiến trình CỦA MÌNH (`cdp.js --stop`, `serve.js --stop --port …`), báo anh, không chạy tiếp tới khi RAM trống lại.
+
 ## ⛔ Luật số 0 — luôn làm trên bản mới nhất (anh làm nhiều máy Mac + Windows)
 - Đầu phiên, trước mỗi lần sửa code / xuất video / chạy thử: `git fetch origin` → `git rev-list --left-right --count HEAD...origin/main` → thua thì `git pull --ff-only` (đang sửa dở: stash → pull → pop).
 - Đang render thì không pull giữa chừng.
@@ -144,7 +151,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Ghi nhớ quan trọng → ghi vào FILE TRONG REPO (bộ nhớ Claude của từng máy không sang máy khác).
 
 ## Skill của repo (`.claude/skills/`)
-`hoat-hoa-vfx` (18/11: vụ nổ lan từ tâm, tràng impact, mượt — js/vfx-boom.js) · `them-meme` · `tach-nen-anh` · `chay-thu` · `phat-hanh` · `xuat-video` (Mac) · `dung-phim` · `xem-video` (Mac) · `tao-vfx` · `ve-anh-gpt` · `viet-kich-ban` · `edit-video` · `tim-sound` (Mac) · `video-sang-sprite` (Mac) · `tap-commenter` (25/11: làm tập Commenter vs 3 Random Memes — POV 3 meme, anh quay bánh, Claude quay trận + edit).
+`hoat-hoa-vfx` (18/11: vụ nổ lan từ tâm, tràng impact, mượt — js/vfx-boom.js) · `them-meme` · `tach-nen-anh` · `chay-thu` · `phat-hanh` · `xuat-video` (Mac) · `dung-phim` · `xem-video` (Mac) · `tao-vfx` · `ve-anh-gpt` · `viet-kich-ban` · `edit-video` · `tim-sound` (Mac) · `video-sang-sprite` (Mac) · `ghep-canh` (30/11: ghép meme vào cảnh HIỆU ỨNG mẫu — xoá nhân vật gốc, tô meme cùng kiểu, vai đối thủ để ô trống game vẽ lúc chạy) · `tap-commenter` (25/11: làm tập Commenter vs 3 Random Memes — POV 3 meme, anh quay bánh, Claude quay trận + edit).
 
 ## Phát hành
 - Làm xong là TỰ ĐẨY lên `main` (anh đã dặn, không cần hỏi): Windows `tools/x/release.js --msg "…" --files a,b,c` (tăng số bản, gắn `?v=`, cập nhật assets-manifest.json, commit "Ver N: …", push). Mac `python3 tools/release.py "…"`.

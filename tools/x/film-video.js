@@ -67,6 +67,7 @@ async function openPage() {
 function readIndex() { try { return JSON.parse(fs.readFileSync(INDEX, 'utf8')); } catch (e) { return {}; } }
 const fmt = s => s >= 60 ? Math.floor(s / 60) + 'p' + String(Math.round(s % 60)).padStart(2, '0') : Math.round(s) + 's';
 (async () => {
+  require('./ram-guard.js')({ name: 'film-video', onLow: killBrowser });   // 🛑 RAM trống dưới ngưỡng → tắt trình duyệt + dừng (anh 30/11)
   await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
   process.on('exit', killBrowser); process.on('SIGINT', () => process.exit(130));
   let bad = 0;

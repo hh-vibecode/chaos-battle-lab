@@ -1,0 +1,554 @@
+{
+ "_note": "Mẫu Pinterest 409053578669939911 đoạn 3.9–5.38s — cô gái → Boxing Cat (vẽ sẵn vào khung), BAO CÁT → ô ĐỐI THỦ (anh 30/11: thay bao cát thành đối thủ) — game vẽ đối thủ thật lúc chạy. Toạ độ = tỉ lệ khung gốc 0–1.",
+ "src": "tools/x/_ref/dp-pin.mp4",
+ "a": 3.9,
+ "b": 5.38,
+ "crop": [
+  0.0914,
+  0.9086
+ ],
+ "fps": 24,
+ "cols": 6,
+ "sheetW": 220,
+ "actors": [
+  {
+   "name": "legs",
+   "_note": "phần chân cô gái — xoá cả hộp rồi phủ MẢNG BÓNG ĐEN mép gợn (mẫu vốn có bóng đen đổ ở góc trái dưới)",
+   "eraseBox": true,
+   "style": "flat",
+   "keys": [
+    {
+     "t": 4.38,
+     "box": [
+      -0.08,
+      0.62,
+      0.41,
+      1.04
+     ]
+    },
+    {
+     "t": 5.38,
+     "box": [
+      -0.06,
+      0.62,
+      0.44,
+      1.04
+     ]
+    }
+   ],
+   "blob": [
+    18,
+    8,
+    4
+   ],
+   "seed": 5
+  },
+  {
+   "name": "boxer",
+   "flip": true,
+   "k": 5,
+   "colTol": 52,
+   "keys": [
+    {
+     "t": 3.9,
+     "img": "assets/img/boxingcat/BX_V_17.webp",
+     "anchorPt": [
+      0.5,
+      0.62
+     ],
+     "box": [
+      0,
+      0.33,
+      0.37,
+      0.86
+     ],
+     "pt": [
+      0.17,
+      0.6
+     ],
+     "h": 0.46,
+     "style": "flat",
+     "palette": [
+      [
+       255,
+       255,
+       255
+      ]
+     ],
+     "own": [
+      [
+       255,
+       255,
+       255
+      ]
+     ],
+     "keepThin": 0.009,
+     "outline": false
+    },
+    {
+     "t": 4.07,
+     "img": "assets/img/boxingcat/BX_V_17.webp",
+     "anchorPt": [
+      0.5,
+      0.62
+     ],
+     "box": [
+      0.03,
+      0.35,
+      0.37,
+      0.83
+     ],
+     "pt": [
+      0.19,
+      0.6
+     ],
+     "h": 0.44,
+     "style": "flat",
+     "palette": [
+      [
+       255,
+       255,
+       255
+      ]
+     ],
+     "own": [
+      [
+       255,
+       255,
+       255
+      ]
+     ],
+     "keepThin": 0.009,
+     "outline": false
+    },
+    {
+     "t": 4.24,
+     "img": "assets/img/boxingcat/BX_V_17.webp",
+     "anchorPt": [
+      0.5,
+      0.62
+     ],
+     "box": [
+      0.03,
+      0.35,
+      0.37,
+      0.83
+     ],
+     "pt": [
+      0.2,
+      0.6
+     ],
+     "h": 0.44,
+     "style": "flat",
+     "palette": [
+      [
+       255,
+       255,
+       255
+      ]
+     ],
+     "own": [
+      [
+       255,
+       255,
+       255
+      ]
+     ],
+     "keepThin": 0.009,
+     "outline": false
+    },
+    {
+     "t": 4.3,
+     "off": true
+    },
+    {
+     "t": 4.38,
+     "img": "assets/img/boxingcat/BX_V_25.webp",
+     "anchorPt": [
+      0.05,
+      0.585
+     ],
+     "box": [
+      0,
+      0.24,
+      0.55,
+      0.68
+     ],
+     "pt": [
+      0.54,
+      0.4
+     ],
+     "h": 0.43,
+     "style": "flat",
+     "palette": [
+      [
+       22,
+       8,
+       4
+      ],
+      [
+       255,
+       47,
+       208
+      ],
+      [
+       40,
+       226,
+       255
+      ],
+      [
+       245,
+       160,
+       26
+      ]
+     ],
+     "own": [
+      [
+       20,
+       8,
+       4
+      ],
+      [
+       40,
+       226,
+       255
+      ],
+      [
+       255,
+       47,
+       208
+      ]
+     ],
+     "keepThin": 0.007,
+     "hitStar": true
+    },
+    {
+     "t": 4.62,
+     "img": "assets/img/boxingcat/BX_V_25.webp",
+     "anchorPt": [
+      0.05,
+      0.585
+     ],
+     "box": [
+      0,
+      0.26,
+      0.59,
+      0.68
+     ],
+     "pt": [
+      0.58,
+      0.41
+     ],
+     "h": 0.43,
+     "style": "flat",
+     "palette": [
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       238,
+       140,
+       30
+      ]
+     ],
+     "own": [
+      [
+       20,
+       8,
+       4
+      ]
+     ],
+     "keepThin": 0.007,
+     "hitStar": true
+    },
+    {
+     "t": 4.82,
+     "img": "assets/img/boxingcat/BX_V_25.webp",
+     "anchorPt": [
+      0.05,
+      0.585
+     ],
+     "box": [
+      0,
+      0.32,
+      0.56,
+      0.68
+     ],
+     "pt": [
+      0.55,
+      0.46
+     ],
+     "h": 0.43,
+     "style": "flat",
+     "palette": [
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       238,
+       140,
+       30
+      ]
+     ],
+     "own": [
+      [
+       20,
+       8,
+       4
+      ]
+     ],
+     "keepThin": 0.007,
+     "hitStar": true
+    },
+    {
+     "t": 5.07,
+     "img": "assets/img/boxingcat/BX_V_25.webp",
+     "anchorPt": [
+      0.05,
+      0.585
+     ],
+     "box": [
+      0,
+      0.32,
+      0.59,
+      0.68
+     ],
+     "pt": [
+      0.58,
+      0.44
+     ],
+     "h": 0.43,
+     "style": "flat",
+     "palette": [
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       238,
+       140,
+       30
+      ]
+     ],
+     "own": [
+      [
+       20,
+       8,
+       4
+      ]
+     ],
+     "keepThin": 0.007,
+     "hitStar": true
+    },
+    {
+     "t": 5.4,
+     "img": "assets/img/boxingcat/BX_V_25.webp",
+     "anchorPt": [
+      0.05,
+      0.585
+     ],
+     "box": [
+      0,
+      0.31,
+      0.64,
+      0.68
+     ],
+     "pt": [
+      0.63,
+      0.42
+     ],
+     "h": 0.43,
+     "style": "flat",
+     "palette": [
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       18,
+       8,
+       4
+      ],
+      [
+       238,
+       140,
+       30
+      ]
+     ],
+     "own": [
+      [
+       20,
+       8,
+       4
+      ]
+     ],
+     "keepThin": 0.007,
+     "hitStar": true
+    }
+   ]
+  },
+  {
+   "name": "enemy",
+   "dynamic": true,
+   "preview": "assets/img/doge/DG_HAKI_IDLE.webp",
+   "eraseBox": true,
+   "keys": [
+    {
+     "t": 3.9,
+     "box": [
+      0.55,
+      0.06,
+      0.92,
+      0.94
+     ],
+     "c": [
+      0.76,
+      0.47
+     ],
+     "s": 0.44,
+     "style": "photo",
+     "dark": 0.32,
+     "outline": false
+    },
+    {
+     "t": 4.24,
+     "box": [
+      0.55,
+      0.06,
+      0.92,
+      0.94
+     ],
+     "c": [
+      0.76,
+      0.47
+     ],
+     "s": 0.44,
+     "style": "photo",
+     "dark": 0.32,
+     "outline": false
+    },
+    {
+     "t": 4.3,
+     "off": true
+    },
+    {
+     "t": 4.38,
+     "box": [
+      0.5,
+      0.03,
+      0.92,
+      0.96
+     ],
+     "c": [
+      0.8,
+      0.46
+     ],
+     "s": 0.56,
+     "style": "flat",
+     "palette": [
+      [
+       20,
+       8,
+       4
+      ],
+      [
+       236,
+       128,
+       24
+      ],
+      [
+       248,
+       188,
+       90
+      ],
+      [
+       248,
+       238,
+       255
+      ]
+     ],
+     "fringe": true
+    },
+    {
+     "t": 5.38,
+     "box": [
+      0.48,
+      0.03,
+      0.9,
+      0.96
+     ],
+     "c": [
+      0.8,
+      0.46
+     ],
+     "s": 0.56,
+     "style": "flat",
+     "palette": [
+      [
+       20,
+       8,
+       4
+      ],
+      [
+       236,
+       128,
+       24
+      ],
+      [
+       248,
+       188,
+       90
+      ],
+      [
+       248,
+       238,
+       255
+      ]
+     ],
+     "fringe": true
+    }
+   ]
+  }
+ ]
+}

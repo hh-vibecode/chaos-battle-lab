@@ -40,6 +40,7 @@ function stop() {
 
 async function main() {
   if (has('--stop')) return stop();
+  require('./ram-guard.js')({ name: 'cdp', onLow: () => { try { stop(); } catch (e) {} } });   // 🛑 RAM trống dưới ngưỡng → tắt trình duyệt ngầm của mình + dừng (anh 30/11)
   fs.mkdirSync(OUT, { recursive: true });
   if (has('--launch')) {
     if (await portBusy()) throw new Error(`port ${PORT} already in use by another browser - pick another port`);
