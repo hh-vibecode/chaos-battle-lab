@@ -143,16 +143,26 @@
   "hgt": 1280,
   "dur": 7.1,
   "fps": 30,
-  "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-bxdeath-41ce3e025d.mp4",
-  "h": "41ce3e025d",
-  "bytes": 3118552,
-  "at": "2026-11-30 12:11 (giờ VN)",
+  "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-bxdeath-e62daafbab.mp4",
+  "h": "e62daafbab",
+  "bytes": 3116180,
+  "at": "2026-11-30 12:59 (giờ VN)",
   "prev": {
-   "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-bxdeath-3bdfeb052b.mp4",
-   "h": "3bdfeb052b",
-   "bytes": 3140521,
-   "at": "2026-11-30 11:17 (giờ VN)",
+   "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-bxdeath-41ce3e025d.mp4",
+   "h": "41ce3e025d",
+   "bytes": 3118552,
+   "at": "2026-11-30 12:11 (giờ VN)",
    "dur": 7.1
   }
+ },
+ "lab-tran-clap-bx": {
+  "w": 1080,
+  "hgt": 1920,
+  "dur": 27.03,
+  "fps": 30,
+  "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/lab-tran-clap-bx-7941e5ef12.mp4",
+  "h": "7941e5ef12",
+  "bytes": 19996594,
+  "at": "2026-11-30 12:56 (giờ VN)"
  }
 }

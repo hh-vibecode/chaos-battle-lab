@@ -26,6 +26,8 @@
     while (__tm.length && __tm[0].at <= __vt) { const t = __tm.shift(); if (t.rep) __tm.push({ ...t, at: t.at + t.rep }); try { t.fn(...t.a); } catch (e) {} }
     const q = [...__raf.values()]; __raf.clear(); for (const cb of q) { try { cb(performance.now()); } catch (e) { (S.errs || (S.errs = [])).push(String(e && e.message || e).slice(0, 160)); } }
     __vt += 1 / 60; } };
+  S.seed = n => { rs = (n >>> 0) || 1; };   // 🎬 lab-video: đặt seed y như S.run → quay đúng trận đã lọc
+  S.step = step;
   const yieldReal = ms => new Promise(r => RT.setTimeout(r, ms || 0));
   const idx = k => roster.findIndex(c => c.charKey === k);
   // 1 trận A vs B. o: {seed, max (giây ảo), fast, force: 'js chạy sau khi vào trận' }

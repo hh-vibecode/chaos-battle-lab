@@ -15,6 +15,10 @@ const LAB = {
       const d=(f.size+e.size)*2.4, sx=e.x>W/2?-1:1; f.x=Math.max(f.size,Math.min(W-f.size,e.x+sx*d)); f.y=Math.max(f.size,Math.min(H-f.size,e.y+12)); f.vx=f.vy=0; })()`,
     stop: `(()=>{ if(bxDeath && window.__s0==null) window.__s0=__vt; return window.__s0!=null && __vt>window.__s0+5.4; })()` },
 };
+// 🥊👏 (anh 30/11) trận thật Clapping Cat vs Boxing Cat thấy mốc 1000: seed 3 (lọc bằng sim.js) + can thiệp KHÉO (tools/x/lab/steer-bx-clap.js): gặp nhau 1 lần cho Boxing Cat lướt né,
+//    rồi giữ khoảng cách (đẩy nhẹ vị trí), né chông / bóng chông, tắt vỗ tay đổi chỗ tới khi tích đủ 1000 → kéo lại gần → DEATH PUNCH. Boxing Cat thắng còn 140 máu.
+LAB['lab-tran-clap-bx'] = { a: 'boxingcat', b: 'clappingcat', arena: 'xmas', seed: 3, max: 40, force: fs.readFileSync(path.join(__dirname, 'lab', 'steer-bx-clap.js'), 'utf8'),
+  stop: `(()=>{ if(bxDeath && window.__s0==null) window.__s0=__vt; return window.__s0!=null && __vt>window.__s0+6.5; })()` };
 const VALS = new Set(['--w', '--h', '--fps', '--port', '--cdp-port', '--kbps']);
 const IDS = args.filter((a, i) => !a.startsWith('--') && !VALS.has(args[i - 1]));
 if (!IDS.length || IDS.some(id => !LAB[id])) { console.error('cách dùng: lab-video.js <id…>   (có: ' + Object.keys(LAB).join(', ') + ')'); process.exit(2); }
@@ -77,7 +81,7 @@ const addScript = src => `new Promise((r,j)=>{ const s=document.createElement('s
       let ok = false; for (let k = 0; k < 600 && !ok; k++) { await sleep(1000); try { ok = await P.ev("typeof goToBattle==='function' && !document.getElementById('bootScreen')"); } catch (e) {} }
       if (!ok) throw new Error('game không nạp xong sau 10 phút');
       await P.ev(addScript('tools/x/sim-inject.js')); await P.ev(addScript('tools/x/lab-video-page.js'));
-      await P.ev(`(__lvRun(${JSON.stringify({ a: L.a, b: L.b, warm: L.warm, force: L.force, stop: L.stop, max: L.max, w: VW, h: VH, fps: FPS, vkbps: KBPS, up: '/__save/' + id })}), true)`);
+      await P.ev(`(__lvRun(${JSON.stringify({ a: L.a, b: L.b, seed: L.seed, warm: L.warm, force: L.force, stop: L.stop, max: L.max, w: VW, h: VH, fps: FPS, vkbps: KBPS, up: '/__save/' + id, cw: VW })}), true)`);
       let st = null, last = -1, lastT = Date.now();
       for (;;) { await sleep(2000); st = await P.ev('window.__lv && JSON.stringify(window.__lv)').then(s => s && JSON.parse(s)).catch(() => null);
         if (!st) continue; if (st.done) break;

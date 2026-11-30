@@ -28911,7 +28911,8 @@ function openCinema(){
 //   ① LAB_TEST = cảnh đang THỬ — anh duyệt xong thì XOÁ khỏi đây (chuyển sang kho hoặc bỏ)
 //   ② LAB_KHO  = KHO VFX CUTSCENE đã duyệt — tiêu bản dùng lâu dài cho cả phim lẫn game (KHO_VFX + docs/notes/kho-vfx.md)
 //   Quay: tools/x/lab-video.js <id> (Windows + Mac) → tự đẩy lên GitHub Releases + ghi video/films.json. Mục mới = 1 dòng ở đây + kịch bản trong lab-video.js.
-const LAB_TEST=[];
+const LAB_TEST=[
+  {id:'ck:lab-tran-clap-bx', ic:'🥊', name:'Clapping Cat vs Boxing Cat · 1000 charge', desc:'A full match (subtly steered: they meet once so Boxing Cat uses its dodge, then stay apart until the 1000 charge) ending in the DEATH PUNCH. Boxing Cat wins with 140 HP left. (9:16)', dur:27}];
 const LAB_KHO=[
   {id:'ck:lab-bxdeath', ic:'🥊', name:'Punch impact · Boxing Cat DEATH PUNCH', desc:'Template: anime impact scene (crosshair, black frame, posterized 4-tone frame with lightning). The puncher is drawn in, the target slot takes ANY opponent at runtime. Then shockwave, silence, the arena shatters. (9:16)', dur:7}];
 function openVfxLab(){ _cineGalleryClose(); _mediaGallery('🧪 VFX LAB', [

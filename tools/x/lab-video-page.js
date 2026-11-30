@@ -13,7 +13,8 @@
     const q = [...__raf.values()]; __raf.clear(); for (const cb of q) { try { cb(performance.now()); } catch (e) { (window.__lvErr || (window.__lvErr = [])).push(String(e && e.message || e).slice(0, 200)); } }
     __vt += 1 / 60; } };
   async function pickVideo(W, H, fps, bps) {
-    for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028']) for (const hw of ['prefer-software', 'no-preference', 'prefer-hardware']) {
+    // khung 3K cần H.264 mức 5.x
+    for (const codec of (W * H > 2228224 ? ['avc1.640034', 'avc1.640033', 'avc1.4d0034'] : ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'])) for (const hw of ['prefer-software', 'no-preference', 'prefer-hardware']) {
       const c = { codec, width: W, height: H, bitrate: bps, framerate: fps, latencyMode: 'quality', hardwareAcceleration: hw, avc: { format: 'avc' } };
       try { if ((await VideoEncoder.isConfigSupported(c)).supported) return c; } catch (e) {} }
     return null; }
@@ -57,12 +58,15 @@
       const idx = k => roster.findIndex(c => c.charKey === k); if (idx(o.a) < 0 || idx(o.b) < 0) throw new Error('không thấy meme ' + o.a + ' / ' + o.b);
       picks = [idx(o.a), idx(o.b)];
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active')); document.getElementById('selectScreen').classList.add('active');
+      if (o.cw && typeof ARENA_NORMAL !== 'undefined') ARENA_NORMAL.ss = (o.cw + 0.4) / (ARENA_NORMAL.w * (1 + 30 / 480));   // canvas game rộng ĐÚNG cw điểm ảnh (y như render-match) → 3K nét thật
+      if (o.seed) __sim.seed(o.seed);
       goToBattle();
-      for (let i = 0; i < 80; i++) { step(4); await sleep(20); }   // ảnh / tiếng của 2 meme tải về (giờ thật) trong lúc màn giới thiệu chạy
+      if (o.seed) { for (let i = 0; i < 40; i++) { step(6); await sleep(15); } __sim.seed(o.seed); }   // y hệt sim.js / S.run → cùng seed ra cùng trận
+      else for (let i = 0; i < 80; i++) { step(4); await sleep(20); }   // ảnh / tiếng của 2 meme tải về (giờ thật) trong lúc màn giới thiệu chạy
       startGame('instant');
-      for (let i = 0, N = Math.round((o.warm || 1) * 60); i < N; i++) { step(1); if (i % 20 === 0) await sleep(0); }
+      if (!o.seed) for (let i = 0, N = Math.round((o.warm || 1) * 60); i < N; i++) { step(1); if (i % 20 === 0) await sleep(0); }
       if (o.force) (0, eval)(o.force);
-      const fps = o.fps || 30, W = o.w || 720, H = o.h || 1280, spf = Math.round(60 / fps), t0 = __vt, maxN = Math.ceil((o.max || 15) * fps);
+      const fps = o.fps || 30, W = o.w || 720, H = o.h || 1280, t0 = __vt, maxN = Math.ceil((o.max || 15) * fps);
       const [acfg, amux] = await pickAudio((o.akbps || 128) * 1000); if (!acfg) throw new Error('không nén được tiếng');
       const vcfg = await pickVideo(W, H, fps, (o.vkbps || 3500) * 1000); if (!vcfg) throw new Error('không nén được H.264 ' + W + 'x' + H);
       // ② hình trước (tiếng cần biết độ dài) → giữ khung đã nén trong bộ nhớ, ghép vào muxer sau
@@ -78,7 +82,7 @@
         venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close(); st.i = i + 1;
         while (venc.encodeQueueSize > 6) await sleep(2);
         if (encErr) throw new Error(encErr);
-        step(spf); if (i % 3 === 2) await sleep(0);
+        step(Math.floor((i + 1) * 60 / fps) - Math.floor(i * 60 / fps)); if (i % 3 === 2) await sleep(0);   // 60 nhịp game / giây ảo → 50 hình: đếm nhịp chính xác (không chậm hình)
         if (o.stop) { let s = false; try { s = (0, eval)(o.stop); } catch (e) {} if (s) { i++; break; } }
       }
       await venc.flush(); venc.close(); if (encErr) throw new Error(encErr);
