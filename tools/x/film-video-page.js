@@ -7,8 +7,8 @@
 (function(){
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const load = src => new Promise((r, j) => { const s = document.createElement('script'); s.src = src; s.onload = r; s.onerror = () => j(new Error('không tải được ' + src)); document.body.appendChild(s); });
-  async function pickVideo(W, H, fps, bps) {
-    for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028']) for (const hw of ['prefer-hardware', 'prefer-software', 'no-preference']) {
+  async function pickVideo(W, H, fps, bps) {   // khung 3K (9:16 1620×2880) cần H.264 mức 5.x — giống lab-video-page.js
+    for (const codec of (W * H > 2228224 ? ['avc1.640034', 'avc1.640033', 'avc1.4d0034'] : ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'])) for (const hw of ['prefer-hardware', 'prefer-software', 'no-preference']) {
       const c = { codec, width: W, height: H, bitrate: bps, framerate: fps, latencyMode: 'quality', hardwareAcceleration: hw, avc: { format: 'avc' } };
       try { if ((await VideoEncoder.isConfigSupported(c)).supported) return c; } catch (e) {} }
     return null; }

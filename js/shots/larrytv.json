@@ -1,0 +1,8 @@
+[
+ { "t0": 0, "t1": 1.0, "co": "toàn", "goc": "ngang", "hanhDong": "khung cuối trận Boxing Cat vs Evil Larry nhoè nhiễu như TV mất sóng", "loai": "chuyển cảnh", "anh": ["tvA"], "sfx": ["ltv_static"], "ghiChu": "nhiễu đậm dần" },
+ { "t0": 1.0, "t1": 2.6, "co": "toàn", "goc": "qua vai", "hanhDong": "máy lùi ra: hoá ra là TV CRT ăng ten trong phòng tối, Evil Larry bóng đen ngồi sofa quay lưng xem", "loai": "giới thiệu", "anh": ["room", "tvA", "hoodCut"], "sfx": [], "ghiChu": "ánh TV hắt xanh; tiếng nhiễu shot 1 tắt dần sang đây" },
+ { "t0": 2.6, "t1": 3.8, "co": "trung", "goc": "ngang", "hanhDong": "cảnh ngược từ phía TV: mặt Evil Larry (ảnh gốc, mắt thường) ôm bỏng ngô, khựng rồi thở dài", "loai": "thở", "anh": ["sofa", "hoodCut", "pop", "paint"], "sfx": ["ltv_sigh"], "ghiChu": "vai nhô lên rồi chùng xuống, hơi thở mờ" },
+ { "t0": 3.8, "t1": 4.6, "co": "cận", "goc": "giun", "hanhDong": "cận điều khiển giơ về phía TV, bấm nút, đèn đỏ loé", "loai": "chuyển cảnh", "anh": ["remote"], "sfx": ["ltv_click"], "ghiChu": "nền mờ" },
+ { "t0": 4.6, "t1": 5.0, "co": "toàn", "goc": "qua vai", "hanhDong": "TV CRT chuyển kênh: hình co thành vạch sáng rồi bung ra kênh mới", "loai": "chuyển cảnh", "anh": ["room", "tvA", "tvB"], "sfx": ["ltv_beep"], "ghiChu": "" },
+ { "t0": 5.0, "t1": 7.6, "co": "trung", "goc": "qua vai", "hanhDong": "kênh mới: trận Evil Larry vs Chill Guy, máy đẩy chậm vào TV rồi tắt đen", "loai": "giới thiệu", "anh": ["room", "tvB", "hoodCut"], "sfx": [], "ghiChu": "hết" }
+]

@@ -2871,7 +2871,7 @@ const AUDIO_SAMPLES = {};
       sx_megalovania: 'assets/audio/sx_megalovania.mp3', sx_blaster: 'assets/audio/sx_blaster.mp3', sx_dust: 'assets/audio/sx_dust.mp3',   // 💀 Sans: Megalovania sax cover (anh tải 20/11, 0.1→60s) · myinstants "Undertale Gaster blaster" (0.12→2.1s, đỉnh 0.91s = lúc bắn) · myinstants "Undertale - Dust Swoosh"
       sn_dream: 'assets/audio/sn_dream.mp3', sn_heaven: 'assets/audio/sn_heaven.mp3', sn_laugh: 'assets/audio/sn_laugh.mp3', sn_fire: 'assets/audio/sn_fire.mp3', sn_sizzle: 'assets/audio/sn_sizzle.mp3', sn_splash: 'assets/audio/sn_splash.mp3', sn_pop: 'assets/audio/sn_pop.mp3',   // 😴💭 giấc mơ Snooze: đàn hạc vào mơ ("Dreamy Harp 1") · hợp xướng thiên đường ("Angel choirrr") · quỷ cười ("Evil Laugh - Deep") · lửa · dầu xèo · tõm vào vạc (myinstants)
       bx_bell: 'assets/audio/bx_bell.mp3',
-      bx_nostalgia: 'assets/audio/bx_nostalgia.mp3', bx_ysr: 'assets/audio/bx_ysr.mp3', bx_ysr_drop: 'assets/audio/bx_ysr_drop.mp3',   // 🥊🎵 You Say Run (My Hero Academia OST, All Might — myinstants) khi DEATH PUNCH sẵn sàng / đoạn dồn lúc cutscene (anh 30/11)   // 🥊🎵 nhạc lúc Boxing Cat đấm gió tích dame — liljan2k1 "nostalgia.mp3" (SoundCloud, anh chọn 15/11; CÓ bản quyền → video dễ dính Content ID)     // 🥊🔔 Boxing Cat hết 2 lần né: chuông võ đài 3 tiếng — myinstants "Boxing Bell" (cắt 0–1.8s)
+      bx_nostalgia: 'assets/audio/bx_nostalgia.mp3', bx_ysr: 'assets/audio/bx_ysr.mp3', bx_ysr_drop: 'assets/audio/bx_ysr_drop.mp3', ltv_static: 'assets/audio/ltv_static.mp3', ltv_sigh: 'assets/audio/ltv_sigh.mp3', ltv_click: 'assets/audio/ltv_click.mp3', ltv_beep: 'assets/audio/ltv_beep.mp3',   // 📺 phim larrytv (anh 30/11): nhiễu TV · thở dài · bấm điều khiển · TV CRT chuyển kênh (myinstants)   // 🥊🎵 You Say Run (My Hero Academia OST, All Might — myinstants) khi DEATH PUNCH sẵn sàng / đoạn dồn lúc cutscene (anh 30/11)   // 🥊🎵 nhạc lúc Boxing Cat đấm gió tích dame — liljan2k1 "nostalgia.mp3" (SoundCloud, anh chọn 15/11; CÓ bản quyền → video dễ dính Content ID)     // 🥊🔔 Boxing Cat hết 2 lần né: chuông võ đài 3 tiếng — myinstants "Boxing Bell" (cắt 0–1.8s)
       lc_link: 'assets/audio/lc_link.mp3',     // 🐱📟 Loooong Cat nối đuôi vào cổng góc — myinstants "8 bit sound" (cắt 0.09–0.5s)
       lc_chomp: 'assets/audio/lc_chomp.mp3',   // 🐱 Loooong Cat cắn — myinstants "9. Cartoon Chomp" (cắt 0–0.3s)
       vamp_bite1: 'assets/audio/vamp_bite1.mp3',
@@ -18846,7 +18846,7 @@ function _camPaintWorldUI(c, ctaOn){
   // chu kỳ _MI_ON/_CTA_ON trong loop()). Ở chế độ có camera, 2 khối HTML mechInfoWrap/bottomCtaMsg đều bị CSS
   // ẩn hẳn nên PHẢI vẽ thẳng vào canvas ở đây, không thì tới lượt CTA là trống trơn.
   if(ctaOn){
-    const _cta=_ctaWhich===1 ? ['🎬 Don\'t miss the Meme Lore','on our main YouTube channel'] : ['❤️ Like and Subscribe','to support your meme-bros'];   // 2 CTA luân phiên mỗi 5s (anh dặn 11/11)
+    const _cta=['❤️ Don\'t forget to like, comment','& share to support us'];   // (anh 30/11) CHỈ 1 câu CTA: "Don't forget to like, comment & share to support us" (bỏ 2 câu luân phiên cũ)
     let _cs=Math.round(W*0.040);
     for(;_cs>7;_cs--){ c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`; if(_cta.every(t=>c.measureText(t).width<=_maxW)) break; }
     let _y=H+W*0.105;
@@ -22620,14 +22620,14 @@ class Fighter {
       this.x+=this.vx; this.y+=this.vy; return;
     }
     if(this.type==='sniper'&&this.charging){ this.vx*=0.88; this.vy*=0.88; this.x+=this.vx; this.y+=this.vy; return; }
-    // --- Chống kẹt nảy theo quỹ đạo thẳng đứng: nảy tường trên/dưới >2 lần liên tiếp mà vẫn gần như thẳng đứng -> tác động nhẹ
-    if((this._vertBounceCount||0)>2){
+    // --- Chống kẹt nảy qua lại 1 đường: nảy tường trên/dưới (hoặc trái/phải — anh 30/11) >2 lần liên tiếp mà vẫn gần như thẳng đứng (ngang) -> lệch nhẹ ngẫu nhiên
+    if((this._vertBounceCount||0)>2 || (this._horzBounceCount||0)>2){
       const moveAng=Math.atan2(this.vy,this.vx);
       const kick=(Math.random()<0.5?1:-1)*(Math.PI/9+Math.random()*Math.PI/9); // lệch nhẹ ±20~40°
       const spd2=Math.sqrt(this.vx*this.vx+this.vy*this.vy)||this.topSpeed*0.5;
       const na=moveAng+kick;
       this.vx=Math.cos(na)*spd2; this.vy=Math.sin(na)*spd2;
-      this._vertBounceCount=0;
+      this._vertBounceCount=0; this._horzBounceCount=0;
     }
 
     // --- (anh 30/11 BỎ HẲN: "nhiều trận bọn nó di chuyển qua lại chỉ gặp nhau 2 lần là bình thường") cơ chế chống kẹt melee cũ: nảy tường 3 lần không chạm địch → bẻ hướng 65% về phía địch. Giờ meme nảy tường tự nhiên.
@@ -22905,7 +22905,7 @@ class Fighter {
     // 🗿 Gigachad khổng lồ (anh dặn 30/10): KHÔNG bó thân trong sân — tường trái/phải/trên chỉ chặn theo cỡ lúc vừa hoá khổng lồ (sW),
     //    thân to hơn thì tràn ra ngoài sân (máy quay lùi ra, xem _camUpdate); tường DƯỚI vẫn chặn đủ size → chân luôn đứng trên sân
     const s=this.size, sW=this.type==='gigachad' ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : s, sB=(this.type==='gigachad' && this._gcVis) ? Math.max(s,this._gcVis.y-this.y+this._gcVis.h/2) : s, D=0.85, _bx0=this.x, _by0=this.y;
-    const isVertical=Math.abs(this.vx)<Math.abs(this.vy)*0.6;
+    const isVertical=Math.abs(this.vx)<Math.abs(this.vy)*0.6, isHorizontal=Math.abs(this.vy)<Math.abs(this.vx)*0.6;   // (anh 30/11) gỡ kẹt nảy qua lại 1 đường: cả dọc lẫn NGANG
     const wasSlipping=this._slipTimer>0;
     const impactSpd=Math.sqrt(this.vx*this.vx+this.vy*this.vy);
     const _wc=(wx,wy,ang)=>{
@@ -22930,16 +22930,16 @@ class Fighter {
         playSample('spidercat_hit',0.28);
       }
     } };
-    if(this.x-sW<0){ this.x=sW; this.vx=Math.abs(this.vx)*D; this.vy*=D; this._vertBounceCount=0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,3);
+    if(this.x-sW<0){ this.x=sW; this.vx=Math.abs(this.vx)*D; this.vy*=D; this._vertBounceCount=0; this._horzBounceCount=isHorizontal?(this._horzBounceCount||0)+1:0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,3);
       if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(sW,this.y,0); _slipHitVfx(0,this.y,0); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
-    if(this.x+sW>W){ this.x=W-sW; this.vx=-Math.abs(this.vx)*D; this.vy*=D; this._vertBounceCount=0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,1);
+    if(this.x+sW>W){ this.x=W-sW; this.vx=-Math.abs(this.vx)*D; this.vy*=D; this._vertBounceCount=0; this._horzBounceCount=isHorizontal?(this._horzBounceCount||0)+1:0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,1);
       if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(W-sW,this.y,Math.PI); _slipHitVfx(W,this.y,Math.PI); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
-    if(this.y-sW<0){ this.y=sW; this.vy=Math.abs(this.vy)*D; this.vx*=D; this._vertBounceCount=isVertical?(this._vertBounceCount||0)+1:0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,0);
+    if(this.y-sW<0){ this.y=sW; this.vy=Math.abs(this.vy)*D; this.vx*=D; this._vertBounceCount=isVertical?(this._vertBounceCount||0)+1:0; this._horzBounceCount=0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,0);
       if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(this.x,sW,Math.PI/2); _slipHitVfx(this.x,0,Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
-    if(this.y+sB>H){ this.y=H-sB; this.vy=-Math.abs(this.vy)*D; this.vx*=D; this._vertBounceCount=isVertical?(this._vertBounceCount||0)+1:0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,2);
+    if(this.y+sB>H){ this.y=H-sB; this.vy=-Math.abs(this.vy)*D; this.vx*=D; this._vertBounceCount=isVertical?(this._vertBounceCount||0)+1:0; this._horzBounceCount=0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,2);
       if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(this.x,H-s,-Math.PI/2); _slipHitVfx(this.x,H,-Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
     if(wasSlipping && this._slipBanana && (this.x!==_bx0 || this.y!==_by0)){ this._slipBanana=false; this._slipTimer=0; this._slipDir=null; this._slipStacks=0; _pdSprawl(this,90,Math.sign(this.vx||1)); playSample('pd_fall',0.9); addShake(5,8); }   // 🍌 trượt đập tường → ngã ngửa sõng soài 1.5s như vỏ chuối Poor Dog
@@ -34650,7 +34650,7 @@ function loop(){
         const _mi=document.getElementById('mechInfoWrap'), _cta=document.getElementById('bottomCtaMsg');
         if(_mi) _mi.style.display='none'; if(_cta) _cta.style.display='flex';
         koWinner = fighters.find(f=>!f.dead) || null; // 🏆 chốt con thắng để zoom vào + bật hoạt ảnh nhảy ăn mừng trong draw()
-        if(koWinner && (duoCtx||ffa3Ctx)){ const _ce=document.getElementById(duoCtx?'duoCtaMsg':'ffa3CtaMsg'); if(_ce) _ce.innerHTML='<span class="bottom-cta-line">❤️ Like and Subscribe<br>to support your meme-bros</span>'; }   // 📢 có người thắng → mới hiện CTA
+        if(koWinner && (duoCtx||ffa3Ctx)){ const _ce=document.getElementById(duoCtx?'duoCtaMsg':'ffa3CtaMsg'); if(_ce) _ce.innerHTML='<span class="bottom-cta-line">❤️ Don\'t forget to like, comment<br>&amp; share to support us</span>'; }   // 📢 có người thắng → mới hiện CTA
         if(!koWinner && _cta) _cta.style.display='none';   // hoà (không ai thắng) → không CTA
       }
       // 🔊 KHÔNG cắt nhạc ở đây nữa: suốt đoạn zoom cuối trận âm thanh vẫn chạy bình thường như đang đánh,
@@ -36131,7 +36131,7 @@ function _ffa3PowerupTick(){
           el.innerHTML=`<span class="bottom-cta-line ffa3-warn-line">⚠️ BUFF IN ${secLeft}...</span>`;
           el.classList.remove('ffa3-cta-blink');
         } else if(state==='cta'){
-          el.innerHTML=`<span class="bottom-cta-line">❤️ Like and Subscribe<br>to support your meme-bros</span>`;
+          el.innerHTML=`<span class="bottom-cta-line">❤️ Don't forget to like, comment<br>&amp; share to support us</span>`;
           el.classList.add('ffa3-cta-blink');
         } else {
           el.innerHTML='';

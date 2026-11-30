@@ -20,9 +20,13 @@ const LAB = {
 LAB['lab-tran-clap-bx'] = { a: 'boxingcat', b: 'clappingcat', arena: 'xmas', seed: 3, max: 40, force: fs.readFileSync(path.join(__dirname, 'lab', 'steer-bx-clap.js'), 'utf8'),
   stop: `(()=>{ if(bxDeath && window.__s0==null) window.__s0=__vt; return window.__s0!=null && __vt>window.__s0+6.5; })()` };
 // 🥊😈 (anh 30/11) Boxing Cat vs Evil Larry thấy mốc 1000 — anh chọn Evil Larry (dễ tích nhất); đã BỎ cơ chế chống kẹt melee (bẻ hướng về địch sau 3 lần nảy) trong game.
-//    seed 5 (lọc bằng sim.js): gặp nhau 2 lần tự nhiên, sau đó tools/x/lab/steer-bx.js lệch góc nảy ≤20° + Boxing lướt né thêm 3 lần thay vì đấm sớm → DEATH PUNCH giây ~20.
-LAB['lab-tran-larry-bx'] = { a: 'boxingcat', b: 'evillarry', arena: 'xmas', seed: 5, max: 40, force: fs.readFileSync(path.join(__dirname, 'lab', 'steer-bx.js'), 'utf8'),
+//    (anh 30/11 chiều: bản seed 377 lái góc nảy "lộ can thiệp quá") → seed 283, KHÔNG CAN THIỆP GÌ: quét 384 seed tự nhiên (luật game có gỡ kẹt nảy NGANG mới),
+//    6 trận tự ra DEATH PUNCH, anh chọn trận NGẮN nhất: 1 cú đấm sớm 175, lướt 4 lần (2 / lượt tích), DEATH PUNCH giây ~21.6, Boxing còn đủ 1000 máu.
+//    (steer-bx.js = bản lái góc cũ, steer-bx-v.js = bản chỉ chỉnh độ mạnh cú nảy ±10% giữ đúng góc gương — để dành, KHÔNG dùng cho trận này)
+LAB['lab-tran-larry-bx'] = { a: 'boxingcat', b: 'evillarry', arena: 'xmas', seed: 283, max: 40,
   stop: `(()=>{ if(bxDeath && window.__s0==null) window.__s0=__vt; return window.__s0!=null && __vt>window.__s0+6.5; })()` };
+// 📺 (anh 30/11) nguồn cho phim larrytv: đầu trận Evil Larry vs Chill Guy (dùng 2.9–5.6s) (TV "kênh mới") — chỉ quay --no-upload rồi cắt khung vào assets/img/larrytv/LTV_TV_B_*.jpg
+LAB['_ltv-chillguy'] = { a: 'evillarry', b: 'chillguy', arena: 'xmas', seed: 7, max: 6.4, stop: 'false' };
 const VALS = new Set(['--w', '--h', '--fps', '--port', '--cdp-port', '--kbps']);
 const IDS = args.filter((a, i) => !a.startsWith('--') && !VALS.has(args[i - 1]));
 if (!IDS.length || IDS.some(id => !LAB[id])) { console.error('cách dùng: lab-video.js <id…>   (có: ' + Object.keys(LAB).join(', ') + ')'); process.exit(2); }
