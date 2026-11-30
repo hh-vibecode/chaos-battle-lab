@@ -116,7 +116,7 @@
 - 🎵 Tích đủ 1000 → `bx_ysr` (You Say Run, All Might — anh: "sound nhạc nền, không cần nói") · cutscene → `bx_ysr_drop` từ 15.92s để nhịp dồn (16.46s) rơi đúng khung tranh 4 tông. Nhạc OST có bản quyền → dễ dính Content ID.
 - 🧩 (30/11 chiều, anh: "đẹp, thay luôn đòn kết liễu cũ") Phần tâm ngắm → tranh 4 tông giờ là KHUNG GHÉP từ chính video mẫu (skill `ghep-canh`, `tools/x/ghep/bx-baocat.json`): cô gái → Boxing Cat vẽ sẵn, BAO CÁT → ô ĐỐI THỦ (game tô đối thủ thật: toon cam + viền mực + lệch màu, đoạn tối thì tối theo cảnh) + sao xanh ở điểm đấm. 36 ảnh `BX_DP_00..35` + `BX_DP.json`.
   Sau khung ghép: khung trắng → SÓNG ÂM toả nhanh + rung lắc, sân còn nguyên → KHỰNG → BÙM vỡ hết (anh 30/11). Mảng trống dưới đối thủ (chỗ chân đế bao cát cũ) còn hơi lộ — anh chấp nhận 70–80%.
-- ⏸️ (anh 30/11 chiều) Nhạc You Say Run cụt (bx_ysr_drop chỉ còn 2.6s sau nhịp dồn) · tiếng Plus Ultra tách giọng gắn vào đòn · gồng từ xa + VFX ≥800 kiểu All Might → `docs/notes/viec-do-bx-allmight.md` (giao Windows).
+- ✅ (30/11, Ver 810) All Might: giữ lực ≥800 khung 19 (BX_V_20) + mặt chìm bóng / mắt sáng / hơi nước / gió hút về nắm đấm / sàn bị ép · tiếng gồng + smash + đuôi nổ từ "Plus Ultra" đã tách giọng · mốc cảnh bám phách You Say Run (116.7 BPM, nhịp dồn 16.49s) · bx_boom nổ 2 lớp không chuẩn hoá · You Say Run phát tới hết bài khi DEATH PUNCH kết thúc trận → `docs/notes/viec-do-bx-allmight.md`.
 - ⏭️ Anh 30/11: SẮP TỚI mọi meme đều có KHUNG CUTSCENE trước chiêu quan trọng — Boxing Cat là bản thử. Mỗi meme VFX riêng (không chép khung tranh 4 tông này cho meme khác).
 
 ## 🐱 Loooong Cat làm lại (`loooongcat`, 13/11/2026) — khối `LC_*` / `_lc*` trong js/game.js (cạnh `_findClosestEnemy`)

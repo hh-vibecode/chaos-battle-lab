@@ -1,4 +1,4 @@
-# ⏸️ Việc giao WINDOWS — Boxing Cat chất "All Might" (anh dặn 30/11 chiều, phiên Mac ghi lại)
+# ✅ (Ver 810) Việc giao WINDOWS — Boxing Cat chất "All Might" (anh dặn 30/11 chiều, phiên Mac ghi lại)
 
 Anh xem bản Mac quay trận Boxing Cat vs Evil Larry seed 283 (`~/Desktop/Meme Battles/Lô 30-11/Boxing Cat vs Evil Larry.mp4`, 28.12s, khớp bản Windows), rồi dặn 3 việc. Anh bảo **cho máy Windows làm**.
 
@@ -29,3 +29,15 @@ Anh xem bản Mac quay trận Boxing Cat vs Evil Larry seed 283 (`~/Desktop/Meme
 ## Xong thì
 - Quay lại trận seed 283 (`tools/x/lab-video.js lab-tran-larry-bx`, xem `docs/notes/tran-bx-larry-283.md`), soát: tiếng gắn đúng đòn, nhạc phát tới khi tắt hẳn, VFX ≥800. Chụp khung VFX cho anh duyệt.
 - ⚠️ Đổi diễn biến (gồng từ xa) có thể làm seed 283 ra trận khác → lọc lại seed tự nhiên, báo anh.
+
+## ✅ ĐÃ LÀM (Windows 30/11, Ver 810)
+- Nhạc: `bx_ysr_drop.mp3` = bản YouTube iYZIUtDAFIw cắt 130.734s → 223.6s (92.9s, tới chỗ bài tự tắt; -0.9 dB cho bằng bản cũ, khớp bản cũ lệch 0.25ms).
+  Nhịp dồn đo lại theo biên độ mẫu: **16.49s** (BXD_DROP cũ 16.46 → nhạc bùng trễ ~30ms). Cú DEATH PUNCH kết thúc trận → `_bxFin`: nhạc phát tiếp qua hết trận (`_bxEndMus`, `stopAllBattleMusic(true)` giữ lại), ra menu / trận mới mới tắt.
+  ⚠️ Máy quay lab-video vẫn dừng ~6.5s sau cú đấm như cũ (bài còn ~70s) — anh tự cắt / fade khi edit.
+- Mốc cảnh theo LƯỚI PHÁCH (116.7 BPM, 514ms, phách 0 = toon 480): white 1508 · wave 1588 · still 2022 · boom 2537 · end 3565.
+- "Plus Ultra" J-Dub: Demucs htdemucs (venv `D:/tools/demucs-venv`, CPU, torch ở `D:/tools/torch-home`) tách 2 lượt — lượt 3 dò lại còn giọng ≤ -82 dB. Cắt 3 file:
+  `bx_pu_charge` (5–12.6s ầm dâng, phát 1 lần lúc vượt 800) · `bx_pu_smash` (cú va 12.81s, phách 2 thay se_super_hit) · `bx_pu_boom` (cú va 13.68s + đuôi, chồng lên BÙM).
+- Nổ: `bx_boom` = myinstants super-explosion + nuke-bomb (-5 dB) trộn, KHÔNG khai SND_LUFS (phát nguyên -8.6 LUFS ≈ ngang nhạc; ep3_explode cũ bị kéo về -14 × 0.75 nên chìm). Sóng âm phách trước chỉ còn se_shockwave (bỏ kn_boom_low).
+- Giữ lực ≥800 (`BX_HOLD`): khung 19 = BX_V_20 (anh chọn), đứng yên tới lúc đấm; bóng mặt + 2 mắt sáng (`_bxHoldPost`), hơi nước + gió hút + cầu khí nén ở nắm đấm (`_bxHoldFx`), sàn bị ép (`_bxHoldFloor`, lớp mặt sàn). Toạ độ đo lưới: mắt (0.609,0.388) (0.539,0.394), nắm tay (0.60,0.545).
+- 🎲 Trận có seed giữ y hệt: playSample rút Math.random (lệch cao độ) → bỏ tiếng nào thì gọi `_sndRngKeep(key)` thay. Kiểm bằng sim.js seed 283: DEATH PUNCH cùng tick 1294 cũ / mới, số ngẫu nhiên cuối trùng.
+- Chưa có: anh nghe lại các tiếng mới (em không nghe được, chọn theo số đo).

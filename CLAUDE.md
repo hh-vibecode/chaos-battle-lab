@@ -7,7 +7,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ✅ (anh báo 30/11 chiều: "t làm hết rồi") KHÔNG còn việc chờ anh: trận Boxing Cat vs Evil Larry seed 283 (cách quay Mac vẫn ở `docs/notes/tran-bx-larry-283.md`), Larry TV, fin1c7, Megalovania, tiếng Gigacat,
    cân Gigacat / LeSunshine, chuẩn bù nhìn, Battle Cat làm lại, Angry Cat — đều đã xử lý. Các file `docs/notes/viec-do-*.md` chỉ còn là LỊCH SỬ, đừng báo lại là "việc dở".
    Hỏi "còn nợ gì" → xem `git log` + tin nhắn mới của anh, không đọc lại các mục ⏸️ / "chờ anh" cũ trong note.
-⏸️ (anh 30/11 chiều) GIAO WINDOWS — Boxing Cat chất All Might: nhạc You Say Run phát tới khi tắt hẳn · tách giọng "Plus Ultra" J-Dub (giữ nhạc + SFX) gắn vào đòn · gồng từ xa + VFX ≥800 → `docs/notes/viec-do-bx-allmight.md`.
+✅ (30/11, Ver 810, Windows) Boxing Cat chất All Might ĐÃ LÀM: giữ lực ≥800 (khung 19) + VFX, Plus Ultra tách giọng, mốc DEATH PUNCH theo phách You Say Run, nổ mới, nhạc phát tới hết bài → `docs/notes/viec-do-bx-allmight.md` mục "ĐÃ LÀM".
 ⚠️ Anh chê 16/11 "làm nhanh xong toàn làm sai" → làm KỸ từng shot, soát từng shot rồi mới sang shot sau. Cách làm phim / VFX / edit nằm trong skill (`dung-phim`, `edit-video`, `viet-kich-ban`, `ve-anh-gpt`…).
 
 ⛔ (anh dặn 18/11) Khi còn ~20% usage: CHỦ ĐỘNG viết note việc dở (docs/notes/…) + đẩy lên main → DỪNG, hỏi anh có làm tiếp được không.
