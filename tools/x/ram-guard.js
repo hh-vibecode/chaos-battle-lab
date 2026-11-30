@@ -7,7 +7,10 @@
 const os = require('os'), { execFile } = require('child_process');
 module.exports = function ramGuard(o) {
   o = o || {}; const MIN = +(process.env.RAM_MIN_MB || o.minMB || 2500), VMIN = +(process.env.VMEM_MIN_MB || o.vminMB || 3000), name = o.name || 'công cụ';
-  const freeMB = () => Math.round(os.freemem() / 1048576);
+  // 🍎 Mac: os.freemem() chỉ đếm trang TRỐNG HẲN (macOS luôn để ~1–2 GB) → báo thiếu oan. Đo như Activity Monitor: free + inactive + speculative (vm_stat, lấy lại được ngay).
+  const macAvailMB = () => { try { const s = require('child_process').execFileSync('vm_stat', { encoding: 'utf8', timeout: 3000 }), ps = +(s.match(/page size of (\d+)/) || [0, 4096])[1];
+    const pg = k => +((s.match(new RegExp('Pages ' + k + ':\\s+(\\d+)')) || [0, 0])[1]); return Math.round((pg('free') + pg('inactive') + pg('speculative')) * ps / 1048576); } catch (e) { return null; } };
+  const freeMB = () => (process.platform === 'darwin' && macAvailMB()) || Math.round(os.freemem() / 1048576);
   let done = false;
   const stop = why => { if (done) return; done = true; console.log(`\n🛑 ${name}: DỪNG — ${why}. Đóng bớt app rồi chạy lại (anh 30/11: thà chậm còn hơn hỏng máy).`); try { o.onLow && o.onLow(); } catch (e) {} process.exit(3); };
   const vmem = cb => { if (process.platform !== 'win32') return cb(null);
