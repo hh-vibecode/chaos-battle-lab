@@ -5631,21 +5631,36 @@ function _bxPunchFx(f,hx,hy,a,dmg){ const tier=_bxTierB(dmg);
 const BXD_DMG=1000, BXD={blk:420, toon:480, white:1500, wave:1580, still:2080, boom:2420, thaw:3600, end:3600}, BXD_CAM_Z=2.3;
 const BXD_DROP=16.46;   // giây NHỊP DỒN trong bx_ysr_drop.mp3 (đo 30/11: lặng -17 dB → bùng -8 dB)
 const BXD_FIST=[0.06,0.585], BXD_LUNGE=140;   // nắm đấm trong BX_V_25 (tỉ lệ ảnh, đo alpha 30/11: mép trái x 0.03–0.08, y 0.50–0.67) · lao tới trong 0.14s
-const BXD_PLATE_N=36, BXD_PLATE_FPS=24; let BXD_PLATE=null, BXD_TRACK=null;   // 36 khung ghép 540×784 (24 hình/giây = 1.5s) · BX_DP.json = ô đối thủ từng khung
-function _bxdPlateLoad(){ if(BXD_PLATE) return; BXD_PLATE=Array.from({length:BXD_PLATE_N},(_,i)=>{ const im=new Image(); im._noMask=true; im.src='assets/img/boxingcat/BX_DP_'+String(i).padStart(2,'0')+'.webp'; return im; });
-  fetch('assets/img/boxingcat/BX_DP.json'+(window.GAME_VERSION?'?v='+GAME_VERSION.build:'')).then(r=>r.json()).then(j=>{ BXD_TRACK=j; }).catch(()=>{}); }   // chỉ tải khi có Boxing Cat trong trận
+// 📦 KHO VFX CUTSCENE (anh 30/11: "làm ra, anh duyệt thì lưu lại làm tiêu bản, tích thành 1 kho, dùng cho cả phim lẫn game") — docs/notes/kho-vfx.md
+//    mỗi tiêu bản = chuỗi khung ghép (skill ghep-canh; vai ĐÁNH vẽ sẵn) + <prefix>.json ô ĐỐI THỦ từng khung → _khoDraw vẽ cho ĐỐI THỦ BẤT KỲ (game tự tô theo bảng màu khung).
+//    Đổi vai đánh sang meme khác = chạy lại ghep-canh với ảnh meme đó (chép config, đổi img) → tiêu bản mới. Chỉ tải khi trận có meme dùng tiêu bản.
+const KHO_VFX={ 'bx-baocat':{ name:'Punch impact (punching bag → opponent)', dir:'assets/img/boxingcat/', prefix:'BX_DP', n:36, fps:24, cfg:'tools/x/ghep/bx-baocat.json' } };
+function _khoLoad(id){ const K=KHO_VFX[id]; if(!K) return null; if(!K.plates){ K.plates=Array.from({length:K.n},(_,i)=>{ const im=new Image(); im._noMask=true; im.src=K.dir+K.prefix+'_'+String(i).padStart(2,'0')+'.webp'; return im; });
+    fetch(K.dir+K.prefix+'.json'+(window.GAME_VERSION?'?v='+GAME_VERSION.build:'')).then(r=>r.json()).then(j=>{ K.track=j; }).catch(()=>{}); } return K; }
+function _bxdPlateLoad(){ _khoLoad('bx-baocat'); }
 let bxDeath=null;
 // 🏝️ sau DEATH PUNCH (1vs1 kết liễu): TOÀN BỘ sàn đấu (mặt sàn, móng đá, pha lê, rào, tiêu đề) biến mất — chỉ còn NỀN (canvas) + 1 MẢNH SÂN lơ lửng + Boxing Cat. Sân và nền là 2 vật thể riêng.
 let bxIsle=null;
 function _bxIsleDraw(){ const I=bxIsle, u=W/480, AT=_AT(); if(!_floorCache || _floorCache.th!==ARENA_THEME) _floorCache=_floorBuild(); const F=_floorCache;
-  const top=I.P.map(([a,b])=>[I.x+a,I.y+b]); let x0=1e9,x1=-1e9,yb=-1e9; for(const p of top){ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); yb=Math.max(yb,p[1]); }
-  ctx.save(); const tip=[I.x+(_bxH(I.sd)-0.5)*I.r*0.3, I.y+I.r*1.5];   // 🪨 khối đá nhọn bên dưới (low-poly, mặt trái sáng, phải tối)
-  const lo=top.filter(p=>p[1]>=I.y-I.r*0.05).sort((a,b)=>a[0]-b[0]);
-  for(let i=0;i<lo.length-1;i++){ const t=i/(lo.length-1), mid=[(lo[i][0]+lo[i+1][0])/2+(tip[0]-(lo[i][0]+lo[i+1][0])/2)*0.45, (lo[i][1]+lo[i+1][1])/2+(tip[1]-(lo[i][1]+lo[i+1][1])/2)*0.5+(_bxH(I.sd+i)-0.5)*u*6];
-    for(const [A,B,C,k] of [[lo[i],lo[i+1],mid,0],[mid,lo[i+1],tip,0.35]]){ const b=0.75-0.5*t-k; ctx.fillStyle=b>0.45?AT.rockL:AT.rockD; ctx.globalAlpha=1; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.lineTo(...C); ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(10,6,20,0.35)'; ctx.lineWidth=u*0.8; ctx.stroke(); } }
-  ctx.fillStyle=AT.ledge; ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]+u*3):ctx.moveTo(p[0],p[1]+u*3)); ctx.closePath(); ctx.fill();   // gờ dày của mảnh sân
-  ctx.save(); ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.clip(); ctx.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB); ctx.restore();   // mặt trên = đúng hoạ tiết sàn
-  ctx.strokeStyle='rgba(20,12,30,0.8)'; ctx.lineWidth=u*1.4; ctx.beginPath(); top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke(); ctx.restore(); }
+  // (anh 30/11 "hạn chế hình tam giác, xấu lắm") mặt trên viền CONG mượt (không còn đa giác 12 cạnh) · bên dưới là KHỐI ĐÁ TRÒN gồ ghề thon dần, có vân lớp, vết nứt, đá nhỏ treo — không mảnh tam giác
+  const top=I.P.map(([a,b])=>[I.x+a,I.y+b]), H_=k=>_bxH(I.sd+k);
+  const smooth=(pts,close)=>{ const n=pts.length; ctx.beginPath(); const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2]; let s=close?m(pts[n-1],pts[0]):pts[0]; ctx.moveTo(s[0],s[1]);
+    for(let i=close?0:1;i<(close?n:n-1);i++){ const p=pts[i], q=m(p,pts[(i+1)%n]); ctx.quadraticCurveTo(p[0],p[1],q[0],q[1]); } if(!close){ const l=pts[n-1]; ctx.lineTo(l[0],l[1]); } else ctx.closePath(); };
+  const rx=I.r*1.1, depth=I.r*1.35, R=[];   // khối đá: nửa dưới elip + gồ ghề, thon về đáy (đáy hơi lệch)
+  for(let i=0;i<=16;i++){ const a=i/16*Math.PI, k=Math.sin(a), bump=1+(H_(i+3)-0.5)*0.22; R.push([I.x+Math.cos(a)*rx*(1-0.25*k)*bump, I.y+u*2+Math.pow(k,0.8)*depth*bump*(0.85+0.15*Math.cos(a*2+H_(9)))]); }
+  ctx.save();
+  smooth(R,true); const gr=ctx.createLinearGradient(0,I.y,0,I.y+depth); gr.addColorStop(0,AT.rockL); gr.addColorStop(0.55,AT.rockD); gr.addColorStop(1,AT.rockD); ctx.fillStyle=gr; ctx.fill();
+  ctx.save(); smooth(R,true); ctx.clip();
+  const lg=ctx.createLinearGradient(I.x-rx,0,I.x+rx,0); lg.addColorStop(0,'rgba(255,255,255,0.16)'); lg.addColorStop(0.45,'rgba(255,255,255,0)'); lg.addColorStop(1,'rgba(0,0,0,0.28)'); ctx.fillStyle=lg; ctx.fillRect(I.x-rx*1.2,I.y,rx*2.4,depth*1.3);   // sáng trái, tối phải
+  ctx.strokeStyle='rgba(0,0,0,0.22)'; ctx.lineWidth=u*1.2; for(let b=1;b<=3;b++){ const yy=I.y+depth*(0.18+b*0.17); ctx.beginPath(); for(let i=0;i<=12;i++){ const x=I.x-rx+i/12*rx*2, y=yy+Math.sin(i*1.3+b+H_(b*7)*3)*u*2.2; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }   // vân lớp đá
+  ctx.strokeStyle='rgba(0,0,0,0.35)'; ctx.lineWidth=u*0.9; for(let c=0;c<3;c++){ let x=I.x+(H_(c*11)-0.5)*rx*1.2, y=I.y+depth*0.15; ctx.beginPath(); ctx.moveTo(x,y); for(let s=0;s<4;s++){ x+=(H_(c*11+s+1)-0.5)*u*7; y+=depth*0.13; ctx.lineTo(x,y); } ctx.stroke(); }   // vết nứt
+  ctx.restore();
+  ctx.strokeStyle='rgba(10,6,20,0.45)'; ctx.lineWidth=u*1.1; smooth(R,true); ctx.stroke();
+  for(let p=0;p<3;p++){ const px=I.x+(H_(p*5+40)-0.5)*rx*0.9, py=I.y+depth*(0.95+0.25*H_(p*5+41)), pr=u*(2.5+3*H_(p*5+42));   // đá nhỏ treo bên dưới
+    const pg=ctx.createRadialGradient(px-pr*0.3,py-pr*0.3,0,px,py,pr*1.2); pg.addColorStop(0,AT.rockL); pg.addColorStop(1,AT.rockD); ctx.fillStyle=pg; ctx.beginPath(); ctx.ellipse(px,py+p*u*3,pr*1.15,pr,H_(p)*2,0,6.283); ctx.fill(); }
+  ctx.fillStyle=AT.ledge; ctx.save(); ctx.translate(0,u*3); smooth(top,true); ctx.fill(); ctx.restore();   // gờ dày của mảnh sân
+  ctx.save(); smooth(top,true); ctx.clip(); ctx.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB); ctx.restore();   // mặt trên = đúng hoạ tiết sàn
+  ctx.strokeStyle='rgba(20,12,30,0.8)'; ctx.lineWidth=u*1.4; smooth(top,true); ctx.stroke(); ctx.restore(); }
 function _bxDeathStart(f,u,dmg,a,hx,hy){ _bxdPlateLoad();
   const others=fighters.filter(o=>!o.dead && o!==f && o!==u);
   bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},mir:u.x<f.x,eS:u._lastSprite?{...u._lastSprite}:null,   // eS: ảnh đối thủ lúc bị đấm → vẽ vào ô bao cát của khung ghép
@@ -5714,12 +5729,14 @@ function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.n
 }
 // ① khung ghép phủ kín màn (toạ độ màn hình) — Boxing Cat bên phải địch thì lật ngang
 //    + ĐỐI THỦ THẬT vào ô bao cát cũ (anh 30/11 "thay bao cát thành đối thủ"): BX_DP.json ghi từng khung {c tâm, s rộng, kiểu, bảng màu} → tô 1 lần / kiểu, vẽ đúng ô
-function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0; if(ms>=BXD.white || !BXD_PLATE) return;
-  const fi=Math.min(BXD_PLATE_N-1,Math.floor(ms/1000*BXD_PLATE_FPS)), im=BXD_PLATE[fi]; if(!im || !im.naturalWidth) return;
+function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0; if(ms<BXD.white) _khoDraw('bx-baocat',ms,D); }
+// 📦 vẽ 1 khung tiêu bản kho (toạ độ màn hình, phủ kín màn): D = {mir lật ngang, eS ảnh đối thủ, art bộ đệm tô} — dùng chung cho mọi meme / cutscene
+function _khoDraw(id,ms,D){
+  const K=_khoLoad(id); if(!K) return; const fi=Math.min(K.n-1,Math.floor(ms/1000*K.fps)), im=K.plates[fi]; if(!im || !im.naturalWidth) return;
   const vw=_viewW||W, vh=_viewH||H, k=Math.max(vw/im.naturalWidth,vh/im.naturalHeight), w=im.naturalWidth*k, h=im.naturalHeight*k, ox=(vw-w)/2, oy=(vh-h)/2;
   ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0); ctx.fillStyle='#000'; ctx.fillRect(0,0,vw,vh);
   if(D.mir){ ctx.translate(vw,0); ctx.scale(-1,1); } ctx.drawImage(im,ox,oy,w,h);
-  const T=BXD_TRACK, sl=T && T.frames[fi] && T.frames[fi].slots && T.frames[fi].slots.enemy;
+  const T=K.track, sl=T && T.frames[fi] && T.frames[fi].slots && T.frames[fi].slots.enemy;
   if(sl && sl.c){ const A=_bxdEnemyArt(D,sl); if(A){ const c0=T.crop[0], c1=T.crop[1], sx=ox+sl.c[0]*w, sy=oy+(sl.c[1]-c0)/(c1-c0)*h, sc=sl.s*w/A.bw*(fi%2?1.03:1);   // giật phình nhẹ theo khung như bao cát trúng đấm
       ctx.drawImage(A.c,sx-(A.bw/2+A.pad)*sc,sy-(A.bh/2+A.pad)*sc,A.c.width*sc,A.c.height*sc); } }
   const hit=T && T.frames[fi] && T.frames[fi].hit;   // 💥 điểm đấm (khung tranh 4 tông): gai đen toả về phía đối thủ + sao XANH lõi trắng — vốn nằm trên bao cát, bị xoá theo bao nên vẽ lại đè lên đối thủ
@@ -18324,22 +18341,69 @@ function _atSkyExtra(g,vw,vh){ const k=ARENA_THEME, H_=_skH;
     g.fillStyle='rgba(255,255,255,0.35)'; g.fillRect(0,hz,vw,1.5);
     for(let i=0;i<5;i++){ const cx=vw*H_(i+400), cy=vh*(0.05+0.25*H_(i+410)), r=vw*(0.06+0.06*H_(i+420)); g.fillStyle='rgba(255,255,255,0.85)'; for(let j=0;j<4;j++){ g.beginPath(); g.arc(cx+(j-1.5)*r*0.7,cy+(j%2?-r*0.25:0),r*(0.55+0.2*(j%2)),0,Math.PI*2); g.fill(); } }   // mây
   } else if(k==='xmas'){   // 🌌 cực quang xanh lá + đồi tuyết xa + cây thông bóng tối ở chân trời
-    for(let b=0;b<3;b++){ g.save(); g.globalCompositeOperation='lighter'; for(let i=0;i<40;i++){ const x=vw*i/40, y=vh*(0.12+0.06*b)+Math.sin(i*0.35+b*2)*vh*0.04, h=vh*(0.12+0.05*H_(i+b*50)); const gr=g.createLinearGradient(0,y,0,y+h); gr.addColorStop(0,'rgba(80,255,170,0)'); gr.addColorStop(0.5,`rgba(${b===1?'120,200,255':'80,255,170'},${0.07+0.05*H_(i+b*90)})`); gr.addColorStop(1,'rgba(80,255,170,0)'); g.fillStyle=gr; g.fillRect(x,y,vw/40+1,h); } g.restore(); }
-    for(let L=0;L<2;L++){ const base=vh*(0.78+L*0.1); g.fillStyle=L?'#c9d8e8':'#a9bdd3'; g.beginPath(); g.moveTo(0,vh); for(let i=0;i<=24;i++){ const x=vw*i/24; g.lineTo(x,base-Math.sin(i*0.7+L*2)*vh*0.04-H_(i+L*30)*vh*0.03); } g.lineTo(vw,vh); g.closePath(); g.fill(); }
-    for(let i=0;i<26;i++){ const x=vw*H_(i+600), y=vh*(0.8+0.06*H_(i+610)), h=vh*(0.04+0.05*H_(i+620)); g.fillStyle='#163049'; g.beginPath(); g.moveTo(x,y-h); g.lineTo(x+h*0.35,y); g.lineTo(x-h*0.35,y); g.closePath(); g.fill(); }
+    // (cực quang giờ vẽ ĐỘNG trong _atSkyAnim — _xmAurora, anh 30/11)
+    // 🎄 (anh 30/11 "vẽ lại mấy cái cây cho cẩn thận, hạn chế hình tam giác") thông 4 TẦNG tán rủ cong, mép dưới gợn, tuyết đọng từng tầng, có thân; 2 lớp đồi: xa (nhạt, nhỏ) · gần (đậm, to) mọc thành cụm
+    const tree=(x,y,h,col,snow)=>{ g.fillStyle='#24180f'; g.fillRect(x-h*0.035,y-h*0.09,h*0.07,h*0.11);
+      for(let i=0;i<4;i++){ const yT=y-h+i*h*0.2, yB=yT+h*(0.3+i*0.03), w=h*(0.13+i*0.075);
+        g.fillStyle=col; g.beginPath(); g.moveTo(x,yT); g.bezierCurveTo(x-w*0.2,yT+(yB-yT)*0.35,x-w*0.75,yB-(yB-yT)*0.2,x-w,yB);
+        for(let s=0;s<4;s++){ const xa=x-w+s*w/2, xb=xa+w/2; g.quadraticCurveTo((xa+xb)/2,yB+h*0.035,xb,yB); }
+        g.bezierCurveTo(x+w*0.75,yB-(yB-yT)*0.2,x+w*0.2,yT+(yB-yT)*0.35,x,yT); g.closePath(); g.fill();
+        const sy=yT+(yB-yT)*0.42, sw=w*0.55; g.fillStyle=snow; g.beginPath(); g.moveTo(x,yT); g.quadraticCurveTo(x-sw*0.35,yT+(sy-yT)*0.6,x-sw,sy);
+        for(let s=0;s<3;s++){ const xa=x-sw+s*sw*2/3, xb=xa+sw*2/3; g.quadraticCurveTo((xa+xb)/2,sy+h*(s%2?0.03:0.012),xb,sy); }
+        g.quadraticCurveTo(x+sw*0.35,yT+(sy-yT)*0.6,x,yT); g.closePath(); g.fill(); } };
+    for(let L=0;L<2;L++){ const base=vh*(0.78+L*0.1), P=[]; for(let i=0;i<=24;i++) P.push([vw*i/24, base-Math.sin(i*0.7+L*2)*vh*0.04-H_(i+L*30)*vh*0.03]);
+      g.fillStyle=L?'#c9d8e8':'#a9bdd3'; g.beginPath(); g.moveTo(0,vh); for(const p of P) g.lineTo(p[0],p[1]); g.lineTo(vw,vh); g.closePath(); g.fill();
+      const hy=x=>{ const f=Math.max(0,Math.min(23.999,x/vw*24)), i=Math.floor(f), t=f-i; return P[i][1]*(1-t)+P[i+1][1]*t; }, T=[];
+      const N=L?12:18; for(let i=0;i<N;i++){ const cl=Math.floor(H_(i+600+L*50)*5), x=vw*(cl/5+0.04+0.14*H_(i+610+L*50)), h=vh*(L?0.07+0.05*H_(i+620):0.035+0.03*H_(i+630)); T.push([x,hy(x)+h*0.06,h]); }
+      T.sort((a,b)=>a[1]-b[1]); for(const [x,y,h] of T) tree(x,y,h,L?'#14304a':'#2b4a6e',L?'#eef5fb':'rgba(214,228,242,0.95)'); }
   } else if(k==='grass'){   // 🌤️ trời ban ngày + đồi cỏ xa 2 lớp + mây trắng tròn
     for(let i=0;i<6;i++){ const cx=vw*H_(i+500), cy=vh*(0.06+0.3*H_(i+510)), r=vw*(0.05+0.05*H_(i+520)); g.fillStyle='rgba(255,255,255,0.92)'; for(let j=0;j<4;j++){ g.beginPath(); g.arc(cx+(j-1.5)*r*0.7,cy+(j%2?-r*0.3:0),r*(0.55+0.2*(j%2)),0,Math.PI*2); g.fill(); } }
     for(let L=0;L<2;L++){ const base=vh*(0.66+L*0.14); g.fillStyle=L?'#4f9a3c':'#78bd59'; g.beginPath(); g.moveTo(0,vh); for(let i=0;i<=20;i++){ const x=vw*i/20; g.lineTo(x,base-Math.sin(i*0.55+L*1.7)*vh*0.05); } g.lineTo(vw,vh); g.closePath(); g.fill(); }
-  } else if(k==='volcano'){   // 🌋 dãy núi lửa bóng đen + miệng núi phun sáng + quầng cam dưới chân trời
+  } else if(k==='volcano'){
+    // 🌋 (anh 30/11 "làm lại núi lửa, hạn chế hình tam giác") núi lửa sườn CONG lõm, miệng bằng có dung nham sáng, 3 dòng dung nham uốn chảy, cột khói ửng cam · dãy núi nền tròn mềm
     let gr=g.createLinearGradient(0,vh*0.5,0,vh); gr.addColorStop(0,'rgba(255,90,20,0)'); gr.addColorStop(1,'rgba(255,90,20,0.35)'); g.fillStyle=gr; g.fillRect(0,0,vw,vh);
-    for(let L=0;L<2;L++){ g.fillStyle=L?'#140808':'#260d0b'; g.beginPath(); g.moveTo(0,vh); const pk=[[0,0.78],[0.18,0.6],[0.3,0.72],[0.5,0.42+L*0.1],[0.56,0.43+L*0.1],[0.72,0.68],[0.88,0.58],[1,0.75]];
-      for(const [px,py] of pk) g.lineTo(vw*px,vh*(py+L*0.12)); g.lineTo(vw,vh); g.closePath(); g.fill(); }
-    const cx=vw*0.53, cy=vh*0.42; gr=g.createRadialGradient(cx,cy,0,cx,cy,vw*0.25); gr.addColorStop(0,'rgba(255,170,60,0.55)'); gr.addColorStop(1,'rgba(255,80,20,0)'); g.fillStyle=gr; g.fillRect(0,0,vw,vh);
+    const ridge=(base,amp,col,seed)=>{ const P=[]; for(let i=0;i<=8;i++) P.push([vw*i/8, base-amp*(0.35+0.65*H_(seed+i))]);
+      g.fillStyle=col; g.beginPath(); g.moveTo(0,vh); g.lineTo(P[0][0],P[0][1]); for(let i=0;i<P.length-1;i++) g.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2); g.lineTo(vw,P[8][1]); g.lineTo(vw,vh); g.closePath(); g.fill(); };
+    ridge(vh*0.68,vh*0.13,'#3a1714',700);
+    const cx=vw*0.55, top=vh*0.47, base=vh*0.86, hb=vw*0.85, cw=vw*0.085;   // núi THẤP + RỘNG (chân tràn ra 2 mép màn)
+    const cone=()=>{ g.beginPath(); g.moveTo(cx-hb,base); g.bezierCurveTo(cx-hb*0.45,base-(base-top)*0.12,cx-cw*1.8,top+(base-top)*0.4,cx-cw,top); g.quadraticCurveTo(cx,top+cw*0.22,cx+cw,top);
+      g.bezierCurveTo(cx+cw*1.8,top+(base-top)*0.4,cx+hb*0.45,base-(base-top)*0.12,cx+hb,base); g.closePath(); };
+    gr=g.createLinearGradient(0,top,0,base); gr.addColorStop(0,'#3d1b15'); gr.addColorStop(1,'#180908'); g.fillStyle=gr; cone(); g.fill();
+    g.save(); cone(); g.clip();
+    const lg=g.createLinearGradient(cx-hb,0,cx+hb,0); lg.addColorStop(0,'rgba(255,120,60,0.12)'); lg.addColorStop(0.5,'rgba(0,0,0,0)'); lg.addColorStop(1,'rgba(0,0,0,0.32)'); g.fillStyle=lg; g.fillRect(cx-hb,top,hb*2,base-top);
+    g.strokeStyle='rgba(0,0,0,0.22)'; g.lineWidth=vw*0.003; for(let i=0;i<7;i++){ const t=(i+0.5)/7, sx=cx-cw+t*cw*2; g.beginPath(); g.moveTo(sx,top+vh*0.01); g.quadraticCurveTo(sx+(t-0.5)*hb*0.5,top+(base-top)*0.5,cx+(t-0.5)*hb*1.7,base); g.stroke(); }   // rãnh sườn núi
+    g.lineCap='round'; g.lineJoin='round';
+    for(let s=0;s<3;s++){ const st=cx+(s-1)*cw*0.55, ex=cx+(s-1)*hb*0.42+(H_(s+800)-0.5)*vw*0.06, len=0.55+0.3*H_(s+830), N=26, pts=[];   // 3 dòng dung nham UỐN LƯỢN, to ở miệng → nhỏ dần, chảy tới lưng chừng sườn
+      for(let i=0;i<=N;i++){ const t=i/N*len, y=top+vh*0.006+(base-top)*t, sp=Math.pow(t/0.85,1.3); pts.push([st+(ex-st)*sp+Math.sin(t*14+s*2.1)*vw*0.018*t+Math.sin(t*31+s)*vw*0.005, y]); }
+      for(const [col,wk] of [['rgba(255,90,20,0.30)',2.6],['#ff7a1e',1],['#ffd27a',0.35]]) for(let i=0;i<N;i++){ const w=vw*0.012*(1-i/N*0.8)*wk; g.strokeStyle=col; g.lineWidth=w; g.beginPath(); g.moveTo(pts[i][0],pts[i][1]); g.lineTo(pts[i+1][0],pts[i+1][1]); g.stroke(); } }
+    g.restore();
+    gr=g.createRadialGradient(cx,top+cw*0.1,0,cx,top+cw*0.1,cw*1.3); gr.addColorStop(0,'#fff0b0'); gr.addColorStop(0.35,'#ff9a2a'); gr.addColorStop(1,'rgba(255,80,20,0)'); g.fillStyle=gr; g.beginPath(); g.ellipse(cx,top+cw*0.1,cw*1.3,cw*0.5,0,0,6.283); g.fill();   // miệng núi
+    for(let i=0;i<18;i++){ const t=i/17, px=cx+t*vw*0.22+Math.sin(i*1.7)*vw*0.035, py=top-vh*0.02-t*vh*0.36, r=vw*(0.06+0.09*t);   // cột khói đặc tròn mềm, ửng cam ở chân, nhạt dần lên cao
+      const sg=g.createRadialGradient(px,py+r*0.2,0,px,py,r); sg.addColorStop(0,`rgba(${Math.round(150-80*t)},${Math.round(75-35*t)},${Math.round(50-20*t)},${(0.8-0.45*t).toFixed(3)})`); sg.addColorStop(0.6,`rgba(${Math.round(80-30*t)},${Math.round(45-15*t)},40,${(0.5-0.3*t).toFixed(3)})`); sg.addColorStop(1,'rgba(40,20,18,0)'); g.fillStyle=sg; g.beginPath(); g.arc(px,py,r,0,6.283); g.fill(); }
+    gr=g.createRadialGradient(cx,top,0,cx,top,vw*0.25); gr.addColorStop(0,'rgba(255,170,60,0.45)'); gr.addColorStop(1,'rgba(255,80,20,0)'); g.fillStyle=gr; g.fillRect(0,0,vw,vh);
+    ridge(vh*0.88,vh*0.07,'#140808',760);
   }
 }
 // chuyển động riêng từng sân (mỗi khung) — toạ độ MÀN HÌNH, vẽ sau nền trời
+// 🌌 CỰC QUANG ĐỘNG (anh 30/11: "làm đẹp, dài hơn, chuyển động như bắc cực quang thật"): 2 màn sáng vắt ngang cả trời — chân màn xanh lá sáng, ngọn nhạt dần sang tím,
+//    tia dọc lấp lánh chạy ngang, nếp màn lượn sóng trôi chậm, độ sáng dồn từng đợt dọc màn. Nhẹ máy: 1 tấm 'màn tia' dựng 1 lần, mỗi khung chỉ dán ~64 lát mỏng (không blur / filter).
+let _xmAurTex=null;
+function _xmAuroraTex(){ if(_xmAurTex) return _xmAurTex; const w=128, h=256, c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'rgba(150,80,255,0)'); gr.addColorStop(0.25,'rgba(160,90,255,0.22)'); gr.addColorStop(0.55,'rgba(90,240,190,0.5)'); gr.addColorStop(0.86,'rgba(140,255,190,0.95)'); gr.addColorStop(0.93,'rgba(200,255,220,0.7)'); gr.addColorStop(1,'rgba(120,255,180,0)');
+  g.fillStyle=gr; g.fillRect(0,0,w,h); g.globalCompositeOperation='destination-out';
+  const A=[]; for(let x=0;x<w;x++) A.push(0.04+0.42*Math.pow(_skH(x*3.7+900),2)); for(let x=0;x<w;x++){ const a=(A[(x+w-1)%w]+A[x]*2+A[(x+1)%w])/4; g.fillStyle=`rgba(0,0,0,${a.toFixed(3)})`; g.fillRect(x,0,1,h*(0.6+0.35*_skH(x+950))); }   // TIA dọc: mỗi cột sáng tối khác nhau, ngọn cột đứt ở độ cao khác nhau
+  return _xmAurTex=c; }
+function _xmAurora(vw,vh){ const tex=_xmAuroraTex(), t=tick/60, N=140, sw=vw*1.3/N;
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  for(const [base,amp,hgt,al,sp,ph] of [[0.24,0.05,0.26,0.55,0.18,0],[0.33,0.04,0.2,0.85,0.26,2.1]]){   // màn xa (mờ) · màn gần (sáng)
+    for(let i=0;i<N;i++){ const x=-vw*0.15+i*sw, u=i/N;
+      const y=vh*(base+amp*Math.sin(u*5.2+t*sp+ph)+amp*0.5*Math.sin(u*13-t*sp*1.7+ph));   // nếp màn lượn sóng trôi
+      const hh=vh*hgt*(0.75+0.25*Math.sin(u*7+t*0.5+ph)), pulse=0.45+0.55*Math.pow(0.5+0.5*Math.sin(u*9-t*1.3+ph+Math.sin(u*3+t*0.4)),2);   // đợt sáng dồn dọc màn
+      const edge=Math.min(1,u*6,(1-u)*6); ctx.globalAlpha=Math.max(0,al*pulse*edge);
+      ctx.drawImage(tex,((i*2.3+t*14)%(tex.width-3)+(tex.width-3))%(tex.width-3),0,3,tex.height,x,y-hh,sw+1.5,hh*1.12); } }   // tia chạy ngang
+  ctx.restore(); }
 function _atSkyAnim(vw,vh){ const k=ARENA_THEME, t=tick;
-  if(k==='xmas'){ ctx.save(); ctx.fillStyle='rgba(255,255,255,0.85)';   // ❄️ tuyết rơi lắc lư (băm theo chỉ số, chạy theo tick)
+  if(k==='xmas'){ _xmAurora(vw,vh); ctx.save(); ctx.fillStyle='rgba(255,255,255,0.85)';   // ❄️ tuyết rơi lắc lư (băm theo chỉ số, chạy theo tick)
     for(let i=0;i<120;i++){ const sp=0.25+0.5*_skH(i+7000), x=((vw*_skH(i+7100)+Math.sin(t*0.02+i)*14)%vw+vw)%vw, y=((_skH(i+7200)*vh+t*sp)%(vh+10))-5, r=0.8+1.6*_skH(i+7300); ctx.globalAlpha=0.5+0.5*_skH(i+7400); ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
     ctx.restore(); }
   else if(k==='volcano'){ ctx.save(); ctx.globalCompositeOperation='lighter';   // 🔥 tàn lửa bay lên + tro xám rơi
@@ -28839,11 +28903,16 @@ function openCinema(){
       {id:'ck:fin1tr', ic:'📱', name:'Trailer 9:16', desc:'Vertical teaser: Friend rises over the city, Banana Cat screams, the Meowkatsuki step into the light.', dur:18}];
   _mediaGallery('👁️ FINAL · PART 1', items, openCinema);
 }
-// 🧪 VFX LAB (anh 30/11 mở lại): mục để anh em XEM THỬ hiệu ứng / cutscene mới — mỗi mục 1 VIDEO quay sẵn (như rạp phim, không vẽ trực tiếp, không vào trận).
-//   Quay: tools/x/lab-video.js <id> (Windows + Mac) → tự đẩy lên GitHub Releases + ghi video/films.json. Thêm mục mới = thêm 1 dòng vào LAB_ITEMS + kịch bản trong lab-video.js.
-const LAB_ITEMS=[
-  {id:'ck:lab-bxdeath', ic:'🥊', name:'Boxing Cat · DEATH PUNCH', desc:'Charged to 1000: You Say Run kicks in, then a composited anime impact scene: Boxing Cat punches the real opponent through a crosshair, a black frame and a posterized 4-tone frame with lightning; a shockwave and screen shake, a beat of silence, then the whole arena shatters and only Boxing Cat is left. (9:16)', dur:7}];
-function openVfxLab(){ _cineGalleryClose(); _mediaGallery('🧪 VFX LAB', LAB_ITEMS, openVfxLab); }
+// 🧪 VFX LAB (anh 30/11): mỗi mục 1 VIDEO quay sẵn (như rạp phim, không vẽ trực tiếp, không vào trận). 2 PHẦN (anh 30/11):
+//   ① LAB_TEST = cảnh đang THỬ — anh duyệt xong thì XOÁ khỏi đây (chuyển sang kho hoặc bỏ)
+//   ② LAB_KHO  = KHO VFX CUTSCENE đã duyệt — tiêu bản dùng lâu dài cho cả phim lẫn game (KHO_VFX + docs/notes/kho-vfx.md)
+//   Quay: tools/x/lab-video.js <id> (Windows + Mac) → tự đẩy lên GitHub Releases + ghi video/films.json. Mục mới = 1 dòng ở đây + kịch bản trong lab-video.js.
+const LAB_TEST=[];
+const LAB_KHO=[
+  {id:'ck:lab-bxdeath', ic:'🥊', name:'Punch impact · Boxing Cat DEATH PUNCH', desc:'Template: anime impact scene (crosshair, black frame, posterized 4-tone frame with lightning). The puncher is drawn in, the target slot takes ANY opponent at runtime. Then shockwave, silence, the arena shatters. (9:16)', dur:7}];
+function openVfxLab(){ _cineGalleryClose(); _mediaGallery('🧪 VFX LAB', [
+  {header:'🧪 Test scenes', note:'New effects waiting for review. Approved ones move to the library.'}, ...(LAB_TEST.length?LAB_TEST:[{empty:'Nothing waiting for review right now.'}]),
+  {header:'📦 VFX cutscene library', note:'Approved templates, reused in the game and in films with any meme.'}, ...LAB_KHO], openVfxLab); }
 // lưới thẻ video dùng chung (Meme Cinema + VFX Lab) — bấm thẻ = phát video xuất sẵn, xem xong / đóng → về lại đúng danh sách đó
 function _mediaGallery(title, items, reopen){
   const ov=document.createElement('div'); ov.id='cinemaGallery';
@@ -28855,7 +28924,10 @@ function _mediaGallery(title, items, reopen){
   ov.querySelector('div[style*="font-size:28px"]').textContent=title;
   document.body.appendChild(ov);
   const grid=ov.querySelector('#cinemaGrid');
-  for(const it of items){ const c=document.createElement('button');
+  for(const it of items){
+    if(it.header){ const h=document.createElement('div'); h.style.cssText='grid-column:1/-1;margin-top:10px;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:6px'; h.innerHTML='<div style="font-size:20px;font-weight:800"></div><div style="font-size:13px;opacity:.65;margin-top:2px"></div>'; h.children[0].textContent=it.header; h.children[1].textContent=it.note||''; grid.appendChild(h); continue; }   // tiêu đề 1 phần (VFX Lab có 2 phần)
+    if(it.empty){ const e=document.createElement('div'); e.style.cssText='grid-column:1/-1;font-size:13px;opacity:.55;padding:6px 2px'; e.textContent=it.empty; grid.appendChild(e); continue; }
+    const c=document.createElement('button');
     c.style.cssText='text-align:left;background:linear-gradient(160deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03));border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:16px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:transform .12s,border-color .12s';
     c.onmouseenter=()=>{ c.style.transform='translateY(-3px)'; c.style.borderColor='#ffcc80'; }; c.onmouseleave=()=>{ c.style.transform=''; c.style.borderColor='rgba(255,255,255,0.18)'; };
     c.innerHTML=`<div style="font-size:38px">${it.ic}</div><div style="font-size:18px;font-weight:800">${it.name}</div><div style="font-size:13px;opacity:.75;line-height:1.35;flex:1">${it.desc}</div><div style="font-size:12px;opacity:.6">▶ ${it.dur}s</div>`;
