@@ -120,6 +120,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   Kế hoạch trận ghi cột "ĐIỂM NHẤN" (giây nào, chuyện gì); lọc seed CÓ điểm nhấn đó; quay xong XEM khung quanh điểm nhấn + soát LỖI (vật kẹt, VFX sai, meme lơ lửng…) rồi mới đưa anh.
 - Trận giả lập phải TỰ NHIÊN, không can thiệp diễn biến (chỉ lọc seed). Ưu tiên thắng sát, 1vs1 ≤30s, trận đông ≤35s (`--want 3 --pdur 20-30`). Tên video: CHỈ "A vs B" (2vs2 "A & B vs C & D"), KHÔNG thêm " - Meme Battle" (anh 25/11).
 - Skill `xuat-video` / `xem-video` / `video-sang-sprite` chỉ chạy trên Mac.
+- 🪟 (30/11) WINDOWS cũng quay được TRẬN 3K 50fps (~40s / trận, nén ngay trong trình duyệt, không ffmpeg): `tools/x/lab-video.js <id> --w 1620 --h 2880 --fps 50 --kbps 24000 --no-upload` — kịch bản trong `LAB` (2 meme, sân, `seed` lọc bằng sim.js, `force` = kịch bản can thiệp nếu anh cho phép, `stop`). Mẫu: `lab-tran-clap-bx` + `tools/x/lab/steer-bx-clap.js`. Chất lượng nén có thể kém CRF17 của Mac chút → anh chê thì tăng --kbps.
 
 ## 🏆 Leaderboard "Memes in the Multiverse" (anh chốt 18/11)
 - ⛔ (anh 20/11) Quay xong KHÔNG ghi vào leaderboard — `render-match` / `render-duo` chỉ ghi LỊCH SỬ `tools/leaderboard/history.json`. `make.js` thấy Short đã lên kênh mới đưa lần quay mới nhất cùng tên vào `results.json` (khoá theo mã video). Trận quay ngoài 2 công cụ đó → `record.js` `record()` (cũng chỉ vào lịch sử).
