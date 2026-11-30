@@ -114,22 +114,48 @@ function placeMeme(F,img,bx,flip,A,a){ const W=F.width, H=F.height; let dw, dh, 
   const imgs={}; for(const a of cfg.actors) for(const s of [a.img,a.preview,...a.keys.map(k=>k.img)]) if(s && !imgs[s]) imgs[s]=await loadImg(s);   // khoá được đổi ảnh riêng (vd khung thủ thế → khung tung đấm)
   // 🛑 RAM (anh 30/11): KHÔNG giữ cả loạt khung lớn — mỗi khung xong là vẽ ảnh nhỏ vào bảng xem trước + xuất NGAY bản webp nhỏ cho game, rồi bỏ bản lớn
   const slots=[], exp=[], crop=cfg.crop||[0,1], expW=cfg.expW||540, cols=cfg.cols||6, W2=cfg.sheetW||220; let sheet=null, sg=null, H2=0;
+  // 🎞️ CHỐNG RUNG (anh 30/11: "meme hành động nguyên si trong 1 chuỗi, chỉ effect thay đổi"): cfg.stab=[{a,b,ref,box,range}] — mỗi đoạn đo xê dịch NỀN từng khung so với khung ref
+  //    (dò khớp vùng box trên ảnh xám 1/4), rồi dời ngược + phóng nhẹ Z cho cả đoạn đứng yên; meme đặt CỐ ĐỊNH (toạ độ khoá = toạ độ trên khung ref).
+  const OFF=ts.map(()=>[0,0]), SEG=ts.map(()=>null);
+  for(const S of (cfg.stab||[])){ const idx=ts.map((t,i)=>i).filter(i=>ts[i]>=S.a-1e-6 && ts[i]<=S.b+1e-6); if(!idx.length) continue; const ri=idx.reduce((p,i)=>Math.abs(ts[i]-S.ref)<Math.abs(ts[p]-S.ref)?i:p, idx[0]), th={};
+    for(const i of idx){ const fr=await grab(ts[i]), w=Math.round(fr.width/4), h=Math.round(fr.height/4), c=document.createElement('canvas'); c.width=w; c.height=h; const gg=c.getContext('2d',{willReadFrequently:true}); gg.drawImage(fr,0,0,w,h);
+      const dd=gg.getImageData(0,0,w,h).data, L=new Float32Array(w*h); for(let k=0;k<w*h;k++) L[k]=0.3*dd[k*4]+0.59*dd[k*4+1]+0.11*dd[k*4+2]; th[i]={L,w,h}; fr.width=fr.height=0; c.width=c.height=0; }
+    const R=th[ri], bx0=Math.round(S.box[0]*R.w), by0=Math.round(S.box[1]*R.h), bx1=Math.round(S.box[2]*R.w), by1=Math.round(S.box[3]*R.h), rg=S.range||14; let mx=0;
+    for(const i of idx){ const Q=th[i]; let best=[0,0], bs=1e18;
+      for(let dy=-rg;dy<=rg;dy++) for(let dx=-rg;dx<=rg;dx++){ let s=0, n=0; for(let y=by0;y<by1;y+=2) for(let x=bx0;x<bx1;x+=2){ const xx=x+dx, yy=y+dy; if(xx<0||yy<0||xx>=Q.w||yy>=Q.h) continue; s+=Math.abs(Q.L[yy*Q.w+xx]-R.L[y*R.w+x]); n++; } if(n){ s/=n; if(s<bs){ bs=s; best=[dx,dy]; } } }
+      OFF[i]=[best[0]/Q.w, best[1]/Q.h]; mx=Math.max(mx,Math.abs(OFF[i][0]),Math.abs(OFF[i][1])); }
+    const Z=S.zoom||(1+2*mx+0.01); for(const i of idx) SEG[i]={Z}; }
+  window.__off=OFF.map(o=>o.map(v=>+v.toFixed(4)));
+  // 🧱 VÁ TĨNH (anh 30/11 liền mạch): khoá có fillRef:<giây> → vùng xoá của nhân vật đó lấy đúng mảng đã vá của khung <giây> (vá mượt 1 lần) dán cho MỌI khung trong đoạn
+  //    → nền sau ô đối thủ đứng yên, không nhấp nháy, không thành tấm phẳng mép thẳng
+  const FILL={};
+  for(const a0 of cfg.actors) for(const K0 of a0.keys){ const fr0=K0.fillRef; if(fr0==null || FILL[a0.name+'@'+fr0]) continue;
+    const fr=await grab(fr0), W=fr.width, H=fr.height, gg=fr.getContext('2d',{willReadFrequently:true}), id=gg.getImageData(0,0,W,H), d=id.data, K=keyAt(a0.keys,fr0)||K0, a={...a0,...K};   // vá như thường (khung tô phẳng → ép về các mảng màu nền chính, cùng kiểu cảnh)
+    const b=K.box, bx=[b[0]*W,b[1]*H,b[2]*W,b[3]*H], A=analyse(d,W,H,bx.map(Math.round),a); eraseActor(d,W,H,bx,A,a);
+    FILL[a0.name+'@'+fr0]={d:new Uint8ClampedArray(d),W,H}; fr.width=fr.height=0; }
+  const stabC=(C,o,Z)=>{ const W=C.width, H=C.height, c=document.createElement('canvas'); c.width=W; c.height=H; const gg=c.getContext('2d'); gg.translate(W/2,H/2); gg.scale(Z,Z); gg.translate(-W/2-o[0]*W,-H/2-o[1]*H); gg.drawImage(C,0,0); return c; };
+  const mapP=(p,Z)=>p && [0.5+(p[0]-0.5)*Z, 0.5+(p[1]-0.5)*Z];   // toạ độ khung ref → toạ độ khung đã chống rung (phóng Z quanh tâm)
   for(let fi=0;fi<ts.length;fi++){ const t=ts[fi], F=await grab(t), W=F.width, H=F.height, g=F.getContext('2d',{willReadFrequently:true}); const id=g.getImageData(0,0,W,H), d=id.data, todo=[], rec={t:+(t-cfg.a).toFixed(4),slots:{}};
-    for(const a0 of cfg.actors){ const K=keyAt(a0.keys,t); if(!K || !K.box) continue; const a={...a0,...K}, b=K.box, bx=[b[0]*W,b[1]*H,b[2]*W,b[3]*H], A=analyse(d,W,H,bx.map(Math.round),a);
-      if(a.erase!==false) eraseActor(d,W,H,bx,A,a); todo.push([a,bx,A]);
+    const o=OFF[fi], Z=SEG[fi]?SEG[fi].Z:1;
+    for(const a0 of cfg.actors){ const K=keyAt(a0.keys,t); if(!K || !K.box) continue; const a={...a0,...K}, b=[K.box[0]+o[0],K.box[1]+o[1],K.box[2]+o[0],K.box[3]+o[1]], bx=[b[0]*W,b[1]*H,b[2]*W,b[3]*H], A=analyse(d,W,H,bx.map(Math.round),a);
+      a.pt=mapP(a.pt,Z); a.c=mapP(a.c,Z); if(a.h) a.h*=Z; if(a.s!=null) a.s*=Z;
+      if(a.erase!==false){ const m=eraseActor(d,W,H,bx,A,a), FP=a.fillRef!=null && FILL[a0.name+'@'+a.fillRef];
+        if(FP && m){ const sx=Math.round(o[0]*W), sy=Math.round(o[1]*H); for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!m[i]) continue; const xx=x-sx, yy=y-sy; if(xx<0||yy<0||xx>=FP.W||yy>=FP.H) continue; const j=(yy*FP.W+xx)*4; d[i*4]=FP.d[j]; d[i*4+1]=FP.d[j+1]; d[i*4+2]=FP.d[j+2]; } } }
+      todo.push([a,bx,A]);
       if(a.hitStar && a.pt) rec.hit=a.pt.map(v=>+v.toFixed(4));   // điểm đấm (nắm đấm chạm ô đối thủ) → game vẽ sao + gai đè lên đối thủ
       if(a.dynamic) rec.slots[a.name||'enemy']={box:b.map(v=>+v.toFixed(4)), c:a.c&&a.c.map(v=>+v.toFixed(4)), s:a.s!=null?+a.s.toFixed(4):undefined,   // ô ĐỐI THỦ: game vẽ meme thật vào tâm c, rộng s × khung
         pal:(a.palette||A.own.map(o=>o.c)).map(c=>c.map(Math.round)), style:a.style||(A.flat?'flat':'photo'), dark:a.dark, fringe:!!a.fringe, outline:a.outline!==false}; }
     g.putImageData(id,0,0);
-    const P=document.createElement('canvas'); P.width=W; P.height=H; P.getContext('2d').drawImage(F,0,0);   // khung sạch (đã xoá, chưa dán) — cho game: ô đối thủ vẽ lúc chạy
+    const P0=document.createElement('canvas'); P0.width=W; P0.height=H; P0.getContext('2d').drawImage(F,0,0);   // khung sạch (đã xoá, chưa dán) — cho game: ô đối thủ vẽ lúc chạy
     // blob: [r,g,b] → phủ 1 MẢNG BÓNG mép gợn (elip nội tiếp hộp, hình cố định theo seed → không nhấp nháy) — che phần sót kiểu bóng đổ của chính mẫu
-    for(const [a,bx] of todo) if(a.blob) for(const C of [F,P]){ const g2=C.getContext('2d'), cx=(bx[0]+bx[2])/2, cy=(bx[1]+bx[3])/2, rx=(bx[2]-bx[0])/2, ry=(bx[3]-bx[1])/2, sd=a.seed||7, N=40;
+    for(const [a,bx] of todo) if(a.blob) for(const C of [F,P0]){ const g2=C.getContext('2d'), cx=(bx[0]+bx[2])/2, cy=(bx[1]+bx[3])/2, rx=(bx[2]-bx[0])/2, ry=(bx[3]-bx[1])/2, sd=a.seed||7, N=40;
       g2.fillStyle=`rgb(${a.blob.join(',')})`; g2.beginPath(); for(let i=0;i<=N;i++){ const an=i/N*6.283, w=1+0.09*Math.sin(an*3+sd)+0.06*Math.sin(an*7+sd*2.3)+0.04*Math.sin(an*13+sd*0.7); const px=cx+Math.cos(an)*rx*w, py=cy+Math.sin(an)*ry*w; i?g2.lineTo(px,py):g2.moveTo(px,py); } g2.closePath(); g2.fill(); }
-    for(const [a,bx,A] of todo){ const im=a.dynamic?imgs[a.preview]:imgs[a.img]; if(!im) continue; if(!a.dynamic) placeMeme(P,im,bx,!!a.flip,A,a); if(a.dynamic||a.img) placeMeme(F,im,bx,!!a.flip,A,a); }
+    const F2=stabC(F,o,Z), P=stabC(P0,o,Z); F.width=F.height=0; P0.width=P0.height=0;
+    for(const [a,bx,A] of todo){ const im=a.dynamic?imgs[a.preview]:imgs[a.img]; if(!im) continue; if(!a.dynamic) placeMeme(P,im,bx,!!a.flip,A,a); if(a.dynamic||a.img) placeMeme(F2,im,bx,!!a.flip,A,a); }
     if(!sheet){ H2=Math.round(W2*H/W); sheet=document.getElementById('c'); sheet.width=cols*W2; sheet.height=Math.ceil(ts.length/cols)*(H2+16); sg=sheet.getContext('2d'); sg.fillStyle='#111'; sg.fillRect(0,0,sheet.width,sheet.height); }
-    { const x=(fi%cols)*W2, y=Math.floor(fi/cols)*(H2+16)+16; sg.drawImage(F,x,y,W2,H2); sg.fillStyle='#fff'; sg.font='bold 12px monospace'; sg.fillText(t.toFixed(2)+'s',x+4,y-3); }
+    { const x=(fi%cols)*W2, y=Math.floor(fi/cols)*(H2+16)+16; sg.drawImage(F2,x,y,W2,H2); sg.fillStyle='#fff'; sg.font='bold 12px monospace'; sg.fillText(t.toFixed(2)+'s',x+4,y-3); }
     { const y0=Math.round(crop[0]*H), y1=Math.round(crop[1]*H), eh=Math.round(expW*(y1-y0)/W), c2=document.createElement('canvas'); c2.width=expW; c2.height=eh; const g2=c2.getContext('2d'); g2.imageSmoothingQuality='high'; g2.drawImage(P,0,y0,W,y1-y0,0,0,expW,eh); exp.push(c2.toDataURL('image/webp',cfg.q||0.86)); c2.width=c2.height=0; }
-    if(fi===0) window.__wh=[W,H]; F.width=F.height=0; P.width=P.height=0; slots.push(rec); }
+    if(fi===0) window.__wh=[W,H]; F2.width=F2.height=0; P.width=P.height=0; slots.push(rec); }
   window.__png=sheet.toDataURL('image/png'); window.__crop=crop; window.__exp=i=>exp[i];   // __exp(i) → webp cho game (crop = cfg.crop, đo trên khung GỐC bằng mode=sheet)
   window.__json=JSON.stringify({src:cfg.src,a:cfg.a,b:cfg.b,fps,w:window.__wh[0],h:window.__wh[1],crop,frames:slots});
   window.__done='OK '+slots.length+' khung';

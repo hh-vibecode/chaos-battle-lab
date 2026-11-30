@@ -9,6 +9,9 @@ description: GHÉP MEME VÀO CẢNH HIỆU ỨNG MẪU (anh 30/11) — lấy đ�
 - Trang ghép chạy CUỐN CHIẾU (mỗi khung xong là thu nhỏ + xuất ngay, bỏ bản lớn) — ĐỪNG sửa thành giữ cả loạt khung lớn trong bộ nhớ (đã làm máy anh hết bộ nhớ ảo).
 - cdp.js có `ram-guard.js` (RAM trống < 2500 MB / bộ nhớ ảo trống < 3000 MB → tự dừng). Xong việc: `cdp.js --stop` + `serve.js --stop --port 8765`.
 
+## 🎞️ LUẬT LIỀN MẠCH (anh 30/11, áp MỌI VFX / cutscene) MEME GIỮ NGUYÊN, LIỀN MẠCH trong 1 chuỗi: cùng chỗ, cùng dáng, KHÔNG nhảy lên xuống / phình co / trôi; CHỈ HIỆU ỨNG thay đổi (màu, sét, tâm ngắm…). Không cho meme "giật phình" theo khung chẵn lẻ. Nền mẫu có rung → CHỐNG RUNG nền (đo xê dịch từng khung, dời ngược, phóng nhẹ che mép) rồi đặt meme cố định.
+- Cách làm: cfg.stab (đoạn + khung chuẩn + vùng nền để dò) → trang tự đo xê dịch, chống rung nền; trong 1 đoạn để pt / c của meme CỐ ĐỊNH (1 khoá), không nội suy lệch nhau.
+
 ## Quy trình
 1. Video mẫu → `tools/x/_ref/<tên>.mp4` (yt-dlp ở `D:\tools\yt-dlp`, gitignore). Hỏi / xem anh muốn đoạn giây nào (chỉ đoạn hiệu ứng).
 2. Bảng khung có LƯỚI 10% để đo: `tools/x/ghep-canh.html?mode=sheet&src=tools/x/_ref/x.mp4&a=3.9&b=5.5&step=0.0833&w=300&cols=5` (cdp: `waitfor window.__done` → `evalsave grid window.__png`).

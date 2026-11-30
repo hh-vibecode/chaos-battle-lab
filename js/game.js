@@ -5737,11 +5737,11 @@ function _khoDraw(id,ms,D){
   ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0); ctx.fillStyle='#000'; ctx.fillRect(0,0,vw,vh);
   if(D.mir){ ctx.translate(vw,0); ctx.scale(-1,1); } ctx.drawImage(im,ox,oy,w,h);
   const T=K.track, sl=T && T.frames[fi] && T.frames[fi].slots && T.frames[fi].slots.enemy;
-  if(sl && sl.c){ const A=_bxdEnemyArt(D,sl); if(A){ const c0=T.crop[0], c1=T.crop[1], sx=ox+sl.c[0]*w, sy=oy+(sl.c[1]-c0)/(c1-c0)*h, sc=sl.s*w/A.bw*(fi%2?1.03:1);   // giật phình nhẹ theo khung như bao cát trúng đấm
+  if(sl && sl.c){ const A=_bxdEnemyArt(D,sl); if(A){ const c0=T.crop[0], c1=T.crop[1], sx=ox+sl.c[0]*w, sy=oy+(sl.c[1]-c0)/(c1-c0)*h, sc=sl.s*w/A.bw;   // (anh 30/11) KHÔNG giật phình — meme đứng yên liền mạch, chỉ hiệu ứng đổi
       ctx.drawImage(A.c,sx-(A.bw/2+A.pad)*sc,sy-(A.bh/2+A.pad)*sc,A.c.width*sc,A.c.height*sc); } }
   const hit=T && T.frames[fi] && T.frames[fi].hit;   // 💥 điểm đấm (khung tranh 4 tông): gai đen toả về phía đối thủ + sao XANH lõi trắng — vốn nằm trên bao cát, bị xoá theo bao nên vẽ lại đè lên đối thủ
-  if(hit){ const c0=T.crop[0], c1=T.crop[1], hx=ox+hit[0]*w, hy=oy+(hit[1]-c0)/(c1-c0)*h, R=w*(fi%2?0.075:0.06);
-    ctx.fillStyle='#140602'; ctx.beginPath(); for(let i=0;i<11;i++){ const an=(i/10-0.5)*2.3, L=R*(1.6+1.4*_bxH(i+fi*5)), dA=0.07+0.05*_bxH(i+40);
+  if(hit){ const c0=T.crop[0], c1=T.crop[1], hx=ox+hit[0]*w, hy=oy+(hit[1]-c0)/(c1-c0)*h, R=w*0.068;   // sao cố định cỡ (không nhấp nháy chẵn lẻ)
+    ctx.fillStyle='#140602'; ctx.beginPath(); for(let i=0;i<11;i++){ const an=(i/10-0.5)*2.3, L=R*(1.6+1.4*_bxH(i+Math.floor(fi/2)*5)), dA=0.07+0.05*_bxH(i+40);
       ctx.moveTo(hx+Math.cos(an)*R*0.3,hy+Math.sin(an)*R*0.3); ctx.lineTo(hx+Math.cos(an-dA)*L,hy+Math.sin(an-dA)*L); ctx.lineTo(hx+Math.cos(an+dA)*L,hy+Math.sin(an+dA)*L); ctx.closePath(); } ctx.fill();
     const star=(r,col)=>{ ctx.fillStyle=col; ctx.beginPath(); for(let i=0;i<8;i++){ const an=i/8*6.283+0.2, rr=i%2?r*0.3:r; i?ctx.lineTo(hx+Math.cos(an)*rr,hy+Math.sin(an)*rr):ctx.moveTo(hx+Math.cos(an)*rr,hy+Math.sin(an)*rr); } ctx.closePath(); ctx.fill(); };
     star(R,'#28e6ff'); star(R*0.48,'#ffffff'); }

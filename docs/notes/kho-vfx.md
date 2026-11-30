@@ -23,6 +23,9 @@ dùng lâu dài, tích thành 1 kho, dùng được cho cả phim lẫn game. X�
 |---|---|---|---|---|---|---|
 | `bx-baocat` | Punch impact (đấm bao cát → đối thủ) | Boxing Cat (BX_V_17 thủ thế → BX_V_25 tung đấm) | bất kỳ (toon cam + viền mực + lệch màu; đoạn tâm ngắm tối theo cảnh) | 36 khung 24 hình/giây = 1.5s, `assets/img/boxingcat/BX_DP_*` | `lab-bxdeath` | Pinterest 409053578669939911 giây 3.9–5.38 |
 
+## Luật chung
+- 🎞️ (anh 30/11, áp MỌI VFX / cutscene) MEME GIỮ NGUYÊN, LIỀN MẠCH trong 1 chuỗi: cùng chỗ, cùng dáng, KHÔNG nhảy lên xuống / phình co / trôi; CHỈ HIỆU ỨNG thay đổi (màu, sét, tâm ngắm…). Không cho meme "giật phình" theo khung chẵn lẻ. Nền mẫu có rung → CHỐNG RUNG nền (đo xê dịch từng khung, dời ngược, phóng nhẹ che mép) rồi đặt meme cố định.
+
 ## Thêm tiêu bản mới
 1. Dựng bằng skill `ghep-canh` → khung + json vào `assets/img/<meme>/`, khai `js/asset-groups.js`.
 2. Thêm 1 dòng vào `KHO_VFX` + chỗ gọi `_khoDraw` trong chiêu của meme.
