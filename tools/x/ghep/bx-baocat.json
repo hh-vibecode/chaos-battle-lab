@@ -433,14 +433,14 @@
       0.94
      ],
      "style": "photo",
-     "dark": 0.32,
+     "dark": 0.62,
      "outline": false,
-     "fillRef": 4.15,
-     "eraseBox": true,
      "lx": 0.6,
      "by": 0.92,
      "hf": 0.56,
-     "mw": 0.45
+     "mw": 0.45,
+     "eraseBox": true,
+     "fillRef": 4.15
     },
     {
      "t": 4.24,
@@ -451,14 +451,14 @@
       0.94
      ],
      "style": "photo",
-     "dark": 0.32,
+     "dark": 0.62,
      "outline": false,
-     "fillRef": 4.15,
-     "eraseBox": true,
      "lx": 0.6,
      "by": 0.92,
      "hf": 0.56,
-     "mw": 0.45
+     "mw": 0.45,
+     "eraseBox": true,
+     "fillRef": 4.15
     },
     {
      "t": 4.3,
@@ -496,13 +496,45 @@
       ]
      ],
      "fringe": true,
-     "fillRef": 4.82,
      "lx": 0.555,
      "by": 0.7,
      "hf": 0.64,
-     "eraseBox": true,
-     "wallLines": true,
-     "mw": 0.5
+     "mw": 0.5,
+     "own": [
+      [
+       248,
+       238,
+       255
+      ],
+      [
+       248,
+       190,
+       95
+      ],
+      [
+       245,
+       160,
+       30
+      ],
+      [
+       255,
+       47,
+       208
+      ],
+      [
+       40,
+       226,
+       255
+      ],
+      [
+       20,
+       8,
+       4
+      ]
+     ],
+     "colTol": 56,
+     "rowFill": true,
+     "grow": 0.02
     },
     {
      "t": 5.38,
@@ -536,16 +568,48 @@
       ]
      ],
      "fringe": true,
-     "fillRef": 4.82,
      "lx": 0.555,
      "by": 0.7,
      "hf": 0.64,
-     "eraseBox": true,
-     "wallLines": true,
-     "mw": 0.5
+     "mw": 0.5,
+     "own": [
+      [
+       248,
+       238,
+       255
+      ],
+      [
+       248,
+       190,
+       95
+      ],
+      [
+       245,
+       160,
+       30
+      ],
+      [
+       255,
+       47,
+       208
+      ],
+      [
+       40,
+       226,
+       255
+      ],
+      [
+       20,
+       8,
+       4
+      ]
+     ],
+     "colTol": 56,
+     "rowFill": true,
+     "grow": 0.02
     }
    ],
-   "_note": "đối thủ THẾ CHỖ bao cát (anh 30/11): xoá trọn vùng bao, vá tĩnh từ khung chuẩn + NỐI ĐƯỜNG KẺ TƯỜNG qua vùng vá; đối thủ neo mép trái ở nắm đấm, đáy chạm mép dưới khung, cao như bao"
+   "_note": "(anh 30/11) GIỮ NGUYÊN khung gốc, KHÔNG khoét: điểm ảnh màu bao cát (trắng tím, cam vàng, viền đen dày, lệch hồng / xanh) đổi sang màu tường sát bên trái từng hàng (rowFill), vạch tường mảnh giữ nguyên (keepThin); đoạn tối: không xoá, đối thủ đè lên bao"
   }
  ],
  "stab": [

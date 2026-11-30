@@ -5766,7 +5766,8 @@ function _bxdEnemyArt(D,sl){ const key=sl.style+'|'+(sl.pal||[]).join(';')+'|'+(
   if(sl.style==='flat'){ if(sl.fringe){ g.drawImage(tint('#ff2fd0'),pad+bw*0.022,pad); g.drawImage(tint('#28e6ff'),pad-bw*0.022,pad); }
     if(sl.outline!==false){ const ink=tint(`rgb(${(sl.pal&&sl.pal[0]||[20,8,4]).join(',')})`), ow=Math.max(1,Math.round(bw*0.012)); for(const [dx,dy] of [[-ow,0],[ow,0],[0,-ow],[0,ow],[-ow,-ow],[ow,ow],[-ow,ow],[ow,-ow]]) g.drawImage(ink,pad+dx,pad+dy); }
     g.drawImage(base,pad,pad); }
-  else { g.drawImage(base,pad,pad); if(sl.dark!=null && sl.dark<1){ g.globalCompositeOperation='source-atop'; g.fillStyle=`rgba(4,3,6,${1-sl.dark})`; g.fillRect(0,0,c.width,c.height); g.globalCompositeOperation='source-over'; } }   // tối theo cảnh (phủ đen lên chính hình)
+  else { { const rim=tint('rgba(205,215,235,0.6)'), ow=Math.max(1,Math.round(bw*0.012)); for(const [dx,dy] of [[-ow,0],[ow,0],[0,-ow],[0,ow]]) g.drawImage(rim,pad+dx,pad+dy); }   // viền sáng mảnh → meme màu tối (Evil Larry) vẫn nổi trên cảnh tối
+    g.drawImage(base,pad,pad); if(sl.dark!=null && sl.dark<1){ g.globalCompositeOperation='source-atop'; g.fillStyle=`rgba(4,3,6,${1-sl.dark})`; g.fillRect(0,0,c.width,c.height); g.globalCompositeOperation='source-over'; } }   // tối theo cảnh (phủ đen lên chính hình)
   return D.art[key]={c,bw,bh,pad}; }
 function _bxTick(f){   // gọi trong doAbility
   const B=f._bx||(f._bx={st:'wait',t:BX_START,inc:BX_INC0,dmg:BX_BASE,w:0});
@@ -22629,8 +22630,8 @@ class Fighter {
       this._vertBounceCount=0;
     }
 
-    // --- Chống kẹt char melee: nảy tường (bất kỳ hướng nào) liên tiếp mà KHÔNG chạm được địch -> lần nảy thứ 3 thiên hướng lao về phía địch
-    if(_MELEE_TYPES.has(this.type) && (this._meleeBounceStreak||0)>2){
+    // --- (anh 30/11 BỎ HẲN: "nhiều trận bọn nó di chuyển qua lại chỉ gặp nhau 2 lần là bình thường") cơ chế chống kẹt melee cũ: nảy tường 3 lần không chạm địch → bẻ hướng 65% về phía địch. Giờ meme nảy tường tự nhiên.
+    if(false && _MELEE_TYPES.has(this.type) && (this._meleeBounceStreak||0)>2){
       const _mbE=this.enemy;
       if(_mbE && !_mbE.dead){
         const moveAng=Math.atan2(this.vy,this.vx);
@@ -28912,7 +28913,7 @@ function openCinema(){
 //   ② LAB_KHO  = KHO VFX CUTSCENE đã duyệt — tiêu bản dùng lâu dài cho cả phim lẫn game (KHO_VFX + docs/notes/kho-vfx.md)
 //   Quay: tools/x/lab-video.js <id> (Windows + Mac) → tự đẩy lên GitHub Releases + ghi video/films.json. Mục mới = 1 dòng ở đây + kịch bản trong lab-video.js.
 const LAB_TEST=[
-  {id:'ck:lab-tran-clap-bx', ic:'🥊', name:'Clapping Cat vs Boxing Cat · 1000 charge', desc:'A full match (subtly steered: they meet once so Boxing Cat uses its dodge, then stay apart until the 1000 charge) ending in the DEATH PUNCH. Boxing Cat wins with 140 HP left. (9:16)', dur:27}];
+  {id:'ck:lab-tran-larry-bx', ic:'🥊', name:'Boxing Cat vs Evil Larry · 1000 charge', desc:'A real match: they meet twice naturally, then only a few wall bounces are nudged and Boxing Cat dodges a few extra times instead of punching early, until the 1000 charge and the DEATH PUNCH. (9:16)', dur:27}];
 const LAB_KHO=[
   {id:'ck:lab-bxdeath', ic:'🥊', name:'Punch impact · Boxing Cat DEATH PUNCH', desc:'Template: anime impact scene (crosshair, black frame, posterized 4-tone frame with lightning). The puncher is drawn in, the target slot takes ANY opponent at runtime. Then shockwave, silence, the arena shatters. (9:16)', dur:7}];
 function openVfxLab(){ _cineGalleryClose(); _mediaGallery('🧪 VFX LAB', [
@@ -29889,6 +29890,9 @@ function loop(){
   } else {
     drawArena(); _floorFxRipple(); _floorFxDraw();
   }
+  // 🏝️ (anh 30/11 "sau canvas chỉ là mình canvas thôi") sàn đã vỡ hết (DEATH PUNCH) → MỌI hiệu ứng mặt sàn bên dưới (sao Evil Larry, lửa Fine Dog, dãi Wet Cat, cõi Evil Gary…)
+  //    chỉ còn hiện TRÊN mảnh sân giữ lại — ngoài đó là nền trời trống, không còn lớp tối / vệt / ngôi sao nào lơ lửng
+  const _isleClip=!!bxIsle; if(_isleClip){ ctx.save(); ctx.beginPath(); bxIsle.P.forEach(([a,b],i)=>i?ctx.lineTo(bxIsle.x+a,bxIsle.y+b):ctx.moveTo(bxIsle.x+a,bxIsle.y+b)); ctx.closePath(); ctx.clip(); }
   _mwDrawHole();    // 🕳️ Hollow Purple khoét xuyên sàn + chữ (trước nhân vật)
   _dpRainUnder();   // 🌧️ Depressed Cat kêu than: sàn hoá mặt hồ, gợn sóng mưa rơi (trước nhân vật)
   _psDrawUnder();   // 🌀 Shinra Tensei: chữ mực + sàn bị càn + mảnh vụn (trước nhân vật)
@@ -29973,6 +29977,7 @@ function loop(){
   }
   // ===== 👁️ EVIL LARRY — KẾT "CON MẮT": mở ra giữa sàn, con ngươi bám theo kẻ còn sống =====
   _drawElEye();
+  if(_isleClip) ctx.restore();   // 🏝️ hết lớp hiệu ứng mặt sàn
   // ===== 🐱 LOOOONG CAT: vẽ cả con rắn mèo dọc vệt đã bò (xem _lcDraw) =====
   for(const _lf2 of fighters) if(_lf2.type==='loooongcat' && !_lf2.dead){ _lcPadsDraw(_lf2); _lcDraw(_lf2); }   // cổng LCD 2 góc dưới (cả lúc đếm ngược) + con rắn sau khi nối
   // 🫧 bong bóng nổi lên từ vệt dãi — phần SỐNG duy nhất của hiệu ứng (vệt nền vẫn là bitmap bake sẵn cho nhẹ).

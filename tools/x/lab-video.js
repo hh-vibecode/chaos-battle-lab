@@ -19,6 +19,10 @@ const LAB = {
 //    rồi giữ khoảng cách (đẩy nhẹ vị trí), né chông / bóng chông, tắt vỗ tay đổi chỗ tới khi tích đủ 1000 → kéo lại gần → DEATH PUNCH. Boxing Cat thắng còn 140 máu.
 LAB['lab-tran-clap-bx'] = { a: 'boxingcat', b: 'clappingcat', arena: 'xmas', seed: 3, max: 40, force: fs.readFileSync(path.join(__dirname, 'lab', 'steer-bx-clap.js'), 'utf8'),
   stop: `(()=>{ if(bxDeath && window.__s0==null) window.__s0=__vt; return window.__s0!=null && __vt>window.__s0+6.5; })()` };
+// 🥊😈 (anh 30/11) Boxing Cat vs Evil Larry thấy mốc 1000 — anh chọn Evil Larry (dễ tích nhất); đã BỎ cơ chế chống kẹt melee (bẻ hướng về địch sau 3 lần nảy) trong game.
+//    seed 5 (lọc bằng sim.js): gặp nhau 2 lần tự nhiên, sau đó tools/x/lab/steer-bx.js lệch góc nảy ≤20° + Boxing lướt né thêm 3 lần thay vì đấm sớm → DEATH PUNCH giây ~20.
+LAB['lab-tran-larry-bx'] = { a: 'boxingcat', b: 'evillarry', arena: 'xmas', seed: 5, max: 40, force: fs.readFileSync(path.join(__dirname, 'lab', 'steer-bx.js'), 'utf8'),
+  stop: `(()=>{ if(bxDeath && window.__s0==null) window.__s0=__vt; return window.__s0!=null && __vt>window.__s0+6.5; })()` };
 const VALS = new Set(['--w', '--h', '--fps', '--port', '--cdp-port', '--kbps']);
 const IDS = args.filter((a, i) => !a.startsWith('--') && !VALS.has(args[i - 1]));
 if (!IDS.length || IDS.some(id => !LAB[id])) { console.error('cách dùng: lab-video.js <id…>   (có: ' + Object.keys(LAB).join(', ') + ')'); process.exit(2); }
