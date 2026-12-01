@@ -154,7 +154,7 @@ const RESULT = () => { const m = __marks, f0 = m.find(x => x.ev === 'fight'), rs
 const fmt = r => `${(r.foes || []).join(' x ')} · ${r.res.join(' | ')} · ${r.win ? (r.win === 'fan' ? 'COMMENTER thắng' : r.win === 'memes' ? '3 meme thắng' : 'hoà') : 'chưa xong'}${r.blen != null ? ' · trận ' + r.blen.toFixed(1) + 's' : ''}${r.wk != null ? ' · đội thắng còn ' + Math.round(r.wk * 100) + '% máu' : ''} · commenter gây ${r.dealt}`;
 
 (async () => {
-  const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])).replace(/\/$/, '/index.html');
+  const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])).replace(/[\\/]$/, '/index.html');   // [\\/]: tren Windows path.join de lai dau \ cuoi
     fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const PORT = srv.address().port;
   const br = await chromium.launch({ args: GPU });

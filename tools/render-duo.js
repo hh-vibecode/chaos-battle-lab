@@ -76,7 +76,7 @@ const RESULT = () => { const dead = t => fighters.filter(f => f.team === t).ever
   return { t: __vt, dom: __dom, win: koWinner ? koWinner.team : (dead(0) && !dead(1) ? 1 : dead(1) && !dead(0) ? 0 : null), over: !!loop._koTimer, alive: fighters.filter(f => koWinner && f.team === koWinner.team && !f.dead).reduce((m, f) => m + f.hp, 0), hp: fighters.map(f => f.type + ':' + Math.round(f.hp)) }; };
 
 (async () => {
-  const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])).replace(/\/$/, '/index.html');
+  const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])).replace(/[\\/]$/, '/index.html');   // [\\/]: tren Windows path.join de lai dau \ cuoi
     fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const PORT = srv.address().port;
   const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output'] });

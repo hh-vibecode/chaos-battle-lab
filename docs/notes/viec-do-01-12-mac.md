@@ -1,6 +1,12 @@
 # Việc dở 01/12/2026 (phiên Mac) — bàn giao cho máy Windows
 
-## ❌ CHƯA XONG — làm tiếp
+## ✅ (01/12 chiều, Windows) ĐÃ LÀM 2 mục dưới
+- Mục 1 Gigacat: `gk_theme.mp3` = CẢ bản myinstants "gigachad-theme-music" 15.1s (0–5.2s y clip cũ), mờ dần 1.2s cuối · `loop=false` · `SND_LUFS.gk_theme=[-19.6,-8.2]` · giữ `Math.random()`.
+  Kiểm bằng render-match --sim (seed 4 sân xmas): vẫn Gigacat thắng còn 140 (seed giữ nguyên), nhạc vào 11.35s, phát hết bài ~26.45s rồi thôi, hạ gục 28.13s. CHƯA quay lại video (chờ anh bảo).
+- Mục 2 Bruce vs Guitar (combo +25, Guitar 12, `--song electricguitarcat=guitar_yousayrun`, sân xmas, 20 seed bằng render-match --sim trên Windows — seed 1, 2 khớp y số Mac):
+  Bruce thắng 3/20: seed 6 (13.83s, Bruce còn 284) · seed 12 (18.37s, Bruce còn 34 — sát nhất) · seed 16 (13.82s, Bruce còn 336). 17 seed còn lại Guitar thắng.
+
+## (lịch sử) CHƯA XONG lúc bàn giao
 
 ### 1. Gigacat — nhạc sau khi hoá + âm cuối (anh chê: "âm cuối trầm, kéo siêu dài")
 - Ver 818 (Mac) đổi `gk_theme` (clip 5.2s) sang LẶP tới hết trận (`_gkThemeStart`, `_gkThemeSfx`, tắt trong `stopAllBattleMusic`) → video quay ra âm cuối bị TRẦM + KÉO RẤT DÀI.
