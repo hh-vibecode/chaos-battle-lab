@@ -12771,7 +12771,7 @@ function cxPendSummons(){ const out=[]; for(const a of _hpSummonArrays()) for(co
 const KF_N=116, KF_FPS=15, KF_LEN=7.733, KF_VIS=1.2;
 const KF_HITS=[0.33,1.33,1.73,2.40,3.07,4.50,4.97];   // giây trong clip — khung tay vươn ra
 const KF_FLEX0=5.30, KF_HEALS=[5.9,6.6,7.3];
-const KF_BASE=10, KF_STEP=30,   /* (anh 01/12) thử +20 rồi anh bảo trả về +30 như cũ */ KF_HEAL=60, KF_REACH=2.0, KF_LUNGE=22, KF_PEND=10;
+const KF_BASE=10, KF_STEP=20,   /* (anh 01/12) combo +20 / cú (trước +30) */ KF_HEAL=60, KF_REACH=2.0, KF_LUNGE=22, KF_PEND=10;
 const KF_V=Array.from({length:KF_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._kfv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/bruceleecat/KF_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
 let kfFx=[];
 // 👊 vị trí NẮM ĐẤM đang vung trong clip (toạ độ 0..1 trên khung ảnh, chấm tay theo lưới 29/11) — [khung, u, v], giữa các mốc nội suy
@@ -13723,7 +13723,7 @@ function _gkTick(f){ const G=_gkS(f); if(f.dead) return;
     if(G.hurt>0){ const d=Math.round(G.hurt*GK_WAVE_K); G.hurt=0; if(d>=1) _gkWave(f,d, f.hp>0 && f.hp<=f.maxHp*GK_GIGA_AT); }   // đòn làm nó hoá → sóng vẫn đánh nhưng KHÔNG meow (để tiếng meow dài lúc hoá đứng một mình)
     if(f.hp>0 && f.hp<=f.maxHp*GK_GIGA_AT) _gkTransform(f);
     return; }
-  if(G.grow>0){ G.grow--; const k=1-G.grow/GK_GROW_T, e=1-Math.pow(1-k,3); f.size=G.base*(1+GK_GIGA_K*e); if(G.grow===0) playSample('gk_theme',0.9); }   // to dần gấp đôi · to xong hẳn → nhạc Gigachad (Can You Feel My Heart) vang lên
+  if(G.grow>0){ G.grow--; const k=1-G.grow/GK_GROW_T, e=1-Math.pow(1-k,3); f.size=G.base*(1+GK_GIGA_K*e); if(G.grow===0) _gkThemeStart(); }   // to dần gấp đôi · to xong hẳn → nhạc Gigachad (Can You Feel My Heart) vang lên
   if(G.cdG==null){ G.cdG=G.cd||0; G.cdS=G.cd||0; }
   if(G.cdG>0) G.cdG--; if(G.cdS>0) G.cdS--;   // (anh 29/11) bê quật + ném sàn là 2 CHIÊU RIÊNG → mỗi chiêu 1 đồng hồ hồi chiêu
   if(G.ph){ _gkPhase(f,G); return; }   // (grab → slam = suplex)
@@ -13734,6 +13734,12 @@ function _gkTick(f){ const G=_gkS(f); if(f.dead) return;
   if(G.cdG<=0 && !_slabFly && near && nd<=GK_GRAB_RANGE) _gkGrabStart(f,G,near);
   else if(G.cdS<=0 && !(near && nd<=GK_GRAB_RANGE+f.size*0.6)){ const t=_findClosestEnemy(f.team,f.x,f.y); if(t) _gkSlabStart(f,G,t); }   // (anh 29/11) địch đứng sát → KHÔNG nhổ sàn (trông như bê luôn địch lên)
 }
+// 🎵 (anh 01/12) nhạc Gigachad sau khi hoá: GIỮ NGUYÊN cao độ (không biến điệu → không bị trầm), LẶP tới HẾT TRẬN (clip chỉ 5.2s)
+let _gkThemeSfx=null;
+function _gkThemeStart(){ const b=AUDIO_SAMPLES.gk_theme; if(!b) return; const v=(typeof _rfSndVol==='function')?_rfSndVol('gk_theme',0.9):0.9; if(v<=0) return;
+  Math.random();   // playSample cũ rút 1 số cho biến điệu → vẫn rút để seed đã lọc giữ nguyên trận
+  if(_gkThemeSfx){ try{ _gkThemeSfx.pause(); }catch(e){} }
+  try{ const a=b.cloneNode(); a.loop=true; a.volume=Math.min(1,v); a.playbackRate=1; _mixRoute(a); a.play().catch(()=>{}); _gkThemeSfx=a; }catch(e){} }
 // 🔊 (anh 29/11) sau khi hoá chỉ THỈNH THOẢNG meow: cách lần kêu trước ≥6s (2 chiêu riêng hồi chiêu → trước kia kêu dồn dập)
 const GK_MEOW_GAP=Math.round(6*GK_TPS);
 function _gkMeowBig(f){ const G=f._gk; if(G && G.lastMeow!=null && tick-G.lastMeow<GK_MEOW_GAP) return; if(G) G.lastMeow=tick;
@@ -29209,6 +29215,7 @@ function playCineKit(id,opts){
     .then(()=>{ const f=CineKit.films[id]; if(f) f.play(opts); return !!f; });
 }
 function stopAllBattleMusic(keepFr){
+  if(_gkThemeSfx){ try{ _gkThemeSfx.pause(); }catch(e){} _gkThemeSfx=null; }   // 😼 nhạc Gigachad: tắt khi trận dừng hẳn
   const _bxKeep=!!(keepFr && _bxEndMus && !_bxEndMus.paused && !_bxEndMus.ended);   // 🥊🎵 hết trận bằng DEATH PUNCH: You Say Run phát tiếp tới khi bài tự tắt
   if(!_bxKeep && _bxEndMus){ try{ _bxEndMus.pause(); _longSfx.delete(_bxEndMus); }catch(e){} _bxEndMus=null; }
   for(const f of fighters){ if(f._bxChg) _bxChgStop(f); if(_bxKeep && f._bxMus===_bxEndMus) continue; if(f._bxMus){ try{ f._bxMus.pause(); _longSfx.delete(f._bxMus); }catch(e){} f._bxMus=null; } }   // 🥊🎵 nhạc đấm gió Boxing Cat
@@ -34835,7 +34842,7 @@ function loop(){
         // con mắt khổng lồ giữa sàn) — zoom vào con thắng là cắt mất hết.
         const _hasLarry = fighters.some(f=>f.type==='evillarry');
         if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='duolingo')) playSample('duo_win',1.0);   // 🦉 Duolingo thắng: nhạc hoàn thành bài học của app
-        if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='gigachadcat')) playSample('gk_meow_big',1.0);   // 😼 (anh 30/11) Gigacat thắng: thêm 1 tiếng meow trầm thường của nó
+        if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='gigachadcat')) { const _a=AUDIO_SAMPLES.gk_meow_big; if(_a){ try{ const c=_a.cloneNode(); c.volume=1; c.playbackRate=1; _mixRoute(c); c.play().catch(()=>{}); }catch(e){} } }   // (anh 01/12) đúng cao độ gốc, không biến điệu · 😼 (anh 30/11) Gigacat thắng: thêm 1 tiếng meow trầm thường của nó
         if(loop._koTimer===13 && fighters.some(f=>!f.dead && f.type==='catvader')){ const a=AUDIO_SAMPLES['cv_win']; if(a){ try{ const c=a.cloneNode(); c.volume=1; _mixRoute(c); c.play().catch(()=>{}); }catch(e){} } }   // ⚔️ Catvader thắng: "I am your father" (không ghi sổ tiếng dài → hết zoom không bị cắt ngang)
         if(loop._koTimer===EG_EXIT_START){ const _w=fighters.filter(f=>!f.dead); if(_w.length===1 && _w[0].type==='evilgary') _egExitStart(_w[0]); }   // 😈 Evil Gary thắng: màn biến mất
         if(loop._koTimer===42){ const _w=fighters.filter(f=>!f.dead); if(_w.length===1 && _w[0].type==='supremearbiter' && _camActive()) _saWinStart(_w[0]); if(_w.length===1 && _w[0].type==='scaredhamster' && _camActive()) _hmWinStart(_w[0]); { const _hm=_w.find(x=>x.type==='scaredhamster'), _fr=_w.find(x=>x.type==='friend'); if(_w.length===2 && _hm && _fr && _hm.team===_fr.team && _camActive()) _hmWinStart(_hm,_fr); } if(_w.length===1 && _w[0].type==='depressedcat') playSample('sad_cat_cry',0.9); }   // 😿 thắng: kêu meo   // ⚡ Arbiter thắng: màn "Pathetic."
