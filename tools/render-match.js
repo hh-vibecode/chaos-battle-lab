@@ -22,6 +22,7 @@ const FFA = opt('--ffa', null) ? String(opt('--ffa')).split(',') : null;   // �
 const A = opt('--a', FFA ? FFA[0] : undefined), B = opt('--b', FFA ? FFA[1] : undefined), DUO = !FFA && String(A).includes(','), TA = String(A).split(','), TB = String(B).split(','), DOMAIN = opt('--domain', null) == null ? null : +opt('--domain'),   // 👥 --a k1,k2 --b k3,k4 = trận 2vs2 (dùng chung nhạc ảo / --inject / trộn tiếng chuẩn của 1vs1) · --domain S: Stalin mở domain ở giây S (lấy từ render-duo)
       FPS = +opt('--fps', 60), OFPS = +opt('--ofps', 50), VW = +opt('--w', 1440), VH = Math.round(VW * 16 / 9);
 const WANT = +opt('--want', 5), MIN = +opt('--min', 0);   // --min: chạy thử ÍT NHẤT bấy nhiêu trận rồi mới chọn   // --win/--close: gom đủ bấy nhiêu trận đúng ý rồi chọn trận sát nhất
+const SONG = opt('--song', null) ? Object.fromEntries(String(opt('--song')).split(',').map(kv => kv.split('='))) : null;
 const INJECT = opt('--inject', null) ? fs.readFileSync(opt('--inject'), 'utf8') : null;   // --inject f.js: JS nạp vào trang ngay sau START (kịch bản riêng cho 1 video, KHÔNG đổi game)
 const FAR = +opt('--far', 0);
 const DUR = opt('--dur', null) ? opt('--dur').split('-').map(Number) : null, DUR_OFF = 4.1;   // --dur 20-25: độ dài VIDEO phải nằm trong khoảng (anh dặn 31/10) · video ≈ lúc hạ địch + ~4.1s cảnh zoom con thắng   // --far N: trận phải có ≥N lần hố đen (The Void) nuốt đạn đã bay XA (thấy rõ đường đạn bị nuốt — anh dặn 30/10)
@@ -50,6 +51,7 @@ async function openMatch(br, PORT, seed, cw) {
   const css = 559, dpr = cw / css;   // khung 9:16 trên màn 1920×1080 rộng ~559px CSS → dpr cho ra đúng cw pixel
   const pg = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: dpr });
   pg.on('pageerror', e => console.log('⚠️', e.message.slice(0, 160)));
+  if (SONG) await pg.addInitScript(m => { window.__songOnly = m; }, SONG);   // 🎸 --song electricguitarcat=guitar_yousayrun: meme nhạc CHỈ chơi đúng 1 bài trong video này (anh chọn bài, không đổi game)
   if (MC_SAID != null) await pg.addInitScript(s => { try { localStorage.setItem('cbs_mc_said', s); } catch (e) {} }, MC_SAID);
   const _url = `http://127.0.0.1:${PORT}/${process.argv.includes("--arena") ? "?arena=" + process.argv[process.argv.indexOf("--arena") + 1] : ""}`;   // 🏟️ --arena space|beach|xmas|grass|volcano (anh 26/11: luân phiên sân giữa các Short)
   // ⏳ (26/11 tối) máy nặng (chạy thử song song nhiều trận) → trang tải >30s là cả lô dừng giữa chừng: chờ tới 3 phút, quá hạn thì tải lại 1 lần
