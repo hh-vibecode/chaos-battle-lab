@@ -1372,6 +1372,28 @@
    "t": 26.2,
    "src": "render",
    "at": "2026-12-01T12:24:55.131Z"
+  },
+  {
+   "title": "Beluga vs Giant Friend",
+   "k": "beluga vs giant friend",
+   "win": [
+    "friendeldritch"
+   ],
+   "seed": 9,
+   "t": 27.5,
+   "src": "render",
+   "at": "2026-12-01T13:12:37.801Z"
+  },
+  {
+   "title": "Gigacat vs Ricardo Milos",
+   "k": "gigacat vs ricardo milos",
+   "win": [
+    "gigachadcat"
+   ],
+   "seed": 4,
+   "t": 32.2,
+   "src": "render",
+   "at": "2026-12-01T13:16:49.394Z"
   }
  ]
 }

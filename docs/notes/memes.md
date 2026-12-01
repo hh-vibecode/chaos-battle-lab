@@ -163,6 +163,10 @@
   sàn đá đỏ thẫm vết máu loang + khe nứt rực theo nhịp tim, máu nhỏ giọt từ gờ sân (`_hellSkyStatic/_hellSkyAnim/_hellFloorStatic/_hellFloorAnim`, băm theo tick).
   Cùng khối sân → vỡ sàn / mảng đảo sau cú nổ tự ăn theo bộ màu mới. Hết trận trả sân cũ (`_feHellReset` trong các dòng reset). Rồi mới tụ bom (pha `shat` giữa `pre` và `chg`).
   Nhạc `gf_owa` = One-Winged Angel (myinstants, đoạn dàn dây + hợp xướng dồn dập, 11.1s) phát lúc lộ sân mới, hết trận vẫn phát qua cutscene nổ (chỉ tắt khi ra menu / trận mới).
+- 🔧 (anh 01/12 tối) lộ sân mới → ĐỨNG 2s (`FE_HELL_WAIT`) → mới tụ; tiếng tích tụ `gf_charge` (3s, chấm CLAP) phát lúc BẮT ĐẦU tụ (trước kia phát lúc biến form, chìm dưới vỡ kính) ·
+  tiếng nổ `gf_boom` mới (CLAP: cũ hạng 8/30 → "Nuke Bomb!" + "Big Explosion" chồng ở 0.95s) phát RIÊNG `_gfBoomPlay` (tiếng >3s qua playSample bị stopAllLongSfx cắt lúc hết trận → trước kia không nghe thấy) ·
+  cutscene nổ màn DỌC phủ kín: `FE_BOOMV_*` 1080×1920 (`tools/x/boom-doc.py` dựng từ khung ngang: cắt quanh vòm nổ + dải màu mượt trên dưới); màn ngang vẫn dùng `FE_BOOM_*` ·
+  Beluga gặp Giant Friend: BỎ tiếng la hét ahhh + tiếng fahhh (vẫn rút 1 số ngẫu nhiên để seed cũ giữ trận), khựng 0.25s sau câu cuối rồi nổ.
 - Gặp Beluga: bom bay ~35% quãng thì DỪNG → zoom mặt Beluga gõ câu cuối → loá tím + vệt sáng ngang (meme bộ xương) + `bl_fahhh` 0.75s → cutscene nổ. Không cảnh chết / tan bụi.
 - Quay: Beluga vs Giant Friend seed 9 (lúc phóng 2 con cách xa nhất). Mốc: form1 3.3s · form2 8.8s · bom 14.3s · Beluga 16.2s · nổ 18.9s.
 - To gấp 2 Friend (size 88; anh hạ từ gấp 3), dùng CHUNG bộ chiêu + ảnh Friend: mọi chỗ kiểm tra Friend giờ là `_FR_TYPES.has(type)`; roster mặc định trỏ ảnh `assets/avatars/friend/*` (`_FE_SLOTS`).
@@ -275,6 +279,7 @@
   ④ lỗ thủng Cat God nuốt CẢ Battle Cat = cảnh "tự hại" rất dễ viral nếu đúng lúc sắp thắng → lọc seed chọn cảnh này.
 
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, 26/11/2026) — khối `GK_*` / `_gk*` trong js/game.js — việc dở: docs/notes/viec-do-26-11.md
+- 🔊 (anh 01/12 tối) meow THẮNG = tiếng meow ĐẦU TRẬN `gk_meow`, kêu ở `_koTimer===95` (sau khi chuông ding ding 1.4s dứt) — 'Deep meow' cũ kêu chồng chuông → anh nghe "trầm, kéo dài". Video Gigacat vs Ricardo seed 4 đã THAY TIẾNG (`render-match --redub`), không quay lại.
 - ✅ (anh 01/12) TIẾNG: chỉ còn meow sóng âm lúc bị đánh ĐẦU TRẬN (trước khi hoá) + 1 meow lúc THẮNG — sau khi hoá KHÔNG còn tiếng meow nào (`_gkMeowBig` chỉ rung màn, vẫn rút 1 số ngẫu nhiên để seed giữ trận). Ném đá xong phải đợi 1.5s mới được bê (`GK_GRAB_AFTER_SLAB`; bê xong đợi 2s mới ném đá như cũ).
 - ✅ (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%, `GK_GIGA_K`) · lúc hoá KHÔNG còn tiếng (bỏ `gk_meow_long`, vẫn rút 1 số ngẫu nhiên để seed cũ giữ nguyên trận) · Gigacat THẮNG → 1 tiếng `gk_meow_big` (meow trầm thường của nó) lúc kết trận.
   Sân Christmas đổi sàn xám → ĐEN THAN (xám chìm màu kem của Gigacat). Trận Gigacat vs Ricardo quay lại seed 16 (thắng còn 60 máu, video 26.4s) → Lô 29-11.
@@ -309,6 +314,9 @@
 - VFX riêng tông VÀNG–ĐEN (bộ đồ Game of Death): sao nổ răng cưa vàng viền đen + vạch lực theo hướng đấm, số combo x2/x3… cú cuối "N HIT COMBO", vệt lao người vàng viền đen, khí vàng bốc lên lúc gồng.
 - Đo kiểu mới (Popcat, 2 bên bất tử, 25s): TB 1157 dame. Huh Cat 2/4. ⚠️ KF_VIS (phóng khung clip) = 1.2 — để 2.05 mèo to gấp 3 meme khác.
 - Ảnh duyệt: out/review/bruceleecat/.
+- 🎮 (anh 01/12 tối "đẹp hơn, giống game đối kháng: bình thường KHÔNG hiện, chỉ khi tấn công mới hiện vệt, màu mực thuỷ mặc"): bỏ dải mực bám nắm đấm suốt trận →
+  vệt CHỈ hiện trong cửa sổ đòn (`f._kfAtk`, `_kfTrailDraw`) + VỆT QUÉT hình cung mỗi cú (`_kfSwooshDraw`, quét về phía địch, xen kẽ trên / dưới) + TIA MỰC khi trúng (`_kfSparkDraw`, hit spark kiểu game đối kháng, chừa giữa không che mặt địch).
+  Thuỷ mặc = 3 lớp mực chồng (nước mực xám nhạt rộng → thân xám đậm → lõi đen ở đầu) vẽ vào lớp mực mềm `_kfInkG` + xơ bút khô sắc. Ảnh duyệt: out/review/bruceleecat-ink/.
 
 ## 🦉 Meowl (Ver 787, anh 29/11)
 - Ảnh = ảnh GỐC trên mạng (mèo đầu cú trên khúc gỗ, nền cỏ), tách nền rembg BiRefNet (CPU) — KHÔNG vẽ GPT (anh dặn: ưu tiên ảnh nguyên bản, GPT chỉ hỗ trợ).

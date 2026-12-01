@@ -16,7 +16,7 @@ const args = process.argv.slice(2), OUT = path.resolve(args[0] || 'match.mp4');
 require('./x/job-status.js')('match', OUT);   // 📊 báo tiến độ lên Lab (repo meme-anime-lab, lab/server.js, http://localhost:8790)
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 // 🎵 nhạc NỀN (không phải đòn đánh của meme): nhỏ hẳn + tự NÉN XUỐNG khi có tiếng đánh nhau (anh dặn 3/11: nhường tiếng meme, giảm rủi ro bản quyền)
-const BG_DUCK = new Set(['flyingcat_theme','bc_interstellar']), BG_LEVEL = { flyingcat_theme: 0.45, bc_interstellar: 0.6 };   // 🌌 nhạc màn trắng Bread Cat: vừa phải + tự nhỏ xuống dưới tiếng hút / nổ (anh 18/11)
+const BG_DUCK = new Set(['flyingcat_theme','bc_interstellar','gf_owa']), BG_LEVEL = { flyingcat_theme: 0.45, bc_interstellar: 0.6, gf_owa: 0.5 };   // 🩸 (anh 01/12 tối "nhạc to thế") One-Winged Angel nhỏ lại + nhường tiếng tích tụ / nổ   // 🌌 nhạc màn trắng Bread Cat: vừa phải + tự nhỏ xuống dưới tiếng hút / nổ (anh 18/11)
 for (const kv of (opt('--lvl', '') || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); BG_LEVEL[k] = +v; }   // --lvl key=0.6,key2=0.8: hạ/tăng mức 1 tiếng riêng cho video này (vd 2 meme nhạc đè nhau)
 const FFA = opt('--ffa', null) ? String(opt('--ffa')).split(',') : null;   // 🏆 --ffa k1,k2,k3,k4 = LAST ONE STANDING 4 người · --win <key> = con phải thắng (hoặc any)
 const A = opt('--a', FFA ? FFA[0] : undefined), B = opt('--b', FFA ? FFA[1] : undefined), DUO = !FFA && String(A).includes(','), TA = String(A).split(','), TB = String(B).split(','), DOMAIN = opt('--domain', null) == null ? null : +opt('--domain'),   // 👥 --a k1,k2 --b k3,k4 = trận 2vs2 (dùng chung nhạc ảo / --inject / trộn tiếng chuẩn của 1vs1) · --domain S: Stalin mở domain ở giây S (lấy từ render-duo)
@@ -27,6 +27,7 @@ const INJECT = opt('--inject', null) ? fs.readFileSync(opt('--inject'), 'utf8') 
 const FAR = +opt('--far', 0);
 const DUR = opt('--dur', null) ? opt('--dur').split('-').map(Number) : null, DUR_OFF = 4.1;   // --dur 20-25: độ dài VIDEO phải nằm trong khoảng (anh dặn 31/10) · video ≈ lúc hạ địch + ~4.1s cảnh zoom con thắng   // --far N: trận phải có ≥N lần hố đen (The Void) nuốt đạn đã bay XA (thấy rõ đường đạn bị nuốt — anh dặn 30/10)
 const WIN = opt('--win', null), CLOSE = opt('--close', null) == null ? null : +opt('--close'), TRIES = +opt('--tries', 12), MAXSEC = +opt('--max', 240);
+const REDUB = opt('--redub', '');   // 🔊 (anh 01/12 tối) --redub <video cũ.mp4>: chạy lại đúng seed (nên kèm --w 360 cho nhanh) CHỈ để lấy tiếng → ghép tiếng mới vào HÌNH CŨ (chép nguyên luồng hình), không quay lại
 const SIM = +opt('--sim', 0), SIMW = +opt('--simw', 360), BEST = +opt('--best', 10), RANDOM = args.includes('--random');
 let SEED = opt('--seed', null) == null ? null : +opt('--seed');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -234,9 +235,11 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   let LG = 0; try { const r = require('child_process').spawnSync('ffmpeg', ['-nostats', '-i', wav, '-af', 'alimiter=limit=0.95,ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
     const m = [...(r.stderr || '').matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); if (m) LG = Math.max(-20, Math.min(10, -14 - parseFloat(m[1]))); } catch (e) {}
   if (Math.abs(LG) > 0.3) console.log(`🔉 cân độ to về −14 LUFS: ${LG > 0 ? '+' : ''}${LG.toFixed(1)} dB`);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmpV, '-i', wav, '-filter_complex', `[1:a]alimiter=limit=0.95,volume=${LG.toFixed(2)}dB,alimiter=limit=0.89[a]`, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], { stdio: 'inherit' });
-  fs.unlinkSync(planF); fs.unlinkSync(wav); fs.unlinkSync(tmpV);
+  if (REDUB && !fs.existsSync(REDUB)) throw new Error('không thấy video --redub ' + REDUB);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', REDUB || tmpV, '-i', wav, '-filter_complex', `[1:a]alimiter=limit=0.95,volume=${LG.toFixed(2)}dB,alimiter=limit=0.89[a]`, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], { stdio: 'inherit' });
+  if (!args.includes('--keep-plan')) fs.unlinkSync(planF); fs.unlinkSync(wav); fs.unlinkSync(tmpV);   // --keep-plan: giữ <out>.plan.json (lịch tiếng đã trộn) để soát tiếng nào kêu lúc nào
   console.log(`✅ ${OUT}  (seed ${SEED} · ${END.toFixed(1)}s · ${plan.length} tiếng · mất ${((Date.now() - T0) / 1000).toFixed(0)}s)`);
+  if (REDUB) { console.log(`🔊 đã thay tiếng vào hình của ${REDUB}`); return; }   // chỉ thay tiếng: không ghi lịch sử lần quay
   // 📝 ghi LỊCH SỬ lần quay (anh 20/11: chỉ vào leaderboard khi Short đã đăng — make.js tự đưa vào)
   try { const W = _fin.win ? (FFA ? [_fin.win] : (_fin.win === 'a' ? TA : TB)) : [];
     require('./leaderboard/record.js').record({ title: path.basename(OUT), win: W, seed: SEED, t: END }); console.log(`🏆 đã ghi kết quả: ${W.join(' & ') || 'hoà'} thắng → lịch sử tools/leaderboard/history.json (chưa vào leaderboard — chờ Short lên kênh)`); }
