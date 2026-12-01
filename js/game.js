@@ -16374,6 +16374,12 @@ function _clpTpTick(f){
   f._tpPend=null;
 }
 // bản tô 1 màu của ảnh nhân vật (để loé sáng đúng hình người) — cache theo màu
+// 💥 tô ĐỎ thân meme lúc trúng đòn: 1 canvas nháp DÙNG CHUNG (không tạo canvas mỗi khung, không lưu bản đỏ cho từng khung ảnh động → không tốn RAM)
+let _hitRedC=null;
+function _hitRedDraw(src,sx,sy,sw,sh,dw,dh){ if(!src || sw<=0 || sh<=0) return; const k=Math.min(1,320/Math.max(sw,sh)), cw=Math.max(1,Math.round(sw*k)), ch=Math.max(1,Math.round(sh*k));
+  const c=_hitRedC||(_hitRedC=document.createElement('canvas')); if(c.width<cw) c.width=cw; if(c.height<ch) c.height=ch; const g=c.getContext('2d');
+  g.globalCompositeOperation='source-over'; g.clearRect(0,0,cw,ch); g.drawImage(src,sx,sy,sw,sh,0,0,cw,ch); g.globalCompositeOperation='source-in'; g.fillStyle='#ff1a1a'; g.fillRect(0,0,cw,ch); g.globalCompositeOperation='source-over';
+  ctx.save(); ctx.globalAlpha*=0.62; ctx.drawImage(c,0,0,cw,ch,-dw/2,-dh/2,dw,dh); ctx.restore(); }
 function _tintMask(img,col){
   img._tintC=img._tintC||{}; if(img._tintC[col]) return img._tintC[col];
   const src=_stickerMask(img), c=document.createElement('canvas'); c.width=src.width; c.height=src.height;
@@ -21958,7 +21964,7 @@ class Fighter {
     if(this.type==='commandercat') _cmTick(this);   // 🎖️ chu kỳ tỉnh táo / hồi tưởng PTSD — chạy cả lúc choáng
     if(this.type==='saiyanmarmot') _mmTick(this);
     if(this.type==='breadcat') _bcTick(this);   // 🍞 lát bánh mì bơ: trôi / lật / hồi máu / chạm lưng → Bread Paradox   // 🦫 đếm bước → gồng → hoá Super Saiyan (choáng thì tự dừng đếm)
-    this.flash=Math.max(0,this.flash-1);
+    this.flash=Math.max(0,this.flash-1); if(this._hitFl>0) this._hitFl--;   // 💥 nhấp nháy đỏ khi trúng đòn
     if(this._cgSay && !this._cgSay.perm && --this._cgSay.life<=0) this._cgSay=null; // 😎 Chill Guy: đếm ngược bong bóng thoại (perm=true thì không bao giờ tự tắt)
     if(this._wgAnimT>0) this._wgAnimT--; // 🌬️ The Unknown Guy: đếm ngược 1s chạy hoạt ảnh lúc có sự kiện
     this.reflectFlash=Math.max(0,this.reflectFlash-1);
@@ -26433,6 +26439,9 @@ class Fighter {
     // (Holy Cat: ĐÃ BỎ sét phản đòn khi bị đánh — giờ chỉ giật sét theo hồi chiêu 3s)
     if(!isBurn){
       this.flash=12; this.actionState='hurt'; this.actionTimer=16;
+      // 💥 (anh 01/12 tối "tăng effect để thể hiện rõ khi meme nhận sát thương" → "rung méo nhẹ + nhấp nháy là ổn" → "nhấp nháy nhanh ĐỎ, trắng khó nhìn") NHẤP NHÁY ĐỎ thân + nảy jelly nhẹ (ở phần vẽ).
+      //    Bỏ qua dame liên tục (cháy / độc / DOT) và dame lẻ < 8 (khỏi nháy liên tục). Không dùng Math.random (giữ seed).
+      if(!isDot && dmg>=8) this._hitFl=Math.max(this._hitFl||0,8);   // nhấp nháy đỏ nhanh (bật 2 khung · tắt 2 khung × 2–3 lần)
       // micro hit-stop cho đòn nặng (không phá skill spam: có cooldown)
       if(dmg>=150 && hitStopCD<=0){ hitStopFrames=2; hitStopCD=18; }
     }
@@ -26722,12 +26731,10 @@ class Fighter {
     }
 
     // dame shake — stronger, more violent
-    if(this.flash>0){
-      const shakeT = this.flash/12;
-      offX += Math.sin(this.flash*3.1)*s*0.18*shakeT;
-      offY += Math.cos(this.flash*2.7)*s*0.12*shakeT;
-      scaleX *= 1+0.12*shakeT; scaleY *= 1-0.12*shakeT;
-      rotation += Math.sin(this.flash*2)*0.08*shakeT;
+    // 🍮 (anh 01/12 tối "rung méo nhẹ thôi, kiểu jelly nhẹ nhàng, nhiều quá lố") trúng đòn = NẢY JELLY nhẹ: co giãn ~5% dao động tắt dần, KHÔNG dịch / xoay. Khống chế cứng thì đứng yên.
+    if(this.flash>0 && !this._isHardCC()){
+      const shakeT = Math.min(1,this.flash/12), _j=Math.sin((12-Math.min(12,this.flash))*1.3)*0.055*shakeT;
+      scaleX *= 1+_j; scaleY *= 1-_j*0.9;
     }
 
     // depressed lament shake — nhẹ nhàng hơn, rung ngang
@@ -27533,6 +27540,7 @@ class Fighter {
       }
       else if(!_lcRibbon){ if(this.type==='boxingcat') _bxAuraDraw(this,img,_sx,_sy,_sw,_sh,dw,dh); else if(this.type==='angrycat') _acAuraDraw(this,img,_sx,_sy,_sw,_sh,dw,dh);   // 🥊🔥 hào quang lửa lúc tích dame (sau lưng thân)
         ctx.drawImage((this._biteHoles&&this._biteHoles.length) ? _biteMask(this,img) : _stickerMask(img), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh);   // 🦷 có vết Friend gặm thì vẽ bản đã khuyết
+        if((this._hitFl||0)>0 && (this._hitFl>>1)%2===0 && !this.dead) _hitRedDraw((this._biteHoles&&this._biteHoles.length) ? _biteMask(this,img) : _stickerMask(img), _sx,_sy,_sw,_sh, dw,dh);   // 💥 NHẤP NHÁY ĐỎ nhanh lúc trúng đòn (anh 01/12 tối: trắng khó nhìn)
         if(this.type==='boxingcat') _bxHoldPost(this,img,dw,dh); }   // 🥊💪 giữ lực ≥800: bóng mặt + mắt sáng
       if(this.type==='catexe'){ this._cxXf=ctx.getTransform(); this._cxDraw={img,sx:_sx,sy:_sy,sw:_sw,sh:_sh,dw,dh}; }   // 💻 cho nhiễu RGB / loé sáng / bản sao bám đúng thân
       if(this.type==='droolingcat'){ this._dlXf=ctx.getTransform(); this._dlDW=dw; this._dlDH=dh; this._dlTick=tick; }   // 👄 chụp ĐÚNG phép biến hình đang vẽ ảnh (nhún, lắc, lật, phóng…) để dãi bám chuẩn mồm
