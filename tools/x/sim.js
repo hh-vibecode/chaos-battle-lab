@@ -4,6 +4,7 @@
 //   --vs all     : đấu với MỌI meme trong roster (trừ trainingdummy / fanchar)
 //   --n          : số seed mỗi cặp (seed, seed+1, …) — cùng seed ra cùng trận
 //   --slow       : vẫn VẼ (mặc định tắt vẽ cho nhanh, logic trận giữ nguyên)
+//   --song type=key : meme nhạc chỉ chơi đúng 1 bài (vd electricguitarcat=guitar_yousayrun)
 //   --force/--extra : js chạy ngay sau START / js trả thêm số liệu lúc hết trận (vd "btcCats.length")
 //   --dps        : ĐO DAME (anh 26/11): đấu BÙ NHÌN bất tử đi lại như meme thường, đánh lại 40/0.8s, chạy đủ --max (mặc định 25s ảo).
 //                  Chuẩn: ~1000–1200 dame trong 22–25s là meme ổn. Thân bù nhìn mượn meme --vs (mặc định cheems), skill bị tắt.
@@ -19,12 +20,12 @@ const up = async (u) => { try { const r = await fetch(u, { signal: AbortSignal.t
   if (!(await up('http://127.0.0.1:8765/index.html'))) { spawn(NODE, [path.join(__dirname, 'serve.js')], { cwd: ROOT, detached: true, stdio: 'ignore', env: process.env }).unref(); for (let i = 0; i < 40 && !(await up('http://127.0.0.1:8765/index.html')); i++) await sleep(250); }
   const launch = !(await up(`http://127.0.0.1:${PORT}/json/version`));
   const vsArg = opt('--vs', DPS ? 'cheems' : '');
-  const cfg = { dummy: DPS && !IMM, immortal: IMM, me: ME, vs: vsArg, n: N, seed: SEED, max: MAX, fast: !has('--slow'), force: opt('--force', ''), extra: opt('--extra', '') };
+  const cfg = { dummy: DPS && !IMM, immortal: IMM, me: ME, vs: vsArg, n: N, seed: SEED, max: MAX, fast: !has('--slow'), force: opt('--force', ''), extra: opt('--extra', ''), song: opt('--song', '') };   // --song electricguitarcat=guitar_yousayrun: meme nhạc chỉ chơi 1 bài (giống render-match --song)
   const steps = [
     'goto index.html', 'reload',
     "eval (async()=>{ (0,eval)(await (await fetch('/tools/x/sim-inject.js?'+Date.now())).text()); return 'sim ok'; })()",
     // cả loạt chạy trong 1 eval / trận (eval của cdp tối đa 2 phút)
-    `eval window.__cfg=${JSON.stringify(cfg)}; window.__list=(__cfg.vs==='all'?roster.map(c=>c.charKey).filter(k=>k&&k!==__cfg.me&&k!=='trainingdummy'&&k!=='fanchar'):__cfg.vs.split(',').filter(Boolean)); window.__jobs=[]; for(const o of __list) for(let i=0;i<__cfg.n;i++) __jobs.push([o,__cfg.seed+i]); window.__res=[]; __jobs.length+' trận'`,
+    `eval window.__cfg=${JSON.stringify(cfg)}; window.__list=(__cfg.vs==='all'?roster.map(c=>c.charKey).filter(k=>k&&k!==__cfg.me&&k!=='trainingdummy'&&k!=='fanchar'):__cfg.vs.split(',').filter(Boolean)); window.__jobs=[]; for(const o of __list) for(let i=0;i<__cfg.n;i++) __jobs.push([o,__cfg.seed+i]); window.__res=[]; window.__songOnly=__cfg.song?Object.fromEntries(__cfg.song.split(',').map(kv=>kv.split('='))):null; __jobs.length+' trận'`,
   ];
   const jobs = vsArg === 'all' ? 400 : vsArg.split(',').filter(Boolean).length * N;
   for (let k = 0; k < jobs; k++) steps.push(`eval (async()=>{ const j=__jobs[${k}]; if(!j) return 'END'; const r=await __sim.run(__cfg.me,j[0],{seed:j[1],max:__cfg.max,fast:__cfg.fast,dummy:__cfg.dummy,immortal:__cfg.immortal,force:__cfg.force||null,extra:__cfg.extra||null}); __res.push(r); return 'R '+JSON.stringify(r); })()`);
