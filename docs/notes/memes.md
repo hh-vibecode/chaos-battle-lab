@@ -236,6 +236,7 @@
 - Số dame / xác suất đều em tự đặt (đo vài trận 23/11: thua sát Ricardo, Commander; rơi khỏi sân 1/6 trận).
 
 ## 🐱 Battle Cat (`battlecat`, 26/11/2026) — khối `BTC_*` / `_btc*` trong js/game.js (ngay sau khối Cat.exe)
+- ⚠️ (anh 01/12) Bị DỨT ĐIỂM trước mốc gọi (1 đòn từ trên mốc xuống 0) là THUA LUÔN, không kịp gọi mèo / Cat God — đúng luật, code đã thế (`_btcTick` chỉ xét mốc khi `hp>0`). Không ép trận lúc nào cũng có thần; lọc seed thì chấp nhận cả trận này.
 - Ý tưởng fan "Meme idea number 2" anh dán 26/11, anh giao: thêm vào game + cân chỉ số, VFX / hình / tiếng em tự lo.
 - Ảnh: lấy ảnh gốc trên Battle Cats Wiki (fandom: `000_1` Cat, `001_2` Wall Cat = Tank Cat dạng 2, `091_2` Crazed Macho Cat = Crazed Cat dạng 2, `E_367` The Cat God bay nằm + `E_419` Cat God đứng)
   → GPT vẽ lại y nguyên lên phông xanh (skill ve-anh-gpt) → `gkey.js` → webp. Cat God bản gốc trần truồng bị GPT chặn (safety) → vẽ lại kèm KHĂN QUẤN HÔNG trắng y bản Cat God đứng (`E_419`), giữ nguyên tư thế bay.
@@ -292,6 +293,7 @@
 - Ảnh = ảnh GỐC trên mạng (mèo đầu cú trên khúc gỗ, nền cỏ), tách nền rembg BiRefNet (CPU) — KHÔNG vẽ GPT (anh dặn: ưu tiên ảnh nguyên bản, GPT chỉ hỗ trợ).
 - Tiếng: `owl_newsoul` (myinstants "meowl", New Soul tăng tốc, đoạn 0.7–4.9s) · `owl_hoot` · `owl_flap`. Khối code `MWL_*` / `_mwl*`.
 - VFX RIÊNG = LÔNG VŨ (anh bắt lỗi: tia nắng / loé sáng nhiều meme đã có; khuông nhạc là của Violin Bumblebee): lông bay, lông tơ rơi như tuyết, lông DÍNH dần lên địch lúc hát rồi bung ra, dấu chân cú chữ X.
+- ✅ (anh 01/12) Lúc hát: lông vũ BAY TỚI từ khắp nơi (cả ngoài khung, góc vàng + lệch → trông ngẫu nhiên), cuống lao trước, CẮM vào mép thân địch (phần lông chĩa ra ngoài, rung bật lúc cắm), dày dần tới 44 chiếc (~52 chiếc / 4.2s), hết bài BUNG ra theo hướng cắm. Không bay tới từ phía Meowl (khỏi xuyên qua ảnh Meowl). Trước đây lông hiện sẵn trong lòng ảnh địch (anh chê). Toàn bộ băm theo tick, không đụng seed.
 - Số tự đặt: cú vồ 120 / 1.9s tầm 300 · New Soul giây 7 hoặc 60% máu rồi mỗi 15s, 4.2s, 45 dame / 0.5s, hồi 30 / nhịp · ngẩn ngơ = HARD CC (`_hardCC`). Sim: 1260 dame/25s, thắng Huh Cat 8/8, Gigachad 4/8, Doge 0/8.
 - Info chọn: "Came to this strange world. Brought talons." (nháp khác: "It's a new soul. Same old claws." · "Nine lives, zero neck limits." · "Half cat, half owl, fully confused.")
 

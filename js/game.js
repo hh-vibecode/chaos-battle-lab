@@ -13551,7 +13551,7 @@ const MWL_TPS=60*GAME_SPEED*TIME_SCALE;
 const MWL_SW_CD=Math.round(1.9*MWL_TPS), MWL_SW_UP=Math.round(0.3*MWL_TPS), MWL_SW_GLIDE=Math.round(0.65*MWL_TPS), MWL_SW_DIVE=Math.round(0.16*MWL_TPS), MWL_SW_LAND=Math.round(0.22*MWL_TPS),
       MWL_SW_DMG=120, MWL_SW_RANGE=300, MWL_SW_KB=8;
 const MWL_SONG_FIRST=Math.round(6*MWL_TPS), MWL_SONG_CD=Math.round(11*MWL_TPS), MWL_SONG_T=Math.round(4.2*MWL_TPS), MWL_SONG_BEAT=Math.round(0.5*MWL_TPS),
-      MWL_SONG_DMG=30, MWL_SONG_HEAL=10, MWL_SONG_AT=0.6, MWL_SONG_KB=11, MWL_CAM_T=Math.round(1.5*MWL_TPS), MWL_CAM_Z=1.85, MWL_STUCK_MAX=16;
+      MWL_SONG_DMG=30, MWL_SONG_HEAL=10, MWL_SONG_AT=0.6, MWL_SONG_KB=11, MWL_CAM_T=Math.round(1.5*MWL_TPS), MWL_CAM_Z=1.85, MWL_STUCK_MAX=44, MWL_IN_EVERY=Math.max(1,Math.round(MWL_SONG_T/52)), MWL_IN_T=Math.round(0.42*MWL_TPS);   // (anh 01/12) lông BAY TỚI từ khắp nơi cắm chi chít vào địch: ~1 chiếc / MWL_IN_EVERY tick, bay MWL_IN_T
 let mwlFx=[], mwlSong=null;
 const _mwH=a=>{ const s=Math.sin(a*12.9898+78.233)*43758.5453; return s-Math.floor(s); };
 function _mwlS(f){ return f._mwl||(f._mwl={ph:null,t:0,cd:Math.round(1.0*MWL_TPS),songCd:MWL_SONG_FIRST,songs:0,h:0,tgt:null,dir:1,land:0}); }
@@ -13595,17 +13595,25 @@ function _mwlSongStart(f,M){ M.ph='song'; M.t=0; M.songs++; M.h=0; f._mwlAir=fal
   for(const o of fighters){ if(o.team===f.team || o.dead || o.hp<=0 || _sdGone(o)) continue; o._mwlTrance=MWL_SONG_T; o.stun=Math.max(o.stun||0,MWL_SONG_T); } }
 function _mwlSongTick(f,M){ M.t++; if(mwlSong) mwlSong.t=M.t;
   if(M.t%3===0 && mwlFx.length<160){ const i=M.t; mwlFx.push({k:'down',x:_mwH(i*1.7)*W,y:-10-_mwH(i*2.3)*40,vx:(_mwH(i*3.9)-0.5)*0.6,vy:0.7+_mwH(i*5.3)*0.7,s:(3+3*_mwH(i*7.1))*W/480,ph:_mwH(i*9.7)*6,t:0,T:Math.round(4.5*MWL_TPS)}); }   // lông tơ rơi như tuyết
+  if(M.t%MWL_IN_EVERY===0) for(const o of fighters){   // 🪶 (anh 01/12) lông vũ BAY TỚI từ khắp nơi (cả ngoài khung), cuống lao trước, CẮM vào mép thân địch
+    if(o.team===f.team || o.dead || o.hp<=0 || _sdGone(o)) continue; const L=o._mwlFe||(o._mwlFe=[]);
+    const n=(o._mwlIn=(o._mwlIn||0)+1); if(L.length+mwlFx.filter(q=>q.k==='in'&&q.o===o).length>=MWL_STUCK_MAX) continue;
+    let a=n*2.39996+(_mwH(n*3.3+o.x*0.01)-0.5)*0.9;   // góc vàng + lệch → rải đều quanh thân, trông ngẫu nhiên
+    { const am=Math.atan2(f.y-o.y,f.x-o.x); let d=Math.atan2(Math.sin(a-am),Math.cos(a-am)); if(Math.abs(d)<1.1) a=am+Math.PI-d*1.8; }   // KHÔNG bay tới từ phía Meowl (bay xuyên qua người Meowl trông như lông nằm trong ảnh nó) → lật sang phía kia
+    mwlFx.push({k:'in',o,a,rr:0.62+0.22*_mwH(n*5.1),s:0.19+0.1*_mwH(n*7.3),c:_mwH(n*4.1)<0.5?0:1,d0:W*(0.32+0.3*_mwH(n*2.7)),bend:(_mwH(n*8.9)-0.5)*0.9,t:0,T:Math.round(MWL_IN_T*(0.8+0.45*_mwH(n*6.1)))}); }
   if(M.t%MWL_SONG_BEAT===0){ let n=0;
     for(const o of _mwlFoes(f.team)){ _mwlHit(o,MWL_SONG_DMG,f); n++;
       if(fighters.includes(o)){ o._mwlTrance=Math.max(o._mwlTrance||0,MWL_SONG_T-M.t); o.stun=Math.max(o.stun||0,MWL_SONG_T-M.t);
-        const L=o._mwlFe||(o._mwlFe=[]); for(let j=0;j<2 && L.length<MWL_STUCK_MAX;j++){ const q=L.length+M.t; L.push({ox:(_mwH(q*1.3)-0.5)*1.3,oy:(_mwH(q*2.1)-0.55)*1.4,r:_mwH(q*3.7)*6.28,c:_mwH(q*4.1)<0.5?0:1,s:(0.22+0.12*_mwH(q*5.9))}); } } }   // lông DÍNH lên người địch
+      } }
     if(n){ const h=Math.min(MWL_SONG_HEAL,f.maxHp-f.hp); if(h>0){ f.hp+=h; _healFloat(f.x,f.y,f.size,h,f); } }
     _mwlFeathers(f.x,f.y-f.size*0.2,3,1.4,true); }   // phồng ngực theo nhịp → lông bay lên
   if(M.t>=MWL_SONG_T) _mwlSongEnd(f,M,false); }
 function _mwlSongEnd(f,M,dead){ M.ph=null; M.cd=Math.round(0.6*MWL_TPS); M.songCd=MWL_SONG_CD; mwlSong=null;
   for(const o of fighters){ if((o._mwlTrance||0)>0){ o._mwlTrance=0; o.stun=Math.min(o.stun||0,2); }
-    if(o._mwlFe && o._mwlFe.length){ for(const q of o._mwlFe){ const a=Math.atan2(q.oy,q.ox||0.01), v=3+4*_mwH(q.r*7);   // lông trên người địch bung ra
-        mwlFx.push({k:'fe',x:o.x+q.ox*o.size,y:o.y+q.oy*o.size,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,r:q.r,vr:(_mwH(q.r)-0.5)*0.4,s:q.s*o.size*0.9,c:q.c,t:0,T:Math.round(1.2*MWL_TPS),ph:q.r}); } o._mwlFe=null; } }
+    if(o._mwlFe && o._mwlFe.length){ for(const q of o._mwlFe){ const P=_mwlStuckXY(o,q), v=3.5+4.5*_mwH(q.a*7);   // lông cắm trên người địch BUNG ra theo hướng cắm
+        mwlFx.push({k:'fe',x:P[0],y:P[1],vx:Math.cos(q.a)*v,vy:Math.sin(q.a)*v-1.5,r:q.a,vr:(_mwH(q.a*3)-0.5)*0.4,s:q.s*o.size,c:q.c,t:0,T:Math.round(1.2*MWL_TPS),ph:q.a}); } o._mwlFe=null; } o._mwlIn=0; }
+  for(let i=mwlFx.length-1;i>=0;i--){ const q=mwlFx[i]; if(q.k!=='in') continue; const P=_mwlInXY(q);   // lông đang bay tới → văng đi luôn
+    mwlFx[i]={k:'fe',x:P[0],y:P[1],vx:Math.cos(q.a)*3,vy:Math.sin(q.a)*3-1,r:q.a,vr:0.2,s:q.s*q.o.size,c:q.c,t:0,T:Math.round(0.9*MWL_TPS),ph:q.a}; }
   if(dead) return;
   playSample('owl_hoot',0.9); addShake(9,14); _mwlFeathers(f.x,f.y,22,6.5,false);
   for(const o of fighters){ if(o.team===f.team || o.dead) continue; const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1; if(d>f.size*5) continue; if(!o._gkStuck && !o._gkHeld){ o.vx=dx/d*MWL_SONG_KB; o.vy=dy/d*MWL_SONG_KB; } } }
@@ -13614,7 +13622,8 @@ function _mwlWorldTick(){
   for(const o of fighters){ if(o.dead && o._mwlFe) o._mwlFe=null; if(!(o._mwlTrance>0)) continue; o._mwlTrance--; const S=mwlSong&&mwlSong.f; if(!S || o.dead){ o._mwlTrance=0; continue; }
     const dx=S.x-o.x, dy=S.y-o.y, d=Math.hypot(dx,dy)||1; if(d>(S.size+o.size)*1.5){ o.x+=dx/d*0.55*W/480; o.y+=dy/d*0.55*W/480; } }
   for(let i=mwlFx.length-1;i>=0;i--){ const q=mwlFx[i]; q.t++;
-    if(q.k==='fe'){ q.vx*=0.95; q.vy=q.vy*0.95+0.06; q.x+=q.vx+Math.sin(q.t*0.12+q.ph)*0.5; q.y+=q.vy; q.r+=q.vr; }
+    if(q.k==='in'){ if(q.o.dead){ q.t=q.T+1; } else if(q.t>=q.T){ const L=q.o._mwlFe||(q.o._mwlFe=[]); L.push({a:q.a,rr:q.rr,s:q.s,c:q.c,j:0}); q.o._mwlHitT=tick; mwlFx.splice(i,1); continue; } }
+    else if(q.k==='fe'){ q.vx*=0.95; q.vy=q.vy*0.95+0.06; q.x+=q.vx+Math.sin(q.t*0.12+q.ph)*0.5; q.y+=q.vy; q.r+=q.vr; }
     else if(q.k==='down'){ q.x+=q.vx+Math.sin(q.t*0.05+q.ph)*0.45; q.y+=q.vy; if(q.y>H+10) q.t=q.T; }
     if(q.t>=q.T) mwlFx.splice(i,1); } }
 // 🦉 động tác thân [sx,sy,ox,oy,rot]
@@ -13637,11 +13646,20 @@ function _mwlDrawUnder(){ const u=W/480;
 function _mwlFeather(x,y,r,s,c,a){ ctx.save(); ctx.translate(x,y); ctx.rotate(r); ctx.globalAlpha=a;
   ctx.fillStyle=c?'#f1e7d2':'#9a7448'; ctx.beginPath(); ctx.moveTo(-s,0); ctx.quadraticCurveTo(-s*0.2,-s*0.42,s,0); ctx.quadraticCurveTo(-s*0.2,s*0.42,-s,0); ctx.fill();
   ctx.strokeStyle=c?'rgba(120,96,70,0.7)':'rgba(60,40,22,0.8)'; ctx.lineWidth=Math.max(0.6,s*0.09); ctx.beginPath(); ctx.moveTo(-s*1.15,0); ctx.lineTo(s*0.95,0); ctx.stroke(); ctx.restore(); }
+// 🪶 lông cắm: cuống (-x của _mwlFeather) ngập vào mép thân, phần lông chĩa ra ngoài theo góc a · P = tâm chiếc lông
+function _mwlStuckXY(o,q){ const r=o.size*q.rr, L=q.s*o.size; return [o.x+Math.cos(q.a)*(r+L*0.85), o.y+Math.sin(q.a)*(r+L*0.85)]; }
+// lông đang bay tới: từ xa (d0) lao vào điểm cắm, đường hơi cong, cuống lao trước
+function _mwlInXY(q){ const o=q.o, k=Math.min(1,q.t/q.T), e=k*k*(0.6+0.4*k), r=o.size*q.rr, L=q.s*o.size, d=(r+L*0.85)+(q.d0)*(1-e), a=q.a+q.bend*(1-e);
+  return [o.x+Math.cos(a)*d, o.y+Math.sin(a)*d, a]; }
 function _mwlDrawOver(){ const u=W/480;
-  for(const o of fighters){ if(!o._mwlFe || o.dead) continue; const sw=(o._mwlTrance||0)>0?Math.sin(tick*0.11)*0.12:0;   // lông dính trên người địch (rung nhẹ theo nhịp lắc lư)
-    for(const q of o._mwlFe) _mwlFeather(o.x+q.ox*o.size,o.y+q.oy*o.size,q.r+sw,q.s*o.size,q.c,0.95); }
+  for(const o of fighters){ if(!o._mwlFe || o.dead) continue; const sw=(o._mwlTrance||0)>0?Math.sin(tick*0.11)*0.06:0;   // lông cắm trên người địch (rung nhẹ theo nhịp lắc lư)
+    for(const q of o._mwlFe){ q.j=(q.j||0)+1; const P=_mwlStuckXY(o,q), jt=q.j<8?Math.sin(q.j*1.9)*0.22*(1-q.j/8):0;   // vừa cắm: rung bật vài khung
+      _mwlFeather(P[0],P[1],q.a+sw+jt,q.s*o.size,q.c,0.97); } }
   for(const q of mwlFx){ const k=q.t/q.T;
-    if(q.k==='fe') _mwlFeather(q.x,q.y,q.r,q.s,q.c,Math.min(1,(q.T-q.t)/14));
+    if(q.k==='in'){ const P=_mwlInXY(q), sz=q.s*q.o.size, a0=Math.min(1,q.t/5);
+      _mwlFeather(P[0]+Math.cos(P[2])*sz*0.9,P[1]+Math.sin(P[2])*sz*0.9,P[2],sz,q.c,0.28*a0);   // bóng mờ phía sau = vệt bay
+      _mwlFeather(P[0],P[1],P[2],sz,q.c,a0); }
+    else if(q.k==='fe') _mwlFeather(q.x,q.y,q.r,q.s,q.c,Math.min(1,(q.T-q.t)/14));
     else if(q.k==='down'){ ctx.save(); ctx.globalAlpha=0.85*Math.min(1,(q.T-q.t)/20); ctx.strokeStyle='#f7f2e8'; ctx.lineWidth=Math.max(0.6,q.s*0.22); ctx.lineCap='round';   // lông tơ: vài sợi toả từ 1 điểm
       for(let j=0;j<5;j++){ const a=j/5*Math.PI*2+q.ph+q.t*0.01; ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineTo(q.x+Math.cos(a)*q.s,q.y+Math.sin(a)*q.s); ctx.stroke(); } ctx.restore(); } } }
 
