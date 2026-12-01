@@ -118,6 +118,8 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - 🎬 (anh 26/11, giữ chân Shorts) Edit video trận: video VÀO THẲNG trận ở chỗ 2 con SẮP VA CHẠM (còn ~0.3–0.5s là chạm nhau / ra skill), cắt hết đoạn đi bộ đầu — tối ưu tối đa thời gian.
   ⛔ KHÔNG đưa 1–2s cao trào lên mở đầu nữa (anh bỏ 26/11 tối: "rắc rối") — không hook, không transition kéo màn.
   ✅ (anh duyệt 29/11) MỞ ĐẦU = khung CẬN 2 mặt lúc sắp chạm → kéo ra toàn sân trong 1.5s (`tools/x/short-open.py`, quay kèm `--inject tools/x/tl-inject.js`; skill xuat-video). Luân phiên SÂN (màu / map) giữa các Short để kênh không "cùng 1 khung hình".
+  ✂️ (anh 01/12) KẾT THÚC = CẮT NGAY sau đòn quyết định: video hết đúng khoảnh khắc đòn cuối hạ gục đối thủ (bỏ zoom con thắng / giữ khung cuối) — bớt người thoát ở 2s cuối, tăng xem lại.
+  `short-open.py` tự dò giây hạ gục từ `.tl.json` và cắt 0.4s sau đó (`--end`, `-1` = giữ đuôi). Trận có cảnh thắng là ĐIỂM NHẤN (Boxing Cat hết bài, Arbiter "Pathetic."…) → hỏi anh. Cách khác: làm vòng LẶP mượt về đầu video.
 - 🎯 (anh 26/11 tối, xem lịch đăng: 8/10 trận quay 26/11 bị bỏ vì LỖI hoặc RẤT CHÁN, chỉ giữ Cat.exe vs A Lotta + Giant Friend vs Evil Gary) Mỗi trận quay PHẢI CÓ ĐIỂM NHẤN — 1 khoảnh khắc riêng người xem nhớ được:
   cutscene / tương tác ĐẶC BIỆT giữa 2 skill (vd Giant Friend khổng lồ, Cat.exe lag giật, Commeowder hồi tưởng, Cat God 2%, hoá Mặt Trời ngược dòng) — "thắng sát còn 1 máu" KHÔNG đủ.
   Kế hoạch trận ghi cột "ĐIỂM NHẤN" (giây nào, chuyện gì); lọc seed CÓ điểm nhấn đó; quay xong XEM khung quanh điểm nhấn + soát LỖI (vật kẹt, VFX sai, meme lơ lửng…) rồi mới đưa anh.

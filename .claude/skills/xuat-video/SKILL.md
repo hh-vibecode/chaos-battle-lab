@@ -65,6 +65,9 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 ### 🎬 MỞ ĐẦU SHORT "cận mặt → kéo ra" (anh DUYỆT 29/11 — áp MỌI trận quay Shorts)
 - Quay LUÔN kèm `--inject tools/x/tl-inject.js` → ra `<video>.tl.json` (vị trí + máu từng khung; chỉ đọc, không đổi trận). Có `--inject` khác (vd inject-diemnhan.js) thì nối 2 file thành 1 rồi truyền.
 - Quay xong: `python3 tools/x/short-open.py out/X.mp4 --lead 0.2 --fill 0.95 --hold 0.25 --out "out/X - mo dau.mp4"` → video vào thẳng lúc còn 0.2s là 2 con chạm, khung đầu CẬN 2 mặt (~x1.5), giữ cận qua cú chạm đầu rồi kéo ra toàn sân, xong trong 1.5s; phần sau y video gốc. Bản đưa anh = bản " - mo dau".
+- ✂️ (anh 01/12) **CẮT ĐUÔI ngay sau đòn quyết định**: cùng lệnh trên tự dò giây HẠ GỤC (khung đầu có 1 đội chết sạch trong `.tl.json`) và cho video HẾT 0.4s sau đó (đủ thấy cú cuối trúng + đối thủ vỡ / ngã), tiếng nhỏ dần 40ms cho khỏi bụp. Bỏ zoom con thắng + 0.6s giữ khung cuối của render-match → bớt người thoát ở 2s cuối, tăng xem lại.
+  `--end 0.6` = giữ lâu hơn · `--end -1` = giữ hết đuôi như cũ · `--ko <giây>` = tự đặt giây hạ gục nếu dò sai. Log in `✂️ hạ gục lúc …s → video hết ở …s`. Soát: chụp 1.2s cuối (`ffmpeg -sseof -1.2 … tile=6x1`) xem khung cuối đúng lúc đòn trúng.
+  Trận mà cảnh SAU hạ gục là điểm nhấn (Boxing Cat DEATH PUNCH nhạc hết bài, Arbiter "Pathetic.", Evil Gary biến mất, Catvader "I am your father") → hỏi anh giữ hay cắt. Cách thay thế anh cho: vòng LẶP mượt về khung đầu.
 - Video trận đưa anh: TỐI ĐA 28s (trừ trận có cutscene đặc biệt).
 
 2vs2: DÙNG `render-match.js out.mp4 --a k1,k2 --b k3,k4 [--win a|b|any] [--domain 4.5] [--inject f.js]` (11/11: có nhạc ảo → meme nhạc như Azel/Guitar/Muỗi khớp tiếng; chọn trận đội thắng còn ít máu nhất). `render-duo.js` cũ cho nhạc chạy giờ thật → meme nhạc lệch tiếng, đừng dùng.
