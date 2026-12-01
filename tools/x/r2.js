@@ -84,4 +84,5 @@ async function usage() {   // dung lượng (chính xác, đếm file trong buck
   for (const o of l) { const p = o.key.split('/')[0]; by[p] = (by[p] || 0) + o.size; }
   return { bytes, files: l.length, byPrefix: by, ops: counted(), month: month(), free: FREE, cap: LIMIT, at: Date.now() };
 }
-module.exports = { ok: true, list, presign, put, usage };
+const rm = key => req('DELETE', key);
+module.exports = { ok: true, list, presign, put, usage, rm };
