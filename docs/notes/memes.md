@@ -144,7 +144,14 @@
 - ⚠️ GPT CHẶN vẽ tư thế mới của NGƯỜI NỔI TIẾNG (nhận ra từ ảnh mẫu, kể cả ảnh GPT tự vẽ) — vẽ được 1 ảnh ném bóng rồi bị chặn hết. Cần thêm tư thế → anh tự vẽ ChatGPT, hoặc làm chuyển động bằng code từ ảnh có sẵn.
 - `lb_sing` / `lb_ult` (bản đầu) không còn dùng.
 
-## 👁️ FRIEND - Eldritch Apocalypse (`friendeldritch`, 11/11/2026) — khối `FE_*` / `_fe*` trong js/game.js
+## 😱 Beluga gặp Giant Friend — TƯƠNG TÁC ĐẶC BIỆT (anh 01/12, js/game.js khối `BL_GF_*` / `_blGF` / `_blLW*` / `_blDust*`)
+- Mọi tin nhắn (kể cả chữ đỏ) chỉ còn KÊU CỨU (ahh, ahhhhhhhhhhhhhhhh mommy, how can i fight this…) · lắc qua lắc lại hoảng loạn cả trận (vẽ, không đổi logic).
+- Mỗi lần hét: zoom nhẹ (1.22×) + rung mạnh + tiếng `bl_ahh1` (hét Tom & Jerry, câu ngắn) / `bl_ahh2` (mèo hét, câu dài).
+- Dính đòn đầu → ảnh mèo mếu khóc `assets/img/beluga/BL_CRY.webp` tới hết trận (⏳ CHƯA CÓ FILE: anh gửi ảnh, tách nền, cao 420px).
+- Hết máu (chế độ có máy quay): zoom nhanh 1.9×, về lại ảnh thường, gõ "really bro, u want me fight this", tan thành BỤI bay theo gió (không vỡ mảnh).
+  ⏳ Anh 01/12: câu cuối phải diễn NGAY TRƯỚC KHI BOM VĨ THÚ chạm Beluga (đòn mới của Giant Friend) → nổ → tan bụi trong gió nổ.
+
+## 👁️ Giant Friend (`friendeldritch`, 11/11/2026; anh đổi tên 01/12, trước là "FRIEND - Eldritch Apocalypse") — khối `FE_*` / `_fe*` trong js/game.js
 - To gấp 2 Friend (size 88; anh hạ từ gấp 3), dùng CHUNG bộ chiêu + ảnh Friend: mọi chỗ kiểm tra Friend giờ là `_FR_TYPES.has(type)`; roster mặc định trỏ ảnh `assets/avatars/friend/*` (`_FE_SLOTS`).
 - GẦM mỗi 5s (`_feTick`): 10 đợt sóng âm / 1.5s, mỗi đợt 20 dame lên mọi địch + quân triệu hồi, đẩy lùi nhẹ (rung ≤5 — rung >5 bật chớp trắng cỡ sàn).
 - Địch sát người → Friend LAO NHẸ người tới húc 50 + đẩy lùi nhẹ (`_feTenTick`/`_feLungeOff`, chỉ dịch hình). Đã thử đuôi xúc tu → anh bỏ ("không ổn").

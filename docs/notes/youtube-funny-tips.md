@@ -293,7 +293,7 @@ Nguồn: `CHAR_FACTS` trong js/game.js (câu hiện lúc con thắng kết liễ
 - Soldiers don't fight for glory. They fight so the speech will finally end.
 
 ## Giant Friend
-- Eldritch Friend is twice the size of Friend and none of the friendliness.
+- Giant Friend is twice the size of Friend and none of the friendliness.
 - The arena is not dark. Friend is simply standing on top of it.
 - Every roar is ten sound waves in a second and a half. Covering your ears does nothing.
 - The corners were always dark. Now the dark has hands.
