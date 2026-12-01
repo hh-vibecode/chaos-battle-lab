@@ -254,6 +254,7 @@
   ④ lỗ thủng Cat God nuốt CẢ Battle Cat = cảnh "tự hại" rất dễ viral nếu đúng lúc sắp thắng → lọc seed chọn cảnh này.
 
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, 26/11/2026) — khối `GK_*` / `_gk*` trong js/game.js — việc dở: docs/notes/viec-do-26-11.md
+- ✅ (anh 01/12) TIẾNG: chỉ còn meow sóng âm lúc bị đánh ĐẦU TRẬN (trước khi hoá) + 1 meow lúc THẮNG — sau khi hoá KHÔNG còn tiếng meow nào (`_gkMeowBig` chỉ rung màn, vẫn rút 1 số ngẫu nhiên để seed giữ trận). Ném đá xong phải đợi 1.5s mới được bê (`GK_GRAB_AFTER_SLAB`; bê xong đợi 2s mới ném đá như cũ).
 - ✅ (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%, `GK_GIGA_K`) · lúc hoá KHÔNG còn tiếng (bỏ `gk_meow_long`, vẫn rút 1 số ngẫu nhiên để seed cũ giữ nguyên trận) · Gigacat THẮNG → 1 tiếng `gk_meow_big` (meow trầm thường của nó) lúc kết trận.
   Sân Christmas đổi sàn xám → ĐEN THAN (xám chìm màu kem của Gigacat). Trận Gigacat vs Ricardo quay lại seed 16 (thắng còn 60 máu, video 26.4s) → Lô 29-11.
 - ✅ (anh 29/11, Ver 786) ảnh dạng Gigachad CẮT tới đầu đùi (cao 520, giống Gigachad) · ném đá: cúi 0.35 / nhổ 0.3 / giữ 0.15 / bay 0.35s (~1.15s), đá BÁM theo địch, trúng thì ĐẨY LÙI · địch đứng sát thì KHÔNG nhổ sàn, chỗ nhổ không nằm dưới chân địch, đá còn bay thì KHÔNG bê địch · tiếng: lúc hoá chỉ 1 tiếng meow dài gốc (không đổi cao độ, không chồng meow sóng âm), sau đó meow cách nhau ≥6s · HARD CC cứng đơ (`_hardCC`). Sim: thắng Huh Cat 8/8, Gigachad 8/8, Doge 7/8.

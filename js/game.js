@@ -13531,7 +13531,7 @@ function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const 
 //   Hố lõi đá ở lại tới hết trận (sàn 3 lớp: mặt · lõi · trời — chỉ đòn thủng như Cat God mới lộ trời).
 const GK_TPS=60*GAME_SPEED*TIME_SCALE;
 const GK_WAVE_K=0.5, GK_WAVE_R=190, GK_WAVE_KB=[13,7];
-const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS), GK_GIGA_K=0.76, GK_SLAB_AFTER_GRAB=Math.round(2*GK_TPS);   // (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%; 29/11 ×1.6, trước ×2) · bê xong phải đợi 2s mới được đáp đá
+const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS), GK_GIGA_K=0.76, GK_SLAB_AFTER_GRAB=Math.round(2*GK_TPS), GK_GRAB_AFTER_SLAB=Math.round(1.5*GK_TPS);   // (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%; 29/11 ×1.6, trước ×2) · bê xong phải đợi 2s mới được đáp đá · (anh 01/12) đáp đá xong phải đợi 1.5s mới được bê
 const GK_CD=Math.round(3*GK_TPS), GK_GRAB_DMG=250, GK_GRAB_RANGE=30, GK_SLAB_DMG=150,   /* ⚖️ (anh 29/11) bê quật 250 · ném sàn 150 · hoá Gigachad ở 60% máu · 2 chiêu hồi RIÊNG (cdG / cdS, mỗi chiêu 3s) · (anh 27/11) máu về 1000 (anh: "1k máu thôi") + dame 280/210→400/300: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0 · Ricardo 0) — YẾU, chờ anh quyết · (Mac 26/11) máu 3000→2400 + dame 200/150→280/210: trận 22–46s như meme cũ, thắng Doge 6/10 · Ricardo 4/10 · Cheems 9/10 (sim.js) */ GK_SLAB_R=70;
 const GK_SLAM_T=Math.round(0.3*GK_TPS), GK_CROUCH_T=Math.round(0.45*GK_TPS), GK_RIP_T=Math.round(0.35*GK_TPS), GK_HOLD_T=Math.round(0.25*GK_TPS), GK_FLY_T=Math.round(0.55*GK_TPS), GK_THROW_SPD=24;
 // 🪨 (anh 29/11: "đá đáp ra nhanh hơn và chuẩn hơn", "làm trong 1.5s thôi") nhịp RIÊNG của ném sàn: cúi 0.35s · nhổ 0.3s · giữ 0.15s · bay 0.35s (~1.15s cả chiêu), tảng đá bám theo địch lúc bay
@@ -13673,7 +13673,9 @@ function _gkTick(f){ const G=_gkS(f); if(f.dead) return;
 }
 // 🔊 (anh 29/11) sau khi hoá chỉ THỈNH THOẢNG meow: cách lần kêu trước ≥6s (2 chiêu riêng hồi chiêu → trước kia kêu dồn dập)
 const GK_MEOW_GAP=Math.round(6*GK_TPS);
-function _gkMeowBig(f){ const G=f._gk; if(G && G.lastMeow!=null && tick-G.lastMeow<GK_MEOW_GAP) return; if(G) G.lastMeow=tick; playSample('gk_meow_big',1.0); addShake(5,10); gkFx.push({k:'roar',f,t:0,T:Math.round(0.6*GK_TPS)}); }
+function _gkMeowBig(f){ const G=f._gk; if(G && G.lastMeow!=null && tick-G.lastMeow<GK_MEOW_GAP) return; if(G) G.lastMeow=tick;
+  if(AUDIO_SAMPLES.gk_meow_big && !(typeof _rfSndVol==='function' && _rfSndVol('gk_meow_big',1.0)<=0)) Math.random();   // 🔇 (anh 01/12) sau khi hoá KHÔNG còn tiếng meow nào (chỉ giữ meow sóng âm đầu trận + meow lúc thắng) — vẫn rút 1 số ngẫu nhiên như playSample cũ để seed đã lọc giữ nguyên trận
+  addShake(5,10); }
 // 🔊 sóng âm dạng mèo
 function _gkWave(f,d,quiet){ if(!quiet) playSample('gk_meow',0.85); addShake(4,8); f._gk.waveT=12;
   gkFx.push({k:'wave',x:f.x,y:f.y,f,t:0,T:Math.round(0.55*GK_TPS),d});
@@ -13726,7 +13728,7 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
     if(G.t>=GK_S_RIP_T+GK_S_HOLD_T){ const t=G.tgt&&!G.tgt.dead?G.tgt:_findClosestEnemy(f.team,f.x,f.y);
       const lead=GK_S_FLY_T*0.6, tx=t?Math.max(20,Math.min(W-20,t.x+(t.vx||0)*lead)):W-f.x, ty=t?Math.max(20,Math.min(H-20,t.y+(t.vy||0)*lead)):H/2;   // ném ĐÓN ĐẦU chỗ địch sắp tới
       gkSlabs.push({x:S.x,y:S.y,x0:S.x,y0:S.y,x1:tx,y1:ty,s:S.s,seed:S.seed,t:0,T:GK_S_FLY_T,f,team:f.team,rot:0,tgt:t});
-      playSample('punch1',0.55); G.slab=null; G.ph=null; G.cdS=GK_CD; G.tgt=null; G.lunge=14; G.dir=Math.sign(tx-f.x)||G.dir||1; }
+      playSample('punch1',0.55); G.slab=null; G.ph=null; G.cdS=GK_CD; G.cdG=Math.max(G.cdG,GK_GRAB_AFTER_SLAB); G.tgt=null; G.lunge=14; G.dir=Math.sign(tx-f.x)||G.dir||1; }
     return; }
 }
 // 🌍 thế giới (sau _bounceFighters): địch bị nhấc · bị ném bay vào tường · mảnh sàn bay
