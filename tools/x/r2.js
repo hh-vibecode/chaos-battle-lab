@@ -21,7 +21,15 @@ const encKey = k => k.split('/').map(enc).join('/');
 function sigKey(d) { return hmac(hmac(hmac(hmac('AWS4' + K.secret, d), REGION), 's3'), 'aws4_request'); }
 function stamp() { const t = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); return [t, t.slice(0, 8)]; }
 const canonQ = q => Object.keys(q).sort().map(k => enc(k) + '=' + enc(q[k])).join('&');
+// 💸 (anh 01/12: "không để ý nó charge tiền thì chết") TỰ ĐẾM lượt gọi R2 theo tháng (UTC, như Cloudflare tính) — file cạnh file khoá, ngoài repo, MỖI MÁY 1 file.
+//    Class A (miễn phí 1 triệu / tháng) = ghi + liệt kê · Class B (10 triệu / tháng) = đọc; 1 link xem video ≈ 3 lượt đọc (trình duyệt tải theo đoạn) → số ƯỚC TÍNH.
+const UF = path.join(path.dirname(KF), 'kho-vfx-r2-usage.json'), FREE = { bytes: 10 * 1024 ** 3, a: 1e6, b: 1e7 };
+const month = () => new Date().toISOString().slice(0, 7);
+function count(k, n = 1) { let u = {}; try { u = JSON.parse(fs.readFileSync(UF, 'utf8')); } catch (e) {}
+  const m = month(); u[m] = u[m] || { a: 0, b: 0 }; u[m][k] += n; try { fs.writeFileSync(UF, JSON.stringify(u)); } catch (e) {} }
+function counted() { try { const u = JSON.parse(fs.readFileSync(UF, 'utf8')); return u[month()] || { a: 0, b: 0 }; } catch (e) { return { a: 0, b: 0 }; } }
 async function req(method, key, q = {}, body = null, extra = {}) {
+  if (method === 'PUT' || method === 'POST' || q['list-type']) count('a'); else if (method === 'GET' || method === 'HEAD') count('b');   // DELETE miễn phí
   const [t, d] = stamp(), ph = body ? sha(body) : sha(''), p = '/' + BUCKET + (key ? '/' + encKey(key) : '');
   const h = { host: HOST, 'x-amz-content-sha256': ph, 'x-amz-date': t, ...extra };
   const hk = Object.keys(h).map(x => x.toLowerCase()).sort(), sh = hk.join(';');
@@ -34,6 +42,7 @@ async function req(method, key, q = {}, body = null, extra = {}) {
   return r;
 }
 function presign(key, sec = 3600) {
+  count('b', 3);
   const [t, d] = stamp(), scope = `${d}/${REGION}/s3/aws4_request`, p = '/' + BUCKET + '/' + encKey(key);
   const q = { 'X-Amz-Algorithm': 'AWS4-HMAC-SHA256', 'X-Amz-Credential': `${K.id}/${scope}`, 'X-Amz-Date': t, 'X-Amz-Expires': String(sec), 'X-Amz-SignedHeaders': 'host' };
   const cr = ['GET', p, canonQ(q), `host:${HOST}\n`, 'host', 'UNSIGNED-PAYLOAD'].join('\n');
@@ -64,10 +73,15 @@ async function put(src, dst) {
 if (require.main === module) (async () => {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === 'ls') { const l = await list(a || ''); for (const o of l) console.log(String(o.size).padStart(10), o.key); console.log(`${l.length} file · ${mb(l.reduce((s, o) => s + o.size, 0))}`); }
-  else if (cmd === 'du') { const l = await list(a || ''); console.log(`${l.length} file · ${mb(l.reduce((s, o) => s + o.size, 0))} / trần 5 GB`); }
+  else if (cmd === 'du') { const u = await usage(); console.log(`${u.files} file · ${mb(u.bytes)} / trần 5 GB (free 10 GB) · tháng ${u.month}: Class A ~${u.ops.a} / 1 triệu · Class B ~${u.ops.b} / 10 triệu (ước tính, máy này)`); }
   else if (cmd === 'put' && a && b) await put(a, b);
   else if (cmd === 'url' && a) console.log(presign(a, +(b || 3600)));
   else if (cmd === 'rm' && a) { await req('DELETE', a); console.log('đã xoá', a); }
   else console.log('usage: r2.js ls [prefix] | du | put <file|dir> <key|prefix/> | url <key> [sec] | rm <key>');
 })().catch(e => { console.log('❌', e.message); process.exit(1); });
-module.exports = { ok: true, list, presign, put };
+async function usage() {   // dung lượng (chính xác, đếm file trong bucket) + lượt gọi tháng này (ước tính, máy này)
+  const l = await list(), bytes = l.reduce((s, o) => s + o.size, 0), by = {};
+  for (const o of l) { const p = o.key.split('/')[0]; by[p] = (by[p] || 0) + o.size; }
+  return { bytes, files: l.length, byPrefix: by, ops: counted(), month: month(), free: FREE, cap: LIMIT, at: Date.now() };
+}
+module.exports = { ok: true, list, presign, put, usage };
