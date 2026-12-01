@@ -8,6 +8,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
    cân Gigacat / LeSunshine, chuẩn bù nhìn, Battle Cat làm lại, Angry Cat — đều đã xử lý. Các file `docs/notes/viec-do-*.md` chỉ còn là LỊCH SỬ, đừng báo lại là "việc dở".
    Hỏi "còn nợ gì" → xem `git log` + tin nhắn mới của anh, không đọc lại các mục ⏸️ / "chờ anh" cũ trong note.
 ✅ (30/11, Ver 810, Windows) Boxing Cat chất All Might ĐÃ LÀM: giữ lực ≥800 (khung 19) + VFX, Plus Ultra tách giọng, mốc DEATH PUNCH theo phách You Say Run, nổ mới, nhạc phát tới hết bài → `docs/notes/viec-do-bx-allmight.md` mục "ĐÃ LÀM".
+🔴 (01/12) VIỆC DỞ phiên Mac → `docs/notes/viec-do-01-12-mac.md`: Gigacat nhạc hoá (bản 15–20s, KHÔNG lặp — bản lặp làm âm cuối trầm + kéo dài) · Bruce Lee vs Guitar (Bruce thắng, chỉ You Say Run; meme nhạc KHÔNG lọc seed bằng sim.js).
 ⚠️ Anh chê 16/11 "làm nhanh xong toàn làm sai" → làm KỸ từng shot, soát từng shot rồi mới sang shot sau. Cách làm phim / VFX / edit nằm trong skill (`dung-phim`, `edit-video`, `viet-kich-ban`, `ve-anh-gpt`…).
 
 ⛔ (anh dặn 18/11) Khi còn ~20% usage: CHỦ ĐỘNG viết note việc dở (docs/notes/…) + đẩy lên main → DỪNG, hỏi anh có làm tiếp được không.

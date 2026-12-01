@@ -12771,7 +12771,7 @@ function cxPendSummons(){ const out=[]; for(const a of _hpSummonArrays()) for(co
 const KF_N=116, KF_FPS=15, KF_LEN=7.733, KF_VIS=1.2;
 const KF_HITS=[0.33,1.33,1.73,2.40,3.07,4.50,4.97];   // giây trong clip — khung tay vươn ra
 const KF_FLEX0=5.30, KF_HEALS=[5.9,6.6,7.3];
-const KF_BASE=10, KF_STEP=20,   /* (anh 01/12) combo +20 / cú (trước +30) */ KF_HEAL=60, KF_REACH=2.0, KF_LUNGE=22, KF_PEND=10;
+const KF_BASE=10, KF_STEP=25,   /* (anh 01/12) combo +25 / cú (đã thử 30 / 20) */ KF_HEAL=60, KF_REACH=2.0, KF_LUNGE=22, KF_PEND=10;
 const KF_V=Array.from({length:KF_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._kfv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/bruceleecat/KF_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
 let kfFx=[];
 // 👊 vị trí NẮM ĐẤM đang vung trong clip (toạ độ 0..1 trên khung ảnh, chấm tay theo lưới 29/11) — [khung, u, v], giữa các mốc nội suy

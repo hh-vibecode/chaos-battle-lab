@@ -280,7 +280,7 @@
 - (anh 28/11) ĐẦU Doge (húc + há mõm + ngậm) to thêm 25%: `BB_HEAD_SC=1.25` — chỉ phần NHÌN, vùng trúng giữ nguyên; miệng vẫn neo đúng chỗ địch.
 
 ## 🥋 Bruce Lee Cat (`bruceleecat`, 27/11/2026) — khối `KF_*` / `_kf*` trong js/game.js (ngay trước khối Bibilabu) — anh gửi clip TikTok @igreenscreenthings/video/7634326359820586270
-- ✅ (anh 01/12) Combo +20 / cú (`KF_STEP` 30→20, anh chốt lại 01/12) · BỊ KHỐNG CHẾ (choáng / hard CC / bị bê) = ĐỨNG YÊN: khoá 1 khung clip + tạm dừng tiếng clip, không đấm, hết khống chế chạy tiếp (`_kfCCCheck`, gọi ở đầu `_updateCore` vì nhánh choáng thoát sớm).
+- ✅ (anh 01/12) Combo +25 / cú (`KF_STEP`, anh chốt 01/12 sau khi thử 30 / 20) · ⚠️ meme NHẠC (Guitar, Bruce Lee clip) KHÔNG lọc seed bằng sim.js (không có tiếng → Guitar không bắn nốt, ra trận khác hẳn) — dùng render-match --sim · BỊ KHỐNG CHẾ (choáng / hard CC / bị bê) = ĐỨNG YÊN: khoá 1 khung clip + tạm dừng tiếng clip, không đấm, hết khống chế chạy tiếp (`_kfCCCheck`, gọi ở đầu `_updateCore` vì nhánh choáng thoát sớm).
 - Clip phông xanh sẵn (1080×1920, 7.75s) → tách xanh bằng numpy (không cần rembg), 15fps = 116 khung `assets/img/bruceleecat/KF_V_001..116.webp` (cắt chung 1 hộp, cao 420,
   mép dưới clip cắt ngang thân → MỜ DẦN 9% cuối khung). Tiếng = nguyên tiếng clip `kf_clip` (hô kiểu Bruce Lee), phát khớp khung như Azel (lặp, có máy canh tắt tiếng).
 - Đòn: 7 cú / vòng clip ở giây `KF_HITS` [0.33,1.33,1.73,2.40,3.07,4.50,4.97] (đo khung tay vươn ra + tiếng hô). Mỗi cú: địch trong 3× tầm → cả thân LAO tới
