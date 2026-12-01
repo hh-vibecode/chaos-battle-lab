@@ -1,4 +1,4 @@
-// 📊 Ghi TRẠNG THÁI việc đang chạy cho trang theo dõi Studio (tools/x/fan-studio.js, http://localhost:8790).
+// 📊 Ghi TRẠNG THÁI việc đang chạy cho trang theo dõi Lab (repo meme-anime-lab, lab/server.js, http://localhost:8790).
 //   require('./x/job-status.js')('match', OUT)  → từ đó mọi console.log của công cụ cũng được ghi vào out/status/<kind>.json
 //   (40 dòng cuối + pid + giờ bắt đầu). Ghi tối đa ~1.4 lần/giây, file nhỏ → KHÔNG làm chậm việc quay.
 //   kind: 'film' | 'match' | 'commenter' (3 mảng việc chính của anh, 25/11).

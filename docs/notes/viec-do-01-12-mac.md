@@ -6,6 +6,14 @@
 - Mục 2 Bruce vs Guitar (combo +25, Guitar 12, `--song electricguitarcat=guitar_yousayrun`, sân xmas, 20 seed bằng render-match --sim trên Windows — seed 1, 2 khớp y số Mac):
   Bruce thắng 3/20: seed 6 (13.83s, Bruce còn 284) · seed 12 (18.37s, Bruce còn 34 — sát nhất) · seed 16 (13.82s, Bruce còn 336). 17 seed còn lại Guitar thắng.
 
+## ✅ (01/12 chiều, Windows) làm thêm
+- Quay lại 2 trận (anh bảo): Gigacat vs Ricardo Milos seed 4 (Gigacat thắng còn 140, nhạc không lặp, cuối video lặng ~2.3s lúc zoom) · Bruce Lee Cat vs Electric Guitar Cat seed 12 (`--song electricguitarcat=guitar_yousayrun`, Bruce thắng còn 34)
+  → Windows `Desktop\Meme Battles\Lô 01-12\` (bản mở đầu cận). Bản gốc + .tl.json để ở `out/` tới khi anh duyệt.
+- Tổ chức lại (anh chốt): Lab riêng ở repo meme-anime-lab (YouTube · Phim · Kho VFX, giao diện meme) · game bỏ nút Meme Cinema + VFX Lab · xoá Studio cũ · bỏ leaderboard tự động · kho VFX lên Cloudflare R2.
+- 📌 PHIÊN MAC cần làm: (1) `git pull` CẢ 2 repo; repo meme-anime-lab để cạnh repo game (`~/Projects/meme-anime-lab`) — lab tự tìm `~/Projects/chaos-battle-lab`;
+  (2) chép file khoá R2 từ PC (`D:\tools\kho-vfx-r2.txt`) sang `~/.config/chaos-battle-lab/kho-vfx-r2.txt` (anh tự chép, không qua chat / git);
+  (3) mở Lab: `node lab/server.js` → http://localhost:8790. Studio cũ (`tools/x/studio.js`) đã xoá — nếu đang chạy nền thì tắt.
+
 ## (lịch sử) CHƯA XONG lúc bàn giao
 
 ### 1. Gigacat — nhạc sau khi hoá + âm cuối (anh chê: "âm cuối trầm, kéo siêu dài")

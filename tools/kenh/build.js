@@ -1,4 +1,4 @@
-// 📊 BÁO CÁO KÊNH hằng tuần (anh 29/11) — dựng report.json từ số liệu vidIQ đã lưu (raw/*.json) + leaderboard + tiêu đề Short.
+// 📊 BÁO CÁO KÊNH hằng tuần (anh 29/11) — dựng report.json từ số liệu vidIQ đã lưu (raw/*.json) + tiêu đề Short. (anh 01/12: bỏ leaderboard tự động)
 //   node tools/kenh/build.js [YYYY-MM-DD]     (mặc định: thư mục mới nhất trong out/bao-cao-kenh/)
 // ⛔ Số liệu kênh (view, doanh thu) là RIÊNG TƯ — chỉ nằm trong out/ (gitignore), KHÔNG commit, KHÔNG đưa vào game (repo + GitHub Pages công khai).
 // raw/ do bước Claude (tools/kenh/prompt.md) ghi: daily.json · traffic-this.json · traffic-prev.json · stw-this.json · stw-prev.json · top-this.json
@@ -54,8 +54,7 @@ const geo = gw.map((r, i) => { const b = gp.find(x => x.country === r.country); 
 const usVideos = table(J(path.join(RAW, 'us-videos-this.json'))).map(r => { const t = top.find(x => x.id === r.video), sw = shorts.find(x => x.id === r.video);
   return { id: r.video, title: titles[r.video] || r.video, us: r.engagedViews, avp: r.averageViewPercentage, usShare: t && t.engaged ? r.engagedViews / t.engaged * 100 : null, stw: sw ? sw.stw : null }; });
 const rep = { day, made: new Date().toISOString(), week: { start: W[0].day, end: W[6].day }, prev: { start: P[0].day, end: P[6].day },
-  kpi, stw, us, geo, usVideos, traffic, shorts, top, daily: daily.slice(-14).map(r => ({ day: r.day, engagedViews: r.engagedViews, views: r.views, rev: r.estimatedRevenue })),
-  lb: J(path.join(KD, 'leaderboard-latest.json')) };
+  kpi, stw, us, geo, usVideos, traffic, shorts, top, daily: daily.slice(-14).map(r => ({ day: r.day, engagedViews: r.engagedViews, views: r.views, rev: r.estimatedRevenue })) };
 fs.writeFileSync(path.join(DIR, 'report.json'), JSON.stringify(rep, null, 1));
 // tóm tắt ngắn cho bước viết lời khuyên
 const f = (x, d = 0) => x == null ? '—' : (+x).toLocaleString('en-US', { maximumFractionDigits: d });
