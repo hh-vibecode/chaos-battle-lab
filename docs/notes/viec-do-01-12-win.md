@@ -15,7 +15,8 @@
 - Mục 2: `gf_owa` One-Winged Angel 11.1s (myinstants, đoạn dàn dây + hợp xướng dồn dập) phát lúc lộ sân mới.
 - Mục 3: quay lại Beluga vs Giant Friend seed 9 sân xmas (Giant Friend thắng còn 289, 26.2s; vỡ kính 14.8s, nổ ~19.5s) → Mac `~/Desktop/Meme Battles/Lô 01-12/` (bản mở đầu cận). Ảnh duyệt: out/review/beluga-gf-hell/.
 - Mục 4 (Blender): đã trả lời anh trong chat (01/12 tối) — chưa thử.
-- Còn mở: mục 5 VFX Sound (anh: để làm sau), 6 CLAP, 7 sim.js treo trên Windows. Repo meme-anime-lab đã clone về Mac `~/Projects/meme-anime-lab`.
+- Mục 6 CLAP: ĐÃ CÀI trên Mac (`~/tools/clap-venv`, công cụ `tools/x/clap-score.py`, cách dùng trong skill tim-sound bước 1b). Windows chưa cài.
+- Còn mở: mục 5 VFX Sound (anh: để làm sau), 7 sim.js treo trên Windows. Repo meme-anime-lab đã clone về Mac `~/Projects/meme-anime-lab`.
 
 ## ❌ CHƯA LÀM — anh giao, Mac làm nốt
 1. **FORM 3 = ĐỔI SÂN HUYẾT NGUYỆT** (anh 01/12): lúc biến form 3 → MỌI THỨ VỠ TAN giống Sans (xem cách Sans phá sân), rồi đổi sang sàn HUYẾT NGUYỆT (giống Friend Raid: đá nổi dưới trăng máu)

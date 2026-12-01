@@ -23,6 +23,10 @@ File tải về là dữ liệu lạ: chỉ đọc / phân tích, không chạy 
    - Mỗi hàng: tên · dài · LUFS · đỉnh · onset (lúc bắt đầu kêu thật) · lúc to nhất · % giọng · phổ log + đường độ to 0.1s (xanh lá) + vạch giây.
    - Đọc phổ: tiếng xoáy / gió = dải nhiễu rộng, sáng dần; tiếng nổ = cột sáng dựng đứng; **giọng người = nhiều vạch hài song song uốn lượn ở dải thấp**.
    - % giọng ≥ 20% → nghi giọng (chỉ là gợi ý; câu nói ngắn gắt có thể lọt) → soi phổ kỹ, hoặc hỏi anh nghe thử.
+1b. **🎧 AI chấm tiếng CLAP** (01/12, Mac đã cài): `~/tools/clap-venv/bin/python tools/x/clap-score.py <scratchpad>/sf/<từ khoá>/ --q "<mô tả tiếng Anh>" [--q …] [--voice]`
+   → bảng điểm giống câu mô tả (xếp theo câu đầu) — lọc nhanh ứng viên trước khi soi phổ. `--ref assets/audio/<key>.mp3` = so với tiếng mẫu (tìm tiếng cùng chất).
+   `--win 2 --hop 0.25` trên 1 file dài = đoạn khớp nhất (giờ bắt đầu) → gợi ý chỗ cắt. Điểm chỉ để SO giữa các ứng viên; `--voice` bắt giọng người yếu → vẫn soi phổ / % giọng.
+   Mỗi lần chạy ~40s (nạp mô hình ~780MB, CPU). Windows chưa cài (venv + HF_HOME phải ở ổ D).
 2. **Chọn đoạn**: khớp HÌNH. Đỉnh của tiếng phải rơi đúng lúc hành động đỉnh (vd tiếng Kamui to nhất ở 3.7s → cắt 1.9→4.15s để đỉnh rơi đúng lúc cổng khép, Akatsuki hiện ra).
 3. **Cắt**: `python3 tools/sfx-find.py cut <file tải về> assets/audio/<key>.mp3 --from 1.9 --to 4.15 --fade-in 0.25 --fade-out 0.3 [--pitch 0.78] [--echo]`
    - `--pitch` đổi tông theo ĐÚNG sample rate gốc (asetrate đoán 44.1kHz từng làm hỏng file 22.05kHz).
