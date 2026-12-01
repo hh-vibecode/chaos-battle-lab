@@ -1350,6 +1350,17 @@
    "t": 22.4,
    "src": "render",
    "at": "2026-12-01T07:40:06.512Z"
+  },
+  {
+   "title": "Beluga vs Giant Friend",
+   "k": "beluga vs giant friend",
+   "win": [
+    "friendeldritch"
+   ],
+   "seed": 9,
+   "t": 24,
+   "src": "render",
+   "at": "2026-12-01T10:06:33.672Z"
   }
  ]
 }

@@ -152,6 +152,14 @@
   ⏳ Anh 01/12: câu cuối phải diễn NGAY TRƯỚC KHI BOM VĨ THÚ chạm Beluga (đòn mới của Giant Friend) → nổ → tan bụi trong gió nổ.
 
 ## 👁️ Giant Friend (`friendeldritch`, 11/11/2026; anh đổi tên 01/12, trước là "FRIEND - Eldritch Apocalypse") — khối `FE_*` / `_fe*` trong js/game.js
+- 💣 (anh 01/12) GẦM MẠNH DẦN + BIẾN FORM: gầm mỗi 5s, mỗi lần +20 dame / luồng (20 → 40) và hồi 50 máu / luồng · gầm 1 → FORM 1 (không mắt mũi, quầng đỏ) ·
+  gầm 2 → FORM 2 (khom, mắt vàng hồng) + sóng chấn răng cưa vỡ sàn quanh nó · lần 3 = BOM VĨ THÚ → FORM 3 (lông tua tủa, vẽ to 1.2×).
+  Ảnh form: ảnh anh gửi, GPT upscale trung thành (skill ve-anh-gpt) → gkey → `assets/img/friendeldritch/FE_FORM_1..3.webp` (form 1 đã xoá chấm trắng theo anh).
+- BOM VĨ THÚ: đứng tích tụ 2s (cầu đen tím viền đỏ nhỏ dần lên ~0.3 thân, trước mặt) → phóng vào vị trí địch → chạm = CHUYỂN CẢNH sang cutscene nổ nguyên khung
+  (video Pinterest 745486544602906327 giây 2.6→hết, `FE_BOOM_00..63`, đặt giữa màn viền đen trên dưới) → kết liễu MỌI địch (không hiện số) → sàn vỡ, còn mảng giữa nham nhở ~3/4.
+  Tiếng tự trộn có kiểm phổ: `gf_charge` (to dần) · `gf_fire` · `gf_boom` (chạm → hạ → khựng → cú cháy trắng → đá vụn + rung đất). Video mẫu chỉ có nhạc nền, không dùng được tiếng.
+- Gặp Beluga: bom bay ~35% quãng thì DỪNG → zoom mặt Beluga gõ câu cuối → loá tím + vệt sáng ngang (meme bộ xương) + `bl_fahhh` 0.75s → cutscene nổ. Không cảnh chết / tan bụi.
+- Quay: Beluga vs Giant Friend seed 9 (lúc phóng 2 con cách xa nhất). Mốc: form1 3.3s · form2 8.8s · bom 14.3s · Beluga 16.2s · nổ 18.9s.
 - To gấp 2 Friend (size 88; anh hạ từ gấp 3), dùng CHUNG bộ chiêu + ảnh Friend: mọi chỗ kiểm tra Friend giờ là `_FR_TYPES.has(type)`; roster mặc định trỏ ảnh `assets/avatars/friend/*` (`_FE_SLOTS`).
 - GẦM mỗi 5s (`_feTick`): 10 đợt sóng âm / 1.5s, mỗi đợt 20 dame lên mọi địch + quân triệu hồi, đẩy lùi nhẹ (rung ≤5 — rung >5 bật chớp trắng cỡ sàn).
 - Địch sát người → Friend LAO NHẸ người tới húc 50 + đẩy lùi nhẹ (`_feTenTick`/`_feLungeOff`, chỉ dịch hình). Đã thử đuôi xúc tu → anh bỏ ("không ổn").
