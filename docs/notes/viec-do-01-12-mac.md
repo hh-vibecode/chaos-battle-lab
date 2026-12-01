@@ -33,6 +33,6 @@
 
 ## 🎥 Video đã quay — `~/Desktop/Meme Battles/Lô 01-12/` (Mac)
 - Drooling Cats vs Cat.exe (seed 5) — Cat.exe đầy máu bị lag văng ra ngoài rơi, Drooling thắng
-- Drooling Cats vs Cat.exe (seed 16 hoa) — trận hoà (anh muốn xem thử 2 bản)
+- Drooling Cats vs Cat.exe (seed 16 hoa) — trận hoà (anh muốn xem thử 2 bản) · ✅ anh chốt 01/12: trận Drooling vs Cat.exe tính DROOLING THẮNG (history src anh)
 - Gigacat vs Ricardo Milos (seed 4, Gigacat thắng còn 140) — bản Ver 818 BỊ LỖI âm cuối (mục 1) → quay lại sau khi sửa nhạc
 - Holy Cat vs Meowl (seed 2, Meowl thắng còn 335, sau khi vồ còn 90)
