@@ -162,7 +162,8 @@
   → lộ sân `ARENA_THEMES.hell` (không có trong vòng chọn sân): trăng máu khổng lồ đập theo nhịp tim + máu rỉ / giọt rơi, xích treo móc, mưa máu xiên, hồ máu sủi bọt + gai địa ngục,
   sàn đá đỏ thẫm vết máu loang + khe nứt rực theo nhịp tim, máu nhỏ giọt từ gờ sân (`_hellSkyStatic/_hellSkyAnim/_hellFloorStatic/_hellFloorAnim`, băm theo tick).
   Cùng khối sân → vỡ sàn / mảng đảo sau cú nổ tự ăn theo bộ màu mới. Hết trận trả sân cũ (`_feHellReset` trong các dòng reset). Rồi mới tụ bom (pha `shat` giữa `pre` và `chg`).
-  Nhạc `gf_owa` = One-Winged Angel (myinstants, đoạn dàn dây + hợp xướng dồn dập, 11.1s) phát lúc lộ sân mới, hết trận vẫn phát qua cutscene nổ (chỉ tắt khi ra menu / trận mới).
+  Nhạc `gf_bigshot` = BIG SHOT (Deltarune) Metal Cover by RichaadEB, đoạn cao trào cuối 275.4–288.3s (anh 01/12 tối bỏ One-Winged Angel "không thích theme FF", muốn Deltarune nhận diện cao, guitar điện) — phát lúc lộ sân mới, nhỏ (BG_LEVEL 0.5) + nhường tiếng nổ; hết trận vẫn phát qua cutscene nổ.
+  Tiếng nổ +6 dB (`_playLoud` / BG_LEVEL.gf_boom 2.0) — là chỗ to nhất trận. Video Beluga vs Giant Friend seed 9 đã THAY TIẾNG (--redub).
 - 🔧 (anh 01/12 tối) lộ sân mới → ĐỨNG 2s (`FE_HELL_WAIT`) → mới tụ; tiếng tích tụ `gf_charge` (3s, chấm CLAP) phát lúc BẮT ĐẦU tụ (trước kia phát lúc biến form, chìm dưới vỡ kính) ·
   tiếng nổ `gf_boom` mới (CLAP: cũ hạng 8/30 → "Nuke Bomb!" + "Big Explosion" chồng ở 0.95s) phát RIÊNG `_gfBoomPlay` (tiếng >3s qua playSample bị stopAllLongSfx cắt lúc hết trận → trước kia không nghe thấy) ·
   cutscene nổ màn DỌC phủ kín: `FE_BOOMV_*` 1080×1920 (`tools/x/boom-doc.py` dựng từ khung ngang: cắt quanh vòm nổ + dải màu mượt trên dưới); màn ngang vẫn dùng `FE_BOOM_*` ·
@@ -314,9 +315,10 @@
 - VFX riêng tông VÀNG–ĐEN (bộ đồ Game of Death): sao nổ răng cưa vàng viền đen + vạch lực theo hướng đấm, số combo x2/x3… cú cuối "N HIT COMBO", vệt lao người vàng viền đen, khí vàng bốc lên lúc gồng.
 - Đo kiểu mới (Popcat, 2 bên bất tử, 25s): TB 1157 dame. Huh Cat 2/4. ⚠️ KF_VIS (phóng khung clip) = 1.2 — để 2.05 mèo to gấp 3 meme khác.
 - Ảnh duyệt: out/review/bruceleecat/.
-- 🎮 (anh 01/12 tối "đẹp hơn, giống game đối kháng: bình thường KHÔNG hiện, chỉ khi tấn công mới hiện vệt, màu mực thuỷ mặc"): bỏ dải mực bám nắm đấm suốt trận →
-  vệt CHỈ hiện trong cửa sổ đòn (`f._kfAtk`, `_kfTrailDraw`) + VỆT QUÉT hình cung mỗi cú (`_kfSwooshDraw`, quét về phía địch, xen kẽ trên / dưới) + TIA MỰC khi trúng (`_kfSparkDraw`, hit spark kiểu game đối kháng, chừa giữa không che mặt địch).
-  Thuỷ mặc = 3 lớp mực chồng (nước mực xám nhạt rộng → thân xám đậm → lõi đen ở đầu) vẽ vào lớp mực mềm `_kfInkG` + xơ bút khô sắc. Ảnh duyệt: out/review/bruceleecat-ink/.
+- 🎮 (anh 01/12 tối) BỎ HẾT hiệu ứng mực đen ("khó nhìn", "không cho vết đen bám trên Bruce Lee"): vệt mực bám nắm đấm, vệt quét, tia mực, vòng ensō cú cuối, khói mực lúc gồng.
+  Thay bằng HIT SPARK kiểu TEKKEN chỉ khi TRÚNG, ở chỗ va chạm (`_kfTekkenHit`, kfFx k:'tk'): loé tâm trắng→xanh + tia nhọn + vòng sóng + tia lửa theo hướng đấm, ~0.2s; cú cuối vàng cam to hơn.
+  Code mực cũ (`_kfTrailDraw/_kfSwooshDraw/_kfSparkDraw`) để lại để học. Video Bruce Lee vs Electric Guitar Cat seed 12 (`--song electricguitarcat=guitar_yousayrun`) quay lại 01/12 tối: Bruce thắng còn 34. Ảnh: out/review/bruceleecat-tekken/.
+- 💥 (anh 01/12 tối, MỌI meme) trúng đòn = NHẤP NHÁY ĐỎ nhanh (`_hitFl`, `_hitRedDraw` — 1 canvas nháp dùng chung) + nảy JELLY nhẹ ~5% (thay rung mạnh cũ). Bỏ qua DOT / dame < 8; khống chế cứng không nảy.
 
 ## 🦉 Meowl (Ver 787, anh 29/11)
 - Ảnh = ảnh GỐC trên mạng (mèo đầu cú trên khúc gỗ, nền cỏ), tách nền rembg BiRefNet (CPU) — KHÔNG vẽ GPT (anh dặn: ưu tiên ảnh nguyên bản, GPT chỉ hỗ trợ).

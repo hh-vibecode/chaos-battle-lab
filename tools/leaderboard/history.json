@@ -1396,26 +1396,15 @@
    "at": "2026-12-01T13:16:49.394Z"
   },
   {
-   "title": "_kf",
-   "k": "kf",
+   "title": "Bruce Lee Cat vs Electric Guitar Cat",
+   "k": "bruce lee cat vs electric guitar cat",
    "win": [
-    "huhcat"
+    "bruceleecat"
    ],
-   "seed": 3,
-   "t": 30.8,
+   "seed": 12,
+   "t": 22.4,
    "src": "render",
-   "at": "2026-12-01T13:57:30.570Z"
-  },
-  {
-   "title": "_kf",
-   "k": "kf",
-   "win": [
-    "huhcat"
-   ],
-   "seed": 3,
-   "t": 30.8,
-   "src": "render",
-   "at": "2026-12-01T14:00:16.708Z"
+   "at": "2026-12-01T14:15:56.855Z"
   }
  ]
 }

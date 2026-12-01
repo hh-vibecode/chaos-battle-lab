@@ -170,6 +170,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   `NODE_PATH='D:\tools\pw\node_modules' PATH="/d/tools/rea-video/.venv/Scripts:/d/tools/ffmpeg:$PATH" ELECTRON_RUN_AS_NODE=1 PYTHONUTF8=1` rồi
   `"/d/Microsoft VS Code/Code.exe" tools/render-match.js "out/A vs B.mp4" --a a --b b --seed N --arena xmas --w 1620 --ofps 50 --cpu --inject tools/x/tl-inject.js` (~2–3 phút)
   → `python3 tools/x/short-open.py "out/A vs B.mp4" --lead 0.2 --fill 0.95 --hold 0.25 --out "out/A vs B - mo dau.mp4"` → chép bản mở đầu vào `Desktop\Meme Battles\Lô DD-MM\A vs B.mp4`.
+- 🍎 (01/12) Mac: yt-dlp MỚI ở `~/tools/ytdlp-venv/bin/yt-dlp` (Python 3.12 qua uv) — YouTube phải chạy kèm `--js-runtimes node` (không có deno; brew build deno từ nguồn hàng giờ → đừng cài). CLAP: `~/tools/clap-venv`.
 - Trình duyệt ngầm: cổng 9455 (9333 hay bị phiên khác chiếm). `tools/x/serve.js` cổng 8765 (hỗ trợ tua video).
 - ⚠️ (anh 17/11, máy báo tốn bộ nhớ) Tiến trình chạy ngầm (serve.js, Edge headless, cdp…): CẦN mới bật, dùng xong TẮT NGAY (`cdp.js --stop`, `serve.js --stop --port …`). Đang dùng liên tục lâu thì để; không dùng nữa thì tắt. Chỉ tắt tiến trình của mình (đừng giết server / trình duyệt của phiên khác, vd cổng 8798).
 - 😴 (anh 29/11, "m toàn quên") Mac: anh dặn cho máy ngủ → xong việc nặng (quay / xuất) + soát xong + tắt hết tiến trình ngầm (`node tools/x/cdp.js --stop`, `node tools/x/serve.js --stop --port 8765`) thì chạy `pmset sleepnow`. Báo anh trước khi cho ngủ (tin nhắn cuối), không để máy chạy không.
