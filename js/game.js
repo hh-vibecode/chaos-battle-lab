@@ -3970,6 +3970,7 @@ function _fighterDeathFx(f){
   if(_FR_LOOK.has(f.type) && L && L.img && (L.img.naturalWidth||L.img.width)){ _frShatter(f,L); return; }   // 🐈‍⬛ Friend: vỡ thành mảnh to nằm lại trên sàn
   if(f.type==='mewingcat' && L && L.img && (L.img.naturalWidth||L.img.width)){ _mwKitKat(f,L); return; }
   if(_sxAshKill(f)){ _sxAshSpawn(f,L); return; }   // 💀 thua Sans: cháy thành tro
+  if(f._smnOwner && _smnDust(f.x,f.y,L,f._smnOwner,f.size)) return;   // 📖 quân của Summoner Cat: hoá vụn hút về sách
   _spawnDeathShards(f.x,f.y,f.size,f.color,L);
 }
 // ==================== 🐈‍⬛ FRIEND BỊ TIÊU DIỆT: VỠ THÀNH MẢNH NẰM LẠI → CỔNG HẮC ÁM MỞ RA, TAY BÓNG TỐI VƠ HẾT MẢNH VÀO ====================
@@ -12769,7 +12770,7 @@ function cxPendSummons(){ const out=[]; for(const a of _hpSummonArrays()) for(co
 const KF_N=116, KF_FPS=15, KF_LEN=7.733, KF_VIS=1.2;
 const KF_HITS=[0.33,1.33,1.73,2.40,3.07,4.50,4.97];   // giây trong clip — khung tay vươn ra
 const KF_FLEX0=5.30, KF_HEALS=[5.9,6.6,7.3];
-const KF_BASE=10, KF_STEP=30, KF_HEAL=60, KF_REACH=2.0, KF_LUNGE=22, KF_PEND=10;
+const KF_BASE=10, KF_STEP=20,   /* (anh 01/12) combo +20 / cú (trước +30) */ KF_HEAL=60, KF_REACH=2.0, KF_LUNGE=22, KF_PEND=10;
 const KF_V=Array.from({length:KF_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._kfv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/bruceleecat/KF_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
 let kfFx=[];
 // 👊 vị trí NẮM ĐẤM đang vung trong clip (toạ độ 0..1 trên khung ảnh, chấm tay theo lưới 29/11) — [khung, u, v], giữa các mốc nội suy
@@ -12778,7 +12779,7 @@ function _kfFist(f){ const V=f._kfVis; if(!V) return null; const fr=Math.min(80,
   const A=KF_FIST_K[i], B=KF_FIST_K[i+1], t=Math.max(0,Math.min(1,(fr-A[0])/(B[0]-A[0]))), u=A[1]+(B[1]-A[1])*t, v=A[2]+(B[2]-A[2])*t;
   return [V.x+(u-0.5)*V.w*(V.fl?-1:1), V.y+(v-0.5)*V.h]; }
 const _kfAllAudio=new Set();
-function _kfClipT(f){ const a=f._kfAudio; return (a && a!=='fail' && (!a.paused || a._mwHush)) ? (a.currentTime||0)%KF_LEN : ((tick-(f._kfT0||0))/60)%KF_LEN; }
+function _kfClipT(f){ if(f._kfCC) return f._kfCCT||0; const a=f._kfAudio; return (a && a!=='fail' && (!a.paused || a._mwHush)) ? (a.currentTime||0)%KF_LEN : ((tick-(f._kfT0||0))/60)%KF_LEN; }
 function _kfFrame(f){ return Math.min(KF_N-1,Math.floor(_kfClipT(f)*KF_FPS)); }
 function _kfStartAudio(f){ if(f._kfAudio || f._kfOff) return; f._kfT0=tick; const a=AUDIO_SAMPLES['kf_clip']?.cloneNode(); if(!a){ f._kfAudio='fail'; return; }
   a.loop=true; a.volume=0.95; _registerBgMusic(a,0.95); _mixRoute(a); a._kfOwner=f; _kfAllAudio.add(a); a.play().catch(()=>{}); f._kfAudio=a; f._kfHi=0; f._kfHe=0; f._kfLast=0; f._kfCombo=0; }
@@ -12794,6 +12795,8 @@ function _kfFlexing(f){ return f.type==='bruceleecat' && !f.dead && _kfClipT(f)>
 function _kfTick(f){
   if(f._introLock>0) return;
   _kfStartAudio(f);
+  // ⛔ (anh 01/12) BỊ KHỐNG CHẾ (choáng / hard CC) = ĐỨNG YÊN: khoá đúng 1 khung clip, tạm dừng tiếng clip, không đấm — hết khống chế chạy tiếp từ chỗ đó
+  if(_kfCCCheck(f)) return;
   const a=f._kfAudio; if(a && a!=='fail' && a.paused && !isPaused && !a._mwHush) a.play().catch(()=>{});
   const ct=_kfClipT(f);
   if(ct+0.05<(f._kfLast||0)){ f._kfHi=0; f._kfHe=0; f._kfCombo=0; }   // clip lặp lại → combo đếm lại từ đầu
@@ -12802,6 +12805,11 @@ function _kfTick(f){
   while((f._kfHi||0)<KF_HITS.length && KF_HITS[f._kfHi]<=ct){ const k=f._kfHi++; if(ct-KF_HITS[k]<0.3 && !cc) _kfStrike(f,k===KF_HITS.length-1); }
   while((f._kfHe||0)<KF_HEALS.length && KF_HEALS[f._kfHe]<=ct){ const k=f._kfHe++; if(ct-KF_HEALS[k]<0.3) _kfHeal(f,k); }
 }
+// ⛔ (anh 01/12) gọi ở ĐẦU _updateCore (trước các nhánh choáng / bị bê thoát sớm) + trong _kfTick: true = đang bị khống chế → đứng yên
+function _kfCCCheck(f){
+  if(f._isHardCC() || (f.stun||0)>0 || f._mmHeld || f._acHeld || f._snHeld){ if(!f._kfCC){ f._kfCCT=_kfClipT(f); f._kfCC=true; const a0=f._kfAudio; if(a0 && a0!=='fail' && !a0.paused){ try{ a0.pause(); }catch(e){} } } f._kfPend=null; return true; }
+  if(f._kfCC){ f._kfCC=false; f._kfT0=tick-Math.round((f._kfCCT||0)*60); }
+  return false; }
 // 💨 mỗi cú: cả thân LAO tới địch (tối đa KF_PEND tick) — chạm tới tầm thì đấm trúng, hết giờ chưa tới = đấm hụt
 function _kfStrike(f,fin){ const e=_kfTarget(f); if(!e) return;
   const a=Math.atan2(e.y-f.y,e.x-f.x), d=Math.hypot(e.x-f.x,e.y-f.y), reach=f.size+(e.size||20)+MELEE_REACH;
@@ -13199,7 +13207,9 @@ function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
 // 🌍 mèo triệu hồi: đi lang thang như meme thường, chạm địch là đánh
 function _btcWorldTick(){
   for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner;
-    if(c.dead || c.hp<=0){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); continue; }
+    if(c.dead || c.hp<=0){ if(own && own.type==='summonercat' && !own.dead){ _smnLostOne(own); const im=c.kind==='titan'?BTC_TITAN_IMG:BTC_BAHAMUT_IMG, iw=im.naturalWidth||1, ih=im.naturalHeight||1;   // 📖 Titan / Bahamut của Summoner: hoá vụn hút về sách + bớt hồi chiêu
+        if(!_smnDust(c.x,c.y,{img:im,sx:0,sy:0,sw:iw,sh:ih,dw:c.size*2,dh:c.size*2*ih/iw,fl:c.x>own.x},own,c.size)) spawnParticles(c.x,c.y,'#ffffff',10,false,false); }
+      else spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); continue; }
     if(!own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',8,false,false); btcCats.splice(i,1); continue; }
     c.born++; c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--;
     if((c.poisonTimer||0)>0){ c.poisonTimer--; c.poisonTickCD=Math.max(0,(c.poisonTickCD||0)-1);
@@ -13284,7 +13294,7 @@ function _btcStopAll(){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=n
 // 5%: gọi mèo Battle Cats (400 máu, TO): TITAN CAT bò lên kiểu ác quỷ (2 tay vươn lên bám mép vòng trước rồi mới kéo người lên) ·
 //     BAHAMUT CAT vọt thẳng lên khỏi vòng như rồng phá đất. Titan dậm đất vùng + hất lùi · Bahamut lao + dồn 6 cú liên hoàn.
 const SMN_TPS=60*GAME_SPEED*TIME_SCALE;
-const SMN_FIRST=Math.round(3*SMN_TPS), SMN_CD=Math.round(6*SMN_TPS), SMN_HP=200, SMN_MAX=3, SMN_BTC_P=0.05;
+const SMN_FIRST=Math.round(3*SMN_TPS), SMN_CD=Math.round(9*SMN_TPS), SMN_LOST_CUT=Math.round(2*SMN_TPS),   /* (anh 01/12) gọi mỗi 9s, lần đầu giây 3 · quân triệu hồi chết → lần gọi kế tiếp sớm 2s */ SMN_HP=200, SMN_MAX=3, SMN_BTC_P=0.05;
 const SMN_GLOW_T=Math.round(0.35*SMN_TPS), SMN_OPEN_T=Math.round(0.3*SMN_TPS), SMN_RISE_T=Math.round(0.75*SMN_TPS), SMN_TITAN_RISE=Math.round(1.25*SMN_TPS), SMN_BAHA_RISE=Math.round(0.45*SMN_TPS), SMN_CLOSE_T=Math.round(0.45*SMN_TPS);
 // meme phe tốt trong Lore (js/film-fin1c7.js GOOD) — bỏ các con có hiệu ứng TOÀN SÂN dễ đụng nhau khi gọi giữa trận (nhạc nền chung, domain, mặt trời, big bang, khí độc…)
 const SMN_POOL=['popcat','huhcat','clappingcat','berserkcat','boxingcat','bananacat','samuraicheems','kingcheems','nyancat','maxwell','mechaniccat','loooongcat','chonkydog','saiyanmarmot','chillguy'];
@@ -13324,7 +13334,40 @@ function _smnWorldTick(){
     else if(C.ph==='open' && C.t>=SMN_OPEN_T){ C.ph='rise'; C.t=0; if(C.kind!=='meme'){ addShake(6,12); playSample(C.kind==='titan'?'hit_heavy':'btc_savage',0.6,0.6); } }
     else if(C.ph==='rise' && C.t>=(C.kind==='titan'?SMN_TITAN_RISE:C.kind==='bahamut'?SMN_BAHA_RISE:SMN_RISE_T)){ _smnSpawn(C); smnFx.push({k:'close',x:C.x,y:C.y,r:C.r,t:0,T:SMN_CLOSE_T}); smnCasts.splice(i,1); } }
   for(const o of fighters){ if(o._smnOwner && o._smnOwner.dead && !o.dead){ spawnParticles(o.x,o.y,'#b388ff',12,false,false); _forceKill(o,null); } }
+  for(const o of fighters){ if(o._smnOwner && o.dead && !o._smnLost){ o._smnLost=true; _smnLostOne(o._smnOwner); } }   // ⏱️ quân chết → hồi chiêu gọi bớt 2s
   for(let i=smnFx.length-1;i>=0;i--){ if(++smnFx[i].t>=smnFx[i].T) smnFx.splice(i,1); } }
+function _smnLostOne(f){ if(!f || f.dead) return; const S=_smnS(f); S.cd=Math.max(0,S.cd-SMN_LOST_CUT); }
+// 📖 vị trí cuốn sách trên tay Summoner (cùng chỗ _smnBookGlow)
+function _smnBookXY(f){ const dir=f._lastFacingLeft?-1:1; return [f.x-dir*f.size*0.35, f.y-f.size*0.08]; }
+// 🪨→📖 (anh 01/12) quân triệu hồi chết: HOÁ VỤN từ chính ảnh của nó (hạt mang màu ảnh), vụn từ đầu xuống chân rã ra,
+//   rồi xoáy bay HÚT VỀ cuốn sách — sách sáng lên khi hút. Băm theo hạt (không Math.random), 1 canvas nhỏ / lần chết.
+const SMN_DUST_COLS=26, SMN_DUST_CRUMB=Math.round(0.45*SMN_TPS), SMN_DUST_SCAT=Math.round(0.28*SMN_TPS), SMN_DUST_FLY=Math.round(0.7*SMN_TPS);
+function _smnDust(x,y,sp,owner,size){
+  if(!owner || owner.dead || !sp || !sp.img) return false;
+  let data=null, gw=SMN_DUST_COLS, gh=0, dw=sp.dw||size*2, dh=sp.dh||size*2;
+  try{ gh=Math.max(6,Math.round(gw*dh/dw)); const cv=document.createElement('canvas'); cv.width=gw; cv.height=gh; const c=cv.getContext('2d');
+    if(sp.fl||sp.flip){ c.translate(gw,0); c.scale(-1,1); }
+    c.drawImage(sp.img._noMask?sp.img:_stickerMask(sp.img), sp.sx||0,sp.sy||0,sp.sw||(sp.img.naturalWidth||sp.img.width),sp.sh||(sp.img.naturalHeight||sp.img.height), 0,0,gw,gh);
+    data=c.getImageData(0,0,gw,gh).data; }catch(e){ return false; }
+  const G=[], cw=dw/gw, ch=dh/gh, sd=tick%997;
+  for(let j=0;j<gh;j++) for(let i=0;i<gw;i++){ const k=(j*gw+i)*4; if(data[k+3]<110) continue; const h=_smH(sd+i*31+j*57);
+    const ox=(i+0.5)*cw-dw/2, oy=(j+0.5)*ch-dh/2, a=Math.atan2(oy,ox)+(h-0.5)*1.2, v=size*(0.12+0.25*_smH(h*91));
+    G.push({x0:x+ox, y0:y+oy, sx:Math.cos(a)*v, sy:Math.sin(a)*v*0.6+size*0.1, dl:Math.round((j/gh)*SMN_DUST_CRUMB*0.85+h*SMN_DUST_CRUMB*0.15),
+      fl:Math.round(SMN_DUST_FLY*(0.75+0.5*_smH(h*13))), sw:(_smH(h*7)-0.5)*2.2, r:data[k], g:data[k+1], b:data[k+2], s:Math.max(1.5,Math.min(cw,ch)*1.05)}); }
+  if(!G.length) return false;
+  smnFx.push({k:'dust', f:owner, G, t:0, T:SMN_DUST_CRUMB+SMN_DUST_SCAT+Math.round(SMN_DUST_FLY*1.25)+2});
+  return true; }
+function _smnDrawDust(q){ const f=q.f; if(!f || f.dead) return; const B=_smnBookXY(f), u=W/480; let arrive=0;
+  for(const g of q.G){ const t=q.t-g.dl; let x=g.x0, y=g.y0, a=1, m=0;
+    if(t>0){ const p=Math.min(1,t/SMN_DUST_SCAT), e=1-Math.pow(1-p,2); x+=g.sx*e; y+=g.sy*e;   // rã ra: bung nhẹ + rơi
+      const t2=t-SMN_DUST_SCAT; if(t2>0){ const qq=Math.min(1,t2/g.fl); if(qq>=1) continue; const e2=qq*qq*(1.6-0.6*qq), dx=B[0]-x, dy=B[1]-y, L=Math.hypot(dx,dy)||1, sw=Math.sin(qq*Math.PI)*g.sw*L*0.35;
+        x+=dx*e2-dy/L*sw; y+=dy*e2+dx/L*sw; m=e2; a=1-0.25*e2; if(qq>0.85) arrive++; } }   // xoáy cong hút về sách
+    const mm=Math.sqrt(m), r=Math.round(g.r+(225-g.r)*mm), gg=Math.round(g.g+(200-g.g)*mm), b=Math.round(g.b+(255-g.b)*mm), sz=g.s*1.3*(1-0.45*m);
+    ctx.globalAlpha=a; ctx.fillStyle=`rgb(${r},${gg},${b})`; ctx.fillRect(x-sz/2,y-sz/2,sz,sz); }
+  ctx.globalAlpha=1;
+  if(arrive){ const S=f._smn; if(S) S.glow=Math.max(S.glow||0,SMN_GLOW_T);   // hạt chạm sách → sách sáng
+    ctx.save(); ctx.globalCompositeOperation='lighter'; const R=f.size*(0.35+0.04*Math.min(12,arrive)); const gr=ctx.createRadialGradient(B[0],B[1],0,B[0],B[1],R);
+    gr.addColorStop(0,'rgba(230,210,255,0.85)'); gr.addColorStop(0.4,'rgba(179,136,255,0.45)'); gr.addColorStop(1,'rgba(179,136,255,0)'); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(B[0],B[1],R,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
 function _smnSpawn(C){ const f=C.f;
   if(C.kind==='meme'){ const slot=_smnSlotOf(C.key); if(slot<0) return; const m=new Fighter(slot,f.team,C.x,C.y);
     m.maxHp=SMN_HP; m.hp=SMN_HP; m._smnOwner=f; m._entryTimer=0; m.vx=0; m.vy=0; fighters.push(m);
@@ -13399,6 +13442,7 @@ function _smnDrawOver(){ const u=W/480;
     if(q.k==='rune'){ const f=q.f; if(f.dead) continue; const dir=f._lastFacingLeft?-1:1, bx=f.x-dir*f.size*0.35, by=f.y-f.size*0.08;   // chữ cổ bay ra từ cuốn sách
       const a=q.i/8*Math.PI*2+k*2.2, rr=f.size*(0.2+1.1*k), x=bx+Math.cos(a)*rr, y=by-f.size*1.2*k+Math.sin(a)*rr*0.4;
       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=Math.sin(k*Math.PI); ctx.strokeStyle='#d1b3ff'; ctx.lineWidth=1.8*u; ctx.lineCap='round'; _smnRune(x,y,f.size*0.16,q.seed); ctx.restore(); }
+    else if(q.k==='dust') _smnDrawDust(q);
     else if(q.k==='close'){ ctx.save(); ctx.globalAlpha=1-k; _smnCircle(q.x,q.y,q.r*(1+0.15*k),1-k,q.t*0.08,0,false); ctx.restore(); } } }
 // 📖 sách sáng lên lúc niệm: viền trang sáng tím (vẽ trên sprite, đúng chỗ cuốn sách trong ảnh)
 function _smnBookGlow(f){ const S=f._smn; if(!S || !(S.glow>0)) return; const k=S.glow/SMN_GLOW_T, dir=f._lastFacingLeft?-1:1, bx=f.x-dir*f.size*0.35, by=f.y-f.size*0.08, u=W/480;
@@ -22372,6 +22416,7 @@ class Fighter {
     this.animBump=Math.max(0,this.animBump-1);
     this.animShot=Math.max(0,this.animShot-1);
     if((this._shakeTimer||0)>0) this._shakeTimer--;
+    if(this.type==='bruceleecat' && !this.dead && !(this._introLock>0)) _kfCCCheck(this);   // 🥋 bị khống chế → khoá khung clip + tạm dừng tiếng (các nhánh dưới thoát sớm, _kfTick không chạy tới)
     if(this._mmHeld || this._acHeld || this._ccEat || this._snHeld){ this.vx=0; this.vy=0; return; }   // (🥣 _ccEat: đang ngấu nghiến hạt Crunchy Cat — đứng yên tới khi ăn xong)   // (😾 _acHeld: đang bị Angry Cat móc kéo / nện tường — vị trí do _acTick cầm)   // 🦫 đang bị Saiyan Marmot giữ / bắn bay / ghim tường: vị trí do _mmWorldTick cầm, không đi/đánh, không kẹp tường
     if(this.stun>0){
       // 🦭 YUKI: dính choáng là NGƯNG BAY luôn, không bay nốt quãng còn lại. Cú bay bị huỷ hẳn:

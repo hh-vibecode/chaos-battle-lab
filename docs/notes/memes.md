@@ -280,6 +280,7 @@
 - (anh 28/11) ĐẦU Doge (húc + há mõm + ngậm) to thêm 25%: `BB_HEAD_SC=1.25` — chỉ phần NHÌN, vùng trúng giữ nguyên; miệng vẫn neo đúng chỗ địch.
 
 ## 🥋 Bruce Lee Cat (`bruceleecat`, 27/11/2026) — khối `KF_*` / `_kf*` trong js/game.js (ngay trước khối Bibilabu) — anh gửi clip TikTok @igreenscreenthings/video/7634326359820586270
+- ✅ (anh 01/12) Combo +20 / cú (`KF_STEP` 30→20) · BỊ KHỐNG CHẾ (choáng / hard CC / bị bê) = ĐỨNG YÊN: khoá 1 khung clip + tạm dừng tiếng clip, không đấm, hết khống chế chạy tiếp (`_kfCCCheck`, gọi ở đầu `_updateCore` vì nhánh choáng thoát sớm).
 - Clip phông xanh sẵn (1080×1920, 7.75s) → tách xanh bằng numpy (không cần rembg), 15fps = 116 khung `assets/img/bruceleecat/KF_V_001..116.webp` (cắt chung 1 hộp, cao 420,
   mép dưới clip cắt ngang thân → MỜ DẦN 9% cuối khung). Tiếng = nguyên tiếng clip `kf_clip` (hô kiểu Bruce Lee), phát khớp khung như Azel (lặp, có máy canh tắt tiếng).
 - Đòn: 7 cú / vòng clip ở giây `KF_HITS` [0.33,1.33,1.73,2.40,3.07,4.50,4.97] (đo khung tay vươn ra + tiếng hô). Mỗi cú: địch trong 3× tầm → cả thân LAO tới
@@ -302,6 +303,7 @@
   mực bắn theo hướng đấm, combo = con dấu triện đỏ (`_kfSeal`, số + 連 / 連擊), cú cuối = vòng ENSŌ bút lông, gồng hồi máu = 2 dải mực đen–vàng xoắn lên + vũng mực loang dưới chân, lao người = vệt bút khô.
 
 ## 📖 Summoner Cat (Ver 792, anh 29/11) — tách từ Holy Cat (Holy Cat giữ nguyên, anh sẽ rework sau)
+- ✅ (anh 01/12) Gọi mỗi 9s (`SMN_CD`), lần đầu giây 3 · quân triệu hồi chết → lần gọi kế sớm 2s (`SMN_LOST_CUT`, cả Titan / Bahamut) · quân chết HOÁ VỤN từ chính ảnh (hạt mang màu ảnh, rã từ đầu xuống chân) rồi xoáy bay HÚT VỀ cuốn sách, sách sáng lên (`_smnDust` / `_smnDrawDust`, băm theo hạt).
 - Ảnh: ảnh anh gửi (mèo Xiêm đứng cầm sách) → GPT vẽ lại phông xanh (bỏ 2 con mèo thừa) → gkey. Khối code `SMN_*` / `_smn*`.
 - Mỗi 6s (lần đầu giây 3): sách sáng + chữ cổ bay → vòng ma thuật (tím + ngọc, chữ cổ xoay, sao 6 cánh xoay ngược; to theo cỡ meme) → meme phe tốt trong Lore chui lên = MEME THẬT (Fighter ở ô phụ 40+, `_slotCharOverride`, ảnh nạp sẵn trong loadAvatars) 200 máu, tối đa 3, chủ chết thì tan.
   Pool `SMN_POOL` (15 con) = GOOD của phim Lore BỎ các con hiệu ứng toàn sân (nhạc nền chung, domain Stalin, mặt trời LeSunshine, big bang Bread Cat, khí độc Adolf, Gigachad khổng lồ, Duolingo…).
