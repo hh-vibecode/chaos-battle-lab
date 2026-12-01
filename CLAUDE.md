@@ -4,6 +4,8 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 Đọc file đó KHI làm đúng phần đó (không cần đọc hết mỗi phiên).
 📉 (26/11) Kênh sụt view: phân tích vidIQ + chuẩn "ở lại xem ≥72%" khi chọn trận đăng → `docs/notes/phan-tich-kenh-sut-view.md`.
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).
+📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.
+   Thư mục đã có sẵn (PC `D:\0.van-phong-ao\…`, Mac `~/Projects/chaos-battle-lab`) GIỮ NGUYÊN, không tự đổi tên. Lab tìm được repo game cả 2 kiểu tên.
 🧪 (anh 01/12) GAME CHỈ CÒN ĐÁNH NHAU: Meme Cinema + VFX Lab đã CHUYỂN sang LAB RIÊNG = repo `meme-anime-lab` (`lab/server.js` → http://localhost:8790, 3 tab YouTube · Phim · Kho VFX,
    giao diện meme — chữ tiếng Việt dùng font Anton, KHÔNG dùng Impact vì thiếu dấu). Lab đọc thẳng repo game nằm cạnh (`../chaos-battle-lab` hoặc `~/Projects/chaos-battle-lab`, hoặc `GAME_DIR`):
    films.json, out/status, out/bao-cao-kenh, tài nguyên game qua `/game/<đường dẫn>` (ảnh meme, tiếng, cine-kit) → làm phim vẫn dùng công cụ trong repo game như cũ.

@@ -11,7 +11,7 @@ dùng lâu dài, tích thành 1 kho, dùng được cho cả phim lẫn game. X�
   ⚠️ Máy tự xoá chỉ đạt ~một nửa (sót người, vá nhầm, xoá cả hiệu ứng gắn trên tay) → dùng thật phải xoá tay bằng skill `ghep-canh`. Nhóm hỗn loạn (Demon Slayer lửa, UNO người thật) máy không tách được.
 - Cần dùng 1 đoạn cho meme nào: ANH BẢO → Claude nối sang game bằng lệnh (ghep-canh → khung `assets/img/<meme>/<PREFIX>_NN.webp` + `<PREFIX>.json` → 1 dòng `KHO_VFX` → gọi `_khoDraw` trong chiêu). Không có nút tự động.
 - Video mẫu VFX: anh gửi ≤30s; chỉ lấy cảnh giao tranh dồn dập + hiệu ứng đẹp, bỏ cảnh thường, bỏ video kiến thức / bài giảng.
-- Công cụ dò khung impact (khung khác hẳn CẢ khung trước LẪN khung sau → chớp, âm bản, tô 2 màu; cắt cảnh thì chỉ khác khung trước): bản nháp đã dùng 01/12 ở `D:\tools\tmp\cbl-work\kho\do-impact.py` (sẽ đưa vào repo lab khi dùng lại).
+- Công cụ dò khung impact (khung khác hẳn CẢ khung trước LẪN khung sau → chớp, âm bản, tô 2 màu; cắt cảnh thì chỉ khác khung trước): `meme-anime-lab/tools/kho-vfx/` (do-impact.py, bang.py, mask.py, lap.py, soat-plate.py + README).
 
 ## Cách tổ chức
 - **(cũ, trước 01/12) Trong app**: menu chính → 🧪 VFX Lab → 2 phần: `LAB_TEST` (đang thử, duyệt xong XOÁ) · `LAB_KHO` (tiêu bản đã duyệt). Mỗi mục = 1 clip quay sẵn (`tools/x/lab-video.js <id>`).
