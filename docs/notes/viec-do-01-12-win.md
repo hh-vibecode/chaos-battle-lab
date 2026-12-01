@@ -10,6 +10,13 @@
 - Cách lấy lại ẢNH ANH DÁN TRONG CHAT: đọc file nhật ký phiên `~/.claude/projects/<thư mục repo>/<session>.jsonl` (ảnh ở dòng type "attachment"/"user", base64) — script mẫu D:\tools\tmp\cbl-work\forms\lay-anh.py.
 - Công cụ "nhìn tiếng": vẽ phổ + đường độ to (script spec.py, đã dùng để trộn gf_charge / gf_fire / gf_boom) — nên đưa vào tools/x/ khi làm tiếp.
 
+## ✅ (01/12 tối, Mac) ĐÃ LÀM mục 1–3 dưới
+- Mục 1: form 3 → cả khung vỡ kính kiểu Sans → sân `hell` (Huyết Nguyệt) → mới tụ bom. Chi tiết: docs/notes/memes.md mục Giant Friend.
+- Mục 2: `gf_owa` One-Winged Angel 11.1s (myinstants, đoạn dàn dây + hợp xướng dồn dập) phát lúc lộ sân mới.
+- Mục 3: quay lại Beluga vs Giant Friend seed 9 sân xmas (Giant Friend thắng còn 289, 26.2s; vỡ kính 14.8s, nổ ~19.5s) → Mac `~/Desktop/Meme Battles/Lô 01-12/` (bản mở đầu cận). Ảnh duyệt: out/review/beluga-gf-hell/.
+- Mục 4 (Blender): đã trả lời anh trong chat (01/12 tối) — chưa thử.
+- Còn mở: mục 5 VFX Sound (anh: để làm sau), 6 CLAP, 7 sim.js treo trên Windows. Repo meme-anime-lab đã clone về Mac `~/Projects/meme-anime-lab`.
+
 ## ❌ CHƯA LÀM — anh giao, Mac làm nốt
 1. **FORM 3 = ĐỔI SÂN HUYẾT NGUYỆT** (anh 01/12): lúc biến form 3 → MỌI THỨ VỠ TAN giống Sans (xem cách Sans phá sân), rồi đổi sang sàn HUYẾT NGUYỆT (giống Friend Raid: đá nổi dưới trăng máu)
    nhưng MÁU ME + ĐỊA NGỤC hơn. Sân mới = 1 lớp riêng (luật SÀN LÀ 1 LỚP RIÊNG). Sau đó mới tụ bom vĩ thú.

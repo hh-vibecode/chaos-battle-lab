@@ -206,6 +206,7 @@ window.ASSET_GROUP={
 "assets/audio/gf_charge.mp3": "friendeldritch",
 "assets/audio/gf_fire.mp3": "friendeldritch",
 "assets/audio/gf_boom.mp3": "friendeldritch",
+"assets/audio/gf_owa.mp3": "friendeldritch",
 "assets/img/friendeldritch/FE_FORM_1.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_FORM_2.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_FORM_3.webp": "friendeldritch",

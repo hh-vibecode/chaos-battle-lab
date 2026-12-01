@@ -158,6 +158,11 @@
 - BOM VĨ THÚ: đứng tích tụ 2s (cầu đen tím viền đỏ nhỏ dần lên ~0.3 thân, trước mặt) → phóng vào vị trí địch → chạm = CHUYỂN CẢNH sang cutscene nổ nguyên khung
   (video Pinterest 745486544602906327 giây 2.6→hết, `FE_BOOM_00..63`, đặt giữa màn viền đen trên dưới) → kết liễu MỌI địch (không hiện số) → sàn vỡ, còn mảng giữa nham nhở ~3/4.
   Tiếng tự trộn có kiểm phổ: `gf_charge` (to dần) · `gf_fire` · `gf_boom` (chạm → hạ → khựng → cú cháy trắng → đá vụn + rung đất). Video mẫu chỉ có nhạc nền, không dùng được tiếng.
+- 🩸 (anh 01/12, Mac làm) FORM 3 = SÂN HUYẾT NGUYỆT: biến form 3 xong → CẢ KHUNG VỠ KÍNH kiểu Sans (`_feShatPost`: chụp khung → nứt rỉ đỏ từ chỗ Giant Friend → mảnh rơi, chớp đỏ, 1.2s)
+  → lộ sân `ARENA_THEMES.hell` (không có trong vòng chọn sân): trăng máu khổng lồ đập theo nhịp tim + máu rỉ / giọt rơi, xích treo móc, mưa máu xiên, hồ máu sủi bọt + gai địa ngục,
+  sàn đá đỏ thẫm vết máu loang + khe nứt rực theo nhịp tim, máu nhỏ giọt từ gờ sân (`_hellSkyStatic/_hellSkyAnim/_hellFloorStatic/_hellFloorAnim`, băm theo tick).
+  Cùng khối sân → vỡ sàn / mảng đảo sau cú nổ tự ăn theo bộ màu mới. Hết trận trả sân cũ (`_feHellReset` trong các dòng reset). Rồi mới tụ bom (pha `shat` giữa `pre` và `chg`).
+  Nhạc `gf_owa` = One-Winged Angel (myinstants, đoạn dàn dây + hợp xướng dồn dập, 11.1s) phát lúc lộ sân mới, hết trận vẫn phát qua cutscene nổ (chỉ tắt khi ra menu / trận mới).
 - Gặp Beluga: bom bay ~35% quãng thì DỪNG → zoom mặt Beluga gõ câu cuối → loá tím + vệt sáng ngang (meme bộ xương) + `bl_fahhh` 0.75s → cutscene nổ. Không cảnh chết / tan bụi.
 - Quay: Beluga vs Giant Friend seed 9 (lúc phóng 2 con cách xa nhất). Mốc: form1 3.3s · form2 8.8s · bom 14.3s · Beluga 16.2s · nổ 18.9s.
 - To gấp 2 Friend (size 88; anh hạ từ gấp 3), dùng CHUNG bộ chiêu + ảnh Friend: mọi chỗ kiểm tra Friend giờ là `_FR_TYPES.has(type)`; roster mặc định trỏ ảnh `assets/avatars/friend/*` (`_FE_SLOTS`).
