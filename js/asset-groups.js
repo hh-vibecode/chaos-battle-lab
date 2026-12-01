@@ -345,6 +345,7 @@ window.ASSET_GROUP={
 "assets/audio/cdg_grow.mp3": "chonkydog",
 "assets/audio/mlem_freeze.mp3": "critical",
 "assets/audio/guitar_bluebird.mp3": "electricguitarcat",
+"assets/audio/guitar_yousayrun.mp3": "electricguitarcat",
 "assets/img/electricguitarcat/EG_O1.webp": "electricguitarcat",
 "assets/img/electricguitarcat/EG_O2.webp": "electricguitarcat",
 "assets/img/electricguitarcat/EG_O3.webp": "electricguitarcat",

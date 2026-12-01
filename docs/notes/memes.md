@@ -295,7 +295,7 @@
 - Tiếng: `owl_newsoul` (myinstants "meowl", New Soul tăng tốc, đoạn 0.7–4.9s) · `owl_hoot` · `owl_flap`. Khối code `MWL_*` / `_mwl*`.
 - VFX RIÊNG = LÔNG VŨ (anh bắt lỗi: tia nắng / loé sáng nhiều meme đã có; khuông nhạc là của Violin Bumblebee): lông bay, lông tơ rơi như tuyết, lông DÍNH dần lên địch lúc hát rồi bung ra, dấu chân cú chữ X.
 - ✅ (anh 01/12) Lúc hát: lông vũ BAY TỚI từ khắp nơi (cả ngoài khung, góc vàng + lệch → trông ngẫu nhiên), cuống lao trước, CẮM vào mép thân địch (phần lông chĩa ra ngoài, rung bật lúc cắm), dày dần tới 44 chiếc (~52 chiếc / 4.2s), hết bài BUNG ra theo hướng cắm. Không bay tới từ phía Meowl (khỏi xuyên qua ảnh Meowl). Trước đây lông hiện sẵn trong lòng ảnh địch (anh chê). Toàn bộ băm theo tick, không đụng seed.
-- Số tự đặt: cú vồ 120 / 1.9s tầm 300 · New Soul giây 7 hoặc 60% máu rồi mỗi 15s, 4.2s, 45 dame / 0.5s, hồi 30 / nhịp · ngẩn ngơ = HARD CC (`_hardCC`). Sim: 1260 dame/25s, thắng Huh Cat 8/8, Gigachad 4/8, Doge 0/8.
+- (anh 01/12) cú vồ 90 (trước 120). Số tự đặt: cú vồ / 1.9s tầm 300 · New Soul giây 7 hoặc 60% máu rồi mỗi 15s, 4.2s, 45 dame / 0.5s, hồi 30 / nhịp · ngẩn ngơ = HARD CC (`_hardCC`). Sim: 1260 dame/25s, thắng Huh Cat 8/8, Gigachad 4/8, Doge 0/8.
 - Info chọn: "Came to this strange world. Brought talons." (nháp khác: "It's a new soul. Same old claws." · "Nine lives, zero neck limits." · "Half cat, half owl, fully confused.")
 
 ## 🥋 Bruce Lee Cat — VFX làm lại (Ver 788, anh 29/11: "trông trẻ con, đơn giản quá… muốn anime")
