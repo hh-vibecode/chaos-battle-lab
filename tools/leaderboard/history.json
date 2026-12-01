@@ -1328,6 +1328,28 @@
    "t": 22.8,
    "src": "anh",
    "at": "2026-12-01T04:44:53.224Z"
+  },
+  {
+   "title": "Gigacat vs Ricardo Milos",
+   "k": "gigacat vs ricardo milos",
+   "win": [
+    "gigachadcat"
+   ],
+   "seed": 4,
+   "t": 32.2,
+   "src": "render",
+   "at": "2026-12-01T07:37:40.790Z"
+  },
+  {
+   "title": "Bruce Lee Cat vs Electric Guitar Cat",
+   "k": "bruce lee cat vs electric guitar cat",
+   "win": [
+    "bruceleecat"
+   ],
+   "seed": 12,
+   "t": 22.4,
+   "src": "render",
+   "at": "2026-12-01T07:40:06.512Z"
   }
  ]
 }
