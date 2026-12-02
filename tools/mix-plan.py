@@ -1,5 +1,5 @@
 # 🔊 Trộn tiếng cho tools/render-duo.js: plan.json = [{f, t, end, ct, loop, rate, g}] → 1 file wav 48k stereo.
-#   python3 tools/mix-plan.py plan.json out.wav
+#   python3 tools/mix-plan.py plan.json out.wav [--old]   (--old = trộn kiểu cũ trước 02/12: không lọc trầm, nhạc meme không nhường)
 import json, subprocess, sys
 import numpy as np
 
@@ -7,6 +7,7 @@ SR = 48000
 plan = json.load(open(sys.argv[1]))
 out = np.zeros((int(plan['dur'] * SR) + SR, 2), np.float32)
 bg = np.zeros_like(out); fx = np.zeros_like(out)   # bg = nhạc nền cần nhường (duck) · fx = tiếng đánh nhau (không phải nhạc) dùng làm tín hiệu nén
+mus = np.zeros_like(out)   # 🎵 (anh 02/12 "sound phải ĐÃ, lean") mọi nhạc KHÁC (nhạc meme) — cũng nhường nhẹ dưới cú đánh để đòn nào ra đòn đó
 cache = {}
 
 def load(f, tempo=1):
@@ -48,13 +49,27 @@ for p in plan['plan']:
     seg = src[i0] * (1 - fr) + src[i0 + 1] * fr
     s = int(p['t'] * SR); e = min(len(out), s + len(seg))
     x = seg[:e - s] * p['g']
-    (bg if p.get('duck') else out)[s:e] += x
-    if not p.get('keep'): fx[s:e] += x
+    (bg if p.get('duck') else mus if p.get('keep') else fx)[s:e] += x
 
-if bg.any():   # 🎚️ nén nhạc nền theo tiếng đánh nhau: có tiếng là nhỏ xuống (tối đa −10dB), hết tiếng to lại từ từ
+def eq(x, af):   # 🎛️ lọc 1 bus bằng ffmpeg (giữ nguyên độ dài)
+    if not x.any(): return x
+    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', af, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    y = np.frombuffer(r.stdout, np.float32).reshape(-1, 2); z = np.zeros_like(x); z[:min(len(x), len(y))] = y[:len(x)]; return z
+# 🧼 (anh 02/12, so Short mẫu @CatMemeArena: tiếng họ SẮC, ít trầm, có khoảng lặng — tiếng mình ĐỤC, dải <300 Hz đặc suốt trận)
+#    tiếng đánh: bỏ rền dưới 70 Hz, bớt trầm 200 Hz, sáng thêm 4 kHz · nhạc: bớt trầm để không lấp tiếng đánh
+LEAN = '--old' not in sys.argv
+if LEAN:
+    fx = eq(fx, 'highpass=f=70,bass=g=-3:f=200:w=0.8,treble=g=2.5:f=4000')
+    mus = eq(mus, 'bass=g=-4:f=220:w=0.8'); bg = eq(bg, 'bass=g=-4:f=220:w=0.8')
+out += fx
+if bg.any() or (LEAN and mus.any()):   # 🎚️ nén nhạc nền theo tiếng đánh nhau: có tiếng là nhỏ xuống, hết tiếng to lại từ từ
     m = np.abs(fx).max(axis=1); h = int(0.01 * SR); m = np.maximum.reduceat(m, np.arange(0, len(m), h)); env = np.zeros_like(m); a, r = np.exp(-1 / 3), np.exp(-1 / 45); v = 0.0
     for i, x in enumerate(m): v = x + (v - x) * (a if x > v else r); env[i] = v
-    gain = np.clip(1 / (1 + (env / 0.06) ** 1.2), 0.32, 1.0); out += bg * np.repeat(gain, h)[:len(bg), None]
+    gain = np.clip(1 / (1 + (env / 0.06) ** 1.2), 0.32, 1.0); out += bg * np.repeat(gain, h)[:len(bg), None]   # nhạc khai BG_DUCK: nhường mạnh (tối đa −10 dB)
+    if LEAN: gm = np.clip(1 / (1 + (env / 0.09) ** 1.2), 0.56, 1.0); out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường nhẹ (tối đa −5 dB) — vẫn nghe rõ nhạc, cú đánh nổi lên
+    else: out += mus
+else:
+    out += mus
 out = out[:int(plan['dur'] * SR)]
 raw = np.clip(out, -4, 4).astype(np.float32).tobytes()
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', sys.argv[2]], input=raw, check=True)
