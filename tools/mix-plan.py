@@ -27,6 +27,23 @@ def head(f, src):
         heads[f] = min(1.6, max(0.0, np.argmax(e > pk * 0.1) / SR - 0.012)) if pk > 0 else 0.0
     return heads[f]
 
+# ✂️ (anh 02/12 "làm LEAN sound của mình — tất cả sound hit luôn") cắt ĐUÔI tiếng hiệu ứng ngắn: bỏ phần nhỏ dần dưới đỉnh 24 dB (mờ 50 ms),
+#    tiếng VA CHẠM (tên có hit / punch / impact / smash / slap / bonk / clang / kick / bite / slash / crash) giữ tối đa 0.6 s tính từ lúc kêu (mờ 120 ms) → đòn nào gọn đòn đó, không để vệt dài chồng nhau.
+#    Chỉ tiếng ≤ 2.5 s, không phải nhạc, không lặp. Giọng nói / tiếng dài / nổ lớn giữ nguyên. --old = không cắt.
+import re as _re
+HIT_RE = _re.compile(r'(hit|punch|impact|smash|slap|bonk|clang|kick|bite|slash|crash)', _re.I)
+tails = {}
+def lean_len(f, src):   # → (số mẫu giữ lại, số mẫu mờ dần) tính từ đầu file
+    if f not in tails:
+        L = len(src); tails[f] = (L, 0)
+        if '--old' not in sys.argv and 0 < L <= 2.5 * SR:
+            m = np.abs(src).mean(axis=1); w = int(0.02 * SR); e = np.sqrt(np.convolve(m * m, np.ones(w) / w, 'same')); pk = e.max()
+            if pk > 0:
+                on = int(np.argmax(e > pk * 0.1)); last = int(np.nonzero(e >= pk * 10 ** (-24 / 20))[0][-1]); end, fd = min(L, last + int(0.05 * SR)), int(0.05 * SR)
+                if HIT_RE.search(f.rsplit('/', 1)[-1]) and end > on + int(0.6 * SR): end, fd = on + int(0.6 * SR), int(0.12 * SR)
+                tails[f] = (end, min(fd, end))
+    return tails[f]
+
 for p in plan['plan']:
     r = p['rate'] or 1
     keep = p.get('keep') and abs(r - 1) > 1e-4   # nhạc đổi tốc: dùng bản đã giãn, đọc ở tốc 1
@@ -45,8 +62,13 @@ for p in plan['plan']:
         pos = pos[pos < len(src) - 1]
     if not len(pos):
         continue
+    if not p.get('keep') and not p['loop']:   # ✂️ cắt đuôi gọn (xem lean_len)
+        end, fd = lean_len(p['f'], src); pos = pos[pos < end - 1]
+        if not len(pos): continue
     i0 = pos.astype(np.int64); fr = (pos - i0)[:, None].astype(np.float32)
     seg = src[i0] * (1 - fr) + src[i0 + 1] * fr
+    if not p.get('keep') and not p['loop'] and fd > 0:   # mờ dần ở chỗ cắt, khỏi tách
+        k = np.clip((end - pos) / fd, 0, 1).astype(np.float32); seg = seg * k[:, None]
     s = int(p['t'] * SR); e = min(len(out), s + len(seg))
     x = seg[:e - s] * p['g']
     (bg if p.get('duck') else mus if p.get('keep') else fx)[s:e] += x
@@ -56,17 +78,17 @@ def eq(x, af):   # 🎛️ lọc 1 bus bằng ffmpeg (giữ nguyên độ dài)
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', af, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
     y = np.frombuffer(r.stdout, np.float32).reshape(-1, 2); z = np.zeros_like(x); z[:min(len(x), len(y))] = y[:len(x)]; return z
 # 🧼 (anh 02/12, so Short mẫu @CatMemeArena: tiếng họ SẮC, ít trầm, có khoảng lặng — tiếng mình ĐỤC, dải <300 Hz đặc suốt trận)
-#    tiếng đánh: bỏ rền dưới 70 Hz, bớt trầm 200 Hz, sáng thêm 4 kHz · nhạc: bớt trầm để không lấp tiếng đánh
+#    tiếng đánh: bỏ rền dưới 90 Hz, −4 dB @200 Hz, sáng thêm 4 kHz · nhạc: bỏ dưới 50 Hz, −6 dB @220 Hz để không lấp tiếng đánh
 LEAN = '--old' not in sys.argv
 if LEAN:
-    fx = eq(fx, 'highpass=f=70,bass=g=-3:f=200:w=0.8,treble=g=2.5:f=4000')
-    mus = eq(mus, 'bass=g=-4:f=220:w=0.8'); bg = eq(bg, 'bass=g=-4:f=220:w=0.8')
+    fx = eq(fx, 'highpass=f=90,bass=g=-4:f=200:w=0.8,treble=g=2.5:f=4000')
+    mus = eq(mus, 'highpass=f=50,bass=g=-6:f=220:w=0.8'); bg = eq(bg, 'highpass=f=50,bass=g=-6:f=220:w=0.8')
 out += fx
 if bg.any() or (LEAN and mus.any()):   # 🎚️ nén nhạc nền theo tiếng đánh nhau: có tiếng là nhỏ xuống, hết tiếng to lại từ từ
     m = np.abs(fx).max(axis=1); h = int(0.01 * SR); m = np.maximum.reduceat(m, np.arange(0, len(m), h)); env = np.zeros_like(m); a, r = np.exp(-1 / 3), np.exp(-1 / 45); v = 0.0
     for i, x in enumerate(m): v = x + (v - x) * (a if x > v else r); env[i] = v
     gain = np.clip(1 / (1 + (env / 0.06) ** 1.2), 0.32, 1.0); out += bg * np.repeat(gain, h)[:len(bg), None]   # nhạc khai BG_DUCK: nhường mạnh (tối đa −10 dB)
-    if LEAN: gm = np.clip(1 / (1 + (env / 0.09) ** 1.2), 0.56, 1.0); out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường nhẹ (tối đa −5 dB) — vẫn nghe rõ nhạc, cú đánh nổi lên
+    if LEAN: gm = np.clip(1 / (1 + (env / 0.08) ** 1.2), 0.45, 1.0); out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường vừa (tối đa −7 dB) — vẫn nghe rõ nhạc, cú đánh nổi lên
     else: out += mus
 else:
     out += mus

@@ -25,6 +25,8 @@ https://www.youtube.com/shorts/m4W190_ZxmI · bản tải: `tools/x/_ref/m4W190/
 5. (anh 02/12) Làm xong → QUAY LẠI 4 trận Lô 01-12 (hình + tiếng mới, cùng seed, sân xmas): Beluga vs Giant Friend (seed 9) · Bruce Lee Cat vs Electric Guitar Cat (seed 12, `--song electricguitarcat=guitar_yousayrun`) · Drooling Cats vs Cat.exe (seed 5) · Gigacat vs Ricardo Milos (seed 4).
 
 ## ĐÃ LÀM (02/12, Mac)
-- Tiếng trúng đòn mặc định mới `hit2_light / hit2_mid / hit2_heavy` (thay hit_light minecraft / hit_mid / hit_heavy): 0.2–0.5s, cắt trầm, trộn sẵn nhiều lớp thành 1 file (1 lần playSample = giữ seed). CLAP giống tiếng mẫu 30–37 (cũ 6–11).
-- `tools/mix-plan.py` (bộ trộn video): tiếng hiệu ứng lọc <70 Hz, −3 dB @200 Hz, +2.5 dB @4 kHz · nhạc −4 dB @220 Hz · nhạc meme nhường nhẹ (tối đa −5 dB) dưới cú đánh. `--old` = trộn kiểu cũ.
+- ⛔ anh 02/12: "không cần thay giống tiếng đòn Short kia, làm LEAN sound CỦA MÌNH — tất cả sound hit luôn" → BỎ bộ hit2_* (đã xoá). Giữ tiếng của mình, chỉ làm gọn:
+  · 3 file `hit_light / hit_mid / hit_heavy` cắt lặng đầu + đuôi còn 0.3 / 0.4 / 0.5s (hit_heavy cũ kéo 1.5s đều) + bỏ rền trầm (bản gốc trong git trước Ver 834).
+  · MỌI tiếng hiệu ứng ≤2.5s trong video: bộ trộn cắt đuôi nhỏ dần (dưới đỉnh 24 dB) · tiếng va chạm (tên có hit/punch/impact/smash/slap/bonk/clang/kick/bite/slash/crash) giữ tối đa 0.6s.
+- `tools/mix-plan.py` (bộ trộn video): tiếng hiệu ứng lọc <90 Hz, −4 dB @200 Hz, +2.5 dB @4 kHz · nhạc lọc <50 Hz, −6 dB @220 Hz · nhạc meme nhường (tối đa −7 dB) dưới cú đánh. `--old` = trộn kiểu cũ.
 - Ngoại cảnh tối đi (`_skyLeanDim`, phủ 0.45 + tối dần ra mép) · bỏ đảo đá / pha lê / sỏi dưới sân (`FLOOR_LEAN`).
