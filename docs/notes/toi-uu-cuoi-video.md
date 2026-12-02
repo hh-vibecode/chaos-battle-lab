@@ -15,6 +15,7 @@
 - **Tắt MỌI CTA trong trận**: `CTA_OFF=true` trong js/game.js (cạnh `_ctaWhich`). 1vs1: dòng info 2 meme ở lại tới HẾT video
   (người xem lướt lại vòng đầu để đọc nốt). 2vs2 / Last One Standing / Fan Battle / Friend Raid: không còn chữ like-comment-share / Like and Subscribe.
   Bật lại = đổi `CTA_OFF` thành `false`.
+- **Ver 837 (anh 02/12: "bỏ cả info đi, giờ dưới không có gì hết")**: tắt luôn dòng info 2 meme dưới sàn (`INFO_OFF=true`) → dưới sàn trống hẳn.
 
 ## LUẬT CẮT CUỐI cho mọi video trận từ nay
 - **Cắt NGAY tại khoảnh khắc đòn quyết định vừa nổ / thanh máu vừa về 0** (cho thêm tối đa ~0,3–0,5s để thấy cú nổ chạm đỉnh). KHÔNG giữ cảnh zoom

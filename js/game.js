@@ -19349,7 +19349,7 @@ function _camPaintWorldUI(c, ctaOn){
       c.strokeText(_t, W/2, _y); c.fillStyle='#ffffff'; c.fillText(_t, W/2, _y);
       _y+=_cs*1.55;
     }
-  } } else {
+  } } else if(!INFO_OFF) {
     const _blurb=(i)=>{
       // ⭐ nhân vật fan lấy mô tả từ chính entry skill của họ
       if(fanCtx && i===0 && _fanPickKey && FAN_SKILLS[_fanPickKey]) return FAN_SKILLS[_fanPickKey].desc||'';
@@ -19454,6 +19454,8 @@ let _ctaWhich=0;
 // 🚫 (anh 02/12, phân tích kênh: chữ Like & Subscribe hiện lúc hết trận = báo người xem "hết rồi, lướt thôi") TẮT MỌI CTA trong trận.
 //    1vs1: dòng info 2 meme ở lại tới hết video (người xem lướt lại vòng đầu để đọc nốt). Bật lại = đổi thành false.
 const CTA_OFF=true;
+// 🚫 (anh 02/12: "bỏ cả info đi, giờ dưới không có gì hết") TẮT dòng info 2 meme dưới sàn (tên + câu đùa CHAR_BLURB_SHORT). Bật lại = false.
+const INFO_OFF=true;
 function _camDrawWorldUI(){
   if(_rfOn()){ _rfHud(); return; }   // 👁️ Friend Raid: HUD kiểu rogue-lite / Deltarune
   _gcBreakTick();
@@ -29653,7 +29655,7 @@ function startGame(skipVsIntro){
   // 🕒 vào trận là hiện INFO ngay (CTA ẩn) — chu kỳ info 8s / CTA 2.5s do loop() lo, xem chỗ _MI_ON
   { const _mi=document.getElementById('mechInfoWrap'), _cta=document.getElementById('bottomCtaMsg');
     updateMechInfo();
-    if(_mi) _mi.style.display='flex'; if(_cta) _cta.style.display='none'; }
+    if(_mi) _mi.style.display=INFO_OFF?'none':'flex'; if(_cta) _cta.style.display='none'; }
   loop._mechShown=true;
   loadAvatars(()=>{
     if(bossCtx){
@@ -30374,7 +30376,7 @@ function loop(){
     if(_showMi !== loop._mechShown){
       loop._mechShown=_showMi;
       const _mi=document.getElementById('mechInfoWrap'), _cta=document.getElementById('bottomCtaMsg');
-      if(_mi) _mi.style.display=_showMi?'flex':'none';
+      if(_mi) _mi.style.display=(_showMi&&!INFO_OFF)?'flex':'none';
       if(_cta) _cta.style.display=_showMi?'none':'flex';
     }
   }

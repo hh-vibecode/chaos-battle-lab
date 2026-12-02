@@ -69,7 +69,7 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 
 ### ✂️ KẾT SHORT = CẮT NGAY CAO TRÀO (anh 02/12 — áp MỌI trận)
 - Cắt ngay lúc đòn quyết định vừa nổ / thanh máu vừa về 0 (+tối đa ~0,3–0,5s cho cú nổ chạm đỉnh). Đọc giây hạ gục trong `<video>.tl.json` (máu về 0).
-- KHÔNG giữ cảnh zoom mặt con thắng đứng im, không chờ hết nhạc / câu thắng ("meo"…). Không có chữ CTA (đã tắt trong game, `CTA_OFF`).
+- KHÔNG giữ cảnh zoom mặt con thắng đứng im, không chờ hết nhạc / câu thắng ("meo"…). Dưới sàn trống hẳn: không CTA, không info (đã tắt trong game, `CTA_OFF` + `INFO_OFF`).
 - Trận Lore có chi tiết hé lộ cuối (mắt mở, cổng không gian…): cắt hết video ngay lúc nó vừa chớp lên.
 - Báo anh: ghi giây hạ gục + giây cắt cuối (2 số lẻ). Lý do + việc dở: `docs/notes/toi-uu-cuoi-video.md`.
 
