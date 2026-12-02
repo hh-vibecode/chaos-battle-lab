@@ -42,13 +42,18 @@ Anh: "Ngoài fight của gojo tự t viết và sửa từng tí ra, các fight 
 - [ ] Nhịp: pha nhanh (vệt / bóng mờ, không vẽ người) xen nhịp khựng / thở; không có đoạn đứng nhìn nhau dài vô cớ.
 - [ ] Trục máy: phe A trái / B phải, chỉ đổi khi có lý do (Kamui, lướt qua nhau).
 - [ ] Ảnh cần cho từng nhịp có sẵn hay phải vẽ — liệt kê đủ (đỡ, né, trúng đòn, ngã, đứng dậy, ra chiêu, góc sau lưng…).
+- [ ] ⚡ (anh 02/12, `docs/notes/nhip-don-dap-kenh.md`) Bảng nhịp có cột **MÁU** (máu 2 bên sau mỗi nhịp, cú nào trừ bao nhiêu) — thanh máu hiện suốt, kể cả đoạn chiêu cuối / không gian khác.
+- [ ] ⚡ Không nhịp nào > 2s mà không có sự kiện (va chạm / dame / tiếng meme / đổi phase). Không nhịp "giới thiệu / ngước trời / tạo dáng" > 0,6s ở bản Short. Ra chiêu = vào thẳng khoảnh khắc tung chiêu.
+- [ ] ⚡ Mỗi cú chạm ghi 1 tiếng meme / va chạm đúng điểm chạm; KHÔNG chuỗi "lặng → hô chiêu → lặng → hô chiêu".
 
 ## Kế hoạch TIẾNG (anh chê 13/11 — ghi ngay trong kịch bản)
 - **Nhạc theme của nhân vật CHỈ 1 LẦN, đúng khoảnh khắc của nó** (Pain theme lúc Pain bộc lộ sức mạnh — KHÔNG lặp nền cả trận, KHÔNG dùng làm nhạc nền trận khác).
 - Mỗi trận 1 bản nhạc nền RIÊNG hợp kiểu trận (đấu kiếm Nhật / săn mồi hồi hộp / đấu sức). Anh: "nhạc anime cảnh đánh nhau epic, không sợ bản quyền". Ghi tên bản + nguồn (YouTube) cho anh chốt.
 - **Giọng hô tên chiêu = GIỌNG THẬT của nhân vật** (tiếng Nhật gốc, vd Gojo — Yuichi Nakamura "Ryōiki Tenkai… Muryōkūsho", "Kyoshiki Murasaki"), KHÔNG dùng giọng tổng hợp (VOICEVOX bị chê "đần").
   Nguồn: myinstants (bỏ bản "Dub" tiếng Anh) → ghi link ứng viên cho anh nghe chốt (Claude không nghe được).
-- Mỗi vũ khí 1 giọng tiếng cố định; cú nặng 2–3 lớp; lặng 0.3–0.7s trước cú quyết định; nhạc lùi khi đánh (cine-kit `duckAuto`).
+- Mỗi vũ khí 1 giọng tiếng cố định; cú nặng 2–3 lớp; lặng 0.3–0.7s trước cú quyết định (CHỈ phim dài — Short ≤ 0,2s hoặc thay bằng tiếng hút / tiếng meme, anh 02/12); nhạc lùi khi đánh (cine-kit `duckAuto`).
+- ⚡ (02/12) Người xem kênh thích tiếng meme VIRAL lặp theo nhịp đánh + va chạm dồn như trống; nhạc epic dài ngân chậm làm giảm "đã tai" → nhạc có nhịp, tiếng meme là chính.
+  (Giọng hô tên chiêu ở trên = luật cũ 13/11; anh 19/11 đã đổi: KHÔNG lồng giọng, tên chiêu chỉ bằng CHỮ. Tiếng meme có sẵn vẫn dùng được — đó là tiếng, không phải lồng giọng.)
 - Sau khi dựng: `tools/x/film-listen.js` để "nghe bằng mắt" (độ nổi từng cú, nhạc có che không).
 
 ## Mẫu trình bày gửi anh

@@ -37,6 +37,7 @@ description: Danh sách việc khi THÊM MEME MỚI (hoặc đổi hẳn skill m
 - [ ] Meme mới BẮN ĐẠN bằng hệ riêng (không dùng mảng `projectiles`) → thêm 1 dòng vào `CV_SYS` để vùng Force của Catvader bắt được
       (`arr`, `ok`, `dmg`, `pos` nếu vị trí vẽ khác x,y). Dùng `projectiles` chung thì không cần.
 - [ ] Giết kiểu "văng khỏi sàn / thua thẳng" → `_susEject(u, src)`; kết liễu nội bộ → `_forceKill`.
+- [ ] ⚡ (anh 02/12) Cutscene / đổi phase của meme: KHÔNG che thanh máu, chiêu chạm là máu tụt ngay, tích tụ ≤ 0,6s, mỗi đoạn 1–1,5s, tiếng meme đúng điểm chạm (`docs/notes/nhip-don-dap-kenh.md`).
 
 ## 4. Âm thanh
 - [ ] File vào `assets/audio/`, khai báo trong `AUDIO_SAMPLES`; meme có tiếng đánh riêng → thêm vào `CHARS_OWN_SOUND` (tắt tiếng hit mặc định);

@@ -5,6 +5,16 @@ description: Quy trình DỰNG PHIM anime / cảnh combat cho Meme Cinema bằng
 
 # Dựng phim bằng CINE-KIT
 
+## ⚡ NHỊP DỒN DẬP CỦA KÊNH — ĐỌC TRƯỚC MỌI PHIM / CUTSCENE (anh 02/12/2026) → chi tiết `docs/notes/nhip-don-dap-kenh.md`
+Người xem kênh đang ở chế độ "xem game tốc độ cao": chuyển sang "xem phim cắt cảnh chậm" là lướt (mẫu xấu: Rematch Mewing vs Depressed — cảnh ngước toà nhà lên trời
++ kết ấn chậm + mất thanh máu = cảnh Pain bay lên → lãnh địa trong fin1c4). Mẫu tốt: FRIEND vs Depressed Cat — phá khung sân, chiêu cuối to, nhưng THANH MÁU vẫn trên đầu, giằng co tới giây cuối.
+- **Trống sự kiện ≤ 2s** (va chạm / số dame / máu tụt / tiếng meme / đổi phase); 15s đầu ≤ 1,5s.
+- **Cắt bỏ lấy đà**: không góc thiết lập / ngước trời / pan chậm; vào thẳng khoảnh khắc tung chiêu. **Mỗi cảnh chuyển động 1–1,5s**, khung tĩnh / tạo dáng ≤ 0,6s.
+- **Thanh máu xuyên suốt** (cả khi sang không gian 3D / khung tranh): chiêu chạm → máu tụt NGAY khung đó + số dame bật. Cine-kit CHƯA có HUD máu → phim cho Short phải thêm (vẽ trong `def.screen`, bám toạ độ chiếu của meme, bảng mốc chạm trong `T`).
+- **Tiếng meme đúng điểm chạm** (tiếng hét / câu meme viral / va chạm dồn như trống) thay cho khoảng lặng dài + nhạc epic ngân. Lặng trước cú quyết định ở Short ≤ 0,2s; không ngắt nhịp 2 lần liền.
+- ⚠️ Dồn dập ≠ cắt vụn kiểu AMV (anh đã chê 12/11 "rush, đau mắt"): mỗi shot vẫn đọc rõ trọn 1 pha, chỉ là BỎ khoảng chờ giữa các pha.
+- Các số nhịp anime TV bên dưới (shot TB 1,3–1,8s, giữ hậu quả 2,5–4s, lặng 0,3–0,7s) chỉ còn cho phim DÀI 16:9; Short / cutscene trong trận theo luật trên.
+
 📚 **THƯ VIỆN CẢNH MẪU** (9/11/2026): repo riêng `hh-vibecode/meme-anime-lab`, thư mục `../meme-anime-lab` (cạnh chaos-battle-lab trong `0.van-phong-ao`).
 Anh nạp clip anime → bảng cảnh + luật đạo diễn + công thức code ở `meme-anime-lab/playbook/`. TRƯỚC KHI lên bảng phân cảnh phim mới: `git pull` repo đó rồi đọc `playbook/`.
 🔧 Công cụ ngoài anh gửi (Blender / Unity add-on…) = THAM KHẢO rồi TỰ DỰNG LẠI trong cine-kit, không cài vào quy trình (anh chốt 9/11). Đang chờ: bộ góc máy làm sẵn `CineKit.cam.*`.

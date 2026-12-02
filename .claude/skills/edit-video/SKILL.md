@@ -8,6 +8,11 @@ description: EDIT kiểu CapCut / AMV hiệu ứng nặng cho phim Meme Cinema (
 Nguồn học: 2 short anh gửi — "When you win in UNO" (giây 30→60) và "When you win in UNO No Mercy" (giây 34→60), file gốc ở `D:\meme-anime-lab-videos\YTSave.to_Shorts_Media_*`.
 Đã xem đủ 30 khung/giây đoạn edit. KHÔNG cần xem lại — mọi thủ thuật đã tóm ở dưới + đã có hàm dựng sẵn.
 
+## 0. ⚡ Trước khi edit cho kênh (anh 02/12) → `docs/notes/nhip-don-dap-kenh.md`
+- Edit nặng KHÔNG được làm mất giao diện trận: thanh máu ở trên đầu meme suốt cả đoạn edit (chỉ 1–3 khung impact frame được che), cú chạm = máu tụt + số dame ngay khung đó.
+- Đoạn "CHẬM" ở mục 1 dưới đây trong Short tối đa ~0,6s (không 1–1,5s) — chậm mà không có gì xảy ra là người xem lướt. Thay lặng bằng tiếng meme / tiếng hút năng lượng.
+- Mỗi 1–2s phải có 1 sự kiện nhìn / nghe được. Soát: chụp mỗi giây 1 khung, đánh dấu giây có sự kiện, khoảng trống > 2s → cắt.
+
 ## 1. Ngữ pháp edit (rút từ 2 video)
 - **CHẬM → BÙNG**: giữ 1–1.5s chậm (slow-mo lơ lửng, đẩy máy chậm, máy xoay nghiêng 90°/180°), rồi 0.3–0.6s bùng dồn dập (đổi mỗi 1–2 khung). Không bùng liên tục — mắt cần đoạn thở.
 - **IMPACT FRAME 2 màu đặc**: bóng nhân vật 1 màu, nền 1 màu, đổi cặp mỗi 1–2 khung, cả tràng 6–12 khung. Cặp hay dùng: nền đỏ + bóng xanh · nền trắng + bóng đen · nền đen + bóng trắng · nền cam + bóng đen · xanh lơ / đỏ / đen 3 màu.
@@ -92,4 +97,5 @@ Tiếng "tụ lực" (1, 3, 9): đặt SỚM = mốc nổ − giây đỉnh. Dù
 - **Yutapon cubes** (Yutaka Nakamura, Sword of the Stranger): mảnh vỡ là KHỐI VUÔNG góc cạnh bay tứ tung. Mặt đất NỨT trước → lực đẩy các khối BẬT lên theo nón ~45° (sóng xung kích dội từ mặt đất); khối to bay chậm, khối nhỏ nhanh, xoay. Làm: tấm khối vẽ tay phông xanh (như `FIN_F1_ROCKS`) + code bắn theo nón.
 - **Explosion FX**: nổ kiểu Anno: lửa phồng NHIỀU KHỐI CẦU rồi hoá khói · Kanada: khói TỐI trên nền sáng, quỹ đạo tròn + thẳng · Hashimoto: LỰC – ĐIỂM KỲ DỊ (mọi thứ dồn / toả từ 1 điểm) – CHẤT LIỆU · vài tia lửa nhỏ TRƯỚC vụ nổ lớn · bụi do sóng xung kích quét rất nhanh, bám sát đất.
 - **Finisher / Hissatsu-waza (必殺技)**: chiêu tất sát — LẶNG + tích tụ → hô tên chiêu (giọng thật, chữ trên màn) → nổ có impact frame → giữ hậu quả 2–4s.
+  ⚡ Cho Short của kênh (02/12): tích tụ ≤ 0,6s, tên chiêu = CHỮ (luật anh 19/11), lặng ≤ 0,2s, hậu quả ≤ 0,5s rồi về trận / cắt — KHÔNG kiểu "Shinra → ngắt nhịp → Domain Expansion".
 - Nguồn: Howard Wimshurst Animation (YouTube 6UaUi5fBmJc) · fullfrontal.moe (Kanada, Hashimoto) · animetudes.com (Masuo / Anno) · Wikipedia Yutaka Nakamura · realtimevfx.com (sóng xung kích 45°).

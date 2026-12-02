@@ -5,6 +5,10 @@ description: GHÉP MEME VÀO CẢNH HIỆU ỨNG MẪU (anh 30/11) — lấy đ�
 
 # Ghép meme vào cảnh hiệu ứng (bản đầu 30/11 — Boxing Cat DEATH PUNCH, anh: "đẹp, thay luôn đòn kết liễu cũ")
 
+## ⚡ Cutscene giữ nhịp game (anh 02/12, `docs/notes/nhip-don-dap-kenh.md`)
+- Khung ghép phủ màn KHÔNG được che mất thanh máu: vẽ lại thanh máu 2 meme lên TRÊN khung cutscene (hiện `_bxDeathScreen` / `_feBoomScreen` vẽ sau world nên đè mất máu — cutscene MỚI phải chừa; cutscene cũ chờ anh bảo mới sửa).
+- Cú chạm trong cutscene = máu đối thủ tụt + số dame bật NGAY lúc đó. Cả chuỗi cutscene ngắn: mỗi đoạn hiệu ứng 1–1,5s, không đoạn tích tụ / tạo dáng > 0,6s, rồi trả về trận.
+
 ## 🛑 RAM trước hết (anh 30/11)
 - Trang ghép chạy CUỐN CHIẾU (mỗi khung xong là thu nhỏ + xuất ngay, bỏ bản lớn) — ĐỪNG sửa thành giữ cả loạt khung lớn trong bộ nhớ (đã làm máy anh hết bộ nhớ ảo).
 - cdp.js có `ram-guard.js` (RAM trống < 2500 MB / bộ nhớ ảo trống < 3000 MB → tự dừng). Xong việc: `cdp.js --stop` + `serve.js --stop --port 8765`.

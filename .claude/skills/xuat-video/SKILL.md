@@ -66,6 +66,8 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 - Quay LUÔN kèm `--inject tools/x/tl-inject.js` → ra `<video>.tl.json` (vị trí + máu từng khung; chỉ đọc, không đổi trận). Có `--inject` khác (vd inject-diemnhan.js) thì nối 2 file thành 1 rồi truyền.
 - Quay xong: `python3 tools/x/short-open.py out/X.mp4 --lead 0.2 --fill 0.95 --hold 0.25 --out "out/X - mo dau.mp4"` → video vào thẳng lúc còn 0.2s là 2 con chạm, khung đầu CẬN 2 mặt (~x1.5), giữ cận qua cú chạm đầu rồi kéo ra toàn sân, xong trong 1.5s; phần sau y video gốc. Bản đưa anh = bản " - mo dau".
 - Video trận đưa anh: TỐI ĐA 28s (trừ trận có cutscene đặc biệt).
+- ⚡ (anh 02/12, `docs/notes/nhip-don-dap-kenh.md`) Lọc seed / soát video: 15s đầu phải va chạm + nhảy số dày (trống sự kiện ≤ 1,5s), cả trận không quãng > 2s 2 con đi bộ né nhau.
+  Dài 30–39s vẫn được nếu giây nào cũng có chuyện; cutscene trong trận không được làm mất thanh máu.
 
 ### ✂️ KẾT SHORT = CẮT NGAY CAO TRÀO (anh 02/12 — áp MỌI trận)
 - Cắt ngay lúc đòn quyết định vừa nổ / thanh máu vừa về 0 (+tối đa ~0,3–0,5s cho cú nổ chạm đỉnh). Đọc giây hạ gục trong `<video>.tl.json` (máu về 0).
