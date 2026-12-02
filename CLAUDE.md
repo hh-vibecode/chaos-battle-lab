@@ -46,6 +46,8 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Hiệu ứng động của nền / sân không dùng `Math.random` (băm theo tick) để không xáo seed trận. Sàn có hoạ tiết → không tô `PAPER_BG` để xoá, dùng `_bgRepaint` / `_skyRepaint` / `_floorShatter`.
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
 - Sound KHÔNG quá đà (anh 17/11): tiếng va chạm / đập tường hết cú va là NGẮT (`playSample(key,vol,giây)`), không để vang đuôi dài; đòn lặp liên tục thì nhỏ lại.
+- 🔊 (anh 02/12, gu người xem) THÊM MEME + QUAY TRẬN: mỗi meme có tiếng meme VIRAL đúng điểm chạm, trận có tiếng meme / va chạm dồn như trống ~1–2s một lần, không im > 2s,
+  không lặng dài lấy đà trước skill, nhạc meme phải CÓ NHỊP. Ngắn + dày, không dài + vang (vẫn giữ luật lean). Chi tiết: skill `them-meme` mục 4, `xuat-video`, `docs/notes/nhip-don-dap-kenh.md`.
 - 🎬 (anh 30/11) SẮP TỚI mọi meme có KHUNG CUTSCENE trước chiêu quan trọng — bản thử: Boxing Cat DEATH PUNCH (docs/notes/memes.md). Cutscene dựng NGAY TRÊN góc nhìn sân 1vs1 (máy đẩy sát, không cảnh riêng);
   bóng / toon của meme dùng `_lastSprite.xf` (phép biến đổi thật lúc vẽ thân) + khoá tư thế lúc chụp, không thì lệch. Hết khung hiệu ứng → nhịp nổ anh dạy (skill hoat-hoa-vfx). SÀN là vật thể riêng: phá sàn = cả sàn / móng / rào biến mất, chỉ còn nền.
 - 🎞️ (anh 30/11, áp MỌI VFX / cutscene) MEME GIỮ NGUYÊN, LIỀN MẠCH trong 1 chuỗi: cùng chỗ, cùng dáng, KHÔNG nhảy lên xuống / phình co / trôi; CHỈ HIỆU ỨNG thay đổi (màu, sét, tâm ngắm…). Không cho meme "giật phình" theo khung chẵn lẻ. Nền mẫu có rung → CHỐNG RUNG nền (đo xê dịch từng khung, dời ngược, phóng nhẹ che mép) rồi đặt meme cố định.

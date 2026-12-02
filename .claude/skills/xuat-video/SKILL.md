@@ -68,6 +68,8 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 - Video trận đưa anh: TỐI ĐA 28s (trừ trận có cutscene đặc biệt).
 - ⚡ (anh 02/12, `docs/notes/nhip-don-dap-kenh.md`) Lọc seed / soát video: 15s đầu phải va chạm + nhảy số dày (trống sự kiện ≤ 1,5s), cả trận không quãng > 2s 2 con đi bộ né nhau.
   Dài 30–39s vẫn được nếu giây nào cũng có chuyện; cutscene trong trận không được làm mất thanh máu.
+  🔊 Âm thanh: ưu tiên seed mà tiếng meme đặc trưng / va chạm vang dày (~1–2s một lần), không quãng im > 2s; cặp đấu có meme NHẠC thì đoạn nhạc phải có nhịp.
+  Lỗi tiếng sau khi quay → chỉ thay track tiếng (`--redub`), không quay lại hình.
 
 ### ✂️ KẾT SHORT = CẮT NGAY CAO TRÀO (anh 02/12 — áp MỌI trận)
 - Cắt ngay lúc đòn quyết định vừa nổ / thanh máu vừa về 0 (+tối đa ~0,3–0,5s cho cú nổ chạm đỉnh). Đọc giây hạ gục trong `<video>.tl.json` (máu về 0).

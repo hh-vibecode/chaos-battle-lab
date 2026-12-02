@@ -43,6 +43,10 @@ description: Danh sách việc khi THÊM MEME MỚI (hoặc đổi hẳn skill m
 - [ ] File vào `assets/audio/`, khai báo trong `AUDIO_SAMPLES`; meme có tiếng đánh riêng → thêm vào `CHARS_OWN_SOUND` (tắt tiếng hit mặc định);
       có VFX trúng đòn riêng → `CHARS_OWN_HIT_VFX`. Tải tiếng từ myinstants được (`curl -L -o` trên Mac, `Invoke-WebRequest -OutFile` trên Windows).
 - [ ] Ảnh/tiếng mới → `js/asset-groups.js` nhóm `<key>`.
+- [ ] ⚡ (anh 02/12, gu người xem — `docs/notes/nhip-don-dap-kenh.md`) Meme mới phải có **tiếng meme VIRAL nhận ra ngay** (câu thoại / tiếng kêu nổi tiếng của chính meme đó),
+      phát ở ĐÚNG điểm chạm của đòn / skill, đủ dày để trận có tiếng meme cứ ~1–2s (đòn thường dùng tiếng ngắn, gọn; câu signature dành cho skill / cú lớn).
+      Tiếng va chạm dồn như trống, có nhịp; KHÔNG khoảng lặng dài lấy đà trước skill, không nhạc nền ngân chậm làm chủ. Meme có nhạc → chọn đoạn CÓ NHỊP (đo `tools/x/nhac-nhip.py`).
+      Vẫn giữ luật lean (anh 17/11 + 02/12): mỗi tiếng ngắn, cắt đuôi, đòn lặp nhỏ lại. Chọn giữa các ứng viên bằng CLAP (`tools/x/clap-score.py`).
 
 ## 5. Kiểm + phát hành + ghi chú
 - [ ] Soát nhanh: mọi key `CHAR_DEFS` (trừ `trainingdummy`, `fanchar`) có trong `BL_VS`.

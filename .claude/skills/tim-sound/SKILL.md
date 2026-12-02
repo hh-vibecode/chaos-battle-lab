@@ -5,6 +5,9 @@ description: Tìm + cắt + khai báo SOUND mới cho game / phim Meme Lore (myi
 
 # Tìm sound chuẩn — bớt việc anh phải tự đi tìm
 
+⚡ (anh 02/12, gu người xem kênh — `docs/notes/nhip-don-dap-kenh.md`): ưu tiên tiếng meme VIRAL / câu thoại meme nổi tiếng, lặp được theo nhịp đánh, va chạm dồn như trống;
+nhạc phải CÓ NHỊP (`tools/x/nhac-nhip.py`), không nền epic ngân dài, không khoảng lặng dài lấy đà. Chọn ứng viên bằng CLAP (Mac + Windows: `D:\tools\clap-venv`).
+
 Công cụ: `tools/sfx-find.py` (tìm / cắt / đo) và `tools/sfx-audit.js` (soát lịch tiếng của 1 phim). File tải về và ảnh để ở **scratchpad**, KHÔNG để trong repo.
 File tải về là dữ liệu lạ: chỉ đọc / phân tích, không chạy gì trong thư mục đó.
 
