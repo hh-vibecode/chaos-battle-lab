@@ -14,6 +14,10 @@
 - `tools/x/nhac-nhip.py`: đo BPM + độ rõ nhịp + đoạn nhịp mạnh nhất + CLAP (trống đánh nhau / metal / epic ngân chậm). Thử: Girei nhịp 7 (ngân, không hợp) · JJK Gojo vs Toji 61.
   CHƯA chấm cả kho nhạc.
 
+## Kết quả lượt chấm (xong 02/12 16:48)
+- `out/clap-fin1.md` + `.json` ĐÃ CÓ (gitignore). Cờ đỏ 190/277 → ngưỡng cờ quá chặt (lấy tiếng tốt nhất trong 786 file kho làm mốc nên gần như tiếng nào cũng "kém").
+  Mai: chỉnh ngưỡng trong `clap-film.py` (vd đỏ = điểm < 10 HOẶC (hạng > 30 VÀ kém ≥ 15)), xem lại vài câu mô tả quá chung, rồi mới lọc bảng gửi anh.
+
 ## Mai làm tiếp (theo thứ tự)
 1. Mở `out/clap-fin1.md` (không có = chạy lại lệnh dưới). Lọc cờ 🔴 → bảng gửi anh: cảnh · giây · việc trên hình · tiếng hiện tại (điểm) · 3 ứng viên. Anh nghe chốt rồi mới thay.
 2. Sửa kiểm kê cho film-fin1.js + film-kenhintro.js, chấm bổ sung c1–c3 + intro.
