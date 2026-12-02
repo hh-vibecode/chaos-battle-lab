@@ -1427,6 +1427,50 @@
    "t": 22.4,
    "src": "render",
    "at": "2026-12-02T03:49:15.604Z"
+  },
+  {
+   "title": "Beluga vs Giant Friend",
+   "k": "beluga vs giant friend",
+   "win": [
+    "friendeldritch"
+   ],
+   "seed": 9,
+   "t": 27.5,
+   "src": "render",
+   "at": "2026-12-02T03:57:05.870Z"
+  },
+  {
+   "title": "Bruce Lee Cat vs Electric Guitar Cat",
+   "k": "bruce lee cat vs electric guitar cat",
+   "win": [
+    "bruceleecat"
+   ],
+   "seed": 12,
+   "t": 22.4,
+   "src": "render",
+   "at": "2026-12-02T04:01:15.456Z"
+  },
+  {
+   "title": "Drooling Cats vs Cat.exe",
+   "k": "drooling cats vs cat exe",
+   "win": [
+    "droolingcat"
+   ],
+   "seed": 5,
+   "t": 22.8,
+   "src": "render",
+   "at": "2026-12-02T04:05:24.116Z"
+  },
+  {
+   "title": "Gigacat vs Ricardo Milos",
+   "k": "gigacat vs ricardo milos",
+   "win": [
+    "gigachadcat"
+   ],
+   "seed": 4,
+   "t": 32.2,
+   "src": "render",
+   "at": "2026-12-02T04:09:49.615Z"
   }
  ]
 }
