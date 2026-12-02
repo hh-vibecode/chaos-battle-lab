@@ -9,7 +9,7 @@ Nguồn học: 2 short anh gửi — "When you win in UNO" (giây 30→60) và "
 Đã xem đủ 30 khung/giây đoạn edit. KHÔNG cần xem lại — mọi thủ thuật đã tóm ở dưới + đã có hàm dựng sẵn.
 
 ## 0. ⚡ Trước khi edit cho kênh (anh 02/12) → `docs/notes/nhip-don-dap-kenh.md`
-- Edit nặng KHÔNG được làm mất giao diện trận: thanh máu ở trên đầu meme suốt cả đoạn edit (chỉ 1–3 khung impact frame được che), cú chạm = máu tụt + số dame ngay khung đó.
+- Edit nặng cho video TRẬN / cutscene trong game KHÔNG được làm mất giao diện trận: thanh máu ở trên đầu meme suốt cả đoạn (chỉ 1–3 khung impact frame được che). Phim cine-kit thì KHÔNG có thanh máu (anh 02/12).
 - Đoạn "CHẬM" ở mục 1 dưới đây trong Short tối đa ~0,6s (không 1–1,5s) — chậm mà không có gì xảy ra là người xem lướt. Thay lặng bằng tiếng meme / tiếng hút năng lượng.
 - Mỗi 1–2s phải có 1 sự kiện nhìn / nghe được. Soát: chụp mỗi giây 1 khung, đánh dấu giây có sự kiện, khoảng trống > 2s → cắt.
 

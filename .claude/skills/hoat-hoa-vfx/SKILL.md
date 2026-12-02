@@ -4,7 +4,7 @@ description: Dựng HOẠT HOẠ VFX kiểu anime bằng code cho phim Meme Cine
 ---
 
 # Hoạt hoạ VFX (18/11/2026 — học từ video anh gửi, đã đếm khung 30 khung/giây)
-⚡ (anh 02/12) Nổ / chiêu lớn cho Short của kênh: tích tụ ≤ 0,6s, cả chuỗi nổ ≤ 1,5s, thanh máu không biến mất (chỉ 1–3 khung impact được che), máu tụt đúng khung nổ chạm → `docs/notes/nhip-don-dap-kenh.md`.
+⚡ (anh 02/12) Nổ / chiêu lớn cho Short của kênh: tích tụ ≤ 0,6s, cả chuỗi nổ ≤ 1,5s, (trong trận game: thanh máu không biến mất, máu tụt đúng khung nổ chạm; phim cine-kit không có thanh máu) → `docs/notes/nhip-don-dap-kenh.md`.
 Module: `js/vfx-boom.js` → `window.VfxBoom`. Phim mẫu: `docs/mau-phim/film-vfxboom.js` (21/11 đã gỡ khỏi app, code giữ để đọc học). Phim nạp module bằng XHR như film-vfxboom.js dòng đầu.
 
 ## 1. Vụ nổ lớn — DÙNG MÔ PHỎNG BLENDER (18/11, anh chê bản vẽ tay "nhiều sạn, chưa hiểu vật lý")

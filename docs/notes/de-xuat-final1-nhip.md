@@ -1,5 +1,8 @@
 # Đề xuất tối ưu FINAL PART 1 theo "nhịp dồn dập" (02/12/2026 — CHỜ ANH DUYỆT, chưa sửa code)
 
+> ✅ Anh chốt 02/12: **BỎ thanh máu trong phim** (mục A.1, cột "thêm" phần máu, C, D không áp) · nhạc = **có nhịp** · **chấm lại toàn bộ tiếng bằng CLAP** → `viec-do-02-12-clap-fin1.md`.
+> Phần cắt lấy đà từng cảnh (bảng B) vẫn chờ anh duyệt.
+
 Căn cứ: `docs/notes/nhip-don-dap-kenh.md` + shotlist thật `js/shots/<cảnh>.json` (giây đã tính sau RETIME). Mẫu xấu trong bài phân tích
 (Rematch Mewing vs Depressed, đoạn ngước toà nhà → kết ấn chậm, mất thanh máu) CHÍNH LÀ fin1c4 shot 20–29 → sửa cảnh này trước.
 

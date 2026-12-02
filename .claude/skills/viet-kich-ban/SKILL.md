@@ -42,7 +42,7 @@ Anh: "Ngoài fight của gojo tự t viết và sửa từng tí ra, các fight 
 - [ ] Nhịp: pha nhanh (vệt / bóng mờ, không vẽ người) xen nhịp khựng / thở; không có đoạn đứng nhìn nhau dài vô cớ.
 - [ ] Trục máy: phe A trái / B phải, chỉ đổi khi có lý do (Kamui, lướt qua nhau).
 - [ ] Ảnh cần cho từng nhịp có sẵn hay phải vẽ — liệt kê đủ (đỡ, né, trúng đòn, ngã, đứng dậy, ra chiêu, góc sau lưng…).
-- [ ] ⚡ (anh 02/12, `docs/notes/nhip-don-dap-kenh.md`) Bảng nhịp có cột **MÁU** (máu 2 bên sau mỗi nhịp, cú nào trừ bao nhiêu) — thanh máu hiện suốt, kể cả đoạn chiêu cuối / không gian khác.
+- [ ] ⚡ (anh 02/12, `docs/notes/nhip-don-dap-kenh.md`) Phim KHÔNG có thanh máu, nhưng mỗi nhịp phải ghi rõ cú nào TRÚNG, ai lép vế — người xem luôn biết ai đang thắng. Nhạc nền = nhạc CÓ NHỊP.
 - [ ] ⚡ Không nhịp nào > 2s mà không có sự kiện (va chạm / dame / tiếng meme / đổi phase). Không nhịp "giới thiệu / ngước trời / tạo dáng" > 0,6s ở bản Short. Ra chiêu = vào thẳng khoảnh khắc tung chiêu.
 - [ ] ⚡ Mỗi cú chạm ghi 1 tiếng meme / va chạm đúng điểm chạm; KHÔNG chuỗi "lặng → hô chiêu → lặng → hô chiêu".
 

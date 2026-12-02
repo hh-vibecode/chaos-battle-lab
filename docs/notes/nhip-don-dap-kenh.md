@@ -3,6 +3,12 @@
 > Nguồn: bản phân tích anh dán 02/12 (so các video triệu view của kênh với video Lore bị lướt). Số liệu giữ chân chi tiết là RIÊNG TƯ
 > → bản gốc có số ở `out/bao-cao-kenh/phan-tich-nhip-02-12.md` (gitignore). Repo công khai: ở đây chỉ ghi kết luận + luật dựng.
 
+## ✅ ANH CHỐT (02/12, sau khi xem đề xuất Final 1)
+- **PHIM (cine-kit, Final 1…) KHÔNG thêm thanh máu** ("thanh máu trong phim thì k cần"). Luật thanh máu bên dưới CHỈ áp cho TRẬN game + cutscene trong trận.
+  Phim giữ nhịp dồn dập bằng: cắt lấy đà, sự kiện ≤ 2s, tiếng đúng điểm chạm.
+- **Nhạc phim = nhạc CÓ NHỊP** (beat rõ, dồn theo đòn), không nền epic ngân dài.
+- **Chấm lại TOÀN BỘ âm thanh Final 1 bằng CLAP** (`tools/x/clap-score.py`) — anh "chưa ưng tí nào" nhiều tiếng hiện tại. Kế hoạch + kết quả: `docs/notes/de-xuat-final1-nhip.md` mục F.
+
 ## Ý chính trong 1 câu
 "Dồn dập" KHÔNG có nghĩa là video phải thật ngắn, mà là **mỗi giây đều có tương tác + phản hồi nhìn thấy được** (va chạm, số dame bật lên, thanh máu tụt,
 tiếng meme). Video 39s vẫn giữ người xem rất tốt nếu giây nào cũng có chuyện. Người xem kênh đang ở chế độ **"xem game tốc độ cao"** — chuyển họ sang
@@ -21,7 +27,7 @@ chế độ **"xem phim cắt cảnh chậm"** là họ lướt.
 
 ## 3 LUẬT DỰNG CUTSCENE CHO KÊNH (áp mọi cutscene trong Short: cutscene trong game, Lore Part, phim cắt ra Short)
 1. **CẮT BỎ LẤY ĐÀ**: không để góc ngước toà nhà / bầu trời / pan chậm 2–3s. Cắt THẲNG vào khoảnh khắc tung chiêu. **Mỗi cảnh chuyển động 1–1,5s.**
-2. **THANH MÁU XUYÊN SUỐT**: kể cả khi sang không gian 3D / khung tranh phủ màn, thanh máu vẫn ở trên đầu nhân vật (hoặc cố định trên màn).
+2. **THANH MÁU XUYÊN SUỐT** (CHỈ trận game / cutscene trong trận — phim cine-kit KHÔNG, anh 02/12): kể cả khi sang không gian 3D / khung tranh phủ màn, thanh máu vẫn ở trên đầu nhân vật (hoặc cố định trên màn).
    Chiêu chạm → **thanh máu tụt NGAY khung đó** (+ số dame bật) để người xem cảm được sát thương thật.
 3. **CHÈN TIẾNG MEME XEN KẼ**: tiếng va chạm / tiếng hét meme / câu thoại meme viral đặt ĐÚNG điểm chạm của đòn → vừa hoành tráng vừa hài.
 
@@ -36,7 +42,7 @@ chế độ **"xem phim cắt cảnh chậm"** là họ lướt.
 | Khoảng trống lớn nhất không có "sự kiện" (va chạm / dame / máu tụt / tiếng meme / đổi phase) | **≤ 2s** ở mọi chỗ (15s đầu: ≤ 1,5s) |
 | Mỗi shot / khung cutscene có chuyển động | **1–1,5s** (khung tĩnh / tạo dáng ≤ 0,6s) |
 | Góc thiết lập / ngước / pan cảnh (không có ai đánh ai) | **0s** trong Short — muốn khoe quy mô thì lồng vào chính cú đánh |
-| Thanh máu biến mất | **0 khung** (trừ 1–3 khung impact frame trắng/đen) |
+| Thanh máu biến mất (trận / cutscene game; phim không có thanh máu) | **0 khung** (trừ 1–3 khung impact frame trắng/đen) |
 | Lặng trước cú quyết định | Short: **≤ 0,2s** hoặc thay lặng bằng 1 tiếng meme / tiếng hút; không ngắt nhịp 2 lần liền |
 | Nhạc | nhạc meme / beat có nhịp, nhạc lùi khi đánh; KHÔNG nền epic dài ngân chậm làm chủ |
 | Hết cutscene | quay lại trận (máu, giằng co) — kết = cú quyết định, cắt ngay (luật `toi-uu-cuoi-video.md`) |
@@ -59,8 +65,7 @@ Luật cũ trong skill `dung-phim` / playbook `nhip.md` học từ trận anime 
 - **Cutscene trong game** (`_bxDeathScreen`, `_feBoomScreen`, `_sxPost`… trong js/game.js): hiện các khung ghép phủ kín màn đang **vẽ ĐÈ lên thanh máu**
   (thanh máu vẽ theo từng meme trong lớp world, khung phủ vẽ sau ở toạ độ màn hình). Theo luật 2 → khung cutscene mới phải chừa / vẽ lại thanh máu lên trên,
   và cú chạm phải trừ máu ngay lúc đó. Cutscene CŨ chưa đổi — **chờ anh bảo** mới sửa (luật "không tự thêm").
-- **Phim cine-kit** (`js/film-*.js`): cine-kit CHƯA có thanh máu. Phim / Lore làm Short → cần thêm lớp HUD thanh máu trên đầu meme (vẽ trong `def.screen`,
-  bám toạ độ chiếu của meme), tụt theo mốc chạm trong bảng `T`. Làm khi anh duyệt kịch bản có cảnh đó.
+- **Phim cine-kit** (`js/film-*.js`): KHÔNG thêm thanh máu (anh 02/12). Dồn dập bằng cắt lấy đà + tiếng đúng điểm chạm + nhạc có nhịp; tiếng chọn / soát bằng CLAP.
 - **Kịch bản** (skill `viet-kich-ban`): bảng nhịp thêm cột "máu / dame" — mỗi nhịp ghi máu 2 bên sau nhịp đó; nhịp nào không có sự kiện quá 2s → sửa.
 - **Chọn seed trận** (render-match `--sim`): ngoài điểm nhấn, xem 15s đầu có va chạm dày không (trận đi bộ né nhau lâu = loại).
 - **Soát xong video**: chụp mỗi giây 1 khung → đánh dấu giây nào có sự kiện; khoảng trống >2s là chỗ phải cắt / chèn.

@@ -10,7 +10,8 @@ Người xem kênh đang ở chế độ "xem game tốc độ cao": chuyển sa
 + kết ấn chậm + mất thanh máu = cảnh Pain bay lên → lãnh địa trong fin1c4). Mẫu tốt: FRIEND vs Depressed Cat — phá khung sân, chiêu cuối to, nhưng THANH MÁU vẫn trên đầu, giằng co tới giây cuối.
 - **Trống sự kiện ≤ 2s** (va chạm / số dame / máu tụt / tiếng meme / đổi phase); 15s đầu ≤ 1,5s.
 - **Cắt bỏ lấy đà**: không góc thiết lập / ngước trời / pan chậm; vào thẳng khoảnh khắc tung chiêu. **Mỗi cảnh chuyển động 1–1,5s**, khung tĩnh / tạo dáng ≤ 0,6s.
-- **Thanh máu xuyên suốt** (cả khi sang không gian 3D / khung tranh): chiêu chạm → máu tụt NGAY khung đó + số dame bật. Cine-kit CHƯA có HUD máu → phim cho Short phải thêm (vẽ trong `def.screen`, bám toạ độ chiếu của meme, bảng mốc chạm trong `T`).
+- **PHIM KHÔNG thêm thanh máu** (anh chốt 02/12 — luật thanh máu chỉ cho trận / cutscene trong game). Thay vào đó mỗi cú chạm phải có phản hồi rõ: tiếng đúng khung chạm + khựng + bật lùi.
+- **Nhạc CÓ NHỊP** (anh 02/12): beat rõ, cú lớn rơi đúng phách; không nền epic ngân dài. Mọi tiếng / nhạc chọn xong phải CHẤM bằng CLAP (`tools/x/clap-score.py`, skill tim-sound bước 1b) trước khi gắn.
 - **Tiếng meme đúng điểm chạm** (tiếng hét / câu meme viral / va chạm dồn như trống) thay cho khoảng lặng dài + nhạc epic ngân. Lặng trước cú quyết định ở Short ≤ 0,2s; không ngắt nhịp 2 lần liền.
 - ⚠️ Dồn dập ≠ cắt vụn kiểu AMV (anh đã chê 12/11 "rush, đau mắt"): mỗi shot vẫn đọc rõ trọn 1 pha, chỉ là BỎ khoảng chờ giữa các pha.
 - Các số nhịp anime TV bên dưới (shot TB 1,3–1,8s, giữ hậu quả 2,5–4s, lặng 0,3–0,7s) chỉ còn cho phim DÀI 16:9; Short / cutscene trong trận theo luật trên.
