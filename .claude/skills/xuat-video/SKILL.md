@@ -67,6 +67,12 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 - Quay xong: `python3 tools/x/short-open.py out/X.mp4 --lead 0.2 --fill 0.95 --hold 0.25 --out "out/X - mo dau.mp4"` → video vào thẳng lúc còn 0.2s là 2 con chạm, khung đầu CẬN 2 mặt (~x1.5), giữ cận qua cú chạm đầu rồi kéo ra toàn sân, xong trong 1.5s; phần sau y video gốc. Bản đưa anh = bản " - mo dau".
 - Video trận đưa anh: TỐI ĐA 28s (trừ trận có cutscene đặc biệt).
 
+### ✂️ KẾT SHORT = CẮT NGAY CAO TRÀO (anh 02/12 — áp MỌI trận)
+- Cắt ngay lúc đòn quyết định vừa nổ / thanh máu vừa về 0 (+tối đa ~0,3–0,5s cho cú nổ chạm đỉnh). Đọc giây hạ gục trong `<video>.tl.json` (máu về 0).
+- KHÔNG giữ cảnh zoom mặt con thắng đứng im, không chờ hết nhạc / câu thắng ("meo"…). Không có chữ CTA (đã tắt trong game, `CTA_OFF`).
+- Trận Lore có chi tiết hé lộ cuối (mắt mở, cổng không gian…): cắt hết video ngay lúc nó vừa chớp lên.
+- Báo anh: ghi giây hạ gục + giây cắt cuối (2 số lẻ). Lý do + việc dở: `docs/notes/toi-uu-cuoi-video.md`.
+
 2vs2: DÙNG `render-match.js out.mp4 --a k1,k2 --b k3,k4 [--win a|b|any] [--domain 4.5] [--inject f.js]` (11/11: có nhạc ảo → meme nhạc như Azel/Guitar/Muỗi khớp tiếng; chọn trận đội thắng còn ít máu nhất). `render-duo.js` cũ cho nhạc chạy giờ thật → meme nhạc lệch tiếng, đừng dùng.
 Đấu 4 (LAST ONE STANDING): `render-match.js out.mp4 --ffa k1,k2,k3,k4 --win <key|any>` (chạy thử có tính cả cảnh kết → con thắng chắc chắn sống tới cuối video). Boss Raid: `tools/render-boss.js out.mp4 [--sec 13]`.
 

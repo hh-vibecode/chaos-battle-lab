@@ -4,6 +4,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 Đọc file đó KHI làm đúng phần đó (không cần đọc hết mỗi phiên).
 🧼 (anh 02/12) MỌI THỨ LEAN + SOUND ĐÃ (so Short @CatMemeArena): giữ tiếng CỦA MÌNH nhưng cắt gọn (đuôi, trầm), bộ trộn bớt trầm, ngoại cảnh tối, bỏ đá dưới sân, trúng đòn chỉ lóe sáng nhẹ + jelly 5% → `docs/notes/lean-sound-02-12.md`.
 📉 (26/11) Kênh sụt view: phân tích vidIQ + chuẩn "ở lại xem ≥72%" khi chọn trận đăng → `docs/notes/phan-tich-kenh-sut-view.md`.
+✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).
 📌 (01/12 tối) Giant Friend Huyết Nguyệt + One-Winged Angel + quay lại Beluga vs Giant Friend: Mac ĐÃ LÀM. CLAP chấm tiếng đã cài Mac (`tools/x/clap-score.py`). Còn mở (làm sau): VFX Sound cho lab, sim.js treo trên Windows → `docs/notes/viec-do-01-12-win.md`.
 📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.
@@ -38,7 +39,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ## Game — luật code
 - Quân triệu hồi CÓ MÁU = 1 meme: ăn mọi dame + hiệu ứng. Gom trong `_hpSummonArrays()`; loại mới → thêm vào đó + `get enemy()` + danh sách reset + `takeDamage → _summonTakeDamage`. Skill lặp `fighters` phải lặp cả `_summonFoes(team)` / `_hitSummonsArea(...)` (không dùng `_hitSoldiersArea` kiểu cũ).
 - Meme mới → 6 câu chat Beluga trong `BL_VS` (viết thường, ngơ ngác, bám meme + skill). Mọi key `CHAR_DEFS` (trừ trainingdummy, fanchar) phải có trong `BL_VS`.
-- Info trong trận (`CHAR_BLURB_SHORT`) = 1 câu ĐÙA ≤8 từ có MIẾNG CHỐT (twist / phóng đại / nói ngược), bám nguồn gốc meme + gợi skill. Không tả skill. Nháp ≥5 câu, đưa anh 3–4 câu mạnh nhất. CTA Like & Subscribe chỉ hiện khi trận kết thúc.
+- Info trong trận (`CHAR_BLURB_SHORT`) = 1 câu ĐÙA ≤8 từ có MIẾNG CHỐT (twist / phóng đại / nói ngược), bám nguồn gốc meme + gợi skill. Không tả skill. Nháp ≥5 câu, đưa anh 3–4 câu mạnh nhất. ⛔ (anh 02/12) CTA Like & Subscribe ĐÃ TẮT hẳn (`CTA_OFF` trong js/game.js) — info ở lại tới hết trận, không thêm CTA nào nữa.
 - Hiệu ứng động của nền / sân không dùng `Math.random` (băm theo tick) để không xáo seed trận. Sàn có hoạ tiết → không tô `PAPER_BG` để xoá, dùng `_bgRepaint` / `_skyRepaint` / `_floorShatter`.
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
 - Sound KHÔNG quá đà (anh 17/11): tiếng va chạm / đập tường hết cú va là NGẮT (`playSample(key,vol,giây)`), không để vang đuôi dài; đòn lặp liên tục thì nhỏ lại.
@@ -128,6 +129,9 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Phim chạy `render-cine … --cache --chunk 5` (chia đợt, tắt máy chạy lại đúng lệnh là tiếp). 🐢 (anh 24/11) ƯU TIÊN SỐ 1 = MÁY ANH VẬN HÀNH BÌNH THƯỜNG — việc nặng (xuất phim, tách nền, quét…) luôn NHƯỜNG máy. XUẤT TỪ TỪ, KHÔNG CẦN NHANH: Mac xuất TỪNG TẬP riêng, `--jobs 1` + `caffeinate -i taskpolicy -b` (ưu tiên nền, máy anh không lag) + `tools/x/canh-ram.sh <PID>` (trần nửa RAM, máy căng tự tạm dừng); không hạ độ phân giải / bỏ hiệu ứng cho kịp. render-match `--par` ≤2. ⚡ (anh 25/11) TRẬN ĐẤU thì quay nhanh 5–10 phút/trận: `nice -n 5` + `--par 2`, KHÔNG `taskpolicy -b` (skill xuat-video).
 - 🎬 (anh 26/11, giữ chân Shorts) Edit video trận: video VÀO THẲNG trận ở chỗ 2 con SẮP VA CHẠM (còn ~0.3–0.5s là chạm nhau / ra skill), cắt hết đoạn đi bộ đầu — tối ưu tối đa thời gian.
   ⛔ KHÔNG đưa 1–2s cao trào lên mở đầu nữa (anh bỏ 26/11 tối: "rắc rối") — không hook, không transition kéo màn.
+  ✂️ (anh 02/12, phân tích 5 video: đuôi "con thắng đứng im" 1,5–2s làm tụt giữ chân mạnh) KẾT = CẮT NGAY lúc đòn quyết định vừa nổ / máu vừa về 0 (+tối đa ~0,3–0,5s),
+  KHÔNG zoom mặt con thắng, không chờ hết nhạc / câu thắng, KHÔNG chữ CTA. Trận Lore: chi tiết hé lộ (mắt mở, cổng…) đặt sát cú quyết định rồi cắt ngay lúc nó vừa chớp lên.
+  Báo seed / quay xong ghi rõ giây hạ gục + giây cắt cuối. Chi tiết + việc cần xử lý lại: `docs/notes/toi-uu-cuoi-video.md`.
   ✅ (anh duyệt 29/11) MỞ ĐẦU = khung CẬN 2 mặt lúc sắp chạm → kéo ra toàn sân trong 1.5s (`tools/x/short-open.py`, quay kèm `--inject tools/x/tl-inject.js`; skill xuat-video). Luân phiên SÂN (màu / map) giữa các Short để kênh không "cùng 1 khung hình".
 - 🎯 (anh 26/11 tối, xem lịch đăng: 8/10 trận quay 26/11 bị bỏ vì LỖI hoặc RẤT CHÁN, chỉ giữ Cat.exe vs A Lotta + Giant Friend vs Evil Gary) Mỗi trận quay PHẢI CÓ ĐIỂM NHẤN — 1 khoảnh khắc riêng người xem nhớ được:
   cutscene / tương tác ĐẶC BIỆT giữa 2 skill (vd Giant Friend khổng lồ, Cat.exe lag giật, Commeowder hồi tưởng, Cat God 2%, hoá Mặt Trời ngược dòng) — "thắng sát còn 1 máu" KHÔNG đủ.

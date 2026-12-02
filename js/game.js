@@ -19338,7 +19338,7 @@ function _camPaintWorldUI(c, ctaOn){
   // 📋 CHỖ CŨ CỦA TÊN KÊNH (ngay dưới sàn): 5s hiện INFO 2 meme → 3s hiện CTA, lặp lại (cùng nhịp với
   // chu kỳ _MI_ON/_CTA_ON trong loop()). Ở chế độ có camera, 2 khối HTML mechInfoWrap/bottomCtaMsg đều bị CSS
   // ẩn hẳn nên PHẢI vẽ thẳng vào canvas ở đây, không thì tới lượt CTA là trống trơn.
-  if(ctaOn){
+  if(ctaOn){ if(CTA_OFF) {} else {
     const _cta=['❤️ Don\'t forget to like, comment','& share to support us'];   // (anh 30/11) CHỈ 1 câu CTA: "Don't forget to like, comment & share to support us" (bỏ 2 câu luân phiên cũ)
     let _cs=Math.round(W*0.040);
     for(;_cs>7;_cs--){ c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`; if(_cta.every(t=>c.measureText(t).width<=_maxW)) break; }
@@ -19349,7 +19349,7 @@ function _camPaintWorldUI(c, ctaOn){
       c.strokeText(_t, W/2, _y); c.fillStyle='#ffffff'; c.fillText(_t, W/2, _y);
       _y+=_cs*1.55;
     }
-  } else {
+  } } else {
     const _blurb=(i)=>{
       // ⭐ nhân vật fan lấy mô tả từ chính entry skill của họ
       if(fanCtx && i===0 && _fanPickKey && FAN_SKILLS[_fanPickKey]) return FAN_SKILLS[_fanPickKey].desc||'';
@@ -19451,6 +19451,9 @@ function _gcTitleShardsDraw(){ const B=gcTitleBrk; if(!B || B.t>150) return; con
   for(const s of B.sh){ ctx.save(); ctx.translate(s.cx+s.x,s.cy+s.y); ctx.rotate(s.r); ctx.drawImage(s.c,-s.bw/2,-s.bh/2,s.c.width/_ARENA_SS,s.c.height/_ARENA_SS); ctx.restore(); }
   ctx.restore(); }
 let _ctaWhich=0;
+// 🚫 (anh 02/12, phân tích kênh: chữ Like & Subscribe hiện lúc hết trận = báo người xem "hết rồi, lướt thôi") TẮT MỌI CTA trong trận.
+//    1vs1: dòng info 2 meme ở lại tới hết video (người xem lướt lại vòng đầu để đọc nốt). Bật lại = đổi thành false.
+const CTA_OFF=true;
 function _camDrawWorldUI(){
   if(_rfOn()){ _rfHud(); return; }   // 👁️ Friend Raid: HUD kiểu rogue-lite / Deltarune
   _gcBreakTick();
@@ -30366,7 +30369,7 @@ function loop(){
   if(!rtBattleCtx && !tbBattleCtx && !ffa3Ctx && !duoCtx && !bossCtx){
     const _MI_ON=300, _CTA_ON=180, _MI_CYCLE=_MI_ON+_CTA_ON; // 5s info / 3s CTA
     const _mt=tick-1;
-    const _showMi = !koWinner;   // 📢 CTA Like&Sub CHỈ hiện khi trận kết thúc CÓ người thắng — còn lại luôn là info (user yêu cầu)
+    const _showMi = CTA_OFF ? true : !koWinner;   // 🚫 CTA_OFF: info ở lại tới hết trận · 📢 CTA Like&Sub CHỈ hiện khi trận kết thúc CÓ người thắng — còn lại luôn là info (user yêu cầu)
     if(_mt % _MI_CYCLE === 0) updateMechInfo();
     if(_showMi !== loop._mechShown){
       loop._mechShown=_showMi;
@@ -35188,7 +35191,7 @@ function loop(){
         const _mi=document.getElementById('mechInfoWrap'), _cta=document.getElementById('bottomCtaMsg');
         if(_mi) _mi.style.display='none'; if(_cta) _cta.style.display='flex';
         koWinner = fighters.find(f=>!f.dead) || null; // 🏆 chốt con thắng để zoom vào + bật hoạt ảnh nhảy ăn mừng trong draw()
-        if(koWinner && (duoCtx||ffa3Ctx)){ const _ce=document.getElementById(duoCtx?'duoCtaMsg':'ffa3CtaMsg'); if(_ce) _ce.innerHTML='<span class="bottom-cta-line">❤️ Don\'t forget to like, comment<br>&amp; share to support us</span>'; }   // 📢 có người thắng → mới hiện CTA
+        if(koWinner && !CTA_OFF && (duoCtx||ffa3Ctx)){ const _ce=document.getElementById(duoCtx?'duoCtaMsg':'ffa3CtaMsg'); if(_ce) _ce.innerHTML='<span class="bottom-cta-line">❤️ Don\'t forget to like, comment<br>&amp; share to support us</span>'; }   // 📢 có người thắng → mới hiện CTA
         if(!koWinner && _cta) _cta.style.display='none';   // hoà (không ai thắng) → không CTA
       }
       // 🔊 KHÔNG cắt nhạc ở đây nữa: suốt đoạn zoom cuối trận âm thanh vẫn chạy bình thường như đang đánh,
@@ -36669,7 +36672,7 @@ function _ffa3PowerupTick(){
         if(state==='warn'){
           el.innerHTML=`<span class="bottom-cta-line ffa3-warn-line">⚠️ BUFF IN ${secLeft}...</span>`;
           el.classList.remove('ffa3-cta-blink');
-        } else if(state==='cta'){
+        } else if(state==='cta' && !CTA_OFF){
           el.innerHTML=`<span class="bottom-cta-line">❤️ Don't forget to like, comment<br>&amp; share to support us</span>`;
           el.classList.add('ffa3-cta-blink');
         } else {

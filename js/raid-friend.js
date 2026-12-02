@@ -435,7 +435,7 @@ function _rfHud(){
     _rfBar(bx,by,bw2,W*0.018,pct,_rfLag('p'+i,pct),dead?'#555':col,'#2a0808');
     _rfText(dead?'DOWN':(eaten?'EATEN!':`HP ${Math.max(0,Math.ceil(f?f.hp:RF.MEME_HP))}`),px+pw*0.94,py+W*0.035,W*0.013,dead?'#ff4a4a':(eaten?'#ff6af0':'#ffffff'),'right');
   }
-  if(koWinner){ for(const [k,tx] of [[0,'❤️ Like and Subscribe'],[1,'to support your meme-bros']]){ ctx.font=`900 ${Math.round(W*0.036)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.lineWidth=W*0.01; ctx.strokeStyle='#000';
+  if(koWinner && !(typeof CTA_OFF!=='undefined' && CTA_OFF)){ for(const [k,tx] of [[0,'❤️ Like and Subscribe'],[1,'to support your meme-bros']]){ ctx.font=`900 ${Math.round(W*0.036)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.lineWidth=W*0.01; ctx.strokeStyle='#000';
     const yy=H+W*0.31+k*W*0.055; ctx.strokeText(tx,W/2,yy); ctx.fillStyle='#fff'; ctx.fillText(tx,W/2,yy); } }   // 📢 CTA chỉ khi hết trận có người thắng
   ctx.restore();
 }
