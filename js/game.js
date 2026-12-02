@@ -18811,31 +18811,21 @@ const _skH=(n)=>{ const v=Math.sin(n*127.1+311.7)*43758.5453; return v-Math.floo
 //    tự ăn theo vì dùng chung _skyCache / _floorCache. Mỗi sân: bảng màu + nền trời tĩnh (bake 1 lần) + chuyển động riêng (băm theo tick, không Math.random).
 //    Chọn sân: nút 🏟️ ở màn đấu (vòng qua các sân) · ?arena=<key> trên URL (công cụ quay) · nhớ trong localStorage 'cbl_arena'.
 const ARENA_THEMES={
-  space:{ ring:['#120e26','#d4c8ff','#3a3172','rgba(150,175,255,0.9)','rgba(150,120,255,0.9)'], name:'Space', sky:['#332b5e','#28224d','#1f1b40'], neb:[['125,85,225',0.22],['70,110,230',0.16],['205,95,195',0.10],['110,80,210',0.18],['60,130,220',0.12]], stars:1, twinkle:1, meteor:1,
+  space:{ flat:'#4a4682', ring:['#120e26','#d4c8ff','#3a3172','rgba(150,175,255,0.9)','rgba(150,120,255,0.9)'], name:'Space', sky:['#332b5e','#28224d','#1f1b40'], neb:[['125,85,225',0.22],['70,110,230',0.16],['205,95,195',0.10],['110,80,210',0.18],['60,130,220',0.12]], stars:1, twinkle:1, meteor:1,
     floor:['#25224a','#2b2752','#3a3274'], tileHi:'255,255,255', tileLo:'0,0,10', grid:'rgba(210,200,255,0.05)', edge:['rgba(120,150,255,0.26)','rgba(170,110,255,0.10)','rgba(150,110,255,0)'], inner:'rgba(185,165,255,0.35)',
     glow:['rgba(150,95,255,0.32)','rgba(120,90,230,0.12)','rgba(120,90,230,0)'], rockD:'#120e24', rockL:'#6a5bb6', rimLight:['rgba(150,170,255,0.8)','rgba(165,180,255,0.6)'],
     crys:['#efe9ff','#a38bff','#4e6bff'], crysGlow:'rgba(150,130,255,0.9)', crysHalo:'170,140,255', block:['#3c3474','#5a4fa0','#221c46','#30285e'], side:['#3e3577','#17132e'], ledge:'#2f2860', ledgeHi:'rgba(215,205,255,0.5)',
     peb:['#4f4492','#211a42','rgba(165,180,255,0.55)'] },
-  beach:{ ring:['#3b2614','#fff1d6','#9a6c3c','rgba(120,230,240,0.9)','rgba(80,210,230,0.8)'], name:'Beach', sky:['#3f9fd6','#7cc6ea','#bfe6f3'], neb:[], stars:0,
+  beach:{ flat:'#968c7b', ring:['#3b2614','#fff1d6','#9a6c3c','rgba(120,230,240,0.9)','rgba(80,210,230,0.8)'], name:'Beach', sky:['#3f9fd6','#7cc6ea','#bfe6f3'], neb:[], stars:0,
     floor:['#807666','#787061','#665e52'], tileHi:'255,250,240', tileLo:'50,42,32', grid:'rgba(60,50,40,0.05)', edge:['rgba(150,205,210,0.18)','rgba(150,205,210,0.06)','rgba(150,205,210,0)'], inner:'rgba(240,232,220,0.30)',
     glow:['rgba(40,200,220,0.30)','rgba(40,170,210,0.12)','rgba(40,170,210,0)'], rockD:'#3b2614', rockL:'#d8a865', rimLight:['rgba(120,230,240,0.7)','rgba(150,235,245,0.55)'],
     crys:['#fff1ea','#ff9b8a','#ff5a6e'], crysGlow:'rgba(255,140,130,0.8)', crysHalo:'255,150,140', block:['#9a6c3c','#b98754','#5c3c1f','#71492a'], side:['#8a5f34','#3e2814'], ledge:'#7a5530', ledgeHi:'rgba(255,236,200,0.6)',
     peb:['#b48452','#5c3c1f','rgba(140,230,240,0.55)'] },
-  xmas:{ /* (anh 30/11) sàn ĐEN THAN — xám cũ chìm màu Gigacat */ ring:['#0e1a2e','#ffffff','#c0392b','rgba(255,255,255,0.9)','rgba(160,220,255,0.9)'], name:'Christmas', sky:['#0c1a36','#132a52','#1d3a66'], neb:[['70,200,150',0.10],['90,150,230',0.10]], stars:1, twinkle:1,
+  xmas:{ /* (anh 30/11) sàn ĐEN THAN — xám cũ chìm màu Gigacat · (anh 02/12) sáng hơn tí, pastel xám xanh */ flat:'#454e5e', ring:['#0e1a2e','#ffffff','#c0392b','rgba(255,255,255,0.9)','rgba(160,220,255,0.9)'], name:'Christmas', sky:['#0c1a36','#132a52','#1d3a66'], neb:[['70,200,150',0.10],['90,150,230',0.10]], stars:1, twinkle:1,
     floor:['#2a2c30','#26282c','#1f2125'], tileHi:'255,255,255', tileLo:'0,0,6', grid:'rgba(255,255,255,0.04)', edge:['rgba(230,238,248,0.18)','rgba(230,238,248,0.06)','rgba(230,238,248,0)'], inner:'rgba(235,242,250,0.30)',
     glow:['rgba(120,200,255,0.30)','rgba(90,160,230,0.12)','rgba(90,160,230,0)'], rockD:'#0e1a2e', rockL:'#7f9fc4', rimLight:['rgba(200,230,255,0.8)','rgba(220,238,255,0.6)'],
     crys:['#ffffff','#bfe6ff','#5fb2ff'], crysGlow:'rgba(170,220,255,0.9)', crysHalo:'180,225,255', block:['#3a3d43','#4a4e56','#17191c','#222428'], side:['#33363c','#111214'], ledge:'#e6eef7', ledgeHi:'rgba(255,255,255,0.8)',
     peb:['#4a4e56','#17191c','rgba(220,238,255,0.6)'] },
-  grass:{ ring:['#2c1d10','#fffbe0','#4f9a3c','rgba(255,240,140,0.9)','rgba(255,230,120,0.8)'], name:'Grass Field', sky:['#5ab4ea','#8fd0f2','#cdeefb'], neb:[], stars:0,
-    floor:['#6c7a64','#64725c','#56634f'], tileHi:'240,250,230', tileLo:'20,30,15', grid:'rgba(20,30,15,0.04)', edge:['rgba(235,245,220,0.14)','rgba(235,245,220,0.05)','rgba(235,245,220,0)'], inner:'rgba(240,248,235,0.30)',
-    glow:['rgba(120,230,120,0.22)','rgba(120,230,120,0.08)','rgba(120,230,120,0)'], rockD:'#2c1d10', rockL:'#a7804f', rimLight:['rgba(150,240,130,0.6)','rgba(170,240,150,0.5)'],
-    crys:['#fffbe0','#ffe066','#ffb020'], crysGlow:'rgba(255,220,90,0.8)', crysHalo:'255,225,110', block:['#7a5a36','#956f45','#4a3320','#5c4129'], side:['#6c4f2f','#2c1d10'], ledge:'#5aa845', ledgeHi:'rgba(210,255,170,0.6)',
-    peb:['#8a6a40','#3e2a18','rgba(170,240,150,0.5)'] },
-  volcano:{ ring:['#0c0807','#ffcf8a','#3a2420','rgba(255,130,50,0.95)','rgba(255,90,20,0.9)'], name:'Volcano', sky:['#1a0a0c','#2e0f0e','#4a1810'], neb:[['255,90,30',0.16],['200,40,30',0.14],['255,150,60',0.08]], stars:0,
-    floor:['#2f2c2b','#353130','#3e3836'], tileHi:'255,235,220', tileLo:'0,0,0', grid:'rgba(255,200,170,0.03)', edge:['rgba(255,130,70,0.16)','rgba(255,100,50,0.05)','rgba(255,100,50,0)'], inner:'rgba(255,190,150,0.22)',
-    glow:['rgba(255,100,30,0.40)','rgba(255,60,20,0.15)','rgba(255,60,20,0)'], rockD:'#0c0807', rockL:'#5a463e', rimLight:['rgba(255,120,40,0.9)','rgba(255,140,60,0.7)'],
-    crys:['#fff1c8','#ff9a3c','#e0341c'], crysGlow:'rgba(255,110,40,0.9)', crysHalo:'255,120,50', block:['#3a2e2a','#4c3c35','#1a1312','#241a18'], side:['#3b2f2b','#120d0c'], ledge:'#2a201e', ledgeHi:'rgba(255,150,80,0.55)',
-    peb:['#3e322e','#120d0c','rgba(255,130,60,0.6)'] },
   // 🩸 (anh 01/12) HUYẾT NGUYỆT — sân RIÊNG của Giant Friend form 3 (không có trong vòng chọn sân): sân cũ vỡ tan kiểu Sans → lộ ra sân này. Máu me + địa ngục hơn Friend Raid.
   hell:{ ring:['#0a0203','#ffb3a8','#5a0b0b','rgba(255,60,50,0.95)','rgba(200,20,20,0.9)'], name:'Blood Moon', sky:['#120203','#3a0606','#6e0f0a'], neb:[['200,20,20',0.18],['120,0,10',0.2],['255,70,40',0.08]], stars:0,
     floor:['#2a1012','#22090b','#160506'], tileHi:'255,200,190', tileLo:'0,0,0', grid:'rgba(255,80,70,0.03)', edge:['rgba(255,40,30,0.22)','rgba(190,10,10,0.07)','rgba(190,10,10,0)'], inner:'rgba(255,90,80,0.30)',
@@ -18843,7 +18833,7 @@ const ARENA_THEMES={
     crys:['#ffd0c8','#e0201a','#5a0000'], crysGlow:'rgba(255,30,20,0.9)', crysHalo:'255,40,30', block:['#2e1213','#3c1817','#120607','#1c0a0a'], side:['#2a1010','#0a0303'], ledge:'#1a0708', ledgeHi:'rgba(255,90,70,0.5)',
     peb:['#3a1514','#0e0404','rgba(255,60,40,0.6)'] },
 };
-const ARENA_THEME_ORDER=['space','beach','xmas','grass','volcano'];
+const ARENA_THEME_ORDER=['space','beach','xmas'];   // (anh 02/12) chỉ còn 3 sân — đã bỏ Grass Field + Volcano
 let ARENA_THEME=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(q && ARENA_THEMES[q]) return q; const v=localStorage.getItem('cbl_arena'); if(v && ARENA_THEMES[v]) return v; }catch(e){} return 'space'; })();
 function _AT(){ return ARENA_THEMES[ARENA_THEME]||ARENA_THEMES.space; }
 function setArenaTheme(k){ if(!ARENA_THEMES[k]) return; ARENA_THEME=k; _feHellPrev=null; try{ localStorage.setItem('cbl_arena',k); }catch(e){} _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null;
@@ -18873,32 +18863,6 @@ function _atSkyExtra(g,vw,vh){ const k=ARENA_THEME, H_=_skH;
       const hy=x=>{ const f=Math.max(0,Math.min(23.999,x/vw*24)), i=Math.floor(f), t=f-i; return P[i][1]*(1-t)+P[i+1][1]*t; }, T=[];
       const N=L?12:18; for(let i=0;i<N;i++){ const cl=Math.floor(H_(i+600+L*50)*5), x=vw*(cl/5+0.04+0.14*H_(i+610+L*50)), h=vh*(L?0.07+0.05*H_(i+620):0.035+0.03*H_(i+630)); T.push([x,hy(x)+h*0.06,h]); }
       T.sort((a,b)=>a[1]-b[1]); for(const [x,y,h] of T) tree(x,y,h,L?'#14304a':'#2b4a6e',L?'#eef5fb':'rgba(214,228,242,0.95)'); }
-  } else if(k==='grass'){   // 🌤️ trời ban ngày + đồi cỏ xa 2 lớp + mây trắng tròn
-    for(let i=0;i<6;i++){ const cx=vw*H_(i+500), cy=vh*(0.06+0.3*H_(i+510)), r=vw*(0.05+0.05*H_(i+520)); g.fillStyle='rgba(255,255,255,0.92)'; for(let j=0;j<4;j++){ g.beginPath(); g.arc(cx+(j-1.5)*r*0.7,cy+(j%2?-r*0.3:0),r*(0.55+0.2*(j%2)),0,Math.PI*2); g.fill(); } }
-    for(let L=0;L<2;L++){ const base=vh*(0.66+L*0.14); g.fillStyle=L?'#4f9a3c':'#78bd59'; g.beginPath(); g.moveTo(0,vh); for(let i=0;i<=20;i++){ const x=vw*i/20; g.lineTo(x,base-Math.sin(i*0.55+L*1.7)*vh*0.05); } g.lineTo(vw,vh); g.closePath(); g.fill(); }
-  } else if(k==='volcano'){
-    // 🌋 (anh 30/11 "làm lại núi lửa, hạn chế hình tam giác") núi lửa sườn CONG lõm, miệng bằng có dung nham sáng, 3 dòng dung nham uốn chảy, cột khói ửng cam · dãy núi nền tròn mềm
-    let gr=g.createLinearGradient(0,vh*0.5,0,vh); gr.addColorStop(0,'rgba(255,90,20,0)'); gr.addColorStop(1,'rgba(255,90,20,0.35)'); g.fillStyle=gr; g.fillRect(0,0,vw,vh);
-    const ridge=(base,amp,col,seed)=>{ const P=[]; for(let i=0;i<=8;i++) P.push([vw*i/8, base-amp*(0.35+0.65*H_(seed+i))]);
-      g.fillStyle=col; g.beginPath(); g.moveTo(0,vh); g.lineTo(P[0][0],P[0][1]); for(let i=0;i<P.length-1;i++) g.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2); g.lineTo(vw,P[8][1]); g.lineTo(vw,vh); g.closePath(); g.fill(); };
-    ridge(vh*0.68,vh*0.13,'#3a1714',700);
-    const cx=vw*0.55, top=vh*0.47, base=vh*0.86, hb=vw*0.85, cw=vw*0.085;   // núi THẤP + RỘNG (chân tràn ra 2 mép màn)
-    const cone=()=>{ g.beginPath(); g.moveTo(cx-hb,base); g.bezierCurveTo(cx-hb*0.45,base-(base-top)*0.12,cx-cw*1.8,top+(base-top)*0.4,cx-cw,top); g.quadraticCurveTo(cx,top+cw*0.22,cx+cw,top);
-      g.bezierCurveTo(cx+cw*1.8,top+(base-top)*0.4,cx+hb*0.45,base-(base-top)*0.12,cx+hb,base); g.closePath(); };
-    gr=g.createLinearGradient(0,top,0,base); gr.addColorStop(0,'#3d1b15'); gr.addColorStop(1,'#180908'); g.fillStyle=gr; cone(); g.fill();
-    g.save(); cone(); g.clip();
-    const lg=g.createLinearGradient(cx-hb,0,cx+hb,0); lg.addColorStop(0,'rgba(255,120,60,0.12)'); lg.addColorStop(0.5,'rgba(0,0,0,0)'); lg.addColorStop(1,'rgba(0,0,0,0.32)'); g.fillStyle=lg; g.fillRect(cx-hb,top,hb*2,base-top);
-    g.strokeStyle='rgba(0,0,0,0.22)'; g.lineWidth=vw*0.003; for(let i=0;i<7;i++){ const t=(i+0.5)/7, sx=cx-cw+t*cw*2; g.beginPath(); g.moveTo(sx,top+vh*0.01); g.quadraticCurveTo(sx+(t-0.5)*hb*0.5,top+(base-top)*0.5,cx+(t-0.5)*hb*1.7,base); g.stroke(); }   // rãnh sườn núi
-    g.lineCap='round'; g.lineJoin='round';
-    for(let s=0;s<3;s++){ const st=cx+(s-1)*cw*0.55, ex=cx+(s-1)*hb*0.42+(H_(s+800)-0.5)*vw*0.06, len=0.55+0.3*H_(s+830), N=26, pts=[];   // 3 dòng dung nham UỐN LƯỢN, to ở miệng → nhỏ dần, chảy tới lưng chừng sườn
-      for(let i=0;i<=N;i++){ const t=i/N*len, y=top+vh*0.006+(base-top)*t, sp=Math.pow(t/0.85,1.3); pts.push([st+(ex-st)*sp+Math.sin(t*14+s*2.1)*vw*0.018*t+Math.sin(t*31+s)*vw*0.005, y]); }
-      for(const [col,wk] of [['rgba(255,90,20,0.30)',2.6],['#ff7a1e',1],['#ffd27a',0.35]]) for(let i=0;i<N;i++){ const w=vw*0.012*(1-i/N*0.8)*wk; g.strokeStyle=col; g.lineWidth=w; g.beginPath(); g.moveTo(pts[i][0],pts[i][1]); g.lineTo(pts[i+1][0],pts[i+1][1]); g.stroke(); } }
-    g.restore();
-    gr=g.createRadialGradient(cx,top+cw*0.1,0,cx,top+cw*0.1,cw*1.3); gr.addColorStop(0,'#fff0b0'); gr.addColorStop(0.35,'#ff9a2a'); gr.addColorStop(1,'rgba(255,80,20,0)'); g.fillStyle=gr; g.beginPath(); g.ellipse(cx,top+cw*0.1,cw*1.3,cw*0.5,0,0,6.283); g.fill();   // miệng núi
-    for(let i=0;i<18;i++){ const t=i/17, px=cx+t*vw*0.22+Math.sin(i*1.7)*vw*0.035, py=top-vh*0.02-t*vh*0.36, r=vw*(0.06+0.09*t);   // cột khói đặc tròn mềm, ửng cam ở chân, nhạt dần lên cao
-      const sg=g.createRadialGradient(px,py+r*0.2,0,px,py,r); sg.addColorStop(0,`rgba(${Math.round(150-80*t)},${Math.round(75-35*t)},${Math.round(50-20*t)},${(0.8-0.45*t).toFixed(3)})`); sg.addColorStop(0.6,`rgba(${Math.round(80-30*t)},${Math.round(45-15*t)},40,${(0.5-0.3*t).toFixed(3)})`); sg.addColorStop(1,'rgba(40,20,18,0)'); g.fillStyle=sg; g.beginPath(); g.arc(px,py,r,0,6.283); g.fill(); }
-    gr=g.createRadialGradient(cx,top,0,cx,top,vw*0.25); gr.addColorStop(0,'rgba(255,170,60,0.45)'); gr.addColorStop(1,'rgba(255,80,20,0)'); g.fillStyle=gr; g.fillRect(0,0,vw,vh);
-    ridge(vh*0.88,vh*0.07,'#140808',760);
   } else if(k==='hell') _hellSkyStatic(g,vw,vh);
 }
 // chuyển động riêng từng sân (mỗi khung) — toạ độ MÀN HÌNH, vẽ sau nền trời
@@ -18924,9 +18888,6 @@ function _atSkyAnim(vw,vh){ const k=ARENA_THEME, t=tick;
   if(k==='xmas'){ _xmAurora(vw,vh); ctx.save(); ctx.fillStyle='rgba(255,255,255,0.85)';   // ❄️ tuyết rơi lắc lư (băm theo chỉ số, chạy theo tick)
     for(let i=0;i<120;i++){ const sp=0.25+0.5*_skH(i+7000), x=((vw*_skH(i+7100)+Math.sin(t*0.02+i)*14)%vw+vw)%vw, y=((_skH(i+7200)*vh+t*sp)%(vh+10))-5, r=0.8+1.6*_skH(i+7300); ctx.globalAlpha=0.5+0.5*_skH(i+7400); ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
     ctx.restore(); }
-  else if(k==='volcano'){ ctx.save(); ctx.globalCompositeOperation='lighter';   // 🔥 tàn lửa bay lên + tro xám rơi
-    for(let i=0;i<70;i++){ const sp=0.4+0.8*_skH(i+8000), x=((vw*_skH(i+8100)+Math.sin(t*0.03+i)*10)%vw+vw)%vw, y=vh-((_skH(i+8200)*vh+t*sp)%(vh+10)), a=0.4+0.6*Math.abs(Math.sin(t*0.08+i)); ctx.fillStyle=`rgba(255,${120+80*_skH(i+8300)|0},40,${a})`; ctx.fillRect(x,y,1.8,1.8); }
-    ctx.restore(); }
   else if(k==='beach'){   // 🌊 BIỂN SỐNG ĐỘNG (anh 26/11): sóng lừng trôi vào · ngọn sóng trắng gợn trôi ngang, nhấp nhô, nổi lên rồi tan · lấp lánh dưới mặt trời
     const hz=vh*0.42, D=vh-hz; ctx.save();
     for(let j=0;j<8;j++){ const p=(j/8+t*0.0011)%1, e=Math.pow(p,1.7), y=hz+D*e, h=D*0.04*(0.25+e*1.8), a=0.07*Math.sin(p*Math.PI);   // dải sóng lừng sáng / tối xen kẽ, từ chân trời trôi dần xuống
@@ -18943,13 +18904,9 @@ function _atSkyAnim(vw,vh){ const k=ARENA_THEME, t=tick;
         a=Math.max(0,Math.sin(t*(0.07+0.06*_skH(i+9950))+i*2.3)); if(a<0.1) continue; ctx.fillStyle=`rgba(255,250,220,${a*0.75})`; ctx.fillRect(x-(1+4*e)*a,y,(2+8*e)*a+0.5,1+e); }
     for(let i=0;i<50;i++){ const x=vw*_skH(i+9000), y=hz+D*_skH(i+9100), a=Math.max(0,Math.sin(t*(0.04+0.04*_skH(i+9200))+i*2)); if(a<0.1) continue; ctx.fillStyle=`rgba(255,255,230,${a*0.45})`; ctx.fillRect(x,y,3*a+0.5,1); }   // lấp lánh rải rác
     ctx.restore(); }
-  else if(k==='grass'){ ctx.save(); ctx.fillStyle='rgba(40,40,40,0.55)'; ctx.lineWidth=1.2; ctx.strokeStyle='rgba(40,40,40,0.6)';   // 🐦 vài con chim xa bay ngang
-    for(let i=0;i<3;i++){ const x=((t*(0.3+0.15*i)+vw*_skH(i+9500))%(vw+60))-30, y=vh*(0.12+0.1*i)+Math.sin(t*0.05+i)*4, w=4+Math.abs(Math.sin(t*0.15+i))*3; ctx.beginPath(); ctx.moveTo(x-6,y-w*0.5); ctx.quadraticCurveTo(x-3,y-w,x,y); ctx.quadraticCurveTo(x+3,y-w,x+6,y-w*0.5); ctx.stroke(); }
-    ctx.restore(); }
 }
 // hoạ tiết riêng mặt sân (bake cùng mặt sân) — toạ độ WORLD
 function _atFloorExtra(g){ const u=W/480;   // (anh 26/11: sân TRƠN, ít chi tiết — chỉ giữ sọc cắt cỏ rất nhạt cho sân cỏ)
-  if(ARENA_THEME==='grass'){ const S=48*u; for(let i=0;i*S<W;i++){ if(i%2) continue; g.fillStyle='rgba(255,255,240,0.025)'; g.fillRect(i*S,0,S,H); } }
   if(ARENA_THEME==='hell') _hellFloorStatic(g);
 }
 // trang trí động quanh sân (mỗi khung) — toạ độ WORLD
@@ -19022,7 +18979,10 @@ function _skyDraw(vw,vh){   // vẽ trong toạ độ MÀN HÌNH (đã setTransf
 function _paintFloorTop(g){ const u=W/480;
   if(fanCtx){ _paintSnowFloor(g); return; }   // 🎄 Commenter Battle: sàn tuyết
   g.save(); g.beginPath(); if(g.roundRect) g.roundRect(0,0,W,H,FLOOR_R*u); else g.rect(0,0,W,H); g.clip();   // bo góc sân
-  const AT=_AT(); let gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.12,W/2,H/2,Math.hypot(W,H)*0.58); gr.addColorStop(0,AT.floor[0]); gr.addColorStop(0.6,AT.floor[1]); gr.addColorStop(1,AT.floor[2]); g.fillStyle=gr; g.fillRect(0,0,W,H);
+  const AT=_AT();
+  if(AT.flat){ g.fillStyle=AT.flat; g.fillRect(0,0,W,H); _atFloorExtra(g); g.restore();   // 🧼 (anh 02/12 "sân sáng hơn tí, pastel, không chi tiết trong sân") 1 màu phẳng, không ô đá / dải sáng mép
+    g.strokeStyle=AT.inner; g.lineWidth=1.2*u; g.beginPath(); if(g.roundRect) g.roundRect(6*u,6*u,W-12*u,H-12*u,Math.max(1,FLOOR_R-6)*u); else g.rect(6*u,6*u,W-12*u,H-12*u); g.stroke(); g.restore(); return; }
+  let gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.12,W/2,H/2,Math.hypot(W,H)*0.58); gr.addColorStop(0,AT.floor[0]); gr.addColorStop(0.6,AT.floor[1]); gr.addColorStop(1,AT.floor[2]); g.fillStyle=gr; g.fillRect(0,0,W,H);
   const T=60*u, nx=Math.ceil(W/T), ny=Math.ceil(H/T);   // ô đá rất mờ
   for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const k=_skH(i*31+j*17+500); g.fillStyle=k<0.5?`rgba(${AT.tileHi},${0.008*k})`:`rgba(${AT.tileLo},${0.022*(k-0.5)})`; g.fillRect(i*T,j*T,T,T); }
   // (anh 26/11) bỏ vạch kẻ lưới — sân trơn để meme + VFX nổi

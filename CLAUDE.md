@@ -57,11 +57,11 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   Ưu tiên CUTSCENE / tương tác đặc biệt (kiểu Adolf Catler, Pain, Gojo). Làm xong meme → ghi ý tưởng nâng chất lượng (giữ chân + tạo thảo luận) vào docs/notes/memes.md để bàn với anh.
   Cần thứ NGƯỜI KHÁC KHÔNG SAO CHÉP ĐƯỢC (nhiều kênh dùng AI chép content) — cơ chế / cutscene / tương tác riêng, không làm kiểu dễ chép.
 - 🖼️ (anh 26/11) Làm xong nhân vật → chụp các KHUNG VFX chính (`shotclip` vùng sân) vào `out/review/<key>/` rồi CHÈN ẢNH thẳng vào tin nhắn (`![](out/review/<key>/x.png)`) để anh duyệt trong phiên — không cần xuất video.
-- 🏟️ (anh 26/11) 5 SÂN: Space (gốc) · Beach · Christmas · Grass Field · Volcano — `ARENA_THEMES` trong js/game.js (cùng khối sân, chỉ đổi màu + nền + chuyển động riêng; vỡ sàn / lỗ thủng tự ăn theo).
+- 🏟️ (anh 02/12) CHỈ CÒN 3 SÂN: Space (gốc) · Beach · Christmas (đã BỎ Grass Field + Volcano) — `ARENA_THEMES` trong js/game.js. Mặt sân = 1 màu PASTEL PHẲNG (`flat`), không chi tiết trong sân, không đảo đá dưới sân; ngoại cảnh tối đi (`_skyLeanDim`).
   Đổi: nút 🏟️ ở màn đấu · URL `?arena=<key>` · render-match / render-duo `--arena <key>`. Sân mới → thêm 1 mục vào ARENA_THEMES + nhánh trong `_atSkyExtra/_atSkyAnim/_atFloorExtra`.
   🎄 (anh 29/11) THÁNG 12: ưu tiên quay MỌI trận ở sân Christmas (`--arena xmas`), trừ khi anh chỉ sân khác.
   🎨 (anh 26/11) Chọn sân cho video: CHỈ chọn sân ĐỐI MÀU với cả 2 meme, KHÔNG chọn sân trùng / gần màu meme (vd Gigacat màu kem KHÔNG đấu ở Beach — sàn cát + nền gần y màu lông).
-  Nhìn màu chủ đạo của meme so với sàn + nền sân: Space tím than · Beach cát xám be + biển xanh ngọc · Christmas xám lạnh + tuyết trắng · Grass xanh lá xám · Volcano bazan tối + đỏ cam. Phân vân → chụp 1 khung thử 2 sân rồi chọn sân meme NỔI hơn.
+  Nhìn màu chủ đạo của meme so với sàn + nền sân: Space tím pastel · Beach be cát + biển xanh ngọc · Christmas xám xanh pastel + tuyết. Phân vân → chụp 1 khung thử 2 sân rồi chọn sân meme NỔI hơn.
 - 🤸 (anh 26/11) Meme TƯƠNG TÁC với môi trường / đối thủ thì THÂN phải có CHUYỂN ĐỘNG tương ứng (cúi xuống nhổ sàn, vươn người nhấc, ngả người lấy đà rồi lao tới khi ném, giật lùi khi trúng…) — không để ảnh đứng im mà đồ vật tự bay. Áp cho MỌI meme (cũ chưa có → ghi vào docs/notes/memes.md mục "Cần thêm động tác" rồi làm dần).
 - ⏱️ (anh 29/11) Trận đấu TỐI ĐA 28s (video sau khi cắt) — chỉ trận có CUTSCENE đặc biệt mới được dài hơn. Nên 20–26s.
 - ⚖️ (anh 27/11) ĐO CÂN BẰNG: cho meme đấu POPCAT, CẢ 2 VÔ HẠN MÁU, đánh 25s → đếm dame meme gây ra. ~1000 dame trong 22–26s = khoẻ / đạt.

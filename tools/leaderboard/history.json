@@ -1405,6 +1405,28 @@
    "t": 22.4,
    "src": "render",
    "at": "2026-12-01T14:15:56.855Z"
+  },
+  {
+   "title": "Beluga vs Giant Friend",
+   "k": "beluga vs giant friend",
+   "win": [
+    "friendeldritch"
+   ],
+   "seed": 9,
+   "t": 27.5,
+   "src": "render",
+   "at": "2026-12-02T03:44:35.260Z"
+  },
+  {
+   "title": "Bruce Lee Cat vs Electric Guitar Cat",
+   "k": "bruce lee cat vs electric guitar cat",
+   "win": [
+    "bruceleecat"
+   ],
+   "seed": 12,
+   "t": 22.4,
+   "src": "render",
+   "at": "2026-12-02T03:49:15.604Z"
   }
  ]
 }

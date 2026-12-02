@@ -30,3 +30,4 @@ https://www.youtube.com/shorts/m4W190_ZxmI · bản tải: `tools/x/_ref/m4W190/
   · MỌI tiếng hiệu ứng ≤2.5s trong video: bộ trộn cắt đuôi nhỏ dần (dưới đỉnh 24 dB) · tiếng va chạm (tên có hit/punch/impact/smash/slap/bonk/clang/kick/bite/slash/crash) giữ tối đa 0.6s.
 - `tools/mix-plan.py` (bộ trộn video): tiếng hiệu ứng lọc <90 Hz, −4 dB @200 Hz, +2.5 dB @4 kHz · nhạc lọc <50 Hz, −6 dB @220 Hz · nhạc meme nhường (tối đa −7 dB) dưới cú đánh. `--old` = trộn kiểu cũ.
 - Ngoại cảnh tối đi (`_skyLeanDim`, phủ 0.45 + tối dần ra mép) · bỏ đảo đá / pha lê / sỏi dưới sân (`FLOOR_LEAN`).
+- (anh 02/12) BỎ sân Grass + Volcano → còn 3 sân · mặt sân 1 màu pastel phẳng sáng hơn tí (`flat`: Space #4a4682 · Beach #968c7b · Christmas #454e5e), bỏ ô đá + dải sáng mép.
