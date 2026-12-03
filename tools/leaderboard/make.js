@@ -72,7 +72,7 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\
   const played = s => s.w + s.l + s.d > 0;
   const rows = Object.entries(st).map(([k, s]) => ({ key: k, name: NAME[k] || short(DEFS[k] || k), img: '../../' + avatar(k), ...s }))
     .sort((a, b) => played(b) - played(a) || b.w - a.w || a.l - b.l || b.d - a.d || a.name.localeCompare(b.name));
-  let rk = 0; rows.forEach((x, i) => { const p = rows[i - 1]; if (!played(x)) { x.rk = null; return; } if (!p || p.w !== x.w || p.l !== x.l || p.d !== x.d) rk = i + 1; x.rk = rk; });
+  let rk = 0; rows.forEach((x, i) => { const p = rows[i - 1]; if (!played(x)) { x.rk = null; return; } if (!p || p.w !== x.w || p.l !== x.l || p.d !== x.d) rk++; x.rk = rk; });   // (anh 03/12) bằng điểm = cùng số, hạng sau +1 (1,2,2,3), KHÔNG nhảy cóc theo số con (1,2,2,4)
   const d = new Date(), dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0'), stamp = `${dd}-${mm}-${d.getFullYear()}`;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   // 2 ảnh 9:16 (anh 18/11: dài quá → chia 2 bảng, không dồn nhỏ): ảnh 1 = bục top 3 + CUT-3 hạng kế · ảnh 2 = phần còn lại

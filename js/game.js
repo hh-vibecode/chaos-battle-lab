@@ -5955,8 +5955,9 @@ function _bxQuakeTick(){
     if(Q.t>60) bxQuake.splice(i,1); } }
 function _bxQuakeDraw(){
   for(const Q of bxQuake){ const k=Q.t/60, Rm=Math.hypot(W,H);
-    ctx.save(); ctx.beginPath(); ctx.rect(-W*0.1,-H*0.1,W*1.2,H*1.2); ctx.clip();
-    if(Q.t<=3){ ctx.fillStyle=`rgba(255,255,255,${0.85-Q.t*0.25})`; ctx.fillRect(-W,-H,W*3,H*3); }   // loé trắng lúc nổ
+    ctx.save(); if(bxIsle){ if(Q.t<14){ const V=_bxdView(); ctx.fillStyle=`rgba(255,255,255,${0.92*Math.pow(1-Q.t/14,1.6)})`; ctx.fillRect(V.x0-10,V.y0-10,V.x1-V.x0+20,V.y1-V.y0+20); } }   // cả sân vỡ: loé KÍN MÀN rồi tắt dần, vòng sóng không bị cắt
+    else { ctx.beginPath(); ctx.rect(-W*0.1,-H*0.1,W*1.2,H*1.2); ctx.clip(); }
+    if(Q.t<=3 && !bxIsle){ ctx.fillStyle=`rgba(255,255,255,${0.85-Q.t*0.25})`; ctx.fillRect(-W,-H,W*3,H*3); }   // loé trắng lúc nổ
     ctx.globalCompositeOperation='lighter';
     for(let r=0;r<3;r++){ const kk=Math.max(0,k-r*0.07), R=Rm*Math.pow(kk,0.7)*1.05, al=Math.max(0,1-kk*1.3)*(1-r*0.25); if(al<=0.01) continue;
       ctx.strokeStyle=`rgba(255,${230-r*40},${200-r*60},${0.85*al})`; ctx.lineWidth=(10-r*3)*(1-kk*0.6)+1.5;
@@ -35292,12 +35293,12 @@ function loop(){
   }
 
   // white hit flash overlay — brief on big hits
-  if(screenShake.str>5&&screenShake.dur>screenShake.str-2){
+  if(!bxIsle && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🏝️ sân đã vỡ mất thì KHÔNG loé theo khung sân (03/12: lộ mảng trắng vuông mép thẳng) — loé cả màn ở _bxQuakeDraw
     ctx.fillStyle=`rgba(255,255,255,${(screenShake.str-5)/30})`;
     ctx.fillRect(0,0,W,H);
   }
   // KO chớp sáng (mạnh ở đầu rồi tắt)
-  if(koZoom>0.55){ ctx.fillStyle=`rgba(255,255,255,${(koZoom-0.55)*0.9})`; ctx.fillRect(0,0,W,H); }
+  if(koZoom>0.55 && !bxIsle){ ctx.fillStyle=`rgba(255,255,255,${(koZoom-0.55)*0.9})`; ctx.fillRect(0,0,W,H); }
   if(_worldFx) ctx.restore();
   // 🎁 Rick Roll / 🕺 UIA Hiphop: cả 2 tự vẽ trực tiếp bằng toạ độ world (W/H) giống hệt fighters — PHẢI chạy TRƯỚC
   // khi đóng camera (dòng dưới), nếu không ở Solo 1vs1 (camera bám + zoom theo 2 đấu thủ) chúng sẽ vẽ lệch hẳn ra
