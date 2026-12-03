@@ -19473,18 +19473,13 @@ function _camPaintWorldUI(c, ctaOn){
   // 📋 CHỖ CŨ CỦA TÊN KÊNH (ngay dưới sàn): 5s hiện INFO 2 meme → 3s hiện CTA, lặp lại (cùng nhịp với
   // chu kỳ _MI_ON/_CTA_ON trong loop()). Ở chế độ có camera, 2 khối HTML mechInfoWrap/bottomCtaMsg đều bị CSS
   // ẩn hẳn nên PHẢI vẽ thẳng vào canvas ở đây, không thì tới lượt CTA là trống trơn.
-  if(ctaOn){ if(CTA_OFF) {} else {
-    const _cta=['❤️ Don\'t forget to like, comment','& share to support us'];   // (anh 30/11) CHỈ 1 câu CTA: "Don't forget to like, comment & share to support us" (bỏ 2 câu luân phiên cũ)
-    let _cs=Math.round(W*0.040);
-    for(;_cs>7;_cs--){ c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`; if(_cta.every(t=>c.measureText(t).width<=_maxW)) break; }
-    let _y=H+W*0.105;
-    for(const _t of _cta){
-      c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`;
-      c.lineWidth=Math.max(3,_cs*0.3); c.strokeStyle='#000';
-      c.strokeText(_t, W/2, _y); c.fillStyle='#ffffff'; c.fillText(_t, W/2, _y);
-      _y+=_cs*1.55;
-    }
-  } } else if(!INFO_OFF) {
+  if(CTA_TEXT){   // 📢 hiện suốt trận ngay dưới sàn (trận có Battle Cat: nằm dưới bảng giá)
+    const _shop=picks.some((_,i)=>(getSlotChar(i)||{}).charKey==='battlecat');
+    let _cs=Math.round(W*0.052);
+    for(;_cs>7;_cs--){ c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`; if(c.measureText(CTA_TEXT).width<=W*0.86) break; }
+    c.lineWidth=Math.max(3,_cs*0.26); c.strokeStyle='#000'; const _y=H+W*(_shop?0.29:0.105);
+    c.strokeText(CTA_TEXT, W/2, _y); c.fillStyle='#ffffff'; c.fillText(CTA_TEXT, W/2, _y);
+  } else if(!INFO_OFF) {
     const _blurb=(i)=>{
       // ⭐ nhân vật fan lấy mô tả từ chính entry skill của họ
       if(fanCtx && i===0 && _fanPickKey && FAN_SKILLS[_fanPickKey]) return FAN_SKILLS[_fanPickKey].desc||'';
@@ -19588,7 +19583,9 @@ function _gcTitleShardsDraw(){ const B=gcTitleBrk; if(!B || B.t>150) return; con
 let _ctaWhich=0;
 // 🚫 (anh 02/12, phân tích kênh: chữ Like & Subscribe hiện lúc hết trận = báo người xem "hết rồi, lướt thôi") TẮT MỌI CTA trong trận.
 //    1vs1: dòng info 2 meme ở lại tới hết video (người xem lướt lại vòng đầu để đọc nốt). Bật lại = đổi thành false.
-const CTA_OFF=true;
+const CTA_OFF=true;   // (CTA kiểu CŨ, chỉ hiện lúc hết trận — vẫn tắt)
+// 📢 (anh 03/12: "bật lại cta, bắt chước kênh Spenn, thêm chữ meme bro") 1 câu đứng yên dưới sàn SUỐT TRẬN (không phải lúc kết thúc nên không báo "hết rồi"). Tắt = ''.
+const CTA_TEXT='Like and Subscribe, meme bro!';
 // 🚫 (anh 02/12: "bỏ cả info đi, giờ dưới không có gì hết") TẮT dòng info 2 meme dưới sàn (tên + câu đùa CHAR_BLURB_SHORT). Bật lại = false.
 const INFO_OFF=true;
 function _camDrawWorldUI(){

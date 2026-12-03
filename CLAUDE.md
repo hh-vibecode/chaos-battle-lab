@@ -41,7 +41,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ## Game — luật code
 - Quân triệu hồi CÓ MÁU = 1 meme: ăn mọi dame + hiệu ứng. Gom trong `_hpSummonArrays()`; loại mới → thêm vào đó + `get enemy()` + danh sách reset + `takeDamage → _summonTakeDamage`. Skill lặp `fighters` phải lặp cả `_summonFoes(team)` / `_hitSummonsArea(...)` (không dùng `_hitSoldiersArea` kiểu cũ).
 - Meme mới → 6 câu chat Beluga trong `BL_VS` (viết thường, ngơ ngác, bám meme + skill). Mọi key `CHAR_DEFS` (trừ trainingdummy, fanchar) phải có trong `BL_VS`.
-- ⛔ (anh 02/12) DƯỚI SÀN TRỐNG HẲN: tắt cả CTA Like & Subscribe (`CTA_OFF`) lẫn dòng info 2 meme (`INFO_OFF`, js/game.js) — không thêm chữ nào dưới sàn nữa.
+- 📢 (anh 03/12, thay luật 02/12) DƯỚI SÀN = ĐÚNG 1 câu CTA đứng yên suốt trận kiểu kênh Spenn: "Like and Subscribe, meme bro!" (`CTA_TEXT`, js/game.js). Có Battle Cat thì thêm bảng giá mèo phía trên câu đó. Info 2 meme (`INFO_OFF`) + CTA lúc kết trận (`CTA_OFF`) vẫn tắt.
   (Câu `CHAR_BLURB_SHORT` vẫn giữ trong code: 1 câu ĐÙA ≤8 từ có MIẾNG CHỐT, bám nguồn gốc meme — chỉ hiện lại nếu anh bật `INFO_OFF=false`.)
 - Hiệu ứng động của nền / sân không dùng `Math.random` (băm theo tick) để không xáo seed trận. Sàn có hoạ tiết → không tô `PAPER_BG` để xoá, dùng `_bgRepaint` / `_skyRepaint` / `_floorShatter`.
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
