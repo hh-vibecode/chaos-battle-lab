@@ -18,6 +18,11 @@
 - `out/clap-fin1.md` + `.json` ĐÃ CÓ (gitignore). Cờ đỏ 190/277 → ngưỡng cờ quá chặt (lấy tiếng tốt nhất trong 786 file kho làm mốc nên gần như tiếng nào cũng "kém").
   Mai: chỉnh ngưỡng trong `clap-film.py` (vd đỏ = điểm < 10 HOẶC (hạng > 30 VÀ kém ≥ 15)), xem lại vài câu mô tả quá chung, rồi mới lọc bảng gửi anh.
 
+## 03/12 (Windows) — ĐÃ LÀM mục 1 + 2 bên dưới
+- Ngưỡng cờ mới: 86 đỏ + 60 vàng (trước 190 đỏ). Trang nghe + chọn: `tools/x/clap-nghe.py` → `out/clap-fin1-nghe.html` (chỉ trên PC). Anh chọn xong bấm Xuất → `clap-chon.json` trong Downloads → Claude thay đúng các chỗ đó.
+- Kiểm kê: intro không có tiếng nào; film-fin1 chỉ sót 5 tiếng vine boom (nhãn ghép bằng code, cố ý) → không cần chấm bổ sung.
+- CÒN: mục 3 (chấm nhạc; hỏi anh gắn nhạc vào phim hay chỉ đưa danh sách) + mục 4 (thay tiếng sau khi anh chọn).
+
 ## Mai làm tiếp (theo thứ tự)
 1. Mở `out/clap-fin1.md` (không có = chạy lại lệnh dưới). Lọc cờ 🔴 → bảng gửi anh: cảnh · giây · việc trên hình · tiếng hiện tại (điểm) · 3 ứng viên. Anh nghe chốt rồi mới thay.
 2. Sửa kiểm kê cho film-fin1.js + film-kenhintro.js, chấm bổ sung c1–c3 + intro.

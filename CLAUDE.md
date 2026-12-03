@@ -4,11 +4,11 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 Đọc file đó KHI làm đúng phần đó (không cần đọc hết mỗi phiên).
 🧼 (anh 02/12) MỌI THỨ LEAN + SOUND ĐÃ (so Short @CatMemeArena): giữ tiếng CỦA MÌNH nhưng cắt gọn (đuôi, trầm), bộ trộn bớt trầm, ngoại cảnh tối, bỏ đá dưới sân, trúng đòn chỉ lóe sáng nhẹ + jelly 5% → `docs/notes/lean-sound-02-12.md`.
 ⚡ (anh 02/12) NHỊP DỒN DẬP = gu người xem kênh: giây nào cũng có va chạm / dame / máu tụt / tiếng meme (trống ≤2s); cutscene cắt bỏ lấy đà (mỗi cảnh 1–1,5s), THANH MÁU KHÔNG BIẾN MẤT (chỉ trận / cutscene game — PHIM không thêm thanh máu, anh 02/12), tiếng meme đúng điểm chạm, nhạc phim CÓ NHỊP, tiếng phim chấm bằng CLAP. Short thì luật này THẮNG luật nhịp anime TV cũ (lặng 0,3–0,7s, giữ hậu quả 2,5–4s, nhạc epic dài) → `docs/notes/nhip-don-dap-kenh.md`.
-🎧 (02/12 tối) VIỆC DỞ: chấm lại toàn bộ tiếng Final 1 bằng CLAP (Windows đã cài) + chọn nhạc có nhịp → `docs/notes/viec-do-02-12-clap-fin1.md`. Làm xong thì sửa dòng này.
+🎧 (03/12) CHỜ ANH NGHE: tiếng Final 1 đã chấm + lọc còn 146 chỗ → anh mở `out/clap-fin1-nghe.html` (PC), chọn, bấm Xuất → Claude thay. Còn lại: chấm nhạc có nhịp → `docs/notes/viec-do-02-12-clap-fin1.md`. Làm xong thì sửa dòng này.
 📉 (26/11) Kênh sụt view: phân tích vidIQ + chuẩn "ở lại xem ≥72%" khi chọn trận đăng → `docs/notes/phan-tich-kenh-sut-view.md`.
 ✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).
-📌 (01/12 tối) Giant Friend Huyết Nguyệt + One-Winged Angel + quay lại Beluga vs Giant Friend: Mac ĐÃ LÀM. CLAP chấm tiếng đã cài Mac (`tools/x/clap-score.py`). Còn mở (làm sau): VFX Sound cho lab, sim.js treo trên Windows → `docs/notes/viec-do-01-12-win.md`.
+📌 (01/12 tối) Giant Friend Huyết Nguyệt + One-Winged Angel + quay lại Beluga vs Giant Friend: Mac ĐÃ LÀM. CLAP chấm tiếng đã cài Mac (`tools/x/clap-score.py`). Còn mở (làm sau): VFX Sound cho lab → `docs/notes/viec-do-01-12-win.md`.
 📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.
    Thư mục đã có sẵn (PC `D:\0.van-phong-ao\…`, Mac `~/Projects/chaos-battle-lab`) GIỮ NGUYÊN, không tự đổi tên. Lab tìm được repo game cả 2 kiểu tên.
 🧪 (anh 01/12) GAME CHỈ CÒN ĐÁNH NHAU: Meme Cinema + VFX Lab đã CHUYỂN sang LAB RIÊNG = repo `meme-anime-lab` (`lab/server.js` → http://localhost:8790, 3 tab YouTube · Phim · Kho VFX,
@@ -20,7 +20,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
    cân Gigacat / LeSunshine, chuẩn bù nhìn, Battle Cat làm lại, Angry Cat — đều đã xử lý. Các file `docs/notes/viec-do-*.md` chỉ còn là LỊCH SỬ, đừng báo lại là "việc dở".
    Hỏi "còn nợ gì" → xem `git log` + tin nhắn mới của anh, không đọc lại các mục ⏸️ / "chờ anh" cũ trong note.
 ✅ (30/11, Ver 810, Windows) Boxing Cat chất All Might ĐÃ LÀM: giữ lực ≥800 (khung 19) + VFX, Plus Ultra tách giọng, mốc DEATH PUNCH theo phách You Say Run, nổ mới, nhạc phát tới hết bài → `docs/notes/viec-do-bx-allmight.md` mục "ĐÃ LÀM".
-🔴 (01/12) VIỆC DỞ phiên Mac → `docs/notes/viec-do-01-12-mac.md`: Gigacat nhạc hoá (bản 15–20s, KHÔNG lặp — bản lặp làm âm cuối trầm + kéo dài) · Bruce Lee vs Guitar (Bruce thắng, chỉ You Say Run; meme nhạc KHÔNG lọc seed bằng sim.js).
+✅ (01/12) Việc dở phiên Mac (Gigacat nhạc hoá, Bruce Lee vs Guitar) ĐÃ LÀM → `docs/notes/viec-do-01-12-mac.md`.
 ⚠️ Anh chê 16/11 "làm nhanh xong toàn làm sai" → làm KỸ từng shot, soát từng shot rồi mới sang shot sau. Cách làm phim / VFX / edit nằm trong skill (`dung-phim`, `edit-video`, `viet-kich-ban`, `ve-anh-gpt`…).
 
 ⛔ (anh dặn 18/11) Khi còn ~20% usage: CHỦ ĐỘNG viết note việc dở (docs/notes/…) + đẩy lên main → DỪNG, hỏi anh có làm tiếp được không.
@@ -28,7 +28,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ## 🛑 LUẬT RAM — QUAN TRỌNG NHẤT khi triển khai BẤT CỨ việc gì (anh 30/11: "thà làm chậm còn hơn lỗi máy tính")
 - 30/11 trang ghép cảnh giữ 36 khung lớn × 3 bản trong trình duyệt ngầm → Windows báo "The paging file is too small" (hết bộ nhớ ảo), app khác lỗi. Anh: "đến ngưỡng nhất định phải dừng".
 - TRƯỚC khi chạy việc nặng (trình duyệt ngầm, quay / xuất, xử lý ảnh / video hàng loạt): CÂN ĐO ước lượng RAM (số khung × cỡ khung × số bản giữ lại), xem RAM trống; mỗi lúc CHỈ 1 việc nặng.
-- Công cụ mở trình duyệt ngầm PHẢI gắn `tools/x/ram-guard.js` (cdp / lab-video / film-video đã gắn): RAM trống < 2500 MB → tự tắt trình duyệt của mình + dừng. Công cụ mới cũng gắn.
+- Công cụ mở trình duyệt ngầm PHẢI gắn `tools/x/ram-guard.js` (cdp / lab-video / film-video đã gắn): RAM trống < 2500 MB → tự tắt trình duyệt của mình + dừng. Công cụ mới cũng gắn. (anh 03/12) sim.js + render-match được dùng tới 5 GB (`budgetMB`), sàn cứng 800 MB trống.
 - Code chạy trong trang: KHÔNG giữ cả loạt khung lớn trong bộ nhớ (canvas / dataURL PNG) — làm xong khung nào thu nhỏ / ghi ra ngay, bỏ bản lớn. Dùng xong trình duyệt ngầm / máy chủ tạm là TẮT NGAY.
 - Lỡ đầy: tắt ngay tiến trình CỦA MÌNH (`cdp.js --stop`, `serve.js --stop --port …`), báo anh, không chạy tiếp tới khi RAM trống lại.
 
@@ -143,17 +143,17 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   Kế hoạch trận ghi cột "ĐIỂM NHẤN" (giây nào, chuyện gì); lọc seed CÓ điểm nhấn đó; quay xong XEM khung quanh điểm nhấn + soát LỖI (vật kẹt, VFX sai, meme lơ lửng…) rồi mới đưa anh.
 - Trận giả lập phải TỰ NHIÊN, không can thiệp diễn biến (chỉ lọc seed). Ưu tiên thắng sát, 1vs1 ≤30s, trận đông ≤35s (`--want 3 --pdur 20-30`). Tên video: "A vs B - Meme Battle" (2vs2 "A & B vs C & D - Meme Battle") — anh 03/12 đem đuôi " - Meme Battle" trở lại.
 - Skill `xuat-video` / `xem-video` / `video-sang-sprite` chỉ chạy trên Mac.
-- 🪟 (01/12) WINDOWS chạy được `render-match --sim` (dò seed CÓ giả lập tiếng — bắt buộc cho meme nhạc như Guitar, sim.js sai): playwright-core + module đệm ở `D:\tools\pw` (dùng Edge của máy). Lệnh (bash):
+- 🪟 (01/12) WINDOWS chạy được `render-match --sim` (2vs2 / Last One Standing; 1vs1 thì dò bằng sim.js, nhanh hơn ~10 lần): playwright-core + module đệm ở `D:\tools\pw` (dùng Edge của máy). Lệnh (bash):
   `NODE_PATH='D:\tools\pw\node_modules' PATH="/d/tools/ffmpeg:$PATH" ELECTRON_RUN_AS_NODE=1 "/d/Microsoft VS Code/Code.exe" tools/render-match.js out/_t.mp4 --a X --b Y --sim 10 --seed 1 --par 2 --arena xmas --cpu`. Quay thật: xem mục "WINDOWS QUAY TRẬN" ở phần Máy / công cụ.
-- 🪟 (30/11) WINDOWS cũng quay được TRẬN 3K 50fps (~40s / trận, nén ngay trong trình duyệt, không ffmpeg): `tools/x/lab-video.js <id> --w 1620 --h 2880 --fps 50 --kbps 24000 --no-upload` — kịch bản trong `LAB` (2 meme, sân, `seed` lọc bằng sim.js, `force` = kịch bản can thiệp nếu anh cho phép, `stop`). Mẫu: `lab-tran-clap-bx` + `tools/x/lab/steer-bx-clap.js`. Chất lượng nén có thể kém CRF17 của Mac chút → anh chê thì tăng --kbps.
+- 🪟 (30/11) WINDOWS cũng quay được TRẬN 3K 50fps (~40s / trận, nén ngay trong trình duyệt, không ffmpeg): `tools/x/lab-video.js <id> --w 1620 --h 2880 --fps 50 --kbps 24000 --no-upload` — kịch bản trong `LAB` (2 meme, sân, `seed` ⚠️ từ 03/12 sim.js khớp render-match, KHÔNG khớp lab-video → cần đúng seed thì quay bằng render-match, `force` = kịch bản can thiệp nếu anh cho phép, `stop`). Mẫu: `lab-tran-clap-bx` + `tools/x/lab/steer-bx-clap.js`. Chất lượng nén có thể kém CRF17 của Mac chút → anh chê thì tăng --kbps.
 
 ## 🏆 Leaderboard "Memes in the Multiverse" (anh chốt 18/11)
 - ⛔ (anh 01/12) BỎ LEADERBOARD TỰ ĐỘNG: thứ 2 hằng tuần chỉ còn báo cáo kênh; ảnh BXH chỉ làm khi anh bảo (`make.js` vẫn còn). Lịch sử quay (`history.json`) vẫn ghi như cũ.
   Mac: launchd vẫn tên `com.memeautobattler.leaderboard` nhưng weekly.sh đã bỏ bước make.js — không cần gỡ.
 - ⛔ (anh 20/11) Quay xong KHÔNG ghi vào leaderboard — `render-match` / `render-duo` chỉ ghi LỊCH SỬ `tools/leaderboard/history.json`. `make.js` thấy Short đã lên kênh mới đưa lần quay mới nhất cùng tên vào `results.json` (khoá theo mã video). Trận quay ngoài 2 công cụ đó → `record.js` `record()` (cũng chỉ vào lịch sử).
 - `node tools/leaderboard/make.js` → 2 ảnh 9:16 vào `~/Desktop/Meme Battles/0. Leaderboard/`: chỉ Short ĐÃ ĐĂNG (đọc tiêu đề kênh), từ 01/11/2026, bỏ tiêu đề "lore", mọi meme (chưa đấu = mờ cuối bảng), 2vs2 cả đội +1. Short chưa có kết quả → "Thieu ket qua.txt".
-- 🧪 (anh 29/11) Anh GIAO TRẬN → chạy THỬ trước mỗi cặp 10 seed bằng CHÍNH máy quay: `node tools/render-match.js out/_t.mp4 --a <a> --b <b> --sim 10 --seed 1 --arena <sân> --inject out/batch-2911/inj2.js` (⚠️ KHÔNG dùng sim.js để chọn seed: Meowl ra trận khác), BÁO anh bảng: seed · ai thắng · độ dài GHI RÕ 2 SỐ LẺ (28.80s / 28.15s) · máu còn · điểm nhấn → anh chọn seed + bảo QUAY thì mới quay (`--seed N`). Không tự quay luôn.
-  🔄 (anh 02/12, "các trận đó rất hút cmt") ƯU TIÊN thêm khi nhặt seed = LẬT KÈO: ở GIỮA hoặc GẦN CUỐI trận, 1 meme gần như thua (máu ÍT HƠN RẤT NHIỀU con kia) mà vẫn THẮNG.
+- 🧪 (anh 29/11) Anh GIAO TRẬN → chạy THỬ trước mỗi cặp 10 seed: `node tools/x/sim.js <a> --vs <b> --n 10` (03/12: chung lõi với máy quay, ra đúng trận sẽ quay; đưa CÙNG `--arena` / `--song` / `--inject` như lúc quay), BÁO anh bảng: seed · ai thắng · độ dài GHI RÕ 2 SỐ LẺ (28.80s / 28.15s) · máu còn · điểm nhấn → anh chọn seed + bảo QUAY thì mới quay (`--seed N`). Không tự quay luôn.
+  🔄 (anh 02/12, "các trận đó rất hút cmt") ƯU TIÊN thêm khi nhặt seed = LẬT KÈO: ở GIỮA hoặc GẦN CUỐI trận, 1 meme gần như thua (kém con kia > 200 MÁU, anh 03/12) mà vẫn THẮNG.
   Dò thấy seed nào lật kèo → GHI RÕ trong bảng báo anh (cột "LẬT KÈO": giây nào, máu 2 con lúc đó — vd "14.2s: A 90 / B 610 → A thắng"), xếp lên đầu danh sách đề cử.
 - ⚖️ (anh 29/11 — BỎ luật cân leaderboard 26/11) ANH TỰ CHỌN con thắng từng trận. Anh chưa nói con nào thắng → HỎI anh, không tự chọn theo W-L. Ghi cột "THẮNG" trong kế hoạch.
 - ⚠️ (anh 23/11 bắt lỗi) "Friend" trong tiêu đề = Friend THƯỜNG; Giant Friend phải ghi `teams` trong results.json. AI THẮNG (anh 23/11): ① anh BẢO trận nào con nào thắng → ghi đúng thế (ưu tiên nhất) · ② trận quay random → kết quả lần quay CUỐI · ③ trận nào không chắc (quay nhiều lần ra người thắng khác nhau, anh chưa nói) → HỎI anh, không tự đoán. KHÔNG dò lần quay theo độ dài video (anh luôn RÚT GỌN video trước khi đăng). 23/11 đã soát đủ 41 video (`chk`).
@@ -162,6 +162,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   ⛔ Số liệu kênh RIÊNG TƯ: chỉ ở `out/bao-cao-kenh/` (gitignore) — repo + game là CÔNG KHAI (GitHub Pages), không đưa số kênh vào game / commit. "Ở lại xem" cần Chrome mở + tiện ích vidIQ; thiếu thì bấm "Làm lại báo cáo" trong Lab (chỉ Mac).
 
 ## Máy / công cụ
+- 🧪 (anh 03/12 "test 1 2 trận thôi mắc gì test ác v") Kiểm CÔNG CỤ / code vừa sửa: chạy 1–2 trận là đủ. (Dò seed khi anh giao trận vẫn 10 seed.)
 - Windows không có node: Node mượn của VS Code (`ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" file.js` hoặc `powershell -NoProfile -ExecutionPolicy Bypass -File tools/node.ps1 tools/x/X.js`). Công cụ chung ở `tools/x/*.js`.
   (30/11) Đã cài, TẤT CẢ ở ổ D: ffmpeg `D:/tools/ffmpeg/ffmpeg.exe` (+ffprobe) · Python 3.12 qua uv (`D:/tools/uv/uv.exe`, Python ở `D:/tools/python`, cache `D:/tools/uv-cache` — luôn đặt `UV_PYTHON_INSTALL_DIR` / `UV_CACHE_DIR` về D) ·
   rea-video (bóc video mẫu theo shot, `D:/tools/rea-video/.venv/Scripts/rea-video.exe`; chạy kèm `PYTHONUTF8=1`, `REA_VIDEO_HOME` / `REA_VIDEO_MODELS` trỏ `D:/tools/rea-video-home`) ·

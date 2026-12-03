@@ -111,16 +111,16 @@ def main():
     # bảng đọc: xếp theo cảnh, đánh dấu tiếng lệch (điểm thấp so ứng viên tốt nhất)
     with open(a.out + '.md', 'w', encoding='utf-8') as fo:
         fo.write(f'# CLAP chấm tiếng phim — {len(rows)} mục · kho {len(files)} tiếng\n\n')
-        fo.write('Cờ: 🔴 điểm < 15 hoặc kém ứng viên tốt nhất ≥ 15 điểm · 🟡 kém ≥ 8 điểm · (hạng = vị trí tiếng hiện tại trong kho với cùng câu mô tả)\n\n')
+        fo.write('Cờ (03/12): 🔴 điểm < 0, hoặc hạng > 150 VÀ kém ứng viên tốt nhất ≥ 18 điểm · 🟡 hạng > 60 VÀ kém ≥ 12 · (hạng = vị trí tiếng hiện tại trong kho với cùng câu mô tả) · nghe + chọn: tools/x/clap-nghe.py\n\n')
         cur_file = None
         for r in rows:
             if r['file'] != cur_file:
                 cur_file = r['file']; fo.write(f'\n## {cur_file}\n\n| # | dòng | tiếng | việc trên hình | câu CLAP | điểm | hạng | ứng viên kho (điểm) |\n|---|---|---|---|---|---|---|---|\n')
             gap = (r['best'] or 0) - r['score']
-            flag = '🔴' if (r['score'] < 15 or gap >= 15) else ('🟡' if gap >= 8 else '')
+            flag = '🔴' if (r['score'] < 0 or (r['rank'] > 150 and gap >= 18)) else ('🟡' if (r['rank'] > 60 and gap >= 12) else '')   # (03/12) ngưỡng cũ báo đỏ 190/277 — quá chặt
             cand = ' · '.join(f'{n} ({s})' for n, s, _ in r['top'])
             fo.write(f"| {r['i']} {flag} | {r['line']} | {r['key']} | {r['label'][:70]} | {r['desc']} | {r['score']} | {r['rank']} | {cand} |\n")
-    bad = sum(1 for r in rows if r['score'] < 15 or (r['best'] or 0) - r['score'] >= 15)
+    bad = sum(1 for r in rows if r['score'] < 0 or (r['rank'] > 150 and (r['best'] or 0) - r['score'] >= 18))
     print(f'xong: {a.out}.md · cờ đỏ {bad}/{len(rows)}')
 
 if __name__ == '__main__':

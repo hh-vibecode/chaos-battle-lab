@@ -11,6 +11,9 @@ window.PLAY_ONLY = !/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname
 if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
 (function(){
   const GROUP = window.ASSET_GROUP || {};
+  // ⚡ CHẾ ĐỘ NHẸ (?lean=1, chỉ ở máy — anh 03/12: dò seed nhanh, không ngốn RAM): chỉ tải phần THIẾT YẾU, nhân vật nào vào trận mới tải.
+  //    tools/x/sim.js dùng. Ảnh của nhóm CHƯA tải mà trận đòi → ghi tên nhóm vào window.__leanMiss (sim.js thấy thì chạy lại seed đó với đủ nhóm).
+  const LEAN = !window.PLAY_ONLY && /[?&]lean=1/.test(location.search);
   const DEPS = { arabiccat:['windguy'], ninjacat:['samuraicheems','uiacat','alottadameguy'], poordog:['bananacat','windguy','uiacat'] };          // nhân vật mượn đồ của nhân vật khác (Arabic Cat hoá gà bằng gà của Wind Guy · Ninja Cat mượn tiếng chém ninja_slash của Samurai Cheems, tiếng dịch chuyển DBZ của UIA, tiếng đâm của A Lotta Dame Guy · Poor Dog mượn Banana Cat + vỏ chuối, xe tải Wind Guy, tiếng portal UIA)
   const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
   const active = new Set(['critical']), pending = {}, queue = [];
@@ -22,7 +25,7 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
   Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable:true, enumerable:true,
     get(){ return this._lzUrl !== undefined ? new URL(this._lzUrl, document.baseURI).href : desc.get.call(this); },
     set(v){ const g = GROUP[v];
-      if(g && !active.has(g)){ this._lzUrl = v; P(g).imgs.push(this); return; }
+      if(g && !active.has(g)){ this._lzUrl = v; P(g).imgs.push(this); if(window.__leanMiss) window.__leanMiss.add(g); return; }
       this._lzUrl = undefined; desc.set.call(this, v);
       if(g === 'critical' && !booted) track(waitImg(this)); } });
   function activate(g){
@@ -42,8 +45,9 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
     bgRunning = false;
   }
   window.ASSETS = {
+    // ⚡ chế độ nhẹ: KHÔNG nạp sẵn ~190 tiếng chung (mỗi thẻ tiếng ~3–4 MB RAM trong Edge; giả lập không phát tiếng thật) — tiếng riêng của 2 meme vào trận vẫn nạp đủ
     regAudio(a, url){ const g = GROUP[url] || 'critical';
-      if(active.has(g)){ a.preload = 'auto'; a.src = url; if(g === 'critical' && !booted) track(waitAud(a)); }
+      if(active.has(g) && !(LEAN && g === 'critical')){ a.preload = 'auto'; a.src = url; if(g === 'critical' && !booted) track(waitAud(a)); }
       else { a.preload = 'none'; a.src = url; P(g).auds.push(a); } },
     loadChar(type){ const gs = [type, ...(DEPS[type]||[])]; return Promise.all(gs.map(activate)); },
     thumb(url){ return (window.AVATAR_THUMB && AVATAR_THUMB[url]) || url; },
@@ -106,7 +110,7 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
     if(bar) bar.style.width = '100%'; if(pctEl) pctEl.textContent = '100%';
     clearInterval(tipT);
     if(screen){ screen.classList.add('done'); setTimeout(() => screen.remove(), 600); }
-    setTimeout(background, 800);   // (thường đã mở hết rồi — chỉ còn để phòng sót)
+    if(!LEAN) setTimeout(background, 800);   // (thường đã mở hết rồi — chỉ còn để phòng sót)
   }
   // 🏷️ số bản + giờ cập nhật (index.html → window.GAME_VERSION, do tools/release.py ghi) — hiện ở màn hình tải + menu chính
   const V = window.GAME_VERSION;
@@ -121,7 +125,7 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
       await preP;                                                       // 📦 tải xong TOÀN BỘ file về máy
       const t0 = performance.now();
       while(crit.done < crit.total && performance.now() - t0 < 45000) await new Promise(r => setTimeout(r, 100));
-      await Promise.race([activateAll(), new Promise(r => setTimeout(r, 120000))]);   // mở hết mọi nhóm → vào game là chơi, không còn tải dở
+      if(!LEAN) await Promise.race([activateAll(), new Promise(r => setTimeout(r, 120000))]);   // mở hết mọi nhóm → vào game là chơi, không còn tải dở
       finish();
     };
     s.onerror = () => { if(tipEl) tipEl.textContent = 'Could not load the game. Refresh to try again.'; };

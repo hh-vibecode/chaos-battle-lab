@@ -1,26 +1,35 @@
 ---
 name: test-nhanh
-description: TEST NHANH sức mạnh / cân bằng meme — giả lập hàng chục trận 1vs1 bằng đồng hồ ảo (trận 40s chạy ~2s thật), cố định seed, ra bảng thắng/thua + máu còn lại. Mac + Windows, chỉ cần Node + Edge/Chrome. Dùng khi thêm meme mới, đổi chỉ số, anh hỏi "con này mạnh/yếu không", hoặc cần chọn seed trước khi quay.
+description: TEST NHANH / DÒ SEED 1vs1 — giả lập hàng chục trận bằng đồng hồ ảo (~1s thật / trận), cùng lõi với render-match nên seed nào ra kết quả gì thì quay ra đúng trận đó. Ra bảng thắng/thua + giây + máu còn + LẬT KÈO. Mac + Windows, chỉ cần Node + Edge/Chrome. Dùng khi thêm meme mới, đổi chỉ số, anh hỏi "con này mạnh/yếu không", hoặc dò seed trước khi quay.
 ---
 
-# Test nhanh cân bằng meme (`tools/x/sim.js`)
+# Test nhanh + dò seed (`tools/x/sim.js`, viết lại 03/12/2026)
 
 ## Lệnh
-- Mac: `node tools/x/sim.js <meme> --vs a,b,c --n 3`
-- Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/node.ps1 tools/x/sim.js <meme> --vs a,b,c --n 3`
-- `--vs all` đấu cả roster · `--n` số seed mỗi cặp (seed, seed+1…) · `--seed 11` đổi dải seed · `--max 90` giây ảo tối đa
-- `--extra "<js>"` in thêm số liệu cuối trận, vd `"JSON.stringify([_matchStats[0].dmg,_matchStats[1].dmg])"` (dame 2 bên)
-- `--force "<js>"` chạy ngay sau START (ép trạng thái) · `--slow` vẫn vẽ (mặc định TẮT vẽ để nhanh; logic trận y nguyên)
-- Đo 26/11 (Windows): 36 trận ≈ 2 phút. Cùng seed → cùng trận.
+- Mac: `node tools/x/sim.js <meme> --vs a,b,c --n 10`
+- Windows (bash): `ELECTRON_RUN_AS_NODE=1 "/d/Microsoft VS Code/Code.exe" tools/x/sim.js <meme> --vs a,b --n 10`
+- `--vs all` cả roster · `--n` số seed mỗi cặp · `--seed 11` seed bắt đầu · `--max 90` giây ảo tối đa
+- Dò seed để QUAY: đưa CÙNG tham số sẽ dùng khi quay — `--arena xmas` · `--song electricguitarcat=guitar_yousayrun` · `--inject tools/x/tl-inject.js`
+- `--par 2` chạy 2 trận cùng lúc · `--draw` vẫn vẽ (để soát; mặc định tắt vẽ, logic trận y nguyên)
+- `--extra "<js>"` in thêm số liệu cuối trận, vd `"JSON.stringify([_matchStats[0].dmg,_matchStats[1].dmg])"` · `--force "<js>"` chạy ngay sau START (ép trạng thái — trận không còn tự nhiên)
+- Đo dame: `--immortal` (cả 2 vô hạn máu, 25s) · `--dps` (bù nhìn bất tử). Chuẩn ~1000–1200 dame / 22–25s.
+- Xong là tự tắt trình duyệt ngầm (`--keep` để giữ; tắt tay: `sim.js --stop`).
 
-## Chuẩn cân bằng (anh chốt 26/11)
-- **Doge là thước đo**: meme mới phải ĐÁNH SÁT với Doge (~40–60% thắng trên ≥8 seed). Doge mạnh nhất, các con khác không cần cân với nhau.
-- Chỉ đổi SỐ (dame, máu, hồi chiêu, tầm), giữ cơ chế người thiết kế viết. Số đã đổi so với thiết kế gốc → ghi lại trong docs/notes/memes.md.
+## Vì sao giờ dùng được để chọn seed (trước 03/12 thì KHÔNG)
+- Chạy chung lõi `tools/x/match-core.js` với render-match: đồng hồ ảo, tiếng chạy theo đồng hồ ảo (meme nhạc dò nhịp đúng), cùng khổ khung 360, cùng sân, cùng trí nhớ Morse Cat.
+- Mỗi seed 1 tab mới (bản cũ chạy nối nhiều trận trên 1 trang → dính trạng thái, Meowl ra trận khác).
+- Trang mở ở chế độ nhẹ `index.html?lean=1` (js/boot.js): chỉ nạp phần thiết yếu + 2 meme vào trận, không nạp sẵn ~190 tiếng chung. Trận đòi ảnh của nhóm chưa nạp → tự chạy lại seed đó với đủ ảnh.
+- Edge chạy kèm cờ bớt dịch vụ nền: cả trình duyệt ~500 MB (bản cũ / render-match đầy đủ ~2 GB).
+- Đã so với render-match --sim (03/12): 13/13 trận khớp từng số (Huh Cat, Meowl, Guitar ép bài, Perry), nhanh hơn ~7–13 lần.
 
-## Dọn (anh 26/11: để ý RAM)
-Công cụ tự bật `serve.js` (8765) + trình duyệt ngầm (9455) và để mở cho lần chạy sau. XONG LÀ TẮT:
-`tools/x/cdp.js --stop` + `tools/x/serve.js --stop`.
+## Đọc kết quả
+- Mỗi dòng: `seed · ai thắng · giây (2 số lẻ, như render-match --sim) · máu còn · 🔄 LẬT KÈO <giây>: <con thắng> <máu> / <con thua> <máu>`.
+- Cuối: bảng ĐỀ CỬ — lật kèo lên đầu (con thắng từng kém > 200 máu ở giữa / gần cuối trận, anh 03/12), rồi trận sát (con thắng còn ít máu nhất). Báo anh theo luật CLAUDE.md (seed · thắng · độ dài · máu · điểm nhấn · lật kèo), anh chọn rồi mới quay.
 
-## Giới hạn
-- Tiếng không phát (play() trả về ngay) → meme nhảy theo thời gian bài nhạc (Violin Bee, Azel, 4 con nhạc…) có thể lệch so với trận thật; muốn chuẩn cho mấy con đó thì dùng render-match (Mac).
-- Chỉ 1vs1. Cần chụp hình thì dùng skill `chay-thu`.
+## Chuẩn cân bằng
+- Huh Cat (`huhcat`) là thước đo thắng-thua (thay Doge, anh 29/11). Đo dame: đấu Popcat `--immortal --n 6`.
+- Chỉ đổi SỐ (dame, máu, hồi chiêu, tầm), giữ cơ chế người thiết kế viết. Số đã đổi → ghi docs/notes/memes.md.
+
+## RAM
+- Ngân sách 5 GB (anh 03/12): ram-guard dừng khi RAM trống tụt quá (lúc bắt đầu − 5 GB), sàn cứng 800 MB; bộ nhớ ảo trống < 3 GB cũng dừng.
+- Chỉ 1vs1. 2vs2 / Last One Standing vẫn dò bằng render-match / render-duo. Cần chụp hình thì dùng skill `chay-thu`.
