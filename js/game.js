@@ -3286,12 +3286,11 @@ const ctx = canvas.getContext('2d');
 // ⭐ SUPERSAMPLING: buffer arena ×SS cho nét (record 1080p không còn mờ), nhưng gameplay vẫn dùng toạ độ LOGIC W×H.
 let _ARENA_SS = 1.5;
 let W, H; // toạ độ LOGIC — đổi được lúc runtime qua _setArenaSize()
-const _SS_HI=!window.PLAY_ONLY;   // 🔍 (anh 03/12: "t không quay màn nữa nên không lo lag, tăng hết chất lượng lên") bản chạy trên máy anh vẽ nét hơn; bản online cho người chơi giữ nhẹ
-const ARENA_NORMAL = {w:528, h:506, ss:_SS_HI?2.5:1.5};   // 480×460 +10% (giữ nguyên tỉ lệ 1.0435)
+const ARENA_NORMAL = {w:528, h:506, ss:1.5};   // 🔍 ss CHƠI TRỰC TIẾP (anh 03/12: giữ 1.5 cho nhẹ) — máy quay (render-match / duo / fan) tự đặt ss đúng điểm ảnh video (3K = 2.89)   // 480×460 +10% (giữ nguyên tỉ lệ 1.0435)
 // 🥊 CHAOS BATTLE: sàn landscape rộng, cao hơn bản 16:9 gốc thêm 15% (395→454, GIỮ NGUYÊN chiều ngang 700) để đủ chỗ nhiều nhân vật cùng lúc
 // 🏆 LAST ONE STANDING dùng ĐÚNG khung của 2vs2 (xem ARENA_DUO): cùng tỉ lệ 1.0435, cùng cỡ, cùng cách bố trí
 // (bỏ hàng tên trên sàn + bỏ CTA dưới sàn, thông tin nhân vật dời hết ra 2 panel bên).
-const ARENA_FFA3 = {w:815, h:781, ss:_SS_HI?2.2:1.5}; // 🏆 LOS dùng ĐÚNG cỡ sàn của 2vs2 (xem ARENA_DUO) — 741×710 +10%
+const ARENA_FFA3 = {w:815, h:781, ss:1.5}; // 🏆 LOS dùng ĐÚNG cỡ sàn của 2vs2 (xem ARENA_DUO) — 741×710 +10%
 let bossCtx = null; // 👹 BOSS RAID: 16 meme (team 0) cùng phe đánh 1 EVIL GARY khổng lồ (team 1) đứng giữa sân 16:9 — máu/cơ chế mỗi meme y như đấu thật
 const BOSS_HP = 10000, BOSS_DMG_MUL = 1.5, BOSS_SIZE_MUL = 3;
 const ARENA_BOSS = {w:1280, h:720, ss:1.0};   // sàn 16:9 to (quay video offline thì vẽ ss 1.5 = 1920×1080)
@@ -3309,11 +3308,11 @@ let ffa3Ctx = null; // truthy khi đang ở trận 3-Way Battle — tự xử l�
 // ⚠️ Đánh đổi: số pixel phải vẽ mỗi frame tăng ~56% so với hồi sàn còn nhỏ. Fill-rate canvas mới là nút thắt của game này
 // (không phải JS), nên NẾU thấy tụt fps ở 2vs2 thì hạ riêng con số ss này xuống (1.26 = đưa chi phí vẽ về đúng mức cũ,
 // đổi lại độ nét còn ~1.09 lần cỡ hiển thị). Không cần đụng gì khác: ss chỉ là độ phân giải render, cỡ sàn/nhân vật giữ nguyên.
-const ARENA_DUO = {w:815, h:781, ss:_SS_HI?2.2:1.5};   // 741×710 +10%
+const ARENA_DUO = {w:815, h:781, ss:1.5};   // 741×710 +10%
 // ⭐ COMMENTER BATTLE: cùng cỡ sàn 4-way nhưng VẼ ở độ phân giải nội bộ thấp hơn (1.5 → 1.25): 4 con + quân triệu hồi
 //    cùng tung hiệu ứng nên nặng, mà nghẽn chính là số điểm ảnh phải tô mỗi khung → bớt ~31% điểm ảnh. Không đổi cỡ sàn
 //    (đổi cỡ sàn là đổi luôn tốc chạy/tầm skill tương đối), canvas vẫn lớn hơn khung hiển thị nên gần như không mờ.
-const ARENA_FAN = {w:945, h:675, ss:_SS_HI?2.2:1.2};   // 🖥️ (anh 03/12: cân sàn + meme cho màn 16:9) 815×781 gần vuông → 945×675 (1.4:1, CÙNG diện tích nên mật độ / tốc chạy như cũ). render-fan tự nâng ss đúng bằng điểm ảnh video
+const ARENA_FAN = {w:945, h:675, ss:1.2};   // 🖥️ (anh 03/12: cân sàn + meme cho màn 16:9) 815×781 gần vuông → 945×675 (1.4:1, CÙNG diện tích nên mật độ / tốc chạy như cũ). render-fan tự nâng ss đúng bằng điểm ảnh video
 let duoCtx = null; // truthy khi đang ở trận 2vs2 — team 0 = 2 người, team 1 = 2 người, thắng/thua tự xử lý riêng
 // xanh dương/đỏ (y hệt màu cũ, không đổi 1vs1) + 6 màu nữa để sẵn (hiện chỉ dùng 4, dư ra phòng khi mở lại N linh hoạt tới 8)
 // ⚠️ màu team 0 phải là xanh SÁNG (không phải xanh dương đậm #3f5eea như trước) — sàn đấu giờ chính là xanh dương

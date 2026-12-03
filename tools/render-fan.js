@@ -160,7 +160,8 @@ const fmt = r => `${(r.foes || []).join(' x ')} · ${r.res.join(' | ')} · ${r.w
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const PORT = srv.address().port;
   const br = await chromium.launch({ args: GPU });
   const T0 = Date.now(), base = Date.now();
-  const simulate = async (sd, bs) => { const pg = await openFan(br, PORT, sd, SIMW || VW, bs);
+  const simulate = async (sd, bs) => { const pg = await openFan(br, PORT, sd, SIMW || 960, bs);
+    if (!args.includes('--slow')) await pg.evaluate(() => { for (const k of ['drawImage', 'fill', 'stroke', 'fillRect', 'strokeRect', 'fillText', 'strokeText', 'putImageData']) ctx[k] = () => {}; });   // ⚡ (anh 03/12: "vẽ mà chạy seed thì tới bh mới xong") DÒ SEED = SIM KHÔNG VẼ, logic trận giữ nguyên; chỉ lúc quay thật mới vẽ 4K. --slow = vẽ đủ như cũ
     if (PROBE) await pg.evaluate(fs.readFileSync(path.resolve(PROBE), 'utf8'));
     for (;;) { const r = await pg.evaluate(STEP, { n: 240, FPS, HOLD: 0.5 }); if (r === true) break; if (r === 'wait') { await pg.waitForTimeout(15); continue; } if ((await pg.evaluate(() => __vt)) >= MAXSEC) break; }
     const r = await pg.evaluate(RESULT); if (PROBE) console.log('🔎 probe:', JSON.stringify(await pg.evaluate(() => window.__probeOut || null))); await pg.close(); return r; };
