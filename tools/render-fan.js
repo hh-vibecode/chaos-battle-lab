@@ -59,6 +59,7 @@ async function openFan(br, PORT, seed, cw, bseed) {
   await pg.waitForTimeout(800);
   await pg.waitForLoadState('networkidle').catch(() => {});
   await pg.evaluate(() => document.fonts.ready);
+  await pg.evaluate(cw => { ARENA_FAN.ss = Math.max(1.2, (1080 * 0.92 - 24) * cw / 1920 / ARENA_FAN.h); for (const n of ['rv_arm', 'id_sword']) _fanImg(n); }, cw);   // 🔍 (anh 03/12) sân + meme + VFX vẽ ĐÚNG điểm ảnh video (trước ss 1.2 phóng lên 4K nên mờ)
   // 🖼️ tải sẵn ảnh MỌI meme có thể bị bốc (ảnh về muộn giữa chừng làm lúc thử ≠ lúc quay)
   await pg.evaluate(async FAN => { if (!FAN_SKILLS[FAN]) throw new Error('không có commenter ' + FAN);
     const urls = new Set(); for (const c of roster) { if (!c) continue; for (const k of ['avatarUrl', 'rageAvatarUrl']) if (c[k]) urls.add(c[k]); if (c.avatarUrl && window.ASSETS) urls.add(ASSETS.thumb(c.avatarUrl)); }

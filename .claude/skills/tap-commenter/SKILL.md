@@ -45,6 +45,8 @@ Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh t
 ⛔ LUẬT (anh 25/11, mọi tập sau): TÁCH 2 PHẦN — (1) phần BUFF (máy loto + 3 bánh) làm 1 LẦN, chốt kết quả cố định (--seed) ·
 (2) áp đúng buff đó vào 5 TRẬN thử (--bsim 5), lấy trận căng nhất, quay 1 lần. Không quay đi quay lại cả cụm.
 
+✅ (anh 03/12) CHỌN TRẬN: chạy 10 seed (`--sim 10`), lấy trận CĂNG NHẤT rồi quay luôn. Thắng / thua dễ không sao ("yếu thì thua thôi, chế độ này không quan trọng") → không buff, không lọc thêm, không hỏi anh.
+
 ## 1b. LUỒNG CHẠY THẬT (Mac, làm trọn 25/11 cho #1 tanphamnhat969 — làm theo đúng thứ tự)
 ```bash
 cd ~/Projects/chaos-battle-lab && git fetch && git pull --ff-only
@@ -67,6 +69,8 @@ nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/De
 - (cũ) 🖥️ Xem / sửa bằng STUDIO: `node tools/x/studio.js` → http://localhost:8790, tab 💬 Commenter: chọn spec (out/fan/*.edit.json), dòng thời gian
   Video / Sticker / Chữ / Tiếng / Tiếng game, bấm khối = phát đúng đoạn, kéo = dời mốc, kéo mép = đổi độ dài, ô bên phải đổi meme / chữ / tiếng → 💾 Lưu → ▶ Dựng lại.
   Xem trước ghép trên trình duyệt (gần đúng; crop ảnh chưa hiện trong xem trước). Lúc quay / dựng, tab hiện tiến độ + khung đang quay + bảng trận thử.
+- 📸 (anh 03/12: "đảm bảo skill chuẩn với mô tả của bọn nó, VFX không được cẩu thả") TRƯỚC khi quay: đọc lại ẢNH COMMENT, so TỪNG CÂU với code (số chỉ được nhân cho cân, cơ chế + nhịp giữ đúng), không dùng emoji làm đồ vật / đòn đánh;
+  soát VFX từng khung: `node tools/x/fan-shot.js <thư mục> --fan <key> --foes a,b,c --w 3840 --clip --until "<js>" --at "2:3:8"`. Sân commenter giờ 945×675 cho màn 16:9 (`ARENA_FAN`), render-fan tự vẽ đúng điểm ảnh 4K.
 - Máy anh là ưu tiên số 1: mọi lệnh nặng `nice -n 10`, ffmpeg trong 2 công cụ đã khoá 2 luồng (25/11 dựng 640% CPU làm máy đơ). Mỗi lúc 1 việc nặng.
 - Mở đầu: dải comment + nhãn trượt vào từ phải (vượt quá rồi dừng, chữ hiện dần), tiếng `vine-boom` (0.05s) + `annnouce` (1.0s) CHẠY HẾT,
   tràn sang phần máy bốc (anh 25/11: không cắt tiếng announce).

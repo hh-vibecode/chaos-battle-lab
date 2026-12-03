@@ -82,7 +82,7 @@
     m.w=w; m.h=h; m.ver=ver; m.up=false; return m; }
   // trả {canvas, dx,dy,dw,dh} theo khung nhân vật (x,y = điểm giữa CHÂN, w,h = cỡ vẽ ảnh) — dark: vẽ source-over, sáng: vẽ 'lighter'
   function aura(img,o){ if(!init()) return null; const P=Object.assign({},PRE[o.preset||'ssj']||PRE.ssj,o);
-    const sx=o.sx||0, sy=o.sy||0, sw=o.sw||img.width, sh=o.sh||img.height, res=o.res||400, M=o.dyn!=null?maskDyn(o.dyn,o.ver,img,sx,sy,sw,sh,res):maskOf(img,sx,sy,sw,sh,res);
+    const sx=o.sx||0, sy=o.sy||0, sw=o.sw||img.width, sh=o.sh||img.height, res=o.res||(window.PLAY_ONLY?400:800), M=o.dyn!=null?maskDyn(o.dyn,o.ver,img,sx,sy,sw,sh,res):maskOf(img,sx,sy,sw,sh,res);
     const pr=prog('aura',AURA_FS); gl.useProgram(pr.p);
     gl.activeTexture(gl.TEXTURE0); if(!M.tex){ M.tex=gl.createTexture(); M.up=false; } bindMask(M);
     gl.uniform1i(pr.loc('mask'),0);

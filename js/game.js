@@ -2624,6 +2624,7 @@ const AUDIO_SAMPLES = {};
     naruto_intro: 'assets/audio/naruto_intro.mp3',
     beluga_typing: 'assets/audio/beluga_typing.mp3',
     beluga_text: 'assets/audio/beluga_text.mp3',
+    rv_oof: 'assets/audio/rv_oof.mp3',         // 💀 "oof" Roblox (myinstants "og roblox death sound", 0.55s) — bản sao RoxzagVax bị hạ / Last Breath
     bl_fahhh: 'assets/audio/bl_fahhh.mp3',     // 😱 myinstants "actually good fahhhh sfx" (cắt 2.15s) — Beluga bị ánh bom vĩ thú phủ mặt
     gf_charge: 'assets/audio/gf_charge.mp3',   // 💣 tích tụ bom vĩ thú 3s (anh 01/12 tối "không có sound tích tụ à" → phát lúc BẮT ĐẦU tụ; chấm CLAP): myinstants "Astro Doggernaut laser charging" 7.05–10.05s (tiếng dồn cao dần) + bản tích tụ cũ (magic-quake + beam-charge) chồng từ 1s
     gf_fire: 'assets/audio/gf_fire.mp3',       // 💣 phóng bom (効果音ラボ beamgun2)
@@ -3017,7 +3018,7 @@ const SND_NORMALIZE=true;
 const SND_TARGET_LUFS=-14;
 const SND_SFX_DUCK=0.75;
 const SG_BASE_JACKPOT=0.01, SG_LOW_BONUS=0.05, SG_HIGH_BONUS=0.02;   // 🤓 Smart Guy: tỉ lệ gốc ra đúng 200 IQ · +5% mỗi lần IQ thấp (<80) · +2% mỗi lần IQ cao (>150)
-const SND_LUFS={gf_bigshot:[-7.3,1.7], bl_fahhh:[-14.5,0.1], gf_charge:[-7.2,0.1], gf_fire:[-11.5,-1.4], gf_boom:[-8.3,-0.2], bl_ahh1:[-13.2,-1.4], bl_ahh2:[-2.8,4.2], bx_pu_smash:[-23.4,-12.0], bx_pu_boom:[-23.2,-10.5], bx_pu_charge:[-21.0,-8.5],   /* 🥊 ffmpeg ebur128 30/11 · bx_boom CỐ Ý không khai: phát nguyên độ to (-8.6 LUFS ≈ ngang nhạc You Say Run) — khai vào là bị kéo về -14 rồi còn 75% khi có nhạc, chìm như ep3_explode cũ */ owl_newsoul:[-16.3,-5.1], owl_hoot:[-6.1,-1.2], owl_flap:[-22.2,-3.6], kf_clip:[-14.8,-4.0], bb_kon:[-27.4,-12.5], bb_keng:[-12.2,0.7], lb_swish:[-23.6,-0.0], gk_meow:[-15.0,-1.1], gk_meow_big:[-15.2,-0.1], gk_meow_long:[-17.2,-0.4], gk_theme:[-19.8,-8.3], gk_bell:[-8.0,-0.6], btc_meow:[-13.2,-3.0], btc_bite:[-19.2,-3.4], btc_crit:[-17.2,-0.0], btc_savage:[-10.5,0.0], btc_god_bgm:[-13.9,0.0], lb_huss:[-12.5,-4.3], lb_dribble:[-18.1,-0.3], fin_meteor:[-11.3,-0.4], fin_brake_boom:[-15.0,-0.7], dp_rinnegan:[-9.8,0.1], cx_error:[-14.1,-1.2], cx_crit:[-17.9,-3.5], cx_shutdown:[-17.3,-5.8], ed_hit1:[-16.5,-2.1], ed_hit2:[-17.4,-1.2], ed_hit3:[-16.5,-1.1], ed_hit4:[-15.6,-1.7], ed_hit5:[-16.4,-1.1], ed_hit6:[-15.5,-2.5], ed_hit7:[-14,-1.2], ed_hit8:[-15.8,-2], ed_hit9:[-14.1,-1.5], ed_hit10:[-11.2,-1.1], se_sword_clash:[-19.1,-9.5], se_katana_a:[-18.3,-6.6], se_katana_b:[-21.2,-9.3], se_big_slash:[-20.8,-8.3], se_kick:[-17.2,-6.9], se_swing_kick:[-15.8,-3.6], se_punch_heavy:[-18.9,-7.7], se_punch_high:[-16.4,-7.0], se_machdash:[-21.3,-6.9], se_step_in:[-22.0,-7.0], se_pushback:[-20.3,-9.2], se_rock_break:[-19.8,-5.9], se_wall_break:[-20.8,-7.0], se_collapse_b:[-33.8,-5.7], se_slowmo_end:[-26.6,-6.3], se_tremor:[-23.4,-7.4], se_aura:[-22.4,-10.2], se_gogogo:[-16.6,-7.2], se_bomb:[-22.7,-8.4], lb_song:[-12.6,-1.3], lb_sing:[-13.8,-5.1], lb_ult:[-13.8,-2.2], mc_gd_lock:[-19.1,-2.9], mc_gd_fly:[-24.6,-4.8], rf_world_revolving:[-13.5,0.2], vb_warmup:[-11.6,-3.0], vb_bumblebee:[-24.5,-7.5], vb_buzz:[-17.0,-6.0], vb_swarm:[-19.0,-6.4], vb_rush:[-17.3,-0.6], vb_sting:[-17.0,-3.0], xm_santa:[-18.4,0.1], xm_bells:[-22.5,-3.7],   /* 🐝 đo RMS trong trình duyệt (máy Windows không có tim-sound) — ước lượng gần đúng LUFS */ l2p_explode:[-8.0,1.6], l2p_tentacle:[-21.5,-1.0], l2p_chains:[-35.1,-17.7], l2p_chime:[-24.6,-17.8], l2p_whoosh:[-11.1,-1.2], l2p_sub:[-16.0,-1.5], l2p_shimmer:[-11.0,-1.3], l2p_riser:[-14.2,-1.8], l2p_rumble:[-18.3,-1.5], l2p_crack:[-18.0,-1.6], l2p_shatter:[-11.6,0.3], ep4_step1:[-27.2,-7.7], ep4_step2:[-28.6,-7.9], ep4_step3:[-26.0,-9.1], ep4_creak:[-26.2,-13.2], piano_megalovania:[-7.5,2.5], ep3_end_boom:[-15.8,-1.0], bc_suck:[-8.7,-0.2], bc_interstellar:[-13.1,-1.3], bc_bang:[-8.5,-0.1], ep3_kamui:[-13.7,-3.9], ep3_pain4:[-13.5,-2.7], fr_titan_roar:[-12.9,-1.9], ep3_shine:[-15.4,-2.5], ep3_glass:[-8.0,-1.3], ep3_charge:[-13.4,-0.8], ep3_quake:[-14.5,-1.8], ep3_titan:[-13.3,-2.3], ep3_explode:[-11.1,-1.9], ep3_chain:[-10.9,-2.7], pd_truck_crash:[-8.4,-0.7], azel_beat:[-11.0,-3.5], ep3_blip:[-32,-25.6], ep3_lava:[-27.5,-7.6], ep3_rock:[-22.2,-5.6], ep3_whoosh:[-15.0,-3.8], ep3_dark:[-17.7,-4.2], ep3_ratchet:[-19.3,-8.9], ep3_klunk:[-18.1,-2.6], ep3_arm:[-14.7,-1.3], ep3_hydraulic:[-20.8,-7.5], ep3_breath:[-18.0,-0.5], ep3_force:[-15.3,-3.4], ep3_choke:[-18.1,-2.3], ep3_boom:[-16.5,-1.0], id_split:[-19.6,-5.3], sa_spot_on:[-15.9,-1.7], sa_menacing:[-13.1,-2.7], sa_pathetic:[-12.3,-0.7], duo_win:[-17.0,-8.1], nj_sharingan:[-12.8,-2.9], pd_whimper:[-14.7,-5.0], pd_th_pan:[-14.4,-1.5], pd_th_slap:[-7.8,-1.1], az_salt:[-14.7,-4.1], duo_wrong:[-24.7,-11.5], duo_mibombo:[-9.7,-4.2], duo_eye_laser:[-15.0,-5.3], duo_big_laser:[-13.3,-4.7], duo_ice_break:[-22.7,-10.5], dl_shark_bite:[-17.7,-1.0], dl_drip:[-13.7,-1.5], dl_pour:[-21.5,-5.1], duo_correct:[-21.5,-7.9], pd_pot:[-9.0,-0.8], pd_piano:[-16.2,-4.8], pd_slip:[-17.2,-10.9], pd_fall:[-24.4,-14.0], pain_theme:[-13.3,-1.5], ninja_kunai:[-17.2,-2.8], bx_whitebeard:[-18.1,-8.6], flower_jarona:[-15.2,-5.2], cine_haki:[-15.4,-5.2], cine_conq_haki:[-16.3,-6.5], cv_win:[-20.1,-3.8], cine_heavy_slow:[-7.2,0.3], cine_haki_hit:[-15.0,-1.0], cine_flesh:[-10.5,-0.3], cine_deep_impact:[-15.8,-4.0], cine_strongpunch:[-6.8,-1.4], zoro_blade:[-12.6,-2.8], cine_impact_jr1:[-15.2,-1.8], demon_roar1:[-13.0,-2.1], demon_roar2:[-12.8,-2.2], demon_roar3:[-12.8,-2.6], cine_drop:[-26.6,-17.5], cine_impact:[-22.9,-11.3], dn_theme:[-6.8,1.6], mw_gojo:[-20.8,-12.2], mw_gojo_travel:[-19.0,-11.0], mw_ryoiki_tenkai:[-22.3,-1.0], mw_muryokusho:[-20.2,-1.0], mw_murasaki:[-21.8,-1.0],   /* 🗣️ giọng VOICEVOX: đo BS.1770 bằng Node (Windows) */ ar_mini_die:[-17.2,-5.5], ar_clone:[-16.2,-3.7], ar_stone_on:[-14.2,-3.6], ar_stone_break:[-10.4,-0.8], eg_necro:[-12.4,-2.7], hm_stalker:[-15.0,-0.5], dp_happy:[-9.3,-0.4], ps_shinra:[-20.2,-8.2], dp_rain:[-17.1,-0.5], thunder_big:[-12.9,1.0], sa_phase1:[-18.8,-6.4], hm_crawl:[-23.0,-0.4], hm_claw1:[-14.4,0.2], hm_scared:[-2.7,3.5], hm_claw2:[-14.2,0.4], hm_musicbox:[-21.1,-5.9], eg_bgm:[-15.5,-2.2], br_tick:[-17.9,-5.7], br_boom:[-12.9,1.2], hl_choir:[-14.9,-4.2], hl_laser:[-10.8,-2.0], drv_train:[-14.1,-0.9], drv_bus:[-22.0,-12.0], ld_shout:[-16.4,-12.2], ld_stab:[-18.3,-12.2], ld_spray:[-21.9,-15.2], ar_music:[-14.5,0.6], ld_heal1:[-20.4,-10.3], ld_heal2:[-21.8,-11.8], ld_start:[-11.7,-0.1], ld_saw:[-11.1,-6.7], sm_schwing:[-8.5,4.1], sm_fin:[-10.1,-0.6], sm_nani:[-10.0,-2.8], sm_drip:[-30.1,-5.9], sm_slash:[-4.8,2.8], sm_parry:[-11.0,-2.0], sm_form:[-16.2,-5.5], sm_omae:[-12.2,-2.3], sc_motor:[-9.3,2.7], sc_gas:[-8.2,2.3], sc_drift:[-13.9,-4.4], dc_chain:[-14.9,-5.5], dc_rock:[-20.3,-7.0], dc_bell:[-19.5,-1.9], dc_rage:[-13.9,-5.8], clap_tele:[-9.0,-2.3], clap_cat:[-21.2,-3.7], gp_break:[-14.3,0.0], gp_souls:[-21.0,-9.1], gp_meow:[-11.1,-0.1], gp_evil_laugh:[-15.4,-0.9], cdg_grow:[-6.0,-0.2], mlem_freeze:[-14.7,0.5], guitar_bluebird:[-11.3,0.4], guitar_yousayrun:[-7.9,1.7], cn_ready:[-12.8,-1.5], cn_pan_hit:[-10.2,0.5], cn_cook:[-19.9,-2.5], ac_ufo_illuminati:[-14.8,-2.2], apple_bop:[-15.0,2.4], are_you_ready:[-27.1,-7.9], bat_grapple:[-25.7,-10.2], beluga_text:[-13.0,2.1], beluga_typing:[-28.4,1.0], bibilabu_sound:[-11.5,2.2], bk_clang:[-22.6,-13.1], blackhole:[-14.5,1.1], bongo_prep1:[-18.4,1.6], bongo_prep2:[-19.6,2.1], bongo_prep3:[-20.7,2.1], bongo_prep4:[-21.1,-1.8], bonk:[-15.9,-0.9], bow_shoot:[-21.8,-0.4], burn_loop:[-24.2,-8.6], calmdog_howl:[-11.7,2.4], capy_fuse:[-12.5,4.1], car_horn:[-13.8,-3.4], catvader_breathe:[-7.2,2.6], cheems_bongo:[-13.4,-1.5], chidorii:[-3.9,4.1], chillguy_kick:[-13.6,-2.4], chillguy_uppercut:[-23.0,-12.1], choose_your_champion:[-27.9,-8.3], commander_anthem:[-5.1,6.1], commander_solider_1:[-7.9,1.1], commander_solider_2:[-10.3,0.6], commander_solider_3:[-9.2,1.7], cm_why:[-16.5,-1.5], cm_ring:[-8.1,-2.1], cm_heart:[-23.6,-2.7], cm_siren:[-27.8,-18.5], cm_jet:[-18.0,-3.2], cm_minigun:[-6.0,0.0], cm_mortar:[-11.9,0.0], cm_boom:[-18.5,-3.5], cm_grenade:[-9.7,0.0],cough_meme:[-13.5,2.7], countdown_321:[-33.6,-15.6], creeper_explosion:[-13.7,3.4], cry_banana_cat:[-17.1,-5.1], cry_meow:[-13.4,-1.6], damdamdidi:[-10.4,2.6], dawae_run:[-12.1,1.7], dawae_run2:[-17.7,1.3], dawae_voice:[-7.2,1.9], death_break:[-19.2,-0.3], eating_minecraft:[-21.2,-3.9], fan_roulette:[-14.0,-1.2], fan_slot:[-8.6,2.8], fd_crackle:[-34.6,-1.5], fd_roar:[-16.4,-2.4], fight:[-12.8,2.4], fk_anthem:[-11.3,0.9], flower_transcend:[-12.4,0.9], flyingcat_laser:[-15.8,-6.1], flyingcat_theme:[-16.2,-3.0], fr_bite:[-9.2,1.6], fr_chew:[-29.5,-1.6], fr_dash:[-18.3,-5.8], fr_song:[-10.9,3.2], fr_thunder:[-12.3,3.3], gary_titan_roar:[-13.4,-1.9], gas_leak:[-10.4,-0.9], germancat_speech:[-10.3,-1.0], gigachad_roar:[-13.4,-1.9], guitar_aot:[-10.0,3.1], guitar_deltarune:[-15.8,-0.6], guitar_jojo:[-17.9,-5.0], guitar_s1:[-9.2,3.1], guitar_unravel:[-10.7,3.1], gunshot:[-14.5,-2.5], heal_one:[-21.0,-11.8], hecker_calc:[-32.5,-19.0], hecker_hit:[-13.6,-0.8], hit_heavy:[-15.6,-1.5], hit_light:[-17.5,2.5], hit_mid:[-15.9,0.3], holy_thunder:[-7.9,3.6], huh_sample:[-4.6,2.8], infdoge_bonk:[-12.7,3.0], kermit_pull:[-13.8,-2.5], kermit_wave_scream:[-11.8,-4.2], king_knight_hit:[-22.2,-4.4], king_knight_summon:[-17.1,-3.0], king_laser:[-9.7,0.5], ko:[-5.1,3.3], larry_eye:[-11.2,2.5], larry_hit:[-14.6,-2.1], larry_horn:[-13.2,3.8], larry_whisper:[-35.6,-19.9], larry_whisper2:[-22.3,-5.9], lightsaber_clash_06:[-17.3,-6.1], lightsaber_on:[-14.7,-3.0], lightsaber_whoosh_01:[-15.6,-5.6], loading_arrow_fly:[-18.0,-1.5], loading_sound:[-26.9,-17.9], marmot_scream:[-10.9,0.8], marmot_ssj:[-13.7,-0.7], marmot_scream_ssj:[-15.2,-2.1], maxwell_dance:[-18.2,-1.9], mc_sfx_craft:[-21.8,0.1], mc_sfx_laser:[-18.8,-7.4], mc_sfx_machinegun:[-15.2,-1.4], mc_sfx_missile:[-13.8,-0.0], mc_sfx_railgun:[-14.5,-2.5], mewing_song:[-12.7,-0.4], mewing_statue_break:[-20.2,-1.6], mf_laser:[-17.1,-11.1], mlem_lick:[-16.2,-1.7], mosquito_violin:[-18.0,-4.6], music_hit:[-10.2,0.0], naruto_intro:[-11.1,2.3], nein:[-9.2,-0.1], ninja_slash:[-13.6,-2.1], ninja_sub:[-12.5,-1.5], nyan_theme:[-12.4,0.6], oiia_remix:[-14.4,-1.0], pakistan_disappointed:[-16.3,-1.4], pewpew:[-14.1,1.3], piano_giorno:[-13.4,2.1], piano_rush:[-14.8,-1.7], piano_stilldre:[-17.6,0.3], piano_takeonme:[-10.1,3.5], piano_thousandmiles:[-15.8,-0.5], popcat:[-27.0,-9.9], punch2:[-11.1,-0.5], resensuken_sound:[-11.4,0.7], ricardo_music:[-21.7,-11.9], rickroll_song:[-16.8,-1.0], rt_podium_win:[-32.1,-22.2], sad_cat_cry:[-13.6,-2.8], sax_breath:[-25.3,-7.3], sax_song:[-19.6,-8.2], sc_laugh:[-8.3,3.6], sc_tasty:[-15.7,-1.5], sc_terror:[-8.5,2.5], sc_wing:[-21.7,-3.2], scareddog_ghost:[-15.7,-4.5], soul_steal:[-24.2,-10.0], scream_attack:[-17.0,-6.2], sd_howl:[-23.0,-11.3], smartguy_roll:[-8.6,1.4], snooze:[-19.0,-1.2], spell_1:[-11.4,-0.4], spell_2:[-13.8,-2.5], spidercat_hit:[-9.7,0.5], stalin_domain:[-13.2,-1.0], stalin_hammer_hit:[-10.2,-0.8], stalin_hammer_return:[-20.3,-7.1], stalin_sickle_hit:[-22.2,-4.4], sus_meeting:[-16.9,-5.1], sus_typing:[-28.1,-1.4], tf_chew:[-14.2,1.4], tf_gulp:[-16.8,2.6], tf_nightmare:[-14.7,-2.2], titan_roar:[-13.4,-1.9], tribe_1:[-18.4,1.6], tribe_2:[-20.6,1.6], tribe_3:[-23.9,-4.4], uia_remix_hiphop:[-4.7,5.5], uia_tele_dbz:[-8.5,0.6], uia_teleport:[-9.4,0.7], uiacat_spin:[-14.9,0.8], ultimate_charge_2:[-6.2,2.6], vamp_bat_fly:[-26.9,-7.5], lc_chomp:[-11.0,0.0], bx_bell:[-10.7,-2.5], ag_getoverhere:[-16.6,-1.3], cc_gulp:[-12.6,-1.0], cc_nom:[-31.3,-4.4], cc_bite:[-19.2,-4.0], sn_dream:[-18.1,-9.1], sn_heaven:[-7.1,-0.3], sn_laugh:[-9.8,-0.5], sn_fire:[-12.7,-1.7], sn_sizzle:[-18.6,-2.0], sn_splash:[-16.0,-5.1], sn_pop:[-16,-0.6], ny_boing:[-15.8,-4.4], bx_nostalgia:[-14.5,-0.8], lc_link:[-14.0,-5.0], vamp_bite1:[-16.6,-2.2], vamp_bite2:[-8.5,0.7], vine_boom:[-8.9,2.5], violin_1:[-11.1,-1.4], violin_2:[-5.8,3.2], violin_3:[-7.7,3.4], violin_4:[-10.1,2.7], violin_5:[-10.2,-0.3], violin_sad:[-15.0,0.3], wg_axe_whoosh:[-16.0,2.5], wg_blade_impact:[-22.2,-4.4], wg_blade_throw:[-17.6,-2.5], wg_chicken:[-14.9,2.6], wg_chicken_spawn:[-32.1,-22.2], wg_cow_moo:[-7.4,2.4], wg_dragon_impact:[-11.1,1.1], wg_dragon_roar:[-4.5,3.1], wg_jockey_hit:[-17.5,2.5], wg_think:[-17.0,-4.9], wg_tornado:[-13.2,1.5], wg_truck_horn:[-11.3,1.5], who_would_win:[-12.2,2.5], yuki_bounce:[-18.5,0.1], yuki_hit:[-16.0,-1.5], yw_attack:[-28.0,-10.0],   /* 🎬 Kenney + 効果音ラボ: đo BS.1770 bằng sonniss-index.js --mp3 (10/11) */ kn_punch_heavy:[-20.9,-1.0], kn_boom_low:[-18.4,-1.0], kn_explode_crunch:[-15.0,-1.0], kn_forcefield:[-11.4,-1.0], kn_laser_big:[-17.5,-1.0], se_super_hit:[-11.1,-1.0], se_impact_stop:[-10.7,-1.0], se_whoosh_fast:[-18.0,-1.0], se_slash:[-12.4,-1.0], se_charge:[-14.9,-1.0], se_big_explode:[-13.5,-1.0], se_shockwave:[-18.8,-1.0], se_quake:[-11.9,-1.0], se_collapse:[-16.2,-1.0], se_glass:[-14.9,-1.0], se_teleport:[-20.8,-1.0], se_beam:[-12.1,-1.0], sx_megalovania:[-9.6,-2.0], sx_blaster:[-14.5,-3.5], sx_dust:[-10.5,-0.4]};   // key: [LUFS gốc, đỉnh dBFS]
+const SND_LUFS={rv_oof:[-6.7,-0.5], gf_bigshot:[-7.3,1.7], bl_fahhh:[-14.5,0.1], gf_charge:[-7.2,0.1], gf_fire:[-11.5,-1.4], gf_boom:[-8.3,-0.2], bl_ahh1:[-13.2,-1.4], bl_ahh2:[-2.8,4.2], bx_pu_smash:[-23.4,-12.0], bx_pu_boom:[-23.2,-10.5], bx_pu_charge:[-21.0,-8.5],   /* 🥊 ffmpeg ebur128 30/11 · bx_boom CỐ Ý không khai: phát nguyên độ to (-8.6 LUFS ≈ ngang nhạc You Say Run) — khai vào là bị kéo về -14 rồi còn 75% khi có nhạc, chìm như ep3_explode cũ */ owl_newsoul:[-16.3,-5.1], owl_hoot:[-6.1,-1.2], owl_flap:[-22.2,-3.6], kf_clip:[-14.8,-4.0], bb_kon:[-27.4,-12.5], bb_keng:[-12.2,0.7], lb_swish:[-23.6,-0.0], gk_meow:[-15.0,-1.1], gk_meow_big:[-15.2,-0.1], gk_meow_long:[-17.2,-0.4], gk_theme:[-19.8,-8.3], gk_bell:[-8.0,-0.6], btc_meow:[-13.2,-3.0], btc_bite:[-19.2,-3.4], btc_crit:[-17.2,-0.0], btc_savage:[-10.5,0.0], btc_god_bgm:[-13.9,0.0], lb_huss:[-12.5,-4.3], lb_dribble:[-18.1,-0.3], fin_meteor:[-11.3,-0.4], fin_brake_boom:[-15.0,-0.7], dp_rinnegan:[-9.8,0.1], cx_error:[-14.1,-1.2], cx_crit:[-17.9,-3.5], cx_shutdown:[-17.3,-5.8], ed_hit1:[-16.5,-2.1], ed_hit2:[-17.4,-1.2], ed_hit3:[-16.5,-1.1], ed_hit4:[-15.6,-1.7], ed_hit5:[-16.4,-1.1], ed_hit6:[-15.5,-2.5], ed_hit7:[-14,-1.2], ed_hit8:[-15.8,-2], ed_hit9:[-14.1,-1.5], ed_hit10:[-11.2,-1.1], se_sword_clash:[-19.1,-9.5], se_katana_a:[-18.3,-6.6], se_katana_b:[-21.2,-9.3], se_big_slash:[-20.8,-8.3], se_kick:[-17.2,-6.9], se_swing_kick:[-15.8,-3.6], se_punch_heavy:[-18.9,-7.7], se_punch_high:[-16.4,-7.0], se_machdash:[-21.3,-6.9], se_step_in:[-22.0,-7.0], se_pushback:[-20.3,-9.2], se_rock_break:[-19.8,-5.9], se_wall_break:[-20.8,-7.0], se_collapse_b:[-33.8,-5.7], se_slowmo_end:[-26.6,-6.3], se_tremor:[-23.4,-7.4], se_aura:[-22.4,-10.2], se_gogogo:[-16.6,-7.2], se_bomb:[-22.7,-8.4], lb_song:[-12.6,-1.3], lb_sing:[-13.8,-5.1], lb_ult:[-13.8,-2.2], mc_gd_lock:[-19.1,-2.9], mc_gd_fly:[-24.6,-4.8], rf_world_revolving:[-13.5,0.2], vb_warmup:[-11.6,-3.0], vb_bumblebee:[-24.5,-7.5], vb_buzz:[-17.0,-6.0], vb_swarm:[-19.0,-6.4], vb_rush:[-17.3,-0.6], vb_sting:[-17.0,-3.0], xm_santa:[-18.4,0.1], xm_bells:[-22.5,-3.7],   /* 🐝 đo RMS trong trình duyệt (máy Windows không có tim-sound) — ước lượng gần đúng LUFS */ l2p_explode:[-8.0,1.6], l2p_tentacle:[-21.5,-1.0], l2p_chains:[-35.1,-17.7], l2p_chime:[-24.6,-17.8], l2p_whoosh:[-11.1,-1.2], l2p_sub:[-16.0,-1.5], l2p_shimmer:[-11.0,-1.3], l2p_riser:[-14.2,-1.8], l2p_rumble:[-18.3,-1.5], l2p_crack:[-18.0,-1.6], l2p_shatter:[-11.6,0.3], ep4_step1:[-27.2,-7.7], ep4_step2:[-28.6,-7.9], ep4_step3:[-26.0,-9.1], ep4_creak:[-26.2,-13.2], piano_megalovania:[-7.5,2.5], ep3_end_boom:[-15.8,-1.0], bc_suck:[-8.7,-0.2], bc_interstellar:[-13.1,-1.3], bc_bang:[-8.5,-0.1], ep3_kamui:[-13.7,-3.9], ep3_pain4:[-13.5,-2.7], fr_titan_roar:[-12.9,-1.9], ep3_shine:[-15.4,-2.5], ep3_glass:[-8.0,-1.3], ep3_charge:[-13.4,-0.8], ep3_quake:[-14.5,-1.8], ep3_titan:[-13.3,-2.3], ep3_explode:[-11.1,-1.9], ep3_chain:[-10.9,-2.7], pd_truck_crash:[-8.4,-0.7], azel_beat:[-11.0,-3.5], ep3_blip:[-32,-25.6], ep3_lava:[-27.5,-7.6], ep3_rock:[-22.2,-5.6], ep3_whoosh:[-15.0,-3.8], ep3_dark:[-17.7,-4.2], ep3_ratchet:[-19.3,-8.9], ep3_klunk:[-18.1,-2.6], ep3_arm:[-14.7,-1.3], ep3_hydraulic:[-20.8,-7.5], ep3_breath:[-18.0,-0.5], ep3_force:[-15.3,-3.4], ep3_choke:[-18.1,-2.3], ep3_boom:[-16.5,-1.0], id_split:[-19.6,-5.3], sa_spot_on:[-15.9,-1.7], sa_menacing:[-13.1,-2.7], sa_pathetic:[-12.3,-0.7], duo_win:[-17.0,-8.1], nj_sharingan:[-12.8,-2.9], pd_whimper:[-14.7,-5.0], pd_th_pan:[-14.4,-1.5], pd_th_slap:[-7.8,-1.1], az_salt:[-14.7,-4.1], duo_wrong:[-24.7,-11.5], duo_mibombo:[-9.7,-4.2], duo_eye_laser:[-15.0,-5.3], duo_big_laser:[-13.3,-4.7], duo_ice_break:[-22.7,-10.5], dl_shark_bite:[-17.7,-1.0], dl_drip:[-13.7,-1.5], dl_pour:[-21.5,-5.1], duo_correct:[-21.5,-7.9], pd_pot:[-9.0,-0.8], pd_piano:[-16.2,-4.8], pd_slip:[-17.2,-10.9], pd_fall:[-24.4,-14.0], pain_theme:[-13.3,-1.5], ninja_kunai:[-17.2,-2.8], bx_whitebeard:[-18.1,-8.6], flower_jarona:[-15.2,-5.2], cine_haki:[-15.4,-5.2], cine_conq_haki:[-16.3,-6.5], cv_win:[-20.1,-3.8], cine_heavy_slow:[-7.2,0.3], cine_haki_hit:[-15.0,-1.0], cine_flesh:[-10.5,-0.3], cine_deep_impact:[-15.8,-4.0], cine_strongpunch:[-6.8,-1.4], zoro_blade:[-12.6,-2.8], cine_impact_jr1:[-15.2,-1.8], demon_roar1:[-13.0,-2.1], demon_roar2:[-12.8,-2.2], demon_roar3:[-12.8,-2.6], cine_drop:[-26.6,-17.5], cine_impact:[-22.9,-11.3], dn_theme:[-6.8,1.6], mw_gojo:[-20.8,-12.2], mw_gojo_travel:[-19.0,-11.0], mw_ryoiki_tenkai:[-22.3,-1.0], mw_muryokusho:[-20.2,-1.0], mw_murasaki:[-21.8,-1.0],   /* 🗣️ giọng VOICEVOX: đo BS.1770 bằng Node (Windows) */ ar_mini_die:[-17.2,-5.5], ar_clone:[-16.2,-3.7], ar_stone_on:[-14.2,-3.6], ar_stone_break:[-10.4,-0.8], eg_necro:[-12.4,-2.7], hm_stalker:[-15.0,-0.5], dp_happy:[-9.3,-0.4], ps_shinra:[-20.2,-8.2], dp_rain:[-17.1,-0.5], thunder_big:[-12.9,1.0], sa_phase1:[-18.8,-6.4], hm_crawl:[-23.0,-0.4], hm_claw1:[-14.4,0.2], hm_scared:[-2.7,3.5], hm_claw2:[-14.2,0.4], hm_musicbox:[-21.1,-5.9], eg_bgm:[-15.5,-2.2], br_tick:[-17.9,-5.7], br_boom:[-12.9,1.2], hl_choir:[-14.9,-4.2], hl_laser:[-10.8,-2.0], drv_train:[-14.1,-0.9], drv_bus:[-22.0,-12.0], ld_shout:[-16.4,-12.2], ld_stab:[-18.3,-12.2], ld_spray:[-21.9,-15.2], ar_music:[-14.5,0.6], ld_heal1:[-20.4,-10.3], ld_heal2:[-21.8,-11.8], ld_start:[-11.7,-0.1], ld_saw:[-11.1,-6.7], sm_schwing:[-8.5,4.1], sm_fin:[-10.1,-0.6], sm_nani:[-10.0,-2.8], sm_drip:[-30.1,-5.9], sm_slash:[-4.8,2.8], sm_parry:[-11.0,-2.0], sm_form:[-16.2,-5.5], sm_omae:[-12.2,-2.3], sc_motor:[-9.3,2.7], sc_gas:[-8.2,2.3], sc_drift:[-13.9,-4.4], dc_chain:[-14.9,-5.5], dc_rock:[-20.3,-7.0], dc_bell:[-19.5,-1.9], dc_rage:[-13.9,-5.8], clap_tele:[-9.0,-2.3], clap_cat:[-21.2,-3.7], gp_break:[-14.3,0.0], gp_souls:[-21.0,-9.1], gp_meow:[-11.1,-0.1], gp_evil_laugh:[-15.4,-0.9], cdg_grow:[-6.0,-0.2], mlem_freeze:[-14.7,0.5], guitar_bluebird:[-11.3,0.4], guitar_yousayrun:[-7.9,1.7], cn_ready:[-12.8,-1.5], cn_pan_hit:[-10.2,0.5], cn_cook:[-19.9,-2.5], ac_ufo_illuminati:[-14.8,-2.2], apple_bop:[-15.0,2.4], are_you_ready:[-27.1,-7.9], bat_grapple:[-25.7,-10.2], beluga_text:[-13.0,2.1], beluga_typing:[-28.4,1.0], bibilabu_sound:[-11.5,2.2], bk_clang:[-22.6,-13.1], blackhole:[-14.5,1.1], bongo_prep1:[-18.4,1.6], bongo_prep2:[-19.6,2.1], bongo_prep3:[-20.7,2.1], bongo_prep4:[-21.1,-1.8], bonk:[-15.9,-0.9], bow_shoot:[-21.8,-0.4], burn_loop:[-24.2,-8.6], calmdog_howl:[-11.7,2.4], capy_fuse:[-12.5,4.1], car_horn:[-13.8,-3.4], catvader_breathe:[-7.2,2.6], cheems_bongo:[-13.4,-1.5], chidorii:[-3.9,4.1], chillguy_kick:[-13.6,-2.4], chillguy_uppercut:[-23.0,-12.1], choose_your_champion:[-27.9,-8.3], commander_anthem:[-5.1,6.1], commander_solider_1:[-7.9,1.1], commander_solider_2:[-10.3,0.6], commander_solider_3:[-9.2,1.7], cm_why:[-16.5,-1.5], cm_ring:[-8.1,-2.1], cm_heart:[-23.6,-2.7], cm_siren:[-27.8,-18.5], cm_jet:[-18.0,-3.2], cm_minigun:[-6.0,0.0], cm_mortar:[-11.9,0.0], cm_boom:[-18.5,-3.5], cm_grenade:[-9.7,0.0],cough_meme:[-13.5,2.7], countdown_321:[-33.6,-15.6], creeper_explosion:[-13.7,3.4], cry_banana_cat:[-17.1,-5.1], cry_meow:[-13.4,-1.6], damdamdidi:[-10.4,2.6], dawae_run:[-12.1,1.7], dawae_run2:[-17.7,1.3], dawae_voice:[-7.2,1.9], death_break:[-19.2,-0.3], eating_minecraft:[-21.2,-3.9], fan_roulette:[-14.0,-1.2], fan_slot:[-8.6,2.8], fd_crackle:[-34.6,-1.5], fd_roar:[-16.4,-2.4], fight:[-12.8,2.4], fk_anthem:[-11.3,0.9], flower_transcend:[-12.4,0.9], flyingcat_laser:[-15.8,-6.1], flyingcat_theme:[-16.2,-3.0], fr_bite:[-9.2,1.6], fr_chew:[-29.5,-1.6], fr_dash:[-18.3,-5.8], fr_song:[-10.9,3.2], fr_thunder:[-12.3,3.3], gary_titan_roar:[-13.4,-1.9], gas_leak:[-10.4,-0.9], germancat_speech:[-10.3,-1.0], gigachad_roar:[-13.4,-1.9], guitar_aot:[-10.0,3.1], guitar_deltarune:[-15.8,-0.6], guitar_jojo:[-17.9,-5.0], guitar_s1:[-9.2,3.1], guitar_unravel:[-10.7,3.1], gunshot:[-14.5,-2.5], heal_one:[-21.0,-11.8], hecker_calc:[-32.5,-19.0], hecker_hit:[-13.6,-0.8], hit_heavy:[-15.6,-1.5], hit_light:[-17.5,2.5], hit_mid:[-15.9,0.3], holy_thunder:[-7.9,3.6], huh_sample:[-4.6,2.8], infdoge_bonk:[-12.7,3.0], kermit_pull:[-13.8,-2.5], kermit_wave_scream:[-11.8,-4.2], king_knight_hit:[-22.2,-4.4], king_knight_summon:[-17.1,-3.0], king_laser:[-9.7,0.5], ko:[-5.1,3.3], larry_eye:[-11.2,2.5], larry_hit:[-14.6,-2.1], larry_horn:[-13.2,3.8], larry_whisper:[-35.6,-19.9], larry_whisper2:[-22.3,-5.9], lightsaber_clash_06:[-17.3,-6.1], lightsaber_on:[-14.7,-3.0], lightsaber_whoosh_01:[-15.6,-5.6], loading_arrow_fly:[-18.0,-1.5], loading_sound:[-26.9,-17.9], marmot_scream:[-10.9,0.8], marmot_ssj:[-13.7,-0.7], marmot_scream_ssj:[-15.2,-2.1], maxwell_dance:[-18.2,-1.9], mc_sfx_craft:[-21.8,0.1], mc_sfx_laser:[-18.8,-7.4], mc_sfx_machinegun:[-15.2,-1.4], mc_sfx_missile:[-13.8,-0.0], mc_sfx_railgun:[-14.5,-2.5], mewing_song:[-12.7,-0.4], mewing_statue_break:[-20.2,-1.6], mf_laser:[-17.1,-11.1], mlem_lick:[-16.2,-1.7], mosquito_violin:[-18.0,-4.6], music_hit:[-10.2,0.0], naruto_intro:[-11.1,2.3], nein:[-9.2,-0.1], ninja_slash:[-13.6,-2.1], ninja_sub:[-12.5,-1.5], nyan_theme:[-12.4,0.6], oiia_remix:[-14.4,-1.0], pakistan_disappointed:[-16.3,-1.4], pewpew:[-14.1,1.3], piano_giorno:[-13.4,2.1], piano_rush:[-14.8,-1.7], piano_stilldre:[-17.6,0.3], piano_takeonme:[-10.1,3.5], piano_thousandmiles:[-15.8,-0.5], popcat:[-27.0,-9.9], punch2:[-11.1,-0.5], resensuken_sound:[-11.4,0.7], ricardo_music:[-21.7,-11.9], rickroll_song:[-16.8,-1.0], rt_podium_win:[-32.1,-22.2], sad_cat_cry:[-13.6,-2.8], sax_breath:[-25.3,-7.3], sax_song:[-19.6,-8.2], sc_laugh:[-8.3,3.6], sc_tasty:[-15.7,-1.5], sc_terror:[-8.5,2.5], sc_wing:[-21.7,-3.2], scareddog_ghost:[-15.7,-4.5], soul_steal:[-24.2,-10.0], scream_attack:[-17.0,-6.2], sd_howl:[-23.0,-11.3], smartguy_roll:[-8.6,1.4], snooze:[-19.0,-1.2], spell_1:[-11.4,-0.4], spell_2:[-13.8,-2.5], spidercat_hit:[-9.7,0.5], stalin_domain:[-13.2,-1.0], stalin_hammer_hit:[-10.2,-0.8], stalin_hammer_return:[-20.3,-7.1], stalin_sickle_hit:[-22.2,-4.4], sus_meeting:[-16.9,-5.1], sus_typing:[-28.1,-1.4], tf_chew:[-14.2,1.4], tf_gulp:[-16.8,2.6], tf_nightmare:[-14.7,-2.2], titan_roar:[-13.4,-1.9], tribe_1:[-18.4,1.6], tribe_2:[-20.6,1.6], tribe_3:[-23.9,-4.4], uia_remix_hiphop:[-4.7,5.5], uia_tele_dbz:[-8.5,0.6], uia_teleport:[-9.4,0.7], uiacat_spin:[-14.9,0.8], ultimate_charge_2:[-6.2,2.6], vamp_bat_fly:[-26.9,-7.5], lc_chomp:[-11.0,0.0], bx_bell:[-10.7,-2.5], ag_getoverhere:[-16.6,-1.3], cc_gulp:[-12.6,-1.0], cc_nom:[-31.3,-4.4], cc_bite:[-19.2,-4.0], sn_dream:[-18.1,-9.1], sn_heaven:[-7.1,-0.3], sn_laugh:[-9.8,-0.5], sn_fire:[-12.7,-1.7], sn_sizzle:[-18.6,-2.0], sn_splash:[-16.0,-5.1], sn_pop:[-16,-0.6], ny_boing:[-15.8,-4.4], bx_nostalgia:[-14.5,-0.8], lc_link:[-14.0,-5.0], vamp_bite1:[-16.6,-2.2], vamp_bite2:[-8.5,0.7], vine_boom:[-8.9,2.5], violin_1:[-11.1,-1.4], violin_2:[-5.8,3.2], violin_3:[-7.7,3.4], violin_4:[-10.1,2.7], violin_5:[-10.2,-0.3], violin_sad:[-15.0,0.3], wg_axe_whoosh:[-16.0,2.5], wg_blade_impact:[-22.2,-4.4], wg_blade_throw:[-17.6,-2.5], wg_chicken:[-14.9,2.6], wg_chicken_spawn:[-32.1,-22.2], wg_cow_moo:[-7.4,2.4], wg_dragon_impact:[-11.1,1.1], wg_dragon_roar:[-4.5,3.1], wg_jockey_hit:[-17.5,2.5], wg_think:[-17.0,-4.9], wg_tornado:[-13.2,1.5], wg_truck_horn:[-11.3,1.5], who_would_win:[-12.2,2.5], yuki_bounce:[-18.5,0.1], yuki_hit:[-16.0,-1.5], yw_attack:[-28.0,-10.0],   /* 🎬 Kenney + 効果音ラボ: đo BS.1770 bằng sonniss-index.js --mp3 (10/11) */ kn_punch_heavy:[-20.9,-1.0], kn_boom_low:[-18.4,-1.0], kn_explode_crunch:[-15.0,-1.0], kn_forcefield:[-11.4,-1.0], kn_laser_big:[-17.5,-1.0], se_super_hit:[-11.1,-1.0], se_impact_stop:[-10.7,-1.0], se_whoosh_fast:[-18.0,-1.0], se_slash:[-12.4,-1.0], se_charge:[-14.9,-1.0], se_big_explode:[-13.5,-1.0], se_shockwave:[-18.8,-1.0], se_quake:[-11.9,-1.0], se_collapse:[-16.2,-1.0], se_glass:[-14.9,-1.0], se_teleport:[-20.8,-1.0], se_beam:[-12.1,-1.0], sx_megalovania:[-9.6,-2.0], sx_blaster:[-14.5,-3.5], sx_dust:[-10.5,-0.4]};   // key: [LUFS gốc, đỉnh dBFS]
 const SND_MUSIC=new Set(["gf_bigshot", "kf_clip", "owl_newsoul", "gk_theme", "btc_god_bgm", "sx_megalovania", "bx_nostalgia", "lb_song", "rf_world_revolving", "vb_warmup", "vb_bumblebee", "piano_megalovania", "ep3_pain4", "azel_beat", "pain_theme", "ar_music", "sc_gas", "guitar_bluebird", "guitar_yousayrun", "guitar_aot", "guitar_s1", "guitar_deltarune", "guitar_unravel", "guitar_jojo", "piano_giorno", "piano_takeonme", "piano_rush", "piano_stilldre", "piano_thousandmiles", "violin_sad", "violin_1", "violin_2", "violin_3", "violin_4", "violin_5", "stalin_domain", "uia_remix_hiphop", "oiia_remix", "fr_song", "maxwell_dance", "flyingcat_theme", "nyan_theme", "damdamdidi", "commander_anthem", "tribe_1", "tribe_2", "tribe_3", "naruto_intro", "ricardo_music", "sax_song", "rickroll_song", "cough_meme", "mewing_song", "fk_anthem", "hm_musicbox", "eg_bgm"]);
 let _sndMusicEls=new Set();
 function _sndMusicPlaying(){
@@ -3285,11 +3286,12 @@ const ctx = canvas.getContext('2d');
 // ⭐ SUPERSAMPLING: buffer arena ×SS cho nét (record 1080p không còn mờ), nhưng gameplay vẫn dùng toạ độ LOGIC W×H.
 let _ARENA_SS = 1.5;
 let W, H; // toạ độ LOGIC — đổi được lúc runtime qua _setArenaSize()
-const ARENA_NORMAL = {w:528, h:506, ss:1.5};   // 480×460 +10% (giữ nguyên tỉ lệ 1.0435)
+const _SS_HI=!window.PLAY_ONLY;   // 🔍 (anh 03/12: "t không quay màn nữa nên không lo lag, tăng hết chất lượng lên") bản chạy trên máy anh vẽ nét hơn; bản online cho người chơi giữ nhẹ
+const ARENA_NORMAL = {w:528, h:506, ss:_SS_HI?2.5:1.5};   // 480×460 +10% (giữ nguyên tỉ lệ 1.0435)
 // 🥊 CHAOS BATTLE: sàn landscape rộng, cao hơn bản 16:9 gốc thêm 15% (395→454, GIỮ NGUYÊN chiều ngang 700) để đủ chỗ nhiều nhân vật cùng lúc
 // 🏆 LAST ONE STANDING dùng ĐÚNG khung của 2vs2 (xem ARENA_DUO): cùng tỉ lệ 1.0435, cùng cỡ, cùng cách bố trí
 // (bỏ hàng tên trên sàn + bỏ CTA dưới sàn, thông tin nhân vật dời hết ra 2 panel bên).
-const ARENA_FFA3 = {w:815, h:781, ss:1.5}; // 🏆 LOS dùng ĐÚNG cỡ sàn của 2vs2 (xem ARENA_DUO) — 741×710 +10%
+const ARENA_FFA3 = {w:815, h:781, ss:_SS_HI?2.2:1.5}; // 🏆 LOS dùng ĐÚNG cỡ sàn của 2vs2 (xem ARENA_DUO) — 741×710 +10%
 let bossCtx = null; // 👹 BOSS RAID: 16 meme (team 0) cùng phe đánh 1 EVIL GARY khổng lồ (team 1) đứng giữa sân 16:9 — máu/cơ chế mỗi meme y như đấu thật
 const BOSS_HP = 10000, BOSS_DMG_MUL = 1.5, BOSS_SIZE_MUL = 3;
 const ARENA_BOSS = {w:1280, h:720, ss:1.0};   // sàn 16:9 to (quay video offline thì vẽ ss 1.5 = 1920×1080)
@@ -3307,11 +3309,11 @@ let ffa3Ctx = null; // truthy khi đang ở trận 3-Way Battle — tự xử l�
 // ⚠️ Đánh đổi: số pixel phải vẽ mỗi frame tăng ~56% so với hồi sàn còn nhỏ. Fill-rate canvas mới là nút thắt của game này
 // (không phải JS), nên NẾU thấy tụt fps ở 2vs2 thì hạ riêng con số ss này xuống (1.26 = đưa chi phí vẽ về đúng mức cũ,
 // đổi lại độ nét còn ~1.09 lần cỡ hiển thị). Không cần đụng gì khác: ss chỉ là độ phân giải render, cỡ sàn/nhân vật giữ nguyên.
-const ARENA_DUO = {w:815, h:781, ss:1.5};   // 741×710 +10%
+const ARENA_DUO = {w:815, h:781, ss:_SS_HI?2.2:1.5};   // 741×710 +10%
 // ⭐ COMMENTER BATTLE: cùng cỡ sàn 4-way nhưng VẼ ở độ phân giải nội bộ thấp hơn (1.5 → 1.25): 4 con + quân triệu hồi
 //    cùng tung hiệu ứng nên nặng, mà nghẽn chính là số điểm ảnh phải tô mỗi khung → bớt ~31% điểm ảnh. Không đổi cỡ sàn
 //    (đổi cỡ sàn là đổi luôn tốc chạy/tầm skill tương đối), canvas vẫn lớn hơn khung hiển thị nên gần như không mờ.
-const ARENA_FAN = {w:815, h:781, ss:1.2};   // 1.5 × 0.8: khung hiển thị đã thu nhỏ 20% (xem CSS #battleScreen.fan-mode) nên vẽ nét như cũ
+const ARENA_FAN = {w:945, h:675, ss:_SS_HI?2.2:1.2};   // 🖥️ (anh 03/12: cân sàn + meme cho màn 16:9) 815×781 gần vuông → 945×675 (1.4:1, CÙNG diện tích nên mật độ / tốc chạy như cũ). render-fan tự nâng ss đúng bằng điểm ảnh video
 let duoCtx = null; // truthy khi đang ở trận 2vs2 — team 0 = 2 người, team 1 = 2 người, thắng/thua tự xử lý riêng
 // xanh dương/đỏ (y hệt màu cũ, không đổi 1vs1) + 6 màu nữa để sẵn (hiện chỉ dùng 4, dư ra phòng khi mở lại N linh hoạt tới 8)
 // ⚠️ màu team 0 phải là xanh SÁNG (không phải xanh dương đậm #3f5eea như trước) — sàn đấu giờ chính là xanh dương
@@ -16152,7 +16154,7 @@ function _geDrawWisps(ap){
 }
 // ☠️ Đòn KẾT LIỄU nội bộ (cơ chế tự cho chết, không phải ai đánh): vẫn giết như thường nhưng KHÔNG nảy
 // con số. Bày ra "9999"/"999999" chỉ làm người xem tưởng vừa ăn một cú siêu dame, hiểu sai hoàn toàn.
-let _killSilent=false;
+let _killSilent=false, _idTrueDmg=0;
 // 📮 SUS CAT: đòn ĐÁP RA NGOÀI VŨ TRỤ — bật cờ này thì MỌI skill bất tử/cứu mạng (Chill Guy 2s bất tử + cứu
 // mạng 1 lần, Vampire Cat hoá dơi, Crying Cat đổi thân, Infinity Doge, Capybara tách đôi, King Cheems có khiên,
 // mạng phụ Commenter Battle...) đều bị BỎ QUA: bị vote văng khỏi sàn là thua thẳng, không cãi.
@@ -18847,7 +18849,7 @@ function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
 function _memeScale(){
   const _mul = (ffa3Ctx||duoCtx||fanCtx||bossCtx) ? MEME_SIZE_MUL_OTHER : MEME_SIZE_MUL;
-  return (fanCtx ? 1.2 : bossCtx ? 0.8 : SHORTS_SIZE_K) * _mul * _paceK();
+  return (fanCtx ? 1.1 : bossCtx ? 0.8 : SHORTS_SIZE_K) * _mul * _paceK();
 }
 // Cỡ nhân vật commenter: vẫn thu theo tỉ lệ chung của chế độ, nhưng nhân thêm 2.5 lần — nó là NHÂN VẬT CHÍNH
 // của video, để bằng cỡ 3 con meme kia thì nhìn chìm nghỉm.
@@ -24130,7 +24132,7 @@ class Fighter {
     if(this.type==='vampirecat' && touching && this.cooldown<=0 && !((this._vampDashT||0)>0)){
       const _vpHp0=e.hp;
       e.takeDamage(this._vampBatForm ? 100 : 75, this);   // 🧛 dạng mèo cắn 75, hoá Dơi Khổng Lồ cắn 100
-      const _vpThuc=Math.max(0, _vpHp0-e.hp);
+      const _vpThuc=(_fanSkillOf(e)||{}).noSteal?0:Math.max(0, _vpHp0-e.hp);
       if(_vpThuc>0){
         const _vpHeal=Math.round(_vpThuc*0.5);
         this.hp=Math.min(this.maxHp, this.hp+_vpHeal);
@@ -26292,6 +26294,7 @@ class Fighter {
     // KHÔNG áp dụng cho độc/DOT khác (isDot chung) — chỉ đúng burn thôi.
     // Đặt sớm cùng nhóm Yuki/Gigachad để mọi thứ phía sau (trừ máu, thống kê) dùng đúng con số đã nhân.
     if(this.type==='vampirecat' && dmg>0 && isBurn) dmg=Math.round(dmg*2);
+    if(_idTrueDmg>0){ dmg=_idTrueDmg; _idTrueDmg=0; }   // 🗡️ kiếm InaudibleDisc: bỏ qua mọi kiểu giảm dame ở trên
     // 🗿 GIGACHAD: MỖI LẦN thật sự ăn ĐÒN TẤN CÔNG từ đối thủ (dmg>0) → chính nó +2% size, ĐỐI THỦ VỪA ĐÁNH -2% size,
     // không giới hạn số lần cộng dồn. Phải dùng _duoResolveAttacker() vì đạn bay chỉ truyền {team,x,y} giả,
     // không truyền thẳng Fighter thật — không đoán ra được thì bỏ qua phần "thu nhỏ đối thủ" (không có ai để thu nhỏ).
@@ -26537,7 +26540,7 @@ class Fighter {
       if(_q){ this._lcBodyHitTick=tick; _hitParticles(_q.x,_q.y,'#f3efe6',4); return; }
     }
     // ⭐ FAN SERVICE: skill riêng được quyền xử lý đòn này trước (trả về true = chặn hẳn đòn)
-    { const _fs=_fanSkillOf(this); if(_fs && _fs.onHurt && dmg>0 && !_smExecKill && _fs.onHurt(this, dmg, attacker)) return; }
+    { const _fs=_fanSkillOf(this); if(_fs && _fs.onHurt && dmg>0 && (!_smExecKill || _fs.noInsta) && _fs.onHurt(this, dmg, attacker)) return; }
     // 🛡️ FAN BATTLE — buff "5s IMMORTAL": BÊ NGUYÊN skill cứu mạng của Chill Guy, chỉ đổi 2s thành 5s.
     // Đòn này sẽ hạ gục mà còn quỹ bất tử → ghim máu ở 1 rồi bật _cgInvT (chặn dame + lửa đỏ đã có sẵn).
     // 🧪 SUS DOG — LỌ XANH phù thuỷ: đòn này sẽ hạ gục → ghim 1 máu + bất tử 3s (_cgInvT: chặn dame + lửa đỏ
@@ -30452,7 +30455,8 @@ function _rbFinisherTick(){
       if(f._rbFinisherTimer<=0){
         f._rbFinisherPhase='done';
         // không nổ mảnh vụn (_spawnDeathShards) nữa — chỉ cần thu nhỏ dần rồi biến mất êm, đúng yêu cầu; cũng bỏ luôn tiếng K.O cho êm xuyên suốt
-        if(e && !e.dead){ e.x=f._rbFinisherX; e.y=f._rbFinisherY; e.hp=0; e.dead=true; addShake(10,14); }
+        if(e && !e.dead && (_fanSkillOf(e)||{}).noInsta){ e._rbShrinkFrac=0; e.takeDamage(999,f); }   // 🗡️ InaudibleDisc miễn hố đen
+        else if(e && !e.dead){ e.x=f._rbFinisherX; e.y=f._rbFinisherY; e.hp=0; e.dead=true; addShake(10,14); }
       }
     }
   }
@@ -40987,7 +40991,7 @@ function _mspDrawAxes(){
 // bản sao vẽ y hệt QUẢ BÓNG avatar của thân chính (xem nhánh _fanBall trong Fighter.draw)
 function _mspDrawCloneBall(mc){
   const own=mc.owner, R=mc.size, img=(mc.img && mc.img.complete && mc.img.naturalWidth) ? mc.img : (own ? avatarImgs[own.slotIdx] : null);   // ⭐ meme được gọi ra giúp (cinarmeydan) mang ảnh riêng
-  ctx.save(); ctx.translate(mc.x,mc.y);
+  ctx.save(); ctx.translate(mc.x,mc.y); if(mc._born!=null && tick-mc._born<26){ const k=_eo((tick-mc._born-9)/17); ctx.scale(Math.max(0.01,k),Math.max(0.01,k)); }   // 🧱 hiện ra khi gạch đã xếp vào
   ctx.globalAlpha=0.22; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(0,R*0.92,R*0.78,R*0.2,0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
   const fl = own && own.facingDefault==='left' ? mc._facingRight : !mc._facingRight;   // quay mặt về địch như thân chính
   ctx.save(); if(fl) ctx.scale(-1,1);
@@ -41063,26 +41067,124 @@ function _fanWorld(){
     if(run){ q.t++; if((q.upd && q.upd(q)===false) || (q.T && q.t>=q.T)){ fanFx.splice(i,1); continue; } }
     ctx.save(); try{ q.draw(q); } catch(e){} finally{ ctx.restore(); } } }
 
-// 🗡️ #3 InaudibleDisc — kiếm ném: bay thẳng → cắm tường 0.5s → xoay ngắm địch gần nhất 0.7s → bay tiếp → chạm tường lần 2 thì gãy
-function _idDrawSword(x,y,a){ ctx.translate(x,y); ctx.rotate(a); ctx.shadowColor='#ff1744'; ctx.shadowBlur=12; ctx.fillStyle='#0b0b0b';
-  ctx.beginPath(); ctx.moveTo(14,0); ctx.lineTo(4,-6); ctx.lineTo(-30,-6); ctx.lineTo(-30,6); ctx.lineTo(4,6); ctx.closePath(); ctx.fill();   // lưỡi (mũi ở gốc toạ độ + 14)
-  ctx.fillRect(-36,-14,6,28); ctx.fillRect(-50,-4,14,8); ctx.beginPath(); ctx.arc(-53,0,6,0,Math.PI*2); ctx.fill(); }   // chắn tay · chuôi · núm
-function _idThrow(f,t){ f._idSwordOut=true; playSample('wg_blade_throw',0.55);
-  fanFx.push({ t:0, owner:f, x:f.x, y:f.y, a:Math.atan2(t.y-f.y,t.x-f.x), st:'fly', walls:0, stick:0, hit:new Set(), spin:0,
-    upd(q){ const o=q.owner; if(!o || o.dead){ return false; }
-      if(q.st==='stick'){ q.stick++;
-        if(q.stick>=30){ const n=_fanNearest(o,q.x,q.y); if(n){ const ta=Math.atan2(n.y-q.y,n.x-q.x); let d=ta-q.a; while(d>Math.PI) d-=Math.PI*2; while(d<-Math.PI) d+=Math.PI*2; q.a+=d*0.25; } }
-        if(q.stick>=72){ q.st='fly'; q.hit.clear(); playSample('wg_blade_throw',0.45); } return true; }
-      q.x+=Math.cos(q.a)*15; q.y+=Math.sin(q.a)*15;
-      for(const u of _fanFoesOf(o)){ if(q.hit.has(u)) continue;
-        if(Math.hypot(u.x-q.x,u.y-q.y)<(u.size||20)+12){ q.hit.add(u); u.takeDamage(Math.round(0.12*(u.maxHp||1000)), o);
-          playSample('se_slash',0.5); addShake(4,6); _hitParticles(u.x,u.y,'#ff1744',10,false,true); } }
-      if(q.x<14||q.x>W-14||q.y<14||q.y>H-14){ q.x=Math.max(14,Math.min(W-14,q.x)); q.y=Math.max(14,Math.min(H-14,q.y)); q.walls++;
-        if(q.walls>=2){ o._idSwordOut=false; spawnParticles(q.x,q.y,'#212121',12); playSample('bk_clang',0.4); return false; }
-        q.st='stick'; q.stick=0; playSample('bk_clang',0.35); addShake(2,4); }
+// ===== 🖼️ đồ vật của commenter (GPT vẽ phông xanh → tách nền), mọi chuyển động + hiệu ứng là code =====
+const _FAN_IMGS={};
+function _fanImg(n){ let im=_FAN_IMGS[n]; if(!im){ im=_FAN_IMGS[n]=new Image(); im.src='assets/img/fan/'+n+'.webp'; } return im; }
+const _fh=(i,s)=>{ const v=Math.sin(i*127.1+s*311.7)*43758.5453; return v-Math.floor(v); };   // số "ngẫu nhiên" cố định cho hiệu ứng (không đụng Math.random của trận)
+const _eo=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
+
+// ===== 👊 #2 RoxzagVax — tay KHỐI VUÔNG kiểu Roblox (theo ảnh đại diện) =====
+const RV_COL=['#1b1b20','#d8202a','#c9c9cc','#2c2c34','#f1d3a8'];
+function _rvBlock(x,y,s,r,c,al){ ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,al)); ctx.translate(x,y); ctx.rotate(r);   // 1 khối gạch: mặt · cạnh trên sáng · cạnh dưới tối · viền mực
+  ctx.fillStyle=c; ctx.fillRect(-s/2,-s/2,s,s); ctx.fillStyle='rgba(255,255,255,0.28)'; ctx.fillRect(-s/2,-s/2,s,s*0.22); ctx.fillStyle='rgba(0,0,0,0.28)'; ctx.fillRect(-s/2,s*0.3,s,s*0.2);
+  ctx.strokeStyle='rgba(10,10,14,0.85)'; ctx.lineWidth=Math.max(0.8,s*0.09); ctx.strokeRect(-s/2,-s/2,s,s); ctx.restore(); }
+function _rvBurst(x,y,n,r,a,red){ const sd=tick%977;   // gạch văng ra (a = hướng đòn; không có a = văng đều)
+  fanFx.push({t:0,T:24,draw(q){ const u=q.t/q.T, e=_eo(u);
+    for(let i=0;i<n;i++){ const b=a==null?i/n*Math.PI*2+_fh(i,sd)*0.6:a+(_fh(i,sd)-0.5)*1.9, d=r*(0.25+(0.5+_fh(i,sd+3)*0.75)*e);
+      _rvBlock(x+Math.cos(b)*d, y+Math.sin(b)*d+r*0.35*u*u, r*(0.13+0.1*_fh(i,sd+7))*(1-u*0.45), _fh(i,sd+9)*6+u*5*(i%2?1:-1), red&&i%2?'#ff2b3d':RV_COL[i%RV_COL.length], u<0.65?1:1-(u-0.65)/0.35); } }}); }
+function _rvBuild(m){ const sd=tick%977; m._born=tick;   // 🧱 bản sao được XẾP từ gạch bay tới
+  fanFx.push({t:0,T:20,draw(q){ const u=q.t/q.T, k=_eo(u), R=m.size; for(let i=0;i<14;i++){ const b=i/14*Math.PI*2+_fh(i,sd), d=R*(2.5*(1-k)+0.55*_fh(i,sd+2));
+      _rvBlock(m.x+Math.cos(b)*d, m.y+Math.sin(b)*d, R*0.36, (1-k)*4*(i%2?1:-1), RV_COL[i%RV_COL.length], u<0.7?Math.min(1,u*5):1-(u-0.7)/0.3); } }}); }
+let _rvOofT=-99;
+function _rvFall(m){   // 💀 chết kiểu Roblox: thân rã thành từng mảng vuông rơi xuống + "oof"
+  const img=avatarImgs[m.owner.slotIdx], R=m.size, x=m.x, y=m.y, sd=tick%977;
+  if(tick-_rvOofT>10){ _rvOofT=tick; playSample('rv_oof',0.55); }
+  if(!img || !img.naturalWidth) return; const S=Math.min(img.naturalWidth,img.naturalHeight)/3, c=R*0.56;
+  fanFx.push({t:0,T:38,draw(q){ const t=q.t, u=t/q.T; ctx.globalAlpha=u<0.6?1:Math.max(0,1-(u-0.6)/0.4);
+    for(let i=0;i<9;i++){ const gx=i%3-1, gy=(i/3|0)-1; ctx.save();
+      ctx.translate(x+gx*c+(gx*1.5+_fh(i,sd)-0.5)*t*0.9, y+gy*c+(gy*0.6-2.4-_fh(i,sd+4))*t+0.17*t*t); ctx.rotate((_fh(i,sd+6)-0.5)*0.22*t);
+      ctx.drawImage(img,(gx+1)*S,(gy+1)*S,S,S,-c/2,-c/2,c,c); ctx.strokeStyle='rgba(10,10,14,0.9)'; ctx.lineWidth=1.6; ctx.strokeRect(-c/2,-c/2,c,c); ctx.restore(); } }}); }
+function _rvArm(x,y,a,len,h,red){   // tay khối: nắm đấm + cổ tay GIỮ NGUYÊN dáng, chỉ ống tay dài ra
+  const im=_fanImg('rv_arm'); if(!im.complete || !im.naturalWidth) return; const w=im.naturalWidth, H0=im.naturalHeight, c=Math.round(w*0.675), fw=(w-c)*h/H0, sl=Math.max(h*0.25,len-fw);
+  ctx.save(); ctx.translate(x,y); ctx.rotate(a); if(Math.cos(a)<0) ctx.scale(1,-1);
+  ctx.drawImage(im,0,0,c,H0,0,-h/2,sl+0.6,h); ctx.drawImage(im,c,0,w-c,H0,sl,-h/2,fw,h);
+  if(red){ ctx.globalCompositeOperation='multiply'; ctx.globalAlpha*=0.75; ctx.fillStyle='#ff4a55'; ctx.fillRect(sl+fw*0.2,-h*0.46,fw*0.77,h*0.92); }
+  ctx.restore(); }
+function _rvPunch(f,t){ const big=f._rvLB;
+  fanFx.push({ t:0, T:25, o:f, tg:t, tx:t.x, ty:t.y, ts:t.size||20, sd:tick%977,
+    upd(q){ const o=q.o, g=q.tg; if(!o || o.dead) return false;
+      if(g && !g.dead && !(g.hp<=0)){ q.tx=g.x; q.ty=g.y; } else q.gone=q.t<9;
+      const a=Math.atan2(q.ty-o.y,q.tx-o.x), k=q.t<=5?-1.3:q.t<=9?4.2:0; if(k){ o.x=Math.max(o.size,Math.min(W-o.size,o.x+Math.cos(a)*k)); o.y=Math.max(o.size,Math.min(H-o.size,o.y+Math.sin(a)*k)); }   // thân ngả ra sau rồi dồn tới
+      o._fsSpin=(q.t<=5?-0.14*q.t/5:q.t<=9?0.22:0.22*(1-(q.t-9)/16))*(Math.cos(a)<0?-1:1);
+      if(q.t===9 && !q.gone){ g.takeDamage(big?140:70, o); playSample('se_punch_heavy',0.5,0.45); addShake(big?7:4,8); _rvBurst(q.tx-Math.cos(a)*q.ts*0.7,q.ty-Math.sin(a)*q.ts*0.7,big?13:8,q.ts*(big?1.7:1.3),a,big); }
+      if(q.t>=q.T-1) o._fsSpin=0;
       return true; },
-    draw(q){ _idDrawSword(q.x,q.y,q.a); } });
-}
+    draw(q){ const o=q.o, R=o.size, a=Math.atan2(q.ty-o.y,q.tx-o.x), h=R*(big?0.66:0.54), reach=Math.max(R*1.3,Math.hypot(q.tx-o.x,q.ty-o.y)-q.ts*0.55)-R*0.3, rest=R*0.95, t=q.t;
+      const len=t<=5?rest-(rest*0.22)*(t/5):t<=9?rest*0.78+(reach-rest*0.78)*_eo((t-5)/4):t<=12?reach:reach+(R*0.5-reach)*_eo((t-12)/12);
+      const c=Math.cos(a), s=Math.sin(a), x0=o.x+c*R*0.3, y0=o.y+s*R*0.3;
+      ctx.beginPath(); ctx.rect(-200,-200,W+400,H+400); ctx.arc(o.x,o.y,R*1.03,0,Math.PI*2); ctx.clip('evenodd');   // tay thò ra TỪ SAU quả bóng, không nổi trên mặt
+      if(t>5 && t<14){ const al=(t<=9?1:1-(t-9)/5);   // vệt tốc độ: 3 dải nhọn dần về phía sau nắm đấm
+        for(let i=-1;i<=1;i++){ const L=len*(i?0.62:0.85), oy=i*h*0.46, w0=h*(i?0.12:0.2), ex=x0+c*(len-h*0.4)-s*oy, ey=y0+s*(len-h*0.4)+c*oy;
+          ctx.fillStyle=big?`rgba(255,70,80,${0.75*al})`:`rgba(255,255,255,${0.7*al})`; ctx.beginPath(); ctx.moveTo(ex-s*w0,ey+c*w0); ctx.lineTo(ex-c*L,ey-s*L); ctx.lineTo(ex+s*w0,ey-c*w0); ctx.closePath(); ctx.fill(); } }
+      _rvArm(x0,y0,a,len,h,big); } }); }
+
+// ===== 🗡️ #3 InaudibleDisc — thanh kiếm ĐEN đúng dáng ảnh đại diện (viền sáng mảnh để nổi trên mọi mặt sàn) =====
+let _idSwCv=null;
+function _idBlade(){ if(_idSwCv) return _idSwCv; const im=_fanImg('id_sword'); if(!im.complete || !im.naturalWidth) return null;
+  const p=12, c=document.createElement('canvas'); c.width=im.naturalWidth+p*2; c.height=im.naturalHeight+p*2; const g=c.getContext('2d');
+  for(let i=0;i<24;i++){ const a=i/24*Math.PI*2; g.drawImage(im,p+Math.cos(a)*7,p+Math.sin(a)*7); }
+  g.globalCompositeOperation='source-in'; g.fillStyle='#ff5a62'; g.fillRect(0,0,c.width,c.height); g.globalCompositeOperation='source-over'; g.drawImage(im,p,p); return (_idSwCv=c); }
+const ID_GRIP=0.15, _idLen=f=>f.size*1.85;
+function _idSword(x,y,a,L,grip){ const b=_idBlade(); if(!b) return; const h=L*b.height/b.width; ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.drawImage(b,-L*grip,-h/2,L,h); ctx.restore(); }   // grip = điểm đặt trên thân kiếm (0 = đuôi chuôi, 1 = mũi)
+// dải chém: lưỡi liềm DÀY ở mũi kiếm, nhọn dần về đuôi
+function _idCrescent(x,y,a,d,span,r1,th,al){ const N=22, lay=[[1,'rgba(120,0,12,',0.72],[0.62,'rgba(255,38,56,',0.88],[0.2,'rgba(255,236,232,',0.95]];
+  for(const [k,c,o] of lay){ ctx.fillStyle=c+(o*al)+')'; ctx.beginPath();
+    for(let i=0;i<=N;i++){ const u=i/N, b=a-d*span*u; ctx.lineTo(x+Math.cos(b)*r1,y+Math.sin(b)*r1); }
+    for(let i=N;i>=0;i--){ const u=i/N, b=a-d*span*u, r=r1-th*k*Math.pow(1-u,0.8); ctx.lineTo(x+Math.cos(b)*r,y+Math.sin(b)*r); }
+    ctx.closePath(); ctx.fill(); } }
+function _idHold(f){ if(f._idFx && fanFx.includes(f._idFx)) return;   // 1 hiệu ứng sống suốt trận: kiếm cầm tay (nghỉ / vung / gồng ném)
+  fanFx.push(f._idFx={ t:0, o:f, upd(q){ const o=q.o; if(o.dead || !fighters.includes(o)) return false; const w=o._idSw; if(w){ w.t++;
+        if(w.t>=3 && w.t<=7){ o.x=Math.max(o.size,Math.min(W-o.size,o.x+Math.cos(w.a)*1.8)); o.y=Math.max(o.size,Math.min(H-o.size,o.y+Math.sin(w.a)*1.8)); }   // thân chồm theo nhát chém
+        if(w.t>=19) o._idSw=null; } return true; },
+    draw(q){ const o=q.o, R=o.size, L=_idLen(o), w=o._idSw; if(o._idMode==='fly') return;
+      const n=_fanNearest(o,o.x,o.y), aim=n?Math.atan2(n.y-o.y,n.x-o.x):0, sd=Math.cos(aim)>=0?1:-1;
+      q.sd=(q.sd==null?sd:q.sd+(sd-q.sd)*0.18);
+      if(o._idMode==='charge'){ const u=Math.min(1,1-o._idT/(0.5*_fanTps())), e=_eo(u), j=u>0.6?Math.sin(q.t*2.6)*1.4:0, c=Math.cos(aim), s=Math.sin(aim), up=c>=0?1:-1, hx=o.x-c*R*(0.1+0.8*e)-s*(j+up*R*1.2), hy=o.y-s*R*(0.1+0.8*e)+c*(j+up*R*1.2);   // kéo kiếm ra sau, mũi chĩa thẳng địch
+        for(let i=0;i<7;i++){ const p=(q.t*0.06+i/7)%1, oy=(_fh(i,2)-0.5)*R*1.5*(1-p), ox=L*(0.95-0.75*p), x=hx+c*ox-s*oy, y=hy+s*ox+c*oy, l=R*0.32*(1-p), ww=R*0.035;   // tia đỏ hút vào lưỡi
+          ctx.fillStyle=`rgba(255,45,62,${0.85*e*Math.sin(p*Math.PI)})`; ctx.beginPath(); ctx.moveTo(x-s*ww,y+c*ww); ctx.lineTo(x+c*l,y+s*l); ctx.lineTo(x+s*ww,y-c*ww); ctx.closePath(); ctx.fill(); }
+        _idSword(hx,hy,aim,L*(1+0.08*e),ID_GRIP); return; }
+      if(w){ const u=w.t/19, a0=w.a-w.d*1.75, a1=w.a+w.d*1.25, k=w.t<3?-0.12*w.t/3:_eo((w.t-3)/7)*1.0, a=a0+(a1-a0)*k, hx=o.x+Math.cos(a)*R*0.72, hy=o.y+Math.sin(a)*R*0.72;
+        if(w.t>=3) _idCrescent(o.x,o.y,a,w.d,Math.max(0.05,(a1-a0)*w.d*k*(u<0.55?1:1-(u-0.55)*1.3)),R*0.72+L*(1-ID_GRIP)*0.97,L*0.5,u<0.45?1:Math.max(0,1-(u-0.45)/0.5));
+        _idSword(hx,hy,a,L,ID_GRIP); return; }
+      _idSword(o.x+q.sd*R*0.9, o.y+R*0.3+Math.sin(q.t*0.12)*1.5, -Math.PI/2+q.sd*0.6+Math.sin(q.t*0.12)*0.04, L, ID_GRIP); } }); }
+// 🩸 "ignoring immortality / resist": trừ thẳng 15% máu tối đa — bị đỡ / giảm thì trừ nốt phần thiếu, đòn chết thì xuyên mọi kiểu cứu mạng
+function _idPierce(u,d,o){ const h0=u.hp; if(!fighters.includes(u)){ u.takeDamage(d,o); return; }
+  if(h0-d<=0){ floatTexts.push({x:u.x,y:u.y-(u.size||20)*0.4,text:''+d,color:'#ffd23f',life:60,isDmg:true,huge:d>=150}); _susEject(u,o); return; }
+  _idTrueDmg=d; try{ u.takeDamage(d,o,false,false,'',null,false,true); } finally{ _idTrueDmg=0; }
+  if(!u.dead && u.hp>h0-d && u.hp<=h0){ if(u.hp===h0) floatTexts.push({x:u.x,y:u.y-(u.size||20)*0.4,text:''+d,color:'#ffd23f',life:60,isDmg:true,huge:d>=150}); u.hp=h0-d; } }
+// kiếm ném: lao tới → cắm tường 0.5s → xoay khoá mục tiêu 0.7s → lao tiếp → chạm tường lần 2 thì GÃY (x,y = GIỮA thân kiếm)
+function _idThrow(f,t){ const L=_idLen(f), a=Math.atan2(t.y-f.y,t.x-f.x); f._idMode='fly'; playSample('wg_blade_throw',0.55); addShake(3,5);
+  fanFx.push({ t:0, o:f, L, a, x:f.x+Math.cos(a)*L*0.2, y:f.y+Math.sin(a)*L*0.2, st:'fly', walls:0, n:0, hit:new Set(), tr:0,
+    upd(q){ const o=q.o; if(!o || o.dead || !fighters.includes(o)) return false; q.n++; const hl=q.L/2;
+      if(q.st==='stick'){
+        if(q.n>=30){ const n=_fanNearest(o,q.x,q.y); q.tg=n; const m=hl+10; q.x+=(Math.max(m,Math.min(W-m,q.x))-q.x)*0.12; q.y+=(Math.max(m,Math.min(H-m,q.y))-q.y)*0.12;   // rút khỏi tường rồi xoay ngắm
+          if(n){ let d=Math.atan2(n.y-q.y,n.x-q.x)-q.a; while(d>Math.PI) d-=Math.PI*2; while(d<-Math.PI) d+=Math.PI*2; q.a+=d*0.17; } }
+        if(q.n>=72){ q.st='fly'; q.n=0; q.tr=0; q.tg=null; q.hit.clear(); playSample('wg_blade_throw',0.45); } return true; }
+      const c=Math.cos(q.a), s=Math.sin(q.a); q.x+=c*20; q.y+=s*20; q.tr=Math.min(1,q.tr+0.15);
+      for(const u of _fanFoesOf(o)){ if(q.hit.has(u)) continue; const k=Math.max(-hl*0.4,Math.min(hl,(u.x-q.x)*c+(u.y-q.y)*s)), dx=u.x-q.x-c*k, dy=u.y-q.y-s*k;   // chạm bất kỳ đoạn nào của lưỡi
+        if(Math.hypot(dx,dy)<(u.size||20)*0.85+8){ q.hit.add(u); _idPierce(u,Math.round(0.15*(u.maxHp||1000)),o); playSample('se_slash',0.5,0.4); addShake(5,7); _idCut(u.x,u.y,q.a,(u.size||20)*2.3); } }
+      const tx=q.x+c*hl, ty=q.y+s*hl; if(tx<0||tx>W||ty<0||ty>H){ q.walls++; const b=Math.max(tx<0?-tx/Math.abs(c||1):0,tx>W?(tx-W)/Math.abs(c||1):0,ty<0?-ty/Math.abs(s||1):0,ty>H?(ty-H)/Math.abs(s||1):0); q.x-=c*Math.min(b,20); q.y-=s*Math.min(b,20);
+        playSample('bk_clang',0.35,0.35); addShake(3,5);
+        if(q.walls>=2){ _idBreak(q); o._idMode='melee'; o._idThrowCD=Math.round(7*_fanTps()); return false; }
+        q.st='stick'; q.n=0; }
+      return true; },
+    draw(q){ const c=Math.cos(q.a), s=Math.sin(q.a), hl=q.L/2; let a=q.a;
+      if(q.st==='fly'){ const T=q.L*2.1*q.tr, w=q.L*0.1, bx=q.x-c*hl*0.5, by=q.y-s*hl*0.5;   // vệt lao: 2 lớp nhọn dần
+        for(const [k,col] of [[1,'rgba(150,0,16,0.55)'],[0.45,'rgba(255,70,80,0.8)']]){ ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(bx-s*w*k+c*hl*1.2,by+c*w*k+s*hl*1.2); ctx.lineTo(bx-c*T*(0.5+k*0.5),by-s*T*(0.5+k*0.5)); ctx.lineTo(bx+s*w*k+c*hl*1.2,by-c*w*k+s*hl*1.2); ctx.closePath(); ctx.fill(); } }
+      else if(q.n<26) a+=Math.sin(q.n*1.5)*0.09*Math.exp(-q.n*0.13);   // cắm phập: rung rồi tắt
+      else if(q.tg){ const u=Math.min(1,(q.n-30)/42), d=Math.max(0,Math.hypot(q.tg.x-q.x,q.tg.y-q.y)-(q.tg.size||20)), w=1+2.6*u;   // 🎯 tia khoá mục tiêu: rõ dần
+        ctx.fillStyle=`rgba(255,40,58,${0.15+0.6*u})`; ctx.beginPath(); ctx.moveTo(q.x+c*hl-s*w,q.y+s*hl+c*w); ctx.lineTo(q.x+c*d,q.y+s*d); ctx.lineTo(q.x+c*hl+s*w,q.y+s*hl-c*w); ctx.closePath(); ctx.fill(); }
+      _idSword(q.x,q.y,a,q.L,0.5); } }); }
+function _idCut(x,y,a,L){ fanFx.push({t:0,T:13,draw(q){ const u=q.t/q.T, l=L*(0.6+0.4*_eo(u*2)), w=L*0.075*(1-u), c=Math.cos(a), s=Math.sin(a);   // vết cắt xuyên thân: thoi nhọn 2 đầu
+    for(const [k,col] of [[1.7,'rgba(160,0,18,'],[1,'rgba(255,60,74,'],[0.4,'rgba(255,245,242,']]){ ctx.fillStyle=col+(1-u*u)+')'; ctx.beginPath(); ctx.moveTo(x-c*l*0.5,y-s*l*0.5); ctx.lineTo(x-s*w*k,y+c*w*k); ctx.lineTo(x+c*l*0.5,y+s*l*0.5); ctx.lineTo(x+s*w*k,y-c*w*k); ctx.closePath(); ctx.fill(); } }}); }
+function _idBreak(q){ const b=_idBlade(); if(!b) return; const {x,y,a,L}=q, n=6, h=L*b.height/b.width, sd=tick%977, sw=b.width/n;   // 💔 gãy thành 6 khúc từ chính ảnh kiếm
+  fanFx.push({t:0,T:34,draw(p){ const t=p.t, u=t/p.T; ctx.globalAlpha=u<0.55?1:Math.max(0,1-(u-0.55)/0.45);
+    for(let i=0;i<n;i++){ const o=(i+0.5)/n*L-L/2, v=(1.4+_fh(i,sd)*2.4)*(1-u*0.4); ctx.save(); ctx.translate(x+Math.cos(a)*o-Math.cos(a+(_fh(i,sd+2)-0.5)*2.4)*v*t, y+Math.sin(a)*o-Math.sin(a+(_fh(i,sd+2)-0.5)*2.4)*v*t+0.05*t*t);
+      ctx.rotate(a+(_fh(i,sd+5)-0.5)*0.34*t); ctx.drawImage(b,i*sw,0,sw,b.height,-L/n/2,-h/2,L/n,h); ctx.restore(); } }}); }
+function _idJab(f,u,a){ const x=u.x-Math.cos(a)*(u.size||20)*0.8, y=u.y-Math.sin(a)*(u.size||20)*0.8, R=f.size;   // 👊 tay không: thọc thẳng, địch văng xa
+  fanFx.push({t:0,T:14,upd(q){ if(q.t<=4 && !f.dead){ f.x=Math.max(R,Math.min(W-R,f.x+Math.cos(a)*3.4)); f.y=Math.max(R,Math.min(H-R,f.y+Math.sin(a)*3.4)); } return true; },
+    draw(q){ const v=q.t/q.T; for(let i=-2;i<=2;i++){ const b=a+i*0.34, r0=R*(0.1+0.9*_eo(v*1.5)), l=R*(i?0.55:0.95)*(1-v), w=R*0.085*(1-v), c=Math.cos(b), s=Math.sin(b), px=x+c*r0, py=y+s*r0;
+      ctx.fillStyle=i%2?'rgba(255,60,74,0.9)':'rgba(255,250,248,0.95)'; ctx.beginPath(); ctx.moveTo(px-s*w,py+c*w); ctx.lineTo(px+c*l,py+s*l); ctx.lineTo(px+s*w,py-c*w); ctx.lineTo(px-c*l*0.3,py-s*l*0.3); ctx.closePath(); ctx.fill(); } }}); }
 
 const FAN_SKILLS = {
   // ————————————————————————————————————————————————————————————————
@@ -41489,90 +41591,92 @@ const FAN_SKILLS = {
   },
 
   // ————————————————————————————————————————————————————————————————
-  // #2 @RoxzagVax (Part 5, 25/11 cân lại): "Minion Spawns (every 8 seconds) Mini Clones of myself that is 2 hit/very low hp and
+  // #2 @RoxzagVax (làm lại 03/12 cho ĐÚNG comment): "Minion Spawns (every 8 seconds) Mini Clones of myself that is 2 hit/very low hp and
   //   deals 2.5 damage per touch · Myself: Punches the nearest entity after 2.5 seconds and the damage is 5 · Last Ability: Last breath
   //   makes me not die 1 time while killing all my minions and making my punches 1 second faster and plus 5 damage but i also become 40 hp"
-  //  → số nhân lên cho ngang meme thường: bản sao 80 máu (2 đòn) chạm 25 · đấm 70 / 2.5s · Last Breath: còn 400 máu, đấm 140 / 1.5s
+  //  → chỉ nhân SỐ cho ngang meme 1000 máu, giữ đúng tỉ lệ: đấm 70 · bản sao chạm 35 (một nửa) · Last Breath đấm 140 / 1.5s, còn 400 máu · bản sao chết sau ĐÚNG 2 đòn
   // ————————————————————————————————————————————————————————————————
   roxzagvax: {
     name: 'RoxzagVax', q: 2, avatar: 'assets/avatars/fan/roxzagvax.jpg', cmt: 'assets/fan-comments/roxzagvax.png',
     hp: 1000, size: 48, speed: 5,
-    desc: "Every 8s a mini clone of himself joins the fight (80 HP, hits on touch). Punches the nearest enemy every 2.5s. Last Breath: the first killing blow leaves him at 400 HP, pops every clone, and his punches come faster and twice as hard.",
-    init(f){ const T=_fanTps(); f._rvPunchCD=Math.round(1.2*T); f._rvSpawnCD=Math.round(3*T); f._rvLB=false; f._rvLBT=0; },
+    desc: "Every 8s two mini clones of himself join the fight (they pop after 2 hits). Punches the nearest enemy every 2.5s. Last Breath: the first killing blow leaves him at 400 HP, pops every clone, and his punches come 1s faster and twice as hard.",
+    init(f){ const T=_fanTps(); f._rvPunchCD=Math.round(2.5*T); f._rvSpawnCD=Math.round(2*T); f._rvLB=false; f._rvLBT=0; _fanImg('rv_arm'); },
     tick(f, e, dist, cham){
       const T=_fanTps();
       if(f._rvLB) f._rvLBT++;
       else if(--f._rvSpawnCD<=0){ f._rvSpawnCD=Math.round(8*T);
-        if(mspClones.filter(c=>c.owner===f && c.kind==='rv' && !c.dead && c.hp>0).length<5){
-          _fanMinion(f,{kind:'rv', hp:80, dmg:25, hitCD:Math.round(0.6*T), size:f.size*0.5, spd:1.15});
-          spawnParticles(f.x,f.y,'#ff5252',10,false,true); playSample('ar_clone',0.45); } }
+        for(let i=0;i<2;i++){ const m=_fanMinion(f,{kind:'rv', hp:80, dmg:35, hitCD:Math.round(0.6*T), size:f.size*0.5, spd:1.15, onDeath:_rvFall});
+          m.takeDamage=function(d,atk,h,b,ic,fx){ _summonTakeDamage(this, d>0?(_killSilent?this.hp:b?Math.min(d,10):40):d, atk, h, b, ic, fx); };   // "2 hit": đòn nào cũng mất đúng nửa máu
+          _rvBuild(m); }
+        playSample('ar_clone',0.4,0.5); }
       if(--f._rvPunchCD>0 || f._isHardCC()) return;
       const t=_fanNearest(f,f.x,f.y); if(!t){ f._rvPunchCD=10; return; }
-      if(Math.hypot(t.x-f.x,t.y-f.y)-f.size-(t.size||20)>110){ f._rvPunchCD=6; return; }   // chưa tới tầm đấm: chờ
+      if(Math.hypot(t.x-f.x,t.y-f.y)-f.size-(t.size||20)>120){ f._rvPunchCD=4; return; }   // chưa tới tầm tay: chờ
       f._rvPunchCD=Math.round((f._rvLB?1.5:2.5)*T);
-      t.takeDamage(f._rvLB?140:70, f);
-      playSample('se_punch_heavy',0.55); addShake(f._rvLB?7:4,8); _hitParticles(t.x,t.y,f._rvLB?'#ff1744':'#ffd54f',9,false,true);
-      const a=Math.atan2(t.y-f.y,t.x-f.x), x0=f.x, y0=f.y, x1=t.x, y1=t.y, big=f._rvLB;
-      fanFx.push({ t:0, T:14, draw(q){ const u=q.t/q.T, k=u<0.4?u/0.4:1, fade=u<0.6?1:1-(u-0.6)/0.4, px=x0+(x1-x0)*k*0.8, py=y0+(y1-y0)*k*0.8, sz=big?46:36;   // 👊 nắm đấm phóng tới
-        ctx.globalAlpha=fade; ctx.translate(px,py); if(Math.cos(a)<0) ctx.scale(-1,1); ctx.font=`${sz}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('👊',0,0); } });
+      _rvPunch(f,t);
     },
     onHurt(f, dmg, atk){
       if(f._rvLB || f.hp-dmg>0 || (f._fanLives||1)>1) return false;   // còn mạng (bánh LIVES) thì để luật mạng lo trước
       f._rvLB=true; f._rvLBT=0; f.hp=400;   // 💀 LAST BREATH: không chết 1 lần
-      for(const c of mspClones) if(c.owner===f && c.kind==='rv') c.hp=0;   // bản sao nổ hết
-      spawnParticles(f.x,f.y,'#ff1744',24,false,true); playSample('se_charge',0.6); addShake(8,14);
+      for(const c of mspClones) if(c.owner===f && c.kind==='rv') c.hp=0;   // mọi bản sao chết theo
+      _rvBurst(f.x,f.y,20,f.size*2.4,null,true); playSample('se_charge',0.5,0.8); playSample('rv_oof',0.7); addShake(8,14);
       floatTexts.push({x:f.x,y:f.y-f.size-34,text:'LAST BREATH',color:'#ff1744',life:70,big:true});
       return true;
     },
     draw(f, s){
-      if(!f._rvLB) return;   // Last Breath: vòng đỏ đập như tim quanh quả bóng
-      const p=0.5+0.5*Math.sin(f._rvLBT*0.25);
-      ctx.save(); ctx.strokeStyle=`rgba(255,23,68,${0.5+0.4*p})`; ctx.lineWidth=Math.max(2,s*0.1); ctx.shadowColor='#ff1744'; ctx.shadowBlur=12;
-      ctx.beginPath(); ctx.arc(0,0,s*(1.1+0.06*p),0,Math.PI*2); ctx.stroke(); ctx.restore();
+      if(!f._rvLB) return;   // Last Breath: máu dồn ra rìa bóng theo nhịp tim (2 nhịp gần nhau) + vụn gạch đỏ bốc lên
+      const t=f._rvLBT/_fanTps(), b=(t*1.5)%1, p=Math.max(Math.exp(-b*9),0.75*Math.exp(-Math.abs(b-0.26)*11)), k=Math.min(1,t*3);
+      ctx.save(); const g=ctx.createRadialGradient(0,0,s*(0.5-0.12*p),0,0,s); g.addColorStop(0,'rgba(200,0,24,0)'); g.addColorStop(0.75,`rgba(214,0,28,${(0.35+0.3*p)*k})`); g.addColorStop(1,`rgba(90,0,10,${(0.75+0.2*p)*k})`);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,s*0.95,0,Math.PI*2); ctx.fill();
+      for(let i=0;i<7;i++){ const u=(t*0.8+i/7)%1; _rvBlock((_fh(i,5)-0.5)*s*1.7, s*(0.5-1.9*u), s*0.13*(1-u*0.6), u*4+i, i%2?'#ff2b3d':'#7d0012', k*Math.sin(u*Math.PI)); }
+      ctx.restore();
     },
   },
 
   // ————————————————————————————————————————————————————————————————
-  // #3 @InaudibleDisc (Part 6, bản rút gọn 25/11 — bản gốc quá dài / OP so với luật kênh): "I take 8% max health damage from all
-  //   attacks with 1s immunity between hits · I deal 20% of missing health as contact damage with 0.4s cooldown · I throw a sword every
-  //   7 seconds… it lodges on the wall and re-aims at an enemy after 0.5s, then flies again after 0.7s of lockon, breaking when it hits
-  //   the 2nd wall" (kiếm vẽ theo ảnh đại diện của anh ta: kiếm đen trên nền đỏ)
-  //  → mọi đòn = đúng 80, miễn 0.8s · chém 25 + 15% máu đã mất mỗi 0.8s · kiếm ném 12% máu tối đa của mục tiêu.
-  //    BỎ: miễn chiêu giết ngay / miễn hút máu / bánh recruit đảo ngược (quá phức tạp, báo anh)
+  // #3 @InaudibleDisc (làm lại 03/12 cho ĐÚNG comment, trước là bản rút gọn): "I take 8% max health damage from all attacks with 1s immunity ·
+  //   immune to instakills + lifesteal · I deal 20% of missing health as contact damage with 0.4s cooldown, I swing with a sword (pfp) ·
+  //   I throw a sword every 7 seconds i am in melee form, 15% max health as damage, ignoring immortality/resist · lodges on the wall, re-aims after 0.5s,
+  //   flies again after 0.7s of lockon, breaking at the 2nd wall · throw takes 0.5s to prepare (no melee meanwhile) · melee −50% + a jab with high knockback while the sword flies"
+  //  KHÔNG làm phần "Bonus Nerf if you want to add it" (bánh recruit đảo ngược) — comment ghi là tuỳ chọn.
   // ————————————————————————————————————————————————————————————————
   inaudibledisc: {
     name: 'InaudibleDisc', q: 3, avatar: 'assets/avatars/fan/inaudibledisc.jpg', cmt: 'assets/fan-comments/inaudibledisc.png',
-    hp: 1000, size: 48, speed: 5,
-    desc: "Every hit on it deals exactly 80, then it shrugs off everything for 0.8s — small pokes hurt, huge blows barely matter. Its slashes hit harder the more HP it is missing, and every 7s it hurls its sword, which sticks in a wall, re-aims and flies again.",
-    init(f){ const T=_fanTps(); f._idImm=0; f._idCD=0; f._idThrowCD=Math.round(3*T); f._idSwordOut=false; },
+    hp: 1000, size: 48, speed: 5, noInsta: true, noSteal: true,
+    desc: "Every hit costs it exactly 8% max HP, then it is immune for 1s. Its sword swings deal 20% of its own missing HP. Every 7s it hurls the sword: 15% max HP, straight through immortality. It sticks in a wall, re-aims and flies again.",
+    init(f){ const T=_fanTps(); f._idImm=0; f._idCD=0; f._idThrowCD=Math.round(7*T); f._idMode='melee'; f._idT=0; f._idSw=null; f._idDir=1; f._idFx=null; _fanImg('id_sword'); },
     tick(f, e, dist, cham){
-      const T=_fanTps();
+      const T=_fanTps(); _idHold(f);
       f._idImm=Math.max(0,f._idImm-1); f._idCD=Math.max(0,f._idCD-1);
       if(f._isHardCC()) return;
-      if(f._idCD<=0){ const t=_fanNearest(f,f.x,f.y);
-        if(t && Math.hypot(t.x-f.x,t.y-f.y)<f.size+(t.size||20)+MELEE_REACH){
-          t.takeDamage(Math.round(25+0.15*Math.max(0,f.maxHp-f.hp)), f); f._idCD=Math.round(0.8*T);
-          playSample('se_slash',0.35); _hitParticles(t.x,t.y,'#ff1744',6,false,true);
-          const a=Math.atan2(t.y-f.y,t.x-f.x), o=f;
-          fanFx.push({ t:0, T:10, draw(q){ const u=q.t/q.T, R=o.size+26; ctx.globalCompositeOperation='lighter';   // vệt chém đỏ
-            ctx.strokeStyle=`rgba(255,40,60,${0.85*(1-u)})`; ctx.lineWidth=7*(1-u)+2; ctx.lineCap='round';
-            ctx.beginPath(); ctx.arc(o.x,o.y,R,a-1.1+u*0.6,a+0.5+u*0.6); ctx.stroke(); } }); } }
-      if(!f._idSwordOut && --f._idThrowCD<=0){ const t=_fanNearest(f,f.x,f.y); if(t){ f._idThrowCD=Math.round(7*T); _idThrow(f,t); } else f._idThrowCD=10; }
+      const t=_fanNearest(f,f.x,f.y);
+      if(f._idMode==='charge'){ if(--f._idT<=0){ if(t) _idThrow(f,t); else { f._idMode='melee'; f._idThrowCD=10; } } return; }   // đang gồng ném: không chém được
+      const fly=f._idMode==='fly';
+      if(!fly && --f._idThrowCD<=0 && t && !f._idSw){ f._idMode='charge'; f._idT=Math.round(0.5*T); return; }
+      if(f._idCD>0 || !t) return;
+      const dmg=Math.round(0.2*Math.max(0,f.maxHp-f.hp)*(fly?0.5:1)); if(dmg<1) return;   // chưa mất máu = 0 dame, đúng comment
+      const near=_fanFoesOf(f).filter(u=>Math.hypot(u.x-f.x,u.y-f.y)<f.size+(u.size||20)+MELEE_REACH); if(!near.length) return;
+      f._idCD=Math.round(0.4*T); const a=Math.atan2(t.y-f.y,t.x-f.x);
+      for(const u of near){ u.takeDamage(dmg, f); if(fly){ const b=Math.atan2(u.y-f.y,u.x-f.x); if(!u.dead) _arKnock(u,b); _idJab(f,u,b); } }
+      if(fly) playSample('se_punch_heavy',0.35,0.35); else { f._idDir=-f._idDir; f._idSw={t:0,a,d:f._idDir}; playSample('se_slash',0.32,0.3); }
     },
     onHurt(f, dmg, atk){
       if(f._idPass) return false;
-      if(f._idImm>0) return true;                       // đang miễn: bỏ qua đòn
-      f._idImm=Math.round(0.8*_fanTps());
-      f._idPass=true; try{ f.takeDamage(80, atk); } finally{ f._idPass=false; }   // mọi đòn thành đúng 80
+      if(f._idImm>0) return true;                       // đang miễn 1s: bỏ qua đòn
+      f._idImm=Math.round(1.0*_fanTps());
+      const ks=_killSilent, se=_susEjectKill, sm=_smExecKill; _killSilent=_susEjectKill=_smExecKill=false;   // miễn chiêu giết ngay: cũng chỉ là 1 đòn 8%
+      f._idPass=true; try{ f.takeDamage(Math.round(0.08*f.maxHp), atk, false, false, '', null, false, true); } finally{ f._idPass=false; _killSilent=ks; _susEjectKill=se; _smExecKill=sm; }
       return true;
     },
     draw(f, s){
-      if(!(f._idImm>0)) return;   // vừa ăn đòn: lớp khiên mờ
-      ctx.save(); ctx.strokeStyle=`rgba(255,255,255,${0.15+0.35*f._idImm/(0.8*_fanTps())})`; ctx.lineWidth=Math.max(2,s*0.07);
-      ctx.beginPath(); ctx.arc(0,0,s*1.12,0,Math.PI*2); ctx.stroke(); ctx.restore();
+      _idHold(f); const T=_fanTps(); if(!(f._idImm>0)) return;   // vừa ăn đòn: lớp kính bọc quanh bóng, loé lên rồi tan dần trong 1s
+      const u=1-f._idImm/T, k=u<0.08?u/0.08:1-(u-0.08)/0.92; ctx.save();
+      const g=ctx.createRadialGradient(0,0,s*0.72,0,0,s*1.12); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.8,`rgba(255,225,225,${0.5*k})`); g.addColorStop(1,`rgba(255,255,255,${0.1*k})`);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,s*1.12,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0,0,s*1.02,0,Math.PI*2); ctx.clip(); const x=(-1.4+2.8*Math.min(1,u*2.6))*s; ctx.fillStyle=`rgba(255,255,255,${0.4*k})`;   // vệt sáng quét chéo mặt kính
+      ctx.beginPath(); ctx.moveTo(x-s*0.1,-s*1.1); ctx.lineTo(x+s*0.22,-s*1.1); ctx.lineTo(x-s*0.35,s*1.1); ctx.lineTo(x-s*0.67,s*1.1); ctx.closePath(); ctx.fill(); ctx.restore();
     },
   },
-
 
 };
 
