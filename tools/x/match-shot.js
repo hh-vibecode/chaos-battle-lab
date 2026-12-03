@@ -1,0 +1,24 @@
+// 📸 CHỤP NHANH trận 1vs1 (Mac): ảnh tĩnh ở các giây cho trước, vài giây / trận — soát thanh máu, VFX, bố cục mà KHÔNG phải quay video (không ghi lịch sử trận).
+//   NODE_PATH=<playwright> node tools/x/match-shot.js <thư mục> --p "doge:boxingcat,kingcheems:poordog" [--at 4,8] [--seed 2] [--arena blue] [--w 720]
+//   Ra <thư mục>/<a>-<b>-<giây>.jpg + all.jpg (ghép ngang tất cả)
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { execFileSync } = require('child_process'), core = require('./match-core.js');
+const ROOT = path.resolve(__dirname, '../..'), args = process.argv.slice(2), OUT = path.resolve(args[0]), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const PAIRS = opt('--p', 'cheems:huhcat').split(',').map(x => x.split(':')), AT = opt('--at', '4,8').split(',').map(Number), SEED = +opt('--seed', 2), CW = +opt('--w', 720), ARENA = opt('--arena', 'blue');
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true }); const srv = await core.serveRoot(ROOT), DURS = core.audioDurations(ROOT), files = [];
+  const br = await chromium.launch({ args: ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
+  require('./ram-guard.js')({ name: 'match-shot', onLow: () => { try { br.close(); } catch (e) {} } });
+  try { for (const [A, B] of PAIRS) {
+    const pg = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: core.VIEW(CW).deviceScaleFactor }); pg.on('pageerror', e => console.log('⚠️', A, B, e.message.slice(0, 160)));
+    await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?lean=1&arena=${ARENA}`); await pg.waitForFunction(() => !document.getElementById('bootScreen'), null, { timeout: 120000 });
+    await pg.evaluate(core.PAGE_PICK, { A, B, cw: CW }); await pg.evaluate(async g => { await Promise.all(g.map(k => ASSETS.loadChar(k))); }, [A, B]);   // trang nhẹ (?lean=1): nạp đủ đồ 2 meme TRƯỚC khi đóng băng đồng hồ
+    await pg.waitForLoadState('networkidle').catch(() => {}); await pg.waitForTimeout(400); await pg.evaluate(() => document.fonts.ready);
+    await pg.evaluate(core.PAGE_MUSIC, { DURS }); await pg.evaluate(core.PAGE_START, SEED); for (let i = 0; !(await pg.evaluate(() => fighters.length >= 2 && __raf.size > 0)); i++) { if (i > 200) throw new Error(A + ' vs ' + B + ': trận không bắt đầu'); await new Promise(r => setTimeout(r, 100)); }   // KHÔNG dùng waitForFunction: nó chờ bằng rAF / timer của trang, mà đồng hồ trang đã là đồng hồ ảo
+    const cdp = await pg.context().newCDPSession(pg), rc = await pg.evaluate(() => { const r = document.getElementById('arena').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }); let t = 0;
+    for (const at of AT) { await pg.evaluate(core.STEP, { n: Math.round((at - t) * 60), FPS: 60, stopAt: 600 }); t = at;
+      const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90, clip: { ...rc, scale: 1 } }), f = path.join(OUT, `${A}-${B}-${at}.jpg`); fs.writeFileSync(f, Buffer.from(data, 'base64')); files.push(f); }
+    await pg.close(); console.log('📸', A, 'vs', B); }
+  } finally { await br.close(); srv.close(); }
+  if (files.length > 1) execFileSync('ffmpeg', ['-y', '-v', 'error', ...files.flatMap(f => ['-i', f]), '-filter_complex', files.map((_, i) => `[${i}]scale=480:-2[a${i}]`).join(';') + ';' + files.map((_, i) => `[a${i}]`).join('') + `hstack=${files.length}`, path.join(OUT, 'all.jpg')]);
+  process.exit(0);
+})().catch(e => { console.error('❌', e.message); process.exit(1); });

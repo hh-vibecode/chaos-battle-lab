@@ -5890,7 +5890,7 @@ const BX_NUM_COL=[['#ffffff','#cfd8dc',null],['#fff8e1','#ffca28','255,200,80'],
 function _bxDrawCounter(f,dmg,tier){
   if(f._bxLastDmg!==dmg){ if(f._bxLastDmg!=null && dmg>f._bxLastDmg) f._bxPop=tick; f._bxLastDmg=dmg; }
   const pop=Math.max(0,1-(tick-(f._bxPop??-99))/8), sc=1+0.35*pop*pop, fs=16+tier*3, C=BX_NUM_COL[tier];
-  const jx=tier>=3?Math.sin(tick*2.1)*1.2:0, jy=tier>=3?Math.cos(tick*2.7):0, x=f.x+jx, y=f.y-f.size-60+jy, txt=String(dmg);   /* nằm TRÊN thanh máu */
+  const jx=tier>=3?Math.sin(tick*2.1)*1.2:0, jy=tier>=3?Math.cos(tick*2.7):0, x=f.x+jx, y=_footY(f)+8+jy, txt=String(dmg);   /* dưới chân */
   ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc);
   ctx.font=`italic 900 ${fs}px "Arial Black","Impact",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
   const tw=ctx.measureText(txt).width;
@@ -7681,7 +7681,7 @@ function _cnDrawOver(){
     const n=o._cnReady ? CN_UNLOCK_HITS : Math.min(CN_UNLOCK_HITS, o._cnHits||0);
     if(n<=0 || cnCooks.some(c=>c.e===o)) continue;
     const d=o.size*0.7, full=n>=CN_UNLOCK_HITS;
-    let x=o.x-d/2, y=o.y-o.size*1.75-d/2;
+    let x=o.x-d/2, y=_footY2(o)-4;
     if(full){ x+=Math.sin(now/38)*d*0.05; y+=Math.cos(now/47)*d*0.04; }        // rung nhẹ
     ctx.save();
     if(full){                                                                // quầng sáng vàng phập phồng
@@ -8791,7 +8791,7 @@ function _frDraw(){
   // 👁️ dấu đánh dấu: 2 con mắt mèo tím sáng lơ lửng trên đầu địch
   for(const o of fighters){
     if(!o._frMarked || o.dead || o._frMarked.dead) continue;   // Friend chết rồi thì thôi đánh dấu
-    const cx=o.x, cy=o.y-o.size-22-20, r=o.size*0.18, tm=Date.now()/1000, bl=0.75+0.25*Math.sin(tm*4);
+    const cx=o.x, cy=_footY2(o)+6, r=o.size*0.18, tm=Date.now()/1000, bl=0.75+0.25*Math.sin(tm*4);
     // 👀 con ngươi ĐẢO QUA LẠI: liếc sang 1 bên, đứng lại một nhịp rồi liếc sang bên kia (không lắc đều như con lắc)
     const _ph=(tm*0.55)%1, _lk=_ph<0.3 ? -1 : _ph<0.5 ? -1+2*((_ph-0.3)/0.2) : _ph<0.8 ? 1 : 1-2*((_ph-0.8)/0.2);
     const _look=_lk*r*0.38;
@@ -11232,7 +11232,7 @@ function _pdDrawOver(){
     ctx.restore(); }
   // 🪷 BẢNG CÔNG ĐỨC (karma âm) trên đầu kẻ đã đánh Poor Dog
   for(const F of fighters){ const K=F._pdKarma||0; if(F.dead || K<=0) continue;
-    const jit=tick-(F._pdKarmaT||-99)<10?(Math.random()-0.5)*3:0, x=F.x+jit, y=F.y-F.size*1.05-50, w=146, h=24;
+    const jit=tick-(F._pdKarmaT||-99)<10?(Math.random()-0.5)*3:0, x=F.x+jit, y=_footY2(F)+10, w=146, h=24;
     ctx.save(); ctx.translate(x,y);
     const gr=ctx.createLinearGradient(0,-h/2,0,h/2); gr.addColorStop(0,'#6b4220'); gr.addColorStop(1,'#3a2210');
     ctx.fillStyle=gr; ctx.strokeStyle='#e6c25a'; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(-w/2,-h/2,w,h,6); ctx.fill(); ctx.stroke();
@@ -11242,7 +11242,7 @@ function _pdDrawOver(){
     ctx.restore(); }
   for(const p of pdTexts){ const F=p.F; if(!F || F.dead) continue; const u=p.t/60;   // "-63 karma" bay lên từ bảng
     ctx.save(); ctx.globalAlpha=Math.min(1,(1-u)*2); ctx.textAlign='center'; ctx.font='bold 12px "Press Start 2P",monospace'; ctx.lineWidth=3; ctx.strokeStyle='#1a0b05';
-    const tx=F.x+p.ox, ty=F.y-F.size*1.05-68-u*34; ctx.strokeText('-'+p.n+' karma',tx,ty); ctx.fillStyle='#d58cff'; ctx.fillText('-'+p.n+' karma',tx,ty); ctx.restore(); }
+    const tx=F.x+p.ox, ty=_footY2(F)+30+u*20; ctx.strokeText('-'+p.n+' karma',tx,ty); ctx.fillStyle='#d58cff'; ctx.fillText('-'+p.n+' karma',tx,ty); ctx.restore(); }
   _pdDrawLeaves();
 }
 // 🍂 gió thổi lá thu bay ngang sân
@@ -12018,7 +12018,7 @@ function _lbDrawTop(){
       if(flOk){ const sz=f.size*(2+5*u); ctx.globalAlpha=a; ctx.drawImage(FL,f.x-sz,f.y-sz,sz*2,sz*2); } }
     ctx.restore(); }
   for(const f of fighters){ if(f.type!=='lebronsunshine' || f.dead || !f._lbSun) continue; const S=f._lbSun;   // ☀☀ vạch còn lại
-    for(let k=0;k<LB_LIVES;k++){ const on=k<S.lives, x=f.x+(k-(LB_LIVES-1)/2)*22, y=f.y-f.size*1.9; ctx.save(); ctx.globalAlpha=on?1:0.25; ctx.font='bold 18px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('☀️',x,y); ctx.restore(); } }
+    for(let k=0;k<LB_LIVES;k++){ const on=k<S.lives, x=f.x+(k-(LB_LIVES-1)/2)*22, y=f.y+f.size*1.9; ctx.save(); ctx.globalAlpha=on?1:0.25; ctx.font='bold 18px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('☀️',x,y); ctx.restore(); } }
   for(const u of fighters){ if(u.dead) continue;
     if(u._lbBlind!=null && tick-u._lbBlind<LB_BLIND_T){ const k=1-(tick-u._lbBlind)/LB_BLIND_T; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.fillStyle=`rgba(255,250,220,${0.85*k})`;   // ✨ đang loá
       for(let j=0;j<3;j++){ const a=tick*0.15+j*2.1, x=u.x+Math.cos(a)*u.size*0.5, y=u.y-u.size*0.55+Math.sin(a)*u.size*0.18, r=u.size*0.16*(0.6+0.4*Math.sin(tick*0.3+j));
@@ -13010,7 +13010,7 @@ function _cxDrawOver(){
     ctx.restore(); }
   // ⏳ Loading… trên đầu kẻ đang bị treo gói dame
   for(const o of [...fighters, ...cxPendSummons()]){ if(!o || o.dead || !(o._cxPend>0)) continue;
-    const y=Math.max(14,o.y-(o.size||20)-22-27), x=o.x; ctx.save();
+    const y=_footY2(o)+6, x=o.x; ctx.save();
     const txt='Loading... '+Math.round(o._cxPend); ctx.font='6px "Press Start 2P",monospace'; const tw=ctx.measureText(txt).width, pw=tw+22, ph=13;
     ctx.fillStyle='rgba(8,20,60,0.88)'; ctx.strokeStyle='#5c8dff'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(x-pw/2,y-ph/2,pw,ph,3); ctx.fill(); ctx.stroke();
     const sx=x-pw/2+8; for(let i=0;i<8;i++){ const a=i/8*Math.PI*2+tick*0.18, al=((i+Math.floor(tick*0.18/(Math.PI/4)))%8)/8;
@@ -13750,7 +13750,7 @@ function _btcCoin(x,y,r,rot){ const w=Math.max(0.18,Math.abs(Math.cos(rot))); ct
   if(w>0.4){ ctx.beginPath(); ctx.ellipse(x,y,r*w*0.55,r*0.6,0,0,Math.PI*2); ctx.lineWidth=Math.max(0.8,r*0.16); ctx.strokeStyle='#a86a00'; ctx.stroke(); } }
 // 💰 số xu trên đầu Battle Cat: càng nhiều càng to, lên bậc mới thì nảy
 function _btcMoneyDraw(f){ if(f.dead || btcGod || (f.hp||0)<=0 || _sdGone(f)) return; const B=_btcS(f), m=_btcMoney(f), t=B.ti+1, p=B.pop>0?Math.sin(B.pop/22*Math.PI):0, u=W/480;
-  const fs=(13+t*1.7)*u*(1+0.35*p), y=Math.max(-fs*0.4,f.y-f.size-36*u-fs*0.45), txt=m.toLocaleString('en-US');
+  const fs=(13+t*1.7)*u*(1+0.35*p), y=_footY(f)+fs*0.35, txt=m.toLocaleString('en-US');
   ctx.save(); ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.lineJoin='round';
   const r=fs*0.48, tw=ctx.measureText(txt).width, x0=Math.max(2*u,Math.min(W-tw-r*2.4-2*u,f.x-(tw+r*2.4)/2));
   _btcCoin(x0+r,y,r,tick*0.07); ctx.lineWidth=fs*0.28; ctx.strokeStyle='#111'; ctx.strokeText(txt,x0+r*2.4,y); ctx.fillStyle=p>0.1?'#ffffff':'#ffd54f'; ctx.fillText(txt,x0+r*2.4,y); ctx.restore(); }
@@ -15861,7 +15861,7 @@ function _sdDraw(){
       for(let k=0;k<f._sdShield;k++) ctx.drawImage(_emojiSprite('🛡️',80), -R*0.95+k*16, -R-6, 14, 14);
       ctx.restore(); }
     // ⛧ ngôi sao quỷ trên đầu khi đang giữ buff bất tử của phù thuỷ / đang bất tử (phát sáng nhẹ)
-    if(f._sdWitchSave || (f._cgInvT||0)>0){ const _r=f.size*0.32; ctx.save(); ctx.shadowColor='#ff1744'; ctx.shadowBlur=10+6*Math.sin(tm*5); _sdDrawPentagram(f.x, f.y-f.size-22-6-_r, _r); ctx.restore(); }
+    if(f._sdWitchSave || (f._cgInvT||0)>0){ const _r=f.size*0.32; ctx.save(); ctx.shadowColor='#ff1744'; ctx.shadowBlur=10+6*Math.sin(tm*5); _sdDrawPentagram(f.x, _footY2(f)+_r-2, _r); ctx.restore(); }
     // 🔫 súng thợ săn đưa — cầm bên cạnh, chĩa về phía địch
     if((f._sdGun||0)>0){
       const e=_sdFoe(f), ang=e?Math.atan2(e.y-f.y,e.x-f.x):0, gs=f.size*1.2;
@@ -17782,7 +17782,7 @@ function _mcDrawHud(f){ const MC=f._mc; if(!MC) return;
   // (không hiện câu đang ghép — người xem tự để ý từng từ để ghép lại câu)
   if(MC.st==='cd' || !MC.code) return;
   const n=MC.st==='type'?MC.i:MC.code.length, from=0, syms=MC.code.slice(from,n);
-  const x=f.x, y=f.y-f.size-58, w=Math.max(46,22+MC.code.length*12), h=40;
+  const x=f.x, y=_footY(f)+18, w=Math.max(46,22+MC.code.length*12), h=40;
   ctx.save(); ctx.fillStyle='rgba(8,22,14,0.86)'; ctx.strokeStyle='#66bb6a'; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(x-w/2,y-h/2,w,h,8); ctx.fill(); ctx.stroke();
   ctx.font='900 16px "Courier New",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; { const W=MC.letter, nd=MC.st==='type'?(MC.bnd||[]).filter(b=>b<=MC.i).length:W.length, cw=11, lx=x-(W.length-1)*cw/2; for(let k=0;k<W.length;k++){ ctx.fillStyle=k<nd?'#b9f6ca':k===nd?'#ffffff':'rgba(185,246,202,0.35)'; ctx.fillText(W[k],lx+k*cw,y-8); } }   // cả từ: chữ đã gõ sáng · đang gõ trắng · chưa gõ mờ
   ctx.shadowColor='#69f0ae'; ctx.shadowBlur=6; ctx.fillStyle='#e8fff0';
@@ -18835,35 +18835,50 @@ function _camPageFlash(a, dk, black){
 // 1443ms/frame, đẩy chúng ra ngoài khung nhìn còn 317ms, mà thu nhỏ còn 1px thì KHÔNG đổi gì
 // → chi phí nằm ở lệnh đổi trạng thái, không phải diện tích vẽ. Viền màu team vẫn còn, chỉ mất phần toả sáng.
 function _lowTier(u){ return (u && (u.maxHp||0)<=250); }
-const HP_BAR_W=1.46;   // 🩸 bề ngang thanh máu = 1.52 × cỡ meme ≈ 14% bề ngang video như kênh Spenn (anh 03/12; trước 2.2)
+// 🩸 (anh 03/12: "thanh máu mình khó nhìn quá") KIỂU MỚI: SỐ MÁU to trắng viền đen nằm TRÊN, thanh dày màu phẳng viền đen đậm ở dưới. Vẽ chung cho meme + quân triệu hồi + cảnh Gary (_hpBarPaint).
+const HP_BAR_W=1.5, HPB_H=9, HPB_NUM=17;   // bề ngang = ×cỡ meme (~14% bề ngang video) · thanh cao 9 · số cao 17
+function _hpBarPaint(cx,hy,bw,h,o){   // hy = mép trên thanh · o: hp, max, trail, col, num (cỡ chữ, 0 = không số), ncol, shield (0..1)
+  const bx=cx-bw/2, e=Math.max(1.3,h*0.24), rr=h*0.28, seg=(x,w,c)=>{ if(w>0.4){ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(x,hy,w,h,Math.min(rr,w/2)); ctx.fill(); } };
+  const fw=bw*Math.max(0,Math.min(1,o.hp/o.max)), tw=bw*Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), sw=bw*(o.shield||0);
+  ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(bx-e,hy-e,bw+sw+e*2,h+e*2,rr+e); ctx.fill();
+  seg(bx,bw,'#3b4054'); if(tw>fw+0.5) seg(bx,tw,'#ffe08a'); seg(bx,fw,o.col); if(sw) seg(bx+bw,sw,'#2196f3');
+  ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fillRect(bx+rr*0.5,hy+h*0.64,Math.max(0,fw-rr),h*0.36);   // nửa dưới đậm hơn 1 tông
+  if(!o.num) return;
+  ctx.font=`900 ${o.num}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  ctx.strokeStyle='#0a0c14'; ctx.lineWidth=o.num*0.32; const ty=hy-e-o.num*0.45, t=String(Math.ceil(o.hp)); ctx.strokeText(t,cx,ty); ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t,cx,ty); }
+// 👣 (anh 03/12: "trên chỉ có thanh máu thôi, thanh nộ các thứ cho hết xuống dưới chân") MỌI thanh nộ / số đếm / icon trạng thái vẽ từ _footY(f) trở xuống; dấu do ĐỊCH gắn lên (karma, chảo, mắt Friend…) dùng _footY2 để không đè lên thanh riêng của con đó.
+// ⏱️ (anh 03/12) THANH HỒI CHIÊU ngay DƯỚI thanh máu, không chữ: đầy (vàng) = dùng được chiêu. Con nhiều chiêu → chia đoạn (Gigacat hoá Giga: 2 nửa = 2 chiêu). Trên đầu CHỈ có thanh máu + thanh này.
+//    CD_OF: meme → các đồng hồ ĐẾM LÙI hồi chiêu của nó ('_gk.cdG' = f._gk.cdG). Meme mới có chiêu hồi → thêm vào đây. Độ dài mỗi lượt tự nhớ (lúc đồng hồ nhảy lên), đoạn nào chưa từng chạy thì chưa hiện.
+const CD_OF={ ricardo:['ricardoDanceCooldown'], huhcat:['cooldown'], popcat:['cooldown'], beluga:['belugaChatCD'], screamcat:['screamCooldown'], thevoid:['voidBlackHoleCD'], germancat:['germanSpeechCD'], uiacat:['oiiaIdleTimer'], bananacat:['_cryCD'], suscat:['_susCD'],
+  depressedcat:['sadLamentCD'], drivercat:['driverCarCD'], snoozecat:['snoozeCD'], hecker:['_heckerCycleCD'], commandercat:['_cm.shotCD'], holycat:['_holyCD'], knifecat:['_knifeCD'], batcat:['_brCD','_grappleCD'], bibilabu:['_bb.mcd','_bb.cd'], applecat:['_appleCD'], catvader:['_cvRangedCD'],
+  kingcheems:['_kcLaserCD','_kcHealCD'], kermit:['_kmWaveCD'], yellingwomen:['_ywCD'], pakistanguy:['_pgCD'], flowercat:['_flowerCD'], loadingcat:['_loadPhaseTimer'], mewingcat:['_mewCD'], coughcat:['_coughCD'], rubikcat:['_rbChargeTimer'], capybara:['_cbChargeCD'], aliencat:['_acUfoCD'],
+  calmdog:['_cdTimer'], cryingcat:['_ccBeamCD'], scareddog:['_sdGhostCD'], infinitydoge:['_idSplitT'], slapcat:['_slapCD'], windguy:['_wgEventCD'], rickroll:['_rrNextAt'], stalincat:['_slHammerCD'], vampirecat:['_vampDodgeCD'], bongocat:['_bongoPrepCD'], trollface:['_tfCD'], dawae:['_dawaeCD'],
+  friend:['_frCD','_frNightCD'], berserkcat:['cooldown'], scootercat:['_scCD'], cornelius:['_cnCD'], chonkydog:['_cdgCD'], clappingcat:['_clapCD'], doorbellchud:['_dcBellCD'], alottadameguy:['_ldSprayCD'], summonercat:['_smn.cd'], evilgary:['_egAbsCD','_egCD'], meowl:['_mwl.cd','_mwl.songCd'], sans:['_sx.gb'],
+  perry:f=>f._pr && f._pr.form==='ag' ? ['_pr.cbCd','_pr.hkCd'] : ['_pr.chatCd'], gigachadcat:f=>_gkGiga(f) ? ['_gk.cdG','_gk.cdS'] : [], poordog:['_pd.evCd'], ninjacat:['_njKunaiCD'], saiyanmarmot:['_mm.cd'], droolingcat:['_dlFinCD'], duolingo:['_duo.shot','_duo.frz'], breadcat:['_bc.cd'],
+  lebronsunshine:['_lbSpCD'], friendeldritch:['_feRoarCD'], angrycat:['_ac.cd'], arabiccat:['_arCD'] };
+const GAUGE_H=5, _hpBarY=f=>Math.max(6,f.y-f.size-19-(CD_OF[f.type]?8:0)), _gaugeY=f=>_footY(f)-2;   // _gaugeY: thanh nộ / stack dưới chân
+function _cdPaint(f,x,y,w){ let L=CD_OF[f.type]; if(!L) return; if(typeof L==='function') L=L(f);
+  const M=f._cdMem||(f._cdMem={}), S=[];
+  for(const k of L){ const d=k.indexOf('.'), o=d<0?f:f[k.slice(0,d)], v=o?o[d<0?k:k.slice(d+1)]:undefined; if(typeof v!=='number') continue;
+    const m=M[k]||(M[k]={l:0,x:0}); if(v>m.l+3) m.x=v; m.l=v; if(m.x>0) S.push(Math.max(0,Math.min(1,1-v/m.x))); }
+  if(!S.length) return; const g=2.6, sw=(w-g*(S.length-1))/S.length, h=4.2;
+  S.forEach((k,i)=>{ const sx=x+i*(sw+g); ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(sx-1.6,y-1.6,sw+3.2,h+3.2,2.4); ctx.fill(); ctx.fillStyle='#3b4054'; ctx.fillRect(sx,y,sw,h);
+    if(k>0){ ctx.fillStyle=k>=0.999?'#ffe14d':'#7db4ff'; ctx.fillRect(sx,y,sw*k,h); } }); }
+function _gaugePaint(f,k,c0,c1,flash){ const w=f.size*HP_BAR_W, x=f.x-w/2, y=_gaugeY(f), fw=w*Math.max(0,Math.min(1,k));
+  ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(x-1.6,y-1.6,w+3.2,GAUGE_H+3.2,3); ctx.fill(); ctx.fillStyle='#3b4054'; ctx.fillRect(x,y,w,GAUGE_H); if(fw<=0) return;
+  const g=ctx.createLinearGradient(x,0,x+w,0); g.addColorStop(0,c0); g.addColorStop(1,c1); ctx.fillStyle=g; ctx.fillRect(x,y,fw,GAUGE_H);
+  if(flash>0){ ctx.fillStyle=`rgba(255,255,255,${flash})`; ctx.fillRect(x,y,fw,GAUGE_H); } }
+const FOOT_OWN=new Set(['doge','grumpycat','mewingcat','chillguy','angrycat','smartguy','hecker','boxingcat','ricardo','calmdog','battlecat','morsecat','rubikcat','supremearbiter','sans','drivercat','gigachad']);
+const _footY=f=>f.y+f.size*1.28+6, _footY2=f=>_footY(f)+(FOOT_OWN.has(f.type)?22:0);
+const _hpCol=p=>p>0.55?'#3ecf5a':p>0.28?'#ffab2e':'#ff4d4d';
 function _drawUnitHpBar(u){
   _arPin(u);   // 🗿 quân triệu hồi đang là tượng: ghim lại đúng chỗ trước khi vẽ
   const sz=u.size;
   const k=Math.max(0.55, Math.min(1, sz/50));       // hệ số thu nhỏ theo cỡ avatar
-  const bw=sz*HP_BAR_W*0.9, bh=Math.max(4, 6.5*k), br=bh/2;
-  const bx=u.x-bw/2, by=Math.max(4, u.y-sz-22*k);
-  ctx.save();
-  ctx.fillStyle='#1a1a2a'; ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.fill();
-  ctx.fillStyle='#2a2a3a'; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,br); ctx.fill();
-  const pct=Math.max(0,Math.min(1,u.hp/u.maxHp));
-  const fw=bw*pct;
   if(u._hpTrail===undefined) u._hpTrail=u.hp;
   if(u._hpTrail>u.hp) u._hpTrail-=Math.max(1.5,(u._hpTrail-u.hp)*0.10);
   if(u._hpTrail<u.hp) u._hpTrail=u.hp;
-  const tw=Math.max(0,bw*Math.min(1,u._hpTrail/u.maxHp));
-  if(tw>fw+0.5){ ctx.fillStyle='#ffd23f'; ctx.beginPath(); ctx.roundRect(bx,by,tw,bh,tw>bh?br:tw/2); ctx.fill(); }
-  ctx.fillStyle=pct>0.55?'#22c55e':pct>0.28?'#f59e0b':'#ef4444';
-  ctx.beginPath(); ctx.roundRect(bx,by,fw,bh,fw>bh?br:fw/2); ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,0.18)';
-  ctx.beginPath(); ctx.roundRect(bx+2,by+1,Math.max(0,fw-4),Math.floor(bh*0.4),2); ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.stroke();
-  ctx.font=`bold ${(8.4*k).toFixed(1)}px "Press Start 2P",monospace`;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,0.85)'; ctx.lineWidth=2.2;
-  ctx.strokeText(Math.ceil(u.hp), u.x, by+bh/2+0.5);
-  ctx.fillStyle='#ffffff';
-  ctx.fillText(Math.ceil(u.hp), u.x, by+bh/2+0.5);
+  ctx.save(); _hpBarPaint(u.x, Math.max(6,u.y-sz-19*k), sz*HP_BAR_W*0.9, Math.max(4.5,HPB_H*0.85*k), {hp:u.hp, max:u.maxHp, trail:u._hpTrail, col:_hpCol(u.hp/u.maxHp), num:HPB_NUM*0.9*k});
   ctx.restore();
 }
 // 🖼️ Ô CHỮ NHẬT PHỦ KÍN CẢ KHUNG NHÌN (toạ độ world). Mọi hiệu ứng "loá cả màn hình" (chớp trắng Flower Cat,
@@ -20158,11 +20173,7 @@ function _acDrawOver(){
       const K=AC_IMG.KUNAI; if(K.naturalWidth && A.st!=='slam'){ const kw=f.size*0.9, kh=kw*K.naturalHeight/K.naturalWidth; ctx.drawImage(K,L-kw*0.25,-kh/2,kw,kh); }
       ctx.restore(); }
     // thanh tức giận
-    const bw=f.size*1.6, bx=f.x-bw/2, by=f.y-f.size-58, k=A.anger/AC_ANGER_MAX;
-    ctx.save(); ctx.fillStyle='rgba(20,0,0,0.75)'; ctx.fillRect(bx-1,by-1,bw+2,7);
-    const g=ctx.createLinearGradient(bx,0,bx+bw,0); g.addColorStop(0,'#ff8a65'); g.addColorStop(1,'#d50000'); ctx.fillStyle=g; ctx.fillRect(bx,by,bw*k,5);
-    if(A.flash>0 || k>=0.9){ ctx.globalAlpha=k>=0.9?0.4+0.4*Math.sin(tick*0.5):A.flash/8; ctx.fillStyle='#fff'; ctx.fillRect(bx,by,bw*k,5); }
-    ctx.globalAlpha=1; ctx.font=`${Math.round(f.size*0.32)}px serif`; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillText('💢',bx-2,by+2.5); ctx.restore(); }
+    { const k=A.anger/AC_ANGER_MAX; ctx.save(); _gaugePaint(f,k,'#ff8a65','#d50000',k>=0.9?0.35+0.35*Math.sin(tick*0.5):A.flash>0?A.flash/8:0); ctx.restore(); } }
   for(let i=acFx.length-1;i>=0;i--){ const F=acFx[i]; F.t++; if(F.t>F.T){ acFx.splice(i,1); continue; } const k=F.t/F.T, fade=1-k;
     ctx.save();
     if(F.k==='hit'){ // bụi + đá vụn bắn ra khỏi tường, vòng xung kích, loé trắng lúc chạm — to dần theo pw
@@ -20247,7 +20258,7 @@ function _ccDrawOver(){ if(!ccKibs.length && !ccFx.length && !fighters.some(f=>f
     ctx.save(); ctx.globalAlpha=0.2*p; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(x,gy+r*0.55,r*0.8,r*0.26,0,0,Math.PI*2); ctx.fill(); ctx.restore();
     ctx.save(); ctx.translate(x,gy-h); ctx.rotate(K.rot); ctx.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s); ctx.restore(); }
   for(const u of fighters){ const E=u._ccEat; if(!E || u.dead) continue;
-    const k=E.t/E.T, R=Math.max(7,u.size*0.2), y=u.y-u.size-46-R;   // ⏳ vòng tiến độ ngấu nghiến — trên thanh máu, không đè
+    const k=E.t/E.T, R=Math.max(7,u.size*0.2), y=_footY2(u)+R;   // ⏳ vòng tiến độ ngấu nghiến — trên thanh máu, không đè
     ctx.save(); ctx.lineWidth=3.5; ctx.strokeStyle='rgba(20,10,0,0.6)'; ctx.beginPath(); ctx.arc(u.x,y,R,0,Math.PI*2); ctx.stroke();
     ctx.strokeStyle=CC_KIB_COL[E.i]; ctx.beginPath(); ctx.arc(u.x,y,R,-Math.PI/2,-Math.PI/2+Math.PI*2*k); ctx.stroke(); ctx.restore();
     if(!E.full){ const im=CC_KIB[E.i]; if(im.naturalWidth){ const s=r*1.5*(1-k*0.85)/Math.max(im.naturalWidth,im.naturalHeight);   // meme khác: hạt nhỏ dần trước miệng
@@ -20382,8 +20393,8 @@ function _sxBlit(f,img,x,y,al){ if(!img) return; const cr=img._crop, iw=cr?cr.sw
 function _sxFloorUT(){ if(!_sxUt()) return false; const u=W/480; ctx.save(); ctx.fillStyle='#000'; ctx.fillRect(-W*2,-H*2,W*5,H*5);
   ctx.strokeStyle='#fff'; ctx.lineWidth=4*u; ctx.strokeRect(-2*u,-2*u,W+4*u,H+4*u); ctx.restore(); return true; }
 // 🛡️ số lần né còn lại, ngay bên phải thanh máu (chữ pixel trắng; hết né → đỏ "0")
-function _sxDodgeTag(f,bx,by,bw,bh){ const n=f._sx.dg; ctx.save(); ctx.font='bold 9px "Press Start 2P",monospace'; ctx.textAlign='left'; ctx.textBaseline='middle';
-  const t='MISS '+n, x=bx+bw+5, y=by+bh/2+0.5; ctx.lineWidth=3; ctx.strokeStyle='#000'; ctx.strokeText(t,x,y); ctx.fillStyle=n>0?'#ffffff':'#ff3b3b'; ctx.fillText(t,x,y); ctx.restore(); }
+function _sxDodgeTag(f,bx,by,bw,bh){ const n=f._sx.dg; ctx.save(); ctx.font='bold 9px "Press Start 2P",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  const t='MISS '+n, x=f.x, y=_footY(f)+4; ctx.lineWidth=3; ctx.strokeStyle='#000'; ctx.strokeText(t,x,y); ctx.fillStyle=n>0?'#ffffff':'#ff3b3b'; ctx.fillText(t,x,y); ctx.restore(); }
 // ❤️ thanh máu kiểu Undertale: đỏ = máu mất · tím KR = vệt tụt dần · vàng = máu còn
 function _sxHpBar(f,bx,by,bw,bh){ const pct=Math.max(0,Math.min(1,f.hp/f.maxHp));
   if(f._hpTrail===undefined) f._hpTrail=f.hp; if(f._hpTrail>f.hp) f._hpTrail-=Math.max(1.5,(f._hpTrail-f.hp)*0.06); if(f._hpTrail<f.hp) f._hpTrail=f.hp;
@@ -20725,7 +20736,7 @@ function _ftFollow(ft, u){
   if(u && u.x!==undefined){
     ft.follow=u;
     ft.fox=(Math.random()-0.5)*18;         // lệch ngang ngẫu nhiên để nhiều số không chồng khít lên nhau
-    ft.foy=-((u.size||0)+8);
+    ft.foy=-((u.size||0)+(duoCtx?8:50));   // số dame bật lên TRÊN số máu
     ft.x=u.x+ft.fox; ft.y=u.y+ft.foy;
   }
   return ft;
@@ -25928,7 +25939,7 @@ class Fighter {
             this._sgRestTimer=90; // 1.5s nghỉ
           } else if(e && !e.dead){
             // số IQ tự bay thẳng về phía địch, đập trúng mới gây dame (xem nhánh _sgProj phía trên) — nghỉ 1.5s chỉ bắt đầu SAU KHI đập trúng
-            this._sgProj = { x:this.x, y:this.y-this.size-34, tx:e.x, ty:e.y, val:_sgV };
+            this._sgProj = { x:this.x, y:_footY(this)+8, tx:e.x, ty:e.y, val:_sgV };
           } else {
             // không có địch để bắn — nghỉ luôn
             this._sgDisplayVal=0; this._sgIsFinal=false;
@@ -27982,7 +27993,7 @@ class Fighter {
           const _isz=this._mwPhase==='reveal' ? s*0.85 : s*0.7;
           const _iasp=_mIconImg.naturalWidth/_mIconImg.naturalHeight;
           const _idw=_iasp>=1?_isz:_isz*_iasp, _idh=_iasp>=1?_isz/_iasp:_isz;
-          const _iy=this.y-s-30;
+          const _iy=_footY(this)+_idh/2-4;
           ctx.save();
           if(this._mwPhase==='reveal'){ ctx.shadowColor='#ffd54f'; ctx.shadowBlur=14; }
           ctx.drawImage(_mIconImg,this.x-_idw/2,_iy-_idh/2,_idw,_idh);
@@ -28145,7 +28156,7 @@ class Fighter {
       const _RB_HEX=['#f5f5f5','#fdd835','#e53935','#1e88e5','#43a047','#8e24aa'];
       // 🧊 khối rubik lơ lửng trên đầu — DỰNG SẴN thành ảnh (8 kiểu xáo màu + 6 kiểu 1 màu có sẵn quầng sáng), mỗi khung chỉ dán ảnh:
       //    không còn vẽ lại 27 ô + shadowBlur từng ô mỗi khung (nguồn lag cũ). Xoay trúng màu → cả khối đổi màu đó + NẢY bật lên.
-      { const S=_rbSprites(), _rsz=s*0.55*0.8, _rcx=this.x, _rcy=this.y-s-22-_rsz-8;
+      { const S=_rbSprites(), _rsz=s*0.55*0.8, _rcx=this.x, _rcy=this.y+s+28+_rsz;
         const rv=(this._rbRevealTimer||0)>0, img=rv ? S.solid[this._rbRevealColor] : S.mix[Math.floor(Date.now()/140)%S.mix.length];
         const pop=rv ? 1+0.28*Math.sin((1-this._rbRevealTimer/26)*Math.PI) : 1, D=_rsz*2*RB_SPR_K*pop;
         ctx.drawImage(img,_rcx-D/2,_rcy-D/2,D,D); }
@@ -28398,8 +28409,8 @@ class Fighter {
       ctx.fillStyle='#ff69b4'; ctx.textAlign='center';
       ctx.shadowColor='#ff69b4'; ctx.shadowBlur=8;
       ctx.strokeStyle='#000'; ctx.lineWidth=3;
-      ctx.strokeText('💃'+this.ricardoDameBuff,this.x,this.y-this.size-42);
-      ctx.fillText('💃'+this.ricardoDameBuff,this.x,this.y-this.size-42);
+      ctx.strokeText('💃'+this.ricardoDameBuff,this.x,_footY(this)+12);
+      ctx.fillText('💃'+this.ricardoDameBuff,this.x,_footY(this)+12);
       ctx.shadowBlur=0;
       ctx.restore();
     }
@@ -28679,8 +28690,7 @@ class Fighter {
       let isRed = !isGreen && !isYellow;
       // pole
       ctx.save();
-      ctx.strokeStyle='#555'; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.moveTo(this.x,this.y-s-4); ctx.lineTo(this.x,this.y-s-30); ctx.stroke();
+      ctx.translate(0,_footY(this)-4-(this.y-s-60));   // đèn giao thông nằm dưới chân (bỏ cột)
       // housing
       ctx.fillStyle='#222'; ctx.strokeStyle='#444'; ctx.lineWidth=1.5;
       ctx.beginPath(); ctx.roundRect(this.x-10,this.y-s-60,20,32,4); ctx.fill(); ctx.stroke();
@@ -28843,7 +28853,7 @@ class Fighter {
       // đặt HẲN TRÊN thanh máu (thanh máu ở this.y-s-22, xem _hpBarTop) — cung vẽ nửa trên nên tâm phải nằm dưới
       // đỉnh cung đúng bằng bán kính, tính lùi ra để không đè lên thanh máu
       const _cdgR=s*0.42;
-      const _cdgCx=this.x, _cdgCy=this.y-s-26;
+      const _cdgCx=this.x, _cdgCy=_footY(this)+_cdgR;
       const _cdgA0=Math.PI, _cdgSw=Math.PI; // nửa cung trên, quét từ trái sang phải
       const _cdgCols=['#2e9e4f','#8bc34a','#ffd54f','#ff9800','#e53935']; // 5 vùng y như ảnh mẫu
       ctx.save();
@@ -28879,7 +28889,7 @@ class Fighter {
       const _cgPartial=Math.min(1,(_cgT%100)/100);
       const _cgTw=s*1.5, _cgGap=_cgTw*0.035;
       const _cgSw=(_cgTw-_cgGap*(_cgN-1))/_cgN;
-      const _cgY0=this.y-s*1.05-26, _cgH=7;
+      const _cgY0=_gaugeY(this), _cgH=GAUGE_H;
       const _cgX0=this.x-_cgTw/2;
       const _cgPulse=_cgAw?(0.75+0.25*Math.abs(Math.sin(Date.now()/130))):1;
       ctx.save();
@@ -28996,7 +29006,7 @@ class Fighter {
       ctx.fillStyle='#80d8ff';
       ctx.beginPath(); ctx.arc(this.x,this.y,s+2,0,Math.PI*2); ctx.fill();
       ctx.globalAlpha=0.8*sT; ctx.font='13px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('🐌',this.x,this.y-s-14);
+      ctx.fillText('🐌',this.x,_footY2(this)+6);
       ctx.globalAlpha=1; ctx.restore();
     }
 
@@ -29034,54 +29044,25 @@ class Fighter {
     const _saNoBar=!!((saWin && saWin.f===this) || (hmWin && (hmWin.f===this || hmWin.fr===this)) || (psCine && psCine.f===this)); if(_saNoBar){ ctx.save(); ctx.globalAlpha=0; }   // ⚡😼 cảnh "Pathetic.": ẩn thanh máu khỏi mặt
     const _gcBigBar=this.type==='gigachad' && this.size>=(this._gcBaseSize||this.size)*GIGACHAD_BIG_MUL;   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : s;
-    const bw=barSize*HP_BAR_W, bh=7, bx=this.x-bw/2, by=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22); // (anh 03/12: thanh máu đang to) 3.12 → 2.2 lần cỡ meme, cao 9 → 7
+    const _hpOld=!!duoCtx || _sxUt(), bw=barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
+    const _hy=_gcBigBar ? _hyTop-1 : _hpBarY(this), by=_hpOld ? _hyTop : _hy-HPB_NUM-1, bh=_hpOld ? 7 : HPB_H+HPB_NUM+1;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
-    if(this.type==='doge'){
-      const rbw=bw, rbh=8, rbx=bx, rby=by-12;
-      ctx.fillStyle='#1a1a2a'; ctx.beginPath(); ctx.roundRect(rbx,rby,rbw,rbh,3); ctx.fill();
-      if(this.dogeBuffed){
-        const filledW=((this._dogeBuffTimer||0)/600)*rbw;
-        const rg=ctx.createLinearGradient(rbx,0,rbx+filledW,0);
-        rg.addColorStop(0,'#ff5252'); rg.addColorStop(1,'#ffdd00');
-        ctx.fillStyle=rg; ctx.beginPath(); ctx.roundRect(rbx,rby,Math.max(0,filledW),rbh,3); ctx.fill();
-        ctx.font='7px "Press Start 2P",monospace'; ctx.fillStyle='#fff3c4';
-        ctx.textAlign='center'; ctx.textBaseline='middle';
-        ctx.fillText(Math.ceil((this._dogeBuffTimer||0)/60)+'s',this.x,rby+rbh/2);
-      } else {
-        const filledW=((this._dogeHitCount||0)/5)*rbw;
-        const rg=ctx.createLinearGradient(rbx,0,rbx+filledW,0);
-        rg.addColorStop(0,'#ff6600'); rg.addColorStop(1,'#ffdd00');
-        ctx.fillStyle=rg; ctx.beginPath(); ctx.roundRect(rbx,rby,Math.max(0,filledW),rbh,3); ctx.fill();
-        ctx.font='7px "Press Start 2P",monospace'; ctx.fillStyle='#ffaa00';
-        ctx.textAlign='center'; ctx.textBaseline='middle';
-        ctx.fillText((this._dogeHitCount||0)+'/5',this.x,rby+rbh/2);
-      }
-    }
+    if(this.type==='doge'){ if(this.dogeBuffed) _gaugePaint(this,(this._dogeBuffTimer||0)/600,'#ff5252','#ffdd00'); else _gaugePaint(this,(this._dogeHitCount||0)/5,'#ff6600','#ffdd00'); }
     // 😾 GRUMPY CAT: thanh nộ DƯỚI thanh máu
-    if(this.type==='grumpycat'){
-      const nbw=bw, nbh=6, nbx=bx, nby=by+bh+3;
-      ctx.fillStyle='#1a1a2a'; ctx.beginPath(); ctx.roundRect(nbx,nby,nbw,nbh,3); ctx.fill();
-      const nfw=((this._rage||0)/100)*nbw;
-      const ng=ctx.createLinearGradient(nbx,0,nbx+nbw,0);
-      ng.addColorStop(0,'#ff9800'); ng.addColorStop(1,'#ff1744');
-      ctx.fillStyle=ng; ctx.beginPath(); ctx.roundRect(nbx,nby,Math.max(0,nfw),nbh,3); ctx.fill();
-      ctx.font='6px "Press Start 2P",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      if(this._rageActive){ ctx.fillStyle='#ff5252'; ctx.fillText('RAGE!',this.x,nby+nbh/2+0.5); }
-      else { ctx.fillStyle='#ffab40'; ctx.fillText((this._rage|0)+'/100',this.x,nby+nbh/2+0.5); }
-    }
+    if(this.type==='grumpycat') _gaugePaint(this,(this._rage||0)/100,'#ff9800','#ff1744',this._rageActive?0.3+0.3*Math.sin(tick*0.5):0);
     // 💚 FAN BATTLE: số mạng còn lại hiện thành mấy trái tim nhỏ ngay trên thanh máu
     if(fanCtx && (this._fanLives||1)>1 && !this.dead){
       const _n=this._fanLives;
       ctx.save();
       ctx.font='9px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      for(let k=0;k<_n;k++) ctx.fillText('💚', this.x+(k-(_n-1)/2)*11, by-7);
+      for(let k=0;k<_n;k++) ctx.fillText('💚', this.x+(k-(_n-1)/2)*11, _footY(this)+4);
       ctx.restore();
     }
     // 😤 MEWING CAT: thanh 4 ô DƯỚI thanh máu, mỗi ô 1 màu — đủ 4 lần mewing thì reset + tăng số tượng đá mỗi lần triệu hồi
     if(this.type==='mewingcat'){
-      const _mwN=4, _mwh=6, _mwx=bx, _mwy=by+bh+3, _mwGap=3, _mwSegW=(bw-_mwGap*(_mwN-1))/_mwN;
+      const _mwN=4, _mwh=GAUGE_H, _mwx=bx, _mwy=_gaugeY(this), _mwGap=3, _mwSegW=(bw-_mwGap*(_mwN-1))/_mwN;
       const _mwColors=['#26c6da','#ffb300','#ab47bc','#66bb6a'];
       // ☠️ PHASE 2 (đã đủ bộ 1 lần, chưa bắn Hollow Purple): thanh đổi sang CẢNH BÁO — đủ bộ lần nữa là HOLLOW PURPLE
       const _mwDanger=(this._mewTier||0)===1 && !this._mwPurpleDone, _mwCnt=(this._mewPoses||[]).filter(Boolean).length, _tm=performance.now()/1000;
@@ -29111,8 +29092,8 @@ class Fighter {
         ctx.restore();
         ctx.save(); ctx.font='7px "Press Start 2P",monospace'; ctx.textAlign='center'; ctx.textBaseline='bottom';   // ⚠ cảnh báo trên đầu thanh
         const a=0.55+0.45*Math.abs(Math.sin(_tm*(_mwCnt>=3?9:4))), txt='⚠ HOLLOW PURPLE '+_mwCnt+'/4';
-        ctx.lineWidth=3; ctx.strokeStyle='#12001f'; ctx.globalAlpha=a; ctx.strokeText(txt, bx+bw/2, _mwy-bh-7);
-        ctx.fillStyle=_mwCnt>=3?'#ff7ad9':'#d8b4fe'; ctx.shadowColor='#a855f7'; ctx.shadowBlur=8; ctx.fillText(txt, bx+bw/2, _mwy-bh-7);
+        ctx.lineWidth=3; ctx.strokeStyle='#12001f'; ctx.globalAlpha=a; ctx.strokeText(txt, bx+bw/2, _footY(this)+GAUGE_H+16);
+        ctx.fillStyle=_mwCnt>=3?'#ff7ad9':'#d8b4fe'; ctx.shadowColor='#a855f7'; ctx.shadowBlur=8; ctx.fillText(txt, bx+bw/2, _footY(this)+GAUGE_H+16);
         ctx.restore();
         if(_mwCnt>=3){ ctx.save(); ctx.globalCompositeOperation='lighter'; const r=this.size*1.35, g=ctx.createRadialGradient(this.x,this.y,this.size*0.8,this.x,this.y,r);   // hào quang tím quanh mèo
           g.addColorStop(0,'rgba(168,85,247,0)'); g.addColorStop(0.6,`rgba(168,85,247,${0.18+0.12*Math.sin(_tm*8)})`); g.addColorStop(1,'rgba(168,85,247,0)');
@@ -29123,7 +29104,7 @@ class Fighter {
     // (tắt hẳn phần nổi trên đầu lúc số đã bay đi làm projectile — xem khối vẽ _sgProj riêng bên dưới)
     if(this.type==='smartguy' && !this._sgProj && (this._sgDisplayVal||0)>0){
       const _sgV=this._sgDisplayVal;
-      const _sgY = by-18;
+      const _sgY = _footY(this)+8;
       let _sgColor='#bdbdbd';
       if(_sgV===60) _sgColor='#ff1744';
       else if(_sgV===200) _sgColor='#ffd700';
@@ -29239,43 +29220,18 @@ class Fighter {
       }
     } else if(_sxUt()){ _sxHpBar(this,bx,by,bw,bh);   // 💀 thế giới Undertale: thanh máu vàng / đỏ / KR tím
     } else {
-    // bg pill
-    ctx.fillStyle='#1a1a2a';
-    ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.fill();
-    ctx.fillStyle='#2a2a3a';
-    ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,br); ctx.fill();
-    const _hpScaleMax = this.maxHp;
-    const _realPct = this.hp/this.maxHp; // % máu THẬT — dùng để chọn màu xanh/vàng/đỏ, không lệch vì shield
-    const pct=this.hp/_hpScaleMax;
-    const fw=Math.max(0,bw*Math.min(1,pct)); // phần máu thường KHÔNG vượt quá 100% chiều dài thanh gốc
-    // damage-trail: vệt vàng tụt từ từ phía sau (kiểu fighting game)
-    if(this._hpTrail===undefined) this._hpTrail=this.hp;
+    if(this._hpTrail===undefined) this._hpTrail=this.hp;   // vệt sáng tụt từ từ phía sau (kiểu fighting game)
     if(this._hpTrail>this.hp) this._hpTrail-=Math.max(1.5,(this._hpTrail-this.hp)*0.10);
     if(this._hpTrail<this.hp) this._hpTrail=this.hp;
-    const _tw=Math.max(0,bw*Math.min(1,this._hpTrail/_hpScaleMax));
-    if(_tw>fw+0.5){
-      ctx.fillStyle='#ffd23f';
-      ctx.beginPath(); ctx.roundRect(bx,by,_tw,bh,_tw>bh?br:_tw/2); ctx.fill();
-    }
-    ctx.fillStyle=(this.type==='catexe' && _cxNR(this)) ? '#1e5bff' : ffa3Ctx ? _teamColor(this.team) : (_realPct>0.55?'#22c55e':_realPct>0.28?'#f59e0b':'#ef4444');   // 🏆 LAST ONE STANDING: mỗi con 1 màu riêng (trùng màu viền) thay cho xanh/vàng/đỏ theo % máu
-    ctx.beginPath(); ctx.roundRect(bx,by,fw,bh,fw>bh?br:fw/2); ctx.fill();
-    // 🛡️ KHIÊN (máu vượt quá maxHp, vd Maxwell ăn steak lúc đầy máu) — đoạn kéo dài thêm màu xanh nước biển, nối tiếp ngay sau thanh máu thường
-    if(this.hp > this.maxHp){
-      const _shieldW = bw*Math.min(1,(this.hp-this.maxHp)/this.maxHp); // trần khiên = +100% thêm 1 lần bw (đủ dùng cho +100/1000)
-      ctx.fillStyle='#2196f3'; ctx.shadowColor='#2196f3'; ctx.shadowBlur=6;
-      ctx.beginPath(); ctx.roundRect(bx+fw,by,_shieldW,bh,_shieldW>bh?br:_shieldW/2); ctx.fill();
-      ctx.shadowBlur=0;
-    }
-    // shine
-    ctx.fillStyle='rgba(255,255,255,0.18)';
-    ctx.beginPath(); ctx.roundRect(bx+2,by+1,Math.max(0,fw-4),Math.floor(bh*0.4),2); ctx.fill();
-    // border
-    ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.stroke();
+    _hpBarPaint(this.x,_hy,bw,HPB_H,{hp:this.hp, max:this.maxHp, trail:this._hpTrail, num:HPB_NUM, ncol:this.hp>this.maxHp?'#bbdefb':'#ffffff',   // vượt máu tối đa (khiên, vd Maxwell ăn steak): số xanh nhạt + đoạn xanh nối thêm
+      shield:this.hp>this.maxHp?Math.min(1,(this.hp-this.maxHp)/this.maxHp):0,
+      col:(this.type==='catexe' && _cxNR(this)) ? '#1e5bff' : ffa3Ctx ? _teamColor(this.team) : _hpCol(this.hp/this.maxHp)});
+    if(!_gcBigBar) _cdPaint(this,bx,_hy+HPB_H+4,bw);   // ⏱️ thanh hồi chiêu
+      // 🏆 LAST ONE STANDING: mỗi con 1 màu riêng
     }
     // 🏆 2vs2 / LAST ONE STANDING: máu đã có HUD riêng ở đầu khung rồi → bỏ hẳn con số trên thanh máu nổi
     // trong sân cho sạch hình (yêu cầu của user). Các chế độ khác giữ nguyên.
-    if(duoCtx){ ctx.restore(); }
+    if(duoCtx || !_hpOld){ ctx.restore(); }   // số máu đã vẽ trong _hpBarPaint
     else {
     // HP text — vượt maxHp (khiên, vd Maxwell ăn steak lúc đầy máu) vẫn ghi rõ số thật, chỉ đổi màu xanh nhạt để phân biệt
     ctx.font=`bold 7px "Press Start 2P",monospace`;
@@ -29298,7 +29254,7 @@ class Fighter {
       ctx.font='8px "Press Start 2P",monospace';
       ctx.textAlign='center'; ctx.textBaseline='middle';
       const _tw=ctx.measureText(_label).width;
-      const _ty=by-12;
+      const _ty=_footY(this)+6;
       // nền terminal
       ctx.globalAlpha=0.72;
       ctx.fillStyle='#001400';
@@ -39330,16 +39286,8 @@ function _gpDims(img,s){
 // ❤️ thanh máu + 🍳 icon chảo y như trong trận (cùng công thức cỡ/vị trí với Fighter.draw và _cnDrawOver)
 function _gpHpBar(x,y,s,alpha){
   if(alpha<=0.01) return;
-  const bw=s*HP_BAR_W, bh=7, bx=x-bw/2, by=y-s-22, br=bh/2, fw=bw*GP_HP_FRAC;
   ctx.save(); ctx.globalAlpha*=alpha;
-  ctx.fillStyle='#1a1a2a'; ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.fill();
-  ctx.fillStyle='#2a2a3a'; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,br); ctx.fill();
-  ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.roundRect(bx,by,fw,bh,br); ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.roundRect(bx+2,by+1,Math.max(0,fw-4),Math.floor(bh*0.4),2); ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.stroke();
-  ctx.font='bold 8.4px "Press Start 2P",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,0.85)'; ctx.lineWidth=2.5;
-  ctx.strokeText(GP_HP,x,by+bh/2+0.5); ctx.fillStyle='#fff'; ctx.fillText(GP_HP,x,by+bh/2+0.5);
+  _hpBarPaint(x,y-s-19,s*HP_BAR_W,HPB_H,{hp:GP_HP, max:GP_HP/GP_HP_FRAC, col:_hpCol(GP_HP_FRAC), num:HPB_NUM});
   const sp=_emojiSprite('🍳',64);
   if(sp){ const d=s*0.7, ix=x-d/2, iy=y-s*1.75-d/2, n=3;
     ctx.globalAlpha=alpha*0.25; ctx.drawImage(sp,ix,iy,d,d); ctx.globalAlpha=alpha;
