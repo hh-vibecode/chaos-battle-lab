@@ -18790,7 +18790,8 @@ const FAN_MOVE_MUL = 1.5;
 const PACE_K = 1.1;
 // 📏 (anh 29/11, video Shorts) meme NHỎ đi 10% — TỐC GIỮ NGUYÊN (PACE_K vẫn nhân vào tốc chạy).
 //    Chỉ chế độ quay Shorts (1vs1, 2vs2, LAST ONE STANDING); Commenter / Boss Raid giữ cỡ cũ.
-const SHORTS_SIZE_K = 0.9;
+// 📏 (anh 03/12: "giảm hết đi cho bằng Spenn") 0.9 → 0.76: meme cao trung vị ~22% sàn như kênh Spenn (trước 26%).
+const SHORTS_SIZE_K = 0.76;
 function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
 function _memeScale(){
@@ -18833,7 +18834,7 @@ function _camPageFlash(a, dk, black){
 // 1443ms/frame, đẩy chúng ra ngoài khung nhìn còn 317ms, mà thu nhỏ còn 1px thì KHÔNG đổi gì
 // → chi phí nằm ở lệnh đổi trạng thái, không phải diện tích vẽ. Viền màu team vẫn còn, chỉ mất phần toả sáng.
 function _lowTier(u){ return (u && (u.maxHp||0)<=250); }
-const HP_BAR_W=2.2;   // 🩸 bề ngang thanh máu = 2.2 × cỡ meme (anh 03/12)
+const HP_BAR_W=1.52;   // 🩸 bề ngang thanh máu = 1.52 × cỡ meme ≈ 14% bề ngang video như kênh Spenn (anh 03/12; trước 2.2)
 function _drawUnitHpBar(u){
   _arPin(u);   // 🗿 quân triệu hồi đang là tượng: ghim lại đúng chỗ trước khi vẽ
   const sz=u.size;
