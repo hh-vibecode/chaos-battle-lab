@@ -262,6 +262,14 @@
 - ❓ (anh 02/12) Rơi vực (`_cxFallStart`) → xem 0.45s cú rơi rồi máy ZOOM NHANH vào đối thủ (`CX_HUH_Z` 2.25), 3 dấu `?` bật ra lần lượt trên đầu (ngơ ngác), tiêu đề mờ đi cho khỏi đè chữ, ~2.9s rồi nhả máy cho cảnh thắng (`cxHuh`, `_cxHuhCam/_cxHuhDraw`). Chỉ máy quay + vẽ, không đổi diễn biến. Rơi vực hiếm: vs Chill Guy chỉ 1/20 seed (seed 6, sân xmas).
 
 ## 🐱 Battle Cat (`battlecat`, 26/11/2026) — khối `BTC_*` / `_btc*` trong js/game.js (ngay sau khối Cat.exe)
+- 💰 **LÀM LẠI 03/12 (anh): cơ chế TÍNH TIỀN.** Mọi dòng "mốc máu / sóng xung kích / lỗ thủng Cat God" bên dưới là bản CŨ, đã bỏ.
+  Xu = 50 × 2^(giây không dính đòn / 3) (`BTC_M0`, `BTC_DBL`). Dính đòn → văng xu → tụ thành con đắt nhất mua nổi, đếm lại. Cháy / độc không làm văng xu; chưa đủ 100 xu thì dính đòn KHÔNG mất xu (gặp con đánh dồn như Huh Cat mới gom được).
+  Bảng giá `BTC_TIERS`: Wall 100 (3s) · Leg 150 (4.8s) · Macho ×2 250 (7s) · Can Can 450 (9.5s) · Titan 800 (12s) · Bahamut 2000 (16s) · Cat God 5000 (20s, tự mua ngay không chờ dính đòn).
+  Anh dặn: con rẻ be tầm Battle Cat (Wall / Leg / Can Can cao hơn vì người dài), từ Titan mới to · Wall Cat KHÔNG dame, chỉ húc đẩy · cắn 50 · con gây dame bằng chạm phải nghiêng người húc.
+  Cat God = UNCREATION (`_btcGodStart`, 1.6s): dáng tranh Creation of Adam, ngón tay chạm → máu tụt 8 nấc → mặt thần kín màn hình → xoá sổ đúng 1 đối thủ gần nhất.
+  Bảng giá dưới sàn (chỗ CTA cũ) `_btcShopDraw`, chỉ hiện khi có Battle Cat. Titan + Bahamut lấy từ Summoner Cat sang.
+  Ảnh Leg Cat / Can Can Cat tách từ video game (BTC_LEG, BTC_CANCAN = dải 6 khung múa). Dò seed xem đã mua con nào: `sim.js battlecat --vs X --extra "(fighters.find(f=>f.type==='battlecat')._btc||{}).log"` ("125" = Wall, Leg, Titan).
+  ⚠️ Gặp con không gây dame trực tiếp (Chill Guy, Banana Cat) thì lần nào cũng ra Cat God ở giây ~20 → đừng ghép trận đó nếu không muốn.
 - ⚠️ (anh 01/12) Bị DỨT ĐIỂM trước mốc gọi (1 đòn từ trên mốc xuống 0) là THUA LUÔN, không kịp gọi mèo / Cat God — đúng luật, code đã thế (`_btcTick` chỉ xét mốc khi `hp>0`). Không ép trận lúc nào cũng có thần; lọc seed thì chấp nhận cả trận này.
 - Ý tưởng fan "Meme idea number 2" anh dán 26/11, anh giao: thêm vào game + cân chỉ số, VFX / hình / tiếng em tự lo.
 - Ảnh: lấy ảnh gốc trên Battle Cats Wiki (fandom: `000_1` Cat, `001_2` Wall Cat = Tank Cat dạng 2, `091_2` Crazed Macho Cat = Crazed Cat dạng 2, `E_367` The Cat God bay nằm + `E_419` Cat God đứng)
@@ -339,7 +347,7 @@
 - Ảnh: ảnh anh gửi (mèo Xiêm đứng cầm sách) → GPT vẽ lại phông xanh (bỏ 2 con mèo thừa) → gkey. Khối code `SMN_*` / `_smn*`.
 - Mỗi 6s (lần đầu giây 3): sách sáng + chữ cổ bay → vòng ma thuật (tím + ngọc, chữ cổ xoay, sao 6 cánh xoay ngược; to theo cỡ meme) → meme phe tốt trong Lore chui lên = MEME THẬT (Fighter ở ô phụ 40+, `_slotCharOverride`, ảnh nạp sẵn trong loadAvatars) 200 máu, tối đa 3, chủ chết thì tan.
   Pool `SMN_POOL` (15 con) = GOOD của phim Lore BỎ các con hiệu ứng toàn sân (nhạc nền chung, domain Stalin, mặt trời LeSunshine, big bang Bread Cat, khí độc Adolf, Gigachad khổng lồ, Duolingo…).
-- 5%: Titan Cat (bò lên: 2 bàn tay cắt từ ảnh gốc bám mép vòng rồi kéo thân lên; dậm 80 vùng + hất lùi / 2.4s) hoặc Bahamut Cat (vọt lên kèm bóng mờ; lao + 6 cú × 22 / 1.8s), 400 máu, to — chạy trong hệ `btcCats` (ảnh từ wiki Battle Cats).
+- ⛔ (03/12) ĐÃ BỎ — chuyển sang Battle Cat: 5%: Titan Cat (bò lên: 2 bàn tay cắt từ ảnh gốc bám mép vòng rồi kéo thân lên; dậm 80 vùng + hất lùi / 2.4s) hoặc Bahamut Cat (vọt lên kèm bóng mờ; lao + 6 cú × 22 / 1.8s), 400 máu, to — chạy trong hệ `btcCats` (ảnh từ wiki Battle Cats).
 - ⚠️ Sửa kèm: luật 1vs1 "có con chết thì khoá dame" bỏ qua quân triệu hồi (`!f._smnOwner`); sim-inject cũng không dừng khi quân triệu hồi chết. `window.__smnForce='titan'|'bahamut'` = công tắc thử.
 - Sim: thắng Huh Cat 6/6 (trận dài 30–46s), Gigachad 2/6, Doge 0/6.
 

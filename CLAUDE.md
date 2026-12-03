@@ -58,6 +58,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - ⛔ (anh 29/11, đã nhắc RẤT NHIỀU LẦN) HARD CC (đóng băng, bị bê / tóm, cắm đầu xuống sàn, khống chế cứng…) = CỨNG ĐƠ: ảnh động gif / sprite đứng 1 khung, không đổi ảnh, không nhún. Kiểu khống chế cứng mới → thêm điều kiện vào `_hardCC()` (js/game.js). Làm xong PHẢI chụp 2 khung cách nhau ~0.3s lúc bị khống chế, so xem ảnh có đứng yên không.
 - Đừng tự thêm tính năng / hiệu ứng anh không yêu cầu.
 - 🎯 (anh 26/11) MỌI việc nhắm tối ưu cho YOUTUBE (giữ chân người xem, khác biệt, không lặp).
+- 🧹 (anh 03/12, chê VFX muỗi rối mắt) VFX = ƯU TIÊN SIGNATURE, GỌN: mỗi meme 1–2 hiệu ứng chất riêng nhìn là nhận ra, nét phẳng rõ; KHÔNG chồng quầng sáng + sét + vòng + hạt + bóp méo lên nhau, không làm phức tạp trận đấu. Mẫu: Violin Mosquito (1 sợi dây đàn + 1 giọt máu).
 - ✨ (anh 26/11) MỖI MEME VFX RIÊNG — không dùng lại VFX / shader / kiểu hiệu ứng của meme khác (YouTube chấm thấp nội dung lặp). Sáng tạo theo đúng nguồn gốc meme.
 - 🔊 (anh 26/11) Người xem rất thích meme CÓ NHẠC / SOUND đi kèm → ưu tiên tìm sound VIRAL, độ nhận diện cao, sound meme nổi tiếng cho từng meme.
   Ưu tiên CUTSCENE / tương tác đặc biệt (kiểu Adolf Catler, Pain, Gojo). Làm xong meme → ghi ý tưởng nâng chất lượng (giữ chân + tạo thảo luận) vào docs/notes/memes.md để bàn với anh.
@@ -162,7 +163,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   ⛔ Số liệu kênh RIÊNG TƯ: chỉ ở `out/bao-cao-kenh/` (gitignore) — repo + game là CÔNG KHAI (GitHub Pages), không đưa số kênh vào game / commit. "Ở lại xem" cần Chrome mở + tiện ích vidIQ; thiếu thì bấm "Làm lại báo cáo" trong Lab (chỉ Mac).
 
 ## Máy / công cụ
-- 🧪 (anh 03/12 "test 1 2 trận thôi mắc gì test ác v") Kiểm CÔNG CỤ / code vừa sửa: chạy 1–2 trận là đủ. (Dò seed khi anh giao trận vẫn 10 seed.)
+- 🧪 (anh 03/12 "test 1 2 trận thôi mắc gì test ác v") Kiểm CÔNG CỤ / code vừa sửa: chạy 1–2 trận là đủ. Cân sức meme: TỐI ĐA 10 TRẬN TỔNG CỘNG mỗi lần (anh 03/12 "test 10 trận thôi"). (Dò seed khi anh giao trận vẫn 10 seed.)
 - Windows không có node: Node mượn của VS Code (`ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" file.js` hoặc `powershell -NoProfile -ExecutionPolicy Bypass -File tools/node.ps1 tools/x/X.js`). Công cụ chung ở `tools/x/*.js`.
   (30/11) Đã cài, TẤT CẢ ở ổ D: ffmpeg `D:/tools/ffmpeg/ffmpeg.exe` (+ffprobe) · Python 3.12 qua uv (`D:/tools/uv/uv.exe`, Python ở `D:/tools/python`, cache `D:/tools/uv-cache` — luôn đặt `UV_PYTHON_INSTALL_DIR` / `UV_CACHE_DIR` về D) ·
   rea-video (bóc video mẫu theo shot, `D:/tools/rea-video/.venv/Scripts/rea-video.exe`; chạy kèm `PYTHONUTF8=1`, `REA_VIDEO_HOME` / `REA_VIDEO_MODELS` trỏ `D:/tools/rea-video-home`) ·

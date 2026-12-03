@@ -757,7 +757,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     // ── New warriors ──
     knifecat:   { key:'knifecat',   defaultName:'Knife Cat',     emoji:'🔪', color:'#78909c', hp:1000, speed:5, size:46.2, skill:'Ném dao boomerang cong lượn ra rồi bay vòng về: 30 dame mỗi 0.2s khi còn dính địch. Ném đợt mới sau khi dao bay về tay.' },
     holycat:    { key:'holycat',    defaultName:'Holy Cat',      emoji:'😇', color:'#fff9c4', hp:500, speed:5, size:50, skill:'Mỗi 3.5s: triệu hồi tia thần phán xét từ trời giáng vào địch (120 dame, tầm toàn bản đồ). Bị đánh trúng có 15% tự động phản đòn 1 tia sét. Cứ 5 tia sét (thường + phản đòn) thì lần đánh thường tiếp theo hoá thành 1 tia sét TO, gây 250 dame + choáng 1s. Chỉ có 500 máu — nhưng gục xuống là hoá THIÊN THẦN (thêm 500 máu): vẫn giáng sét, và cứ 5s lại gọi 1 cột laze khổng lồ từ trời bám theo địch 3s (đứng trong mất 50 máu/s), laze đi qua đâu mặt đất cháy lửa trắng tới đó — địch giẫm vào mất 30 máu/s.' },
-    summonercat: { key:'summonercat', defaultName:'Summoner Cat', emoji:'📖', color:'#d1b3ff', hp:1000, speed:5, size:46, skill:'Mèo Xiêm cầm sách cấm (tách từ Holy Cat). Không đánh thường. Mỗi 6s (lần đầu giây 3): sách sáng lên, chữ cổ bay ra, VÒNG MA THUẬT xoay hiện trên sàn (to nhỏ theo cỡ meme) và 1 MEME PHE TỐT trong Lore chui lên — meme thật, giữ nguyên skill + dame nhưng chỉ 200 máu. Tối đa 3 quân cùng lúc; Summoner chết thì quân tan biến. 5%: gọi mèo Battle Cats 400 máu, rất to — TITAN CAT (bò lên từ vòng kiểu ác quỷ: 2 tay bám mép rồi kéo người lên; dậm đất 80 dame vùng + hất lùi mỗi 2.4s) hoặc BAHAMUT CAT (vọt lên khỏi vòng; lao vào dồn 6 cú × 22, cú cuối hất văng, hồi 1.8s).' },
+    summonercat: { key:'summonercat', defaultName:'Summoner Cat', emoji:'📖', color:'#d1b3ff', hp:1000, speed:5, size:46, skill:'Mèo Xiêm cầm sách cấm (tách từ Holy Cat). Không đánh thường. Mỗi 6s (lần đầu giây 3): sách sáng lên, chữ cổ bay ra, VÒNG MA THUẬT xoay hiện trên sàn (to nhỏ theo cỡ meme) và 1 MEME PHE TỐT trong Lore chui lên — meme thật, giữ nguyên skill + dame nhưng chỉ 200 máu. Tối đa 3 quân cùng lúc; Summoner chết thì quân tan biến.' },
     hecker:     { key:'hecker',     defaultName:'Hecker Cat',    emoji:'😼', color:'#33ff66', hp:1000, speed:5, size:42, skill:'Bảng code chạy trên avatar. Cứ mỗi 3s: cộng TỔNG dame đã nhận trong 3s đó, nhân/chia ngẫu nhiên (×/÷ 1.1–3.0, 50/50) rồi gõ phép tính trong 2s (lúc gõ vẫn tiếp tục tích dame cho chu kỳ 3s kế tiếp) trước khi bắn kết quả về địch. Không có đòn cận chiến — sát thương duy nhất là viên đạn kết quả.' },
     commandercat:{ key:'commandercat', defaultName:'Commander Cat', emoji:'🎖️', color:'#8d6e63', hp:1000, speed:5, size:44, skill:'Tự ra trận, lúc tỉnh táo bắn súng trường (30 dame / 0.7s). Cứ 5s lại HỒI TƯỞNG chiến tranh 6s: tốc chạy còn 10%, không bắn, sân chuyển sepia và cả sân bị oanh kích, 4 loại hoả lực ngẫu nhiên đan xen — máy bay rải thảm (60 dame / bom, ưu tiên chỗ có địch), pháo 2 góc bắn cầu vồng (70 dame + vùng lửa 3s: 20 dame / 0.5s + làm chậm), minigun quét từ mép (8 dame / viên, đẩy lùi), lựu đạn nảy (90 dame). Oanh kích trúng cả chính nó nhưng chỉ ăn 25%.' },
     batcat:     { key:'batcat',     defaultName:'Bat Cat',       emoji:'🦇', color:'#5e35b1', hp:1000, speed:5, size:43, skill:'Liên tục ném boomerang dơi theo cặp, bay vòng cung hai bên rồi tự đuổi theo địch. Địch áp sát thì bắn dây móc vào tường lướt đi, giữa đường ném lại 1 boomerang nổ dính vào người địch, nháy đỏ rồi phát nổ.' },
@@ -783,7 +783,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     gigachadcat: { key:'gigachadcat', defaultName:'Gigacat', emoji:'😼', color:'#e8ddd0', hp:1000, speed:5, size:41, skill:'Mèo mặt người cằm vuông. DẠNG MÈO: không đánh thường — mỗi lần ăn đòn kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận. Còn 60% máu: hồi 25% máu, HOÁ GIGACHAD (thân Gigachad, đầu mèo) to gấp 1.6 lần. DẠNG GIGACHAD (2 chiêu riêng, mỗi chiêu hồi 3s; thỉnh thoảng kêu meow trầm, cách nhau ít nhất 6s): địch đang sát bên → TÓM, BÊ qua đầu rồi ĐỔ NGƯỜI RA SAU quật kiểu WWE suplex (250 dame): địch CẮM NGƯỢC ĐẦU, 1/3 thân lún xuống hố vỡ mặt sàn, đứng đơ tới hết choáng rồi bật lên; không ai sát → cúi xuống NHỔ 1 MẢNH SÀN (chỉ lớp mặt, để lại hố) ném bám theo địch (150 dame vùng + đẩy lùi), cả động tác ~1.2s. Đang nhổ / ném đá thì không bê địch; bê xong phải đợi 2s mới được nhổ đá.' },
     perry: { key:'perry', defaultName:'Perry the Platypus', emoji:'🦆', color:'#1ea4a0', hp:1000, speed:5, size:45, skill:'Thú mỏ vịt / điệp viên Agent P (Phineas and Ferb). DẠNG THÚ: sát địch thì rướn mỏ CẮN 28 (giật lùi nhẹ); cứ 3.2s KÊU 3 tiếng, mỗi tiếng hồi 20 máu. Ở dạng thú đủ 2s → NHẠC HIỆU Agent P nổi lên (vẫn cắn tiếp), tới chữ "Agent P" thì BIẾN HÌNH điệp viên (đèn rọi + viền tối mở màn). DẠNG AGENT P: ① KARATE mỗi 2.4s (tầm 280): lao tới chặt 25 + 25 rồi đá bay 55 hất văng · ② MÓC CÂU mỗi 5.5s (tầm 110–430, địch sát người thì cũng dùng khi karate đang hồi): bắn móc giật địch về sát người (khống chế cứng 0.3s) rồi quay người QUẬT ĐUÔI 65 + choáng 0.5s. Máu tụt qua 500 lúc đang là Agent P → về thú mỏ vịt, chờ 2s nghe nhạc hiệu để biến hình lại.' },
     meowl: { key:'meowl', defaultName:'Meowl', emoji:'🦉', color:'#c9a46a', hp:1000, speed:5, size:45, skill:'Mèo đầu cú (ảnh ghép 2013, viral lại 2025 với bài New Soul). CÚ VỒ: mỗi 1.9s cất cánh, lượn tới trên đầu địch gần nhất (tầm 300) rồi bổ nhào cắm móng 120 dame (dấu chân cú in trên sàn) + hất lùi, lông vũ văng. NEW SOUL: lần đầu ở giây 6 hoặc khi còn 60% máu, hát xong 11s thì hát lại (trận 28s hát được 2 lần) — đậu yên hát 4.2s (lần đầu máy quay áp sát mặt), lông tơ rơi như tuyết: MỌI địch ngẩn ngơ đứng đơ, bị kéo dần về phía nó, lông vũ dính dần lên người, mỗi 0.5s ăn 30 dame, Meowl hồi 10 máu mỗi nhịp. Hết bài kêu "hoot", bung lông vũ hất văng địch quanh nó.' },
-    battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats. 1000 máu. Cứ 10s kêu "meow". Không đánh thường — CHẠM địch là CẮN 75 dame (hồi 0.7s). Máu tụt qua mốc 800 / 400 / 200 → SÓNG XUNG KÍCH kiểu boss (hất văng mọi địch quanh nó, bất tử 1s) rồi gọi 1 con mèo — mốc 800 và 400 lần lượt ra Wall Cat (500 máu, chỉ ăn 75% dame, địch ưu tiên đánh nó, chạm 10 dame) và 2 con Crazed Macho Cat (mỗi con 100 máu, lao vào địch gần nhất, mỗi 2s HUÝCH combo 2 cú trái–phải 63 + đẩy lùi), con nào trước thì ngẫu nhiên · mốc 200 KHÔNG hất văng mà gọi thẳng CAT GOD (cả trận đứng hình, thần hạ xuống, meow rồi CHƯỞNG THỦNG 1 lỗ tròn lớn giữa sân: meme nào đứng trên lỗ — CẢ PHE MÌNH, kể cả Battle Cat — rơi thẳng vào vũ trụ; đứng ngoài thì sống → có thể hoà / tự hại đội).' },
+    battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats, sống bằng TIỀN. Miễn không dính đòn, xu trên đầu tăng theo cấp số nhân (50 xu, cứ 3s gấp đôi). DÍNH ĐÒN là văng sạch xu, xu tụ lại thành con mèo đắt nhất mua nổi: Wall Cat 100 (húc đẩy, không dame, địch ưu tiên đánh) · Leg Cat 150 (đá quét xa) · 2 Crazed Macho Cat 250 (huých đôi) · Can Can Cat 450 (đá cao liên tục) · Titan Cat 800 (dậm đất) · Bahamut Cat 2000 (lao + 6 cú) · đủ 5000 xu (20s không dính đòn) = CAT GOD chạm 1 ngón tay XOÁ SỔ đối thủ. Không đánh thường, chạm địch là cắn 50 dame / 0.7s.' },
     sans: { key:'sans', defaultName:'Sans - The Unknown', emoji:'💀', color:'#5b8fd6', hp:1, speed:5, size:46, skill:'Không có đòn đánh thường. CHỈ CÓ 1 MÁU nhưng có 25 LẦN NÉ (MISS): mọi dạng dame — cận chiến, đạn thường, đạn dò đường, tia, nổ, AOE, aura, cháy, độc — đều MISS và trừ 1 lần né (dame liên tục cùng 1 nguồn tính tối đa 1 lần / 0.5s); hết 25 lần né thì dính 1 đòn là gục. Vào trận cả sân là THẾ GIỚI UNDERTALE (nền đen, khung trắng, thanh máu vàng/đỏ) và Sans ở dạng pixel. Mỗi 4s gọi đầu rồng Gaster Blaster ngoài mép sàn, mỗi lần thêm 1 đầu (4s: 1 đầu, 8s: 2 đầu, 12s: 3 đầu…); mỗi đầu chốt vị trí địch lúc hiện, tích tụ 1s rồi bắn tia plasma trắng khổng lồ 100 dmg (chạy khỏi chỗ đã chốt là né được); trúng tia thì bị LỬA XANH thiêu như cháy của Adolf (10 dame mỗi 0.5s trong 4s). Vào trận 8s: màn hình Undertale vỡ tan, sàn thường hiện lại, Sans thoát ra thế giới thật và thổi kèn Megalovania — Electric Guitar Cat và Bongo Cat hiện ra chơi cùng; Địch thua Sans cháy thành tro.' },
     fanchar: { key:'fanchar', defaultName:'Fan', emoji:'🧑', color:'#8ab4ff', hp:1000, speed:5, size:48, skill:'Nhân vật của người bình luận — skill riêng do chính họ nghĩ ra (xem FAN_SKILLS).' },
     yuki: { key:'yuki', defaultName:'Yuki - The Round One', emoji:'🦭', color:'#90caf9', hp:1000, speed:5, size:48, skill:'Hải cẩu tròn béo, KHÔNG có đòn đánh nào. Có đúng 2 chiêu. (1) VA ĐẬP: chạm vào ai là gây 50 sát thương, lúc nào cũng vậy. (2) PHẢN ĐÒN: mọi đòn đánh trúng nó gom thành 40% sát thương PHẢN, nhưng dame đó không nổ ngay mà bay theo nó — húc trúng ai mới giao tận nơi, bay hết đà không chạm được ai thì mất trắng. Trong lúc đang bay nó cứng người hơn, chịu ít hơn 25% sát thương. Cú đánh đồng thời hất chính nó bay VĂNG RA XA kẻ vừa đánh như quả bóng bi-a — đòn càng nặng bay càng nhanh và càng lâu — rồi nó cứ thế nảy tưng tưng dội hết tường này sang tường khác, đường bay hoàn toàn tuỳ vào góc dội chứ nó KHÔNG tự lái về phía ai. Ai xui nằm đúng đường nảy thì ăn trọn. Cú va đập SAU KHI đã dội tường mới hất văng được đối thủ, và mỗi lần hất văng thì từ chính con địch đó BẮN RA 1 con cá bay vòng cung rồi nằm lại — Yuki nhặt cá thì hồi 50 máu. Đòn càng nặng thì nó bay càng xa và rung như thạch càng dữ.' },
@@ -1244,7 +1244,7 @@ huhcat: [
   meowl: [],   // 🦉 ảnh gốc Meowl (tách nền), động tác bằng code
   perry: [],   // 🦆 chờ ảnh anh: dạng thú mỏ vịt + dạng Agent P (chưa có → emoji 🦆 / 🕵️), động tác bằng code
   gigachadcat: [],   // 😼 ảnh mèo gốc (avatar) + 2 khung Gigachad dựng sẵn (GK_FR), không cho upload
-  battlecat: [],   // 🐱 ảnh gốc Battle Cats (avatar) + 3 mèo triệu hồi dựng sẵn trong code, không cho upload
+  battlecat: [],   // 🐱 ảnh gốc Battle Cats (avatar) + 7 mèo mua bằng xu dựng sẵn trong code, không cho upload
   catexe: [],   // 💻 2 khung dựng sẵn trong code (CX_FR: mặt nghiêm túc / mặt ngáo), không cho upload
   sans: [],   // 💀 khung ảnh dựng sẵn trong code (pixel + 3 khung thổi kèn), không cho upload
   capybara: [
@@ -2765,6 +2765,9 @@ const AUDIO_SAMPLES = {};
       gk_theme: 'assets/audio/gk_theme.mp3',   // 😼 myinstants "gigachad theme music" (Can You Feel My Heart, bản Gigachad) — (anh 02/12) TRẢ VỀ bản cũ Ver 761 (cắt 0–5.2s): lúc vừa hoá Gigachad khổng lồ xong, phát 1 lần không lặp
       gk_bell: 'assets/audio/gk_bell.mp3',     // 😼 myinstants "Wrestling Bell" (ding ding ding WWE), cắt 0–1.4s: suplex cắm đầu xuống sàn   // 😼 myinstants "cat has a crazy deep meow" (2.3s, phát chậm 0.82 → dài + trầm hơn): lúc hoá Gigachad
       btc_meow: 'assets/audio/btc_meow.mp3',   // 🐱 Battle Cat — myinstants "The battle cats meow" (trọn file 1.5s): tiếng kêu mỗi 10s, thần kêu trầm (rate 0.7)
+      btc_coin: 'assets/audio/btc_coin.mp3',   // 🐱 myinstants "Subway Surfers coin collect" — xu tăng mỗi giây / lên bậc giá
+      btc_buy: 'assets/audio/btc_buy.mp3',     // 🐱 myinstants "cash register meme" (cha-ching) — mua được mèo
+      btc_drop: 'assets/audio/btc_drop.mp3',   // 🐱 myinstants "coins drop" — dính đòn văng xu
       btc_bite: 'assets/audio/btc_bite.mp3',   // 🐱 myinstants "Battle Cats Bite" (lặng 0.34s đầu → phát từ 0.3s, xem _btcBiteSnd)
       btc_crit: 'assets/audio/btc_crit.mp3',   // 🐱 myinstants "Critical Hit battle cats sfx" — đòn của Cat God
       btc_savage: 'assets/audio/btc_savage.mp3',   // 🐱 myinstants "Savage Blow sfx battle cats" — sóng xung kích + đòn Cat God
@@ -3018,7 +3021,7 @@ const SND_NORMALIZE=true;
 const SND_TARGET_LUFS=-14;
 const SND_SFX_DUCK=0.75;
 const SG_BASE_JACKPOT=0.01, SG_LOW_BONUS=0.05, SG_HIGH_BONUS=0.02;   // 🤓 Smart Guy: tỉ lệ gốc ra đúng 200 IQ · +5% mỗi lần IQ thấp (<80) · +2% mỗi lần IQ cao (>150)
-const SND_LUFS={rv_oof:[-6.7,-0.5], gf_bigshot:[-7.3,1.7], bl_fahhh:[-14.5,0.1], gf_charge:[-7.2,0.1], gf_fire:[-11.5,-1.4], gf_boom:[-8.3,-0.2], bl_ahh1:[-13.2,-1.4], bl_ahh2:[-2.8,4.2], bx_pu_smash:[-23.4,-12.0], bx_pu_boom:[-23.2,-10.5], bx_pu_charge:[-21.0,-8.5],   /* 🥊 ffmpeg ebur128 30/11 · bx_boom CỐ Ý không khai: phát nguyên độ to (-8.6 LUFS ≈ ngang nhạc You Say Run) — khai vào là bị kéo về -14 rồi còn 75% khi có nhạc, chìm như ep3_explode cũ */ owl_newsoul:[-16.3,-5.1], owl_hoot:[-6.1,-1.2], owl_flap:[-22.2,-3.6], kf_clip:[-14.8,-4.0], bb_kon:[-27.4,-12.5], bb_keng:[-12.2,0.7], lb_swish:[-23.6,-0.0], gk_meow:[-15.0,-1.1], gk_meow_big:[-15.2,-0.1], gk_meow_long:[-17.2,-0.4], gk_theme:[-19.8,-8.3], gk_bell:[-8.0,-0.6], btc_meow:[-13.2,-3.0], btc_bite:[-19.2,-3.4], btc_crit:[-17.2,-0.0], btc_savage:[-10.5,0.0], btc_god_bgm:[-13.9,0.0], lb_huss:[-12.5,-4.3], lb_dribble:[-18.1,-0.3], fin_meteor:[-11.3,-0.4], fin_brake_boom:[-15.0,-0.7], dp_rinnegan:[-9.8,0.1], cx_error:[-14.1,-1.2], cx_crit:[-17.9,-3.5], cx_shutdown:[-17.3,-5.8], ed_hit1:[-16.5,-2.1], ed_hit2:[-17.4,-1.2], ed_hit3:[-16.5,-1.1], ed_hit4:[-15.6,-1.7], ed_hit5:[-16.4,-1.1], ed_hit6:[-15.5,-2.5], ed_hit7:[-14,-1.2], ed_hit8:[-15.8,-2], ed_hit9:[-14.1,-1.5], ed_hit10:[-11.2,-1.1], se_sword_clash:[-19.1,-9.5], se_katana_a:[-18.3,-6.6], se_katana_b:[-21.2,-9.3], se_big_slash:[-20.8,-8.3], se_kick:[-17.2,-6.9], se_swing_kick:[-15.8,-3.6], se_punch_heavy:[-18.9,-7.7], se_punch_high:[-16.4,-7.0], se_machdash:[-21.3,-6.9], se_step_in:[-22.0,-7.0], se_pushback:[-20.3,-9.2], se_rock_break:[-19.8,-5.9], se_wall_break:[-20.8,-7.0], se_collapse_b:[-33.8,-5.7], se_slowmo_end:[-26.6,-6.3], se_tremor:[-23.4,-7.4], se_aura:[-22.4,-10.2], se_gogogo:[-16.6,-7.2], se_bomb:[-22.7,-8.4], lb_song:[-12.6,-1.3], lb_sing:[-13.8,-5.1], lb_ult:[-13.8,-2.2], mc_gd_lock:[-19.1,-2.9], mc_gd_fly:[-24.6,-4.8], rf_world_revolving:[-13.5,0.2], vb_warmup:[-11.6,-3.0], vb_bumblebee:[-24.5,-7.5], vb_buzz:[-17.0,-6.0], vb_swarm:[-19.0,-6.4], vb_rush:[-17.3,-0.6], vb_sting:[-17.0,-3.0], xm_santa:[-18.4,0.1], xm_bells:[-22.5,-3.7],   /* 🐝 đo RMS trong trình duyệt (máy Windows không có tim-sound) — ước lượng gần đúng LUFS */ l2p_explode:[-8.0,1.6], l2p_tentacle:[-21.5,-1.0], l2p_chains:[-35.1,-17.7], l2p_chime:[-24.6,-17.8], l2p_whoosh:[-11.1,-1.2], l2p_sub:[-16.0,-1.5], l2p_shimmer:[-11.0,-1.3], l2p_riser:[-14.2,-1.8], l2p_rumble:[-18.3,-1.5], l2p_crack:[-18.0,-1.6], l2p_shatter:[-11.6,0.3], ep4_step1:[-27.2,-7.7], ep4_step2:[-28.6,-7.9], ep4_step3:[-26.0,-9.1], ep4_creak:[-26.2,-13.2], piano_megalovania:[-7.5,2.5], ep3_end_boom:[-15.8,-1.0], bc_suck:[-8.7,-0.2], bc_interstellar:[-13.1,-1.3], bc_bang:[-8.5,-0.1], ep3_kamui:[-13.7,-3.9], ep3_pain4:[-13.5,-2.7], fr_titan_roar:[-12.9,-1.9], ep3_shine:[-15.4,-2.5], ep3_glass:[-8.0,-1.3], ep3_charge:[-13.4,-0.8], ep3_quake:[-14.5,-1.8], ep3_titan:[-13.3,-2.3], ep3_explode:[-11.1,-1.9], ep3_chain:[-10.9,-2.7], pd_truck_crash:[-8.4,-0.7], azel_beat:[-11.0,-3.5], ep3_blip:[-32,-25.6], ep3_lava:[-27.5,-7.6], ep3_rock:[-22.2,-5.6], ep3_whoosh:[-15.0,-3.8], ep3_dark:[-17.7,-4.2], ep3_ratchet:[-19.3,-8.9], ep3_klunk:[-18.1,-2.6], ep3_arm:[-14.7,-1.3], ep3_hydraulic:[-20.8,-7.5], ep3_breath:[-18.0,-0.5], ep3_force:[-15.3,-3.4], ep3_choke:[-18.1,-2.3], ep3_boom:[-16.5,-1.0], id_split:[-19.6,-5.3], sa_spot_on:[-15.9,-1.7], sa_menacing:[-13.1,-2.7], sa_pathetic:[-12.3,-0.7], duo_win:[-17.0,-8.1], nj_sharingan:[-12.8,-2.9], pd_whimper:[-14.7,-5.0], pd_th_pan:[-14.4,-1.5], pd_th_slap:[-7.8,-1.1], az_salt:[-14.7,-4.1], duo_wrong:[-24.7,-11.5], duo_mibombo:[-9.7,-4.2], duo_eye_laser:[-15.0,-5.3], duo_big_laser:[-13.3,-4.7], duo_ice_break:[-22.7,-10.5], dl_shark_bite:[-17.7,-1.0], dl_drip:[-13.7,-1.5], dl_pour:[-21.5,-5.1], duo_correct:[-21.5,-7.9], pd_pot:[-9.0,-0.8], pd_piano:[-16.2,-4.8], pd_slip:[-17.2,-10.9], pd_fall:[-24.4,-14.0], pain_theme:[-13.3,-1.5], ninja_kunai:[-17.2,-2.8], bx_whitebeard:[-18.1,-8.6], flower_jarona:[-15.2,-5.2], cine_haki:[-15.4,-5.2], cine_conq_haki:[-16.3,-6.5], cv_win:[-20.1,-3.8], cine_heavy_slow:[-7.2,0.3], cine_haki_hit:[-15.0,-1.0], cine_flesh:[-10.5,-0.3], cine_deep_impact:[-15.8,-4.0], cine_strongpunch:[-6.8,-1.4], zoro_blade:[-12.6,-2.8], cine_impact_jr1:[-15.2,-1.8], demon_roar1:[-13.0,-2.1], demon_roar2:[-12.8,-2.2], demon_roar3:[-12.8,-2.6], cine_drop:[-26.6,-17.5], cine_impact:[-22.9,-11.3], dn_theme:[-6.8,1.6], mw_gojo:[-20.8,-12.2], mw_gojo_travel:[-19.0,-11.0], mw_ryoiki_tenkai:[-22.3,-1.0], mw_muryokusho:[-20.2,-1.0], mw_murasaki:[-21.8,-1.0],   /* 🗣️ giọng VOICEVOX: đo BS.1770 bằng Node (Windows) */ ar_mini_die:[-17.2,-5.5], ar_clone:[-16.2,-3.7], ar_stone_on:[-14.2,-3.6], ar_stone_break:[-10.4,-0.8], eg_necro:[-12.4,-2.7], hm_stalker:[-15.0,-0.5], dp_happy:[-9.3,-0.4], ps_shinra:[-20.2,-8.2], dp_rain:[-17.1,-0.5], thunder_big:[-12.9,1.0], sa_phase1:[-18.8,-6.4], hm_crawl:[-23.0,-0.4], hm_claw1:[-14.4,0.2], hm_scared:[-2.7,3.5], hm_claw2:[-14.2,0.4], hm_musicbox:[-21.1,-5.9], eg_bgm:[-15.5,-2.2], br_tick:[-17.9,-5.7], br_boom:[-12.9,1.2], hl_choir:[-14.9,-4.2], hl_laser:[-10.8,-2.0], drv_train:[-14.1,-0.9], drv_bus:[-22.0,-12.0], ld_shout:[-16.4,-12.2], ld_stab:[-18.3,-12.2], ld_spray:[-21.9,-15.2], ar_music:[-14.5,0.6], ld_heal1:[-20.4,-10.3], ld_heal2:[-21.8,-11.8], ld_start:[-11.7,-0.1], ld_saw:[-11.1,-6.7], sm_schwing:[-8.5,4.1], sm_fin:[-10.1,-0.6], sm_nani:[-10.0,-2.8], sm_drip:[-30.1,-5.9], sm_slash:[-4.8,2.8], sm_parry:[-11.0,-2.0], sm_form:[-16.2,-5.5], sm_omae:[-12.2,-2.3], sc_motor:[-9.3,2.7], sc_gas:[-8.2,2.3], sc_drift:[-13.9,-4.4], dc_chain:[-14.9,-5.5], dc_rock:[-20.3,-7.0], dc_bell:[-19.5,-1.9], dc_rage:[-13.9,-5.8], clap_tele:[-9.0,-2.3], clap_cat:[-21.2,-3.7], gp_break:[-14.3,0.0], gp_souls:[-21.0,-9.1], gp_meow:[-11.1,-0.1], gp_evil_laugh:[-15.4,-0.9], cdg_grow:[-6.0,-0.2], mlem_freeze:[-14.7,0.5], guitar_bluebird:[-11.3,0.4], guitar_yousayrun:[-7.9,1.7], cn_ready:[-12.8,-1.5], cn_pan_hit:[-10.2,0.5], cn_cook:[-19.9,-2.5], ac_ufo_illuminati:[-14.8,-2.2], apple_bop:[-15.0,2.4], are_you_ready:[-27.1,-7.9], bat_grapple:[-25.7,-10.2], beluga_text:[-13.0,2.1], beluga_typing:[-28.4,1.0], bibilabu_sound:[-11.5,2.2], bk_clang:[-22.6,-13.1], blackhole:[-14.5,1.1], bongo_prep1:[-18.4,1.6], bongo_prep2:[-19.6,2.1], bongo_prep3:[-20.7,2.1], bongo_prep4:[-21.1,-1.8], bonk:[-15.9,-0.9], bow_shoot:[-21.8,-0.4], burn_loop:[-24.2,-8.6], calmdog_howl:[-11.7,2.4], capy_fuse:[-12.5,4.1], car_horn:[-13.8,-3.4], catvader_breathe:[-7.2,2.6], cheems_bongo:[-13.4,-1.5], chidorii:[-3.9,4.1], chillguy_kick:[-13.6,-2.4], chillguy_uppercut:[-23.0,-12.1], choose_your_champion:[-27.9,-8.3], commander_anthem:[-5.1,6.1], commander_solider_1:[-7.9,1.1], commander_solider_2:[-10.3,0.6], commander_solider_3:[-9.2,1.7], cm_why:[-16.5,-1.5], cm_ring:[-8.1,-2.1], cm_heart:[-23.6,-2.7], cm_siren:[-27.8,-18.5], cm_jet:[-18.0,-3.2], cm_minigun:[-6.0,0.0], cm_mortar:[-11.9,0.0], cm_boom:[-18.5,-3.5], cm_grenade:[-9.7,0.0],cough_meme:[-13.5,2.7], countdown_321:[-33.6,-15.6], creeper_explosion:[-13.7,3.4], cry_banana_cat:[-17.1,-5.1], cry_meow:[-13.4,-1.6], damdamdidi:[-10.4,2.6], dawae_run:[-12.1,1.7], dawae_run2:[-17.7,1.3], dawae_voice:[-7.2,1.9], death_break:[-19.2,-0.3], eating_minecraft:[-21.2,-3.9], fan_roulette:[-14.0,-1.2], fan_slot:[-8.6,2.8], fd_crackle:[-34.6,-1.5], fd_roar:[-16.4,-2.4], fight:[-12.8,2.4], fk_anthem:[-11.3,0.9], flower_transcend:[-12.4,0.9], flyingcat_laser:[-15.8,-6.1], flyingcat_theme:[-16.2,-3.0], fr_bite:[-9.2,1.6], fr_chew:[-29.5,-1.6], fr_dash:[-18.3,-5.8], fr_song:[-10.9,3.2], fr_thunder:[-12.3,3.3], gary_titan_roar:[-13.4,-1.9], gas_leak:[-10.4,-0.9], germancat_speech:[-10.3,-1.0], gigachad_roar:[-13.4,-1.9], guitar_aot:[-10.0,3.1], guitar_deltarune:[-15.8,-0.6], guitar_jojo:[-17.9,-5.0], guitar_s1:[-9.2,3.1], guitar_unravel:[-10.7,3.1], gunshot:[-14.5,-2.5], heal_one:[-21.0,-11.8], hecker_calc:[-32.5,-19.0], hecker_hit:[-13.6,-0.8], hit_heavy:[-15.6,-1.5], hit_light:[-17.5,2.5], hit_mid:[-15.9,0.3], holy_thunder:[-7.9,3.6], huh_sample:[-4.6,2.8], infdoge_bonk:[-12.7,3.0], kermit_pull:[-13.8,-2.5], kermit_wave_scream:[-11.8,-4.2], king_knight_hit:[-22.2,-4.4], king_knight_summon:[-17.1,-3.0], king_laser:[-9.7,0.5], ko:[-5.1,3.3], larry_eye:[-11.2,2.5], larry_hit:[-14.6,-2.1], larry_horn:[-13.2,3.8], larry_whisper:[-35.6,-19.9], larry_whisper2:[-22.3,-5.9], lightsaber_clash_06:[-17.3,-6.1], lightsaber_on:[-14.7,-3.0], lightsaber_whoosh_01:[-15.6,-5.6], loading_arrow_fly:[-18.0,-1.5], loading_sound:[-26.9,-17.9], marmot_scream:[-10.9,0.8], marmot_ssj:[-13.7,-0.7], marmot_scream_ssj:[-15.2,-2.1], maxwell_dance:[-18.2,-1.9], mc_sfx_craft:[-21.8,0.1], mc_sfx_laser:[-18.8,-7.4], mc_sfx_machinegun:[-15.2,-1.4], mc_sfx_missile:[-13.8,-0.0], mc_sfx_railgun:[-14.5,-2.5], mewing_song:[-12.7,-0.4], mewing_statue_break:[-20.2,-1.6], mf_laser:[-17.1,-11.1], mlem_lick:[-16.2,-1.7], mosquito_violin:[-18.0,-4.6], music_hit:[-10.2,0.0], naruto_intro:[-11.1,2.3], nein:[-9.2,-0.1], ninja_slash:[-13.6,-2.1], ninja_sub:[-12.5,-1.5], nyan_theme:[-12.4,0.6], oiia_remix:[-14.4,-1.0], pakistan_disappointed:[-16.3,-1.4], pewpew:[-14.1,1.3], piano_giorno:[-13.4,2.1], piano_rush:[-14.8,-1.7], piano_stilldre:[-17.6,0.3], piano_takeonme:[-10.1,3.5], piano_thousandmiles:[-15.8,-0.5], popcat:[-27.0,-9.9], punch2:[-11.1,-0.5], resensuken_sound:[-11.4,0.7], ricardo_music:[-21.7,-11.9], rickroll_song:[-16.8,-1.0], rt_podium_win:[-32.1,-22.2], sad_cat_cry:[-13.6,-2.8], sax_breath:[-25.3,-7.3], sax_song:[-19.6,-8.2], sc_laugh:[-8.3,3.6], sc_tasty:[-15.7,-1.5], sc_terror:[-8.5,2.5], sc_wing:[-21.7,-3.2], scareddog_ghost:[-15.7,-4.5], soul_steal:[-24.2,-10.0], scream_attack:[-17.0,-6.2], sd_howl:[-23.0,-11.3], smartguy_roll:[-8.6,1.4], snooze:[-19.0,-1.2], spell_1:[-11.4,-0.4], spell_2:[-13.8,-2.5], spidercat_hit:[-9.7,0.5], stalin_domain:[-13.2,-1.0], stalin_hammer_hit:[-10.2,-0.8], stalin_hammer_return:[-20.3,-7.1], stalin_sickle_hit:[-22.2,-4.4], sus_meeting:[-16.9,-5.1], sus_typing:[-28.1,-1.4], tf_chew:[-14.2,1.4], tf_gulp:[-16.8,2.6], tf_nightmare:[-14.7,-2.2], titan_roar:[-13.4,-1.9], tribe_1:[-18.4,1.6], tribe_2:[-20.6,1.6], tribe_3:[-23.9,-4.4], uia_remix_hiphop:[-4.7,5.5], uia_tele_dbz:[-8.5,0.6], uia_teleport:[-9.4,0.7], uiacat_spin:[-14.9,0.8], ultimate_charge_2:[-6.2,2.6], vamp_bat_fly:[-26.9,-7.5], lc_chomp:[-11.0,0.0], bx_bell:[-10.7,-2.5], ag_getoverhere:[-16.6,-1.3], cc_gulp:[-12.6,-1.0], cc_nom:[-31.3,-4.4], cc_bite:[-19.2,-4.0], sn_dream:[-18.1,-9.1], sn_heaven:[-7.1,-0.3], sn_laugh:[-9.8,-0.5], sn_fire:[-12.7,-1.7], sn_sizzle:[-18.6,-2.0], sn_splash:[-16.0,-5.1], sn_pop:[-16,-0.6], ny_boing:[-15.8,-4.4], bx_nostalgia:[-14.5,-0.8], lc_link:[-14.0,-5.0], vamp_bite1:[-16.6,-2.2], vamp_bite2:[-8.5,0.7], vine_boom:[-8.9,2.5], violin_1:[-11.1,-1.4], violin_2:[-5.8,3.2], violin_3:[-7.7,3.4], violin_4:[-10.1,2.7], violin_5:[-10.2,-0.3], violin_sad:[-15.0,0.3], wg_axe_whoosh:[-16.0,2.5], wg_blade_impact:[-22.2,-4.4], wg_blade_throw:[-17.6,-2.5], wg_chicken:[-14.9,2.6], wg_chicken_spawn:[-32.1,-22.2], wg_cow_moo:[-7.4,2.4], wg_dragon_impact:[-11.1,1.1], wg_dragon_roar:[-4.5,3.1], wg_jockey_hit:[-17.5,2.5], wg_think:[-17.0,-4.9], wg_tornado:[-13.2,1.5], wg_truck_horn:[-11.3,1.5], who_would_win:[-12.2,2.5], yuki_bounce:[-18.5,0.1], yuki_hit:[-16.0,-1.5], yw_attack:[-28.0,-10.0],   /* 🎬 Kenney + 効果音ラボ: đo BS.1770 bằng sonniss-index.js --mp3 (10/11) */ kn_punch_heavy:[-20.9,-1.0], kn_boom_low:[-18.4,-1.0], kn_explode_crunch:[-15.0,-1.0], kn_forcefield:[-11.4,-1.0], kn_laser_big:[-17.5,-1.0], se_super_hit:[-11.1,-1.0], se_impact_stop:[-10.7,-1.0], se_whoosh_fast:[-18.0,-1.0], se_slash:[-12.4,-1.0], se_charge:[-14.9,-1.0], se_big_explode:[-13.5,-1.0], se_shockwave:[-18.8,-1.0], se_quake:[-11.9,-1.0], se_collapse:[-16.2,-1.0], se_glass:[-14.9,-1.0], se_teleport:[-20.8,-1.0], se_beam:[-12.1,-1.0], sx_megalovania:[-9.6,-2.0], sx_blaster:[-14.5,-3.5], sx_dust:[-10.5,-0.4]};   // key: [LUFS gốc, đỉnh dBFS]
+const SND_LUFS={btc_coin:[-18.7,-9.4], btc_buy:[-21.7,-3.3], btc_drop:[-18.8,-8.5], rv_oof:[-6.7,-0.5], gf_bigshot:[-7.3,1.7], bl_fahhh:[-14.5,0.1], gf_charge:[-7.2,0.1], gf_fire:[-11.5,-1.4], gf_boom:[-8.3,-0.2], bl_ahh1:[-13.2,-1.4], bl_ahh2:[-2.8,4.2], bx_pu_smash:[-23.4,-12.0], bx_pu_boom:[-23.2,-10.5], bx_pu_charge:[-21.0,-8.5],   /* 🥊 ffmpeg ebur128 30/11 · bx_boom CỐ Ý không khai: phát nguyên độ to (-8.6 LUFS ≈ ngang nhạc You Say Run) — khai vào là bị kéo về -14 rồi còn 75% khi có nhạc, chìm như ep3_explode cũ */ owl_newsoul:[-16.3,-5.1], owl_hoot:[-6.1,-1.2], owl_flap:[-22.2,-3.6], kf_clip:[-14.8,-4.0], bb_kon:[-27.4,-12.5], bb_keng:[-12.2,0.7], lb_swish:[-23.6,-0.0], gk_meow:[-15.0,-1.1], gk_meow_big:[-15.2,-0.1], gk_meow_long:[-17.2,-0.4], gk_theme:[-19.8,-8.3], gk_bell:[-8.0,-0.6], btc_meow:[-13.2,-3.0], btc_bite:[-19.2,-3.4], btc_crit:[-17.2,-0.0], btc_savage:[-10.5,0.0], btc_god_bgm:[-13.9,0.0], lb_huss:[-12.5,-4.3], lb_dribble:[-18.1,-0.3], fin_meteor:[-11.3,-0.4], fin_brake_boom:[-15.0,-0.7], dp_rinnegan:[-9.8,0.1], cx_error:[-14.1,-1.2], cx_crit:[-17.9,-3.5], cx_shutdown:[-17.3,-5.8], ed_hit1:[-16.5,-2.1], ed_hit2:[-17.4,-1.2], ed_hit3:[-16.5,-1.1], ed_hit4:[-15.6,-1.7], ed_hit5:[-16.4,-1.1], ed_hit6:[-15.5,-2.5], ed_hit7:[-14,-1.2], ed_hit8:[-15.8,-2], ed_hit9:[-14.1,-1.5], ed_hit10:[-11.2,-1.1], se_sword_clash:[-19.1,-9.5], se_katana_a:[-18.3,-6.6], se_katana_b:[-21.2,-9.3], se_big_slash:[-20.8,-8.3], se_kick:[-17.2,-6.9], se_swing_kick:[-15.8,-3.6], se_punch_heavy:[-18.9,-7.7], se_punch_high:[-16.4,-7.0], se_machdash:[-21.3,-6.9], se_step_in:[-22.0,-7.0], se_pushback:[-20.3,-9.2], se_rock_break:[-19.8,-5.9], se_wall_break:[-20.8,-7.0], se_collapse_b:[-33.8,-5.7], se_slowmo_end:[-26.6,-6.3], se_tremor:[-23.4,-7.4], se_aura:[-22.4,-10.2], se_gogogo:[-16.6,-7.2], se_bomb:[-22.7,-8.4], lb_song:[-12.6,-1.3], lb_sing:[-13.8,-5.1], lb_ult:[-13.8,-2.2], mc_gd_lock:[-19.1,-2.9], mc_gd_fly:[-24.6,-4.8], rf_world_revolving:[-13.5,0.2], vb_warmup:[-11.6,-3.0], vb_bumblebee:[-24.5,-7.5], vb_buzz:[-17.0,-6.0], vb_swarm:[-19.0,-6.4], vb_rush:[-17.3,-0.6], vb_sting:[-17.0,-3.0], xm_santa:[-18.4,0.1], xm_bells:[-22.5,-3.7],   /* 🐝 đo RMS trong trình duyệt (máy Windows không có tim-sound) — ước lượng gần đúng LUFS */ l2p_explode:[-8.0,1.6], l2p_tentacle:[-21.5,-1.0], l2p_chains:[-35.1,-17.7], l2p_chime:[-24.6,-17.8], l2p_whoosh:[-11.1,-1.2], l2p_sub:[-16.0,-1.5], l2p_shimmer:[-11.0,-1.3], l2p_riser:[-14.2,-1.8], l2p_rumble:[-18.3,-1.5], l2p_crack:[-18.0,-1.6], l2p_shatter:[-11.6,0.3], ep4_step1:[-27.2,-7.7], ep4_step2:[-28.6,-7.9], ep4_step3:[-26.0,-9.1], ep4_creak:[-26.2,-13.2], piano_megalovania:[-7.5,2.5], ep3_end_boom:[-15.8,-1.0], bc_suck:[-8.7,-0.2], bc_interstellar:[-13.1,-1.3], bc_bang:[-8.5,-0.1], ep3_kamui:[-13.7,-3.9], ep3_pain4:[-13.5,-2.7], fr_titan_roar:[-12.9,-1.9], ep3_shine:[-15.4,-2.5], ep3_glass:[-8.0,-1.3], ep3_charge:[-13.4,-0.8], ep3_quake:[-14.5,-1.8], ep3_titan:[-13.3,-2.3], ep3_explode:[-11.1,-1.9], ep3_chain:[-10.9,-2.7], pd_truck_crash:[-8.4,-0.7], azel_beat:[-11.0,-3.5], ep3_blip:[-32,-25.6], ep3_lava:[-27.5,-7.6], ep3_rock:[-22.2,-5.6], ep3_whoosh:[-15.0,-3.8], ep3_dark:[-17.7,-4.2], ep3_ratchet:[-19.3,-8.9], ep3_klunk:[-18.1,-2.6], ep3_arm:[-14.7,-1.3], ep3_hydraulic:[-20.8,-7.5], ep3_breath:[-18.0,-0.5], ep3_force:[-15.3,-3.4], ep3_choke:[-18.1,-2.3], ep3_boom:[-16.5,-1.0], id_split:[-19.6,-5.3], sa_spot_on:[-15.9,-1.7], sa_menacing:[-13.1,-2.7], sa_pathetic:[-12.3,-0.7], duo_win:[-17.0,-8.1], nj_sharingan:[-12.8,-2.9], pd_whimper:[-14.7,-5.0], pd_th_pan:[-14.4,-1.5], pd_th_slap:[-7.8,-1.1], az_salt:[-14.7,-4.1], duo_wrong:[-24.7,-11.5], duo_mibombo:[-9.7,-4.2], duo_eye_laser:[-15.0,-5.3], duo_big_laser:[-13.3,-4.7], duo_ice_break:[-22.7,-10.5], dl_shark_bite:[-17.7,-1.0], dl_drip:[-13.7,-1.5], dl_pour:[-21.5,-5.1], duo_correct:[-21.5,-7.9], pd_pot:[-9.0,-0.8], pd_piano:[-16.2,-4.8], pd_slip:[-17.2,-10.9], pd_fall:[-24.4,-14.0], pain_theme:[-13.3,-1.5], ninja_kunai:[-17.2,-2.8], bx_whitebeard:[-18.1,-8.6], flower_jarona:[-15.2,-5.2], cine_haki:[-15.4,-5.2], cine_conq_haki:[-16.3,-6.5], cv_win:[-20.1,-3.8], cine_heavy_slow:[-7.2,0.3], cine_haki_hit:[-15.0,-1.0], cine_flesh:[-10.5,-0.3], cine_deep_impact:[-15.8,-4.0], cine_strongpunch:[-6.8,-1.4], zoro_blade:[-12.6,-2.8], cine_impact_jr1:[-15.2,-1.8], demon_roar1:[-13.0,-2.1], demon_roar2:[-12.8,-2.2], demon_roar3:[-12.8,-2.6], cine_drop:[-26.6,-17.5], cine_impact:[-22.9,-11.3], dn_theme:[-6.8,1.6], mw_gojo:[-20.8,-12.2], mw_gojo_travel:[-19.0,-11.0], mw_ryoiki_tenkai:[-22.3,-1.0], mw_muryokusho:[-20.2,-1.0], mw_murasaki:[-21.8,-1.0],   /* 🗣️ giọng VOICEVOX: đo BS.1770 bằng Node (Windows) */ ar_mini_die:[-17.2,-5.5], ar_clone:[-16.2,-3.7], ar_stone_on:[-14.2,-3.6], ar_stone_break:[-10.4,-0.8], eg_necro:[-12.4,-2.7], hm_stalker:[-15.0,-0.5], dp_happy:[-9.3,-0.4], ps_shinra:[-20.2,-8.2], dp_rain:[-17.1,-0.5], thunder_big:[-12.9,1.0], sa_phase1:[-18.8,-6.4], hm_crawl:[-23.0,-0.4], hm_claw1:[-14.4,0.2], hm_scared:[-2.7,3.5], hm_claw2:[-14.2,0.4], hm_musicbox:[-21.1,-5.9], eg_bgm:[-15.5,-2.2], br_tick:[-17.9,-5.7], br_boom:[-12.9,1.2], hl_choir:[-14.9,-4.2], hl_laser:[-10.8,-2.0], drv_train:[-14.1,-0.9], drv_bus:[-22.0,-12.0], ld_shout:[-16.4,-12.2], ld_stab:[-18.3,-12.2], ld_spray:[-21.9,-15.2], ar_music:[-14.5,0.6], ld_heal1:[-20.4,-10.3], ld_heal2:[-21.8,-11.8], ld_start:[-11.7,-0.1], ld_saw:[-11.1,-6.7], sm_schwing:[-8.5,4.1], sm_fin:[-10.1,-0.6], sm_nani:[-10.0,-2.8], sm_drip:[-30.1,-5.9], sm_slash:[-4.8,2.8], sm_parry:[-11.0,-2.0], sm_form:[-16.2,-5.5], sm_omae:[-12.2,-2.3], sc_motor:[-9.3,2.7], sc_gas:[-8.2,2.3], sc_drift:[-13.9,-4.4], dc_chain:[-14.9,-5.5], dc_rock:[-20.3,-7.0], dc_bell:[-19.5,-1.9], dc_rage:[-13.9,-5.8], clap_tele:[-9.0,-2.3], clap_cat:[-21.2,-3.7], gp_break:[-14.3,0.0], gp_souls:[-21.0,-9.1], gp_meow:[-11.1,-0.1], gp_evil_laugh:[-15.4,-0.9], cdg_grow:[-6.0,-0.2], mlem_freeze:[-14.7,0.5], guitar_bluebird:[-11.3,0.4], guitar_yousayrun:[-7.9,1.7], cn_ready:[-12.8,-1.5], cn_pan_hit:[-10.2,0.5], cn_cook:[-19.9,-2.5], ac_ufo_illuminati:[-14.8,-2.2], apple_bop:[-15.0,2.4], are_you_ready:[-27.1,-7.9], bat_grapple:[-25.7,-10.2], beluga_text:[-13.0,2.1], beluga_typing:[-28.4,1.0], bibilabu_sound:[-11.5,2.2], bk_clang:[-22.6,-13.1], blackhole:[-14.5,1.1], bongo_prep1:[-18.4,1.6], bongo_prep2:[-19.6,2.1], bongo_prep3:[-20.7,2.1], bongo_prep4:[-21.1,-1.8], bonk:[-15.9,-0.9], bow_shoot:[-21.8,-0.4], burn_loop:[-24.2,-8.6], calmdog_howl:[-11.7,2.4], capy_fuse:[-12.5,4.1], car_horn:[-13.8,-3.4], catvader_breathe:[-7.2,2.6], cheems_bongo:[-13.4,-1.5], chidorii:[-3.9,4.1], chillguy_kick:[-13.6,-2.4], chillguy_uppercut:[-23.0,-12.1], choose_your_champion:[-27.9,-8.3], commander_anthem:[-5.1,6.1], commander_solider_1:[-7.9,1.1], commander_solider_2:[-10.3,0.6], commander_solider_3:[-9.2,1.7], cm_why:[-16.5,-1.5], cm_ring:[-8.1,-2.1], cm_heart:[-23.6,-2.7], cm_siren:[-27.8,-18.5], cm_jet:[-18.0,-3.2], cm_minigun:[-6.0,0.0], cm_mortar:[-11.9,0.0], cm_boom:[-18.5,-3.5], cm_grenade:[-9.7,0.0],cough_meme:[-13.5,2.7], countdown_321:[-33.6,-15.6], creeper_explosion:[-13.7,3.4], cry_banana_cat:[-17.1,-5.1], cry_meow:[-13.4,-1.6], damdamdidi:[-10.4,2.6], dawae_run:[-12.1,1.7], dawae_run2:[-17.7,1.3], dawae_voice:[-7.2,1.9], death_break:[-19.2,-0.3], eating_minecraft:[-21.2,-3.9], fan_roulette:[-14.0,-1.2], fan_slot:[-8.6,2.8], fd_crackle:[-34.6,-1.5], fd_roar:[-16.4,-2.4], fight:[-12.8,2.4], fk_anthem:[-11.3,0.9], flower_transcend:[-12.4,0.9], flyingcat_laser:[-15.8,-6.1], flyingcat_theme:[-16.2,-3.0], fr_bite:[-9.2,1.6], fr_chew:[-29.5,-1.6], fr_dash:[-18.3,-5.8], fr_song:[-10.9,3.2], fr_thunder:[-12.3,3.3], gary_titan_roar:[-13.4,-1.9], gas_leak:[-10.4,-0.9], germancat_speech:[-10.3,-1.0], gigachad_roar:[-13.4,-1.9], guitar_aot:[-10.0,3.1], guitar_deltarune:[-15.8,-0.6], guitar_jojo:[-17.9,-5.0], guitar_s1:[-9.2,3.1], guitar_unravel:[-10.7,3.1], gunshot:[-14.5,-2.5], heal_one:[-21.0,-11.8], hecker_calc:[-32.5,-19.0], hecker_hit:[-13.6,-0.8], hit_heavy:[-15.6,-1.5], hit_light:[-17.5,2.5], hit_mid:[-15.9,0.3], holy_thunder:[-7.9,3.6], huh_sample:[-4.6,2.8], infdoge_bonk:[-12.7,3.0], kermit_pull:[-13.8,-2.5], kermit_wave_scream:[-11.8,-4.2], king_knight_hit:[-22.2,-4.4], king_knight_summon:[-17.1,-3.0], king_laser:[-9.7,0.5], ko:[-5.1,3.3], larry_eye:[-11.2,2.5], larry_hit:[-14.6,-2.1], larry_horn:[-13.2,3.8], larry_whisper:[-35.6,-19.9], larry_whisper2:[-22.3,-5.9], lightsaber_clash_06:[-17.3,-6.1], lightsaber_on:[-14.7,-3.0], lightsaber_whoosh_01:[-15.6,-5.6], loading_arrow_fly:[-18.0,-1.5], loading_sound:[-26.9,-17.9], marmot_scream:[-10.9,0.8], marmot_ssj:[-13.7,-0.7], marmot_scream_ssj:[-15.2,-2.1], maxwell_dance:[-18.2,-1.9], mc_sfx_craft:[-21.8,0.1], mc_sfx_laser:[-18.8,-7.4], mc_sfx_machinegun:[-15.2,-1.4], mc_sfx_missile:[-13.8,-0.0], mc_sfx_railgun:[-14.5,-2.5], mewing_song:[-12.7,-0.4], mewing_statue_break:[-20.2,-1.6], mf_laser:[-17.1,-11.1], mlem_lick:[-16.2,-1.7], mosquito_violin:[-18.0,-4.6], music_hit:[-10.2,0.0], naruto_intro:[-11.1,2.3], nein:[-9.2,-0.1], ninja_slash:[-13.6,-2.1], ninja_sub:[-12.5,-1.5], nyan_theme:[-12.4,0.6], oiia_remix:[-14.4,-1.0], pakistan_disappointed:[-16.3,-1.4], pewpew:[-14.1,1.3], piano_giorno:[-13.4,2.1], piano_rush:[-14.8,-1.7], piano_stilldre:[-17.6,0.3], piano_takeonme:[-10.1,3.5], piano_thousandmiles:[-15.8,-0.5], popcat:[-27.0,-9.9], punch2:[-11.1,-0.5], resensuken_sound:[-11.4,0.7], ricardo_music:[-21.7,-11.9], rickroll_song:[-16.8,-1.0], rt_podium_win:[-32.1,-22.2], sad_cat_cry:[-13.6,-2.8], sax_breath:[-25.3,-7.3], sax_song:[-19.6,-8.2], sc_laugh:[-8.3,3.6], sc_tasty:[-15.7,-1.5], sc_terror:[-8.5,2.5], sc_wing:[-21.7,-3.2], scareddog_ghost:[-15.7,-4.5], soul_steal:[-24.2,-10.0], scream_attack:[-17.0,-6.2], sd_howl:[-23.0,-11.3], smartguy_roll:[-8.6,1.4], snooze:[-19.0,-1.2], spell_1:[-11.4,-0.4], spell_2:[-13.8,-2.5], spidercat_hit:[-9.7,0.5], stalin_domain:[-13.2,-1.0], stalin_hammer_hit:[-10.2,-0.8], stalin_hammer_return:[-20.3,-7.1], stalin_sickle_hit:[-22.2,-4.4], sus_meeting:[-16.9,-5.1], sus_typing:[-28.1,-1.4], tf_chew:[-14.2,1.4], tf_gulp:[-16.8,2.6], tf_nightmare:[-14.7,-2.2], titan_roar:[-13.4,-1.9], tribe_1:[-18.4,1.6], tribe_2:[-20.6,1.6], tribe_3:[-23.9,-4.4], uia_remix_hiphop:[-4.7,5.5], uia_tele_dbz:[-8.5,0.6], uia_teleport:[-9.4,0.7], uiacat_spin:[-14.9,0.8], ultimate_charge_2:[-6.2,2.6], vamp_bat_fly:[-26.9,-7.5], lc_chomp:[-11.0,0.0], bx_bell:[-10.7,-2.5], ag_getoverhere:[-16.6,-1.3], cc_gulp:[-12.6,-1.0], cc_nom:[-31.3,-4.4], cc_bite:[-19.2,-4.0], sn_dream:[-18.1,-9.1], sn_heaven:[-7.1,-0.3], sn_laugh:[-9.8,-0.5], sn_fire:[-12.7,-1.7], sn_sizzle:[-18.6,-2.0], sn_splash:[-16.0,-5.1], sn_pop:[-16,-0.6], ny_boing:[-15.8,-4.4], bx_nostalgia:[-14.5,-0.8], lc_link:[-14.0,-5.0], vamp_bite1:[-16.6,-2.2], vamp_bite2:[-8.5,0.7], vine_boom:[-8.9,2.5], violin_1:[-11.1,-1.4], violin_2:[-5.8,3.2], violin_3:[-7.7,3.4], violin_4:[-10.1,2.7], violin_5:[-10.2,-0.3], violin_sad:[-15.0,0.3], wg_axe_whoosh:[-16.0,2.5], wg_blade_impact:[-22.2,-4.4], wg_blade_throw:[-17.6,-2.5], wg_chicken:[-14.9,2.6], wg_chicken_spawn:[-32.1,-22.2], wg_cow_moo:[-7.4,2.4], wg_dragon_impact:[-11.1,1.1], wg_dragon_roar:[-4.5,3.1], wg_jockey_hit:[-17.5,2.5], wg_think:[-17.0,-4.9], wg_tornado:[-13.2,1.5], wg_truck_horn:[-11.3,1.5], who_would_win:[-12.2,2.5], yuki_bounce:[-18.5,0.1], yuki_hit:[-16.0,-1.5], yw_attack:[-28.0,-10.0],   /* 🎬 Kenney + 効果音ラボ: đo BS.1770 bằng sonniss-index.js --mp3 (10/11) */ kn_punch_heavy:[-20.9,-1.0], kn_boom_low:[-18.4,-1.0], kn_explode_crunch:[-15.0,-1.0], kn_forcefield:[-11.4,-1.0], kn_laser_big:[-17.5,-1.0], se_super_hit:[-11.1,-1.0], se_impact_stop:[-10.7,-1.0], se_whoosh_fast:[-18.0,-1.0], se_slash:[-12.4,-1.0], se_charge:[-14.9,-1.0], se_big_explode:[-13.5,-1.0], se_shockwave:[-18.8,-1.0], se_quake:[-11.9,-1.0], se_collapse:[-16.2,-1.0], se_glass:[-14.9,-1.0], se_teleport:[-20.8,-1.0], se_beam:[-12.1,-1.0], sx_megalovania:[-9.6,-2.0], sx_blaster:[-14.5,-3.5], sx_dust:[-10.5,-0.4]};   // key: [LUFS gốc, đỉnh dBFS]
 const SND_MUSIC=new Set(["gf_bigshot", "kf_clip", "owl_newsoul", "gk_theme", "btc_god_bgm", "sx_megalovania", "bx_nostalgia", "lb_song", "rf_world_revolving", "vb_warmup", "vb_bumblebee", "piano_megalovania", "ep3_pain4", "azel_beat", "pain_theme", "ar_music", "sc_gas", "guitar_bluebird", "guitar_yousayrun", "guitar_aot", "guitar_s1", "guitar_deltarune", "guitar_unravel", "guitar_jojo", "piano_giorno", "piano_takeonme", "piano_rush", "piano_stilldre", "piano_thousandmiles", "violin_sad", "violin_1", "violin_2", "violin_3", "violin_4", "violin_5", "stalin_domain", "uia_remix_hiphop", "oiia_remix", "fr_song", "maxwell_dance", "flyingcat_theme", "nyan_theme", "damdamdidi", "commander_anthem", "tribe_1", "tribe_2", "tribe_3", "naruto_intro", "ricardo_music", "sax_song", "rickroll_song", "cough_meme", "mewing_song", "fk_anthem", "hm_musicbox", "eg_bgm"]);
 let _sndMusicEls=new Set();
 function _sndMusicPlaying(){
@@ -5404,7 +5407,6 @@ let dawaeSwarm=[];   // 🚪 Da Wae: đàn Da Wae nhỏ bay thẳng xuyên sân,
 let _dawaeRunSfx=null, _dawaeRunSfx2=null;   // 🚪 2 tiếng chạy loop CÙNG LÚC trong lúc đàn còn trên sàn (bật/tắt theo dawaeSwarm.length, xem loop() chính) — KHÔNG gắn trên fighter vì đàn là mảng toàn cục dùng chung
 let mewingStatues=[]; // Mewing Cat: tượng đá triệu hồi mỗi lần mewing, lao từ mép sàn vào tấn công địch gần nhất
 let mvPulses=[];       // 🦟 Mosquito Violin: xung âm hình nhịp tim chạy dọc sợi dây tới kẻ địch
-let mvFx=[];           // 🩸 máu bắn tóe lúc rút + vòng đỏ lúc con muỗi nuốt máu về: {k,x,y,t,T,...}
 // mỗi nhịp của bài nhạc → bắn 1 xung vào TỪNG kẻ địch đang bị nối dây
 // 🎻 sợi dây = dây đàn thật: 1 đầu ở cây violin, 1 đầu cắm vào địch, rung theo độ to của nhạc; mỗi nhịp gảy 1 cái, sóng chạy dọc dây
 const _mvEnd=m=>{ const d=m._lastFoeFaceLeft?-1:1; return {x:m.x+d*m.size*0.28, y:m.y-m.size*0.42}; };
@@ -5414,46 +5416,23 @@ function _mvPt(m,e,u,bias){ const a=_mvEnd(m), dx=e.x-a.x, dy=e.y-a.y, d=Math.hy
   if(bias===undefined && m._mvBeats) for(const q of m._mvBeats){ const k=(tick-q)/26; if(k<0||k>1) continue; o+=Math.exp(-Math.pow((u-1+k)/0.09,2))*(1-k)*A*2.1*Math.sin(Math.PI*u); }
   return [a.x+dx*u-dy/d*o, a.y+dy*u+dx/d*o]; }
 function _mvLine(m,e,um,bias){ const n=56; ctx.beginPath(); for(let i=0;i<=n;i++){ const p=_mvPt(m,e,um*i/n,bias); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); } ctx.stroke(); }
-function _mvDrawString(m,e){ const s=m.size, R=s*0.075, um=_mvUMax(m,e), t=tick/60, a=_mvEnd(m), P=_mvPt(m,e,um), sd=m._mvBeatN||0, age=tick-((m._mvBeats&&m._mvBeats[m._mvBeats.length-1])||-99);
-  ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.globalCompositeOperation='lighter';
-  ctx.strokeStyle='#ff1744'; ctx.lineWidth=1.6; ctx.globalAlpha=0.12; for(const b of [0.9,-0.9,0.5,-0.5]) _mvLine(m,e,um,b);   // bóng rung 2 phía
-  for(const [w,al] of [[s*0.55,0.07],[s*0.28,0.16]]){ ctx.lineWidth=w; ctx.globalAlpha=al; _mvLine(m,e,um); }
-  ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=0.92; ctx.strokeStyle='#4a0008'; ctx.lineWidth=R*2; _mvLine(m,e,um);   // thành ống
-  const g=ctx.createLinearGradient(a.x,a.y,e.x,e.y); for(let i=0;i<=16;i++){ const u=i/16, v=0.5+0.5*Math.sin(u*26+t*17); g.addColorStop(u,`rgb(${150+v*105|0},${8+v*34|0},${20+v*30|0})`); }   // máu chảy về phía con muỗi
-  ctx.strokeStyle=g; ctx.lineWidth=R*1.4; ctx.globalAlpha=1; _mvLine(m,e,um);
-  ctx.globalCompositeOperation='lighter'; ctx.strokeStyle='#ffd9de'; ctx.lineWidth=Math.max(0.8,s*0.03); ctx.globalAlpha=0.9; _mvLine(m,e,um);
-  // chỗ cắm: vòng đập + gân đỏ loé theo nhịp
-  const es=e.size||20, ang=Math.atan2(a.y-e.y,a.x-e.x);
-  if(age<22 && window.VfxGL){ ctx.globalAlpha=1-age/22; for(let i=0;i<4;i++) VfxGL.bolt(ctx,P[0],P[1],ang+Math.PI+(i-1.5)*0.6,es*(0.6+_egH(i+1)*0.5),Math.max(1.2,es*0.04),i*7+sd,{core:'#ff5a6e',rim:'#c2001c',glow:'rgba(255,23,68,0.22)',branches:false}); }
-  for(let k=0;k<3;k++){ const u=(t*1.9+k/3)%1; ctx.globalAlpha=(1-u)*0.75; ctx.strokeStyle='#ff5252'; ctx.lineWidth=Math.max(1,es*0.05*(1-u)); ctx.beginPath(); ctx.arc(P[0],P[1],es*(0.12+u*0.65),0,Math.PI*2); ctx.stroke(); }
-  ctx.globalAlpha=1; if(window.VfxGL) VfxGL.puff(ctx,P[0],P[1],es*0.3,0.8,'255,50,80');
-  ctx.restore(); }
-// 🎻 vệt vĩ đàn: mỗi nhịp 1 lần kéo, đảo chiều lên/xuống như kéo đàn thật
-function _mvDrawBow(m){ const B=m._mvBeats; if(!B||!B.length) return; const k=(tick-B[B.length-1])/20; if(k<0||k>1) return;
-  const up=m._mvBeatN%2?1:-1, c=Math.min(1,k*2.4), s=m.size, L=s*1.7, dir=m._lastFoeFaceLeft?-1:1, head=(-0.5+c)*L*up, tail=(-0.5+Math.max(0,c-0.7))*L*up, n=26, e=_mvEnd(m);
-  ctx.save(); ctx.translate(e.x,e.y); ctx.scale(dir,1); ctx.rotate(-0.62); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
-  for(const [w,al,col] of [[s*0.42,0.13,'#ff2d55'],[s*0.2,0.3,'#ff5c7a'],[s*0.075,0.95,'#fff0f3']]){ ctx.strokeStyle=col; ctx.lineWidth=w; ctx.globalAlpha=al*(1-k*k); ctx.beginPath();
-    for(let i=0;i<=n;i++){ const u=i/n, x=tail+(head-tail)*u, y=-s*0.2*Math.sin(u*Math.PI); i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); }
-  for(let i=0;i<9;i++){ const u=i/8, x=tail+(head-tail)*u+Math.sin(i*3.1)*4, y=-s*(0.3+_egH(i)*0.5)*k-s*0.1; ctx.globalAlpha=(1-k)*0.9; ctx.fillStyle=i%2?'#ffd1dc':'#ff5c7a'; ctx.beginPath(); ctx.arc(x,y,s*0.035*(1+_egH(i+4)),0,Math.PI*2); ctx.fill(); }
-  ctx.restore(); }
+// (anh 03/12: "vfx muỗi quá phức tạp, rối mắt") chỉ giữ CHẤT RIÊNG: 1 sợi dây đàn rung theo nhạc, cắm vào địch. Không quầng sáng / sét / vòng đập / vệt vĩ.
+function _mvDrawString(m,e){ const s=m.size, um=_mvUMax(m,e), P=_mvPt(m,e,um);
+  ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle='#2a0006'; ctx.lineWidth=s*0.13; _mvLine(m,e,um); ctx.strokeStyle='#ff3b52'; ctx.lineWidth=s*0.065; _mvLine(m,e,um);
+  ctx.fillStyle='#ff3b52'; ctx.strokeStyle='#2a0006'; ctx.lineWidth=s*0.05; ctx.beginPath(); ctx.arc(P[0],P[1],s*0.1,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.restore(); }
 function _mvPulse(f, freq){
   const L=f._mvLinks;
   if(!L || !L.length) return;
   const _bt=f._mvBeats||(f._mvBeats=[]); _bt.push(tick); if(_bt.length>5) _bt.shift(); f._mvBeatN=(f._mvBeatN||0)+1;   // nhịp gần đây: dây bị gảy + vệt vĩ đàn
-  const _k=_musicK(f); let _mvBig=false;
   for(const t of L){
     if(!t || t.dead || (t.hp!==undefined && t.hp<=0)) continue;
-    if(!_mvBig && _k>0.82 && tick-(f._mvBigT===undefined?-999:f._mvBigT)>100){ _mvBig=true; f._mvBigT=tick; mvFx.push({k:'big', u:t, x:t.x, y:t.y, r:(t.size||20)*4.5, t:0, T:30}); }   // 🌀 nhịp mạnh nhất: không gian quanh địch gợn + tách màu
     // 🩸 mỗi nhịp: RÚT MÁU ngay tại kẻ địch, rồi cục máu chạy NGƯỢC dọc dây về con muỗi mới hồi máu
     const _hp0=t.hp;
     t.takeDamage(15, f);   // 🦟 mỗi nhịp 15 dame (giảm từ 20)
     const _thuc=Math.max(0, _hp0-t.hp);
     _spawnMusicNoteFx(t.x,t.y,t.size);   // 🦟 Mosquito Violin: nốt nhạc trúng địch (thay hạt máu đỏ cũ)
     mvPulses.push({ owner:f, target:t, t:0, spd:0.055, seed:Math.random()*10, mau:Math.round(_thuc*0.2) });
-    // 🩸 máu bắn tóe nhẹ ngay chỗ bị rút (bắn ngược về phía con muỗi)
-    { const _a0=Math.atan2(f.y-t.y,f.x-t.x);
-      for(let _k=0;_k<5;_k++){ const _a=_a0+(Math.random()-0.5)*1.6, _sp=0.8+Math.random()*1.6;
-        mvFx.push({k:'drop', x:t.x+Math.cos(_a0)*t.size*0.5, y:t.y+Math.sin(_a0)*t.size*0.5, vx:Math.cos(_a)*_sp, vy:Math.sin(_a)*_sp, r:f.size*(0.05+Math.random()*0.05), t:0, T:18+(Math.random()*8|0)}); } }
   }
   f.actionState='attack'; f.actionTimer=10;
 }
@@ -5506,7 +5485,7 @@ function _idSparkAt(u, t){
 let dogeClones=[];     // 🐕 Infinity Doge: mọi thân đã phân nhỏ (thân gốc là chính Fighter). Xem vòng update riêng.
 let mspClones=[];     // 🪓 TheGreatMagicspeller (Commenter Battle): các bản sao tự đánh, không tự nhân bản thêm được. Xem vòng update riêng.
 let cryCats=[];        // 😿 Crying Cat Team: 2 thành viên còn lại (thành viên 1 chính là Fighter). Xem doAbility()/vòng update riêng.
-let capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; mvFx=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; // Capybara: con Capybara Dao (companion ném dao tầm xa), triệu hồi 1 lần đầu trận cạnh Capybara Thường, biến mất khi dung hợp
+let capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; // Capybara: con Capybara Dao (companion ném dao tầm xa), triệu hồi 1 lần đầu trận cạnh Capybara Thường, biến mất khi dung hợp
 let kingLasers=[];  // King Cheems: tia laser (vẽ ngắn hạn)
 let kingHealRings=[]; // King Cheems: vòng hào quang hồi máu lan ra
 let kingSummonFx=[]; // King Cheems: ma trận triệu hồi vàng lan ra khi Doge Knight xuất hiện
@@ -6025,7 +6004,7 @@ function _bxFxDraw(){
   ctx.restore();
 }
 // 💬 BELUGA: bắn 1 tin nhắn — XUYÊN qua mọi thứ trên đường bay (mỗi mục tiêu ăn 1 lần), bám mục tiêu tới lúc trúng đầu tiên
-const BL_VS={"perry": ["is that a duck or a beaver", "why is the duck wearing a hat now", "pls stop biting my ankle", "how did u learn karate", "what is that noise u keep making", "wait r u a secret agent"], "bruceleecat": ["why is ur cat doing kung fu", "pls stop yelling wataaa", "bro thinks hes bruce lee", "how r u flexing rn", "i didnt even do anything", "teach me the one inch punch"], "summonercat": ["is that a bible or a cheat code", "who r u calling from the floor", "pls stop reading out loud", "can u summon me a pizza", "why is the floor glowing purple", "bro has friends in the basement"], "meowl": ["is that a cat or a bird", "why is ur head on backwards", "pls stop singing at me", "whats a new soul", "do u eat mice or worms", "i think i forgot how to blink"], "gigachadcat": ["why does ur cat have a jawline", "bro skipped leg day but not face day", "pls dont meow at me like that", "why is the floor in ur hand", "r u a cat or a gym teacher", "ur voice is so deep its scary"], "battlecat": ["why does ur cat look like a rice ball", "did u just call a wall", "is that a cat or a tofu", "who is the naked guy in the sky", "pls dont bite me im small too", "why do ur cats keep coming out of nowhere"], "catexe": ["cat.exe has stopped working", "did u try turning it off and on", "ur face is buffering bro", "why is there a frozen copy of u", "pls dont lag on me", "is ur ram full or smth"], "huhcat": ["huh", "huh?? what did i say", "why do u keep saying huh", "bro is confused 24/7", "same tbh i dont get it either", "huh cat huh cat huh cat"], "crunchycat": ["bro why r u so loud when u eat", "can i have one kibble pls", "is that kibble or rocks", "why do i get hurt when u eat", "u eat faster every time 😭", "crunch crunch crunch... now im hungry"], "popcat": ["why is ur mouth like that", "pop cat pls stop popping 😭", "bro its 3am", "can u pop for me", "is ur mouth ok", "whats so funny"], "ricardo": ["bro where is ur shirt", "why is he dancing at me", "ricardo pls im in class", "pls teach me the dance", "why r u so happy", "my eyes 😭"], "doge": ["wow", "such dog very ok", "doge is that u from 2015", "r u a shiba", "where is ur hat", "can i pet u"], "feuerkatze": ["nice mustache lol", "bro why u yelling", "ok mr mustache", "why is ur arm up", "r u waving", "stop shouting at me"], "cornelius": ["is the food ready", "why do u have a pan", "i want pancakes", "can i taste", "whats for dinner", "the pan is hot bro"], "epicsaxguy": ["turn ur sax down pls", "my mom is sleeping", "♪♪♪ bro stop", "do the head thing", "ur sax is shiny", "who gave u a sax"], "germancat": ["what did u say", "no speak german sorry", "u have soldiers?? unfair", "guten tag?", "why so many soldiers", "r they ur friends"], "uiacat": ["OIIAOIIA", "why do u spin", "im dizzy now", "r u a washing machine", "stop spinning pls", "oiia oiia oiia"], "beluga": ["wait who r u", "why do u look like me", "am i the fake one 😰", "i was here first", "nice pfp", "we look the same lol"], "screamcat": ["why r u screaming", "my ears bro", "ok calm down", "pls use inside voice", "r u ok??", "AAAAAAA (me too)"], "thevoid": ["hello??", "is anyone there", "its too dark i cant see", "can u see me", "r u hungry", "its so empty"], "bananacat": ["why r u crying", "u ok banana?", "🍌😭", "why r u in a banana", "r u a fruit now", "stop crying pls"], "suscat": ["thats kinda sus ngl", "emergency meeting!!", "i saw u vent", "i saw u in electrical", "red sus", "ur the imposter"], "nyancat": ["nyan nyan nyan", "why is ur butt a rainbow", "pls stop the music", "r u a poptart", "how do u fly", "rainbow pls"], "loooongcat": ["how long r u", "where does he end", "bro is still going", "how tall r u", "r u a noodle", "ur head is so far"], "flyingcat": ["how r u flying", "come down pls", "cats cant fly bro", "can i fly too", "r u a bird", "how high can u go"], "snoozecat": ["why r u throwing zzz at me", "bro is sleep fighting me", "pls dont dream about me", "ur zzz keep hitting my face", "wake up the match started", "what r u even dreaming about"], "depressedcat": ["cheer up bro", "u want a hug?", "why so sad 😢", "life is ok bro", "want a cookie?", "dont cry pls"], "drivercat": ["do u have a license", "slow down bro", "can u drive me home", "where r u going", "can i drive", "seatbelt on!"], "knifecat": ["is that a real knife", "put it down pls 😰", "bro has a knife??", "where did u get that", "is it sharp", "ur scary bro"], "holycat": ["r u an angel", "why r u glowing", "can u pray for me", "r u from heaven", "bless me pls", "so shiny"], "hecker": ["pls dont hack me", "r u in my wifi", "how do u type so fast", "r u in the matrix", "green text cool", "hack my homework"], "commandercat": ["sir r u ok", "why is ur helmet crooked", "is the floor brown or is it me", "who keeps calling planes", "u look far away rn", "why are we still here"], "batcat": ["r u batman", "where is ur cape", "i am vengeance lol", "where is robin", "r u a bat or cat", "nice ears"], "evillarry": ["what r u drawing", "nice star bro", "can i draw too", "is that a pentagram", "r u summoning something", "larry pls no"], "pianocat": ["play something cool", "do u know fortnite song", "ur off key bro", "play happy birthday", "can i press a key", "nice song"], "grumpycat": ["why so grumpy", "smile pls", "u need a nap", "did u eat", "why r u mad", "ok grumpy"], "catvader": ["r u my dad??", "why do u breathe so loud", "nice lightsaber can i hold", "luke?", "whats the dark side", "r u breathing ok"], "bibilabu": ["why is there a giant doge coming out of the floor", "did u just sell ur shield", "what does kon even mean", "pls dont let the big dog eat me", "bro ur missing a piece", "is that ur dad"], "applecat": ["can i eat u", "r u an iphone", "apple a day lol", "r u red or green", "can i bite u", "apple pie?"], "cheems": ["bonk", "cheems want burger?", "why do u have a bat", "r u hungry", "bonk me pls (no)", "why u so small"], "maxwell": ["why r u spinning", "maxwell song is stuck in my head", "🎵 dun dun dun", "r u a minecraft cat", "spin faster", "nice tail"], "yellingwomen": ["why is she yelling at me", "i didnt do anything", "the cat is innocent", "pls stop yelling", "she is so loud", "whos the cat"], "pakistanguy": ["what did he say", "bro is so calm", "ok ok ok", "nice smile", "what r u saying", "r u ok bro"], "kingcheems": ["r u the king", "nice crown", "can i be king", "where is ur castle", "do u have knights", "bow to me?"], "kermit": ["hi kermit", "its not easy being green", "r u ok kermit", "where is miss piggy", "r u a frog", "sip ur tea"], "coughcat": ["cover ur mouth bro", "r u sick", "dont cough on me 🤢", "drink water", "r u contagious", "bless u"], "spidercat": ["can u shoot webs", "spider cat?? cool", "dont bite me", "can u climb walls", "how many legs", "r u marvel"], "flowercat": ["nice flower", "can i have the flower", "why is it so bright", "what does it smell like", "r u a flower", "so pretty"], "loadingcat": ["still loading?", "bro is buffering", "my wifi is better", "r u lagging", "press f5", "ur stuck bro"], "yuki": ["ur so round", "can u roll", "r u a ball", "r u a mochi", "so squishy", "can i hug u"], "finedog": ["ur room is on fire", "this is not fine", "call 911 bro", "r u sure its fine", "ur hat is burning", "drink ur coffee"], "gigachad": ["how r u so big", "teach me ur workout", "bro never blinks", "r u real", "nice jaw", "how many pushups"], "rickroll": ["dont send me links", "i know that song", "never gonna what?", "is this a rickroll", "ur dancing again", "nice coat"], "windguy": ["who r u", "do i know u", "unknown guy?", "r u the wind", "where did u come from", "say hi"], "mechaniccat": ["can u fix my pc", "nice turret", "what r u building", "whats that wrench for", "r u an engineer", "build me a robot"], "rubikcat": ["can u solve it", "i cant solve it", "too many colors", "how many moves", "r u a cube", "teach me pls"], "mewingcat": ["why is ur jaw like that", "stop mewing", "what is mewing", "is ur jaw tired", "mewing works?", "show me"], "smartguy": ["whats 9+10", "ur so smart", "help me with homework", "r u einstein", "ur brain is big", "2+2?"], "aliencat": ["r u from space", "take me with u", "beep boop?", "where is ur ufo", "r u green", "phone home"], "wetcat": ["why r u wet", "use a towel", "its raining on u lol", "u look cold", "r u a fish", "umbrella?"], "droolingcat": ["ew drool", "wipe ur mouth", "bro is a waterfall", "r u hungry", "so much water", "bring a towel"], "electricguitarcat": ["play smoke on the water", "too loud bro", "nice guitar", "play a solo", "r u a rockstar", "plug it in"], "scareddog": ["boo!", "why r u scared", "its ok doggy", "who scared u", "its just me", "calm down doggy"], "poordog": ["why is ur shirt like that", "do u need money", "where is ur food bowl", "pls stand up", "who hurt u", "ill send u 5 bucks"], "breadcat": ["why is there bread on ur back", "pls land on ur feet or the butter side idk", "is that a cat or a sandwich", "why r u spinning so fast", "can i have a bite", "did u just make a new universe"], "saiyanmarmot": ["why r u screaming", "pls stop yelling ur scaring the birds", "is ur hair supposed to glow", "why did u push me into the wall", "how long can u scream for", "who gave u goku hair"], "ninjacat": ["why r u wearing a headband","is that a real sword", "ninja cat pls teach me jutsu", "dont look at me like that", "r u from the leaf village", "how many kunai do u have"], "boxingcat": ["stop punching the air", "r u warming up still", "float like a butterfly", "r u fighting the air", "nice gloves", "who r u punching"], "slapcat": ["dont slap me", "why do u slap", "ow", "why ur hand so big", "slap the air", "that hurt"], "clappingcat": ["why r u clapping", "clap for me 👏", "good job?", "why so happy", "clap clap clap", "u like this?"], "evilgary": ["gary?? is that u", "why r u evil now", "u were so nice", "gary what happened", "why r u red", "come back gary"], "mosquitoviolin": ["bzzzz", "go away mosquito", "why do u play violin", "r u a bug", "play quieter", "dont bite me"], "scaredhamster": ["why is he staring", "hamster pls blink", "i'm scared too", "r u ok hamster", "why so big eyes", "its staring at me"], "supremearbiter": ["r u god", "why r u supreme", "ok boss", "r u the boss", "can i be supreme", "nice outfit"], "infinitydoge": ["how many doges", "why r there 2 of u", "stop splitting", "r u twins", "which one is real", "so many doges"], "cryingcat": ["why r u all crying", "3 cats crying??", "its ok guys 😭", "want a tissue", "whos the sad one", "stop crying all of u"], "calmdog": ["how r u so calm", "teach me", "bro is chilling", "r u meditating", "so peaceful", "u good bro"], "gary": ["hi gary", "meow", "gary is so small", "gary pls", "r u a snail", "so tiny"], "chillguy": ["ur so chill", "just a chill guy", "how r u not mad", "nice sweater", "r u always chill", "be chill with me"], "damdamdidi": ["teach me the dance", "damdam what", "nice moves", "what song is this", "dance with me", "u have rhythm"], "violinbee": ["why is a bee playing violin", "is that the bumblebee song", "pls dont call ur friends", "how many bees r there", "r u warming up or summoning", "i think im allergic"], "bongocat": ["bongo bongo", "tap tap tap", "can i play", "tap tap", "r u a drummer", "play faster"], "stalincat": ["comrade?", "nice hammer", "why is everyone red", "whats a comrade", "why the hammer", "nice hat"], "dawae": ["do u know da wae", "i dont know da wae", "clicking noises", "show me da wae", "r u my queen?", "*clicks*"], "vampirecat": ["r u a vampire", "dont bite me", "its daytime bro", "r u thirsty", "nice teeth", "its so bright outside"], "mlemcat": ["mlem", "why r u licking", "stop licking me", "is ur tongue stuck", "blep", "mlem mlem mlem"], "trollface": ["u mad?", "problem?", "why r u smiling like that", "u think ur funny?", "why r u like that", "trolololo"], "susdog": ["thats kinda sus", "r u the werewolf", "sus dog 👀", "who did u vote", "r u a wolf", "bark if ur sus"], "berserkcat": ["calm down bro", "why r u so angry", "take a breath", "r u mad", "chill bro", "so angry"], "friend": ["r u my friend", "why r u smiling", "i dont trust u 😰", "r u my best friend", "why r u so big", "friends dont bite"], "angrycat": ["why did u yell get over here", "pls dont throw the chain", "i dont wanna go over there", "r u scorpion but a cat", "why r u holding the wall", "ok ok im coming dont pull"], "lebronsunshine": ["why is ur face so bright", "can u sing quieter pls", "why did u dunk on my head", "r u the sun or just shiny", "pls dont take my sunshine away", "lebron is that u"], "friendeldritch": ["who turned off the floor", "bro got bigger since last time??", "why is the sky looking at me", "can u roar quieter my mom is sleeping", "pls dont hug me from the corner", "r we still friends or"], "chonkydog": ["ur so big", "how much do u eat", "chonky pls dont sit on me", "r u a cloud", "so fluffy", "can i sit on u"], "alottadameguy": ["thats a lotta damage?", "what is dame", "ok bro", "how much damage", "is it a lot", "say the line"], "arabiccat": ["what did u say", "i dont understand", "translate pls", "say it slower", "r u singing", "what language"], "doorbellchud": ["who is at the door", "stop ringing", "ding dong?", "who rang", "is it pizza", "open the door"], "scootercat": ["can i ride ur scooter", "nice scooter", "slow down bro", "r u fast", "can u do a trick", "where r u going"], "samuraicheems": ["r u a samurai", "nice sword", "water breathing??", "r u a ninja", "nice hat", "teach me sword"], "morsecat": ["... --- ... u need help already?", "bro is texting with his paw", "beep boop beep (i said ur bad)", "type faster grandpa", "ur morse just spelled L", "who still uses morse lol", "can u just use whatsapp", "i cant read beep bro"], "azel": ["why r ur hands like that", "wub wub wub??", "r u cooking or dancing", "is that dubstep", "make me a sandwich", "stop chopping on beat"], "duolingo": ["i did my lesson i swear", "pls dont delete my streak", "hola??", "why r u staring at me", "ok ok ill study", "ur eyes r glowing bro"], "sans": ["why do u keep dodging", "is that a trombone or a weapon", "bro is just a skeleton in slippers", "pls dont call the dragon heads again", "why is my hp bar yellow now", "how do u have 1 hp and still dodge"], "capybara": ["ok i pull up", "r u a capybara", "why r u so calm", "nice orange on ur head", "capy pls", "r u a big hamster"]};   // 💬 câu chat RIÊNG cho từng meme đối thủ — kiểu Beluga: lowercase, ngơ ngác, hỏi ngu, trêu nhẹ
+const BL_VS={"perry": ["is that a duck or a beaver", "why is the duck wearing a hat now", "pls stop biting my ankle", "how did u learn karate", "what is that noise u keep making", "wait r u a secret agent"], "bruceleecat": ["why is ur cat doing kung fu", "pls stop yelling wataaa", "bro thinks hes bruce lee", "how r u flexing rn", "i didnt even do anything", "teach me the one inch punch"], "summonercat": ["is that a bible or a cheat code", "who r u calling from the floor", "pls stop reading out loud", "can u summon me a pizza", "why is the floor glowing purple", "bro has friends in the basement"], "meowl": ["is that a cat or a bird", "why is ur head on backwards", "pls stop singing at me", "whats a new soul", "do u eat mice or worms", "i think i forgot how to blink"], "gigachadcat": ["why does ur cat have a jawline", "bro skipped leg day but not face day", "pls dont meow at me like that", "why is the floor in ur hand", "r u a cat or a gym teacher", "ur voice is so deep its scary"], "battlecat": ["why does ur cat look like a rice ball", "did u just buy a wall", "is that a cat or a tofu", "who is the naked guy in the sky", "pls dont bite me im small too", "how do u have 5000 coins already"], "catexe": ["cat.exe has stopped working", "did u try turning it off and on", "ur face is buffering bro", "why is there a frozen copy of u", "pls dont lag on me", "is ur ram full or smth"], "huhcat": ["huh", "huh?? what did i say", "why do u keep saying huh", "bro is confused 24/7", "same tbh i dont get it either", "huh cat huh cat huh cat"], "crunchycat": ["bro why r u so loud when u eat", "can i have one kibble pls", "is that kibble or rocks", "why do i get hurt when u eat", "u eat faster every time 😭", "crunch crunch crunch... now im hungry"], "popcat": ["why is ur mouth like that", "pop cat pls stop popping 😭", "bro its 3am", "can u pop for me", "is ur mouth ok", "whats so funny"], "ricardo": ["bro where is ur shirt", "why is he dancing at me", "ricardo pls im in class", "pls teach me the dance", "why r u so happy", "my eyes 😭"], "doge": ["wow", "such dog very ok", "doge is that u from 2015", "r u a shiba", "where is ur hat", "can i pet u"], "feuerkatze": ["nice mustache lol", "bro why u yelling", "ok mr mustache", "why is ur arm up", "r u waving", "stop shouting at me"], "cornelius": ["is the food ready", "why do u have a pan", "i want pancakes", "can i taste", "whats for dinner", "the pan is hot bro"], "epicsaxguy": ["turn ur sax down pls", "my mom is sleeping", "♪♪♪ bro stop", "do the head thing", "ur sax is shiny", "who gave u a sax"], "germancat": ["what did u say", "no speak german sorry", "u have soldiers?? unfair", "guten tag?", "why so many soldiers", "r they ur friends"], "uiacat": ["OIIAOIIA", "why do u spin", "im dizzy now", "r u a washing machine", "stop spinning pls", "oiia oiia oiia"], "beluga": ["wait who r u", "why do u look like me", "am i the fake one 😰", "i was here first", "nice pfp", "we look the same lol"], "screamcat": ["why r u screaming", "my ears bro", "ok calm down", "pls use inside voice", "r u ok??", "AAAAAAA (me too)"], "thevoid": ["hello??", "is anyone there", "its too dark i cant see", "can u see me", "r u hungry", "its so empty"], "bananacat": ["why r u crying", "u ok banana?", "🍌😭", "why r u in a banana", "r u a fruit now", "stop crying pls"], "suscat": ["thats kinda sus ngl", "emergency meeting!!", "i saw u vent", "i saw u in electrical", "red sus", "ur the imposter"], "nyancat": ["nyan nyan nyan", "why is ur butt a rainbow", "pls stop the music", "r u a poptart", "how do u fly", "rainbow pls"], "loooongcat": ["how long r u", "where does he end", "bro is still going", "how tall r u", "r u a noodle", "ur head is so far"], "flyingcat": ["how r u flying", "come down pls", "cats cant fly bro", "can i fly too", "r u a bird", "how high can u go"], "snoozecat": ["why r u throwing zzz at me", "bro is sleep fighting me", "pls dont dream about me", "ur zzz keep hitting my face", "wake up the match started", "what r u even dreaming about"], "depressedcat": ["cheer up bro", "u want a hug?", "why so sad 😢", "life is ok bro", "want a cookie?", "dont cry pls"], "drivercat": ["do u have a license", "slow down bro", "can u drive me home", "where r u going", "can i drive", "seatbelt on!"], "knifecat": ["is that a real knife", "put it down pls 😰", "bro has a knife??", "where did u get that", "is it sharp", "ur scary bro"], "holycat": ["r u an angel", "why r u glowing", "can u pray for me", "r u from heaven", "bless me pls", "so shiny"], "hecker": ["pls dont hack me", "r u in my wifi", "how do u type so fast", "r u in the matrix", "green text cool", "hack my homework"], "commandercat": ["sir r u ok", "why is ur helmet crooked", "is the floor brown or is it me", "who keeps calling planes", "u look far away rn", "why are we still here"], "batcat": ["r u batman", "where is ur cape", "i am vengeance lol", "where is robin", "r u a bat or cat", "nice ears"], "evillarry": ["what r u drawing", "nice star bro", "can i draw too", "is that a pentagram", "r u summoning something", "larry pls no"], "pianocat": ["play something cool", "do u know fortnite song", "ur off key bro", "play happy birthday", "can i press a key", "nice song"], "grumpycat": ["why so grumpy", "smile pls", "u need a nap", "did u eat", "why r u mad", "ok grumpy"], "catvader": ["r u my dad??", "why do u breathe so loud", "nice lightsaber can i hold", "luke?", "whats the dark side", "r u breathing ok"], "bibilabu": ["why is there a giant doge coming out of the floor", "did u just sell ur shield", "what does kon even mean", "pls dont let the big dog eat me", "bro ur missing a piece", "is that ur dad"], "applecat": ["can i eat u", "r u an iphone", "apple a day lol", "r u red or green", "can i bite u", "apple pie?"], "cheems": ["bonk", "cheems want burger?", "why do u have a bat", "r u hungry", "bonk me pls (no)", "why u so small"], "maxwell": ["why r u spinning", "maxwell song is stuck in my head", "🎵 dun dun dun", "r u a minecraft cat", "spin faster", "nice tail"], "yellingwomen": ["why is she yelling at me", "i didnt do anything", "the cat is innocent", "pls stop yelling", "she is so loud", "whos the cat"], "pakistanguy": ["what did he say", "bro is so calm", "ok ok ok", "nice smile", "what r u saying", "r u ok bro"], "kingcheems": ["r u the king", "nice crown", "can i be king", "where is ur castle", "do u have knights", "bow to me?"], "kermit": ["hi kermit", "its not easy being green", "r u ok kermit", "where is miss piggy", "r u a frog", "sip ur tea"], "coughcat": ["cover ur mouth bro", "r u sick", "dont cough on me 🤢", "drink water", "r u contagious", "bless u"], "spidercat": ["can u shoot webs", "spider cat?? cool", "dont bite me", "can u climb walls", "how many legs", "r u marvel"], "flowercat": ["nice flower", "can i have the flower", "why is it so bright", "what does it smell like", "r u a flower", "so pretty"], "loadingcat": ["still loading?", "bro is buffering", "my wifi is better", "r u lagging", "press f5", "ur stuck bro"], "yuki": ["ur so round", "can u roll", "r u a ball", "r u a mochi", "so squishy", "can i hug u"], "finedog": ["ur room is on fire", "this is not fine", "call 911 bro", "r u sure its fine", "ur hat is burning", "drink ur coffee"], "gigachad": ["how r u so big", "teach me ur workout", "bro never blinks", "r u real", "nice jaw", "how many pushups"], "rickroll": ["dont send me links", "i know that song", "never gonna what?", "is this a rickroll", "ur dancing again", "nice coat"], "windguy": ["who r u", "do i know u", "unknown guy?", "r u the wind", "where did u come from", "say hi"], "mechaniccat": ["can u fix my pc", "nice turret", "what r u building", "whats that wrench for", "r u an engineer", "build me a robot"], "rubikcat": ["can u solve it", "i cant solve it", "too many colors", "how many moves", "r u a cube", "teach me pls"], "mewingcat": ["why is ur jaw like that", "stop mewing", "what is mewing", "is ur jaw tired", "mewing works?", "show me"], "smartguy": ["whats 9+10", "ur so smart", "help me with homework", "r u einstein", "ur brain is big", "2+2?"], "aliencat": ["r u from space", "take me with u", "beep boop?", "where is ur ufo", "r u green", "phone home"], "wetcat": ["why r u wet", "use a towel", "its raining on u lol", "u look cold", "r u a fish", "umbrella?"], "droolingcat": ["ew drool", "wipe ur mouth", "bro is a waterfall", "r u hungry", "so much water", "bring a towel"], "electricguitarcat": ["play smoke on the water", "too loud bro", "nice guitar", "play a solo", "r u a rockstar", "plug it in"], "scareddog": ["boo!", "why r u scared", "its ok doggy", "who scared u", "its just me", "calm down doggy"], "poordog": ["why is ur shirt like that", "do u need money", "where is ur food bowl", "pls stand up", "who hurt u", "ill send u 5 bucks"], "breadcat": ["why is there bread on ur back", "pls land on ur feet or the butter side idk", "is that a cat or a sandwich", "why r u spinning so fast", "can i have a bite", "did u just make a new universe"], "saiyanmarmot": ["why r u screaming", "pls stop yelling ur scaring the birds", "is ur hair supposed to glow", "why did u push me into the wall", "how long can u scream for", "who gave u goku hair"], "ninjacat": ["why r u wearing a headband","is that a real sword", "ninja cat pls teach me jutsu", "dont look at me like that", "r u from the leaf village", "how many kunai do u have"], "boxingcat": ["stop punching the air", "r u warming up still", "float like a butterfly", "r u fighting the air", "nice gloves", "who r u punching"], "slapcat": ["dont slap me", "why do u slap", "ow", "why ur hand so big", "slap the air", "that hurt"], "clappingcat": ["why r u clapping", "clap for me 👏", "good job?", "why so happy", "clap clap clap", "u like this?"], "evilgary": ["gary?? is that u", "why r u evil now", "u were so nice", "gary what happened", "why r u red", "come back gary"], "mosquitoviolin": ["bzzzz", "go away mosquito", "why do u play violin", "r u a bug", "play quieter", "dont bite me"], "scaredhamster": ["why is he staring", "hamster pls blink", "i'm scared too", "r u ok hamster", "why so big eyes", "its staring at me"], "supremearbiter": ["r u god", "why r u supreme", "ok boss", "r u the boss", "can i be supreme", "nice outfit"], "infinitydoge": ["how many doges", "why r there 2 of u", "stop splitting", "r u twins", "which one is real", "so many doges"], "cryingcat": ["why r u all crying", "3 cats crying??", "its ok guys 😭", "want a tissue", "whos the sad one", "stop crying all of u"], "calmdog": ["how r u so calm", "teach me", "bro is chilling", "r u meditating", "so peaceful", "u good bro"], "gary": ["hi gary", "meow", "gary is so small", "gary pls", "r u a snail", "so tiny"], "chillguy": ["ur so chill", "just a chill guy", "how r u not mad", "nice sweater", "r u always chill", "be chill with me"], "damdamdidi": ["teach me the dance", "damdam what", "nice moves", "what song is this", "dance with me", "u have rhythm"], "violinbee": ["why is a bee playing violin", "is that the bumblebee song", "pls dont call ur friends", "how many bees r there", "r u warming up or summoning", "i think im allergic"], "bongocat": ["bongo bongo", "tap tap tap", "can i play", "tap tap", "r u a drummer", "play faster"], "stalincat": ["comrade?", "nice hammer", "why is everyone red", "whats a comrade", "why the hammer", "nice hat"], "dawae": ["do u know da wae", "i dont know da wae", "clicking noises", "show me da wae", "r u my queen?", "*clicks*"], "vampirecat": ["r u a vampire", "dont bite me", "its daytime bro", "r u thirsty", "nice teeth", "its so bright outside"], "mlemcat": ["mlem", "why r u licking", "stop licking me", "is ur tongue stuck", "blep", "mlem mlem mlem"], "trollface": ["u mad?", "problem?", "why r u smiling like that", "u think ur funny?", "why r u like that", "trolololo"], "susdog": ["thats kinda sus", "r u the werewolf", "sus dog 👀", "who did u vote", "r u a wolf", "bark if ur sus"], "berserkcat": ["calm down bro", "why r u so angry", "take a breath", "r u mad", "chill bro", "so angry"], "friend": ["r u my friend", "why r u smiling", "i dont trust u 😰", "r u my best friend", "why r u so big", "friends dont bite"], "angrycat": ["why did u yell get over here", "pls dont throw the chain", "i dont wanna go over there", "r u scorpion but a cat", "why r u holding the wall", "ok ok im coming dont pull"], "lebronsunshine": ["why is ur face so bright", "can u sing quieter pls", "why did u dunk on my head", "r u the sun or just shiny", "pls dont take my sunshine away", "lebron is that u"], "friendeldritch": ["who turned off the floor", "bro got bigger since last time??", "why is the sky looking at me", "can u roar quieter my mom is sleeping", "pls dont hug me from the corner", "r we still friends or"], "chonkydog": ["ur so big", "how much do u eat", "chonky pls dont sit on me", "r u a cloud", "so fluffy", "can i sit on u"], "alottadameguy": ["thats a lotta damage?", "what is dame", "ok bro", "how much damage", "is it a lot", "say the line"], "arabiccat": ["what did u say", "i dont understand", "translate pls", "say it slower", "r u singing", "what language"], "doorbellchud": ["who is at the door", "stop ringing", "ding dong?", "who rang", "is it pizza", "open the door"], "scootercat": ["can i ride ur scooter", "nice scooter", "slow down bro", "r u fast", "can u do a trick", "where r u going"], "samuraicheems": ["r u a samurai", "nice sword", "water breathing??", "r u a ninja", "nice hat", "teach me sword"], "morsecat": ["... --- ... u need help already?", "bro is texting with his paw", "beep boop beep (i said ur bad)", "type faster grandpa", "ur morse just spelled L", "who still uses morse lol", "can u just use whatsapp", "i cant read beep bro"], "azel": ["why r ur hands like that", "wub wub wub??", "r u cooking or dancing", "is that dubstep", "make me a sandwich", "stop chopping on beat"], "duolingo": ["i did my lesson i swear", "pls dont delete my streak", "hola??", "why r u staring at me", "ok ok ill study", "ur eyes r glowing bro"], "sans": ["why do u keep dodging", "is that a trombone or a weapon", "bro is just a skeleton in slippers", "pls dont call the dragon heads again", "why is my hp bar yellow now", "how do u have 1 hp and still dodge"], "capybara": ["ok i pull up", "r u a capybara", "why r u so calm", "nice orange on ur head", "capy pls", "r u a big hamster"]};   // 💬 câu chat RIÊNG cho từng meme đối thủ — kiểu Beluga: lowercase, ngơ ngác, hỏi ngu, trêu nhẹ
 const BL_VS_SEQ={duolingo:['pls dont delete my streak','amo a tu madre','wait idk what i just said 💀']};   // 💬 gặp con này: mấy tin ĐẦU nói đúng thứ tự (câu tiếng Tây Ban Nha "Tôi yêu mẹ bạn" rồi tự nhận không hiểu mình vừa nói gì) — sau đó mới chọn ngẫu nhiên
 const BL_SHORTS=['wait','WAIT','no','bro','what','huh','NO WAY','omg','gg','lol','bruh','ok','???','LMAO','rip','nah','yikes','sir','bro??','HUH','k','sus','real??','why','cope','ratio','fr','ong','no cap','L','W','dead 💀','mid','skill issue','ez','touch grass','cringe','based','💀💀💀','ayo','sheesh','bet','lmaooo','nope','pls','stop','ur done','who asked','ok and?','smh'];
 function _blFire(f,e,dmg,msgText,msgColor){ const dx=e.x-f.x, dy=e.y-f.y, dist=Math.hypot(dx,dy)||1, sp=dmg>=300?22:dmg>=80?10:dmg>=50?13:16, life=dmg>=300?90:dmg>=80?140:dmg>=50?120:100;
@@ -13468,100 +13447,134 @@ function _bbDrawOver(){
       for(let j=0;j<7;j++){ const a=q.a+(j-3)*0.35+(_skH(j*11+f.x)-0.5)*0.3, r0=f.size*(0.2+0.6*u), r1=r0+f.size*0.35*(1-u); ctx.strokeStyle=`rgba(255,${200+j*7},120,${1-u})`; ctx.lineWidth=2;
         ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0); ctx.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1); ctx.stroke(); }
       ctx.restore(); continue; } } }
-// ===================== 🐱 BATTLE CAT — con mèo của game The Battle Cats (ý tưởng fan "Meme idea number 2", anh duyệt 26/11) =====================
-// • 1000 máu (fan 800). Cứ 10s kêu "meow" đúng tiếng game gốc. Không đánh thường: CHẠM địch là CẮN 75 dame / 0.7s (fan 50) — số fan đề thua 7/7 trận thử 26/11 nên buff.
-// • Máu tụt qua mốc 800 / 400 / 200 (anh 27/11) → SÓNG XUNG KÍCH kiểu boss Battle Cats: hất văng mọi địch quanh nó, BẤT TỬ suốt 1s tung sóng,
-//   xong gọi 1 con mèo (1 cú dame lố qua 2 mốc thì gọi 2 con): mốc 800 + 400 = Wall Cat & Crazed Macho Cat lần lượt (loại ra trước ngẫu nhiên) · mốc 200 = CAT GOD (mốc này KHÔNG sóng / hất văng).
-//   – Wall Cat: 500 máu (fan), chỉ ăn 75% dame, địch ƯU TIÊN nhắm nó (khiêu khích), chạm địch 10 dame.
-//   – Crazed Macho Cat: 100 máu (fan 75), LAO vào địch gần nhất, mỗi 2s HUÝCH combo 2 cú trái–phải (63 + đẩy lùi) — anh 27/11 (trước: cắn 125 / 1s, đi lang thang).
-//   – Cat God: cả trận ĐỨNG HÌNH, sân tối, nhạc boss u ám, thần hạ xuống từ trời thật chậm, kêu "meow" rồi CHƯỞNG THỦNG 1 lỗ tròn
-//     lớn giữa sân (anh 26/11): AI đứng trên lỗ (cả phe mình, kể cả Battle Cat) rơi vào vũ trụ; đứng ngoài thì sống.
+// ===================== 🐱 BATTLE CAT — con mèo của game The Battle Cats (LÀM LẠI 03/12, anh: cơ chế TÍNH TIỀN) =====================
+// • Miễn KHÔNG dính đòn, số XU trên đầu tăng theo cấp số nhân: 50 xu, cứ 3s GẤP ĐÔI → 3s = 100 · 12s = 800 (Titan) · 16s = 2000 (Bahamut) · 20s = 5000 (Cat God).
+// • DÍNH ĐÒN → văng sạch xu ra, xu bay tụ lại thành con mèo ĐẮT NHẤT mua nổi, rồi đếm lại từ đầu. (cháy / độc + lúc chưa đủ 100 xu thì KHÔNG văng)
+// • Đủ 5000 xu → mua CAT GOD ngay, không chờ dính đòn: UNCREATION — chạm 1 ngón tay, đối thủ bị xoá sổ (~1.6s).
+// • Không đánh thường: CHẠM địch là húc tới CẮN 50 dame / 0.7s. Chỗ CTA cũ dưới sàn = bảng giá 7 con (_btcShopDraw), sáng con nào đang để dành tiền mua.
 const BTC_TPS=60*GAME_SPEED*TIME_SCALE;
-const BTC_BITE_DMG=75, BTC_BITE_CD=Math.round(0.7*BTC_TPS), BTC_MEOW_T=Math.round(10*BTC_TPS);
-const BTC_MARKS=[800,400,200], BTC_SHOCK_T=Math.round(1.0*BTC_TPS), BTC_SHOCK_R=270, BTC_SHOCK_KB=[16,9];
-const BTC_WALL_HP=500, BTC_WALL_TAKE=0.75, BTC_WALL_DMG=10, BTC_WALL_CD=Math.round(0.8*BTC_TPS), BTC_TAUNT=0.4;   // BTC_TAUNT: địch "thấy" Wall Cat gần gấp 2.5 lần thật
-const BTC_MACHO_HP=100, BTC_MACHO_DMG=125, BTC_MACHO_CD=Math.round(2.0*BTC_TPS);
-// 💪 (anh 27/11: "nó có 2 tay", "đấm bằng cách huých mạnh vào địch") Crazed Macho Cat: mỗi lượt COMBO 2 cú trái–phải, mỗi cú cả người HUÝCH lao vào địch (63 + đẩy lùi, cú 2 đẩy mạnh hơn)
-const BTC_PUNCH_DMG=Math.round(BTC_MACHO_DMG/2), BTC_PUNCH_GAP=Math.round(0.16*BTC_TPS), BTC_PUNCH_T=Math.round(0.13*BTC_TPS), BTC_PUNCH_KB=[1.5,3.5];
-// (anh 27/11) bỏ tỉ lệ 49/49/2: mốc 800 + 400 = Wall Cat + Crazed Macho Cat LẦN LƯỢT (mỗi loại 1 con, con nào trước thì ngẫu nhiên), mốc 200 = CAT GOD chắc chắn, KHÔNG hất văng (mốc thấp hơn thì Friend cắn 1 phát chết luôn, không kịp gọi)
-const BTC_GOD_DESC_MS=2000, BTC_GOD_MEOW_MS=2200, BTC_GOD_HIT_MS=2900, BTC_GOD_KILL_MS=3900, BTC_GOD_END_MS=4200;   // (anh 29/11: tăng tốc) hạ xuống 2s (trước 4.2s, cả cảnh 6.6s → 4.2s) → meow → đòn (cột sáng) → thần bay lên tan vào sáng → địch mới gục (camera kết trận không cắt ngang thần)
+const BTC_BITE_KB=4, BTC_BITE_DMG=50, BTC_BITE_CD=Math.round(0.7*BTC_TPS), BTC_MEOW_T=Math.round(10*BTC_TPS);
+const BTC_M0=50, BTC_DBL=3*BTC_TPS, BTC_MMAX=5000;                 // tiền gốc · bao lâu gấp đôi · trần
+const BTC_COIN_T=Math.round(0.42*BTC_TPS), BTC_OUT=0.45;            // xu văng ra rồi tụ lại (45% đầu là văng)
+const BTC_TAUNT=0.55;                                                // địch "thấy" Wall Cat gần gấp ~1.8 lần thật
 const _btcImg=n=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/battlecat/'+n+'.webp'; return im; };
-const BTC_WALL_IMG=_btcImg('BTC_WALL'), BTC_MACHO_IMG=_btcImg('BTC_MACHO'), BTC_GOD_IMG=_btcImg('BTC_GOD');
-let btcCats=[], btcFx=[], btcGod=null, _btcGodBgm=null;
+const BTC_GOD_IMG=_btcImg('BTC_GOD'), BTC_BAHAMUT_IMG=_btcImg('BTC_BAHAMUT');
+// 💰 7 bậc giá. sz = cỡ so với Battle Cat · h = chiều cao ảnh (× cỡ) · ft = chân cách tâm (× cỡ) · top = tốc độ · fr = số khung trong dải ảnh
+//    (anh 03/12) con rẻ be bé tầm Battle Cat (Wall / Leg / Can Can người dài nên CAO hơn 1 chút), từ TITAN mới to
+const BTC_TIERS=[
+  {k:'wall',    name:'WALL CAT',           price:100,  hp:90, sz:0.95, h:2.75, ft:1.4, top:0.6,  img:_btcImg('BTC_WALL')},
+  {k:'leg',     name:'LEG CAT',            price:150,  hp:90, sz:0.8,  h:4.0,  ft:1.95, top:0.9,  img:_btcImg('BTC_LEG')},
+  {k:'macho',   name:'CRAZED MACHO CAT ×2',price:250,  hp:80, sz:0.8,  h:2.0,  ft:1.0,  top:1.15, img:_btcImg('BTC_MACHO'), n:2},
+  {k:'cancan',  name:'CAN CAN CAT',        price:450,  hp:200, sz:0.95, h:3.6,  ft:1.65,  top:1.3,  img:_btcImg('BTC_CANCAN'), fr:6},
+  {k:'titan',   name:'TITAN CAT',          price:800,  hp:400, sz:1.7,  h:2.5,  ft:1.25, top:0.75, img:_btcImg('BTC_TITAN')},
+  {k:'bahamut', name:'BAHAMUT CAT',        price:2000, hp:450, sz:1.65, h:2.25, ft:1.12, top:2.0,  img:BTC_BAHAMUT_IMG},
+  {k:'god',     name:'CAT GOD',            price:5000, img:BTC_GOD_IMG} ];
+BTC_TIERS[3].img._frames=6;   // 💃 dải 6 khung múa → viền màu team dựng riêng từng khung
+const BTC_T=Object.fromEntries(BTC_TIERS.map(t=>[t.k,t]));
+// đòn từng con
+const BTC_WALL_TAKE=0.75, BTC_WALL_KB=4, BTC_WALL_CD=Math.round(0.8*BTC_TPS);
+const BTC_LEG_DMG=65, BTC_LEG_CD=Math.round(1.3*BTC_TPS), BTC_LEG_T=Math.round(0.34*BTC_TPS), BTC_LEG_R=3.3, BTC_LEG_KB=9;          // 🦵 đá quét tầm xa
+const BTC_PUNCH_DMG=63, BTC_MACHO_CD=Math.round(2.0*BTC_TPS), BTC_PUNCH_GAP=Math.round(0.16*BTC_TPS), BTC_PUNCH_T=Math.round(0.13*BTC_TPS), BTC_PUNCH_KB=[1.5,3.5];   // 💪 combo huých trái–phải
+const BTC_CAN_DMG=42, BTC_CAN_CD=Math.round(0.42*BTC_TPS), BTC_CAN_T=Math.round(0.2*BTC_TPS), BTC_CAN_KB=2.5;                        // 💃 đá cao liên tục
+const BTC_TITAN_DMG=120, BTC_TITAN_CD=Math.round(1.8*BTC_TPS), BTC_TITAN_WIND=Math.round(0.25*BTC_TPS), BTC_TITAN_KB=12;             // 🦍 dậm đất vùng
+const BTC_BAHA_HIT=36, BTC_BAHA_N=6, BTC_BAHA_GAP=Math.round(0.09*BTC_TPS), BTC_BAHA_CD=Math.round(1.5*BTC_TPS), BTC_BAHA_KB=14;     // 🐉 lao + 6 cú
+let btcCats=[], btcFx=[], btcCoins=[], btcGod=null, _btcGodBgm=null;
 const _btcH=a=>{ const s=Math.sin(a*127.1+311.7)*43758.5453; return s-Math.floor(s); };   // băm (hiệu ứng nhìn — không đụng Math.random)
-function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, mk:0, shock:0, pend:0, sq:0, sumN:0, wallFirst:false}); }
-function _btcImmune(f){ return !!(f && f.type==='battlecat' && ((f._btc && f._btc.shock>0) || (btcGod && btcGod.f===f))); }
+function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, ct:0, ti:-1, pop:0, sec:0, hit:false, sq:0}); }
+function _btcMoney(f){ const B=_btcS(f); return Math.min(BTC_MMAX, Math.floor(BTC_M0*Math.pow(2,B.ct/BTC_DBL)/10+0.02)*10); }
+function _btcTierOf(m){ let t=-1; for(let i=0;i<BTC_TIERS.length;i++) if(m>=BTC_TIERS[i].price) t=i; return t; }
+function _btcImmune(f){ return !!(f && f.type==='battlecat' && btcGod && btcGod.f===f); }
+// 💥 gọi trong takeDamage của Fighter (đã qua mọi cú né / chặn): đòn THẬT mới làm văng xu
+function _btcOnHit(f){ _btcS(f).hit=true; }
 function _btcFoes(team){ const out=[]; for(const o of fighters) if(o.team!==team && !o.dead && o.hp>0 && !_sdGone(o)) out.push(o); for(const u of _summonFoes(team)) out.push(u); return out; }
 function _btcHit(o,d,src){ if(!o || o.dead || o.hp<=0) return; if(fighters.includes(o)) o.takeDamage(d,src); else _summonTakeDamage(o,d,src); }
+function _btcPush(o,a,kb){ if(o._gkStuck || o._gkHeld) return; o.vx=Math.cos(a)*kb; o.vy=Math.sin(a)*kb; }
+function _btcNear(c,reach){ let o=null, bd=1e9; for(const u of _btcFoes(c.team)){ const d=Math.hypot(u.x-c.x,u.y-c.y); if(d<reach+(u.size||20) && d<bd){ bd=d; o=u; } } return o; }
 function _btcBiteSnd(vol){ const c=playSample('btc_bite',vol); if(c){ try{ c.currentTime=0.3; }catch(e){} } }   // file gốc lặng 0.34s đầu → tua qua cho tiếng khớp cú cắn
 // ⏱️ gọi trong _updateCore (mỗi tick, cả lúc choáng — choáng chỉ chặn cú cắn)
 function _btcTick(f){ const B=_btcS(f); if(f.dead) return;
-  if(B.sq>0) B.sq--;
+  if(B.sq>0) B.sq--; if(B.pop>0) B.pop--; if(B.lg && ++B.lg.t>BTC_PUNCH_T*1.4) B.lg=null;
   if(--B.meow<=0){ B.meow=BTC_MEOW_T; playSample('btc_meow',0.75); B.sq=Math.max(B.sq,16); }
-  while(B.mk<BTC_MARKS.length && f.hp>0 && f.hp<=BTC_MARKS[B.mk]){ B.mk++; B.pend++; if(B.shock<=0){ if(B.mk>=BTC_MARKS.length){ B.shock=1; f.vx=0; f.vy=0; } else _btcShock(f); } }   // 1 đòn lố qua 2 mốc → gọi 2 con · mốc CUỐI (Cat God, anh 27/11): KHÔNG sóng xung kích / hất văng → thần xuống ngay, địch đang cắn sát rơi chung lỗ
-  if(B.shock>0){ f.vx*=0.6; f.vy*=0.6;
-    if(--B.shock<=0){ while(B.pend>0){ B.pend--; _btcSummon(f); } }
-    return; }
+  if(B.hit){ B.hit=false; if(B.ti>=0) _btcBurst(f); }   // chưa đủ mua con rẻ nhất thì giữ xu (gặp con đánh dồn dập vẫn gom được)
+  if(!btcGod){ B.ct++;
+    const s=Math.floor(B.ct/BTC_TPS), t=_btcTierOf(_btcMoney(f));
+    if(t>B.ti){ B.ti=t; B.pop=22; if(t<BTC_TIERS.length-1) playSample('btc_coin',0.55,null,1+0.07*t); }                  // lên bậc mới: số xu nảy lên
+    else if(s>B.sec) playSample('btc_coin',0.22,null,0.9+0.03*Math.min(20,s));                                            // mỗi giây 1 tiếng xu, cao dần
+    B.sec=s;
+    if(t>=BTC_TIERS.length-1){ _btcBurst(f); return; } }                                                                  // đủ 5000 → mua Cat God luôn
   if(--B.bite>0 || (f.stun||0)>0) return;
   let hit=null;
-  for(const o of _btcFoes(f.team)){ if(Math.hypot(o.x-f.x,o.y-f.y) >= f.size+(o.size||20)+MELEE_REACH) continue; _btcHit(o,BTC_BITE_DMG,f); _btcBiteFx(o,f); hit=o; }
+  for(const o of _btcFoes(f.team)){ if(Math.hypot(o.x-f.x,o.y-f.y) >= f.size+(o.size||20)+MELEE_REACH) continue; const a=Math.atan2(o.y-f.y,o.x-f.x); _btcHit(o,BTC_BITE_DMG,f); _btcPush(o,a,BTC_BITE_KB); _btcBiteFx(o,f); hit=o; B.lg={t:0,a}; }   // húc tới + cắn
   if(hit){ B.bite=BTC_BITE_CD; B.sq=12; _btcBiteSnd(0.7); addShake(3,5); }
 }
 function _btcBiteFx(o,src){ btcFx.push({k:'bite', o, x:o.x, y:o.y, a:Math.atan2(o.y-src.y,o.x-src.x), t:0, T:16, s:Math.max(14,(o.size||20)*0.9)}); }
-// 🌊 sóng xung kích: hất văng mọi địch trong tầm, bất tử 1s
-function _btcShock(f){ const B=_btcS(f); B.shock=BTC_SHOCK_T; B.sq=BTC_SHOCK_T; f.vx=0; f.vy=0;
-  playSample('btc_savage',0.9); addShake(9,16);
-  btcFx.push({k:'shock', f, x:f.x, y:f.y, t:0, T:Math.round(0.75*BTC_TPS)});
-  for(const o of _btcFoes(f.team)){ const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1; if(d>BTC_SHOCK_R+(o.size||20)) continue;
-    const k=BTC_SHOCK_KB[0]+(BTC_SHOCK_KB[1]-BTC_SHOCK_KB[0])*Math.min(1,d/BTC_SHOCK_R); o.vx=dx/d*k; o.vy=dy/d*k; }
-  spawnParticles(f.x,f.y+f.size*0.8,'#d7ccc8',14,false,false);
-  floatTexts.push({x:f.x,y:f.y-f.size-30,text:'SHOCKWAVE',color:'#ffffff',life:50,big:true});
-}
-// 🐾 gọi mèo theo thứ tự mốc: lần 1 + 2 = Wall Cat & Crazed Macho Cat lần lượt (loại ra trước ngẫu nhiên), lần 3 (mốc cuối) = CAT GOD
-function _btcSummon(f){ const B=_btcS(f), n=B.sumN++;
-  if(n>=2){ _btcGodStart(f); return; }
-  if(n===0) B.wallFirst=Math.random()<0.5;
-  const wall=(n===0)===B.wallFirst, e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI);
-  const sz=f.size*(wall?1.0:0.82), cx0=f.x+Math.cos(a)*f.size*2, cy0=f.y+Math.sin(a)*f.size*2;
-  const hp=wall?BTC_WALL_HP:BTC_MACHO_HP, NC=wall?1:2;   // (anh 29/11) Crazed Macho Cat ra 2 CON (đứng 2 bên hướng địch)
-  let x=cx0, y=cy0;
-  for(let ci=0;ci<NC;ci++){ const off=NC>1?(ci?1:-1)*sz*1.15:0; x=Math.max(sz,Math.min(W-sz,cx0-Math.sin(a)*off)); y=Math.max(sz,Math.min(H-sz,cy0+Math.cos(a)*off));
-  btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:wall?'wall':'macho', type:wall?'btcwall':'btcmacho',
-    x, y, hp, maxHp:hp, size:sz, vx:Math.cos(a)*2, vy:Math.sin(a)*2, flash:0, dead:false, stun:0, _atkCD:Math.round(0.4*BTC_TPS), _lastAngle:a, born:0, sq:0,
-    takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ if(this.kind==='wall' && dmg>0 && !_killSilent) dmg=Math.max(1,Math.round(dmg*BTC_WALL_TAKE));   // 🧱 chỉ ăn 75% (đòn giết thẳng thì vẫn chết)
-      _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
-  spawnParticles(x,y+sz*0.7,'#ffffff',12,false,false); }
-  addShake(4,7);
-  floatTexts.push({x:cx0, y:cy0-sz-26, text:wall?'WALL CAT':'CRAZED MACHO CAT ×2', color:wall?'#ffffff':'#ff5252', life:55, big:true});
-  playSample('btc_meow',0.55,null,wall?0.85:1.2);
-}
+// 💸 văng sạch xu: đủ tiền → xu tụ lại thành mèo; thiếu tiền → xu rơi lăn lóc
+function _btcBurst(f){ const B=_btcS(f), m=_btcMoney(f), t=_btcTierOf(m); B.ct=0; B.ti=-1; B.sec=0; B.pop=0;
+  if(t<0) return;
+  B.log=(B.log||'')+(t+1);   // sổ các con đã mua (dò seed: sim.js --extra)
+  const D=BTC_TIERS[t], e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI), sz=f.size*(D.sz||1.4), d=f.size+sz*1.1;
+  const x=Math.max(sz,Math.min(W-sz,f.x+Math.cos(a)*d)), y=Math.max(sz,Math.min(H-sz,f.y+Math.sin(a)*d));
+  B.sq=16; addShake(3+t,6+t*2); playSample('btc_drop',0.5);
+  btcCoins.push({f,t:0,T:BTC_COIN_T,tier:t,x:f.x,y:f.y,tx:x,ty:y,a,sz,n:10+t*5,s:f.size,seed:tick%991}); }
+function _btcSpawn(C){ const f=C.f, D=BTC_TIERS[C.tier]; if(f.dead) return;
+  if(D.k==='god'){ _btcGodStart(f); return; }
+  for(let i=0;i<(D.n||1);i++){ const off=D.n>1?(i?1:-1)*C.sz*1.15:0, x=Math.max(C.sz,Math.min(W-C.sz,C.tx-Math.sin(C.a)*off)), y=Math.max(C.sz,Math.min(H-C.sz,C.ty+Math.cos(C.a)*off));
+    btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:D.k, type:'btc'+D.k, x, y, hp:D.hp, maxHp:D.hp, size:C.sz, vx:Math.cos(C.a)*2, vy:Math.sin(C.a)*2,
+      flash:0, dead:false, stun:0, _atkCD:Math.round(0.15*BTC_TPS), _lastAngle:C.a, born:0, sq:12,
+      takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ if(this.kind==='wall' && dmg>0 && !_killSilent) dmg=Math.max(1,Math.round(dmg*BTC_WALL_TAKE));   // 🧱 chỉ ăn 75% (đòn giết thẳng thì vẫn chết)
+        _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
+    btcFx.push({k:'pop',x,y,s:C.sz,t:0,T:12,seed:tick%97+i}); }
+  addShake(C.tier>3?9:4,C.tier>3?14:7);
+  floatTexts.push({x:C.tx, y:C.ty-C.sz-30, text:D.name, color:C.tier>3?'#ffd54f':'#ffffff', life:C.tier>3?65:50, big:true, huge:C.tier>3});
+  playSample('btc_buy',0.6); playSample('btc_meow',0.5,null,[0.95,1.15,1.2,1.1,0.6,0.75][C.tier]); }
 // 💪 combo huých 2 cú: t=0 cú trái, t=GAP cú phải — mỗi cú thân lao vào địch (vẽ ở _btcDrawCats theo c.lg), trúng thì dame + đẩy lùi + tia va chạm
 function _btcPunchTick(c){ const P=c.pn, o=P.o;
   if(P.t===0 || P.t===BTC_PUNCH_GAP){ const n=P.t?1:0, side=n?-1:1, a=o?Math.atan2(o.y-c.y,o.x-c.x):c._lastAngle;
     c.lg={t:0,a,side}; c.vx+=Math.cos(a)*3; c.vy+=Math.sin(a)*3; playSample('se_whoosh_fast',0.25,0.2);
     if(o && !o.dead && o.hp>0 && Math.hypot(o.x-c.x,o.y-c.y) < (c.size+(o.size||20)+MELEE_REACH)*1.6){
-      _btcHit(o,BTC_PUNCH_DMG,{team:c.team,x:c.x,y:c.y}); const kb=BTC_PUNCH_KB[n]; o.vx=Math.cos(a)*kb; o.vy=Math.sin(a)*kb;
-      const cx=o.x-Math.cos(a)*(o.size||20)*0.8, cy=o.y-Math.sin(a)*(o.size||20)*0.8; btcFx.push({k:'shove',x:cx,y:cy,a,side,n,t:0,T:16,s:c.size});
+      _btcHit(o,BTC_PUNCH_DMG,{team:c.team,x:c.x,y:c.y}); _btcPush(o,a,BTC_PUNCH_KB[n]);
+      btcFx.push({k:'shove',x:o.x-Math.cos(a)*(o.size||20)*0.8,y:o.y-Math.sin(a)*(o.size||20)*0.8,a,side,n,t:0,T:16,s:c.size});
       playSample('se_punch_heavy',n?0.75:0.6,0.3); addShake(n?3:2,n?6:4); } }
-  if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
   if(++P.t>BTC_PUNCH_GAP+BTC_PUNCH_T) c.pn=null; }
+// 🦵 Leg Cat: cả người vung quanh đầu, 2 cái chân dài quét tới địch
+function _btcLegTick(c){ const K=c.kick; c.vx*=0.6; c.vy*=0.6; K.t++;
+  if(K.t===Math.round(BTC_LEG_T*0.45)){ let hit=false;
+    for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; let da=Math.atan2(dy,dx)-K.a; da=Math.atan2(Math.sin(da),Math.cos(da));
+      if(d>c.size*BTC_LEG_R+(o.size||20) || (Math.abs(da)>0.6 && d>c.size+(o.size||20))) continue; hit=true;
+      _btcHit(o,BTC_LEG_DMG,{team:c.team,x:c.x,y:c.y}); _btcPush(o,K.a,BTC_LEG_KB); btcFx.push({k:'spark',x:o.x-dx/d*(o.size||20)*0.6,y:o.y-dy/d*(o.size||20)*0.6,a:K.a,big:true,t:0,T:14,s:c.size}); }
+    playSample(hit?'se_punch_heavy':'se_whoosh_fast',hit?0.7:0.3,0.3); if(hit) addShake(6,9); }
+  if(K.t>=BTC_LEG_T){ c.kick=null; c._atkCD=BTC_LEG_CD; } }
+// 🦍 Titan dậm đất
+function _btcTitanTick(c){ const S=c.st; S.t++; c.vx*=0.6; c.vy*=0.6;
+  if(S.t===BTC_TITAN_WIND){ const R=c.size*1.7; let hit=false;
+    for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(o.size||20)) continue; hit=true; _btcHit(o,BTC_TITAN_DMG,{team:c.team,x:c.x,y:c.y});
+      if(fighters.includes(o)) _btcPush(o,Math.atan2(dy,dx),BTC_TITAN_KB); }
+    btcFx.push({k:'stomp',x:c.x,y:c.y+c.size*0.95,s:c.size,t:0,T:Math.round(0.6*BTC_TPS),seed:tick%97}); playSample('hit_heavy',hit?0.75:0.5,0.4); addShake(hit?11:6,hit?15:9); c.sq=12; }
+  if(S.t>=BTC_TITAN_WIND+Math.round(0.2*BTC_TPS)){ c.st=null; c._atkCD=BTC_TITAN_CD; } }
+// 🐉 Bahamut dồn 6 cú
+function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
+  if(!o || o.dead || o.hp<=0){ c.fl=null; c._atkCD=Math.round(0.4*BTC_TPS); return; }
+  if(F.t%BTC_BAHA_GAP===1){ const a=Math.atan2(o.y-c.y,o.x-c.x), last=F.n===BTC_BAHA_N-1; c.lg={t:0,a,side:F.n%2?1:-1};
+    if(Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.4){ _btcHit(o,BTC_BAHA_HIT,{team:c.team,x:c.x,y:c.y});
+      if(fighters.includes(o)) _btcPush(o,a,last?BTC_BAHA_KB:1.2);
+      btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5+(_btcH(tick)-0.5)*o.size*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.4+(_btcH(tick*3)-0.5)*o.size*0.6,a,big:last,t:0,T:last?16:10,s:c.size});
+      playSample(last?'se_punch_heavy':'se_punch_high',last?0.8:0.35,0.2); if(last) addShake(6,9); }
+    if(++F.n>=BTC_BAHA_N){ c.fl=null; c._atkCD=BTC_BAHA_CD; } } }
 // 🧱 Wall Cat được ƯU TIÊN nhắm: khoảng cách tới nó tính ×BTC_TAUNT (gọi trong get enemy() + _findClosestEnemy)
 function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
-// 🌍 mèo triệu hồi: đi lang thang như meme thường, chạm địch là đánh
+// 🌍 xu đang bay + mèo đã mua
 function _btcWorldTick(){
-  for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner;
-    if(c.dead || c.hp<=0){ if(own && own.type==='summonercat' && !own.dead){ _smnLostOne(own); const im=c.kind==='titan'?BTC_TITAN_IMG:BTC_BAHAMUT_IMG, iw=im.naturalWidth||1, ih=im.naturalHeight||1;   // 📖 Titan / Bahamut của Summoner: hoá vụn hút về sách + bớt hồi chiêu
-        if(!_smnDust(c.x,c.y,{img:im,sx:0,sy:0,sw:iw,sh:ih,dw:c.size*2,dh:c.size*2*ih/iw,fl:c.x>own.x},own,c.size)) spawnParticles(c.x,c.y,'#ffffff',10,false,false); }
-      else spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); continue; }
-    if(!own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',8,false,false); btcCats.splice(i,1); continue; }
-    c.born++; c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--;
+  for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(++C.t>=C.T){ btcCoins.splice(i,1); _btcSpawn(C); } }
+  for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner, D=BTC_T[c.kind];
+    if(c.dead || c.hp<=0 || !own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); continue; }
+    c.born++; c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--; if(c.ck>0) c.ck--; if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
     if((c.poisonTimer||0)>0){ c.poisonTimer--; c.poisonTickCD=Math.max(0,(c.poisonTickCD||0)-1);
       if(c.poisonTickCD<=0){ c.takeDamage(6*(c.poisonStacks||1), c._poisonSrc||null, false, true, '💀', null); c.poisonTickCD=60; } if(c.poisonTimer<=0) c.poisonStacks=0; }
     c.stun=Math.max(0,(c.stun||0)-1); if(c.hp<=0) continue;
     for(const _t of ['_slowTimer','_iceSlowTimer','_maxwellSlowTimer','_droolSlowTimer','_cvSlowTimer','_pakistanSlowTimer','_sgSlowTimer','_depressDebuffTimer','_ldSawSlowT']) c[_t]=Math.max(0,(c[_t]||0)-1);
     const slow=((c._slowTimer>0)?0.75:1)*((c._depressDebuffTimer>0)?0.8:1)*((c._iceSlowTimer>0)?0.75:1)*((c._maxwellSlowTimer>0)?0.75:1)*((c._droolSlowTimer>0)?0.75:1)
       *((c._cvSlowTimer>0)?0.75:1)*((c._ldSawSlowT>0)?LD_SLOW:1)*((c._pakistanSlowTimer>0)?0.75:1)*((c._sgSlowTimer>0)?0.75:1)*_soulSlowMul(c)*_saSlowMul(c);
-    const top=5*MOVE_MULT*(c.kind==='wall'?0.6:c.kind==='titan'?0.5:c.kind==='bahamut'?(c.fl?0.2:2.0):1.15)*slow;   // 📖 Titan chậm · Bahamut lao rất nhanh
+    const top=5*MOVE_MULT*(c.kind==='bahamut'&&c.fl?0.2:D.top)*slow;
     if((c._vertBounceCount||0)>2){ const k=(Math.random()<0.5?1:-1)*(Math.PI/9+Math.random()*Math.PI/9), sp=Math.hypot(c.vx,c.vy)||top*0.5; c.vx=Math.cos(c._lastAngle+k)*sp; c.vy=Math.sin(c._lastAngle+k)*sp; c._vertBounceCount=0; }
     c.vx*=0.992; c.vy*=0.992; const v=Math.hypot(c.vx,c.vy); if(v>0.05) c._lastAngle=Math.atan2(c.vy,c.vx);
     c._atkCD=Math.max(0,c._atkCD-1);
@@ -13569,113 +13582,87 @@ function _btcWorldTick(){
     else {
       if(v<top*0.55){ c.vx=Math.cos(c._lastAngle)*top*0.5; c.vy=Math.sin(c._lastAngle)*top*0.5; }
       if(v>top){ c.vx=c.vx/v*top; c.vy=c.vy/v*top; }
-      const en=_findClosestEnemy(c.team,c.x,c.y); if(en) c._facingRight=en.x>c.x;
-      if(en && (c.kind==='macho' || c.kind==='titan' || c.kind==='bahamut') && !c.st){ const a=Math.atan2(en.y-c.y,en.x-c.x), kk=c.kind==='bahamut'?0.22:0.12; c.vx+=(Math.cos(a)*top-c.vx)*kk; c.vy+=(Math.sin(a)*top-c.vy)*kk; }
-      if(c.kind==='bahamut' && !c.fl && Math.hypot(c.vx,c.vy)>top*0.6 && c.born%3===0) btcFx.push({k:'ghost',x:c.x,y:c.y,fr:!!c._facingRight,s:c.size,t:0,T:10});   // 🐉 bóng mờ khi lao   // 💪 (anh 27/11: "con mèo này không tác dụng gì") Crazed Macho Cat LAO THẲNG vào địch gần nhất — trước đi lang thang nảy tường, 1vs1 gần như không bao giờ chạm địch
-      if(c.kind==='titan'){ if(c.st) _smnTitanTick(c);
-        else if(c._atkCD<=0){ for(const u2 of _btcFoes(c.team)){ if(Math.hypot(u2.x-c.x,u2.y-c.y)<c.size+(u2.size||20)+MELEE_REACH*1.6){ c.st={t:0}; c.vx*=0.2; c.vy*=0.2; break; } } } }
-      else if(c.kind==='bahamut'){ if(c.fl) _smnBahaTick(c);
-        else if(c._atkCD<=0){ let o=null, bd=1e9; for(const u2 of _btcFoes(c.team)){ const d=Math.hypot(u2.x-c.x,u2.y-c.y); if(d<c.size+(u2.size||20)+MELEE_REACH && d<bd){ bd=d; o=u2; } } if(o){ c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; } } }
-      else if(c.kind==='macho'){ if(c.pn) _btcPunchTick(c);
-        else if(c._atkCD<=0){ let o=null, bd=1e9; for(const u of _btcFoes(c.team)){ const d=Math.hypot(u.x-c.x,u.y-c.y); if(d<c.size+(u.size||20)+MELEE_REACH && d<bd){ bd=d; o=u; } }
-          if(o){ c.pn={t:0,o}; c._atkCD=BTC_MACHO_CD; _btcPunchTick(c); } } }
-      else if(c._atkCD<=0){ let hit=false;
-        for(const o of _btcFoes(c.team)){ if(o===c || Math.hypot(o.x-c.x,o.y-c.y) >= c.size+(o.size||20)+MELEE_REACH) continue;
-          _btcHit(o, BTC_WALL_DMG, {team:c.team,x:c.x,y:c.y}); hit=true; }
-        if(hit){ c._atkCD=BTC_WALL_CD; c.sq=12; playSample('hit_light',0.2); } }
+      const en=_findClosestEnemy(c.team,c.x,c.y); if(en && !c.kick) c._facingRight=en.x>c.x;
+      if(en && c.kind!=='wall' && !c.st && !c.kick){ const a=Math.atan2(en.y-c.y,en.x-c.x), kk=c.kind==='bahamut'?0.22:0.12; c.vx+=(Math.cos(a)*top-c.vx)*kk; c.vy+=(Math.sin(a)*top-c.vy)*kk; }   // mọi con (trừ Wall Cat) LAO THẲNG vào địch gần nhất
+      if(c.kind==='bahamut' && !c.fl && Math.hypot(c.vx,c.vy)>top*0.6 && c.born%3===0) btcFx.push({k:'ghost',x:c.x,y:c.y,fr:!!c._facingRight,s:c.size,t:0,T:10});   // 🐉 bóng mờ khi lao
+      const reach=c.size+MELEE_REACH;
+      if(c.st) _btcTitanTick(c); else if(c.fl) _btcBahaTick(c); else if(c.kick) _btcLegTick(c); else if(c.pn) _btcPunchTick(c);
+      else if(c._atkCD<=0){ const o=_btcNear(c,c.kind==='leg'?c.size*BTC_LEG_R*0.92:c.kind==='titan'?c.size+MELEE_REACH*1.6:reach);
+        if(o){ const a=Math.atan2(o.y-c.y,o.x-c.x);
+          if(c.kind==='titan'){ c.st={t:0}; c.vx*=0.2; c.vy*=0.2; }
+          else if(c.kind==='bahamut'){ c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; }
+          else if(c.kind==='leg') c.kick={t:0,a,x:o.x,y:o.y};
+          else if(c.kind==='macho'){ c.pn={t:0,o}; c._atkCD=BTC_MACHO_CD; _btcPunchTick(c); }
+          else if(c.kind==='cancan'){ c._atkCD=BTC_CAN_CD; c.ck=BTC_CAN_T; c.kn=(c.kn||0)+1; _btcHit(o,BTC_CAN_DMG,{team:c.team,x:c.x,y:c.y}); _btcPush(o,a,c.kn%4?BTC_CAN_KB:BTC_CAN_KB*3);   // 💃 cú thứ 4 đá văng
+            btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.6-c.size*0.3,a,big:c.kn%4===0,t:0,T:11,s:c.size*0.9}); playSample(c.kn%4?'se_punch_high':'se_punch_heavy',c.kn%4?0.4:0.65,0.25); }
+          else { c._atkCD=BTC_WALL_CD; c.wn=(c.wn||0)+1; c.lg={t:0,a,side:c.wn%2?1:-1}; _btcPush(o,a,BTC_WALL_KB);   // 🧱 nghiêng cả bức tường húc đẩy địch lùi — KHÔNG có dame (anh 03/12)
+            btcFx.push({k:'shove',x:o.x-Math.cos(a)*(o.size||20)*0.8,y:o.y-Math.sin(a)*(o.size||20)*0.8,a,side:c.lg.side,n:0,t:0,T:14,s:c.size}); playSample('se_punch_heavy',0.45,0.25); addShake(3,5); } } }
     }
-    c.x+=c.vx; c.y+=c.vy; const D=0.85, vert=Math.abs(c.vx)<Math.abs(c.vy)*0.6;
-    if(c.x-c.size<0){ c.x=c.size; c.vx=Math.abs(c.vx)*D; c._vertBounceCount=0; c._lastAngle=Math.atan2(c.vy,c.vx); }
-    if(c.x+c.size>W){ c.x=W-c.size; c.vx=-Math.abs(c.vx)*D; c._vertBounceCount=0; c._lastAngle=Math.atan2(c.vy,c.vx); }
-    if(c.y-c.size<0){ c.y=c.size; c.vy=Math.abs(c.vy)*D; c._vertBounceCount=vert?(c._vertBounceCount||0)+1:0; c._lastAngle=Math.atan2(c.vy,c.vx); }
-    if(c.y+c.size>H){ c.y=H-c.size; c.vy=-Math.abs(c.vy)*D; c._vertBounceCount=vert?(c._vertBounceCount||0)+1:0; c._lastAngle=Math.atan2(c.vy,c.vx); }
+    c.x+=c.vx; c.y+=c.vy; const R=0.85, vert=Math.abs(c.vx)<Math.abs(c.vy)*0.6;
+    if(c.x-c.size<0){ c.x=c.size; c.vx=Math.abs(c.vx)*R; c._vertBounceCount=0; c._lastAngle=Math.atan2(c.vy,c.vx); }
+    if(c.x+c.size>W){ c.x=W-c.size; c.vx=-Math.abs(c.vx)*R; c._vertBounceCount=0; c._lastAngle=Math.atan2(c.vy,c.vx); }
+    if(c.y-c.size<0){ c.y=c.size; c.vy=Math.abs(c.vy)*R; c._vertBounceCount=vert?(c._vertBounceCount||0)+1:0; c._lastAngle=Math.atan2(c.vy,c.vx); }
+    if(c.y+c.size>H){ c.y=H-c.size; c.vy=-Math.abs(c.vy)*R; c._vertBounceCount=vert?(c._vertBounceCount||0)+1:0; c._lastAngle=Math.atan2(c.vy,c.vx); }
   }
   for(let i=btcFx.length-1;i>=0;i--){ const q=btcFx[i]; if(++q.t>=q.T) btcFx.splice(i,1); }
 }
-// ── CAT GOD ── chạy theo thời gian THẬT ở tầng loop (cả trận đang đứng hình), giống cảnh thức tỉnh Evil Gary
+// ── ☝️ CAT GOD · UNCREATION ── (03/12, anh: "dứt điểm luôn đối thủ", "k có thời gian xuất hiện từ từ") chạy theo thời gian THẬT, cả trận đứng hình ~1.6s:
+//   0.00 thần phóng vào (dáng tranh Creation of Adam) → 0.40 NGÓN TAY CHẠM đối thủ: máu tụt 8 nấc, người nứt sáng → 0.98 mặt thần phóng kín màn hình → 1.15 XOÁ SỔ
+const BTC_GOD_IN=150, BTC_GOD_TOUCH=400, BTC_GOD_STEP=68, BTC_GOD_FACE=980, BTC_GOD_KILL=1150, BTC_GOD_END=1600;
+const BTC_GOD_TIP=[0.852,0.378], BTC_GOD_HEAD=[0.228,0.225];         // đầu ngón tay / mặt thần trên ảnh (đo)
 function _btcGodStart(f){ if(btcGod) return;
-  btcGod={f, t0:performance.now(), meow:false, hit:false, kills:[]};
-  battleFreezeTimer=Math.max(battleFreezeTimer,2);
-  _btcGodBgm=playSample('btc_god_bgm',1.0);   // 🎵 nhạc boss UL: u ám suốt lúc thần hạ xuống, tắt dần lúc thần đi
-  addShake(5,20);
-}
-function _btcGodTick(){
-  if(!btcGod) return; const G=btcGod, ms=performance.now()-G.t0;
-  if(ms<BTC_GOD_KILL_MS) battleFreezeTimer=Math.max(battleFreezeTimer,2);
-  if(!G.meow && ms>=BTC_GOD_MEOW_MS){ G.meow=true; playSample('btc_meow',1.0,null,0.7); addShake(7,24); }   // "meow" trầm của thần
-  if(!G.hit && ms>=BTC_GOD_HIT_MS){ G.hit=true; _btcGodSmite(G); }
-  if(G.hit && !G.killed) _btcGodFall(G,ms);   // nạn nhân rơi xoáy xuống lỗ
-  if(!G.killed && ms>=BTC_GOD_KILL_MS){ G.killed=true; _btcGodKill(G); }
-  if(_btcGodBgm && ms>BTC_GOD_KILL_MS-1000){ try{ _btcGodBgm.volume=Math.max(0,Math.min(1,(BTC_GOD_END_MS-ms)/(BTC_GOD_END_MS-BTC_GOD_KILL_MS+1000))); }catch(e){} }
-  if(ms>=BTC_GOD_END_MS){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; }
-}
-// ⚡ đòn (anh 26/11): KHÔNG còn giết sạch — thần CHƯỞNG THỦNG 1 LỖ TRÒN LỚN giữa sân. Ai đứng trên lỗ (CẢ PHE MÌNH, kể cả Battle Cat)
-//    bị chưởng rơi thẳng vào vũ trụ qua lỗ (_susEject = thua thẳng). Đứng ngoài lỗ thì sống → có thể hoà, hoặc tự hại cả đội.
-const BTC_HOLE_K=0.27;   // bán kính lỗ = 27% cạnh ngắn của sân
-let btcHole=null;        // {x,y,r,t0 (ms), close (ms bắt đầu liền lại)} — vẽ DƯỚI meme
-function _btcGodSmite(G){ const f=G.f, now=performance.now();
-  playSample('btc_crit',1.0); playSample('btc_savage',1.0,null,0.8); addShake(16,34);
-  const hx=W/2, hy=H/2, hr=Math.min(W,H)*BTC_HOLE_K; btcHole={x:hx,y:hy,r:hr,t0:now,close:0};
-  G.victims=[];
-  for(const o of fighters){ if(o.dead || o.hp<=0 || _sdGone(o)) continue; if(Math.hypot(o.x-hx,o.y-hy)<hr){ G.victims.push({o,x0:o.x,y0:o.y}); } }
-  for(const a of _hpSummonArrays()) for(const o of a){ if(!o || o.dead || o.hp<=0) continue; if(Math.hypot(o.x-hx,o.y-hy)<hr) G.victims.push({o,x0:o.x,y0:o.y}); }
-  floatTexts.push({x:W/2,y:H*0.14,text:'CAT GOD',color:'#ffffff',life:90,huge:true});
-}
-// trong lúc thần bay đi: nạn nhân bị hút xoáy rơi xuống lỗ (nhỏ dần + xoay) — gọi mỗi khung từ _btcGodTick
-function _btcGodFall(G,ms){ const k=Math.max(0,Math.min(1,(ms-BTC_GOD_HIT_MS-120)/(BTC_GOD_KILL_MS-BTC_GOD_HIT_MS-120))), e=k*k;
-  for(const v of (G.victims||[])){ const o=v.o; if(o.dead) continue; o._btcFallK=e; o.x=v.x0+(btcHole.x-v.x0)*e*0.6; o.y=v.y0+(btcHole.y-v.y0)*e*0.6; o.vx=0; o.vy=0; } }
-function _btcGodKill(G){ const f=G.f;
-  for(const v of (G.victims||[])){ const o=v.o; if(o.dead || (o.hp!==undefined && o.hp<=0)) continue;
-    o._btcFallK=0; o._fellAway=true; if(fighters.includes(o)) _susEject(o,f); else o.takeDamage(Math.max(9999,(o.hp||0)*10), f); }
-  if(btcHole) btcHole.close=performance.now()+300;   // lỗ liền lại ngay sau đó (1.2s)
-  addShake(8,14);
-}
-function _btcStopAll(){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; btcHole=null; }
+  let o=null, bd=1e9; for(const u of fighters){ if(u.team===f.team || u.dead || u._smnOwner) continue; const d=Math.hypot(u.x-f.x,u.y-f.y)+(_sdGone(u)?1e5:0); if(d<bd){ bd=d; o=u; } }
+  if(!o) return;
+  btcGod={f, o, hp0:o.hp, t0:performance.now(), n:0, meow:false, face:false, dead:false, dir:o.x<W/2?-1:1};
+  battleFreezeTimer=Math.max(battleFreezeTimer,2); _btcGodBgm=playSample('btc_god_bgm',0.9); playSample('btc_savage',0.9); addShake(14,16); }
+function _btcGodTick(){ if(!btcGod) return; const G=btcGod, ms=performance.now()-G.t0, o=G.o;
+  if(!G.dead) battleFreezeTimer=Math.max(battleFreezeTimer,2);
+  if(!G.meow && ms>=BTC_GOD_IN){ G.meow=true; playSample('btc_meow',1.0,null,0.7); }                                     // "meow" trầm của thần
+  while(G.n<8 && ms>=BTC_GOD_TOUCH+G.n*BTC_GOD_STEP){ G.n++; o.hp=Math.max(1,Math.round(G.hp0*(1-G.n/8.5)));             // ngón tay chạm: máu bay từng nấc
+    if(G.n===1){ playSample('btc_crit',1.0); addShake(16,18); } else { addShake(5,6); if(G.n%2) playSample('se_punch_heavy',0.45,0.12); } }
+  if(!G.face && ms>=BTC_GOD_FACE){ G.face=true; playSample('btc_savage',1.0,null,0.75); addShake(12,14); }
+  if(!G.dead && ms>=BTC_GOD_KILL){ G.dead=true; _susEject(o,G.f); addShake(18,24); }
+  if(_btcGodBgm && ms>BTC_GOD_KILL){ try{ _btcGodBgm.volume=Math.max(0,Math.min(1,(BTC_GOD_END-ms)/(BTC_GOD_END-BTC_GOD_KILL))); }catch(e){} }
+  if(ms>=BTC_GOD_END){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; } }
+function _btcStopAll(){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; btcCoins=[]; }
 // ===================== 📖 SUMMONER CAT (anh 29/11) — tách từ Holy Cat (ảnh mèo Xiêm cầm sách, GPT làm nét) =====================
 // Mỗi 6s (lần đầu giây 3): SÁCH sáng lên, chữ cổ bay ra → VÒNG MA THUẬT xoay hiện trên sàn (to nhỏ theo cỡ meme) → 1 MEME PHE TỐT trong Lore
 // chui lên từ vòng, là MEME THẬT (giữ nguyên skill + dame) nhưng chỉ 200 máu. Tối đa 3 quân cùng lúc. Summoner chết → quân tan biến.
-// 5%: gọi mèo Battle Cats (400 máu, TO): TITAN CAT bò lên kiểu ác quỷ (2 tay vươn lên bám mép vòng trước rồi mới kéo người lên) ·
-//     BAHAMUT CAT vọt thẳng lên khỏi vòng như rồng phá đất. Titan dậm đất vùng + hất lùi · Bahamut lao + dồn 6 cú liên hoàn.
+// (03/12, anh) Titan Cat + Bahamut Cat đã CHUYỂN sang Battle Cat → Summoner chỉ gọi meme.
 const SMN_TPS=60*GAME_SPEED*TIME_SCALE;
-const SMN_FIRST=Math.round(3*SMN_TPS), SMN_CD=Math.round(9*SMN_TPS), SMN_LOST_CUT=Math.round(2*SMN_TPS),   /* (anh 01/12) gọi mỗi 9s, lần đầu giây 3 · quân triệu hồi chết → lần gọi kế tiếp sớm 2s */ SMN_HP=200, SMN_MAX=3, SMN_BTC_P=0.05;
-const SMN_GLOW_T=Math.round(0.35*SMN_TPS), SMN_OPEN_T=Math.round(0.3*SMN_TPS), SMN_RISE_T=Math.round(0.75*SMN_TPS), SMN_TITAN_RISE=Math.round(1.25*SMN_TPS), SMN_BAHA_RISE=Math.round(0.45*SMN_TPS), SMN_CLOSE_T=Math.round(0.45*SMN_TPS);
+const SMN_FIRST=Math.round(3*SMN_TPS), SMN_CD=Math.round(9*SMN_TPS), SMN_LOST_CUT=Math.round(2*SMN_TPS),   /* (anh 01/12) gọi mỗi 9s, lần đầu giây 3 · quân triệu hồi chết → lần gọi kế tiếp sớm 2s */ SMN_HP=200, SMN_MAX=3;
+const SMN_GLOW_T=Math.round(0.35*SMN_TPS), SMN_OPEN_T=Math.round(0.3*SMN_TPS), SMN_RISE_T=Math.round(0.75*SMN_TPS), SMN_CLOSE_T=Math.round(0.45*SMN_TPS);
 // meme phe tốt trong Lore (js/film-fin1c7.js GOOD) — bỏ các con có hiệu ứng TOÀN SÂN dễ đụng nhau khi gọi giữa trận (nhạc nền chung, domain, mặt trời, big bang, khí độc…)
 const SMN_POOL=['popcat','huhcat','clappingcat','berserkcat','boxingcat','bananacat','samuraicheems','kingcheems','nyancat','maxwell','mechaniccat','loooongcat','chonkydog','saiyanmarmot','chillguy'];
 const SMN_SLOT0=40;   // ô nhân vật phụ cho quân triệu hồi (không nằm trong picks)
 const _slotCharOverride={};
 let smnFx=[], smnCasts=[];   // smnCasts: vòng đang mở / meme đang trồi lên
-// 🦍🐉 mèo Battle Cats gọi ra (dùng chung hệ btcCats — có máu, ăn mọi dame): 400 máu, TO
-const SMN_TITAN_HP=400, SMN_TITAN_DMG=80, SMN_TITAN_CD=Math.round(2.4*SMN_TPS), SMN_TITAN_WIND=Math.round(0.35*SMN_TPS), SMN_TITAN_KB=12;
-const SMN_BAHA_HP=400, SMN_BAHA_HIT=22, SMN_BAHA_N=6, SMN_BAHA_GAP=Math.round(0.09*SMN_TPS), SMN_BAHA_CD=Math.round(1.8*SMN_TPS), SMN_BAHA_KB=14;
-const BTC_TITAN_IMG=_btcImg('BTC_TITAN'), BTC_BAHAMUT_IMG=_btcImg('BTC_BAHAMUT');
 const _smH=a=>{ const s=Math.sin(a*12.9898+78.233)*43758.5453; return s-Math.floor(s); };
 // 📦 nạp ảnh của các meme có thể bị gọi ra NGAY TỪ LÚC VÀO TRẬN (gọi trong loadAvatars) → trồi lên là có ảnh, trận thử = trận quay
 function _smnPoolSlots(){ const out=[]; if(!(picks||[]).some((p,i)=>{ const c=roster[p]; return c && c.charKey==='summonercat'; })) return out;
   SMN_POOL.forEach((k,j)=>{ const r=roster.find(x=>x.charKey===k); if(!r) return; _slotCharOverride[SMN_SLOT0+j]=r; out.push(SMN_SLOT0+j); if(window.ASSETS) ASSETS.loadChar(k); }); return out; }
 function _smnSlotOf(k){ const j=SMN_POOL.indexOf(k); return j<0?-1:SMN_SLOT0+j; }
 function _smnS(f){ return f._smn||(f._smn={cd:SMN_FIRST, glow:0}); }
-function _smnMine(f){ let n=0; for(const o of fighters) if(o._smnOwner===f && !o.dead) n++; for(const c of btcCats) if(c.owner===f && !c.dead) n++; for(const c of smnCasts) if(c.f===f) n++; return n; }
+function _smnMine(f){ let n=0; for(const o of fighters) if(o._smnOwner===f && !o.dead) n++; for(const c of smnCasts) if(c.f===f) n++; return n; }
 // ⏱️ gọi trong _updateCore
 function _smnTick(f){ const S=_smnS(f); if(f.dead) return; if(S.glow>0) S.glow--;
   if(S.cd>0){ S.cd--; return; } if((f.stun||0)>0 || f._isHardCC && f._isHardCC()) return;
   S.cd=SMN_CD; if(_smnMine(f)>=SMN_MAX) return;
-  let kind='meme', key=null;
-  if(window.__smnForce){ kind=window.__smnForce; }   // 🧪 chỉ dùng khi thử (ép Titan / Bahamut ra để soát hình)
-  else if(Math.random()<SMN_BTC_P) kind=Math.random()<0.5?'titan':'bahamut';
-  else { const have=new Set(fighters.filter(o=>!o.dead).map(o=>o.type)); const opts=SMN_POOL.filter(k=>!have.has(k) && _smnSlotOf(k)>=0 && _slotCharOverride[_smnSlotOf(k)]); if(!opts.length) return; key=opts[Math.floor(Math.random()*opts.length)]; }
-  const def=key?CHAR_DEFS[key]:null, msz=kind==='titan'?f.size*1.7:kind==='bahamut'?f.size*1.45:(def?def.size*1.2*_memeScale():f.size);
+  let key=null;
+  { const have=new Set(fighters.filter(o=>!o.dead).map(o=>o.type)); const opts=SMN_POOL.filter(k=>!have.has(k) && _smnSlotOf(k)>=0 && _slotCharOverride[_smnSlotOf(k)]); if(!opts.length) return; key=opts[Math.floor(Math.random()*opts.length)]; }
+  const def=CHAR_DEFS[key], msz=def?def.size*1.2*_memeScale():f.size;
   const e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI), d=f.size*1.6+msz;
   const x=Math.max(msz,Math.min(W-msz,f.x+Math.cos(a)*d)), y=Math.max(msz,Math.min(H-msz,f.y+Math.sin(a)*d));
   S.glow=SMN_GLOW_T; playSample('se_charge',0.45,0.5);
   for(let i=0;i<8;i++) smnFx.push({k:'rune',f,i,t:0,T:Math.round(0.9*SMN_TPS),seed:tick+i*7});
-  smnCasts.push({f,kind,key,x,y,r:msz*1.25,sz:msz,t:0,ph:'glow'}); }
+  smnCasts.push({f,key,x,y,r:msz*1.25,sz:msz,t:0,ph:'glow'}); }
 // 🌍 vòng mở → trồi lên → sinh quân · quân của Summoner đã chết thì tan biến
 function _smnWorldTick(){
   for(let i=smnCasts.length-1;i>=0;i--){ const C=smnCasts[i]; C.t++;
     if(C.f.dead){ smnCasts.splice(i,1); continue; }
     if(C.ph==='glow' && C.t>=SMN_GLOW_T){ C.ph='open'; C.t=0; playSample('se_teleport',0.6,0.6); }
-    else if(C.ph==='open' && C.t>=SMN_OPEN_T){ C.ph='rise'; C.t=0; if(C.kind!=='meme'){ addShake(6,12); playSample(C.kind==='titan'?'hit_heavy':'btc_savage',0.6,0.6); } }
-    else if(C.ph==='rise' && C.t>=(C.kind==='titan'?SMN_TITAN_RISE:C.kind==='bahamut'?SMN_BAHA_RISE:SMN_RISE_T)){ _smnSpawn(C); smnFx.push({k:'close',x:C.x,y:C.y,r:C.r,t:0,T:SMN_CLOSE_T}); smnCasts.splice(i,1); } }
+    else if(C.ph==='open' && C.t>=SMN_OPEN_T){ C.ph='rise'; C.t=0; }
+    else if(C.ph==='rise' && C.t>=SMN_RISE_T){ _smnSpawn(C); smnFx.push({k:'close',x:C.x,y:C.y,r:C.r,t:0,T:SMN_CLOSE_T}); smnCasts.splice(i,1); } }
   for(const o of fighters){ if(o._smnOwner && o._smnOwner.dead && !o.dead){ spawnParticles(o.x,o.y,'#b388ff',12,false,false); _forceKill(o,null); } }
   for(const o of fighters){ if(o._smnOwner && o.dead && !o._smnLost){ o._smnLost=true; _smnLostOne(o._smnOwner); } }   // ⏱️ quân chết → hồi chiêu gọi bớt 2s
   for(let i=smnFx.length-1;i>=0;i--){ if(++smnFx[i].t>=smnFx[i].T) smnFx.splice(i,1); } }
@@ -13712,31 +13699,9 @@ function _smnDrawDust(q){ const f=q.f; if(!f || f.dead) return; const B=_smnBook
     ctx.save(); ctx.globalCompositeOperation='lighter'; const R=f.size*(0.35+0.04*Math.min(12,arrive)); const gr=ctx.createRadialGradient(B[0],B[1],0,B[0],B[1],R);
     gr.addColorStop(0,'rgba(230,210,255,0.85)'); gr.addColorStop(0.4,'rgba(179,136,255,0.45)'); gr.addColorStop(1,'rgba(179,136,255,0)'); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(B[0],B[1],R,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
 function _smnSpawn(C){ const f=C.f;
-  if(C.kind==='meme'){ const slot=_smnSlotOf(C.key); if(slot<0) return; const m=new Fighter(slot,f.team,C.x,C.y);
+  const slot=_smnSlotOf(C.key); if(slot<0) return; const m=new Fighter(slot,f.team,C.x,C.y);
     m.maxHp=SMN_HP; m.hp=SMN_HP; m._smnOwner=f; m._entryTimer=0; m.vx=0; m.vy=0; fighters.push(m);
-    floatTexts.push({x:C.x,y:C.y-m.size-24,text:(m.name||C.key).toUpperCase(),color:'#d1b3ff',life:50,big:true}); spawnParticles(C.x,C.y,'#b388ff',14,false,false); return; }
-  const titan=C.kind==='titan', hp=titan?SMN_TITAN_HP:SMN_BAHA_HP;
-  btcCats.push({ id:'smn_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:C.kind, type:titan?'btctitan':'btcbahamut',
-    x:C.x, y:C.y, hp, maxHp:hp, size:C.sz, vx:0, vy:0, flash:0, dead:false, stun:0, _atkCD:Math.round(0.3*SMN_TPS), _lastAngle:0, born:10, sq:12,
-    takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
-  addShake(titan?12:9,titan?18:14); floatTexts.push({x:C.x,y:C.y-C.sz-30,text:titan?'TITAN CAT':'BAHAMUT CAT',color:titan?'#ffffff':'#d1c4e9',life:70,big:true,huge:true});
-  playSample('btc_meow',0.9,null,titan?0.55:0.75); }
-// 🦍 Titan dậm đất · 🐉 Bahamut dồn đòn (gọi từ _btcWorldTick)
-function _smnTitanTick(c){ const S=c.st; S.t++; c.vx*=0.6; c.vy*=0.6;
-  if(S.t===SMN_TITAN_WIND){ const R=c.size*1.6; let hit=false;
-    for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(o.size||20)) continue; hit=true; _btcHit(o,SMN_TITAN_DMG,{team:c.team,x:c.x,y:c.y});
-      if(fighters.includes(o) && !o._gkStuck && !o._gkHeld){ o.vx=dx/d*SMN_TITAN_KB; o.vy=dy/d*SMN_TITAN_KB; } }
-    btcFx.push({k:'stomp',x:c.x,y:c.y+c.size*0.95,s:c.size,t:0,T:Math.round(0.6*SMN_TPS),seed:tick%97}); playSample('hit_heavy',hit?0.75:0.5,0.4); addShake(hit?11:6,hit?15:9); c.sq=12; }
-  if(S.t>=SMN_TITAN_WIND+Math.round(0.25*SMN_TPS)){ c.st=null; c._atkCD=SMN_TITAN_CD; } }
-function _smnBahaTick(c){ const F=c.fl, o=F.o; F.t++;
-  if(!o || o.dead || o.hp<=0){ c.fl=null; c._atkCD=Math.round(0.4*SMN_TPS); return; }
-  if(F.t%SMN_BAHA_GAP===1){ const a=Math.atan2(o.y-c.y,o.x-c.x), last=F.n===SMN_BAHA_N-1; c.lg={t:0,a,side:F.n%2?1:-1};
-    if(Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.4){ _btcHit(o,SMN_BAHA_HIT,{team:c.team,x:c.x,y:c.y});
-      if(fighters.includes(o) && !o._gkStuck && !o._gkHeld){ const kb=last?SMN_BAHA_KB:1.2; o.vx=Math.cos(a)*kb; o.vy=Math.sin(a)*kb; }
-      btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5+(_smH(tick)-0.5)*o.size*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.4+(_smH(tick*3)-0.5)*o.size*0.6,a,big:last,t:0,T:last?16:10,s:c.size});
-      playSample(last?'se_punch_heavy':'se_punch_high',last?0.8:0.35,0.2); if(last) addShake(6,9); }
-    if(++F.n>=SMN_BAHA_N){ c.fl=null; c._atkCD=SMN_BAHA_CD; } }
-  if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null; }
+    floatTexts.push({x:C.x,y:C.y-m.size-24,text:(m.name||C.key).toUpperCase(),color:'#d1b3ff',life:50,big:true}); spawnParticles(C.x,C.y,'#b388ff',14,false,false); }
 // ── VẼ ──
 // 🔮 vòng ma thuật (phối cảnh nằm trên sàn): 2 vòng tím + vòng ngọc, chữ cổ xoay, ngôi sao 6 cánh xoay ngược, lòng vòng tối như cổng
 function _smnRune(x,y,s,seed){ ctx.beginPath(); for(let j=0;j<3;j++){ const a0=_smH(seed+j)*6.28, a1=a0+1.2+_smH(seed+j*3)*2, r0=s*(0.3+0.6*_smH(seed+j*5)), r1=s*(0.3+0.6*_smH(seed+j*7)); ctx.moveTo(x+Math.cos(a0)*r0,y+Math.sin(a0)*r0); ctx.lineTo(x+Math.cos(a1)*r1,y+Math.sin(a1)*r1); } ctx.stroke(); }
@@ -13754,9 +13719,7 @@ function _smnCircle(x,y,r,k,rot,hole,front){ const ry=0.42, u=W/480;
   else { ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(179,136,255,${0.95*k})`; ctx.lineWidth=3.2*u/ry; ctx.beginPath(); ctx.arc(0,0,r,0.05*Math.PI,0.95*Math.PI); ctx.stroke(); }   // nửa vòng TRƯỚC (vẽ đè lên chân meme đang trồi → che mép cắt)
   ctx.restore(); }
 // ảnh của 1 lần triệu hồi
-function _smnImg(C){ if(C.kind==='titan') return BTC_TITAN_IMG; if(C.kind==='bahamut') return BTC_BAHAMUT_IMG; const s=_smnSlotOf(C.key); return s>=0?avatarImgs[s]:null; }
-// 🦍 2 bàn tay Titan cắt từ ảnh gốc (vùng tay buông 2 bên) — vươn lên bám mép vòng trước
-const SMN_TITAN_HANDS=[[0,0.71,0.3,0.97],[0.7,0.71,1.0,0.97]];
+function _smnImg(C){ const s=_smnSlotOf(C.key); return s>=0?avatarImgs[s]:null; }
 function _smnDrawCasts(){
   for(const C of smnCasts){ const rot=C.t*0.04+(C.ph==='rise'?C.t*0.03:0);
     const k=C.ph==='glow'?0:C.ph==='open'?Math.min(1,C.t/SMN_OPEN_T):1, r=C.r*(C.ph==='open'?0.3+0.7*(1-Math.pow(1-k,3)):1);
@@ -13764,19 +13727,8 @@ function _smnDrawCasts(){
     _smnCircle(C.x,C.y,r,k,rot,C.ph==='rise'?1:k*0.6,false);
     if(C.ph!=='rise'){ continue; }
     const im=_smnImg(C); if(!im || !im.naturalWidth) { _smnCircle(C.x,C.y,r,k,rot,0,true); continue; }
-    const crop=im._crop||{sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}, h=C.sz*(C.kind==='titan'?2.5:C.kind==='bahamut'?2.25:2.0), w=h*crop.sw/crop.sh, dir=C.x<C.f.x?1:-1;   // ảnh quay mặt về phía địch như meme thường
-    const T=C.kind==='titan'?SMN_TITAN_RISE:C.kind==='bahamut'?SMN_BAHA_RISE:SMN_RISE_T, u=C.t/T;
-    let rise;
-    if(C.kind==='titan'){   // 👐 0–40%: 2 tay vươn lên bám mép · 40–100%: kéo thân lên
-      const hk=Math.min(1,u/0.4), bk=Math.max(0,(u-0.4)/0.6);
-      for(let s=0;s<2;s++){ const H2=SMN_TITAN_HANDS[s], sx=crop.sx+crop.sw*H2[0], sy=crop.sy+crop.sh*H2[1], sw=crop.sw*(H2[2]-H2[0]), sh=crop.sh*(H2[3]-H2[1]), hw=w*(H2[2]-H2[0]), hh=h*(H2[3]-H2[1]);
-        const side=s?1:-1, hx=C.x+side*r*0.78, lift=Math.sin(Math.min(1,hk*1.4)*Math.PI/2), hy=C.y-hh*0.55*lift+(1-lift)*hh*0.6, grip=bk>0?0.25:0;
-        ctx.save(); ctx.beginPath(); ctx.rect(hx-hw*2,hy-hh*3,hw*4,(C.y+2)-(hy-hh*3)); ctx.clip(); ctx.translate(hx,hy); ctx.rotate(Math.PI+side*(0.35+grip)); ctx.globalAlpha=1-Math.max(0,(bk-0.85)/0.15);
-        ctx.drawImage(im,sx,sy,sw,sh,-hw/2,-hh/2,hw,hh); ctx.restore(); }   // bàn tay lật ngược (ngón chĩa lên rồi úp xuống mép vòng)
-      rise=bk<=0?0:1-Math.pow(1-bk,2.2); }
-    else if(C.kind==='bahamut'){ const e=Math.min(1,u*1.15); rise=Math.min(1.12,1-Math.pow(1-e,3)*1+Math.sin(e*Math.PI)*0.12);   // vọt lên quá đà rồi hạ
-      for(let g=1;g<=3;g++){ const rg=Math.max(0,rise-g*0.14); ctx.save(); ctx.beginPath(); ctx.rect(C.x-w,C.y-h*2.5,w*2,h*2.5); ctx.clip(); ctx.globalAlpha=0.22; ctx.translate(C.x,C.y-h*0.5-(rg-1)*0+(1-rg)*h); ctx.scale(dir,1); ctx.drawImage(im,crop.sx,crop.sy,crop.sw,crop.sh,-w/2,-h/2,w,h); ctx.restore(); } }
-    else rise=1-Math.pow(1-u,2.4);
+    const crop=im._crop||{sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}, h=C.sz*2.0, w=h*crop.sw/crop.sh, dir=C.x<C.f.x?1:-1;   // ảnh quay mặt về phía địch như meme thường
+    const u=C.t/SMN_RISE_T, rise=1-Math.pow(1-u,2.4);
     ctx.save(); ctx.beginPath(); ctx.rect(C.x-w,C.y-h*3,w*2,h*3); ctx.clip();   // phần dưới mặt vòng bị che
     ctx.translate(C.x,C.y-h*0.5+(1-rise)*h); ctx.scale(dir,1); ctx.drawImage(im,crop.sx,crop.sy,crop.sw,crop.sh,-w/2,-h/2,w,h); ctx.restore();
     _smnCircle(C.x,C.y,r,k,rot,0,true); } }
@@ -13792,60 +13744,62 @@ function _smnBookGlow(f){ const S=f._smn; if(!S || !(S.glow>0)) return; const k=
   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(209,179,255,${0.9*k})`; ctx.lineWidth=2.2*u; ctx.lineCap='round';
   for(let i=0;i<7;i++){ const a=-Math.PI/2+(i-3)*0.32, r0=f.size*0.32, r1=r0+f.size*(0.22+0.2*k); ctx.beginPath(); ctx.moveTo(bx+Math.cos(a)*r0,by+Math.sin(a)*r0); ctx.lineTo(bx+Math.cos(a)*r1,by+Math.sin(a)*r1); ctx.stroke(); }
   ctx.restore(); }
-// 🕳️ lỗ thủng nhìn xuống VŨ TRỤ (trời sao của nền) + vành sàn vỡ + mép loé vàng lúc vừa thủng — DƯỚI meme
-function _btcDrawUnder(){ const Ho=btcHole; if(!Ho) return; const now=performance.now(), t=now-Ho.t0;
-  let k=Math.min(1,1-Math.pow(1-Math.min(1,t/180),3));                                  // mở toang trong 0.18s
-  if(Ho.close){ const c=(now-Ho.close)/1200; if(c>=1){ btcHole=null; return; } if(c>0) k*=1-c*c; }   // liền lại 1.2s
-  const r=Ho.r*k; if(r<2) return; const N=28, J=(i)=>1+(_btcH(i*13.1)-0.5)*0.12;
-  const path=()=>{ ctx.beginPath(); for(let i=0;i<=N;i++){ const a=i/N*Math.PI*2, rr=r*J(i%N); const x=Ho.x+Math.cos(a)*rr, y=Ho.y+Math.sin(a)*rr; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.closePath(); };
-  _skyRepaint(path);                                                                     // lòng lỗ = bầu trời sao quanh sàn
-  ctx.save(); path(); ctx.clip();
-  const g=ctx.createRadialGradient(Ho.x,Ho.y,r*0.55,Ho.x,Ho.y,r); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.75)'); ctx.fillStyle=g; ctx.fillRect(Ho.x-r,Ho.y-r,r*2,r*2);   // mép tối dần vào trong (chiều sâu)
-  ctx.restore();
-  ctx.save(); ctx.lineJoin='round'; path(); ctx.lineWidth=Math.max(3,r*0.05); ctx.strokeStyle='#2a2320'; ctx.stroke();   // vành sàn vỡ
-  for(let i=0;i<10;i++){ const a=i/10*Math.PI*2+_btcH(i)*0.5, r0=r*1.0, r1=r*(1.15+0.25*_btcH(i+40));                   // vết nứt toả ra ngoài
-    ctx.beginPath(); ctx.moveTo(Ho.x+Math.cos(a)*r0,Ho.y+Math.sin(a)*r0); ctx.lineTo(Ho.x+Math.cos(a+0.05)*(r0+r1)/2,Ho.y+Math.sin(a+0.05)*(r0+r1)/2); ctx.lineTo(Ho.x+Math.cos(a-0.03)*r1,Ho.y+Math.sin(a-0.03)*r1);
-    ctx.lineWidth=Math.max(1.5,r*0.018); ctx.stroke(); }
-  if(t<900){ ctx.globalCompositeOperation='lighter'; path(); ctx.lineWidth=Math.max(2,r*0.03); ctx.strokeStyle=`rgba(255,214,120,${0.9*(1-t/900)})`; ctx.stroke(); }   // mép loé vàng nóng lúc vừa thủng
-  ctx.restore();
-}
-// ── VẼ ──
-// mèo triệu hồi (gọi cùng chỗ vẽ quân triệu hồi khác, TRÊN sàn)
+// ── VẼ BATTLE CAT ──
+// 🪙 đồng xu kiểu The Battle Cats: viền đen, vàng phẳng, xoay quanh trục đứng (w = bề ngang lúc xoay)
+function _btcCoin(x,y,r,rot){ const w=Math.max(0.18,Math.abs(Math.cos(rot))); ctx.beginPath(); ctx.ellipse(x,y,r*w,r,0,0,Math.PI*2); ctx.fillStyle='#ffc928'; ctx.fill(); ctx.lineWidth=Math.max(1,r*0.22); ctx.strokeStyle='#111'; ctx.stroke();
+  if(w>0.4){ ctx.beginPath(); ctx.ellipse(x,y,r*w*0.55,r*0.6,0,0,Math.PI*2); ctx.lineWidth=Math.max(0.8,r*0.16); ctx.strokeStyle='#a86a00'; ctx.stroke(); } }
+// 💰 số xu trên đầu Battle Cat: càng nhiều càng to, lên bậc mới thì nảy
+function _btcMoneyDraw(f){ if(f.dead || btcGod || (f.hp||0)<=0 || _sdGone(f)) return; const B=_btcS(f), m=_btcMoney(f), t=B.ti+1, p=B.pop>0?Math.sin(B.pop/22*Math.PI):0, u=W/480;
+  const fs=(13+t*1.7)*u*(1+0.35*p), y=Math.max(-fs*0.4,f.y-f.size-36*u-fs*0.45), txt=m.toLocaleString('en-US');
+  ctx.save(); ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  const r=fs*0.48, tw=ctx.measureText(txt).width, x0=Math.max(2*u,Math.min(W-tw-r*2.4-2*u,f.x-(tw+r*2.4)/2));
+  _btcCoin(x0+r,y,r,tick*0.07); ctx.lineWidth=fs*0.28; ctx.strokeStyle='#111'; ctx.strokeText(txt,x0+r*2.4,y); ctx.fillStyle=p>0.1?'#ffffff':'#ffd54f'; ctx.fillText(txt,x0+r*2.4,y); ctx.restore(); }
+// 💸 xu văng ra rồi tụ lại thành con mèo
+function _btcCoinsDraw(){ for(const C of btcCoins){ const k=C.t/C.T, r=C.s*0.17; ctx.save();
+  for(let i=0;i<C.n;i++){ const h=_btcH(C.seed+i*3.7), a=i/C.n*Math.PI*2+h*0.8, d=C.s*(1.1+1.5*_btcH(C.seed+i*9.1)), o=Math.min(1,k/BTC_OUT), e=1-Math.pow(1-o,3);
+    let x=C.x+Math.cos(a)*d*e, y=C.y+Math.sin(a)*d*e-Math.sin(o*Math.PI)*C.s*0.6;
+    if(k>BTC_OUT){ const q=Math.min(1,(k-BTC_OUT)/(1-BTC_OUT)*(1+0.25*h)), g=q*q; x+=(C.tx-x)*g; y+=(C.ty-y)*g; if(q>=1) continue; }
+    _btcCoin(x,y,r*(0.8+0.4*h),C.t*0.5+i); }
+  ctx.restore(); } }
 function _btcDrawCats(){
   for(const q of btcFx){ if(q.k!=='ghost' || !BTC_BAHAMUT_IMG._crop) continue; const k=q.t/q.T, h=q.s*2.25, w=h*BTC_BAHAMUT_IMG.naturalWidth/BTC_BAHAMUT_IMG.naturalHeight;   // 🐉 bóng mờ Bahamut lúc lao
     ctx.save(); ctx.globalAlpha=0.32*(1-k); ctx.translate(q.x,q.y); ctx.scale(q.fr?-1:1,1); ctx.drawImage(BTC_BAHAMUT_IMG,-w/2,-h/2,w,h); ctx.restore(); }
-  for(const c of btcCats){ const im=c.kind==='wall'?BTC_WALL_IMG:c.kind==='titan'?BTC_TITAN_IMG:c.kind==='bahamut'?BTC_BAHAMUT_IMG:BTC_MACHO_IMG;
+  for(const c of btcCats){ const D=BTC_T[c.kind], im=D.img, hard=(c.stun||0)>0;
     ctx.save(); if(c.flash>0 && !_lowTier(c)) ctx.filter='brightness(2.2)';
-    _drawUnitHpBar(c);
-    const pop=Math.min(1,c.born/10)*Math.max(0.05,1-(c._btcFallK||0)*0.95), sq=c.sq>0?Math.sin(c.sq/12*Math.PI)*0.12:0, bob=Math.abs(Math.sin((tick+c.x)*0.18))*0.04;
-    const h=c.size*(c.kind==='wall'?2.3:c.kind==='titan'?2.5:c.kind==='bahamut'?2.25:2.0), foot=h/2;   // ảnh căn giữa thân (đúng tâm va chạm), chân ở y+h/2
+    const h=c.size*D.h, foot=c.size*D.ft, S0=c.size, Y0=c.y;
+    c.size=Math.min(S0,c.owner.size*0.85); c.y=Math.max(c.size+24,Y0+foot-h*(D.fr?0.93:1)+c.size+4); _drawUnitHpBar(c); c.size=S0; c.y=Y0;   // thanh máu ngay trên đầu ảnh, con to không kéo thanh dài quá
+    const pop=Math.min(1,c.born/6), sq=c.sq>0?Math.sin(c.sq/12*Math.PI)*0.12:0, bob=hard?0:Math.abs(Math.sin((c.born+c.size)*0.18))*0.04;
     let lx=0, ly=0, lr=0; if(c.lg){ const k=Math.sin(Math.min(1,c.lg.t/BTC_PUNCH_T)*Math.PI); lx=Math.cos(c.lg.a)*c.size*0.4*k; ly=Math.sin(c.lg.a)*c.size*0.25*k; lr=c.lg.side*0.22*k+Math.cos(c.lg.a)*0.12*k; }   // 💪 huých: cả thân lao vào địch, nghiêng vai trái / phải
-    if(c.st){ const w2=Math.min(1,c.st.t/SMN_TITAN_WIND); if(c.st.t<SMN_TITAN_WIND){ ly-=c.size*0.25*w2*w2; lr+=(c._facingRight?1:-1)*0.12*w2; } }   // 🦍 giơ người lấy đà trước khi dậm
-    ctx.save(); ctx.translate(c.x+lx,c.y+ly+foot); ctx.rotate(lr); ctx.scale((c._facingRight?-1:1)*pop*(1+sq),pop*(1-sq*0.8-bob)); ctx.translate(0,-foot);   // nhún quanh CHÂN
-    ctx.fillStyle='rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(0,foot,c.size*0.75,c.size*0.16,0,0,Math.PI*2); ctx.fill();   // bóng tiếp đất
-    if(im._crop){ const w=h*im.naturalWidth/im.naturalHeight, tc=_teamColor(c.team);
-      _drawStickerOutline(im,0,0,im.naturalWidth,im.naturalHeight,w,h,Math.max(1.2,c.size*0.036)*((duoCtx||ffa3Ctx)?2.4:1),tc);   // viền màu team như mọi meme
-      ctx.drawImage(im,-w/2,-h/2,w,h); }
+    if(c.st){ const w2=Math.min(1,c.st.t/BTC_TITAN_WIND); if(c.st.t<BTC_TITAN_WIND){ ly-=c.size*0.25*w2*w2; lr+=(c._facingRight?1:-1)*0.12*w2; } }   // 🦍 giơ người lấy đà trước khi dậm
+    ctx.fillStyle='rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(c.x,c.y+foot,c.size*0.75,c.size*0.16,0,0,Math.PI*2); ctx.fill();   // bóng tiếp đất
+    ctx.save();
+    if(c.kick){ const u=c.kick.t/BTC_LEG_T, k=u<0.45?Math.pow(u/0.45,2):1-Math.pow((u-0.45)/0.55,2); const py=foot-h*0.86; let r=Math.atan2(c.kick.y-(c.y+py),c.kick.x-c.x)-Math.PI/2; r=Math.atan2(Math.sin(r),Math.cos(r));   // 🦵 xoay quanh ĐẦU cho 2 chân vung tới đúng hướng địch, duỗi dài ra lúc trúng
+      ctx.translate(c.x,c.y+py); ctx.rotate(r*k); ctx.scale(1,1+0.15*k); ctx.translate(0,-py+foot); }
+    else { ctx.translate(c.x+lx,c.y+ly+foot); ctx.rotate(lr); }
+    ctx.scale((c._facingRight?-1:1)*pop*(1+sq),pop*(1-sq*0.8-bob)); ctx.translate(0,-h/2);   // nhún quanh CHÂN
+    if(im._crop){ const n=D.fr||1, fw=im.naturalWidth/n, fi=n<2?0:c.ck>0?(c.kn%2?3:5):hard?0:[0,1,0,2,4,1][Math.floor(c.born/7)%6], w=h*fw/im.naturalHeight;   // 💃 Can Can: múa liên tục, ra đòn = khung đá cao
+      _drawStickerOutline(im,fi*fw,0,fw,im.naturalHeight,w,h,Math.max(1.2,c.size*0.036)*((duoCtx||ffa3Ctx)?2.4:1),_teamColor(c.team));   // viền màu team như mọi meme
+      ctx.drawImage(im,fi*fw,0,fw,im.naturalHeight,-w/2,-h/2,w,h); }
     else { ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,c.size,0,Math.PI*2); ctx.fill(); }
     ctx.restore(); ctx.restore();
-    if((c.stun||0)>0 && debuffVfxImgs.stun) _drawDebuffFX(debuffVfxImgs.stun, c.x, c.y-c.size*0.8, c.size*1.8);
+    if(hard && debuffVfxImgs.stun) _drawDebuffFX(debuffVfxImgs.stun, c.x, c.y-c.size*0.8, c.size*1.8);
   }
 }
-// cú cắn (2 hàm răng khép lại) + sóng xung kích + cảnh Cat God — TRÊN meme
-
-let _btcWaveTmp=null;
+// đòn của mèo + xu + số tiền + cảnh Cat God — TRÊN meme
 function _btcDrawOver(){
   for(const q of btcFx){
+    if(q.k==='ghost') continue;
+    if(q.k==='pop'){ const u=q.t/q.T, R=q.s*(0.9+1.1*Math.sqrt(u)); ctx.save(); ctx.globalAlpha=1-u; ctx.strokeStyle='#ffd54f'; ctx.lineCap='round';   // 🪙 xu nhập lại: tia vàng bật ra
+      for(let j=0;j<9;j++){ const a=j/9*Math.PI*2+_btcH(q.seed+j)*0.5; ctx.lineWidth=q.s*0.1*(1-u); ctx.beginPath(); ctx.moveTo(q.x+Math.cos(a)*R*0.75,q.y+Math.sin(a)*R*0.75); ctx.lineTo(q.x+Math.cos(a)*R*1.15,q.y+Math.sin(a)*R*1.15); ctx.stroke(); } ctx.restore(); continue; }
     if(q.k==='stomp'){ const u=q.t/q.T, s=q.s; ctx.save();   // 🦍 dậm đất: vết lõm + bụi tung 2 bên + đá vụn
       ctx.globalAlpha=0.35*(1-u); ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(q.x,q.y,s*1.2,s*0.3,0,0,Math.PI*2); ctx.fill();
       for(let j=0;j<10;j++){ const sd=j%2?1:-1, d=s*(0.5+1.6*Math.sqrt(u))*(0.7+0.5*_btcH(q.seed+j)), r=s*(0.25+0.25*_btcH(j*7+q.seed))*(0.6+u); ctx.globalAlpha=0.55*(1-u);
         ctx.fillStyle=j%3?'#d7ccc8':'#a1887f'; ctx.beginPath(); ctx.ellipse(q.x+sd*d,q.y-s*0.15-u*s*0.4*_btcH(j+q.seed),r*1.3,r*0.8,0,0,Math.PI*2); ctx.fill(); }
       for(let j=0;j<8;j++){ const a=-Math.PI*(0.15+0.7*_btcH(j*3+q.seed)), v=s*(1.2+_btcH(j*5)*1.2)*u; ctx.globalAlpha=1-u; ctx.fillStyle='#5d4037'; ctx.fillRect(q.x+Math.cos(a)*v-2,q.y+Math.sin(a)*v+u*u*s*1.2-2,4,4); }
       ctx.restore(); continue; }
-    if(q.k==='spark'){ const u=q.t/q.T, R=q.s*(q.big?0.9:0.5)*(0.5+0.7*Math.sqrt(u)); ctx.save(); ctx.globalAlpha=1-u; ctx.fillStyle=q.big?'#fff59d':'#ffffff'; ctx.strokeStyle='#000'; ctx.lineWidth=2;   // 🐉 tia đòn 4 cánh kiểu Battle Cats
+    if(q.k==='spark'){ const u=q.t/q.T, R=q.s*(q.big?0.9:0.5)*(0.5+0.7*Math.sqrt(u)); ctx.save(); ctx.globalAlpha=1-u; ctx.fillStyle=q.big?'#fff59d':'#ffffff'; ctx.strokeStyle='#000'; ctx.lineWidth=2;   // tia đòn 4 cánh kiểu Battle Cats
       ctx.beginPath(); for(let j=0;j<8;j++){ const a=q.a+j*Math.PI/4, r=j%2?R*0.28:R; const px=q.x+Math.cos(a)*r, py=q.y+Math.sin(a)*r; j?ctx.lineTo(px,py):ctx.moveTo(px,py); } ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); continue; }
-    if(q.k==='ghost') continue;
-    if(q.k==='shove'){ const u=q.t/q.T, al=1-u, R=q.s*(0.35+0.9*Math.sqrt(u)), ca=Math.cos(q.a), sa=Math.sin(q.a);   // 💪 cú huých: lõi trắng chát + vạch lực bắn THEO HƯỚNG huých (nửa trước), cú 2 to hơn
+    if(q.k==='shove'){ const u=q.t/q.T, al=1-u, R=q.s*(0.35+0.9*Math.sqrt(u));   // 💪 cú huých: lõi trắng chát + vạch lực bắn THEO HƯỚNG huých (nửa trước), cú 2 to hơn
       ctx.save(); ctx.translate(q.x,q.y); ctx.globalCompositeOperation='lighter'; const big=q.n?1.3:1;
       if(u<0.35){ ctx.fillStyle=`rgba(255,255,255,${1-u/0.35})`; ctx.beginPath(); ctx.arc(0,0,q.s*0.32*big*(1+u),0,Math.PI*2); ctx.fill(); }
       ctx.strokeStyle=`rgba(255,236,190,${al})`; ctx.lineCap='round';
@@ -13858,56 +13812,47 @@ function _btcDrawOver(){
         ctx.fillStyle='#ffffff'; ctx.fill(); ctx.lineWidth=2.2; ctx.strokeStyle='#111'; ctx.stroke(); }
       ctx.restore(); }
   }
-  // 🌊 sóng xung kích: bóp méo không gian từ tâm (shader) + mép sóng trắng mảnh + bụi
-  for(const q of btcFx){ if(q.k!=='shock') continue; const u=q.t/q.T;
-    if(window.VfxGL && VfxGL.fx){ const cv=ctx.canvas, T=ctx.getTransform(), sc=Math.hypot(T.a,T.b)||1, p=T.transformPoint(new DOMPoint(q.x,q.y)), RR=Math.round(BTC_SHOCK_R*1.15*sc),
-        x0=Math.max(0,Math.round(p.x-RR)), y0=Math.max(0,Math.round(p.y-RR)), w=Math.min(cv.width-x0,RR*2), h=Math.min(cv.height-y0,RR*2);
-      if(w>8 && h>8){ const c=_btcWaveTmp||(_btcWaveTmp=document.createElement('canvas')); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } const g=c.getContext('2d'); g.clearRect(0,0,w,h); g.drawImage(cv,x0,y0,w,h,0,0,w,h);
-        const o=VfxGL.fx.shockwave(c,{x:p.x-x0,y:p.y-y0,time:u*0.75,speed:BTC_SHOCK_R*1.4*sc,amplitude:BTC_SHOCK_R*0.1*sc*(1-u),wavelength:BTC_SHOCK_R*0.45*sc,brightness:1.08});
-        if(o){ g.clearRect(0,0,w,h); g.drawImage(o,0,0); const gr=g.createRadialGradient(p.x-x0,p.y-y0,RR*0.75,p.x-x0,p.y-y0,RR); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)');
-          g.globalCompositeOperation='destination-in'; g.fillStyle=gr; g.fillRect(0,0,w,h); g.globalCompositeOperation='source-over';
-          ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(c,x0,y0); ctx.restore(); } } }
-    const R=BTC_SHOCK_R*(1-Math.pow(1-u,2.2)), al=(1-u);
-    ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(255,255,255,${0.55*al})`; ctx.lineWidth=3+5*(1-u);
-    ctx.beginPath(); ctx.ellipse(q.x,q.y+q.f.size*0.6,R,R*0.55,0,0,Math.PI*2); ctx.stroke(); ctx.restore();   // mép sóng ép dẹt theo mặt sàn
-    if(q.t%3===0 && u<0.7){ for(let k=0;k<6;k++){ const a=_btcH(q.t*7+k)*Math.PI*2; spawnParticles(q.x+Math.cos(a)*R,q.y+q.f.size*0.6+Math.sin(a)*R*0.55,'#d7ccc8',1,false,false); } }
-  }
+  for(const f of fighters) if(f.type==='battlecat') _btcMoneyDraw(f);
+  _btcCoinsDraw();
   if(btcGod) _btcDrawGod();
 }
-function _btcDrawGod(){ const G=btcGod, ms=performance.now()-G.t0, im=BTC_GOD_IMG;
-  const dark=Math.min(1,ms/700)*(ms>BTC_GOD_KILL_MS-500?Math.max(0,(BTC_GOD_END_MS-ms)/(BTC_GOD_END_MS-BTC_GOD_KILL_MS+500)):1);
-  ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
-  ctx.fillStyle=`rgba(8,4,14,${0.62*dark})`; ctx.fillRect(0,0,W,H);   // sân tối sầm, cả trận đứng hình
-  // ☀️ cột sáng từ trời rọi xuống chỗ thần (dải hình thang, cộng sáng, rung rinh theo thời gian)
-  const gx=W/2, beamA=Math.min(1,ms/1400)*dark;
-  ctx.globalCompositeOperation='lighter';
-  for(let k=0;k<5;k++){ const sw=W*(0.1+0.06*k)*(1+0.08*Math.sin(ms*0.002+k)), gr=ctx.createLinearGradient(0,0,0,H);
-    gr.addColorStop(0,`rgba(255,240,200,${0.16*beamA})`); gr.addColorStop(1,'rgba(255,240,200,0)');
-    ctx.fillStyle=gr; ctx.beginPath(); ctx.moveTo(gx-sw*0.35,0); ctx.lineTo(gx+sw*0.35,0); ctx.lineTo(gx+sw,H); ctx.lineTo(gx-sw,H); ctx.closePath(); ctx.fill(); }
-  ctx.globalCompositeOperation='source-over';
-  if(im._crop){ const h=Math.min(H*0.62,W*0.6*im.naturalHeight/im.naturalWidth), w=h*im.naturalWidth/im.naturalHeight;
-    const d=Math.min(1,ms/BTC_GOD_DESC_MS), e=1-Math.pow(1-d,3), rise=ms>BTC_GOD_HIT_MS+250?Math.min(1,Math.pow((ms-BTC_GOD_HIT_MS-250)/(BTC_GOD_KILL_MS-BTC_GOD_HIT_MS-250),2)):0;
-    const y=-h*0.6+(H*0.36+h*0.6)*e-H*0.7*rise+Math.sin(ms*0.0025)*H*0.008, al=Math.min(1,ms/500)*(1-Math.min(1,rise*1.3));
-    const meowK=G.meow?Math.max(0,1-(ms-BTC_GOD_MEOW_MS)/500):0;
-    ctx.save(); ctx.globalAlpha=al; ctx.translate(gx,y); const s=1+0.04*meowK; ctx.scale(s,s);
-    const halo=ctx.createRadialGradient(0,-h*0.2,0,0,-h*0.2,h*0.7); halo.addColorStop(0,`rgba(255,236,180,${0.45+0.4*meowK})`); halo.addColorStop(1,'rgba(255,236,180,0)');
-    ctx.globalCompositeOperation='lighter'; ctx.fillStyle=halo; ctx.fillRect(-h*0.8,-h,h*1.6,h*1.6); ctx.globalCompositeOperation='source-over';   // hào quang sau lưng thần
-    ctx.drawImage(im,-w/2,-h/2,w,h); ctx.restore(); }
-  ctx.restore(); ctx.save();   // từ đây vẽ KHÔNG bó trong sân: cột sáng + loé phủ cả màn hình
-  // ⚡ đòn của thần (anh 26/11): CỘT SÁNG THẦN THÁNH xuyên DỌC cả màn hình — từ mép trên, qua giữa sân, xuống tận đáy màn — rộng đúng lỗ + impact frame + loé trắng
-  if(G.hit && btcHole){ const t=ms-BTC_GOD_HIT_MS, span=BTC_GOD_KILL_MS-BTC_GOD_HIT_MS, k=Math.max(0,1-t/span), fl=0.85+0.15*Math.sin(t*0.06), Ho=btcHole;
-    if(k>0){ const bw=Ho.r*(0.75+0.3*Math.min(1,t/100)); ctx.globalCompositeOperation='lighter';
-      const g=ctx.createLinearGradient(Ho.x-bw,0,Ho.x+bw,0); g.addColorStop(0,'rgba(255,220,150,0)'); g.addColorStop(0.3,`rgba(255,230,170,${0.5*k*fl})`); g.addColorStop(0.5,`rgba(255,255,245,${0.95*k*fl})`); g.addColorStop(0.7,`rgba(255,230,170,${0.5*k*fl})`); g.addColorStop(1,'rgba(255,220,150,0)');
-      ctx.fillStyle=g; ctx.fillRect(Ho.x-bw,-H*3,bw*2,H*7);   // cột sáng xuyên dọc hết màn hình
-      const pool=ctx.createRadialGradient(Ho.x,Ho.y,0,Ho.x,Ho.y,Ho.r*1.15); pool.addColorStop(0,`rgba(255,250,230,${0.75*k})`); pool.addColorStop(0.7,`rgba(255,220,150,${0.35*k})`); pool.addColorStop(1,'rgba(255,220,150,0)');
-      ctx.fillStyle=pool; ctx.beginPath(); ctx.arc(Ho.x,Ho.y,Ho.r*1.15,0,Math.PI*2); ctx.fill();   // quầng chưởng phủ cả lỗ
-      ctx.globalCompositeOperation='source-over';
-      if(t<110){ ctx.fillStyle=t<55?'#ffffff':'#000000'; ctx.fillRect(-W*3,-H*3,W*7,H*7); }   // impact frame: trắng → đen 1 nhịp (cả màn hình)
-      else if(t<500){ ctx.fillStyle=`rgba(255,255,255,${0.6*(1-(t-110)/390)})`; ctx.fillRect(-W*3,-H*3,W*7,H*7); } } }
-  ctx.restore();
-}
-// 🔍 bóp méo / nhún thân Battle Cat (gọi trong draw của Fighter)
-function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const T=B.shock>0?BTC_SHOCK_T:16, k=Math.sin(Math.min(1,B.sq/T)*Math.PI)*(B.shock>0?0.16:0.1); return [1+k,1-k]; }
+// ☝️ cảnh UNCREATION (xem mốc giờ ở _btcGodStart)
+function _btcDrawGod(){ const G=btcGod, ms=performance.now()-G.t0, im=BTC_GOD_IMG, o=G.o, X=o.x, Y=o.y, s=o.size||40, B=Math.max(W,H)*3, all=c=>{ ctx.fillStyle=c; ctx.fillRect(-B,-B,B*2+W,B*2+H); };
+  ctx.save();
+  if(ms<BTC_GOD_KILL){
+    const g=ctx.createRadialGradient(X,Y,s*1.5,X,Y,s*5.5), k=Math.min(1,ms/90); g.addColorStop(0,'rgba(6,3,14,0)'); g.addColorStop(1,`rgba(6,3,14,${0.86*k})`); all(g);                   // tối sầm, chỉ còn đối thủ trong vùng sáng
+    if(ms>=BTC_GOD_TOUCH){ const n=G.n; ctx.lineJoin='round';                                                                                                                       // người nứt ra ánh sáng, mỗi nấc máu thêm 1 tia
+      for(let j=0;j<n*2;j++){ const a=j*2.4+_btcH(j+3)*0.7, L=s*(1.3+n*0.35+1.6*_btcH(j*5+n)), w=s*(0.05+0.07*_btcH(j*7+n)), ca=Math.cos(a), sa=Math.sin(a);
+        ctx.beginPath(); ctx.moveTo(X-sa*w,Y+ca*w); ctx.lineTo(X+ca*L,Y+sa*L); ctx.lineTo(X+sa*w,Y-ca*w); ctx.closePath(); ctx.fillStyle=j%3?'#ffffff':'#ffd54f'; ctx.fill(); } }
+    if(im._crop){ const h=H*0.72, w=h*im.naturalWidth/im.naturalHeight, d=G.dir, e=1-Math.pow(1-Math.min(1,ms/BTC_GOD_IN),3);
+      const tk=Math.max(0,Math.min(1,(ms-BTC_GOD_TOUCH+90)/90)), gap=s*(1.7-1.15*tk*tk), off=(1-e)*W*1.3, jx=ms>BTC_GOD_TOUCH?(_btcH(Math.floor(ms/34))-0.5)*s*0.1:0;                     // phóng vào → ngón tay rướn tới CHẠM
+      ctx.save(); ctx.translate(X-d*(gap+off)+jx,Y-gap*0.7-off*0.6); ctx.scale(d,1); ctx.drawImage(im,-w*BTC_GOD_TIP[0],-h*BTC_GOD_TIP[1],w,h); ctx.restore(); }
+    if(ms>=BTC_GOD_TOUCH && ms<BTC_GOD_TOUCH+70) all(ms<BTC_GOD_TOUCH+35?'#ffffff':'#000000');                                                                                       // impact frame lúc chạm
+    if(ms>=BTC_GOD_FACE && im._crop){ const u=(ms-BTC_GOD_FACE)/(BTC_GOD_KILL-BTC_GOD_FACE), hh=H*(5.6+4*u*u), ww=hh*im.naturalWidth/im.naturalHeight; all('#000000');               // 😱 mặt thần phóng kín màn hình
+      ctx.drawImage(im,W/2-ww*BTC_GOD_HEAD[0],H/2-hh*BTC_GOD_HEAD[1],ww,hh); } }
+  else { const u=(ms-BTC_GOD_KILL)/(BTC_GOD_END-BTC_GOD_KILL), k=1-u;
+    if(ms<BTC_GOD_KILL+45) all('#ffffff');
+    else { if(ms<BTC_GOD_KILL+90) all('#000000'); ctx.fillStyle='#ffffff'; const bw=s*2.2*k*k; ctx.fillRect(X-bw/2,-B,bw,B*2+H); ctx.fillStyle='#ffd54f'; ctx.fillRect(X-bw*0.7,-B,bw*0.12,B*2+H); ctx.fillRect(X+bw*0.58,-B,bw*0.12,B*2+H);   // cột sáng xoá sổ, khép lại thành 1 sợi
+      ctx.font=`900 ${Math.round(W*0.085)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.globalAlpha=Math.min(1,k*2.5);
+      ctx.lineWidth=W*0.022; ctx.strokeStyle='#111'; ctx.strokeText('UNCREATION',W/2,H*0.16); ctx.fillStyle='#ffffff'; ctx.fillText('UNCREATION',W/2,H*0.16); } }
+  ctx.restore(); }
+// 🏪 BẢNG GIÁ dưới sàn (chỗ CTA cũ) — chỉ hiện khi có Battle Cat trong trận: mua nổi = sáng · đang để dành = viền vàng + thanh chạy · chưa tới = bóng đen
+const _btcSil=new Map();
+function _btcIcon(D,dark){ const key=D.k+(dark?1:0); if(_btcSil.has(key)) return _btcSil.get(key); const im=D.img; if(!im._crop) return null; const n=D.fr||1, fw=im.naturalWidth/n, fh=im.naturalHeight;
+  const R={leg:[0,0,1,0.36],titan:[0.02,0,0.96,0.42],cancan:[0.1,0.1,0.8,0.8],god:[0.02,0,0.42,0.52]}[D.k]||[0,0,1,1], c=document.createElement('canvas'); c.width=c.height=144; const g=c.getContext('2d');   // cắt phần đầu cho dễ nhận mặt
+  const sw=fw*R[2], sh=fh*R[3], q=144/Math.max(sw,sh); g.imageSmoothingQuality='high'; g.drawImage(im,fw*R[0],fh*R[1],sw,sh,(144-sw*q)/2,(144-sh*q)/2,sw*q,sh*q);
+  if(dark){ g.globalCompositeOperation='source-atop'; g.fillStyle='rgba(28,32,50,0.6)'; g.fillRect(0,0,144,144); } _btcSil.set(key,c); return c; }
+function _btcShopDraw(){ const f=fighters.find(o=>o.type==='battlecat' && !o.dead); if(!f) return; const m=_btcMoney(f), god=btcGod&&btcGod.f===f, t=god?6:_btcTierOf(m), nx=t+1, u=W/480;
+  const gp=5*u, cw=(W-gp*6)/7, ch=cw*1.28, y0=H+W*0.055, prev=t>=0?BTC_TIERS[t].price:BTC_M0; ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  for(let i=0;i<7;i++){ const D=BTC_TIERS[i], on=i<=t, cur=i===nx, x=i*(cw+gp), y=y0-(i===t?3*u:0);
+    ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.fillStyle=on?'#fff3cd':'#2b3046'; ctx.fill();
+    if(cur){ const k=Math.max(0,Math.min(1,Math.log(m/prev)/Math.log(D.price/prev))); ctx.save(); ctx.clip(); ctx.fillStyle='#c98f12'; ctx.fillRect(x,y+ch*(1-k),cw,ch*k); ctx.restore(); }   // đang để dành tiền mua con này: đổ đầy dần
+    ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.lineWidth=(i===t||cur?3:1.6)*u; ctx.strokeStyle=i===t?'#ffffff':cur?'#ffd54f':'#111'; ctx.stroke();
+    const ic=_btcIcon(D,!on&&!cur), a=cw*0.84; if(ic) ctx.drawImage(ic,x+(cw-a)/2,y+cw*0.07,a,a);
+    const fs=cw*0.235; ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth=fs*0.3; ctx.strokeStyle='#111'; const ty=y+ch-fs*0.72; ctx.strokeText(D.price,x+cw/2,ty); ctx.fillStyle=on||cur?'#ffd54f':'#9aa3bd'; ctx.fillText(D.price,x+cw/2,ty); }
+  ctx.restore(); }
+// 🔍 nhún thân Battle Cat (gọi trong draw của Fighter)
+function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const k=Math.sin(Math.min(1,B.sq/16)*Math.PI)*0.1; return [1+k,1-k]; }
 // ===================== 😼💪 GIGACHAD CAT — mèo mặt người cằm vuông (anh 26/11) =====================
 // • Dạng MÈO (ảnh gốc anh gửi): không đánh thường. Mỗi lần ĂN ĐÒN (không tính cháy / độc) → kêu MEOW GIỌNG TRẦM, toả SÓNG ÂM:
 //   đẩy lùi mọi địch quanh nó + gây dame = 50% dame vừa nhận (nhiều đòn cùng nhịp gộp thành 1 sóng).
@@ -16184,11 +16129,11 @@ let koWinner=null; // con thắng (để nhảy ăn mừng)
 let koFact='';     // fun fact ngẫu nhiên của con thắng
 const CHAR_FACTS = {
   bruceleecat:[ "Bruce Lee said be like water. This cat chose to be like a fist.", "The yellow and black colors come from Bruce Lee's suit in Game of Death.", "Its combo gets stronger the longer nobody stops it. Just like the movies.", "It ends every fight scene with a flex. Healing is a side effect.", "WATAAA is not a word. It is a warning." ],
-  summonercat:[ "It found the book in a tomb that Holy Cat was told never to open.", "The pages are blank to everyone else. To this cat, they are phone numbers.", "Every meme it calls up owes it a favor. Two hundred HP worth.", "5% of the time the book reaches into another game entirely.", "It reads standing up because sitting down is how the book wins." ],
+  summonercat:[ "It found the book in a tomb that Holy Cat was told never to open.", "The pages are blank to everyone else. To this cat, they are phone numbers.", "Every meme it calls up owes it a favor. Two hundred HP worth.", "It tried to call The Battle Cats once. They asked for money first.", "It reads standing up because sitting down is how the book wins." ],
   perry:[ "Perry is a platypus from the cartoon Phineas and Ferb, which first aired in 2007.", "His agency is the O.W.C.A., and his codename is Agent P.", "His family thinks he is a plain pet that does nothing much.", "His nemesis is the evil scientist Dr. Heinz Doofenshmirtz.", "That chattering noise he makes is his only line of dialogue." ],
   meowl:[ "Meowl began as a 2013 Photoshop on Weibo: a cat's head on a barn owl.", "In Chinese the owl is literally called the 'cat-headed eagle'.", "It came back in 2025 singing a sped-up 'New Soul' on TikTok.", "Fans copied it with the 'owl arm' pose: perched on a friend's arm.", "It meows at night and hoots at mice. Nobody knows which side is winning." ],
   gigachadcat:[ "Gigacat's meow registers on seismographs.", "It does not lift weights. It lifts the floor.", "Nobody knows if the face came first or the cat.", "Its jawline is technically a weapon.", "It only transforms when it is losing. It is rarely losing." ],
-  battlecat:[ "The Battle Cats started in Japan in 2012 as Nyanko Daisensou: Cat Wars.", "The basic Cat costs 50 cat food. The Cat God does not take payment.", "Wall Cat has no real attack. Its job is to stand there and be a wall.", "Crazed Macho Cat came from a cat that trained too hard and lost its mind.", "In the game you fight to destroy the enemy base. Here there is no base, only you." ],
+  battlecat:[ "The Battle Cats started in Japan in 2012 as Nyanko Daisensou: Cat Wars.", "The basic Cat costs 50 cat food. The Cat God costs 5,000 coins and one opponent.", "Wall Cat has no real attack. Its job is to stand there and be a wall.", "Crazed Macho Cat came from a cat that trained too hard and lost its mind.", "In the game you fight to destroy the enemy base. Here there is no base, only you." ],
   catexe:[ "Cat.exe has 99 updates pending. It installs them mid-fight.", "Task Manager tried to end Cat.exe once. Task Manager was ended.", "Cat.exe runs on 2 GB of RAM and pure confidence.", "Every time Cat.exe freezes, a progress bar somewhere gets stuck at 99%.", "Cat.exe never crashes. It just takes very long, very dramatic breaks." ],
   breadcat:[ "The buttered cat paradox: a cat always lands on its feet, buttered toast always lands butter-side down.", "Strap the toast to the cat's back and, in theory, neither side can touch the ground, so it hovers and spins forever.", "Fans have jokingly proposed it as an infinite energy source.", "It is a thought experiment. Please do not butter your cat." ],
   saiyanmarmot:[ "Saiyan Marmot was only warning the others about hikers. It got out of hand.", "Its power level was never measured. The scouter screamed first.", "Whistler, British Columbia, 2015. One scream. A legend was born.", "It does not train. It just screams until something changes." ],
@@ -16292,11 +16237,11 @@ const CHAR_FACTS = {
 // giới thiệu ngắn 2-3 dòng cho màn chờ (tiếng Anh, game full English) — viết tay dựa trên cơ chế thật, không tự động cắt câu
 const CHAR_BLURB = {
   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 10, and every strike after it deals 30 more (10, 40, 70 … up to 190), so the more hits connect, the harder it gets. The combo resets when the clip loops. Every punch fires a black ink brush stream. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
-  summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls. 5% of the time it reaches into The Battle Cats instead: Titan Cat (400 HP, huge, claws its way up the rim like a demon, stomps for 80 area damage with knockback) or Bahamut Cat (400 HP, huge, bursts out of the circle, rushes in for a 6-hit flurry of 22).",
+  summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls.",
   perry: "Platypus form: bites anything close (28) and every 3.2s chatters three times, healing 20 each. After 2s as a platypus its spy theme kicks in, and on 'Agent P' it transforms. Agent P: KARATE every 2.4s (dash in, two chops of 25, flying kick 55 with knockback) and GRAPPLING HOOK every 5.5s (yanks an enemy right up to it, then a spinning tail slap for 65 and a 0.5s stun). Dropping past 500 HP as Agent P turns it back into a platypus until the theme plays again.",
   meowl: "Every 1.9s it takes off, glides over the nearest enemy and dives talons first (120, knockback), leaving owl footprints. NEW SOUL: at 7s or 60% HP, then every 15s, it perches and sings for 4.2s while down drifts like snow: every enemy stands entranced and is pulled toward it, taking 45 every half second as feathers stick to it, while Meowl heals 30 per beat. The song ends with a HOOT: the feathers burst off and throw enemies back.",
   gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 60% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Two separate moves, each on its own 3s cooldown, with a loud meow: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (300); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (200 area).",
-  battlecat: "1000 HP. Meows every 10s. No attacks: it bites anything it touches (75). At 800, 400 and 200 HP it releases a boss shockwave that throws every enemy back (immune for 1s), then calls a cat. At 800 and 400 it calls Wall Cat (500 HP, takes 75% damage, enemies target it first) and TWO Crazed Macho Cats (100 HP each, they charge the nearest enemy and every 2s shoves it twice, left then right, 63 each with knockback), one each in random order. At 200 there is no shockwave: the Cat God comes straight away (time stops, he descends, meows and blasts a huge round hole in the middle of the arena; every meme standing on it, friend or foe, Battle Cat included, falls into space).",
+  battlecat: "Lives on money. While nothing hits it, the coins above its head grow exponentially (50 coins, doubling every 3s). One hit and it drops everything: the coins fly together into the most expensive cat it can afford. Wall Cat 100 (shoves, no damage, enemies target it first), Leg Cat 150 (long sweeping kick), two Crazed Macho Cats 250 (double shove), Can Can Cat 450 (nonstop high kicks), Titan Cat 800 (ground stomp), Bahamut Cat 2,000 (6-hit rush). At 5,000 coins, 20s without being hit, it buys the Cat God: one touch of a finger and the opponent is gone. No normal attack, but it bites anything it touches for 50.",
   catexe: "No attacks, only body slams. Every bump fills its RAM. At 100% it stops responding for 10s: it lags across the arena in jerks (sometimes right off it), frozen copies block like walls and every hit gets stuck Loading..., then it all lands at once +20%.",
   boxingcat: "Shadow-boxes to warm up — every jab adds to the damage counter over its head and the fire around it grows. The first two times you step in, it blinks away to keep charging; then the bell rings, and the third time you get everything stored in one punch.",
   breadcat: "No basic attack. Every 3s a slice of buttered toast falls from heaven onto a random spot. Picking one up heals 100 HP and starts the Buttered Cat Paradox: it spins for 5s, getting more terrifying each second. Hit it 3 times to break the spin; if it survives, lightning tears the arena apart, everything is pulled into its vortex and the Big Bang erases every enemy.",
@@ -16409,7 +16354,7 @@ const CHAR_BLURB_SHORT = {
   perry: "Mindless pet. Until the music starts.",
   meowl: "Came to this strange world. Brought talons.",
   gigachadcat: "Jawline first. Sigma second.",   // anh chọn 26/11
-  battlecat: "Costs 50 cat food. Calls a god.",
+  battlecat: "Hit it and it goes shopping.",
   catexe: "Runs perfectly. Until you touch it.",
   saiyanmarmot: "AAAAAAAH! Power level: through the wall.",
   breadcat: "It's not broken. It's butter bread cat paradox.",
@@ -18888,11 +18833,12 @@ function _camPageFlash(a, dk, black){
 // 1443ms/frame, đẩy chúng ra ngoài khung nhìn còn 317ms, mà thu nhỏ còn 1px thì KHÔNG đổi gì
 // → chi phí nằm ở lệnh đổi trạng thái, không phải diện tích vẽ. Viền màu team vẫn còn, chỉ mất phần toả sáng.
 function _lowTier(u){ return (u && (u.maxHp||0)<=250); }
+const HP_BAR_W=2.2;   // 🩸 bề ngang thanh máu = 2.2 × cỡ meme (anh 03/12)
 function _drawUnitHpBar(u){
   _arPin(u);   // 🗿 quân triệu hồi đang là tượng: ghim lại đúng chỗ trước khi vẽ
   const sz=u.size;
   const k=Math.max(0.55, Math.min(1, sz/50));       // hệ số thu nhỏ theo cỡ avatar
-  const bw=sz*3.12, bh=Math.max(5, 9*k), br=bh/2;
+  const bw=sz*HP_BAR_W*0.9, bh=Math.max(4, 6.5*k), br=bh/2;
   const bx=u.x-bw/2, by=Math.max(4, u.y-sz-22*k);
   ctx.save();
   ctx.fillStyle='#1a1a2a'; ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.fill();
@@ -19667,6 +19613,7 @@ function _camDrawWorldUI(){
     if(_ha<1) ctx.restore();
   }
   _gcTitleShardsDraw();
+  _btcShopDraw();   // 🏪 (anh 03/12) có Battle Cat → chỗ CTA cũ là bảng giá 7 con mèo
   // 🩸 RUỘT thanh máu HUD: đổi từng frame nên KHÔNG bake được — vẽ đè lên rãnh đã bake. Chỉ là mấy cái
   // roundRect nên rẻ. Màn chờ "PRESS TO START" chưa có fighters → hiện đầy máu cho đúng cảnh trước trận.
   if(duoCtx){
@@ -21280,7 +21227,7 @@ function updateShake(){
   _smPreTick();    // 💧 màn đứng hình + giọt nước trước khi kết liễu
   _egAwakenTick(); // 😈 Evil Gary đủ 5 cánh sao: đứng hình, quỷ bung cánh, lãnh địa lan ra
   _bxDeathTick();  // 💀 Boxing Cat DEATH PUNCH (đứng hình cả trận)
-  _btcGodTick();   // 🐱 Cat God: đứng hình, thần hạ xuống, meow, giết sạch địch
+  _btcGodTick();   // 🐱 Cat God: UNCREATION (đứng hình, chạm ngón tay, xoá sổ đối thủ)
   _psTick();       // 🌀 Depressed Cat — Shinra Tensei
   _psAfterTick();  // 🌀 sau Shinra: lơ lửng giữa vũ trụ → Kamui xoáy đi
   _mwPurpleTick(); // 🟣 Mewing Cat — Hollow Purple: dừng thời gian + cầu tím xoá sổ mọi thứ trên đường bay
@@ -26237,7 +26184,7 @@ class Fighter {
     if(this.type==='sans' && dmg>0 && !_susEjectKill && !_smExecKill && !_killSilent && _sxDodgeHit(this,attacker,isBurn||isDot)) return;   // 💀 25 lần né MISS mọi dạng dame, hết né mới mất máu (1 máu)
     if(_sdGone(this)) return;   // 🌑 Sus Dog đang ở trong bóng tối (rời sàn): không dính đòn nào
     if(this.type==='bibilabu' && _bbBlock(this,dmg,attacker,isBurn,isDot)) return;   // 🐕🛡️ 25% giơ khiên chặn (còn khiên)
-    if(dmg>0 && !_susEjectKill && _btcImmune(this)){ if(!isBurn && !isDot && (this._btcImmT||0)!==tick){ this._btcImmT=tick; floatTexts.push({x:this.x,y:this.y-this.size-14,text:'IMMUNE',color:'#ffffff',life:24}); } return; }   // 🐱 đang tung sóng xung kích / Cat God đang hiện: bất tử
+    if(dmg>0 && !_susEjectKill && _btcImmune(this)){ if(!isBurn && !isDot && (this._btcImmT||0)!==tick){ this._btcImmT=tick; floatTexts.push({x:this.x,y:this.y-this.size-14,text:'IMMUNE',color:'#ffffff',life:24}); } return; }   // 🐱 Cat God đang hiện: bất tử
     // ⚔️ JONINN CHEEMS ĐỠ ĐÒN không phải đạn bay (cận chiến, AOE, tia...): cùng luật gạt — 30% / đang trong 1s đỡ liên tục, hết 1s nghỉ 4s.
     //    Đỡ được thì KHÔNG mất máu nhưng cũng KHÔNG phản lại. Cháy/độc (DOT) không đỡ; đạn đã tung xúc xắc lúc va chạm thì bỏ qua.
     if(this.type==='samuraicheems' && dmg>0 && !isBurn && !isDot && !_smExecKill && attacker!==this && this._smRollTick!==tick
@@ -26595,7 +26542,7 @@ class Fighter {
       _healFloat(this.x,this.y,this.size,this.maxHp,this); _healSfx(this.maxHp);   // hồi sinh: chỉ tiếng hồi máu (bỏ tiếng sét)
       return;
     }
-    { const _h0=this.hp; this.hp=Math.max(0,this.hp-dmg); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
+    { const _h0=this.hp; this.hp=Math.max(0,this.hp-dmg); if(this.type==='battlecat' && dmg>0 && !isBurn && !isDot) _btcOnHit(this); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
       if(this.type==='gigachadcat') _gkOnHurt(this,_h0-this.hp,attacker,isBurn||isDot);   // 😼 dame thật vừa nhận → sóng âm
       if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-this.hp); }   // 🐈‍⬛ đếm dame THỰC Friend gây ra   // 🪚 đếm máu THỰC mất → đủ 250 thì rút cưa
     // 💘 SUS DOG — THẦN TÌNH YÊU: đang nối dây thì địch bị nối ăn Y HỆT số dame Sus Dog vừa thực nhận
@@ -26766,7 +26713,7 @@ class Fighter {
   // 🕳️ RƠI MẤT (anh 26/11): bị Cat God chưởng xuống lỗ / Cat.exe rơi vào vũ trụ → teo CẢ CỤM quanh tâm meme
   //    (thân + vũ khí + thanh máu + mọi thứ vẽ kèm) về gần 0, cuối pha mờ hẳn → chết thì biến mất êm (_fellAway, không vỡ mảnh)
   draw(){
-    const _fk=(this._btcFallK>0) ? this._btcFallK : (this.type==='catexe' && this._cx && this._cx.fall) ? Math.pow(this._cx.fall/CX_FALL_T,2) : 0;
+    const _fk=(this.type==='catexe' && this._cx && this._cx.fall) ? Math.pow(this._cx.fall/CX_FALL_T,2) : 0;
     if(!(_fk>0)) return this._drawBody();
     const z=Math.max(0.01,1-_fk*0.99);
     ctx.save(); ctx.translate(this.x,this.y); ctx.scale(z,z); ctx.translate(-this.x,-this.y);
@@ -26797,7 +26744,6 @@ class Fighter {
     const s=this.size*((this.type==='boxingcat')?1.22:(this.type==='poordog')?1.3:(this.type==='chonkydog')?1.1:(this.type==='vampirecat'&&this._vampBatForm)?1.2:(this.type==='doge'&&this.dogeBuffed)?1.1:(this.type==='feuerkatze'&&(this._fkSaluteNow||0)>0)?1.1:(this.type==='germancat'&&this.germanSpeechTimer>0)?1.4:(this.type==='evillarry'&&this.actionState==='attack')?1.2:(this.type==='grumpycat'&&this._rageActive)?1.3:(this.type==='maxwell'&&(this._mwPhase==='spin'||this._mwPhase==='reveal'))?1.2:(this.type==='uiacat'&&this.oiiaSpinTimer>0)?1.265:(this.type==='capybara'&&this._cbFused)?0.9:(this.type==='capybara'&&!this._cbFused&&!this._cbIsKnife)?0.8:1)*(1-(this._rbShrinkFrac||0)); // bị Rubik Cat hút vào hố đen thì thu nhỏ dần về 0 thay vì vỡ mảnh vụn
     let scaleX=1,scaleY=1,offX=0,offY=0,rotation=0;
     if(this._bcSuckK){ const z=Math.max(0.03,1-this._bcSuckK); scaleX*=z; scaleY*=z; }
-    if(this._btcFallK>0){ rotation+=this._btcFallK*this._btcFallK*6; }   // 🐱🕳️ bị Cat God chưởng rơi xuống lỗ: xoay thân (teo cả cụm làm ở draw())
     if(this._gkHeld && this._gkHeld._gk){ const _hd=this._gkHeld._gk.dir||1, _k=this._gkSpin||0; rotation+=_hd*(Math.PI/2+Math.PI*0.5*_k*_k); }
     else if(this._gkStuck){ const S=this._gkStuck, k=S.out<0?0:Math.min(1,S.out/GK_POP_T), ez=1-Math.pow(1-k,2); rotation+=S.dir*Math.PI*(1+ez); offY-=Math.sin(k*Math.PI)*s*0.9; }   // 😼 cắm ngược đầu → hết choáng bật lên lộn 1 vòng về tư thế cũ   // 😼 bị BÊ NGANG trên đầu → lúc quật xoay DỐC ĐẦU cắm xuống sàn (anh 26/11)
     if(this._lbDunkT!==undefined){ const _a=tick-this._lbDunkT; if(_a>=0 && _a<16){ const _k=Math.sin(_a/16*Math.PI)*(1-_a/16); scaleX*=1+0.3*_k; scaleY*=1-0.34*_k; } }   // 🏀 bị LeSunshine úp rổ: bẹp người 1 nhịp
@@ -26806,7 +26752,8 @@ class Fighter {
     if(this.type==='perry'){ const _pp=_prPose(this); if(_pp){ scaleX*=_pp[0]; scaleY*=_pp[1]; offX+=_pp[2]; offY+=_pp[3]; rotation+=_pp[4]; } }   // 🦆 rướn cắn / kêu rung / biến hình / chặt / đá / giật dây / quật đuôi
     if((this._mwlTrance||0)>0 && mwlSong && mwlSong.f){ rotation+=(Math.sign(mwlSong.f.x-this.x)||1)*(0.13+0.05*Math.sin(tick*0.11)); }   // 🎵 ngẩn ngơ: nghiêng người về phía tiếng hát
     if(this.type==='gigachadcat'){ const _gp=_gkPose(this); if(_gp){ scaleX*=_gp[0]; scaleY*=_gp[1]; offX+=_gp[2]; offY+=_gp[3]; rotation+=_gp[4]; } }   // 😼 động tác thân khi nhổ sàn / tóm / ném / gầm
-    if(this.type==='battlecat' && this._btc && this._btc.sq>0){ const _bq=_btcSquash(this); scaleX*=_bq[0]; scaleY*=_bq[1]; }   // 🐱 nhún khi meow / cắn / gồng tung sóng
+    if(this.type==='battlecat' && this._btc && this._btc.sq>0){ const _bq=_btcSquash(this); scaleX*=_bq[0]; scaleY*=_bq[1]; }
+    if(this.type==='battlecat' && this._btc && this._btc.lg){ const _l=this._btc.lg, _k=Math.sin(Math.min(1,_l.t/(BTC_PUNCH_T*1.4))*Math.PI); offX+=Math.cos(_l.a)*this.size*0.45*_k; offY+=Math.sin(_l.a)*this.size*0.35*_k; rotation+=Math.cos(_l.a)*0.35*_k; }   // 🐱 nghiêng người húc vào địch lúc cắn   // 🐱 nhún khi meow / cắn / gồng tung sóng
     if(this.type==='catexe' && this._cx && this._cx.fall){ const k=this._cx.fall/CX_FALL_T; rotation+=k*k*5; }   // 💻 rơi xuống vũ trụ: xoay thân (teo + mờ cả cụm làm ở draw())
     if(this._cxSqT!==undefined){ const a=tick-this._cxSqT; if(a>=0 && a<12){ const k=Math.sin(a/12*Math.PI)*(1-a/12); scaleX*=1+0.16*k; scaleY*=1-0.13*k; } }   // 🥊 cú húc làm bẹp mặt 1 nhịp   // 🍞 đang bị hút vào tâm xoáy: nhỏ dần
     // 😏 đang bị Troll Face ngậm → thu nhỏ lại còn 45%, nhìn như đang nằm gọn trong bụng nó
@@ -29064,7 +29011,7 @@ class Fighter {
     const _saNoBar=!!((saWin && saWin.f===this) || (hmWin && (hmWin.f===this || hmWin.fr===this)) || (psCine && psCine.f===this)); if(_saNoBar){ ctx.save(); ctx.globalAlpha=0; }   // ⚡😼 cảnh "Pathetic.": ẩn thanh máu khỏi mặt
     const _gcBigBar=this.type==='gigachad' && this.size>=(this._gcBaseSize||this.size)*GIGACHAD_BIG_MUL;   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : s;
-    const bw=barSize*3.12, bh=9, bx=this.x-bw/2, by=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22); // width +20% (2.6→3.12)
+    const bw=barSize*HP_BAR_W, bh=7, bx=this.x-bw/2, by=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22); // (anh 03/12: thanh máu đang to) 3.12 → 2.2 lần cỡ meme, cao 9 → 7
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
@@ -29260,7 +29207,7 @@ class Fighter {
     if(duoCtx){
       // 🏆 2vs2: thanh máu trong sân thu nhỏ 50%, KHÔNG có nền/rãnh nào cả — chỉ 1 khối màu
       // team, mất đều từ 2 đầu co dần về CHÍNH GIỮA theo % máu, hết máu là biến mất hẳn (không để lại vệt/nền đen).
-      const _cx=bx+bw/2, _cy=by+bh/2, _hbw=bw*0.5, _hbh=bh*0.5;
+      const _cx=bx+bw/2, _cy=by+bh/2, _hbw=bw*0.71, _hbh=bh*0.64;   // 2vs2 giữ đúng cỡ cũ
       const _pct2=Math.max(0,Math.min(1,this.hp/this.maxHp));
       const _fw2=_hbw*_pct2;
       if(_fw2>0.5){
@@ -29308,7 +29255,7 @@ class Fighter {
     if(duoCtx){ ctx.restore(); }
     else {
     // HP text — vượt maxHp (khiên, vd Maxwell ăn steak lúc đầy máu) vẫn ghi rõ số thật, chỉ đổi màu xanh nhạt để phân biệt
-    ctx.font=`bold 8.4px "Press Start 2P",monospace`; // +20% (7→8.4)
+    ctx.font=`bold 7px "Press Start 2P",monospace`;
     ctx.fillStyle=this.hp>this.maxHp?'#bbdefb':'#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
     // viền nét (strokeText) thay cho shadowBlur mềm: chạy mỗi fighter mỗi frame nên rẻ hơn hẳn, lại SẮC hơn đúng chất pixel font
     ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,0.85)'; ctx.lineWidth=2.5;
@@ -29844,7 +29791,7 @@ function startGame(skipVsIntro){
   document.getElementById('pauseOverlay').classList.remove('visible');
   stopAllBattleMusic();
   _gameTickAccum=0;
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; prFx=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; prFx=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   _matchStats=Array.from({length:8},()=>({dmg:0,hits:0,healed:0,attempted:0}));
   screenShake={x:0,y:0,dur:0,str:0}; afterImages=[]; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0; _camReset(); _hitRings=[];
   loop._koTimer=null; loop._resInit=false; loop._resT=null; loop._resClick=false; loop._rtDone=false; loop._statsT=0; loop._lbPrompted=false; loop._ctaText=null; loop._mechShown=false; loop._fanDone=false; loop._wcMeowDone=false;
@@ -30281,7 +30228,7 @@ function resetGame(){
   document.getElementById('pauseOverlay').classList.remove('visible');
   _gameTickAccum=0;
   stopAllBattleMusic();
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; prFx=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; prFx=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
   showVsWaitScreen();
 }
@@ -31480,7 +31427,6 @@ function loop(){
   _mwlDrawUnder(); // 🦉 bóng đổ lúc bay · dấu chân cú
   _gkDrawUnder();  // 😼🕳️ hố lõi đá sau khi bị nhổ lớp mặt sàn
   _bbDrawUnder();  // 🐕🦊 lỗ triệu hồi + đầu Doge há mõm (dưới meme)
-  _btcDrawUnder(); // 🐱🕳️ lỗ thủng do Cat God chưởng (dưới meme)
   _cxDrawUnder(); // 💻 vệt kéo cửa sổ XP + loé sáng sau đầu + bản sao treo hình (dưới meme)
   _cmDrawUnder(); // 🎖️ sàn sepia + tối sầm + chớp lửa hắt sàn + vết cháy / vùng lửa (Commander hồi tưởng) — DƯỚI meme
   if(hitStopFrames > 0){
@@ -31544,7 +31490,7 @@ function loop(){
       _prWorldTick();    // 🦆 hết bị móc câu · hạt Perry
       _gkWorldTick();    // 😼 địch bị nhấc / bị ném vào tường · mảnh sàn bay
       _bbWorldTick();   // 🐕🦊 dấu cáo / Doge khổng lồ / hiến dâng của Bibilabu
-      _btcWorldTick();   // 🐱 Wall Cat / Crazed Macho Cat của Battle Cat + hiệu ứng cắn / sóng
+      _btcWorldTick();   // 🐱 xu bay + mèo Battle Cat đã mua
       for(const _lcf of fighters) if(_lcf.type==='loooongcat' && !_lcf.dead && _lcf._lcTrail){ _lcTick(_lcf); _lcSqueeze(_lcf); }   // 🐱 Long Cat: ghi vệt thân + cắn + dồn ép SAU khi mọi meme đã di chuyển — chạy MỌI nhịp, có mục tiêu hay không
       _bcWorldTick();    // 🍞 Bread Paradox: xoay vô cực → Big Bang
       _sxWorldTick();    // 💀 Gaster Blaster + lửa xanh lam
@@ -31568,7 +31514,7 @@ function loop(){
   _prDrawOver();       // 🦆 dây móc · răng cắn · vạch kêu · nhát chặt / đá / quật đuôi · đèn rọi biến hình
   _gkDrawOver();       // 😼 sóng âm, mảnh sàn nhấc / bay / vỡ, vết nứt tường
   _bbDrawOver();       // 🐕🦊 tay dấu cáo · chân / đầu Doge · khiên dao thịt bay vào lỗ · chém · chặn
-  _btcDrawOver();      // 🐱 cú cắn · sóng xung kích · cảnh Cat God (sân tối + thần hạ xuống + đòn giết sạch)
+  _btcDrawOver();      // 🐱 cú cắn · số xu · cảnh Cat God
   _cmDrawOver();       // 🎖️ bóng máy bay, bom / đạn pháo / lựu đạn, súng + pháo ở mép, nổ, khói, vệt đạn
   _acDrawOver(); _acShockPost();   // 😾⛓️ xích + mũi lao + thanh tức + cú nện Angry Cat
   _ccDrawOver();       // 🥣 hạt bay vào sân + vụn nhai + vòng tiến độ ăn (Crunchy Cat)
@@ -34982,7 +34928,6 @@ function loop(){
     if(_mf.type!=='mosquitoviolin' || _mf.dead || !_mf._mvLinks || !_mf._mvLinks.length) continue;
     _mf._mvLv=(_mf._mvLv||0)*0.8+_musicLv(_mf)*0.2;
     for(const _t of _mf._mvLinks){ if(_t && !_t.dead) _mvDrawString(_mf,_t); }
-    _mvDrawBow(_mf);
   }
   for(let i=mvPulses.length-1;i>=0;i--){
     const q=mvPulses[i];
@@ -34994,7 +34939,6 @@ function loop(){
       if(!o.dead){
         if(q.mau>0) o.hp=Math.min(o.maxHp, o.hp+q.mau);
         _healFloat(o.x,o.y,o.size,q.mau,o);
-        mvFx.push({k:'gulp', u:o, x:o.x, y:o.y, r:o.size*1.1, t:0, T:16});   // 🩸 "ực" — vòng đỏ loé quanh con muỗi
       }
       mvPulses.splice(i,1);
       continue;
@@ -35002,25 +34946,12 @@ function loop(){
     // ── 🩸 GIỌT MÁU chạy dọc dây từ kẻ địch VỀ con muỗi (vẽ lại cho đẹp: toàn hình khối, không gradient/shadow) ──
     const ax=t.x, ay=t.y, bx=o.x, by=o.y;
     const dx=bx-ax, dy=by-ay, d=Math.hypot(dx,dy)||1;
-    const ux=dx/d, uy=dy/d, nx=-uy, ny=ux;
-    const pos=q.t*d, _pp=_mvPt(o,t,_mvUMax(o,t)*(1-q.t)), px=_pp[0], py=_pp[1];   // giọt máu trôi theo đúng dây đang rung
+    const ux=dx/d, uy=dy/d;
+    const _pp=_mvPt(o,t,_mvUMax(o,t)*(1-q.t)), px=_pp[0], py=_pp[1];   // giọt máu trôi theo đúng dây đang rung
     const fade=Math.min(1, Math.sin(Math.min(1,q.t)*Math.PI)*1.6);
-    const R=Math.max(3.2, o.size*0.2)*(1+0.08*Math.sin(q.t*40+q.seed));   // phập phồng nhẹ khi chạy
+    const R=Math.max(3, o.size*0.17);
     ctx.save();
     ctx.lineCap='round';
-    // vệt máu chảy trong dây phía sau giọt (dây như ống truyền máu đang đầy dần)
-    const tl=Math.min(pos, d*0.3);
-    for(const [w,al,c] of [[R*0.9,0.28,'#5d0000'],[R*0.45,0.55,'#b71c1c'],[R*0.16,0.6,'#ff8a80']]){
-      ctx.globalAlpha=al*fade; ctx.strokeStyle=c; ctx.lineWidth=w;
-      ctx.beginPath(); const _um=_mvUMax(o,t); for(let _i=0;_i<=8;_i++){ const _p=_mvPt(o,t,_um*(1-Math.max(0,q.t-(tl/d)*(1-_i/8)))); _i?ctx.lineTo(_p[0],_p[1]):ctx.moveTo(_p[0],_p[1]); } ctx.stroke();   // đuôi uốn theo dây
-    }
-    // mấy giọt nhỏ bám theo sau, lắc nhẹ sang 2 bên dây
-    ctx.fillStyle='#8e0000';
-    for(const [off,rr,ph] of [[1.7,0.36,0],[2.6,0.26,1.7],[3.4,0.18,3.1]]){
-      const w=Math.sin(q.t*30+q.seed+ph)*R*0.25;
-      ctx.globalAlpha=0.85*fade;
-      ctx.beginPath(); ctx.arc(px-ux*R*off+nx*w, py-uy*R*off+ny*w, R*rr, 0, Math.PI*2); ctx.fill();
-    }
     // thân giọt: đầu TRÒN hướng về con muỗi, đuôi NHỌN kéo về phía địch
     ctx.translate(px,py); ctx.rotate(Math.atan2(uy,ux));
     ctx.globalAlpha=fade;
@@ -35030,31 +34961,6 @@ function loop(){
     ctx.fillStyle='#c62828';                                               // ruột máu đỏ tươi
     ctx.beginPath(); ctx.moveTo(-R*1.75,0); ctx.quadraticCurveTo(-R*0.6,-R*0.82, R*0.2,-R*0.8);
     ctx.arc(R*0.2,0,R*0.8,-Math.PI/2,Math.PI/2); ctx.quadraticCurveTo(-R*0.6,R*0.82, -R*1.75,0); ctx.fill();
-    ctx.fillStyle='#ef5350';                                               // lớp sáng phía trên cho ra khối tròn
-    ctx.beginPath(); ctx.ellipse(R*0.1,-R*0.22,R*0.62,R*0.38,0,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,0.9)';                                 // đốm phản quang
-    ctx.beginPath(); ctx.ellipse(R*0.42,-R*0.42,R*0.24,R*0.13,-0.35,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
-  // 🩸 máu bắn tóe lúc rút + vòng đỏ lúc con muỗi nuốt máu về
-  for(let i=mvFx.length-1;i>=0;i--){
-    const e=mvFx[i]; e.t++;
-    if(e.t>=e.T){ mvFx.splice(i,1); continue; }
-    const k=e.t/e.T;
-    ctx.save();
-    if(e.k==='drop'){
-      e.x+=e.vx; e.y+=e.vy; e.vx*=0.9; e.vy=e.vy*0.9+0.08;
-      ctx.globalAlpha=1-k; ctx.fillStyle= k<0.5 ? '#c62828' : '#8e0000';
-      ctx.beginPath(); ctx.arc(e.x,e.y,e.r*(1-k*0.4),0,Math.PI*2); ctx.fill();
-    } else if(e.k==='big'){
-      const u=e.u; if(u && !u.dead){ e.x=u.x; e.y=u.y; }
-      _azWarp(e.x,e.y,e.r,e.r*(0.15+0.85*k),13*(1-k));
-      _fxCrop(e.x,e.y,e.r,(c,x,y,sc)=>{ const a=2.6*sc*(1-k); return VfxGL.fx.rgbSplit(c,{red:[-a,0],green:[0,a*0.6],blue:[a,0]}); });
-    } else if(e.k==='gulp'){
-      const u=e.u; if(u && !u.dead){ e.x=u.x; e.y=u.y; }
-      ctx.globalAlpha=(1-k)*0.8; ctx.strokeStyle='#ff5252'; ctx.lineWidth=Math.max(1.5,e.r*0.12*(1-k));
-      ctx.beginPath(); ctx.arc(e.x,e.y,e.r*(0.7+k*0.6),0,Math.PI*2); ctx.stroke();
-    }
     ctx.restore();
   }
   // ✨ LOÉ VÀNG lúc Infinity Doge va vào địch: nhân sáng nhỏ + 4 tia chữ thập, vẽ cộng sáng ('lighter')
@@ -36363,7 +36269,7 @@ function tbLaunchNextFighter(losingTeam){
     apples=_tbKeepWin(apples); flowers=_tbKeepWin(flowers); loadingArrows=_tbKeepWin(loadingArrows); sdActors=[]; sdProjs=[]; sdZzz=[]; _dlKeepWin(winningTeam); _wcRainKeepWin(winningTeam); _azReset(); _vbReset(); _rfReset(); _duoReset(); susSummons=_tbKeepWin(susSummons); knifeBoomerangs=_tbKeepWin(knifeBoomerangs);
     heckerBolts=_tbKeepWin(heckerBolts); commanderSoldiers=_tbKeepWin(commanderSoldiers); batSwarm=_tbKeepWin(batSwarm);
     cars=_tbKeepWin(cars); projectiles=_tbKeepWin(projectiles); maxwellTnts=_tbKeepWin(maxwellTnts); dogeKnights=_tbKeepWin(dogeKnights); mewingStatues=_tbKeepWin(mewingStatues); capybaraKnives=_tbKeepWin(capybaraKnives); cryCats=_tbKeepWin(cryCats); btcCats=_tbKeepWin(btcCats); dogeClones=_tbKeepWin(dogeClones);
-    bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=_tbKeepWin(evilSouls); egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; survivor._egPsn=0; survivor._egPsnSrc=null;   // ☠️ độc linh hồn không mang sang hiệp mới cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; battleFreezeTimer=0; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; swordSlashes=[]; holyBeams=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; lightningBolts=[]; tick=0;
+    bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=_tbKeepWin(evilSouls); egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; survivor._egPsn=0; survivor._egPsnSrc=null;   // ☠️ độc linh hồn không mang sang hiệp mới cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; battleFreezeTimer=0; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; swordSlashes=[]; holyBeams=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; lightningBolts=[]; tick=0;
     screenShake={x:0,y:0,dur:0,str:0}; afterImages=[]; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
     loop._koTimer=null; loop._resInit=false; loop._resT=null; loop._resClick=false; loop._rtDone=false; loop._statsT=0; loop._lbPrompted=false; loop._ctaText=null; loop._wcMeowDone=false;
     _clearArena();
@@ -36694,7 +36600,7 @@ function closeFan(){
   document.getElementById('mainMenuScreen').classList.add('active');
 }
 function _ffa3ClearArrays(){
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; prFx=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; mvFx=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; mwlFx=[]; mwlSong=null; prFx=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
 }
 function ffa3Start(){
@@ -39400,7 +39306,7 @@ function _gpDims(img,s){
 // ❤️ thanh máu + 🍳 icon chảo y như trong trận (cùng công thức cỡ/vị trí với Fighter.draw và _cnDrawOver)
 function _gpHpBar(x,y,s,alpha){
   if(alpha<=0.01) return;
-  const bw=s*3.12, bh=9, bx=x-bw/2, by=y-s-22, br=bh/2, fw=bw*GP_HP_FRAC;
+  const bw=s*HP_BAR_W, bh=7, bx=x-bw/2, by=y-s-22, br=bh/2, fw=bw*GP_HP_FRAC;
   ctx.save(); ctx.globalAlpha*=alpha;
   ctx.fillStyle='#1a1a2a'; ctx.beginPath(); ctx.roundRect(bx-1,by-1,bw+2,bh+2,br+1); ctx.fill();
   ctx.fillStyle='#2a2a3a'; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,br); ctx.fill();
