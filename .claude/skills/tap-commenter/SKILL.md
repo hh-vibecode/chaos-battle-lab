@@ -9,6 +9,9 @@ Kênh: @meme-autobattler, mục video dài. Tên video: `Commenter vs 3 Random M
 Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh thông báo `out/commenter-queue.html`). Khi bắt đầu tập mới: kéo lại comment 6+ tập
 (`D:/tools/yt-dlp/yt-dlp.exe --skip-download --write-comments` / Mac `python3 -m yt_dlp …`) xem có ai mới / ai sửa skill, rồi cập nhật hàng chờ.
 
+⏸️ (03/12 tối, anh bảo TẠM DỪNG — chờ anh bảo mới làm tiếp) Part 8 RoxzagVax vs doorbellchud,ninjacat,pianocat · Part 9 InaudibleDisc vs epicsaxguy,catexe,screamcat: CHƯA quay.
+`render-fan.js` đang TREO ở seed thử đầu tiên (CPU ~0%; nghi bộ đếm ảnh `__pend` kẹt > 0 nên đồng hồ ảo đứng chờ mãi, CHƯA kiểm) → sửa chỗ này trước rồi mới quay.
+
 ## 0. Ảnh comment + số thứ tự (anh dặn 25/11)
 - Mỗi commenter trong `FAN_SKILLS` có `q` (số hàng chờ #1, #2…) hoặc `part` (đã lên tập P1…P6) — màn chọn commenter hiện badge số + 💬
   và **ẢNH CHỤP COMMENT THẬT** của người đang chọn ngay dưới lưới.

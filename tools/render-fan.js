@@ -159,6 +159,7 @@ const fmt = r => `${(r.foes || []).join(' x ')} · ${r.res.join(' | ')} · ${r.w
     fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const PORT = srv.address().port;
   const br = await chromium.launch({ args: GPU });
+  require('./x/ram-guard.js')({ name: 'render-fan', onLow: () => { try { br.close(); } catch (e) {} } });   // 🛑 RAM trống dưới ngưỡng → tắt trình duyệt + dừng (luật RAM)
   const T0 = Date.now(), base = Date.now();
   const simulate = async (sd, bs) => { const pg = await openFan(br, PORT, sd, SIMW || 960, bs);
     if (!args.includes('--slow')) await pg.evaluate(() => { for (const k of ['drawImage', 'fill', 'stroke', 'fillRect', 'strokeRect', 'fillText', 'strokeText', 'putImageData']) ctx[k] = () => {}; });   // ⚡ (anh 03/12: "vẽ mà chạy seed thì tới bh mới xong") DÒ SEED = SIM KHÔNG VẼ, logic trận giữ nguyên; chỉ lúc quay thật mới vẽ 4K. --slow = vẽ đủ như cũ

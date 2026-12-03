@@ -13865,7 +13865,8 @@ const GK_TPS=60*GAME_SPEED*TIME_SCALE;
 const GK_WAVE_K=0.5, GK_WAVE_R=190, GK_WAVE_KB=[13,7];
 const GK_GIGA_AT=0.6, GK_HEAL=0.25, GK_GROW_T=Math.round(0.7*GK_TPS), GK_GIGA_K=0.76, GK_SLAB_AFTER_GRAB=Math.round(2*GK_TPS), GK_GRAB_AFTER_SLAB=Math.round(1.5*GK_TPS);   // (anh 30/11) dạng Giga ×1.76 (×1.6 to thêm 10%; 29/11 ×1.6, trước ×2) · bê xong phải đợi 2s mới được đáp đá · (anh 01/12) đáp đá xong phải đợi 1.5s mới được bê
 const GK_CD=Math.round(3*GK_TPS), GK_GRAB_DMG=250, GK_GRAB_RANGE=30, GK_SLAB_DMG=150,   /* ⚖️ (anh 29/11) bê quật 250 · ném sàn 150 · hoá Gigachad ở 60% máu · 2 chiêu hồi RIÊNG (cdG / cdS, mỗi chiêu 3s) · (anh 27/11) máu về 1000 (anh: "1k máu thôi") + dame 280/210→400/300: thắng 5/24 (Doge 2/6 · Gigachad 3/6 · Cheems 0 · Ricardo 0) — YẾU, chờ anh quyết · (Mac 26/11) máu 3000→2400 + dame 200/150→280/210: trận 22–46s như meme cũ, thắng Doge 6/10 · Ricardo 4/10 · Cheems 9/10 (sim.js) */ GK_SLAB_R=70;
-const GK_SLAM_T=Math.round(0.3*GK_TPS), GK_CROUCH_T=Math.round(0.45*GK_TPS), GK_RIP_T=Math.round(0.35*GK_TPS), GK_HOLD_T=Math.round(0.25*GK_TPS), GK_FLY_T=Math.round(0.55*GK_TPS), GK_THROW_SPD=24;
+// ⏱️ (anh 03/12) BÊ QUẬT cả đòn ~1.45s (trước 2.25s): nhấc 0.3 + giữ 0.15 + quật 0.25 + cắm đầu 0.5 (GK_STUCK_T) + bật dậy 0.25 (GK_POP_T)
+const GK_SLAM_T=Math.round(0.25*GK_TPS), GK_STUCK_T=Math.round(0.5*GK_TPS), GK_CROUCH_T=Math.round(0.45*GK_TPS), GK_RIP_T=Math.round(0.3*GK_TPS), GK_HOLD_T=Math.round(0.15*GK_TPS), GK_FLY_T=Math.round(0.55*GK_TPS), GK_THROW_SPD=24;
 // 🪨 (anh 29/11: "đá đáp ra nhanh hơn và chuẩn hơn", "làm trong 1.5s thôi") nhịp RIÊNG của ném sàn: cúi 0.35s · nhổ 0.3s · giữ 0.15s · bay 0.35s (~1.15s cả chiêu), tảng đá bám theo địch lúc bay
 const GK_SLAB_KB=14;   // lực đẩy lùi khi trúng đá
 const GK_S_CROUCH_T=Math.round(0.35*GK_TPS), GK_S_RIP_T=Math.round(0.3*GK_TPS), GK_S_HOLD_T=Math.round(0.15*GK_TPS), GK_S_FLY_T=Math.round(0.35*GK_TPS), GK_S_HOME=0.22;
@@ -14217,7 +14218,7 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
     if(!e || e.dead){ G.ph=null; G.cdG=GK_CD; G.cdS=Math.max(G.cdS,GK_SLAB_AFTER_GRAB); G.back=18; return; }
     e.stun=Math.max(e.stun||0,3); e.vx=0; e.vy=0;
     if(G.t>=GK_SLAM_T){ e._gkHeld=null; e.x=G.sx1; e.y=G.sy1;   // 💥 CẮM XUỐNG SÀN
-      e.takeDamage(GK_GRAB_DMG,f); e.stun=Math.max(e.stun||0,Math.round(1.0*GK_TPS));   // (anh 26/11) bị nện xuống sàn choáng 1s
+      e.takeDamage(GK_GRAB_DMG,f); e.stun=Math.max(e.stun||0,GK_STUCK_T);   // bị nện xuống sàn: choáng suốt lúc cắm đầu
       playSample('hit_heavy',0.7,0.4); playSample('se_rock_break',0.6,0.4); playSample('gk_bell',0.75,1.4); addShake(16,20);   // 🔔 ding ding ding kiểu WWE
       { const sd=(tick*3)%997; e._gkStuck={x:G.sx1,y:G.sy1,dir:G.dir||1,out:-1,seed:sd,ly:G.sy1+e.size/3};   // (anh 29/11) CẮM NGƯỢC ĐẦU: 1/3 thân phía đầu lún xuống sàn, hết choáng mới bật lên
         gkPits.push({x:G.sx1,y:G.sy1+e.size/3,s:Math.max(20,e.size*0.62),seed:sd,t0:tick}); if(gkPits.length>12) gkPits.shift(); }   // hố VỠ MẶT SÀN (nông, như chỗ nhổ sàn) — bỏ vết nứt (anh chê xấu)
@@ -14241,7 +14242,7 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
 // ⛔ (anh 29/11, nhắc NHIỀU LẦN) HARD CC = CỨNG ĐƠ: ảnh động (gif / sprite sheet) đứng ở 1 khung, không đổi ảnh tấn công, không nhún bước.
 //    Mọi kiểu khống chế cứng mới (đóng băng, bị bê, cắm đầu xuống sàn…) → thêm điều kiện vào đây.
 function _hardCC(f){ return !!f && (((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || ((f._prHooked||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0)); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
-const GK_POP_T=Math.round(0.35*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
+const GK_POP_T=Math.round(0.25*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
 function _gkWorldTick(){
   for(const e of fighters){ const S=e._gkStuck; if(!S) continue; if(e.dead){ e._gkStuck=null; continue; }
     e.x=S.x; e.y=S.y; e.vx=0; e.vy=0;
