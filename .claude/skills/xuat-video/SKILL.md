@@ -52,7 +52,7 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 - Thấy lệch: đừng đoán — ghi log `__vt` / `__vpos(a)` bằng `--inject`, hoặc đo độ lên tiếng file: nguyên nhân thường là ở file âm thanh hoặc logic game gọi tiếng muộn.
 
 ## Trận đấu giả lập 1vs1 — `tools/render-match.js out.mp4 --a <key> --b <key>`
-- 🔵 (anh 03/12) TRẬN 1VS1 MẶC ĐỊNH SÀN XANH (`blue`, màu gốc #4574c6) — không luân phiên sân, không dùng beach / xmas cho 1vs1. Chỉ khi anh bảo mới đổi sang tím: `--arena space`. Commenter giữ sàn tuyết; 2vs2 / Last One Standing vẫn chọn sân bằng `--arena`. Các dòng chọn sân bên dưới KHÔNG áp cho 1vs1.
+- 🔵🎄 (anh 03/12) TRẬN 1VS1: SÀN XANH (`blue`) mặc định; RIÊNG THÁNG 12 ĐAN XEN với sân Giáng Sinh `noel` (nền cực quang + viền đỏ trắng + dây đèn cũ, MẶT SÀN TÍM) → quay video thì trận trước xanh, trận sau thêm `--arena noel`. Không dùng beach / xmas cho 1vs1; tím trơn (`--arena space`) chỉ khi anh bảo. Commenter giữ sàn tuyết; 2vs2 / Last One Standing vẫn chọn sân bằng `--arena`. Các dòng chọn sân bên dưới KHÔNG áp cho 1vs1.
 - 🏟️🎨 (anh 26/11) **Sân `--arena <key>`**: luân phiên sân giữa các Short, NHƯNG chỉ chọn sân ĐỐI MÀU với cả 2 meme — không chọn sân trùng / gần màu meme (vd Gigacat màu kem ✗ Beach). Phân vân thì chụp thử 1 khung ở 2 sân, chọn sân meme nổi hơn. Chi tiết màu từng sân: CLAUDE.md mục 5 SÂN.
 - Mặc định: chạy thử 10 trận (`--best`), chọn trận SÁT NÚT nhất (con thắng còn ít máu nhất), quay 2K 9:16 60fps.
 - Nhanh hơn: `--hw`. `--par 2` (chạy thử 2 trận cùng lúc, kết quả y hệt) CHỈ khi máy đang rảnh — KHÔNG dùng `--par` lớn hơn (MacBook lag, chậm hơn).

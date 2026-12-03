@@ -18792,7 +18792,7 @@ const PACE_K = 1.1;
 // 📏 (anh 29/11, video Shorts) meme NHỎ đi 10% — TỐC GIỮ NGUYÊN (PACE_K vẫn nhân vào tốc chạy).
 //    Chỉ chế độ quay Shorts (1vs1, 2vs2, LAST ONE STANDING); Commenter / Boss Raid giữ cỡ cũ.
 // 📏 (anh 03/12: "giảm hết đi cho bằng Spenn") 0.9 → 0.76: meme cao trung vị ~22% sàn như kênh Spenn (trước 26%).
-const SHORTS_SIZE_K = 0.76;
+const SHORTS_SIZE_K = 0.79;   // (03/12 tối, đo lại 8 video Spenn từng khung: nhân vật cao trung vị 23.4% sàn; mình 22.5% → +4%)
 function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
 function _memeScale(){
@@ -18835,7 +18835,7 @@ function _camPageFlash(a, dk, black){
 // 1443ms/frame, đẩy chúng ra ngoài khung nhìn còn 317ms, mà thu nhỏ còn 1px thì KHÔNG đổi gì
 // → chi phí nằm ở lệnh đổi trạng thái, không phải diện tích vẽ. Viền màu team vẫn còn, chỉ mất phần toả sáng.
 function _lowTier(u){ return (u && (u.maxHp||0)<=250); }
-const HP_BAR_W=1.52;   // 🩸 bề ngang thanh máu = 1.52 × cỡ meme ≈ 14% bề ngang video như kênh Spenn (anh 03/12; trước 2.2)
+const HP_BAR_W=1.46;   // 🩸 bề ngang thanh máu = 1.52 × cỡ meme ≈ 14% bề ngang video như kênh Spenn (anh 03/12; trước 2.2)
 function _drawUnitHpBar(u){
   _arPin(u);   // 🗿 quân triệu hồi đang là tượng: ghim lại đúng chỗ trước khi vẽ
   const sz=u.size;
@@ -18964,12 +18964,18 @@ ARENA_THEMES.blue={ ...ARENA_THEMES.space, name:'Blue', flat:'#4574c6', ring:['#
   sky:['#2a4f96','#21407c','#193262'], neb:[['70,130,235',0.20],['90,170,245',0.14],['60,110,220',0.14]], inner:'rgba(225,238,255,0.35)',
   glow:['rgba(95,150,255,0.30)','rgba(80,130,230,0.12)','rgba(80,130,230,0)'], rimLight:['rgba(185,212,255,0.8)','rgba(185,212,255,0.6)'],
   crys:['#f2f8ff','#93beff','#3a6fd6'], crysGlow:'rgba(140,185,255,0.9)', crysHalo:'150,190,255' };
-const SOLO_ARENAS=['blue','space'];   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
+// 🎄 (anh 03/12) GIÁNG SINH 1vs1: nền trời + viền đỏ trắng + dây đèn của sân Christmas cũ, MẶT SÀN tím như sân Space cũ
+ARENA_THEMES.noel={ ...ARENA_THEMES.xmas, name:'Christmas', flat:ARENA_THEMES.space.flat };
+const _isXmas=()=>ARENA_THEME==='xmas' || ARENA_THEME==='noel';
+const SOLO_ARENAS=['blue','noel','space'];   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
 let _soloArena=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(SOLO_ARENAS.includes(q)) return q; const v=localStorage.getItem('cbl_arena_solo'); if(SOLO_ARENAS.includes(v)) return v; }catch(e){} return 'blue'; })();
 const ARENA_THEME_ORDER=['space','blue','beach','xmas'];   // (anh 02/12) chỉ còn 3 sân — đã bỏ Grass Field + Volcano
 // 🟣 (anh 03/12) 1vs1 = SÀN XANH gốc (blue) mặc định, chỉ đổi được sang sàn tím (space); beach / xmas không dùng cho 1vs1 (kể cả ?arena= / --arena). 2vs2 + Last One Standing vẫn theo sân đã chọn · Commenter giữ sàn tuyết.
 let ARENA_THEME='blue';
 let _arenaPick=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(q && ARENA_THEMES[q]) return q; const v=localStorage.getItem('cbl_arena'); if(v && ARENA_THEMES[v]) return v; }catch(e){} return 'space'; })();
+// 🎄🔵 (anh 03/12) THÁNG 12: 1vs1 chơi tay đan xen sân xanh ↔ Giáng Sinh, mỗi trận đổi 1 lần (máy quay / giả lập không tự đổi → dùng --arena noel; đang chọn sàn tím thì giữ)
+let _decPlayed=false;
+function _decTurn(){ if(!_decPlayed || navigator.webdriver || new Date().getMonth()!==11 || _soloArena==='space' || /[?&]arena=/.test(location.search)) return; _decPlayed=false; _soloArena=_soloArena==='noel'?'blue':'noel'; }
 function _AT(){ return ARENA_THEMES[ARENA_THEME]||ARENA_THEMES.space; }
 function _arenaSync(){ if(ARENA_THEME==='hell') return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx), k=solo ? _soloArena : _arenaPick;
   if(k!==ARENA_THEME){ ARENA_THEME=k; _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null; } }
@@ -18984,7 +18990,7 @@ function _atSkyExtra(g,vw,vh){ const k=ARENA_THEME, H_=_skH;
     const hz=vh*0.42; gr=g.createLinearGradient(0,hz,0,vh); gr.addColorStop(0,'#2fb3c9'); gr.addColorStop(0.45,'#1a8fb3'); gr.addColorStop(1,'#0f5f8a'); g.fillStyle=gr; g.fillRect(0,hz,vw,vh-hz);
     g.fillStyle='rgba(255,255,255,0.35)'; g.fillRect(0,hz,vw,1.5);
     for(let i=0;i<5;i++){ const cx=vw*H_(i+400), cy=vh*(0.05+0.25*H_(i+410)), r=vw*(0.06+0.06*H_(i+420)); g.fillStyle='rgba(255,255,255,0.85)'; for(let j=0;j<4;j++){ g.beginPath(); g.arc(cx+(j-1.5)*r*0.7,cy+(j%2?-r*0.25:0),r*(0.55+0.2*(j%2)),0,Math.PI*2); g.fill(); } }   // mây
-  } else if(k==='xmas'){   // 🌌 cực quang xanh lá + đồi tuyết xa + cây thông bóng tối ở chân trời
+  } else if(_isXmas()){   // 🌌 cực quang xanh lá + đồi tuyết xa + cây thông bóng tối ở chân trời
     // (cực quang giờ vẽ ĐỘNG trong _atSkyAnim — _xmAurora, anh 30/11)
     // 🎄 (anh 30/11 "vẽ lại mấy cái cây cho cẩn thận, hạn chế hình tam giác") thông 4 TẦNG tán rủ cong, mép dưới gợn, tuyết đọng từng tầng, có thân; 2 lớp đồi: xa (nhạt, nhỏ) · gần (đậm, to) mọc thành cụm
     const tree=(x,y,h,col,snow)=>{ g.fillStyle='#24180f'; g.fillRect(x-h*0.035,y-h*0.09,h*0.07,h*0.11);
@@ -19022,7 +19028,7 @@ function _xmAurora(vw,vh){ const tex=_xmAuroraTex(), t=tick/60, N=140, sw=vw*1.3
   ctx.restore(); }
 function _atSkyAnim(vw,vh){ const k=ARENA_THEME, t=tick;
   if(k==='hell'){ _hellSkyAnim(vw,vh); return; }
-  if(k==='xmas'){ _xmAurora(vw,vh); ctx.save(); ctx.fillStyle='rgba(255,255,255,0.85)';   // ❄️ tuyết rơi lắc lư (băm theo chỉ số, chạy theo tick)
+  if(_isXmas()){ _xmAurora(vw,vh); ctx.save(); ctx.fillStyle='rgba(255,255,255,0.85)';   // ❄️ tuyết rơi lắc lư (băm theo chỉ số, chạy theo tick)
     for(let i=0;i<120;i++){ const sp=0.25+0.5*_skH(i+7000), x=((vw*_skH(i+7100)+Math.sin(t*0.02+i)*14)%vw+vw)%vw, y=((_skH(i+7200)*vh+t*sp)%(vh+10))-5, r=0.8+1.6*_skH(i+7300); ctx.globalAlpha=0.5+0.5*_skH(i+7400); ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
     ctx.restore(); }
   else if(k==='beach'){   // 🌊 BIỂN SỐNG ĐỘNG (anh 26/11): sóng lừng trôi vào · ngọn sóng trắng gợn trôi ngang, nhấp nhô, nổi lên rồi tan · lấp lánh dưới mặt trời
@@ -19047,7 +19053,7 @@ function _atFloorExtra(g){ const u=W/480;   // (anh 26/11: sân TRƠN, ít chi t
   if(ARENA_THEME==='hell') _hellFloorStatic(g);
 }
 // trang trí động quanh sân (mỗi khung) — toạ độ WORLD
-function _atFloorAnim(){ if(ARENA_THEME==='hell'){ _hellFloorAnim(); return; } if(ARENA_THEME!=='xmas') return; const u=W/480, y=H+14*u;   // 🎄 dây đèn Noel nhấp nháy dọc gờ trước của sân
+function _atFloorAnim(){ if(ARENA_THEME==='hell'){ _hellFloorAnim(); return; } if(!_isXmas()) return; const u=W/480, y=H+14*u;   // 🎄 dây đèn Noel nhấp nháy dọc gờ trước của sân
   ctx.save(); const C=['#ff4d4d','#3ddc84','#ffd54f','#4fc3f7'];
   ctx.strokeStyle='rgba(20,40,30,0.8)'; ctx.lineWidth=1*u; ctx.beginPath(); for(let i=0;i<=24;i++){ const x=-13*u+(W+26*u)*i/24; ctx.lineTo(x,y+Math.sin(i*Math.PI)*0+(i%2?3*u:0)); } ctx.stroke();
   for(let i=0;i<24;i++){ const x=-13*u+(W+26*u)*(i+0.5)/24, on=((Math.floor(tick/20)+i)%3)!==0, c=C[i%4]; ctx.globalAlpha=on?1:0.35; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y+2*u,2.4*u,0,Math.PI*2); ctx.fill();
@@ -19667,6 +19673,7 @@ function _gcCamBox(f){ if(!f || f.dead || f.type!=='gigachad' || f.size<(f._gcBa
   // cố định theo size, lấy theo dáng ĐẤM (rộng nhất) → đổi qua lại ảnh đứng/đấm máy quay không bị giật · 30 = chừa thanh máu trên đầu
   return {x0:f.x-f.size*1.35, x1:f.x+f.size*1.35, y0:f.y-f.size-30, y1:f.y+f.size*1.1}; }
 function _gcCamFitZ(x0,y0,x1,y1){ const p=24; return Math.min((_viewW||W)/((x1-x0)+p*2), (_viewH||H)/((y1-y0)+p*2)); }
+const CAM_PAN_K=0.08;   // Spenn bám 0.05 nhưng 2 con của họ gần như không đứng im → cam trượt trung vị 0.23 sân/s; meme mình hay đứng tung chiêu nên phải bám chặt hơn mới ra cùng tốc
 function _camUpdate(){
   if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=1; _camInit=true; }
   if(bxDeath){ const ms=performance.now()-bxDeath.t0, a=bxDeath.f, b=bxDeath.u;   // 💀🥊 DEATH PUNCH: đẩy sát 2 con (cùng góc sân) → tới CHỚP kéo ra toàn sân thấy cả sân vỡ
@@ -19772,12 +19779,12 @@ function _camUpdate(){
   // phình/thu liên tục, sinh cảm giác "thập thò". Nay kẹp zoom trong dải hẹp 1.0–1.28 cho giống.
   // Khung nhìn đã rộng hơn sàn 12% nên zoom phải quanh 1.0: zoom >1 làm khung hẹp hơn sàn → mất viền trái/phải,
   // chỉ còn 2 vạch đen trên/dưới. Video gốc cũng gần như không đổi zoom (đo được sàn cao 382px suốt).
-  z=Math.max(0.98, Math.min(1.06, z));
+  z=(duoCtx||ffa3Ctx||fanCtx||bossCtx) ? Math.max(0.98, Math.min(1.06, z)) : 1;   // 🎥 (anh 03/12) 1vs1: KHÔNG zoom theo khoảng cách, chỉ trượt như kênh Spenn (đo: cỡ sân đứng yên 736px suốt 8 video)
   if(_gcBig) z=Math.min(z, _gcCamFitZ(_x0,_y0,_x1,_y1));   // 🗿 Gigachad càng to máy càng lùi (sân nhỏ lại trong khung) — cả người luôn lọt khung
   // ⚠️ KHÔNG ghì tâm trong lòng sàn nữa. Ghì lại thì sàn luôn lấp đúng khung hình → viền sàn ĐỨNG IM tuyệt đối,
   // nhìn như camera không hề chạy (đúng lỗi đã gặp). Thả tự do thì khung sàn trượt/tràn mép y như game tham chiếu;
   // phần lộ ra ngoài sàn đã có nền + viền vẽ sẵn trong canvas lo (xem chỗ gọi _camUpdate trong loop()).
-  const k=0.05;                                            // bám trễ hơn chút cho mượt, giống nhịp pan thong thả của video gốc
+  const k=(duoCtx||ffa3Ctx||fanCtx||bossCtx) ? 0.05 : CAM_PAN_K;   // 🎥 1vs1 bám nhanh hơn (anh 03/12: "cam mình bị chậm")
   _camZ+=(z-_camZ)*k; _camX+=(midX-_camX)*k; _camY+=(midY-_camY)*k;
 }
 
@@ -21751,6 +21758,21 @@ function spawnPoisonParticles(x,y,count=8){
   }
 }
 
+// 💥 (anh 03/12) PHẢN ỨNG TRÚNG ĐÒN — đo từng khung 8 Short kênh Spenn:
+//    • đòn GẦN: quay hướng ra xa kẻ đánh, tốc chạy vọt lên THEO DAME (50 → ×1.8 · 100 → ×2.65 · từ 133 trở lên ×3.2) rồi tụt dần 5% mỗi khung về tốc thường (~0.6s)
+//    • đòn XA (đạn, tia): khựng nhẹ còn 35% tốc rồi lấy lại đà cũng 5% mỗi khung; tối thiểu 0.7s mới khựng lại lần nữa
+//    Chỉ nhân vào bước chạy THƯỜNG (cuối moveLogic) → chiêu lướt / bay / bám tường riêng của từng meme không bị đụng. Không dùng Math.random.
+const HR_K=0.0165, HR_MAX=3.2, HR_DECAY=0.95, HR_MIN=25, HR_SLOW=0.35, HR_SLOW_CD=42;
+function _hitReact(f,dmg,atk){
+  if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || f.type==='trainingdummy') return;
+  if((f.type==='gigachad' && f.size>=(f._gcBaseSize||f.size)*GIGACHAD_BIG_MUL) || (f.type==='berserkcat' && f.hp<f.maxHp*BK_UNSTOP_HP)) return;   // miễn đẩy lùi như mọi đòn khác
+  const dx=f.x-atk.x, dy=f.y-atk.y, d=Math.hypot(dx,dy), near=atk.takeDamage && d-f.size-(atk.size||20)<=MELEE_REACH+20;   // đạn bay truyền attacker giả {team,x,y} → đòn xa
+  if(!near){ if(tick-(f._hrSlowT??-999)<HR_SLOW_CD || _hitMul(f)>1) return; f._hrSlowT=tick; f._hrM=HR_SLOW; f._hrT=tick; return; }
+  let m=Math.min(HR_MAX,1+HR_K*dmg); if(f.type==='chonkydog' && !f._cdgPhase) m=1+(m-1)*0.05;
+  if(m<=_hitMul(f)) return;   // đang văng mạnh hơn: giữ nguyên
+  const a=d>1?Math.atan2(dy,dx):(f._lastAngle||0), sp=Math.max(Math.hypot(f.vx,f.vy),(f.topSpeed||5)*_soloMoveMul()*0.5);
+  f.vx=Math.cos(a)*sp; f.vy=Math.sin(a)*sp; f._lastAngle=a; f._hrM=m; f._hrT=tick; }
+function _hitMul(f){ if(!f._hrM) return 1; const m=1+(f._hrM-1)*Math.pow(HR_DECAY,Math.max(0,tick-f._hrT)); if(Math.abs(m-1)<0.03){ f._hrM=0; return 1; } return m; }
 class Fighter {
   constructor(slotIdx, team, x, y){
     const char = getSlotChar(slotIdx);
@@ -23409,7 +23431,8 @@ class Fighter {
       this.vx=Math.cos(angle)*effectiveTop*0.5; this.vy=Math.sin(angle)*effectiveTop*0.5;
     }
     if(spd>effectiveTop){ this.vx=this.vx/spd*effectiveTop; this.vy=this.vy/spd*effectiveTop; }
-    this.x+=this.vx; this.y+=this.vy;
+    const _hm=_hitMul(this);   // 💥 văng / khựng vì trúng đòn
+    this.x+=this.vx*_hm; this.y+=this.vy*_hm;
   }
   _friction(){ this.vx*=0.992; this.vy*=0.992; }
 
@@ -26598,6 +26621,7 @@ class Fighter {
       this.flash=12; this.actionState='hurt'; this.actionTimer=16;
       // 💥 (anh 01/12 tối "tăng effect để thể hiện rõ khi meme nhận sát thương" → "rung méo nhẹ + nhấp nháy là ổn" → "nhấp nháy nhanh ĐỎ, trắng khó nhìn") NHẤP NHÁY ĐỎ thân + nảy jelly nhẹ (ở phần vẽ).
       //    Bỏ qua dame liên tục (cháy / độc / DOT) và dame lẻ < 8 (khỏi nháy liên tục). Không dùng Math.random (giữ seed).
+      if(!isDot) _hitReact(this,dmg,attacker);   // 💥 văng theo dame / khựng nhẹ (kiểu Spenn)
       if(!isDot && dmg>=8) this._hitFl=Math.max(this._hitFl||0,8);   // nhấp nháy đỏ nhanh (bật 2 khung · tắt 2 khung × 2–3 lần)
       // micro hit-stop cho đòn nặng (không phá skill spam: có cooldown)
       if(dmg>=150 && hitStopCD<=0){ hitStopFrames=2; hitStopCD=18; }
@@ -29775,7 +29799,7 @@ function stopAllBattleMusic(keepFr){
 
 // nút "▶ START" góc màn hình dùng CHUNG cho mọi chế độ — chỉ cần định tuyến đúng hàm theo đúng chế độ đang active
 // (3-Way Battle giờ cũng dùng lại đúng nút này thay vì lao thẳng vào trận, xem ffa3Start()/ffa3ActuallyStart())
-function _battleStartCornerClick(){
+function _battleStartCornerClick(){ _decPlayed=true;
   if(ffa3Ctx) ffa3ActuallyStart();
   else if(duoCtx && duoCtx.raid) raidActuallyStart();   // 👁️ Friend Raid
   else if(duoCtx) duoActuallyStart();
@@ -29922,6 +29946,7 @@ function showVsWaitScreen(){
   let _solo=false;
   try { _solo=_camModeSolo(); } catch(_e) { _solo=false; }
   if(_solo){
+    _decTurn();
     _setArenaSize(ARENA_NORMAL.w, ARENA_NORMAL.h, ARENA_NORMAL.ss, true); // true = ép khung dọc dù chưa có fighter
     _camReset();
     { const _aw=document.querySelector('.arena-wrap'); if(_aw) _aw.classList.add('cam-mode');

@@ -1,0 +1,19 @@
+# Đo kênh Spenn (@Spenntf2) — 8 Short, 60 khung/giây, 03/12/2026
+
+Đơn vị: sân = bề ngang mặt sân của họ (704px trong khung 720px).
+
+| | Spenn | Mình trước | Mình giờ |
+|---|---|---|---|
+| Tốc chạy thường | 0.42 sân/s | 0.425 | 0.425 (giữ; hệ số riêng từng meme giữ nguyên) |
+| Thời gian đứng im | 3% | 2–40% tuỳ meme (tung chiêu) | giữ, là bản sắc chiêu |
+| Nhân vật cao | 23.4% sân | 22.5% | ~23.4% (`SHORTS_SIZE_K` 0.79) |
+| Zoom | không zoom | 0.98–1.06 | 1vs1 không zoom |
+| Cam trượt (trung vị) | 0.23 sân/s | ~0.18 | ~0.21 (`CAM_PAN_K` 0.08) |
+| Sân trong khung | 98% bề ngang, viền bị cắt | 94% | giữ 94% để thấy đủ viền |
+
+## Trúng đòn
+- Đòn gần: đúng khung trúng, tốc nhảy vọt theo dame (50 → ~×1.9, 100 → ~×2.7, 125 → ~×3.1), hướng ra xa, rồi về tốc thường 5% mỗi khung. Thân nháy trắng 10 khung.
+- Đạn nhỏ từ xa (~60 dame): chỉ nháy trắng, KHÔNG chậm lại. Điện / bị choáng: khựng về 0 rồi lấy lại đà 5% mỗi khung.
+- Con ra đòn gần: tự khựng lại lúc vung tay (mình chưa làm).
+- Mình làm ở `_hitReact` / `_hitMul` (js/game.js). Khác Spenn: đòn xa của mình CÓ khựng nhẹ (còn 35% tốc, cách nhau ≥0.7s) theo ý anh.
+- Chỉ nhân vào bước chạy thường cuối `moveLogic` → chiêu lướt / bay / bám tường riêng không bị ảnh hưởng.
