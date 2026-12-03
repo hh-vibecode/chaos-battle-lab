@@ -690,7 +690,7 @@
     g.save(); g.globalCompositeOperation='lighter'; for(let i=0;i<34;i++){ const ph=((t*0.06*(0.5+H(i,75)))+H(i,76))%1, x=960*H(i,77)+Math.sin(t+i)*14, y=560-ph*620; g.globalAlpha=Math.sin(ph*Math.PI)*0.8; g.fillStyle='#ff3a2a'; g.fillRect(x,y,2,2); } g.restore();   // tàn đỏ bay lên
     g.fillStyle='#070304'; g.fillRect(-300,520,1600,1100); g.strokeStyle='rgba(200,25,25,0.6)'; g.lineWidth=2; g.strokeRect(-300,520,1600,1100);   // mặt tường toà nhà dưới bờ tường
     for(let j=0;j<12;j++) for(let i=0;i<14;i++) if(H(i+50,j)<0.3){ g.fillStyle='rgba(180,20,20,0.45)'; g.fillRect(-120+i*90,580+j*70,40,30); } }
-  // 🔴 LOGO MEOWKATSUKI theo mẫu anh gửi (logo Akatsuki): chữ cong theo vòng cung trên · vòng 10 nhẫn chữ Hán · mây đỏ giữa có chữ 猫 · EST. 2 bên ·
+  // 🔴 LOGO MEOWKATSUKI theo mẫu anh gửi (logo Akatsuki): chữ cong theo vòng cung trên · vòng 10 nhẫn chữ Hán · mây đỏ giữa có chữ 猫 · EST. 2 bên · lint-ok: cjk
   //    ORGANIZATION + MEME HUNTERS bên dưới — toàn đỏ trên đen, hiện kiểu đóng dấu
   const RINGS=['零','青','白','朱','空','南','北','三','玉','亥'];   // lint-ok: cjk (logo theo mẫu anh gửi 5/11)
   function emblem(g,t,cx,cy,R,a0){ const v=t-T.akaT; if(v<0) return; const RED='#c41a22';
@@ -706,7 +706,7 @@
       g.save(); g.translate(x,y); g.rotate(an+Math.PI/2); g.fillStyle=RED; g.beginPath(); g.ellipse(0,0,r,r*1.15,0,0,TAU); g.fill();
       g.fillStyle='#120204'; g.beginPath(); g.ellipse(0,0,r*0.68,r*0.78,0,0,TAU); g.fill();
       g.fillStyle=RED; g.font=`900 ${Math.round(r*0.95)}px serif`; g.fillText(RINGS[i],0,1); g.restore(); }
-    // mây đỏ giữa + 猫
+    // mây đỏ giữa + 猫 lint-ok: cjk
     const ck=E.eout(seg(v,0.25,0.6)); if(ck>0){ g.save(); g.translate(cx,cy); g.scale(R/160*ck,R/160*ck);
       const L=[[-48,8,26],[-22,-14,32],[12,-18,30],[42,-2,26],[-4,16,30],[26,16,26]]; g.fillStyle=RED; for(const [lx,ly,r] of L){ g.beginPath(); g.arc(lx,ly,r,0,TAU); g.fill(); }
       g.fillStyle='#120204'; g.font='900 40px serif'; g.fillText('猫',0,2); g.restore(); }   // lint-ok: cjk (logo theo mẫu anh gửi 5/11)
@@ -778,23 +778,23 @@
     [T.splat,'cine_impact',0.25,0.8,'que kem rơi bẹp xuống vỉa hè'],
     [T.cry+0.4,'cry_banana_cat',0.95,1.3,'Banana Cat ngước lên khóc thét'],
     [T.roar-0.14,'fr_titan_roar',0.8,2.34,'Friend gầm trên trời (góc giun)'],
-    [T.glass+0.1,'l2p_shatter',0.75,null,'sóng âm tiếng gầm quét tới, ô kính đầu tiên nổ'],
-    [T.glass+0.35,'ep3_glass',0.7,1.15,'cả dãy tủ kính vỡ theo vòng sóng'],
-    [T.glass+0.65,'se_glass',0.55,0.85,'mảnh kính rơi rào rào xuống vỉa hè'],
+    [T.glass+0.1,'se_glass',0.75,0.6,'sóng âm tiếng gầm quét tới, ô kính đầu tiên nổ'],
+    [T.glass+0.5,'ep3_glass',0.7,1.15,'+ cả dãy tủ kính vỡ theo vòng sóng'],
+    [T.glass+0.65,'l2p_shatter',0.55,0.85,'mảnh kính rơi rào rào xuống vỉa hè'],
     [T.d1+0.42,'l2p_whoosh',0.6,1.58,'đuôi bóng tối quét ngang dãy nhà'],
     [T.d1+0.65,'l2p_explode',0.55,1.35,'đuôi va vào nhà, nổ lửa'],
-    [T.d1+0.86,'cine_deep_impact',0.5,1.14,'khối nhà sập theo đường quét'],
+    [T.d1+0.86,'se_rock_break',0.5,1.14,'khối nhà sập theo đường quét'],
     [T.d2a+0.22,'cine_deep_impact',0.45,1.58,'đuôi đập xuống sau lưng dân đang chạy'],
     [T.d3+0.32,'ep3_whoosh',0.55,null,'đuôi lao thẳng vào mặt kính toà nhà'],
     [T.d3+0.5,'ep3_glass',0.7,1.2,'kính vỡ bay về phía máy'],
     [T.d3+1.42,'l2p_whoosh',0.6,null,'đuôi rút ra khỏi toà nhà'],
     [T.d4+0.22,'ep3_whoosh',0.5,null,'đuôi vung lên quật dọc xuống phố'],
-    [T.d4+0.42,'cine_deep_impact',0.8,1.58,'đuôi đập mặt phố, xe văng lên'],
-    [T.d5,'l2p_whoosh',0.45,1.0,'góc chim: nhiều đuôi lao xuống thành phố'],
+    [T.d4+0.42,'se_wall_break',0.8,1.58,'đuôi đập mặt phố, xe văng lên'],
+    [T.d5,'se_machdash',0.9,1.0,'góc chim: nhiều đuôi lao xuống thành phố'],
     [T.d5+0.4,'l2p_explode',0.45,0.6,'nổ lửa khắp các khối nhà'],
     [T.d5b,'l2p_explode',0.55,1.0,'góc giun: cột lửa khói bốc lên trời'],
     [T.d6+0.45,'l2p_whoosh',0.5,1.55,'đuôi lao vào tháp đứng trước trăng máu'],
-    [T.d6+0.62,'l2p_crack',0.7,null,'tháp gãy ngang, đổ nghiêng']];
+    [T.d6+0.62,'se_rock_break',0.7,1.4,'tháp gãy ngang, đổ nghiêng']];
   for(let i=0;i<5;i++) sfx.push([T.booms+i*0.6,'vine_boom',0.85,0.6,'khung cận mặt thành viên '+(i+1)+'/5 trượt vào']);   // 5 tiếng vine boom = 5 khung trượt vào
   sfx.push([T.akaT,'cine_deep_impact',0.8,1.0,'logo MEOWKATSUKI đập xuống sau lưng cả nhóm']);   // MEOWKATSUKI đập xuống
   // 🔇 (anh 23/11) BỎ HẾT nhạc nền — anh tự lồng nhạc khi dựng; phim chỉ giữ tiếng hiệu ứng + đòn đánh (bỏ: nền chiến tranh, cine_epic, Girei, dp_akatsuki). Còn lại: nhạc xe kem CHỈ ở cảnh đầu (anh giữ) + TIẾNG MÔI TRƯỜNG gắn với hình:

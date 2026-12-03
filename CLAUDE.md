@@ -4,7 +4,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 Đọc file đó KHI làm đúng phần đó (không cần đọc hết mỗi phiên).
 🧼 (anh 02/12) MỌI THỨ LEAN + SOUND ĐÃ (so Short @CatMemeArena): giữ tiếng CỦA MÌNH nhưng cắt gọn (đuôi, trầm), bộ trộn bớt trầm, ngoại cảnh tối, bỏ đá dưới sân, trúng đòn chỉ lóe sáng nhẹ + jelly 5% → `docs/notes/lean-sound-02-12.md`.
 ⚡ (anh 02/12) NHỊP DỒN DẬP = gu người xem kênh: giây nào cũng có va chạm / dame / máu tụt / tiếng meme (trống ≤2s); cutscene cắt bỏ lấy đà (mỗi cảnh 1–1,5s), THANH MÁU KHÔNG BIẾN MẤT (chỉ trận / cutscene game — PHIM không thêm thanh máu, anh 02/12), tiếng meme đúng điểm chạm, nhạc phim CÓ NHỊP, tiếng phim chấm bằng CLAP. Short thì luật này THẮNG luật nhịp anime TV cũ (lặng 0,3–0,7s, giữ hậu quả 2,5–4s, nhạc epic dài) → `docs/notes/nhip-don-dap-kenh.md`.
-🎧 (03/12) CHỜ ANH NGHE: tiếng Final 1 đã chấm + lọc còn 146 chỗ → anh mở `out/clap-fin1-nghe.html` (PC), chọn, bấm Xuất → Claude thay. Còn lại: chấm nhạc có nhịp → `docs/notes/viec-do-02-12-clap-fin1.md`. Làm xong thì sửa dòng này.
+🎧 (03/12, anh: "sound tự làm đi") Tiếng Final 1 Claude ĐÃ TỰ CHỌN + THAY, anh không phải nghe chọn nữa. Nhạc có nhịp: danh sách gợi ý, anh tự lồng CapCut → `docs/notes/viec-do-02-12-clap-fin1.md`.
 📉 (26/11) Kênh sụt view: phân tích vidIQ + chuẩn "ở lại xem ≥72%" khi chọn trận đăng → `docs/notes/phan-tich-kenh-sut-view.md`.
 ✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).

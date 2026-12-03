@@ -265,7 +265,7 @@
     imgs:IMG, cast:['bat','br','pop','huh'],
     sfxOk:{ popcat:'đòn thường của Pop Cat: MỖI phát vòng khói 1 tiếng pop, đúng như game — minigun = cả loạt pop', huh_sample:'Huh bắn HUH + kêu huh? (tiếng của chính nó)', br_boom:'bom dơi: mỗi lần nổ 1 tiếng' },
     sfx:[[0.1,'l2p_rumble',0.4,2.3,'cầu treo trong đêm, gió trên cầu'],
-      [T.col,'cine_impact',0.8,2.1,'2 cột sáng bạc + hồng giáng xuống mặt cầu'],
+      [T.col,'se_beam',0.8,2.1,'2 cột sáng bạc + hồng giáng xuống mặt cầu'],
       
       
       [T.scan,'ep3_blip',0.6,null,'chế độ thám tử: khoá 2 mục tiêu, vạch đường nấp qua 3 xe + trụ đèn'],
@@ -278,9 +278,9 @@
       [T.fl4,'l2p_explode',0.7,1.95,'xe tải bị rỉa nổ tung sau lưng Bat'],
       [T.pil+0.3,'se_rock_break',0.55,1.3,'bê tông mép trụ đèn bị rỉa toé ra'],
       
-      [T.huhC,'l2p_riser',0.55,1.4,'Huh gồng hết sức, quầng hồng tụ lại'],
-      [T.huhF,'huh_sample',1,null,'Huh bắn chữ HUH KHỔNG LỒ bám theo Bat'],[T.huhF+0.1,'kn_boom_low',0.5,0.9,'+ lớp trầm: tiếng nổ dội khi chữ HUH khổng lồ phóng đi'],
-      [KNOCK,'se_collapse_b',0.6,0.58,'chữ HUH cày qua xe C, hất văng'],
+      [T.huhC,'se_charge',0.55,1.4,'Huh gồng hết sức, quầng hồng tụ lại'],
+      [T.huhF,'huh_sample',1,null,'Huh bắn chữ HUH KHỔNG LỒ bám theo Bat'],[T.huhF+0.1,'cine_impact_jr1',0.5,0.9,'+ lớp trầm: tiếng nổ dội khi chữ HUH khổng lồ phóng đi'],
+      [KNOCK,'se_step_in',0.8,0.58,'chữ HUH cày qua xe C, hất văng'],
       [T.throw,'se_swing_kick',0.6,0.6,'Bat vung tay ném nắm phi tiêu toả quạt'],
       [T.boom,'br_boom',1,null,'phi tiêu đâm trúng chữ HUH: NỔ LỚN giữa cầu'],[T.boom+0.1,'kn_boom_low',0.6,null,'+ lớp trầm: sóng nổ quét cầu, dây cáp rung'],
       [T.boom+0.5,'ep3_klunk',0.45,null,'+ 4 phi tiêu chệch cắm xuống mặt đường quanh tâm nổ (lớp đuôi của vụ nổ)'],

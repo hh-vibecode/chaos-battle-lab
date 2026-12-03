@@ -109,8 +109,8 @@
       [T.space+0.1,'l2p_sub',0.6,1.9,'vũ trụ: hành tinh bị dấu vô hạn phong ấn, cột sáng lung linh'],
       [T.spin,'bc_spin',0.9,2.0,'Bread Cat xoay giữa trời, rít to dần'],[T.spin+0.6,'bc_zap',0.8,null,'trời chớp sáng tối, điện chập'],
       ...PILS.map(([t0],i)=>[t0+0.25,i===5?'cine_deep_impact':'cine_impact',i===5?1:0.55,0.6,i===5?'cột sáng tím cao nhất giáng đập xuống':(i?'+ ':'')+'cột sáng giáng xuống thành phố']),
-      [T.crouch+0.1,'l2p_riser',0.6,1.1,'cả nhóm 5 con lấy đà, mỗi con tụ khí màu riêng, mái nứt'],[T.launch,'ep3_quake',0.9,0.7,'cả 5 con bật đi cùng lúc: mái vỡ thành hố, đá văng, vòng bụi'],[T.launch+0.02,'se_machdash',0.8,0.68,'+ vệt tím vút chéo lên trời'],[T.fly+0.1,'l2p_whoosh',0.7,null,'Depressed bay vút qua thành phố về cột sáng tím'],
-      [T.boom,'ep3_explode',1,0.6,'BÙM: lao đâm vào cột sáng, nổ loé trắng, sang trận đầu tiên']],
+      [T.crouch+0.1,'se_charge',0.9,1.1,'cả nhóm 5 con lấy đà, mỗi con tụ khí màu riêng, mái nứt'],[T.launch,'ep3_quake',0.9,0.7,'cả 5 con bật đi cùng lúc: mái vỡ thành hố, đá văng, vòng bụi'],[T.launch+0.02,'se_machdash',0.8,0.68,'+ vệt tím vút chéo lên trời'],[T.fly+0.1,'l2p_whoosh',0.7,null,'Depressed bay vút qua thành phố về cột sáng tím'],
+      [T.boom,'cine_impact_jr1',1,0.6,'BÙM: lao đâm vào cột sáng, nổ loé trắng, sang trận đầu tiên']],
     mus:[],   // 🔇 (anh 23/11) BỎ HẾT nhạc nền — anh tự lồng nhạc khi dựng; phim chỉ giữ tiếng hiệu ứng + đòn đánh
     shots:[{t0:0,t1:T.DUR,a:{}}],
     impact:t=>(t>=T.boom&&t<T.boom+0.07)?'red':(t>=T.boom+0.07&&t<T.boom+0.14)?'inv':(t>=14.8&&t<14.87)?'inv':0,

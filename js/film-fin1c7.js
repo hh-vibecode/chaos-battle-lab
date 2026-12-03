@@ -651,22 +651,22 @@
       [T.split+1.4,'catvader_breathe',0.8,2.0,'nửa trên Gojo rơi xuống: lộ Catvader đứng ngay sau lưng, thở máy'],
       [T.doge,'se_machdash',0.7,0.6,'Buff Doge bật Haki lao vút tới'],
       [T.field,'ep3_force',0.7,0.5,'Catvader dựng trường lực Force đỏ trước mặt'],[T.hit,'cine_haki_hit',0.9,0.45,'nắm đấm Haki của Doge nện vào trường lực'],
-      [T.blast,'l2p_shatter',0.8,0.5,'trường lực VỠ tung thành mảnh'],[T.blast+0.02,'cine_deep_impact',0.8,0.48,'+ cú đấm xuyên qua, Catvader bị đấm văng (lớp của cú vỡ)'],
+      [T.blast,'se_glass',0.8,0.5,'trường lực VỠ tung thành mảnh'],[T.blast+0.02,'cine_deep_impact',0.8,0.48,'+ cú đấm xuyên qua, Catvader bị đấm văng (lớp của cú vỡ)'],
       [T.land,'se_rock_break',0.6,0.6,'Catvader rơi cày đất, trượt tới cạnh Pain'],
       [T.painUp+0.3,'dp_rinnegan',0.8,1.2,'Pain: Rinnegan loé sáng lại'],
       
       [T.banana,'cry_banana_cat',0.9,1.3,'Banana Cat khóc thét'],
-      [T.aka+0.16,'se_step_in',0.5,0.3,'Mlem đáp xuống'],[T.aka+0.66,'cine_drop',0.5,0.4,'+ Chud rơi đáp xuống (lớp của nhóm Akatsuki đáp)'],[T.aka+1.16,'se_step_in',0.45,0.3,'+ Ninja đáp xuống (lớp của nhóm Akatsuki đáp)'],[T.aka+1.66,'se_rock_break',0.4,0.4,'+ Bat đáp xuống đống gạch vụn (lớp của nhóm Akatsuki đáp)'],
+      [T.aka+0.16,'se_step_in',0.5,0.3,'Mlem đáp xuống'],[T.aka+0.66,'cine_impact_jr1',0.4,0.4,'+ Chud rơi đáp xuống (lớp của nhóm Akatsuki đáp)'],[T.aka+1.16,'se_step_in',0.45,0.3,'+ Ninja đáp xuống (lớp của nhóm Akatsuki đáp)'],[T.aka+1.66,'se_rock_break',0.4,0.4,'+ Bat đáp xuống đống gạch vụn (lớp của nhóm Akatsuki đáp)'],
       [T.shar,'nj_sharingan',0.7,null,'Sharingan xoay'],
-      [T.slam,'kn_boom_low',0.9,0.4,'Ninja ĐẬP tay xuống đất, đất nổ rền'],[T.slam+0.02,'se_super_hit',0.6,0.38,'+ lớp đập chát (Ninja đập tay)'],
-      [T.seal,'burn_loop',0.6,1.8,'ấn triệu hồi chạy như vệt lửa cháy khắp nửa bãi'],
+      [T.slam,'kn_boom_low',0.9,0.4,'Ninja ĐẬP tay xuống đất, đất nổ rền'],[T.slam+0.02,'hit_mid',0.6,0.38,'+ lớp đập chát (Ninja đập tay)'],
+      [T.seal,'ep3_explode',0.45,1.8,'ấn triệu hồi chạy như vệt lửa cháy khắp nửa bãi'],
       [T.smoke+0.15,'se_bomb',0.6,0.6,'cột khói nổ bùng lần lượt'],[T.smoke+0.8,'demon_roar1',0.8,1.4,'binh đoàn ác quỷ trồi lên gầm vang'],[T.smoke+1.0,'gary_titan_roar',0.7,1.4,'+ Evil Gary gầm (lớp của triệu hồi)'],
       [T.shard,'ep3_shine',0.6,1.0,'Pain giơ mảnh linh hồn Friend, loé tím'],
       [T.sky,'l2p_rumble',0.8,1.8,'trần mây đỏ rực từ bên trong, rền theo nhịp tim'],
       [T.dive,'fin_meteor',1,1.6,'Friend lao đầu xé toạc tầng mây']   /* (23/11 anh: tiếng của Friend không hợp → tiếng xé gió mạnh) */,[T.dive+0.3,'se_whoosh_fast',0.6,1.2,'+ xé gió (lớp của Friend lao)'],
       [T.brake,'fin_brake_boom',1,1.6,'Friend PHANH gấp giữa trời: sóng ép trầm bạt xuống (không nổ)'],[T.brake+0.15,'l2p_rumble',0.7,1.5,'+ gió ép trầm rền (lớp của cú phanh)'],
       
-      [T.rage+0.4,'l2p_riser',0.6,T.boom-T.rage-0.4,'Chill Guy nộ: hào quang đen–đỏ dâng lên, đất nứt, đá bị nhấc bổng'],[T.rage+0.05,'se_aura',0.5,T.boom-T.rage-0.05,'+ hào quang bốc cháy ngùn ngụt (lớp của nộ)'],
+      [T.rage+0.4,'l2p_riser',0.6,T.boom-T.rage-0.4,'Chill Guy nộ: hào quang đen–đỏ dâng lên, đất nứt, đá bị nhấc bổng'],[T.rage+0.05,'se_gogogo',0.4,T.boom-T.rage-0.05,'+ hào quang bốc cháy ngùn ngụt (lớp của nộ)'],
       [T.boom,'l2p_explode',1,2.0,'BÙM — nổ trắng xoá']],
     // 🎵 nối nhạc trận Gojo (mus_honored) → TẮT CỤT lúc lặng trước cú đâm · Imperial March (Catvader lộ diện, 1 lần) · Sadness and Sorrow (Banana khóc → đứng quanh bóng Gojo) · Despair (phe Evil → hết)
     // 🔇 (anh 23/11) BỎ HẾT nhạc nền — anh tự lồng nhạc khi dựng; phim chỉ giữ tiếng hiệu ứng + đòn đánh (bỏ Honored One, Imperial March, Sadness and Sorrow, Despair) — còn tim đập:

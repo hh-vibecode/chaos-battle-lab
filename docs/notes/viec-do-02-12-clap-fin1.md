@@ -23,7 +23,16 @@
 - Kiểm kê: intro không có tiếng nào; film-fin1 chỉ sót 5 tiếng vine boom (nhãn ghép bằng code, cố ý) → không cần chấm bổ sung.
 - CÒN: mục 3 (chấm nhạc; hỏi anh gắn nhạc vào phim hay chỉ đưa danh sách) + mục 4 (thay tiếng sau khi anh chọn).
 
-## Mai làm tiếp (theo thứ tự)
+## 03/12 chiều — ĐÃ XONG (anh: "sound tự làm đi")
+- Claude tự chọn + thay tiếng ở 8 phần Final 1 (không chờ anh nghe). Cách chọn: CLAP chấm lại ĐÚNG đoạn phim phát + đo lúc tiếng vào + loại tiếng; chỉ thay khi hơn rõ hoặc tiếng cũ gần như câm / vào trễ.
+  GIỮ: tiếng riêng từng meme, lớp edit `ed_hit*` canh đỉnh, chỗ chênh ít. KHÔNG dùng `l2p_shimmer` / `l2p_chime` (anh bỏ tiếng chuông từ Ver 715).
+- Bẫy đã gặp: `se_collapse` to ở giây 1, `se_collapse_b` to ở giây 5, `cine_impact` nhỏ tới 0.9s, `l2p_riser` lên đỉnh ở giây 2 → cắt ngắn là gần như câm. `l2p_chains` vào ở 1.3s (đã sửa SND_LEAD).
+- Cột `sfx` của shotlist điền lại theo lịch tiếng thật (trước đó lệch sẵn).
+- Nhạc (máy chấm, CHƯA ai nghe): phim vẫn không gắn nhạc mới (anh chốt 23/11), anh lồng trong CapCut. Gợi ý bài + giây bắt đầu (file ở `D:/tools/fin-mus`):
+  c4 Gojo vs Pain → mus_jjk_toji 0:35 (rõ nhịp + hợp đánh nhau nhất) · f1 Doge → mus_overtaken 1:10 · f3 Ninja vs Berserk → mus_kokuten 1:00 · c7 → mus_kusari 0:25 · f2 Bat → mus_batman 0:00 (nhịp yếu) · c6 Chill Guy → mus_senya 0:30.
+  Tránh mus_girei, mus_honored, mus_portals (nhịp không rõ). Bảng đủ: chạy lại `nhac-nhip.py` → `out/nhac-nhip.md`.
+
+## (LỊCH SỬ) Kế hoạch cũ ngày 02/12
 1. Mở `out/clap-fin1.md` (không có = chạy lại lệnh dưới). Lọc cờ 🔴 → bảng gửi anh: cảnh · giây · việc trên hình · tiếng hiện tại (điểm) · 3 ứng viên. Anh nghe chốt rồi mới thay.
 2. Sửa kiểm kê cho film-fin1.js + film-kenhintro.js, chấm bổ sung c1–c3 + intro.
 3. Chấm nhạc: `nhac-nhip.py D:/tools/fin-mus assets/audio/<các bài SND_MUSIC> D:/meme-anime-lab-videos/mus_portals.m4a --out out/nhac-nhip.md` → đề xuất 1 bài có nhịp / trận (phim hiện `mus:[]`, anh tự lồng nhạc trong CapCut từ 23/11 — hỏi anh muốn em gắn nhạc vào phim hay chỉ đưa danh sách + đoạn cắt).
