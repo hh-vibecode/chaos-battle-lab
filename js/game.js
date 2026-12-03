@@ -18793,8 +18793,8 @@ const PACE_K = 1.1;
 //    Chỉ chế độ quay Shorts (1vs1, 2vs2, LAST ONE STANDING); Commenter / Boss Raid giữ cỡ cũ.
 // 📏 (anh 03/12: "giảm hết đi cho bằng Spenn") 0.9 → 0.76: meme cao trung vị ~22% sàn như kênh Spenn (trước 26%).
 const SHORTS_SIZE_K = 0.79;   // (03/12 tối, đo lại 8 video Spenn từng khung: nhân vật cao trung vị 23.4% sàn; mình 22.5% → +4%)
-// 🔍 phóng riêng phần HÌNH meme ở chế độ quay Shorts (vùng va chạm giữ nguyên → seed không đổi). Anh 03/12 thử 1.05 rồi bảo giữ như cũ → 1
-const SHORTS_VIS_K = 1;
+// 🔍 phóng riêng phần HÌNH meme ở chế độ quay Shorts (vùng va chạm giữ nguyên → seed không đổi). (anh 03/12: "cho bằng Spenn hết đi") meme cao ~165px trên khung 720×1280 như Spenn
+const SHORTS_VIS_K = 1.045;
 function _visK(){ return (fanCtx||bossCtx) ? 1 : SHORTS_VIS_K; }
 function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
@@ -18859,7 +18859,7 @@ const CD_OF={ ricardo:['ricardoDanceCooldown'], huhcat:['cooldown'], popcat:['co
   friend:['_frCD','_frNightCD'], berserkcat:['cooldown'], scootercat:['_scCD'], cornelius:['_cnCD'], chonkydog:['_cdgCD'], clappingcat:['_clapCD'], doorbellchud:['_dcBellCD'], alottadameguy:['_ldSprayCD'], summonercat:['_smn.cd'], evilgary:['_egAbsCD','_egCD'], meowl:['_mwl.cd','_mwl.songCd'], sans:['_sx.gb'],
   perry:f=>f._pr && f._pr.form==='ag' ? ['_pr.cbCd','_pr.hkCd'] : ['_pr.chatCd'], gigachadcat:f=>_gkGiga(f) ? ['_gk.cdG','_gk.cdS'] : [], poordog:['_pd.evCd'], ninjacat:['_njKunaiCD'], saiyanmarmot:['_mm.cd'], droolingcat:['_dlFinCD'], duolingo:['_duo.shot','_duo.frz'], breadcat:['_bc.cd'],
   lebronsunshine:['_lbSpCD'], friendeldritch:['_feRoarCD'], angrycat:['_ac.cd'], arabiccat:['_arCD'] };
-const GAUGE_H=5, _hpBarY=f=>Math.max(6,f.y-f.size-19-(CD_OF[f.type]?8:0)), _gaugeY=f=>_footY(f)-2;   // _gaugeY: thanh nộ / stack dưới chân
+const GAUGE_H=5, _hpBarY=f=>Math.max(6,f.y-f.size-21-(CD_OF[f.type]?8:0)), _gaugeY=f=>_footY(f)-2;   // _gaugeY: thanh nộ / stack dưới chân
 function _cdPaint(f,x,y,w){ let L=CD_OF[f.type]; if(!L) return; if(typeof L==='function') L=L(f);
   const M=f._cdMem||(f._cdMem={}), S=[];
   for(const k of L){ const d=k.indexOf('.'), o=d<0?f:f[k.slice(0,d)], v=o?o[d<0?k:k.slice(d+1)]:undefined; if(typeof v!=='number') continue;
@@ -19691,9 +19691,10 @@ function _gcCamBox(f){ if(!f || f.dead || f.type!=='gigachad' || f.size<(f._gcBa
   // cố định theo size, lấy theo dáng ĐẤM (rộng nhất) → đổi qua lại ảnh đứng/đấm máy quay không bị giật · 30 = chừa thanh máu trên đầu
   return {x0:f.x-f.size*1.35, x1:f.x+f.size*1.35, y0:f.y-f.size-30, y1:f.y+f.size*1.1}; }
 function _gcCamFitZ(x0,y0,x1,y1){ const p=24; return Math.min((_viewW||W)/((x1-x0)+p*2), (_viewH||H)/((y1-y0)+p*2)); }
+const SOLO_CAM_Z=1.039;   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn (zoom 1 = 94%) — chỉ phóng lúc vẽ, trận không đổi
 const CAM_PAN_K=0.08;   // Spenn bám 0.05 nhưng 2 con của họ gần như không đứng im → cam trượt trung vị 0.23 sân/s; meme mình hay đứng tung chiêu nên phải bám chặt hơn mới ra cùng tốc
 function _camUpdate(){
-  if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=1; _camInit=true; }
+  if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?1:SOLO_CAM_Z; _camInit=true; }
   if(bxDeath){ const ms=performance.now()-bxDeath.t0, a=bxDeath.f, b=bxDeath.u;   // 💀🥊 DEATH PUNCH: đẩy sát 2 con (cùng góc sân) → tới CHỚP kéo ra toàn sân thấy cả sân vỡ
     if(ms<BXD.boom){ const p=Math.max(a.size,b.size||40)*2.2, x0=Math.min(a.x,b.x)-p, x1=Math.max(a.x,b.x)+p, y0=Math.min(a.y,b.y)-p*1.2, y1=Math.max(a.y,b.y)+p;
       const z=Math.max(1,Math.min(BXD_CAM_Z,(_viewW||W)/(x1-x0),(_viewH||H)/(y1-y0))); _camZ+=(z-_camZ)*0.3; _camX+=((x0+x1)/2-_camX)*0.3; _camY+=((y0+y1)/2-_camY)*0.3; return; }
@@ -19797,7 +19798,7 @@ function _camUpdate(){
   // phình/thu liên tục, sinh cảm giác "thập thò". Nay kẹp zoom trong dải hẹp 1.0–1.28 cho giống.
   // Khung nhìn đã rộng hơn sàn 12% nên zoom phải quanh 1.0: zoom >1 làm khung hẹp hơn sàn → mất viền trái/phải,
   // chỉ còn 2 vạch đen trên/dưới. Video gốc cũng gần như không đổi zoom (đo được sàn cao 382px suốt).
-  z=(duoCtx||ffa3Ctx||fanCtx||bossCtx) ? Math.max(0.98, Math.min(1.06, z)) : 1;   // 🎥 (anh 03/12) 1vs1: KHÔNG zoom theo khoảng cách, chỉ trượt như kênh Spenn (đo: cỡ sân đứng yên 736px suốt 8 video)
+  z=(duoCtx||ffa3Ctx||fanCtx||bossCtx) ? Math.max(0.98, Math.min(1.06, z)) : SOLO_CAM_Z;   // 🎥 (anh 03/12) 1vs1: KHÔNG zoom theo khoảng cách, chỉ trượt như kênh Spenn (đo: cỡ sân đứng yên 736px suốt 8 video)
   if(_gcBig) z=Math.min(z, _gcCamFitZ(_x0,_y0,_x1,_y1));   // 🗿 Gigachad càng to máy càng lùi (sân nhỏ lại trong khung) — cả người luôn lọt khung
   // ⚠️ KHÔNG ghì tâm trong lòng sàn nữa. Ghì lại thì sàn luôn lấp đúng khung hình → viền sàn ĐỨNG IM tuyệt đối,
   // nhìn như camera không hề chạy (đúng lỗi đã gặp). Thả tự do thì khung sàn trượt/tràn mép y như game tham chiếu;
@@ -27582,7 +27583,8 @@ class Fighter {
                    : (this.type==='violinbee' && VB_FR.includes(img)) ? VB_VIS_MUL   // 🐝 khung chừa chỗ cho cánh
                    : (this.type==='pianocat' && img===attackAvatarImgs[i]) ? 1.1  // 🎹 khung 3 (Đánh đàn) nhìn bé hơn khung 1/2 → bù thêm 10%
                    : 1.0;
-      const _rcSz = this.type==='ricardo' ? (img===avatarImgs[i] ? 1.1 : 1.05) : 1;   // 🕺 Ricardo: avatar thường to thêm 10%, mọi ảnh khác (nhảy/đánh) thêm 5% — chỉ phần HÌNH
+      const _rcSz = this.type==='ricardo' ? (img===avatarImgs[i] ? 1.1 : 1.05) : this.type==='gigachadcat' ? 1.1 : 1;   // 😼 (anh 03/12) Gigacat to thêm 10%, chỉ phần HÌNH
+        // 🕺 Ricardo: avatar thường to thêm 10%, mọi ảnh khác (nhảy/đánh) thêm 5% — chỉ phần HÌNH
       const _d = s*2*_avMul*_rcSz*_visK();
       const crop=img._crop;
       let dw,dh,_sx,_sy,_sw,_sh;
