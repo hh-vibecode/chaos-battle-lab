@@ -289,7 +289,7 @@
   ④ lỗ thủng Cat God nuốt CẢ Battle Cat = cảnh "tự hại" rất dễ viral nếu đúng lúc sắp thắng → lọc seed chọn cảnh này.
 
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, 26/11/2026) — khối `GK_*` / `_gk*` trong js/game.js — việc dở: docs/notes/viec-do-26-11.md
-- ⏱️ (anh 03/12) bê quật (suplex) cả đòn 2.25s → ~1.45s: nhấc 0.3 · giữ 0.15 · quật 0.25 · cắm đầu 0.5 (choáng 1s → 0.5s) · bật dậy 0.25. Đo thật 1.47s.
+- ⏱️ (anh 03/12) bê quật (suplex): bê lên → đập xuống 0.9s → 0.7s (nhấc 0.3 · giữ 0.15 · quật 0.25). Choáng vẫn 1s.
 - 🔊 (anh 02/12) nhạc Gigachad `gk_theme` = bản cũ Ver 761 (0–5.2s myinstants, phát 1 lần sau khi hoá). Video Gigacat vs Ricardo dính bản quyền nhạc → anh bảo dùng bản cũ; ⚠️ bản cũ CÙNG bản thu với bản 15.1s (khớp 99.7%) nên có thể vẫn dính Content ID.
 - 🔊 (anh 01/12 tối) meow THẮNG = tiếng meow ĐẦU TRẬN `gk_meow`, kêu ở `_koTimer===95` (sau khi chuông ding ding 1.4s dứt) — 'Deep meow' cũ kêu chồng chuông → anh nghe "trầm, kéo dài". Video Gigacat vs Ricardo seed 4 đã THAY TIẾNG (`render-match --redub`), không quay lại.
 - ✅ (anh 01/12) TIẾNG: chỉ còn meow sóng âm lúc bị đánh ĐẦU TRẬN (trước khi hoá) + 1 meow lúc THẮNG — sau khi hoá KHÔNG còn tiếng meow nào (`_gkMeowBig` chỉ rung màn, vẫn rút 1 số ngẫu nhiên để seed giữ trận). Ném đá xong phải đợi 1.5s mới được bê (`GK_GRAB_AFTER_SLAB`; bê xong đợi 2s mới ném đá như cũ).
