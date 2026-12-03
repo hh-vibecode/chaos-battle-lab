@@ -13,7 +13,7 @@ function loadHistory() { try { return JSON.parse(fs.readFileSync(HFILE, 'utf8'))
 function record({ title, win, seed, t, src }) {
   const h = loadHistory(), e = { title: String(title).replace(/\.mp4$/, ''), k: norm(title), win: win || [], seed: seed ?? null, t: t == null ? null : +(+t).toFixed(1), src: src || 'render', at: new Date().toISOString() };
   h.renders.push(e); fs.writeFileSync(HFILE, JSON.stringify(h, null, 1) + '\n'); return e; }
-// 🏷️ (anh 25/11) tên video giờ chỉ "A vs B", bỏ " - Meme Battle" → so khớp bỏ qua đuôi đó (tên cũ / mới, file / tiêu đề kênh vẫn khớp nhau)
+// 🏷️ (anh 03/12) tên video lại có đuôi " - Meme Battle" (25/11–02/12 không có) → so khớp bỏ qua đuôi đó (tên cũ / mới, file / tiêu đề kênh vẫn khớp nhau)
 const base = k => String(k).replace(/ meme battle$/, ''), same = (a, b) => base(a) === base(b);
 const latest = k => { const L = loadHistory().renders.filter(e => same(e.k, k)); return L.length ? L[L.length - 1] : null; };
 // ✅ Short đã đăng (mã video id) → đưa lần quay mới nhất vào leaderboard. Đã khoá (pub) thì giữ nguyên.

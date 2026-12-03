@@ -141,7 +141,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - 🎯 (anh 26/11 tối, xem lịch đăng: 8/10 trận quay 26/11 bị bỏ vì LỖI hoặc RẤT CHÁN, chỉ giữ Cat.exe vs A Lotta + Giant Friend vs Evil Gary) Mỗi trận quay PHẢI CÓ ĐIỂM NHẤN — 1 khoảnh khắc riêng người xem nhớ được:
   cutscene / tương tác ĐẶC BIỆT giữa 2 skill (vd Giant Friend khổng lồ, Cat.exe lag giật, Commeowder hồi tưởng, Cat God 2%, hoá Mặt Trời ngược dòng) — "thắng sát còn 1 máu" KHÔNG đủ.
   Kế hoạch trận ghi cột "ĐIỂM NHẤN" (giây nào, chuyện gì); lọc seed CÓ điểm nhấn đó; quay xong XEM khung quanh điểm nhấn + soát LỖI (vật kẹt, VFX sai, meme lơ lửng…) rồi mới đưa anh.
-- Trận giả lập phải TỰ NHIÊN, không can thiệp diễn biến (chỉ lọc seed). Ưu tiên thắng sát, 1vs1 ≤30s, trận đông ≤35s (`--want 3 --pdur 20-30`). Tên video: CHỈ "A vs B" (2vs2 "A & B vs C & D"), KHÔNG thêm " - Meme Battle" (anh 25/11).
+- Trận giả lập phải TỰ NHIÊN, không can thiệp diễn biến (chỉ lọc seed). Ưu tiên thắng sát, 1vs1 ≤30s, trận đông ≤35s (`--want 3 --pdur 20-30`). Tên video: "A vs B - Meme Battle" (2vs2 "A & B vs C & D - Meme Battle") — anh 03/12 đem đuôi " - Meme Battle" trở lại.
 - Skill `xuat-video` / `xem-video` / `video-sang-sprite` chỉ chạy trên Mac.
 - 🪟 (01/12) WINDOWS chạy được `render-match --sim` (dò seed CÓ giả lập tiếng — bắt buộc cho meme nhạc như Guitar, sim.js sai): playwright-core + module đệm ở `D:\tools\pw` (dùng Edge của máy). Lệnh (bash):
   `NODE_PATH='D:\tools\pw\node_modules' PATH="/d/tools/ffmpeg:$PATH" ELECTRON_RUN_AS_NODE=1 "/d/Microsoft VS Code/Code.exe" tools/render-match.js out/_t.mp4 --a X --b Y --sim 10 --seed 1 --par 2 --arena xmas --cpu`. Quay thật: xem mục "WINDOWS QUAY TRẬN" ở phần Máy / công cụ.
@@ -181,7 +181,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - 🪟 (01/12) WINDOWS QUAY TRẬN bằng `render-match` như Mac (đã quay Gigacat vs Ricardo, Bruce vs Guitar): bash, đặt
   `NODE_PATH='D:\tools\pw\node_modules' PATH="/d/tools/rea-video/.venv/Scripts:/d/tools/ffmpeg:$PATH" ELECTRON_RUN_AS_NODE=1 PYTHONUTF8=1` rồi
   `"/d/Microsoft VS Code/Code.exe" tools/render-match.js "out/A vs B.mp4" --a a --b b --seed N --arena xmas --w 1620 --ofps 50 --cpu --inject tools/x/tl-inject.js` (~2–3 phút)
-  → `python3 tools/x/short-open.py "out/A vs B.mp4" --lead 0.2 --fill 0.95 --hold 0.25 --out "out/A vs B - mo dau.mp4"` → chép bản mở đầu vào `Desktop\Meme Battles\Lô DD-MM\A vs B.mp4`.
+  → `python3 tools/x/short-open.py "out/A vs B.mp4" --lead 0.2 --fill 0.95 --hold 0.25 --out "out/A vs B - mo dau.mp4"` → chép bản mở đầu vào `Desktop\Meme Battles\Lô DD-MM\A vs B - Meme Battle.mp4`.
 - 🍎 (01/12) Mac: yt-dlp MỚI ở `~/tools/ytdlp-venv/bin/yt-dlp` (Python 3.12 qua uv) — YouTube phải chạy kèm `--js-runtimes node` (không có deno; brew build deno từ nguồn hàng giờ → đừng cài). CLAP: `~/tools/clap-venv`.
 - Trình duyệt ngầm: cổng 9455 (9333 hay bị phiên khác chiếm). `tools/x/serve.js` cổng 8765 (hỗ trợ tua video).
 - ⚠️ (anh 17/11, máy báo tốn bộ nhớ) Tiến trình chạy ngầm (serve.js, Edge headless, cdp…): CẦN mới bật, dùng xong TẮT NGAY (`cdp.js --stop`, `serve.js --stop --port …`). Đang dùng liên tục lâu thì để; không dùng nữa thì tắt. Chỉ tắt tiến trình của mình (đừng giết server / trình duyệt của phiên khác, vd cổng 8798).
