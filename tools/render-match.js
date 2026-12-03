@@ -22,6 +22,7 @@ const FFA = opt('--ffa', null) ? String(opt('--ffa')).split(',') : null;   // �
 const A = opt('--a', FFA ? FFA[0] : undefined), B = opt('--b', FFA ? FFA[1] : undefined), DUO = !FFA && String(A).includes(','), TA = String(A).split(','), TB = String(B).split(','), DOMAIN = opt('--domain', null) == null ? null : +opt('--domain'),   // 👥 --a k1,k2 --b k3,k4 = trận 2vs2 (dùng chung nhạc ảo / --inject / trộn tiếng chuẩn của 1vs1) · --domain S: Stalin mở domain ở giây S (lấy từ render-duo)
       FPS = +opt('--fps', 60), OFPS = +opt('--ofps', 50), VW = +opt('--w', 1440), VH = Math.round(VW * 16 / 9);
 const WANT = +opt('--want', 5), MIN = +opt('--min', 0);   // --min: chạy thử ÍT NHẤT bấy nhiêu trận rồi mới chọn   // --win/--close: gom đủ bấy nhiêu trận đúng ý rồi chọn trận sát nhất
+const LEAN = opt('--lean', null) ? String(opt('--lean')).split(',') : null;
 const SONG = opt('--song', null) ? Object.fromEntries(String(opt('--song')).split(',').map(kv => kv.split('='))) : null;
 const INJECT = opt('--inject', null) ? fs.readFileSync(opt('--inject'), 'utf8') : null;   // --inject f.js: JS nạp vào trang ngay sau START (kịch bản riêng cho 1 video, KHÔNG đổi game)
 const FAR = +opt('--far', 0);
@@ -45,11 +46,13 @@ async function openMatch(br, PORT, seed, cw) {
   pg.on('pageerror', e => console.log('⚠️', e.message.slice(0, 160)));
   if (SONG) await pg.addInitScript(m => { window.__songOnly = m; }, SONG);   // 🎸 --song electricguitarcat=guitar_yousayrun: meme nhạc CHỈ chơi đúng 1 bài trong video này (anh chọn bài, không đổi game)
   if (MC_SAID != null) await pg.addInitScript(s => { try { localStorage.setItem('cbs_mc_said', s); } catch (e) {} }, MC_SAID);
-  const _url = `http://127.0.0.1:${PORT}/${process.argv.includes("--arena") ? "?arena=" + process.argv[process.argv.indexOf("--arena") + 1] : ""}`;   // 🏟️ --arena space|beach|xmas|grass|volcano (anh 26/11: luân phiên sân giữa các Short)
+  const _url = `http://127.0.0.1:${PORT}/${process.argv.includes("--arena") ? "?arena=" + process.argv[process.argv.indexOf("--arena") + 1] : "?"}${LEAN ? "&lean=1" : ""}`;   // 🏟️ --arena space|beach|xmas|grass|volcano (anh 26/11: luân phiên sân giữa các Short)
   // ⏳ (26/11 tối) máy nặng (chạy thử song song nhiều trận) → trang tải >30s là cả lô dừng giữa chừng: chờ tới 3 phút, quá hạn thì tải lại 1 lần
   try { await pg.goto(_url, { timeout: 180000 }); } catch (e) { console.log('⚠️ tải trang chậm, tải lại:', e.message.slice(0, 80)); await pg.goto(_url, { timeout: 180000 }); }
   await pg.waitForFunction(() => !document.getElementById('bootScreen'), null, { timeout: 300000 });
+  if (LEAN) await pg.evaluate(() => { window.__leanMiss = new Set(); });
   await pg.evaluate(core.PAGE_PICK, { A, B, cw, DUO, TA, TB, FFA });   // chọn meme → màn chờ trận (lõi chung)
+  if (LEAN) await pg.evaluate(async g => { await Promise.all(g.map(k => ASSETS.loadChar(k))); }, [A, B, 'misc', ...LEAN.filter(x => x !== '1')]);
   await pg.waitForTimeout(1500);
   await pg.waitForLoadState('networkidle').catch(() => {});   // ảnh/tiếng tải lười của 2 meme phải về HẾT trước khi bấm START (tải muộn giữa trận làm trận chạy lệch so với lúc thử)
   await pg.waitForTimeout(500);
@@ -61,13 +64,14 @@ async function openMatch(br, PORT, seed, cw) {
   if (INJECT) await pg.evaluate(INJECT);   // 🎬 kịch bản đạo diễn riêng cho video (--inject) — chạy y hệt lúc dò lẫn lúc quay → cùng seed ra cùng trận
   return pg;
 }
+// 🪶 --lean 1 | --lean nhom1,nhom2 (chỉ 1vs1, 03/12): trang NHẸ như sim.js, chỉ nạp ảnh / tiếng của 2 meme trong trận (+ nhóm kê thêm) → bớt ~1–2 GB RAM cho trận nặng (DEATH PUNCH). Trận đòi nhóm chưa nạp thì in cảnh báo.
 const TAIL = +opt('--tail', 10);   // quay thêm tối đa bao nhiêu giây sau khi hạ địch (cảnh thắng của Friend/Evil Gary... chạy mãi không tự dừng)
 // ⚡ TĂNG TỐC (thêm 28/10/2026):
 //   --par N : chạy thử N trận CÙNG LÚC (mỗi trận 1 tab riêng, seed + đồng hồ ảo riêng → kết quả y hệt chạy lần lượt). Mặc định 1 = như cũ.
 //   --hw    : (chỉ macOS) nén video bằng chip phần cứng VideoToolbox thay libx264 — nhanh hơn nhiều, file to hơn chút.
 //   --preset: preset libx264 khi không dùng --hw (mặc định medium; 'fast'/'veryfast' nhanh hơn, chất lượng giảm nhẹ).
 const PAR = Math.max(1, +opt('--par', 1)), HW = args.includes('--hw') && process.platform === 'darwin', PRESET = opt('--preset', 'medium');
-const VENC = HW ? ['-c:v', 'h264_videotoolbox', '-b:v', '25M', '-maxrate', '35M', '-bufsize', '50M', '-allow_sw', '1'] : ['-c:v', 'libx264', '-preset', PRESET, '-crf', '17'];
+const VENC = HW ? ['-c:v', 'h264_videotoolbox', '-b:v', '25M', '-maxrate', '35M', '-bufsize', '50M', '-allow_sw', '1'] : ['-threads', opt('--thr', '0'), '-c:v', 'libx264', '-preset', PRESET, '-crf', '17'];   // --thr 4: nén ít luồng → nhẹ RAM ~1–2 GB (trận nặng như DEATH PUNCH hay bị ram-guard dừng, 03/12), chất lượng y hệt
 const STEP = core.STEP;   // chạy n khung theo đồng hồ ảo — lõi chung tools/x/match-core.js
 const RESULT = core.RESULT;   // kết quả trận — lõi chung tools/x/match-core.js
 const fmt = r => `${r.win ? (FFA ? r.win : (r.win === 'a' ? A : B)) + ' thắng' : 'hoà/chưa xong'} lúc ${r.t.toFixed(2)}s · ${r.hp.map(h => h[0] + ' ' + h[1] + '/' + h[2]).join(' · ')}${FAR ? ' · nuốt đạn xa ' + (r.far || 0) : ''}${r.dir ? ' · ' + r.dir : ''}${r.dom != null ? ' · domain ' + r.dom.toFixed(2) + 's' : ''}${(DUO || FFA) && r.wk != null ? ' · đội thắng còn ' + Math.round(r.wk * 100) + '% máu' : ''}${DUR ? ' · video ~' + vdur(r).toFixed(1) + 's' : ''}`;
@@ -137,6 +141,7 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   const res = await pg.evaluate(RESULT), info = await pg.evaluate(() => ({ aud: __aud, lufs: SND_LUFS, music: [...SND_MUSIC], mc: fighters.some(f => f.type === 'morsecat') ? localStorage.getItem('cbs_mc_said') : null }));
   { const tl = await pg.evaluate(() => window.__tl || null); if (tl) { fs.writeFileSync(OUT + '.tl.json', JSON.stringify(tl)); console.log(`📈 dòng thời gian trận → ${path.basename(OUT)}.tl.json (${tl.length} khung)`); } }   // --inject tools/x/tl-inject.js (cho short-open.py)
   if (info.mc) { fs.writeFileSync(MC_SAID_F, JSON.stringify(JSON.parse(info.mc), null, 1)); console.log('📡 Morse Cat: đã nhớ câu đã gõ → tools/x/morse-said.json'); }
+  if (LEAN) { const miss = await pg.evaluate(() => { const on = new Set(ASSETS.status().active); return [...(window.__leanMiss || [])].filter(g => !on.has(g)); }).catch(() => []); if (miss.length) console.log('⚠️ --lean thiếu nhóm ảnh:', miss.join(','), '→ thêm vào --lean rồi quay lại'); }
   await br.close(); srv.close();
   const _fin = { ...res, t: res.t - (DUR ? DUR_OFF : 0) };   // kết quả cuối đã là độ dài video thật → bỏ phần cộng ước lượng khi in/so
   console.log(`  kết quả: ${fmt(_fin)}`); if ((WIN || CLOSE != null || DUR) && !ok(_fin)) console.log('⚠️ trận quay ra KHÁC lúc chạy thử!');

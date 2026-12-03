@@ -56,7 +56,7 @@ function cdpClient(wsUrl) {
   const ME = args[0]; if (!ME || ME.startsWith('--')) { console.log('usage: sim.js <meme> --vs a,b|all [--n 10] [--seed 1] [--arena k] [--song t=k] [--inject f.js] [--par 2] [--dps|--immortal]'); process.exit(2); }
   const IMM = has('--immortal'), DPS = has('--dps') || IMM, N = +opt('--n', 3), SEED = +opt('--seed', 1), MAX = +opt('--max', DPS ? 25 : 90), PAR = Math.max(1, +opt('--par', 1));
   const ARENA = opt('--arena', ''), SONG = opt('--song', '') ? Object.fromEntries(opt('--song').split(',').map(kv => kv.split('='))) : null;
-  const INJECT = opt('--inject', '') ? fs.readFileSync(opt('--inject'), 'utf8') : null, FORCE = opt('--force', ''), EXTRA = opt('--extra', ''), DRAW = has('--draw') || has('--slow'), CW = 360, FPS = 60;
+  const INJECT = opt('--inject', '') ? fs.readFileSync(opt('--inject'), 'utf8') : null, FORCE = opt('--force', ''), EXTRA = opt('--extra', ''), DRAW = has('--draw') || has('--slow'), CW = +opt('--cw', 360), FPS = 60;   // --cw 1620: dò ở ĐÚNG cỡ quay 3K (03/12: trận Boxing Cat ra khác theo độ nét)
   let vsArg = opt('--vs', DPS ? 'cheems' : ''); if (!vsArg) { console.log('thiếu --vs'); process.exit(2); }
   if (process.platform === 'win32' && fs.existsSync('D:/tools/ffmpeg') && !String(process.env.PATH).includes('tools/ffmpeg') && !String(process.env.PATH).includes('tools\\ffmpeg')) process.env.PATH = 'D:\\tools\\ffmpeg;' + process.env.PATH;   // ffprobe đo độ dài tiếng
   const DURS = core.audioDurations(ROOT), MC = core.mcSaid();

@@ -1,3 +1,6 @@
+> ⚠️ (03/12) Từ Ver 853 (văng theo dame) seed 283 KHÔNG còn ra DEATH PUNCH. Bản mới = **seed 110**, sân `blue`, quay bằng `render-match … --seed 110 --arena blue --thr 2 --lean 1` (đấm sớm 175 → DEATH PUNCH giây 22.4).
+> Trận này `sim.js` ra KHÁC máy quay (vd seed 56) → phải dò bằng chính trình duyệt của máy quay, có vẽ (cw 360, ~30s / seed). Cảnh DEATH PUNCH ăn thêm ~3 GB bộ nhớ card hình: luôn thêm `--thr 2 --lean 1` kẻo ram-guard dừng.
+
 # Trận Boxing Cat vs Evil Larry — seed 283 (anh chọn 30/11)
 
 ## Trận

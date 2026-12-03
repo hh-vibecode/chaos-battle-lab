@@ -21778,8 +21778,9 @@ function spawnPoisonParticles(x,y,count=8){
 //    • đòn XA (đạn, tia): khựng nhẹ còn 35% tốc rồi lấy lại đà cũng 5% mỗi khung; tối thiểu 0.7s mới khựng lại lần nữa
 //    Chỉ nhân vào bước chạy THƯỜNG (cuối moveLogic) → chiêu lướt / bay / bám tường riêng của từng meme không bị đụng. Không dùng Math.random.
 const HR_K=0.0165, HR_MAX=3.2, HR_DECAY=0.95, HR_MIN=25, HR_SLOW=0.35, HR_SLOW_CD=42;
+const HR_IMMUNE=new Set(['trainingdummy','evillarry','loooongcat','angrycat']);   // 🛡️ (anh 03/12: "con có cơ chế đặc biệt vẫn phải giữ") miễn đẩy lùi cả trận: Larry đi đường ngôi sao · Long Cat thân tường · Angry Cat bám tường (Gigachad khổng lồ / Berserk <30% / Chonky 5% ở dưới)
 function _hitReact(f,dmg,atk){
-  if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || f.type==='trainingdummy') return;
+  if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || HR_IMMUNE.has(f.type) || f._snHeld || f._tfSwallowed || (f._dawaeExecT||0)>0 || f._njGen || f._mmHeld || f._acHeld) return;   // đang bị chiêu khác cầm: để chiêu đó lo
   if((f.type==='gigachad' && f.size>=(f._gcBaseSize||f.size)*GIGACHAD_BIG_MUL) || (f.type==='berserkcat' && f.hp<f.maxHp*BK_UNSTOP_HP)) return;   // miễn đẩy lùi như mọi đòn khác
   const dx=f.x-atk.x, dy=f.y-atk.y, d=Math.hypot(dx,dy), near=atk.takeDamage && d-f.size-(atk.size||20)<=MELEE_REACH+20;   // đạn bay truyền attacker giả {team,x,y} → đòn xa
   if(!near){ if(tick-(f._hrSlowT??-999)<HR_SLOW_CD || _hitMul(f)>1) return; f._hrSlowT=tick; f._hrM=HR_SLOW; f._hrT=tick; return; }
@@ -23466,7 +23467,7 @@ class Fighter {
     ctx.font='bold 9px "Press Start 2P",monospace';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     const _sw=ctx.measureText(_sy.text).width;
-    const _sbx=this.x, _sby=this.y-s*1.05-48-_sRise;
+    const _sbx=this.x, _sby=this.y-s*1.05-64-_sRise;
     const _pw=_sw+16, _ph=20;
     ctx.fillStyle=_sy.red?'rgba(60,6,14,0.9)':'rgba(18,24,32,0.85)';
     ctx.strokeStyle=_sy.red?'#ff1744':'rgba(200,214,224,0.75)';
@@ -28569,7 +28570,7 @@ class Fighter {
       const pad=10, lineH=fs+5;
       const bw2 = Math.max(64, Math.max(...lines.map(l=>ctx.measureText(l).width))) + pad*2;
       const bh2 = lineH*lines.length + pad*2;
-      const bx3=this.x, by3=this.y-s-40-(lines.length-1)*4;
+      const bx3=this.x, by3=this.y-s-(this._blLW?40:72)-(lines.length-1)*(this._blLW?4:8);   // nằm TRÊN số máu; câu cuối của Beluga giữ chỗ cũ, thanh máu tạm xuống chân
       // bubble box
       ctx.fillStyle = isToxic ? '#fff0f0' : '#ffffff';
       ctx.strokeStyle = isToxic ? '#ff5252' : '#90caf9';
@@ -28593,7 +28594,7 @@ class Fighter {
       const now4=Date.now();
       const alpha3=Math.min(1,(240-this.germanSpeechTimer+10)/15);
       ctx.save(); ctx.globalAlpha=alpha3;
-      const sbW=72, sbH=28, sbX=this.x-sbW/2, sbY=this.y-s-56;
+      const sbW=72, sbH=28, sbX=this.x-sbW/2, sbY=this.y-s-92;
       ctx.fillStyle='#ffffff'; ctx.strokeStyle='#bdbdbd'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.roundRect(sbX,sbY,sbW,sbH,10); ctx.fill(); ctx.stroke();
       // tail
@@ -29050,7 +29051,7 @@ class Fighter {
     const _gcBigBar=this.type==='gigachad' && this.size>=(this._gcBaseSize||this.size)*GIGACHAD_BIG_MUL;   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : s;
     const _hpOld=!!duoCtx || _sxUt(), bw=barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
-    const _hy=_gcBigBar ? _hyTop-1 : _hpBarY(this), by=_hpOld ? _hyTop : _hy-HPB_NUM-1, bh=_hpOld ? 7 : HPB_H+HPB_NUM+1;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : _hpBarY(this), by=_hpOld ? _hyTop : _hy-HPB_NUM-1, bh=_hpOld ? 7 : HPB_H+HPB_NUM+1;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
