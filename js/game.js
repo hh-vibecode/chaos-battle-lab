@@ -3445,6 +3445,7 @@ const CAM_VIEW_RATIO=16/9;                      // khung dọc 9:16 như video
 // của Solo: lúc đó fighters=[] nên _camActive() trả false, nhưng vẫn phải là khung/sàn mới thì mới khỏi lộ sàn cũ).
 function _setArenaSize(w,h,ss,forceCam){
   _ARENA_SS = ss;
+  try{ _arenaSync(); }catch(_e){}   // 🟣 1vs1 luôn sàn tím (lúc nạp file chưa có biến thì bỏ qua)
   // ⚠️ hàm này còn được gọi ở ĐẦU FILE (lúc khởi tạo) — khi đó rtBattleCtx/fighters... khai báo bằng let ở dưới
   // vẫn đang trong vùng chết tạm thời, gọi _camActive() sẽ ném lỗi. Bọc try/catch, lỗi thì coi như chưa bật cam.
   let _camWants=!!forceCam;
@@ -19010,12 +19011,23 @@ const ARENA_THEMES={
     crys:['#ffd0c8','#e0201a','#5a0000'], crysGlow:'rgba(255,30,20,0.9)', crysHalo:'255,40,30', block:['#2e1213','#3c1817','#120607','#1c0a0a'], side:['#2a1010','#0a0303'], ledge:'#1a0708', ledgeHi:'rgba(255,90,70,0.5)',
     peb:['#3a1514','#0e0404','rgba(255,60,40,0.6)'] },
 };
-const ARENA_THEME_ORDER=['space','beach','xmas'];   // (anh 02/12) chỉ còn 3 sân — đã bỏ Grass Field + Volcano
-let ARENA_THEME=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(q && ARENA_THEMES[q]) return q; const v=localStorage.getItem('cbl_arena'); if(v && ARENA_THEMES[v]) return v; }catch(e){} return 'space'; })();
+// 🔵 (anh 03/12) sàn XANH nguyên bản (#4574c6, màu trước 30/10), viền + nền trời cùng tông xanh
+ARENA_THEMES.blue={ ...ARENA_THEMES.space, name:'Blue', flat:'#4574c6', ring:['#0c1b3a','#eaf2ff','#2f5aa6','rgba(190,218,255,0.9)','rgba(110,165,255,0.85)'],
+  sky:['#2a4f96','#21407c','#193262'], neb:[['70,130,235',0.20],['90,170,245',0.14],['60,110,220',0.14]], inner:'rgba(225,238,255,0.35)',
+  glow:['rgba(95,150,255,0.30)','rgba(80,130,230,0.12)','rgba(80,130,230,0)'], rimLight:['rgba(185,212,255,0.8)','rgba(185,212,255,0.6)'],
+  crys:['#f2f8ff','#93beff','#3a6fd6'], crysGlow:'rgba(140,185,255,0.9)', crysHalo:'150,190,255' };
+const SOLO_ARENAS=['blue','space'];   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
+let _soloArena=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(SOLO_ARENAS.includes(q)) return q; const v=localStorage.getItem('cbl_arena_solo'); if(SOLO_ARENAS.includes(v)) return v; }catch(e){} return 'blue'; })();
+const ARENA_THEME_ORDER=['space','blue','beach','xmas'];   // (anh 02/12) chỉ còn 3 sân — đã bỏ Grass Field + Volcano
+// 🟣 (anh 03/12) 1vs1 = SÀN XANH gốc (blue) mặc định, chỉ đổi được sang sàn tím (space); beach / xmas không dùng cho 1vs1 (kể cả ?arena= / --arena). 2vs2 + Last One Standing vẫn theo sân đã chọn · Commenter giữ sàn tuyết.
+let ARENA_THEME='blue';
+let _arenaPick=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(q && ARENA_THEMES[q]) return q; const v=localStorage.getItem('cbl_arena'); if(v && ARENA_THEMES[v]) return v; }catch(e){} return 'space'; })();
 function _AT(){ return ARENA_THEMES[ARENA_THEME]||ARENA_THEMES.space; }
-function setArenaTheme(k){ if(!ARENA_THEMES[k]) return; ARENA_THEME=k; _feHellPrev=null; try{ localStorage.setItem('cbl_arena',k); }catch(e){} _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null;
+function _arenaSync(){ if(ARENA_THEME==='hell') return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx), k=solo ? _soloArena : _arenaPick;
+  if(k!==ARENA_THEME){ ARENA_THEME=k; _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null; } }
+function setArenaTheme(k){ if(!ARENA_THEMES[k]) return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx) && SOLO_ARENAS.includes(k); if(solo) _soloArena=k; else _arenaPick=k; _feHellPrev=null; if(ARENA_THEME==='hell') ARENA_THEME='blue'; _arenaSync(); try{ localStorage.setItem(solo?'cbl_arena_solo':'cbl_arena',k); }catch(e){} _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null;
   const b=document.getElementById('btnArena'); if(b) b.title='Sân: '+_AT().name; }
-function cycleArenaTheme(){ const i=ARENA_THEME_ORDER.indexOf(ARENA_THEME); setArenaTheme(ARENA_THEME_ORDER[(i+1)%ARENA_THEME_ORDER.length]); }
+function cycleArenaTheme(){ const L=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?ARENA_THEME_ORDER:SOLO_ARENAS; setArenaTheme(L[(L.indexOf(ARENA_THEME)+1)%L.length]); }
 // nền tĩnh riêng từng sân (bake 1 lần vào _skyCache) — toạ độ MÀN HÌNH
 function _atSkyExtra(g,vw,vh){ const k=ARENA_THEME, H_=_skH;
   if(k==='beach'){   // ☀️ mặt trời + biển xanh ngọc nửa dưới + vệt sáng mặt trời trên sóng + dải cát xa

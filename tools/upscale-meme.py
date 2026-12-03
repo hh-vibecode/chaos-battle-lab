@@ -13,7 +13,8 @@ TOOL = os.path.expanduser('~/tools/realesrgan')
 OUT = os.path.join(ROOT, 'out', 'upscale')
 opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 GPU, TILE = opt('--gpu', ''), opt('--tile', '256')   # --gpu 0/1: chọn card đồ hoạ
-TO, TEX = 1024, 0.85        # cạnh dài đích · trả lại bao nhiêu VÂN của ảnh gốc (lông, vải, hạt) mà AI làm phẳng mất
+MODEL = opt('--model', 'realesrgan-x4plus')    # --model realesr-animevideov3-x4: nhanh, ổn định giữa các khung (ảnh động)
+TO, TEX = int(opt('--to', '1024')), 0.85        # cạnh dài đích · trả lại bao nhiêu VÂN của ảnh gốc (lông, vải, hạt) mà AI làm phẳng mất
 
 
 def bleed(im):
@@ -70,14 +71,14 @@ def upscale(src, dst, gpu=GPU):
     im = im.convert('RGBA')
     w, h = im.size
     k = min(4.0, TO / max(w, h))
-    if k < 1.8:             # ảnh gốc từ ~570px: đủ nét cả lúc máy zoom cận
+    if k < (1.2 if '--img' in sys.argv else 1.8):             # ảnh gốc từ ~570px: đủ nét cả lúc máy zoom cận
         return 'đã đủ nét'
     W, H = round(w * k), round(h * k)
     rgb = bleed(im)
     with tempfile.TemporaryDirectory() as t:
         rgb.save(t + '/i.png')
         r = subprocess.run(['taskpolicy', '-b', TOOL + '/realesrgan-ncnn-vulkan', '-i', t + '/i.png', '-o', t + '/o.png',
-                            '-n', 'realesrgan-x4plus', '-s', '4', '-t', TILE, '-m', TOOL + '/models'] + (['-g', gpu] if gpu else []), capture_output=True, text=True)
+                            '-n', MODEL.replace('-x4', '') if 'video' in MODEL else MODEL, '-s', '4', '-t', TILE, '-m', TOOL + '/models'] + (['-g', gpu] if gpu else []), capture_output=True, text=True)
         if '--log' in sys.argv:
             print([l for l in r.stderr.splitlines() if l.startswith('[')][:4], flush=True)
         if not os.path.exists(t + '/o.png'):
@@ -99,7 +100,14 @@ def main():
         else [a for a in sys.argv[1:] if not a.startswith('--') and not a.isdigit()]
     end = time.time() + (int(sys.argv[sys.argv.index('--sec') + 1]) if '--sec' in sys.argv else 10 ** 9)   # --sec N: làm N giây rồi nghỉ, chạy lại là làm tiếp
     jobs = queue.Queue()
-    for i, key in enumerate(keys, 1):
+    if '--img' in sys.argv:                             # 🎞️ ẢNH ĐỘNG: --img boxingcat/BX_V [--n 4] → mọi khung của bộ đó, ra out/upscale-img/
+        keys = sorted(f for x in opt('--img', '').split(',') for f in glob.glob(f'{ROOT}/assets/img/{x}*.webp'))[:int(opt('--n', '9999'))]
+        for i, src in enumerate(keys, 1):
+            dst = os.path.join(ROOT, 'out', 'upscale-img', opt('--tag', ''), os.path.relpath(src, ROOT + '/assets/img'))
+            if not os.path.exists(dst):
+                jobs.put((i, src.split('/')[-2], os.path.basename(src), src, dst))
+        every = True
+    for i, key in enumerate([] if '--img' in sys.argv else keys, 1):
         for src in sorted(glob.glob(f'{ROOT}/assets/avatars/{key}/*.*')):
             name = os.path.basename(src)
             dst = os.path.join(OUT, key, os.path.splitext(name)[0] + '.webp')

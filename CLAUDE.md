@@ -63,9 +63,9 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   Ưu tiên CUTSCENE / tương tác đặc biệt (kiểu Adolf Catler, Pain, Gojo). Làm xong meme → ghi ý tưởng nâng chất lượng (giữ chân + tạo thảo luận) vào docs/notes/memes.md để bàn với anh.
   Cần thứ NGƯỜI KHÁC KHÔNG SAO CHÉP ĐƯỢC (nhiều kênh dùng AI chép content) — cơ chế / cutscene / tương tác riêng, không làm kiểu dễ chép.
 - 🖼️ (anh 26/11) Làm xong nhân vật → chụp các KHUNG VFX chính (`shotclip` vùng sân) vào `out/review/<key>/` rồi CHÈN ẢNH thẳng vào tin nhắn (`![](out/review/<key>/x.png)`) để anh duyệt trong phiên — không cần xuất video.
+- 🔵 (anh 03/12) TRẬN 1VS1 MẶC ĐỊNH SÀN XANH (`blue`, màu gốc #4574c6) — không luân phiên sân, không dùng beach / xmas cho 1vs1. Chỉ khi anh bảo mới đổi sang tím: `--arena space`. Commenter giữ sàn tuyết; 2vs2 / Last One Standing vẫn chọn sân bằng `--arena`. Các dòng chọn sân bên dưới KHÔNG áp cho 1vs1.
 - 🏟️ (anh 02/12) CHỈ CÒN 3 SÂN: Space (gốc) · Beach · Christmas (đã BỎ Grass Field + Volcano) — `ARENA_THEMES` trong js/game.js. Mặt sân = 1 màu PASTEL PHẲNG (`flat`), không chi tiết trong sân, không đảo đá dưới sân; ngoại cảnh tối đi (`_skyLeanDim`).
   Đổi: nút 🏟️ ở màn đấu · URL `?arena=<key>` · render-match / render-duo `--arena <key>`. Sân mới → thêm 1 mục vào ARENA_THEMES + nhánh trong `_atSkyExtra/_atSkyAnim/_atFloorExtra`.
-  🎄 (anh 29/11) THÁNG 12: ưu tiên quay MỌI trận ở sân Christmas (`--arena xmas`), trừ khi anh chỉ sân khác.
   🎨 (anh 26/11) Chọn sân cho video: CHỈ chọn sân ĐỐI MÀU với cả 2 meme, KHÔNG chọn sân trùng / gần màu meme (vd Gigacat màu kem KHÔNG đấu ở Beach — sàn cát + nền gần y màu lông).
   Nhìn màu chủ đạo của meme so với sàn + nền sân: Space tím pastel · Beach be cát + biển xanh ngọc · Christmas xám xanh pastel + tuyết. Phân vân → chụp 1 khung thử 2 sân rồi chọn sân meme NỔI hơn.
 - 🤸 (anh 26/11) Meme TƯƠNG TÁC với môi trường / đối thủ thì THÂN phải có CHUYỂN ĐỘNG tương ứng (cúi xuống nhổ sàn, vươn người nhấc, ngả người lấy đà rồi lao tới khi ném, giật lùi khi trúng…) — không để ảnh đứng im mà đồ vật tự bay. Áp cho MỌI meme (cũ chưa có → ghi vào docs/notes/memes.md mục "Cần thêm động tác" rồi làm dần).
@@ -137,7 +137,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   ✂️ (anh 02/12, phân tích 5 video: đuôi "con thắng đứng im" 1,5–2s làm tụt giữ chân mạnh) KẾT = CẮT NGAY lúc đòn quyết định vừa nổ / máu vừa về 0 (+tối đa ~0,3–0,5s),
   KHÔNG zoom mặt con thắng, không chờ hết nhạc / câu thắng, KHÔNG chữ CTA. Trận Lore: chi tiết hé lộ (mắt mở, cổng…) đặt sát cú quyết định rồi cắt ngay lúc nó vừa chớp lên.
   Báo seed / quay xong ghi rõ giây hạ gục + giây cắt cuối. Chi tiết + việc cần xử lý lại: `docs/notes/toi-uu-cuoi-video.md`.
-  ✅ (anh duyệt 29/11) MỞ ĐẦU = khung CẬN 2 mặt lúc sắp chạm → kéo ra toàn sân trong 1.5s (`tools/x/short-open.py`, quay kèm `--inject tools/x/tl-inject.js`; skill xuat-video). Luân phiên SÂN (màu / map) giữa các Short để kênh không "cùng 1 khung hình".
+  ✅ (anh duyệt 29/11) MỞ ĐẦU = khung CẬN 2 mặt lúc sắp chạm → kéo ra toàn sân trong 1.5s (`tools/x/short-open.py`, quay kèm `--inject tools/x/tl-inject.js`; skill xuat-video).
 - 🎯 (anh 26/11 tối, xem lịch đăng: 8/10 trận quay 26/11 bị bỏ vì LỖI hoặc RẤT CHÁN, chỉ giữ Cat.exe vs A Lotta + Giant Friend vs Evil Gary) Mỗi trận quay PHẢI CÓ ĐIỂM NHẤN — 1 khoảnh khắc riêng người xem nhớ được:
   cutscene / tương tác ĐẶC BIỆT giữa 2 skill (vd Giant Friend khổng lồ, Cat.exe lag giật, Commeowder hồi tưởng, Cat God 2%, hoá Mặt Trời ngược dòng) — "thắng sát còn 1 máu" KHÔNG đủ.
   Kế hoạch trận ghi cột "ĐIỂM NHẤN" (giây nào, chuyện gì); lọc seed CÓ điểm nhấn đó; quay xong XEM khung quanh điểm nhấn + soát LỖI (vật kẹt, VFX sai, meme lơ lửng…) rồi mới đưa anh.
