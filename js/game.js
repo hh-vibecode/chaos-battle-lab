@@ -2664,6 +2664,7 @@ const AUDIO_SAMPLES = {};
     violin_1: 'assets/audio/violin_1.mp3',
     violin_2: 'assets/audio/violin_2.mp3',
     death_break: 'assets/audio/death_break.mp3',
+    wall_bump: 'assets/audio/wall_bump.mp3',   // 🧱 (anh 04/12) tiếng va tường kiểu @CatMemeArena
     violin_3: 'assets/audio/violin_3.mp3',
     violin_4: 'assets/audio/violin_4.mp3',
     larry_eye: 'assets/audio/larry_eye.mp3',
@@ -3061,6 +3062,7 @@ function _registerBgMusic(el, baseVol){
   el.volume = baseVol;
 }
 // KHUẾCH ĐẠI vượt ngưỡng 1.0 qua gain node (loa to lên)
+const WALL_SND_VOL=0.55, WALL_SND_GAP=12;   // 🧱 tiếng va tường: độ to · cách nhau tối thiểu 12 nhịp (0.2s) mỗi meme
 const DEATH_BREAK_VOL=2.0;   // 🧱 (anh 04/12: "tăng tiếng lego vỡ lên, cho mọi người biết là có con thua") 1.2 → 2.0 (~+4.4 dB)
 const _LOUD = { bat_grapple: 1.3 }; // hệ số > 1.0 cho tiếng cần to hơn max
 function _playLoud(el, gainVal){
@@ -3090,7 +3092,7 @@ function stopAllLongSfx(){
 function pauseAllLongSfx(on){
   for(const c of _longSfx){ try{ on ? c.pause() : c.play().catch(()=>{}); }catch(e){} }
 }
-const SND_NO_PITCH=new Set(['bx_pu_charge','bx_pu_boom','btc_god_bgm','cm_why','marmot_scream_ssj','ep3_breath','ep3_choke','ep3_blip','sa_pathetic','duo_win','duo_correct','duo_wrong','duo_mibombo','dp_akatsuki','ps_shinra','dp_happy','sad_cat_cry','hm_stalker','mw_gojo','mw_gojo_travel','ar_clone','dc_rage','sm_omae','sm_nani','ld_stab','ld_shout','ld_heal1','ld_heal2','mw_ryoiki_tenkai','mw_muryokusho','mw_murasaki']);   // phát ĐÚNG tốc gốc, không biến điệu ±6%
+const SND_NO_PITCH=new Set(['wall_bump','bx_pu_charge','bx_pu_boom','btc_god_bgm','cm_why','marmot_scream_ssj','ep3_breath','ep3_choke','ep3_blip','sa_pathetic','duo_win','duo_correct','duo_wrong','duo_mibombo','dp_akatsuki','ps_shinra','dp_happy','sad_cat_cry','hm_stalker','mw_gojo','mw_gojo_travel','ar_clone','dc_rage','sm_omae','sm_nani','ld_stab','ld_shout','ld_heal1','ld_heal2','mw_ryoiki_tenkai','mw_muryokusho','mw_murasaki']);   // phát ĐÚNG tốc gốc, không biến điệu ±6%
 // 🎲 (30/11) playSample rút 1 số Math.random (lệch cao độ) — trận có seed (sim.js / lab-video) mà BỚT 1 tiếng là xáo cả diễn biến sau đó.
 //    Bỏ 1 tiếng cũ mà muốn trận y hệt (quay lại seed cũ) → gọi hàm này đúng chỗ đó để vẫn rút số như cũ.
 function _sndRngKeep(key){ if(AUDIO_SAMPLES[key] && !SND_NO_PITCH.has(key)) Math.random(); }
@@ -23652,6 +23654,8 @@ class Fighter {
       if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(this.x,H-s,-Math.PI/2); _slipHitVfx(this.x,H,-Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
     if(wasSlipping && this._slipBanana && (this.x!==_bx0 || this.y!==_by0)){ this._slipBanana=false; this._slipTimer=0; this._slipDir=null; this._slipStacks=0; _pdSprawl(this,90,Math.sign(this.vx||1)); playSample('pd_fall',0.9); addShake(5,8); }   // 🍌 trượt đập tường → ngã ngửa sõng soài 1.5s như vỏ chuối Poor Dog
+    // 🧱 (anh 04/12, học @CatMemeArena) meme đập tường → tiếng "bộp" gọn (không đổi cao độ = không rút số ngẫu nhiên → seed trận giữ nguyên)
+    if((this.x!==_bx0 || this.y!==_by0) && impactSpd>1.2 && tick-(this._wallSndT??-99)>=WALL_SND_GAP && !this.dead && this.type!=='loooongcat'){ this._wallSndT=tick; playSample('wall_bump', Math.min(WALL_SND_VOL*1.6, WALL_SND_VOL*(0.6+impactSpd/8))); }
     _mwHoleBlock(this);   // 🕳️ rãnh Hollow Purple = vật cản
     if(this.type==='catexe' && (this.x!==_bx0 || this.y!==_by0)) _cxWall(this);   // 💻 đập tường: +RAM (ngáo thì bẻ lái về phía địch)
     // 🛵 SCOOTER CAT va tường → bẻ lái quay đầu về phía SÂN RỘNG (giữa tâm sân và góc xa xe nhất), không cắm đầu vào góc cũ như meme khác
