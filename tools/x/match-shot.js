@@ -1,9 +1,10 @@
 // 📸 CHỤP NHANH trận 1vs1 (Mac): ảnh tĩnh ở các giây cho trước, vài giây / trận — soát thanh máu, VFX, bố cục mà KHÔNG phải quay video (không ghi lịch sử trận).
 //   NODE_PATH=<playwright> node tools/x/match-shot.js <thư mục> --p "doge:boxingcat,kingcheems:poordog" [--at 4,8] [--seed 2] [--arena blue] [--w 720]
+//   [--do "3:<js>||5.5:<js>"] chạy js trong trang ĐÚNG giây đó (ép trạng thái skill để soát; giây nào trùng --at thì chạy trước rồi mới chụp)
 //   Ra <thư mục>/<a>-<b>-<giây>.jpg + all.jpg (ghép ngang tất cả)
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { execFileSync } = require('child_process'), core = require('./match-core.js');
 const ROOT = path.resolve(__dirname, '../..'), args = process.argv.slice(2), OUT = path.resolve(args[0]), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const PAIRS = opt('--p', 'cheems:huhcat').split(',').map(x => x.split(':')), AT = opt('--at', '4,8').split(',').map(Number), SEED = +opt('--seed', 2), CW = +opt('--w', 720), ARENA = opt('--arena', 'space'), QS = opt('--qs', '');   // --qs 'hpstyle=pixel': thêm tham số URL
+const PAIRS = opt('--p', 'cheems:huhcat').split(',').map(x => x.split(':')), AT = opt('--at', '4,8').split(',').map(Number), SEED = +opt('--seed', 2), CW = +opt('--w', 720), ARENA = opt('--arena', 'space'), QS = opt('--qs', ''), DO = (opt('--do', '') || '').split('||').filter(Boolean).map(x => { const i = x.indexOf(':'); return [+x.slice(0, i), x.slice(i + 1)]; });   // --qs 'hpstyle=pixel': thêm tham số URL
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const srv = await core.serveRoot(ROOT), DURS = core.audioDurations(ROOT), files = [];
   const br = await chromium.launch({ args: ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
@@ -15,10 +16,13 @@ const PAIRS = opt('--p', 'cheems:huhcat').split(',').map(x => x.split(':')), AT 
     await pg.waitForLoadState('networkidle').catch(() => {}); await pg.waitForTimeout(400); await pg.evaluate(() => document.fonts.ready);
     await pg.evaluate(core.PAGE_MUSIC, { DURS }); await pg.evaluate(core.PAGE_START, SEED); for (let i = 0; !(await pg.evaluate(() => fighters.length >= 2 && __raf.size > 0)); i++) { if (i > 200) throw new Error(A + ' vs ' + B + ': trận không bắt đầu'); await new Promise(r => setTimeout(r, 100)); }   // KHÔNG dùng waitForFunction: nó chờ bằng rAF / timer của trang, mà đồng hồ trang đã là đồng hồ ảo
     const cdp = await pg.context().newCDPSession(pg), rc = await pg.evaluate(() => { const r = document.getElementById('arena').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }); let t = 0;
-    for (const at of AT) { await pg.evaluate(core.STEP, { n: Math.round((at - t) * 60), FPS: 60, stopAt: 600 }); t = at;
+    const PLAN = [...new Set([...AT, ...DO.map(d => d[0])])].sort((a, b) => a - b);
+    for (const at of PLAN) { await pg.evaluate(core.STEP, { n: Math.round((at - t) * 60), FPS: 60, stopAt: 600 }); t = at;
+      for (const [dt, js] of DO) if (dt === at) await pg.evaluate(js);
+      if (!AT.includes(at)) continue;
       const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90, clip: { ...rc, scale: core.VIEW(CW).deviceScaleFactor } }), f = path.join(OUT, `${A}-${B}-${at}${QS ? '-' + QS.replace(/\W+/g, '') : ''}.jpg`); fs.writeFileSync(f, Buffer.from(data, 'base64')); files.push(f); }
     await pg.close(); console.log('📸', A, 'vs', B); }
   } finally { await br.close(); srv.close(); }
-  if (files.length > 1) execFileSync('ffmpeg', ['-y', '-v', 'error', ...files.flatMap(f => ['-i', f]), '-filter_complex', files.map((_, i) => `[${i}]scale=480:-2[a${i}]`).join(';') + ';' + files.map((_, i) => `[a${i}]`).join('') + `hstack=${files.length}`, path.join(OUT, 'all.jpg')]);
+  if (files.length > 1) execFileSync(process.platform === 'win32' && fs.existsSync('D:/tools/ffmpeg/ffmpeg.exe') ? 'D:/tools/ffmpeg/ffmpeg.exe' : 'ffmpeg', ['-y', '-v', 'error', ...files.flatMap(f => ['-i', f]), '-filter_complex', files.map((_, i) => `[${i}]scale=480:-2[a${i}]`).join(';') + ';' + files.map((_, i) => `[a${i}]`).join('') + `hstack=${files.length}`, path.join(OUT, 'all.jpg')]);
   process.exit(0);
 })().catch(e => { console.error('❌', e.message); process.exit(1); });

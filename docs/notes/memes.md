@@ -362,3 +362,31 @@
 - ✅ (04/12) TIẾNG anh gửi: `pr_theme` = nhạc vào hang Agent P từ TikTok @sporty_spawn 7659361818669894925 (cảnh 2, đoạn 9.22–12.85s; dò chữ bằng faster-whisper D:	oolswhisper-venv: "Agent" 11.76s, phách "P!" 12.32s) → `PR_AGENT_AT` 3.10s, biến hình đúng tiếng "P!" · `pr_chatter` = YouTube rVN0TTrDmGg "Perry The Platypus Growl" đoạn 0.15–0.75s (nén + limiter, -17.5 LUFS).
   (cũ, đã xong 04/12) 2 TIẾNG — `pr_theme` (đoạn nhạc hiệu, CẮT KẾT THÚC NGAY SAU chữ "Agent P" để lean) + `pr_chatter` (3 tiếng kêu); có file → khai `AUDIO_SAMPLES` + `js/asset-groups.js` + chỉnh `PR_AGENT_AT` cho khớp đúng chữ "Agent P".
 - Tiếng đòn dùng tiếng chung: `lc_chomp` (cắn), `se_step_in` / `se_punch_high` / `se_kick` / `se_swing_kick` (karate), `se_whoosh_fast` / `se_impact_stop` / `se_punch_heavy` (móc câu).
+
+## ⛏️ Steve (Minecraft) (`steve`, anh 03–04/12) — khối `STV_*` / `_stv*` trong js/game.js (ngay trước `const _gkH=`)
+- Ảnh: dựng 3D bằng three.js từ TEXTURE GỐC Minecraft 1.20.4 (skin Steve, kiếm / rìu / que / bật lửa / táo vàng / xô dung nham / cung / ngọc Ender, giáp `diamond_layer_1/2`, khiên `shield_base_nopattern`, Iron Golem) — không vẽ lại.
+  Khung `assets/img/steve/STV_<TƯ THẾ>[_<ĐỒ>]`, giáp `STV_A_*`, khiên lớp riêng `STV_SH_*` (vẽ DƯỚI thân), Golem `STV_GOLEM_*`, Chicken Jockey mượn ảnh của windguy (`WG_JOCKEY_IMGS`, boot.js DEPS).
+  Bộ dựng lại ở `D:\tools\tmp\steve\` (steve.html + shot.js) — xoá sau khi anh duyệt.
+- Cơ chế: tay không đấm, cứ 3 đòn thì 1 cú NHẢY CHÍ MẠNG ×1.5 · đào sàn (hoặc đào tường nếu đang chạm tường — chỉ mất hình, vẫn nảy) mỗi 2s ra 1 khối
+  (gỗ 35 · đá 30 · sắt 18 · vàng 12 · kim cương 5) · đủ 3 khối → bảng chế tạo hiện 3 khối + đồ ra (`_stvRecipe`):
+  | Khối | Ra |
+  |---|---|
+  | 3 gỗ | Que (3 đòn yếu rồi gãy) |
+  | 2 gỗ + 1 khối | Kiếm 4 cấp (giữ cấp cao nhất) |
+  | 1 gỗ + 2 khối giống nhau | Rìu 4 cấp — không gãy, mạnh hơn kiếm, BỔ CHOÁNG mỗi 4s |
+  | gỗ+đá+sắt | Bật lửa — cháy 3s |
+  | gỗ+đá+vàng | Cung — 3 mũi tên |
+  | gỗ+đá+kim cương | Ngọc Ender — địch bị dịch chuyển lên trời, rơi xuống choáng, nằm ngang 1s (`_pdSprawl`) |
+  | gỗ + 2 khối khác nhau trong sắt/vàng/kc | Khiên tay trái cả trận, giảm dame 15/25/35% theo cấp |
+  | 3 đá | Chicken Jockey (có máu, lao nhanh) |
+  | đá+sắt (2 đá 1 sắt / 1 đá 2 sắt) | Đe rơi (110 + choáng) |
+  | 3 sắt | Iron Golem (450 máu, đánh tới hết trận, chiêu tung lên trời mỗi 5s) |
+  | 2 sắt + vàng/kc | Xô dung nham (vũng cháy 3s) |
+  | 3 vàng | Táo vàng (+180 máu) |
+  | 3 kim cương | Full giáp kim cương (−30% dame) + kiếm kim cương |
+  | sắt+vàng+kc | Đèn hiệu (6s: dame ×1.35, đánh nhanh hơn) |
+  | còn lại | Ném 3 khối |
+- Số Claude TỰ ĐẶT (báo anh): `STV_DMG` tay 32 · que 25 · kiếm 42/50/55/64 · rìu 55/64/70/84 · bổ ×1.4 choáng 0.6s · Jockey 200 máu 26 dame/0.6s · Golem 38 dame/1.1s, tung 90.
+  Đo cân (popcat vô hạn máu): bản có lướt tới 1206–1874 dame / 25s (quá khoẻ) → đã hạ ~30%, CHƯA đo lại (hết lượt 10 trận). Lần sau đo lại 2–3 trận.
+- Tiếng: tiếng SFX Minecraft ngắn (`stv_*`) + câu "I… am Steve" / "FLINT AND STEEL!" / "CHICKEN JOCKEY!" của phim A Minecraft Movie (viral). Không dùng nhạc C418.
+- Ý tưởng điểm nhấn (bàn với anh): trận nào Steve ra 3 kim cương (5%³ hiếm) → khoảnh khắc "full diamond" là điểm nhấn tự nhiên; lọc seed có craft hiếm (giáp / Golem / Ender).
