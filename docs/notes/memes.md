@@ -352,7 +352,7 @@
 - ⚠️ Sửa kèm: luật 1vs1 "có con chết thì khoá dame" bỏ qua quân triệu hồi (`!f._smnOwner`); sim-inject cũng không dừng khi quân triệu hồi chết. `window.__smnForce='titan'|'bahamut'` = công tắc thử.
 - Sim: thắng Huh Cat 6/6 (trận dài 30–46s), Gigachad 2/6, Doge 0/6.
 
-## 🦆 Perry the Platypus (`perry`, anh 02/12) — khối `PR_*` / `_pr*` trong js/game.js (ngay sau khối Meowl)
+## ❌ ĐÃ GỠ 04/12 (anh: nhân vật Disney, sợ bị đánh bản quyền — chỉ dùng meme đại trà) — Perry the Platypus (`perry`, anh 02/12). Code còn trong git (Ver 840–868) nếu cần xem lại — khối `PR_*` / `_pr*` trong js/game.js (ngay sau khối Meowl)
 - DẠNG THÚ: đi như meme thường, sát địch thì rướn mỏ CẮN 42 (hồi 0.7s, giật lùi nhẹ, VFX 2 hàm răng sập) · cứ 3.2s KÊU 3 tiếng (`pr_chatter`), mỗi tiếng hồi 25 + rung người + 3 vạch rung cạnh đầu.
 - Ở dạng thú đủ 2s → nhạc hiệu (`pr_theme`) nổi lên, vẫn cắn tiếp → tới chữ "Agent P" (`PR_AGENT_AT`, đang tạm 2.6s tính từ đầu file nhạc) → BIẾN HÌNH: bật lên xoay 1 vòng, đèn rọi từ trên + viền tối khép quanh nó (chỉ quanh nó, không che thanh máu). Đang bị khống chế thì chờ hết mới biến.
 - DẠNG AGENT P: ① KARATE mỗi 1.3s (tầm 300): lao (vệt tốc độ) → chặt 35 · chặt 35 · đá bay 70 hất văng (gai cam) · ② MÓC CÂU mỗi 3.5s (tầm 110–430; địch sát người thì dùng khi karate đang hồi): bắn móc 3 ngạnh, giật địch về sát người (KHỐNG CHẾ CỨNG `_prHooked`, đã thêm vào `_hardCC`, đã chụp 2 khung: đứng hình đúng) → quay người QUẬT ĐUÔI 90 + choáng 0.5s.
