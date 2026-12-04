@@ -358,6 +358,7 @@
 - DẠNG AGENT P: ① KARATE mỗi 1.3s (tầm 300): lao (vệt tốc độ) → chặt 35 · chặt 35 · đá bay 70 hất văng (gai cam) · ② MÓC CÂU mỗi 3.5s (tầm 110–430; địch sát người thì dùng khi karate đang hồi): bắn móc 3 ngạnh, giật địch về sát người (KHỐNG CHẾ CỨNG `_prHooked`, đã thêm vào `_hardCC`, đã chụp 2 khung: đứng hình đúng) → quay người QUẬT ĐUÔI 90 + choáng 0.5s.
 - Máu tụt QUA mốc 500 lúc đang là Agent P → về thú (đèn chập chờn tắt), lại chờ 2s nghe nhạc hiệu rồi biến lại. Hồi máu ở dạng thú lên trên 500 rồi tụt lại → về thú tiếp.
 - Số liệu Claude TỰ ĐẶT (anh chưa cho) — chỉnh ở dòng hằng số `PR_*`. Thử bằng render-match --sim với Huh Cat: thua 8/8 nhưng SÁT (Huh Cat còn 93–274), Perry gây ~750–900 dame / ~22s.
-- ⏸️ ANH TỰ LÀM NỐT (phiên sau): (1) 2 ẢNH — dạng thú mỏ vịt + dạng Agent P; chưa có thì hiện emoji 🦆 / 🕵️.
+- ✅ (04/12) ẢNH: dùng ảnh anh để ở D:	ools	mpperry (02/12) — avatar = thú mỏ vịt bò 4 chân (images.png, lật quay PHẢI) · Agent P = images.jpg đứng đội mũ (`assets/img/perry/PR_AGENT.webp`, `PR_AG_IMG`, đổi ảnh khi `_prAgent`). Tách nền bằng tô loang từ mép (viền đen kín). Clip phông xanh FlipaClip cùng thư mục: câm, không dùng.
+- ⏸️ CÒN: 2 TIẾNG bên dưới (chưa có thì không phát).
   (2) 2 TIẾNG — `pr_theme` (đoạn nhạc hiệu, CẮT KẾT THÚC NGAY SAU chữ "Agent P" để lean) + `pr_chatter` (3 tiếng kêu); có file → khai `AUDIO_SAMPLES` + `js/asset-groups.js` + chỉnh `PR_AGENT_AT` cho khớp đúng chữ "Agent P".
 - Tiếng đòn dùng tiếng chung: `lc_chomp` (cắn), `se_step_in` / `se_punch_high` / `se_kick` / `se_swing_kick` (karate), `se_whoosh_fast` / `se_impact_stop` / `se_punch_heavy` (móc câu).

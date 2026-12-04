@@ -952,7 +952,7 @@ function loadRoster(){
   // ⚠️ Gigachad CHƯA có ảnh mặc định (chưa có nguồn ảnh phù hợp) — dùng emoji 🗿 tạm thời, người dùng tự upload
   // qua màn Add Character khi có ảnh (avatar chính + ảnh "Gigachad To" ở ô Khung 1, xem POSE_SLOT_DEFS.gigachad).
   const _FE_SLOTS={facing:'right', ...Object.fromEntries(['skill1','skill2','skill3','skill4','skill5','rage','rageAttack'].map(n=>[n+'AvatarUrl','assets/avatars/friend/'+n+'AvatarUrl.webp']))};   // 👁️ Friend Eldritch: chung ảnh Friend
-  const _mcDefaultAvatars={ bruceleecat:'assets/avatars/bruceleecat/avatarUrl.webp', gigachadcat:'assets/avatars/gigachadcat/avatarUrl.webp', summonercat:'assets/avatars/summonercat/avatarUrl.webp', meowl:'assets/avatars/meowl/avatarUrl.webp', battlecat:'assets/avatars/battlecat/avatarUrl.webp', catexe:'assets/avatars/catexe/avatarUrl.webp', sans:'assets/avatars/sans/avatarUrl.webp', angrycat:'assets/avatars/angrycat/avatarUrl.webp', crunchycat:'assets/avatars/crunchycat/avatarUrl.webp', friendeldritch:'assets/avatars/friend/avatarUrl.webp', lebronsunshine:'assets/avatars/lebronsunshine/avatarUrl.webp', droolingcat: 'assets/avatars/droolingcat/avatarUrl.webp', boxingcat: 'assets/avatars/boxingcat/avatarUrl.webp', duolingo: 'assets/avatars/duolingo/avatarUrl.webp', azel: 'assets/avatars/azel/avatarUrl.webp', ninjacat: 'assets/avatars/ninjacat/avatarUrl.webp', saiyanmarmot: 'assets/avatars/saiyanmarmot/avatarUrl.png', breadcat: 'assets/avatars/breadcat/avatarUrl.png', violinbee: 'assets/avatars/violinbee/avatarUrl.png', poordog: 'assets/avatars/poordog/avatarUrl.webp', morsecat: 'assets/avatars/morsecat/avatarUrl.webp', supremearbiter: 'assets/avatars/supremearbiter/avatarUrl.webp', scaredhamster: 'assets/avatars/scaredhamster/avatarUrl.webp', evilgary: GP_EVIL_IMG.src, doorbellchud: DC_FR[0].src, alottadameguy: LD_FR[0].src, arabiccat: AR_FR[0].src, rickroll: RICKROLL_AVATAR_IMG.src, aliencat: ALIENCAT_AVATAR_IMG.src, chillguy: CHILLGUY_AVATAR_IMG.src, uiacat: UIACAT_AVATAR_IMG.src };
+  const _mcDefaultAvatars={ bruceleecat:'assets/avatars/bruceleecat/avatarUrl.webp', gigachadcat:'assets/avatars/gigachadcat/avatarUrl.webp', summonercat:'assets/avatars/summonercat/avatarUrl.webp', meowl:'assets/avatars/meowl/avatarUrl.webp', perry:'assets/avatars/perry/avatarUrl.webp', battlecat:'assets/avatars/battlecat/avatarUrl.webp', catexe:'assets/avatars/catexe/avatarUrl.webp', sans:'assets/avatars/sans/avatarUrl.webp', angrycat:'assets/avatars/angrycat/avatarUrl.webp', crunchycat:'assets/avatars/crunchycat/avatarUrl.webp', friendeldritch:'assets/avatars/friend/avatarUrl.webp', lebronsunshine:'assets/avatars/lebronsunshine/avatarUrl.webp', droolingcat: 'assets/avatars/droolingcat/avatarUrl.webp', boxingcat: 'assets/avatars/boxingcat/avatarUrl.webp', duolingo: 'assets/avatars/duolingo/avatarUrl.webp', azel: 'assets/avatars/azel/avatarUrl.webp', ninjacat: 'assets/avatars/ninjacat/avatarUrl.webp', saiyanmarmot: 'assets/avatars/saiyanmarmot/avatarUrl.png', breadcat: 'assets/avatars/breadcat/avatarUrl.png', violinbee: 'assets/avatars/violinbee/avatarUrl.png', poordog: 'assets/avatars/poordog/avatarUrl.webp', morsecat: 'assets/avatars/morsecat/avatarUrl.webp', supremearbiter: 'assets/avatars/supremearbiter/avatarUrl.webp', scaredhamster: 'assets/avatars/scaredhamster/avatarUrl.webp', evilgary: GP_EVIL_IMG.src, doorbellchud: DC_FR[0].src, alottadameguy: LD_FR[0].src, arabiccat: AR_FR[0].src, rickroll: RICKROLL_AVATAR_IMG.src, aliencat: ALIENCAT_AVATAR_IMG.src, chillguy: CHILLGUY_AVATAR_IMG.src, uiacat: UIACAT_AVATAR_IMG.src };
   // ⚙️ QUÉT TỰ ĐỘNG toàn bộ CHAR_DEFS thay vì liệt kê tay từng charKey — trước đây danh sách này hardcode
   // (['aliencat','wetcat','chillguy','gary','electricguitarcat']) nên MỖI LẦN thêm nhân vật mới mà quên cập nhật
   // là người đã có roster lưu sẵn sẽ KHÔNG thấy nhân vật đó xuất hiện. Giờ chỉ cần khai báo trong CHAR_DEFS là
@@ -1242,7 +1242,7 @@ huhcat: [
   flowercat: [{ field:'attackAvatarUrl', label:'Trạng thái Siêu Việt', emoji:'✨', color:'#f8bbd0' }],
   loadingcat: [{ field:'attackAvatarUrl', label:'Đang Loading (tuỳ chọn)', emoji:'⏳', color:'#90a4ae' }],
   meowl: [],   // 🦉 ảnh gốc Meowl (tách nền), động tác bằng code
-  perry: [],   // 🦆 chờ ảnh anh: dạng thú mỏ vịt + dạng Agent P (chưa có → emoji 🦆 / 🕵️), động tác bằng code
+  perry: [],   // 🦆 ảnh anh gửi 02/12 (tách nền 04/12): avatar = thú mỏ vịt bò 4 chân · PR_AG_IMG = Agent P đội mũ; động tác bằng code
   gigachadcat: [],   // 😼 ảnh mèo gốc (avatar) + 2 khung Gigachad dựng sẵn (GK_FR), không cho upload
   battlecat: [],   // 🐱 ảnh gốc Battle Cats (avatar) + 7 mèo mua bằng xu dựng sẵn trong code, không cho upload
   catexe: [],   // 💻 2 khung dựng sẵn trong code (CX_FR: mặt nghiêm túc / mặt ngáo), không cho upload
@@ -14009,7 +14009,9 @@ function _mwlDrawOver(){ const u=W/480;
 //   xoay 1 vòng bật lên, đèn rọi từ trên + viền tối khép quanh nó kiểu mở màn phim điệp viên.
 // DẠNG AGENT P — 2 chiêu theo phim: ① KARATE (lao tới chặt 2 nhát + đá bay hất văng) ② MÓC CÂU (bắn móc dây giật địch về sát người rồi quay người QUẬT ĐUÔI, choáng).
 // Máu tụt QUA mốc 500 lúc đang là Agent P → về dạng thú, lại chờ 2s nghe nhạc hiệu để biến hình lần sau.
-// ẢNH + TIẾNG chờ anh gửi (chưa có thì hiện emoji 🦆 / 🕵️, không phát tiếng): pr_theme (đoạn nhạc hiệu kết thúc ngay sau chữ "Agent P") · pr_chatter (3 tiếng kêu).
+// ẢNH (anh gửi 02/12, tách nền 04/12): avatar = thú mỏ vịt bò 4 chân (assets/avatars/perry) · Agent P đội mũ (assets/img/perry/PR_AGENT.webp, PR_AG_IMG). Cả 2 quay mặt PHẢI.
+// TIẾNG còn chờ (chưa có thì không phát): pr_theme (đoạn nhạc hiệu kết thúc ngay sau chữ "Agent P") · pr_chatter (3 tiếng kêu).
+const PR_AG_IMG=(()=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/perry/PR_AGENT.webp'; return im; })();
 const PR_TPS=60*GAME_SPEED*TIME_SCALE, _prT=s=>Math.round(s*PR_TPS);
 const PR_BITE_CD=_prT(0.7), PR_BITE_T=_prT(0.14), PR_BITE_BACK=_prT(0.12), PR_BITE_DMG=42, PR_BITE_KB=3.5,
       PR_CHAT_FIRST=_prT(1.4), PR_CHAT_CD=_prT(3.2), PR_CHAT_GAP=_prT(0.17), PR_CHAT_N=3, PR_CHAT_HEAL=25,
@@ -27511,6 +27513,8 @@ class Fighter {
         img = VB_FR[(_on ? Math.floor((_a.currentTime||0)*_fps) : (this._vbIdx||0))%VB_FR.length]; }
     } else if(this.type==='gigachadcat' && _gkGiga(this) && GK_FR.every(im=>im._crop)){
       img = GK_FR[_gkFrame(this)];   // 😼 dạng Gigachad: đứng · 2 tay nhấc qua đầu (cùng khổ → đổi tư thế không nhảy cỡ)
+    } else if(this.type==='perry' && _prAgent(this) && PR_AG_IMG._crop){
+      img = PR_AG_IMG;   // 🕵️ dạng Agent P đội mũ (dạng thú = avatar gốc)
     } else if(this.type==='catexe' && CX_FR[0]._crop && CX_FR[1]._crop){
       img = CX_FR[(_cxNR(this) || (this._cx && this._cx.fall))?1:0];   // 💻 mặt nghiêm túc · Not Responding / đang rơi = mặt ngáo
     } else if(this.type==='commandercat' && CM_FR[0]._crop && CM_FR[1]._crop){
