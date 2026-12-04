@@ -3061,6 +3061,7 @@ function _registerBgMusic(el, baseVol){
   el.volume = baseVol;
 }
 // KHUẾCH ĐẠI vượt ngưỡng 1.0 qua gain node (loa to lên)
+const DEATH_BREAK_VOL=2.0;   // 🧱 (anh 04/12: "tăng tiếng lego vỡ lên, cho mọi người biết là có con thua") 1.2 → 2.0 (~+4.4 dB)
 const _LOUD = { bat_grapple: 1.3 }; // hệ số > 1.0 cho tiếng cần to hơn max
 function _playLoud(el, gainVal){
   try{ if(AC.state==='suspended') AC.resume(); _ensureMix(); if(!_mixGain) return false;
@@ -22794,7 +22795,7 @@ class Fighter {
           if(rtBattleCtx) slowMoTimer = 40;
           if(this.type==='mechaniccat' && this._gd && this._gd.on && !this._gdBoom) _gdBoomFx(this);   // 🤖 chết khi đang lái Gundam → nổ tung
           if(!this._mwErased && !this._gdBoom && !this._blGone) _fighterDeathFx(this);   // 😱 Beluga đã tan bụi: không vỡ mảnh   // bị Hollow Purple xoá thì đã tan thành bụi, không vỡ mảnh nữa · 🍫 Mewing Cat đứt làm đôi
-          if(!this._blGone) playSample(this._sxAshed?'sx_dust':'death_break',1.2);   // 🧱 tiếng vỡ tan chung (Sad Cat gục vì depression cũng là chết)
+          if(!this._blGone) playSample(this._sxAshed?'sx_dust':'death_break',DEATH_BREAK_VOL);   // 🧱 tiếng vỡ tan chung (Sad Cat gục vì depression cũng là chết)
           addShake(12,18);
           if(rtBattleCtx) playSound('ko');
         }
@@ -26747,7 +26748,7 @@ class Fighter {
       }
       if(this.type==='mechaniccat' && this._gd && this._gd.on && !this._gdBoom) _gdBoomFx(this);   // 🤖 chết khi đang lái Gundam → nổ tung
       if(!this._mwErased && !this._gdBoom && !this._blGone) _fighterDeathFx(this);   // 😱 Beluga đã tan bụi: không vỡ mảnh   // 🍫 Mewing Cat đứt làm đôi, còn lại vỡ mảnh (bị xoá sổ / nổ cùng Gundam thì thôi)
-      if(!this._blGone) playSample(this._sxAshed?'sx_dust':'death_break',1.2);   // 🧱 tiếng vỡ tan chung cho MỌI meme (💀 cháy thành tro: tiếng bụi) bị kết liễu (+20% so với gốc)
+      if(!this._blGone) playSample(this._sxAshed?'sx_dust':'death_break',DEATH_BREAK_VOL);   // 🧱 tiếng vỡ tan chung cho MỌI meme (💀 cháy thành tro: tiếng bụi) bị kết liễu (+20% so với gốc)
       if(!this._mwErased && !this._blGone) addShake(10,18);   // (bị Hollow Purple / Shinra Tensei xoá sổ: không rung mạnh — rung >5 bật chớp trắng HÌNH VUÔNG cỡ sàn)
       if(rtBattleCtx) playSound('ko');
     }
