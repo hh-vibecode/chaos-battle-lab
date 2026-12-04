@@ -18792,9 +18792,9 @@ const PACE_K = 1.1;
 // 📏 (anh 29/11, video Shorts) meme NHỎ đi 10% — TỐC GIỮ NGUYÊN (PACE_K vẫn nhân vào tốc chạy).
 //    Chỉ chế độ quay Shorts (1vs1, 2vs2, LAST ONE STANDING); Commenter / Boss Raid giữ cỡ cũ.
 // 📏 (anh 03/12: "giảm hết đi cho bằng Spenn") 0.9 → 0.76: meme cao trung vị ~22% sàn như kênh Spenn (trước 26%).
-const SHORTS_SIZE_K = 0.79;   // (03/12 tối, đo lại 8 video Spenn từng khung: nhân vật cao trung vị 23.4% sàn; mình 22.5% → +4%)
+const SHORTS_SIZE_K = 0.76;   // (anh 04/12: "revert lại tất cả thay đổi về size") về đúng Ver 850
 // 🔍 phóng riêng phần HÌNH meme ở chế độ quay Shorts (vùng va chạm giữ nguyên → seed không đổi). (anh 03/12: "cho bằng Spenn hết đi") meme cao ~165px trên khung 720×1280 như Spenn
-const SHORTS_VIS_K = 1.045;
+const SHORTS_VIS_K = 1;
 function _visK(){ return (fanCtx||bossCtx) ? 1 : SHORTS_VIS_K; }
 function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
@@ -18985,19 +18985,19 @@ ARENA_THEMES.blue={ ...ARENA_THEMES.space, name:'Blue', flat:'#4574c6', ring:['#
 // 🎄 (anh 03/12) GIÁNG SINH 1vs1: nền trời + viền đỏ trắng + dây đèn của sân Christmas cũ, MẶT SÀN tím như sân Space cũ
 ARENA_THEMES.noel={ ...ARENA_THEMES.xmas, name:'Christmas', flat:ARENA_THEMES.space.flat };
 const _isXmas=()=>ARENA_THEME==='xmas' || ARENA_THEME==='noel';
-const SOLO_ARENAS=['blue','noel','space'];   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
-let _soloArena=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(SOLO_ARENAS.includes(q)) return q; const v=localStorage.getItem('cbl_arena_solo'); if(SOLO_ARENAS.includes(v)) return v; }catch(e){} return 'blue'; })();
+const SOLO_ARENAS=['space','noel'];   // (anh 04/12) 1vs1 = sân TÍM cũ + sân tím Giáng Sinh, BỎ sân xanh   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
+let _soloArena=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(SOLO_ARENAS.includes(q)) return q; const v=localStorage.getItem('cbl_arena_solo'); if(SOLO_ARENAS.includes(v)) return v; }catch(e){} return 'space'; })();
 const ARENA_THEME_ORDER=['space','blue','beach','xmas'];   // (anh 02/12) chỉ còn 3 sân — đã bỏ Grass Field + Volcano
 // 🟣 (anh 03/12) 1vs1 = SÀN XANH gốc (blue) mặc định, chỉ đổi được sang sàn tím (space); beach / xmas không dùng cho 1vs1 (kể cả ?arena= / --arena). 2vs2 + Last One Standing vẫn theo sân đã chọn · Commenter giữ sàn tuyết.
 let ARENA_THEME='blue';
 let _arenaPick=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(q && ARENA_THEMES[q]) return q; const v=localStorage.getItem('cbl_arena'); if(v && ARENA_THEMES[v]) return v; }catch(e){} return 'space'; })();
 // 🎄🔵 (anh 03/12) THÁNG 12: 1vs1 chơi tay đan xen sân xanh ↔ Giáng Sinh, mỗi trận đổi 1 lần (máy quay / giả lập không tự đổi → dùng --arena noel; đang chọn sàn tím thì giữ)
 let _decPlayed=false;
-function _decTurn(){ if(!_decPlayed || navigator.webdriver || new Date().getMonth()!==11 || _soloArena==='space' || /[?&]arena=/.test(location.search)) return; _decPlayed=false; _soloArena=_soloArena==='noel'?'blue':'noel'; }
+function _decTurn(){ if(!_decPlayed || navigator.webdriver || new Date().getMonth()!==11 || /[?&]arena=/.test(location.search)) return; _decPlayed=false; _soloArena=_soloArena==='noel'?'space':'noel'; }
 function _AT(){ return ARENA_THEMES[ARENA_THEME]||ARENA_THEMES.space; }
 function _arenaSync(){ if(ARENA_THEME==='hell') return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx), k=solo ? _soloArena : _arenaPick;
   if(k!==ARENA_THEME){ ARENA_THEME=k; _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null; } }
-function setArenaTheme(k){ if(!ARENA_THEMES[k]) return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx) && SOLO_ARENAS.includes(k); if(solo) _soloArena=k; else _arenaPick=k; _feHellPrev=null; if(ARENA_THEME==='hell') ARENA_THEME='blue'; _arenaSync(); try{ localStorage.setItem(solo?'cbl_arena_solo':'cbl_arena',k); }catch(e){} _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null;
+function setArenaTheme(k){ if(!ARENA_THEMES[k]) return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx) && SOLO_ARENAS.includes(k); if(solo) _soloArena=k; else _arenaPick=k; _feHellPrev=null; if(ARENA_THEME==='hell') ARENA_THEME='space'; _arenaSync(); try{ localStorage.setItem(solo?'cbl_arena_solo':'cbl_arena',k); }catch(e){} _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null;
   const b=document.getElementById('btnArena'); if(b) b.title='Sân: '+_AT().name; }
 function cycleArenaTheme(){ const L=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?ARENA_THEME_ORDER:SOLO_ARENAS; setArenaTheme(L[(L.indexOf(ARENA_THEME)+1)%L.length]); }
 // nền tĩnh riêng từng sân (bake 1 lần vào _skyCache) — toạ độ MÀN HÌNH
@@ -19691,7 +19691,8 @@ function _gcCamBox(f){ if(!f || f.dead || f.type!=='gigachad' || f.size<(f._gcBa
   // cố định theo size, lấy theo dáng ĐẤM (rộng nhất) → đổi qua lại ảnh đứng/đấm máy quay không bị giật · 30 = chừa thanh máu trên đầu
   return {x0:f.x-f.size*1.35, x1:f.x+f.size*1.35, y0:f.y-f.size-30, y1:f.y+f.size*1.1}; }
 function _gcCamFitZ(x0,y0,x1,y1){ const p=24; return Math.min((_viewW||W)/((x1-x0)+p*2), (_viewH||H)/((y1-y0)+p*2)); }
-const SOLO_CAM_Z=1.039;   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn (zoom 1 = 94%) — chỉ phóng lúc vẽ, trận không đổi
+const SOLO_CAM_Z=1;   // (anh 04/12) bỏ phóng sân theo Spenn, về như cũ (trước 1.039)
+const _OLD_CAM_Z=1.039;   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn (zoom 1 = 94%) — chỉ phóng lúc vẽ, trận không đổi
 const CAM_PAN_K=0.08;   // Spenn bám 0.05 nhưng 2 con của họ gần như không đứng im → cam trượt trung vị 0.23 sân/s; meme mình hay đứng tung chiêu nên phải bám chặt hơn mới ra cùng tốc
 function _camUpdate(){
   if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?1:SOLO_CAM_Z; _camInit=true; }
@@ -27584,8 +27585,7 @@ class Fighter {
                    : (this.type==='violinbee' && VB_FR.includes(img)) ? VB_VIS_MUL   // 🐝 khung chừa chỗ cho cánh
                    : (this.type==='pianocat' && img===attackAvatarImgs[i]) ? 1.1  // 🎹 khung 3 (Đánh đàn) nhìn bé hơn khung 1/2 → bù thêm 10%
                    : 1.0;
-      const _rcSz = this.type==='ricardo' ? (img===avatarImgs[i] ? 1.1 : 1.05) : this.type==='gigachadcat' ? 1.1 : 1;   // 😼 (anh 03/12) Gigacat to thêm 10%, chỉ phần HÌNH
-        // 🕺 Ricardo: avatar thường to thêm 10%, mọi ảnh khác (nhảy/đánh) thêm 5% — chỉ phần HÌNH
+      const _rcSz = this.type==='ricardo' ? (img===avatarImgs[i] ? 1.1 : 1.05) : 1;   // 🕺 Ricardo: avatar thường to thêm 10%, mọi ảnh khác (nhảy/đánh) thêm 5% — chỉ phần HÌNH
       const _d = s*2*_avMul*_rcSz*_visK();
       const crop=img._crop;
       let dw,dh,_sx,_sy,_sw,_sh;
