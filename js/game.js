@@ -18801,7 +18801,7 @@ const PACE_K = 1.1;
 // 📏 (anh 03/12: "giảm hết đi cho bằng Spenn") 0.9 → 0.76: meme cao trung vị ~22% sàn như kênh Spenn (trước 26%).
 const SHORTS_SIZE_K = 0.79;   // (03/12 tối, đo lại 8 video Spenn từng khung: nhân vật cao trung vị 23.4% sàn; mình 22.5% → +4%) · anh 04/12: giữ, không revert
 // 🔍 phóng riêng phần HÌNH meme ở chế độ quay Shorts (vùng va chạm giữ nguyên → seed không đổi). (anh 03/12: "cho bằng Spenn hết đi") meme cao ~165px trên khung 720×1280 như Spenn
-const SHORTS_VIS_K = 1.045;
+const SHORTS_VIS_K = 1.045*1.05;   // (anh 04/12) phóng hình mọi meme thêm 5% (chỉ phần HÌNH, seed không đổi)
 function _visK(){ return (fanCtx||bossCtx) ? 1 : SHORTS_VIS_K; }
 function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
@@ -18852,17 +18852,23 @@ const HPB_STYLE=(()=>{ try{ return new URLSearchParams(location.search).get('hps
 // 📏 (anh 04/12) cỡ thanh máu THEO CON MEME như @CatMemeArena (đo: rộng 0.65 · dày 0.10 · số cao 0.10 × chiều cao meme)
 const HPB_KW=0.65, HPB_KH=0.10, HPB_KN=0.16;
 const _PXC=p=>p>0.55?['#2f9e44','#5fd35a','#b6f59a']:p>0.28?['#c77d0a','#f5b630','#ffe28a']:['#b3261e','#ef4b44','#ff9d8f'];
-function _hpBarPixel(cx,hy,bw,h,o){ const q=h/5, x0=Math.round((cx-bw/2)/q)*q, n=Math.round(bw/q), y0=hy, R=(i,j,w,hh,c)=>{ ctx.fillStyle=c; ctx.fillRect(x0+i*q,y0+j*q,w*q,hh*q); };
-  const pct=Math.max(0,Math.min(1,o.hp/o.max)), tr=Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), f=Math.round(n*pct), t=Math.round(n*tr), C=o.col||_PXC(pct)[1], P=_PXC(pct), seg=HPB_STYLE==='pixelseg';
+function _hpBarPixel(cx,hy,bw,h,o){
+  // 🎯 (anh 04/12: "số trên đầu trông không đều") khớp LƯỚI ĐIỂM ẢNH thật: ô pixel = số nguyên điểm ảnh màn hình, toạ độ bắt vào lưới → mọi ô / mọi nét chữ đều nhau
+  const T=ctx.getTransform(), K=Math.hypot(T.a,T.b)||1, qd=Math.max(1,Math.round(h/5*K)), q=qd/K;
+  const sx=v=>(Math.round(v*T.a+T.e)-T.e)/T.a, sy=v=>(Math.round(v*T.d+T.f)-T.f)/T.d;
+  const n=Math.max(4,Math.round(bw/q)), x0=sx(cx-n*q/2), y0=sy(hy), R=(i,j,w,hh,c)=>{ ctx.fillStyle=c; ctx.fillRect(x0+i*q,y0+j*q,w*q,hh*q); };
+  const pct=Math.max(0,Math.min(1,o.hp/o.max)), tr=Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), f=Math.round(n*pct), t=Math.round(n*tr), P=_PXC(pct), seg=HPB_STYLE==='pixelseg';
   R(0,-1,n,1,'#0b0b12'); R(0,5,n,1,'#0b0b12'); R(-1,0,1,5,'#0b0b12'); R(n,0,1,5,'#0b0b12');   // viền đen, góc khuyết
   R(0,0,n,5,'#262838'); R(0,4,n,1,'#1a1b26');
   if(t>f) R(0,0,t,5,'#fff1a8');
   if(f>0){ if(seg){ for(let i=0;i<f;i+=3){ const w=Math.min(2,f-i); R(i,0,w,5,P[1]); R(i,0,w,1,P[2]); R(i,4,w,1,P[0]); } }
-    else { R(0,0,f,5,o.col?C:P[1]); R(0,0,f,1,o.col?'rgba(255,255,255,0.45)':P[2]); R(0,4,f,1,o.col?'rgba(0,0,0,0.3)':P[0]); } }
-  if(!o.num) return; const fs=Math.round(o.num*0.62*10)/10, t2=String(Math.ceil(o.hp)), ty=y0-q*2.2;
-  ctx.font=`${fs}px "Press Start 2P",monospace`; ctx.textAlign='center'; ctx.textBaseline='bottom'; const d=Math.max(1,fs*0.14);
-  ctx.fillStyle='#0b0b12'; for(const [dx,dy] of [[-d,0],[d,0],[0,-d],[0,d],[d,d],[d*2,d*2]]) ctx.fillText(t2,cx+dx,ty+dy);   // viền + bóng cứng kiểu pixel
-  ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t2,cx,ty); }
+    else { R(0,0,f,5,o.col?o.col:P[1]); R(0,0,f,1,o.col?'rgba(255,255,255,0.45)':P[2]); R(0,4,f,1,o.col?'rgba(0,0,0,0.3)':P[0]); } }
+  if(!o.num) return;
+  const fd=Math.max(8,Math.round(o.num*0.62*K/8)*8), fs=fd/K, u=(fd/8)/K, t2=String(Math.ceil(o.hp));   // Press Start 2P vẽ trên lưới 8 ô → cỡ chữ = bội số 8 điểm ảnh, 1 ô chữ = fd/8 điểm ảnh
+  ctx.font=`${fs}px "Press Start 2P",monospace`; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  const w2=Math.round(ctx.measureText(t2).width*K/(fd/8))*(fd/8)/K, tx=sx(cx-w2/2), ty=sy(y0-q*1.6);
+  ctx.fillStyle='#0b0b12'; for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[1,2],[2,2]]) ctx.fillText(t2,tx+dx*u,ty+dy*u);   // viền đúng 1 ô chữ quanh mọi phía + bóng 1 ô
+  ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t2,tx,ty); }
 function _hpBarPaint(cx,hy,bw,h,o){ if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelseg') return _hpBarPixel(cx,hy,bw,h,o);   // hy = mép trên thanh · o: hp, max, trail, col, num (cỡ chữ, 0 = không số), ncol, shield (0..1)
   const bx=cx-bw/2, e=Math.max(1.3,h*0.24), rr=h*0.28, seg=(x,w,c)=>{ if(w>0.4){ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(x,hy,w,h,Math.min(rr,w/2)); ctx.fill(); } };
   const fw=bw*Math.max(0,Math.min(1,o.hp/o.max)), tw=bw*Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), sw=bw*(o.shield||0);
