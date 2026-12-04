@@ -45,6 +45,24 @@ def run(cmd):
     if r.returncode: print(' '.join(cmd)); print(r.stderr[-2000:]); st(phase='lỗi', err=r.stderr[-600:]); sys.exit(1)
     return r
 
+# ♻️ (anh 04/12: "sửa chỉ cần sửa lại 1 đoạn xong ghép vào thôi") DỰNG THEO ĐOẠN có bộ nhớ: mỗi đoạn (mở đầu · từng khúc bản quay + sticker của khúc đó ·
+#    từng meme chèn) đặt tên theo DẤU VÂN TAY = lệnh ffmpeg + cỡ / ngày sửa mọi file đầu vào. Đoạn nào không đổi → lấy lại bản đã dựng, chỉ đoạn sửa mới dựng lại,
+#    rồi nối (chép luồng, không nén lại). Bộ nhớ: out/fan/<tên spec>.segs/ (đoạn không còn dùng tự xoá sau mỗi lần dựng). --fresh = dựng lại hết.
+import hashlib
+SCRIPT_ID = hashlib.sha1(open(os.path.abspath(__file__), 'rb').read()).hexdigest()[:12]   # nội dung script (không theo ngày sửa: git stash / pull đổi ngày mà code y nguyên)
+def _fp(parts):
+    h = hashlib.sha1()
+    for x in parts:
+        h.update(str(x).encode()); h.update(b'\0')
+        if isinstance(x, str) and os.path.isfile(x): stt = os.stat(x); h.update(('%d:%d' % (stt.st_size, int(stt.st_mtime))).encode())
+    return h.hexdigest()[:12]
+def cached(cache, tag, cmd, used, extra=()):
+    """cmd: lệnh ffmpeg, phần tử cuối là '{OUT}'. Trả về đường dẫn đoạn (dựng nếu chưa có)."""
+    o = os.path.join(cache, '%s_%s.mkv' % (tag, _fp(list(cmd[:-1]) + list(extra))))
+    used.add(o)
+    if os.path.exists(o) and '--fresh' not in sys.argv: print('  ♻️ giữ', os.path.basename(o)); return o
+    t = o + '.tmp.mkv'; run(cmd[:-1] + [t]); os.replace(t, o); print('  🔨 dựng', os.path.basename(o)); return o
+
 def dur_of(f):
     return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip() or 0)
 
@@ -107,69 +125,81 @@ def main():
     VENC = ['-threads', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
     AENC = ['-c:a', 'pcm_s16le', '-ar', str(SR), '-ac', '2']
     segs = []; LAB = {}   # nhãn từng đoạn (cho --segs)
-    # ---------- 1. MỞ ĐẦU: màn đen + dải comment trắng ngang màn + nhãn khiêu khích ----------
-    IN = float(S.get('intro', 3.5)); LA = float(S.get('label_at', 1.0))
-    com = Image.open(os.path.join(ROOT, S['comment'])).convert('RGB')
-    cw = P(min(1760, com.width))   # cùng tỉ lệ màn với bản 1920 (4K: ảnh comment phóng ×2)
-    ch = round(com.height * cw / com.width)
-    com = com.resize((cw, ch), Image.LANCZOS)
-    band_h = ch + P(40); band_y = round(H * 0.47 - band_h / 2)
-    base = Image.new('RGB', (W, H), (0, 0, 0)); ImageDraw.Draw(base).rectangle([0, band_y, W, band_y + band_h], fill=(255, 255, 255))
-    base.paste(com, ((W - cw) // 2, band_y + P(20)))
-    base.save(os.path.join(tmp, 'intro0.png'))
-    # 🏷️ nhãn khiêu khích XUẤT HIỆN có chuyển động (học tập 1 của anh): thẻ trắng trượt vào từ PHẢI rất nhanh (~0.22s),
-    #    vượt quá một chút rồi dừng (easeOutBack), chữ hiện dần theo sau. Vẽ từng khung bằng Pillow → ffmpeg.
-    tx = S.get('taunt', 'can bro solo my 3 random memes'); tsty = S.get('taunt_style', 'red'); rt = float(S.get('taunt_rot', 5))
-    lp = os.path.join(tmp, 'label.png'); lw, lh = label_png(tx, lp, tsty, rt, P(62), P(760))
-    bp = os.path.join(tmp, 'labelbox.png'); label_png(tx, bp, tsty, rt, P(62), P(760), draw_text=False)
-    LF, LB = Image.open(lp).convert('RGBA'), Image.open(bp).convert('RGBA')
-    lx, ly = (W - lw) // 2 - P(120), max(P(10), band_y - lh + P(30))
-    TR = float(S.get('taunt_in', 0.22)); SL = float(S.get('taunt_slide', 300)) * K
-    def ease_back(u, k=1.9): u -= 1; return 1 + (k + 1) * u ** 3 + k * u ** 2
-    def with_alpha(im, a):
-        if a >= 1: return im
-        im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * max(0, a)))); return im
-    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                           '-f', 'lavfi', '-t', str(IN), '-i', 'anullsrc=r=%d:cl=stereo' % SR, '-map', '0:v', '-map', '1:a', '-t', str(IN)] + VENC + AENC + [os.path.join(tmp, 'seg_intro.mkv')], stdin=subprocess.PIPE)
-    for n in range(int(round(IN * FPS))):
-        t = n / FPS; fr = base
-        if t >= LA:
-            u = min(1.0, (t - LA) / TR); fr = base.copy(); x = int(lx + SL * (1 - ease_back(u)))
-            box_a = min(1.0, u / 0.25); txt_a = max(0.0, min(1.0, (u - 0.3) / 0.6))
-            fr.paste(with_alpha(LB, box_a), (x, ly), with_alpha(LB, box_a))
-            if txt_a > 0: fr.paste(with_alpha(LF, txt_a), (x, ly), with_alpha(LF, txt_a))
-        ff.stdin.write(fr.tobytes())
-    ff.stdin.close(); ff.wait()
-    if ff.returncode: print('lỗi dựng mở đầu'); sys.exit(1)
-    segs.append(os.path.join(tmp, 'seg_intro.mkv')); LAB[segs[-1]] = 'mở đầu (comment + nhãn)'
+    CACHE = os.path.splitext(os.path.abspath(sys.argv[1]))[0] + '.segs'; os.makedirs(CACHE, exist_ok=True); USED = set()
+    _intro_fp = _fp([W, H, FPS, os.path.join(ROOT, S['comment']), S.get('taunt'), S.get('taunt_style'), S.get('taunt_rot'), S.get('intro'), S.get('label_at'), S.get('taunt_in'), S.get('taunt_slide'), SCRIPT_ID])
+    INTRO = os.path.join(CACHE, 'intro_%s.mkv' % _intro_fp); USED.add(INTRO)
+    _make_intro = not os.path.exists(INTRO) or '--fresh' in sys.argv
+    if not _make_intro: print('  ♻️ giữ', os.path.basename(INTRO))
+    if _make_intro:
+        # ---------- 1. MỞ ĐẦU: màn đen + dải comment trắng ngang màn + nhãn khiêu khích ----------
+        IN = float(S.get('intro', 3.5)); LA = float(S.get('label_at', 1.0))
+        com = Image.open(os.path.join(ROOT, S['comment'])).convert('RGB')
+        cw = P(min(1760, com.width))   # cùng tỉ lệ màn với bản 1920 (4K: ảnh comment phóng ×2)
+        ch = round(com.height * cw / com.width)
+        _tx0 = S.get('taunt', 'can bro solo my 3 random memes'); _lh0 = label_png(_tx0, os.path.join(tmp, 'label_m.png'), S.get('taunt_style', 'red'), float(S.get('taunt_rot', 5)), P(62), P(760))[1]
+        _room = H - P(20) - (_lh0 - P(30)) - P(40)   # (04/12) comment DÀI (InaudibleDisc) → thu nhỏ cho vừa, chừa chỗ nhãn khiêu khích phía trên (trước nhãn đè lên dòng đầu comment)
+        if ch > _room: cw = round(cw * _room / ch); ch = _room
+        com = com.resize((cw, ch), Image.LANCZOS)
+        band_h = ch + P(40); band_y = round(H * 0.47 - band_h / 2); band_y = min(H - band_h - P(10), max(band_y, _lh0 - P(30) + P(10)))
+        base = Image.new('RGB', (W, H), (0, 0, 0)); ImageDraw.Draw(base).rectangle([0, band_y, W, band_y + band_h], fill=(255, 255, 255))
+        base.paste(com, ((W - cw) // 2, band_y + P(20)))
+        base.save(os.path.join(tmp, 'intro0.png'))
+        # 🏷️ nhãn khiêu khích XUẤT HIỆN có chuyển động (học tập 1 của anh): thẻ trắng trượt vào từ PHẢI rất nhanh (~0.22s),
+        #    vượt quá một chút rồi dừng (easeOutBack), chữ hiện dần theo sau. Vẽ từng khung bằng Pillow → ffmpeg.
+        tx = S.get('taunt', 'can bro solo my 3 random memes'); tsty = S.get('taunt_style', 'red'); rt = float(S.get('taunt_rot', 5))
+        lp = os.path.join(tmp, 'label.png'); lw, lh = label_png(tx, lp, tsty, rt, P(62), P(760))
+        bp = os.path.join(tmp, 'labelbox.png'); label_png(tx, bp, tsty, rt, P(62), P(760), draw_text=False)
+        LF, LB = Image.open(lp).convert('RGBA'), Image.open(bp).convert('RGBA')
+        lx, ly = (W - lw) // 2 - P(120), max(P(10), band_y - lh + P(30))
+        TR = float(S.get('taunt_in', 0.22)); SL = float(S.get('taunt_slide', 300)) * K
+        def ease_back(u, k=1.9): u -= 1; return 1 + (k + 1) * u ** 3 + k * u ** 2
+        def with_alpha(im, a):
+            if a >= 1: return im
+            im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * max(0, a)))); return im
+        ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
+                               '-f', 'lavfi', '-t', str(IN), '-i', 'anullsrc=r=%d:cl=stereo' % SR, '-map', '0:v', '-map', '1:a', '-t', str(IN)] + VENC + AENC + [INTRO + '.tmp.mkv'], stdin=subprocess.PIPE)
+        for n in range(int(round(IN * FPS))):
+            t = n / FPS; fr = base
+            if t >= LA:
+                u = min(1.0, (t - LA) / TR); fr = base.copy(); x = int(lx + SL * (1 - ease_back(u)))
+                box_a = min(1.0, u / 0.25); txt_a = max(0.0, min(1.0, (u - 0.3) / 0.6))
+                fr.paste(with_alpha(LB, box_a), (x, ly), with_alpha(LB, box_a))
+                if txt_a > 0: fr.paste(with_alpha(LF, txt_a), (x, ly), with_alpha(LF, txt_a))
+            ff.stdin.write(fr.tobytes())
+        ff.stdin.close(); ff.wait()
+        if ff.returncode: print('lỗi dựng mở đầu'); sys.exit(1)
+        os.replace(INTRO + '.tmp.mkv', INTRO); print('  🔨 dựng', os.path.basename(INTRO))
+    segs.append(INTRO); LAB[INTRO] = 'mở đầu (comment + nhãn)'
     sfx = S.get('intro_sfx', [])   # 🔊 tiếng mở đầu trộn ở BƯỚC CUỐI theo giây tuyệt đối → chạy HẾT, tràn sang phần máy bốc (anh 25/11)
     st(phase='dán sticker', step=1)
     # ---------- 2. BẢN QUAY + CHÈN MEME ----------
     ins = sorted(S.get('inserts', []), key=lambda x: x['at'])
     stickers = [x for x in ins if x['kind'] == 'sticker']; fulls = [x for x in ins if x['kind'] == 'full']
-    # 2a. dán sticker lên bản quay (1 lần, cả bản)
-    rec2 = rec
-    if stickers:
-        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', rec]; fc = ''; vlast = '[0:v]'; am = ['[0:a]']
-        for k, s in enumerate(stickers):
-            m = X(s['media']); cmd += ['-ss', str(s.get('ss', 0)), '-t', str(s['dur']), '-i', m]
-            hh = int(H * s.get('h', 0.42)); idx = k + 1
-            fc += '[%d:v]fps=%d,%sscale=-2:%d,%sformat=yuva420p,setpts=PTS-STARTPTS+%s/TB[st%d];' % (idx, FPS, ('crop=%s,' % s['crop']) if s.get('crop') else '', hh, 'colorkey=0x00FF00:0.36:0.10,despill=type=green:mix=0.6:expand=0.2,' if s.get('key', True) else '', s['at'], k)
+    # 2a. ♻️ KHÚC BẢN QUAY [a, b] + sticker bắt đầu trong khúc đó → 1 đoạn riêng (sửa 1 sticker chỉ dựng lại đúng khúc chứa nó)
+    def rec_piece(a, b, tag):
+        sts = [x for x in stickers if a - 1e-6 <= x['at'] < b - 1e-6]
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-ss', '%.3f' % a, '-to', '%.3f' % b, '-i', rec]
+        if not sts: return cached(CACHE, tag, cmd + VENC + AENC + ['{OUT}'], USED)
+        fc = ''; vlast = '[0:v]'; am = ['[0:a]']
+        for k, s in enumerate(sts):
+            rt = s['at'] - a; m = X(s['media']); cmd += ['-ss', str(s.get('ss', 0)), '-t', str(s['dur']), '-i', m]
+            hh = int(H * s.get('h', 0.42)); idx = cmd.count('-i') - 1
+            fc += '[%d:v]fps=%d,%sscale=-2:%d,%sformat=yuva420p,setpts=PTS-STARTPTS+%.3f/TB[st%d];' % (idx, FPS, ('crop=%s,' % s['crop']) if s.get('crop') else '', hh, 'colorkey=0x00FF00:0.36:0.10,despill=type=green:mix=0.6:expand=0.2,' if s.get('key', True) else '', rt, k)
             pos = s.get('pos', 'br'); M40 = P(40); xx = {'br': 'W-w-%d' % M40, 'bl': str(M40), 'r': 'W-w-%d' % M40}.get(pos, 'W-w-%d' % M40); yy = 'H-h' if pos in ('br', 'bl') else '(H-h)/2'
-            fc += '%s[st%d]overlay=%s:%s:eof_action=pass:enable=\'between(t,%s,%s)\'[v%d];' % (vlast, k, xx, yy, s['at'], s['at'] + s['dur'], k); vlast = '[v%d]' % k
+            fc += '%s[st%d]overlay=%s:%s:eof_action=pass:enable=\'between(t,%.3f,%.3f)\'[v%d];' % (vlast, k, xx, yy, rt, rt + s['dur'], k); vlast = '[v%d]' % k
             snd = s.get('sound', 'self')
             if snd:
                 if snd == 'self': src = '[%d:a]' % idx
-                else: cmd += ['-i', X(snd)]; src = '[%d:a]' % (len(cmd) and (cmd.count('-i') - 1))
-                fc += '%saresample=%d,aformat=channel_layouts=stereo,volume=%s,adelay=%d|%d[sa%d];' % (src, SR, s.get('svol', 1.0), int(s['at'] * 1000), int(s['at'] * 1000), k); am.append('[sa%d]' % k)
+                else: cmd += ['-i', X(snd)]; src = '[%d:a]' % (cmd.count('-i') - 1)
+                fc += '%saresample=%d,aformat=channel_layouts=stereo,volume=%s,adelay=%d|%d[sa%d];' % (src, SR, s.get('svol', 1.0), int(rt * 1000), int(rt * 1000), k); am.append('[sa%d]' % k)
         fc += ''.join(am) + 'amix=inputs=%d:normalize=0:duration=first[a]' % len(am)
-        rec2 = os.path.join(tmp, 'rec_st.mkv'); run(cmd + ['-filter_complex', fc, '-map', vlast, '-map', '[a]'] + VENC + AENC + [rec2])
+        return cached(CACHE, tag, cmd + ['-filter_complex', fc, '-map', vlast, '-map', '[a]'] + VENC + AENC + ['{OUT}'], USED)
     # 2b. cắt bản quay ở mốc full-insert, chen clip meme vào giữa
     cut = 0.0
     for k, s in enumerate(fulls):
         at = s['at']; st(phase='chèn meme %d/%d: %s' % (k + 1, len(fulls), os.path.basename(X(s['media']))), step=2 + k)
         if at > cut + 0.02:
-            p = os.path.join(tmp, 'seg_r%02d.mkv' % k); run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '%.3f' % cut, '-to', '%.3f' % at, '-i', rec2] + VENC + AENC + [p]); segs.append(p); LAB[p] = 'bản quay %.1f→%.1fs' % (cut, at)
+            p = rec_piece(cut, at, 'rec%02d' % k); segs.append(p); LAB[p] = 'bản quay %.1f→%.1fs' % (cut, at)
         cut = at
         m = X(s['media']); d = float(s['dur']); ext = m.lower().rsplit('.', 1)[-1]
         cmd = ['ffmpeg', '-y', '-loglevel', 'error']
@@ -183,7 +213,7 @@ def main():
         else:
             vf = '[0:v]fps=%d,%sscale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,format=yuv420p,setsar=1' % (FPS, crop, boxw, boxh, W, H)
         if s.get('caption'):
-            cp = os.path.join(tmp, 'cap%02d.png' % k); cwid, chei = label_png(s['caption'], cp, 'black', 0, P(50), P(1100))
+            cp = os.path.join(CACHE, 'cap_%s.png' % _fp([s['caption'], W])); (os.path.exists(cp) or label_png(s['caption'], cp, 'black', 0, P(50), P(1100)))   # ảnh chữ giữ nguyên file → dấu vân tay đoạn không đổi
             cmd += ['-i', cp]; vf += '[mv];[mv][1:v]overlay=(W-w)/2:%s' % s.get('cap_y', 'H*0.80-h/2')
         vf += '[v]'
         ai = None; snd = s.get('sound', 'self')
@@ -191,9 +221,9 @@ def main():
         elif snd and snd != 'self': cmd += ['-i', X(snd)]; ai = '%d:a' % (cmd.count('-i') - 1)
         af = ('[%s]aresample=%d,aformat=channel_layouts=stereo,volume=%s,apad,atrim=0:%s[a]' % (ai, SR, s.get('svol', 1.0), d)) if ai \
             else 'anullsrc=r=%d:cl=stereo,atrim=0:%s[a]' % (SR, d)
-        p = os.path.join(tmp, 'seg_m%02d.mkv' % k); run(cmd + ['-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]', '-t', str(d)] + VENC + AENC + [p]); segs.append(p); LAB[p] = 'MEME ' + os.path.basename(m).rsplit('.', 1)[0] + ((' · ' + s['caption']) if s.get('caption') else '')
+        p = cached(CACHE, 'meme%02d' % k, cmd + ['-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]', '-t', str(d)] + VENC + AENC + ['{OUT}'], USED, [S.get('caption_font', ''), SCRIPT_ID] if s.get('caption') else []); segs.append(p); LAB[p] = 'MEME ' + os.path.basename(m).rsplit('.', 1)[0] + ((' · ' + s['caption']) if s.get('caption') else '')
     tail_end = S.get('rec_end', RD)
-    p = os.path.join(tmp, 'seg_rz.mkv'); run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '%.3f' % cut, '-to', '%.3f' % tail_end, '-i', rec2] + VENC + AENC + [p]); segs.append(p); LAB[p] = 'bản quay %.1fs→hết (trận)' % cut
+    p = rec_piece(cut, tail_end, 'recz'); segs.append(p); LAB[p] = 'bản quay %.1fs→hết (trận)' % cut
     st(phase='nối + cân độ to', step=_ST['steps'] - 1)
     # ---------- 3. NỐI + CÂN ĐỘ TO −14 LUFS ----------
     lst = os.path.join(tmp, 'list.txt'); open(lst, 'w').write(''.join("file '%s'\n" % s for s in segs))
@@ -216,6 +246,9 @@ def main():
         json.dump({'segs': L, 'sfx': [[X(f), t, v] for f, t, v in sfx], 'gain_db': g, 'out': out}, open(os.path.join(SD, 'segs.json'), 'w'), ensure_ascii=False, indent=1)
         print('✂️ %d đoạn → %s' % (len(L), SD))
     shutil.rmtree(tmp)
+    for f in os.listdir(CACHE):   # đoạn cũ không còn dùng → xoá (giữ máy nhẹ)
+        fp = os.path.join(CACHE, f)
+        if fp not in USED and not (f.startswith('cap_') and f.endswith('.png')): os.remove(fp)
     st(phase='xong', step=_ST['steps'], done=out)
     print('✅ %s  (%.1fs, độ to %+.1f dB → −14 LUFS)' % (out, dur_of(out), g))
 

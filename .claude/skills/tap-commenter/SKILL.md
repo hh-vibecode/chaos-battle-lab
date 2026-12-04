@@ -11,6 +11,9 @@ Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh t
 
 ✅ (04/12) Lỗi treo của `render-fan.js` đã sửa: bước tải sẵn ảnh chờ ảnh của nhóm tài nguyên CHƯA MỞ (boot.js hoãn tải, vd summonercat) → giờ mở nhóm mọi meme trước (`ASSETS.loadChar`) + hạn chờ 20s/ảnh, in ảnh nào kẹt.
 
+♻️ (anh 04/12) `fan-edit.py` DỰNG THEO ĐOẠN có bộ nhớ (`out/fan/<spec>.segs/`): mở đầu · từng khúc bản quay (kèm sticker trong khúc) · từng meme chèn. Sửa spec rồi chạy lại → chỉ dựng lại đoạn bị đổi, còn lại lấy bản cũ rồi nối (~1 phút thay vì ~10). `--fresh` = dựng lại hết. Comment quá dài tự thu nhỏ cho nhãn khiêu khích khỏi đè.
+🧹 Tập đã ĐĂNG công khai → xoá hết file của tập (out/fan/pN*, .segs, bản trên Desktop); tập LÊN LỊCH thì giữ (CLAUDE.md).
+
 ## 0. Ảnh comment + số thứ tự (anh dặn 25/11)
 - Mỗi commenter trong `FAN_SKILLS` có `q` (số hàng chờ #1, #2…) hoặc `part` (đã lên tập P1…P6) — màn chọn commenter hiện badge số + 💬
   và **ẢNH CHỤP COMMENT THẬT** của người đang chọn ngay dưới lưới.
