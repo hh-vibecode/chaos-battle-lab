@@ -14043,7 +14043,7 @@ const STV_BLK=['WOOD','STONE','IRON','GOLD','DIAMOND'], STV_BLK_W=[35,30,18,12,5
 const STV_BLK_COL=['#8a6a3c','#8f8f8f','#d8af93','#fcee4b','#4aedd9'];
 const STV_DMG={ hand:32, stick:25, sword:[42,50,55,64], axe:[55,64,70,84] };   // (04/12) đo vs Popcat bất tử: bản ×1/0,7 ra 1200–1870 dame/25s → hạ ~30%
 const STV_SWING={ hand:_stvT(0.42), stick:_stvT(0.45), sword:_stvT(0.45), axe:_stvT(0.55) }, STV_REST={ hand:_stvT(0.38), stick:_stvT(0.4), sword:_stvT(0.4), axe:_stvT(0.55) };
-const STV_CRIT=1.5, STV_CRIT_EXTRA=_stvT(0.15), STV_FIRST_DIG=_stvT(1.0), STV_DIG_CD=_stvT(1.5), STV_DIG_T=_stvT(0.5), STV_CRAFT_T=_stvT(0.5), STV_HOLE_T=_stvT(0.7);   // (anh 04/12) đào 0.5s, hồi 1.5s · hố LIỀN lại ngay sau ~0.7s (không để đầy sân)
+const STV_CRIT=1.5, STV_CRIT_EXTRA=_stvT(0.15), STV_FIRST_DIG=_stvT(1.0), STV_DIG_CD=_stvT(2.0), STV_DIG_T=_stvT(0.5), STV_CRAFT_T=_stvT(0.5), STV_HOLE_T=_stvT(0.7), STV_DIG2=0.25;   // (anh 04/12) đào 0.5s, hồi 2s, 25% ra 2 khối 1 lúc · hố LIỀN lại sau ~0.7s
 const STV_CHOP_CD=_stvT(4), STV_CHOP_T=_stvT(0.5), STV_CHOP_MUL=1.4, STV_CHOP_STUN=_stvT(0.6), STV_CHOP_RANGE=70;
 const STV_SHIELD=[0,0.15,0.25,0.35], STV_ARMOR=0.3, STV_BEACON_T=_stvT(6), STV_BEACON_MUL=1.35, STV_BEACON_SPD=0.7;
 const STV_THROW=[22,28,35,38,55], STV_ARROW_DMG=30, STV_PEARL_DMG=80, STV_ANVIL_DMG=110, STV_ANVIL_STUN=_stvT(0.8), STV_APPLE_HEAL=180;
@@ -14089,10 +14089,9 @@ function _stvTick(f){ const S=_stvS(f);
   if(S.atkCd>0) S.atkCd--; if(S.digCd>0) S.digCd--; if(S.chopCd>0) S.chopCd--; if(S.buffT>0) S.buffT--;
   if((f.stun||0)>0 || _hardCC(f)){ if(S.ph && S.ph!=='craft') _stvCancel(S); return; }
   if(S.ph){ S.t++; _stvPhase(f,S); return; }
-  if(S.inv.length>=3){ S.ph='craft'; S.t=0; S.T=STV_CRAFT_T; S.res=_stvRecipe(S.inv); S.craftInv=S.inv.slice(); return; }
+  if(S.inv.length>=3){ S.ph='craft'; S.t=0; S.T=STV_CRAFT_T; S.res=_stvRecipe(S.inv.slice(0,3)); S.craftInv=S.inv.slice(0,3); return; }
   const [o,gap]=_stvNear(f);
   if(o) S.dir=Math.sign(o.x-f.x)||S.dir;
-  if(o && gap>f.size+12){ const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1, sp=Math.max(1.5,Math.hypot(f.vx||0,f.vy||0)); f.vx+=(dx/d*sp-f.vx)*0.12; f.vy+=(dy/d*sp-f.vy)*0.12; }   // 🧭 người chơi Minecraft: chủ động đi về phía địch gần nhất (không lang thang)
   if(S.ax>=0 && S.chopCd<=0 && o && gap<=f.size+STV_CHOP_RANGE){ S.ph='chop'; S.t=0; S.T=STV_CHOP_T; S.tgt=o; playSample('stv_swing',0.6,0.3); return; }
   if(S.digCd<=0){ S.ph='dig'; S.t=0; S.T=STV_DIG_T; return; }
   if(o && gap<=f.size+45 && S.atkCd<=0){ const k=_stvKind(S); S.hitN++; S.crit=S.hitN%3===0; S.kind=k; S.ph='atk'; S.t=0; S.T=STV_SWING[k]+(S.crit?STV_CRIT_EXTRA:0); S.tgt=o;
@@ -14121,8 +14120,9 @@ function _stvPhase(f,S){ const o=S.tgt, ok=o && !o.dead && o.hp>0;
     if(S.t===1 || S.t===Math.round(S.T*0.5)) playSample('stv_dig',0.6,0.35);
     if(S.t%4===0) for(let i=0;i<2;i++) particles.push({x:hx+(Math.random()-0.5)*10*u,y:hy-4*u,vx:(Math.random()-0.5)*2.2,vy:-1.2-Math.random()*1.8,color:i?'#6d4c2f':'#8a6a3c',gravity:0.15,life:16,maxLife:16,size:2+Math.random()*2});
     if(S.t>=S.T){ const b=_stvBlockRoll(); _stvDigSpot(f,S,b); S.inv.push(b); S.digCd=STV_DIG_CD; _stvCancel(S);
-      stvFx.push({k:'pick',b,f,x:hx,y:hy,t:0,T:_stvT(0.35)}); playSample('stv_pop',0.7,0.3); } return; }
-  if(S.ph==='craft'){ if(S.t>=S.T){ const R=S.res; S.inv=[]; S.crafts++; playSample(S.crafts===1?'stv_craft':'stv_lvl',S.crafts===1?0.95:0.55,S.crafts===1?null:0.7); _stvCancel(S); _stvApply(f,S,R); } return; }
+      stvFx.push({k:'pick',b,f,x:hx,y:hy,t:0,T:_stvT(0.35)}); playSample('stv_pop',0.7,0.3);
+      if(Math.random()<STV_DIG2){ const b2=_stvBlockRoll(); S.inv.push(b2); stvFx.push({k:'pick',b:b2,f,x:hx+S.dir*8*u,y:hy-6*u,t:0,T:_stvT(0.42)}); } } return; }   // 🎲 25%: rơi ra 2 khối
+  if(S.ph==='craft'){ if(S.t>=S.T){ const R=S.res; S.inv=S.inv.slice(3); S.crafts++; playSample(S.crafts===1?'stv_craft':'stv_lvl',S.crafts===1?0.95:0.55,S.crafts===1?null:0.7); _stvCancel(S); _stvApply(f,S,R); } return; }
   if(S.ph==='use'){ const U=S.use; if(U && U.at.includes(S.t)){ const [e]=_stvNear(f); U.fn(f,S,e,U.at.indexOf(S.t)); } if(S.t>=S.T) _stvCancel(S); } }
 // ⛏️ chỗ đào: chạm tường trái / phải / trên → khoét đúng đoạn viền đó (chỉ hình) · không thì lỗ đất trên sàn
 function _stvDigSpot(f,S,b){ const u=W/480, N=GC_EDGE_N, m=8*u;
@@ -16361,7 +16361,7 @@ const CHAR_FACTS = {
 const CHAR_BLURB = {
   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 10, and every strike after it deals 30 more (10, 40, 70 … up to 190), so the more hits connect, the harder it gets. The combo resets when the clip loops. Every punch fires a black ink brush stream. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
   summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls.",
-  steve: "Starts bare-handed: punches, every 3rd hit a jumping crit. Every 2s digs the floor (or the wall he touches) for a random block — wood, stone, iron, gold or diamond. Three blocks craft something: a sword or axe (the axe stun-chops every 4s), flint and steel, a bow, an ender pearl that warps the enemy into the sky, a shield, a Chicken Jockey, a falling anvil, an Iron Golem, a lava bucket, a golden apple, full diamond armor or a beacon.",
+  steve: "Starts bare-handed: punches, every 3rd hit a jumping crit. Every 2.5s digs the floor (or the wall he touches) for a random block — wood, stone, iron, gold or diamond. Three blocks craft something: a sword or axe (the axe stun-chops every 4s), flint and steel, a bow, an ender pearl that warps the enemy into the sky, a shield, a Chicken Jockey, a falling anvil, an Iron Golem, a lava bucket, a golden apple, full diamond armor or a beacon.",
   meowl: "Every 1.9s it takes off, glides over the nearest enemy and dives talons first (120, knockback), leaving owl footprints. NEW SOUL: at 7s or 60% HP, then every 15s, it perches and sings for 4.2s while down drifts like snow: every enemy stands entranced and is pulled toward it, taking 45 every half second as feathers stick to it, while Meowl heals 30 per beat. The song ends with a HOOT: the feathers burst off and throw enemies back.",
   gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 60% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Two separate moves, each on its own 3s cooldown, with a loud meow: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (300); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (200 area).",
   battlecat: "Lives on money. While nothing hits it, the coins above its head grow exponentially (50 coins, doubling every 3s). One hit and it drops everything: the coins fly together into the most expensive cat it can afford. Wall Cat 100 (shoves, no damage, enemies target it first), Leg Cat 150 (long sweeping kick), two Crazed Macho Cats 250 (double shove), Can Can Cat 450 (nonstop high kicks), Titan Cat 800 (ground stomp), Bahamut Cat 2,000 (6-hit rush). At 5,000 coins, 20s without being hit, it buys the Cat God: one touch of a finger and the opponent is gone. No normal attack, but it bites anything it touches for 50.",
@@ -23271,7 +23271,7 @@ class Fighter {
     if(this.type==='slapcat' && (this._slapFreeze||0)>0){ this.vx*=0.7; this.vy*=0.7; this.x+=this.vx; this.y+=this.vy; return; }
     // 🐱 LOOOONG CAT: đầu rắn tự săn mồi (xem _lcMove), không dùng AI lang thang/đuổi địch
     if(this._stvFly){ this.vx=0; this.vy=0; return; }   // 🌌 đang bị Ngọc Ender / Iron Golem đưa lên trời
-    if(this.type==='steve' && _stvBusy(this)){ this.vx=0; this.vy=0; return; }   // ⛏️ đang đánh / đào / chế / dùng đồ: đứng tại chỗ (bổ choáng tự lao tới)
+    if(this.type==='steve' && this._stv && this._stv.ph==='chop'){ this.vx=0; this.vy=0; return; }   // ⛏️ (anh 04/12) Steve đi lại như meme thường; chỉ lúc nhảy bổ rìu là tự lao tới
     if(this.type==='meowl' && _mwlBusy(this)){ this.vx=0; this.vy=0; return; }
     if(this.type==='gigachadcat' && _gkBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 😼 đang tóm / nhổ sàn: đứng tấn
     if(this.type==='loooongcat'){ if(this._lcPath){ _lcMove(this); return; } if(_lcWalk(this)) return; }   // chưa nối góc: đi lang thang như meme thường, tới GẦN 1 trong 4 cổng góc mới chui (anh 26/11)
