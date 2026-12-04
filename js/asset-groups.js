@@ -128,6 +128,8 @@ window.ASSET_GROUP={
 "assets/avatars/perry/avatarUrl.webp": "perry",
 "assets/avatars/perry/thumb.webp": "critical",
 "assets/img/perry/PR_AGENT.webp": "perry",
+"assets/audio/pr_theme.mp3": "perry",
+"assets/audio/pr_chatter.mp3": "perry",
 "assets/audio/owl_newsoul.mp3": "meowl",
 "assets/audio/owl_hoot.mp3": "meowl",
 "assets/audio/owl_flap.mp3": "meowl",

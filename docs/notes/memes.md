@@ -359,6 +359,6 @@
 - Máu tụt QUA mốc 500 lúc đang là Agent P → về thú (đèn chập chờn tắt), lại chờ 2s nghe nhạc hiệu rồi biến lại. Hồi máu ở dạng thú lên trên 500 rồi tụt lại → về thú tiếp.
 - Số liệu Claude TỰ ĐẶT (anh chưa cho) — chỉnh ở dòng hằng số `PR_*`. Thử bằng render-match --sim với Huh Cat: thua 8/8 nhưng SÁT (Huh Cat còn 93–274), Perry gây ~750–900 dame / ~22s.
 - ✅ (04/12) ẢNH: dùng ảnh anh để ở D:	ools	mpperry (02/12) — avatar = thú mỏ vịt bò 4 chân (images.png, lật quay PHẢI) · Agent P = images.jpg đứng đội mũ (`assets/img/perry/PR_AGENT.webp`, `PR_AG_IMG`, đổi ảnh khi `_prAgent`). Tách nền bằng tô loang từ mép (viền đen kín). Clip phông xanh FlipaClip cùng thư mục: câm, không dùng.
-- ⏸️ CÒN: 2 TIẾNG bên dưới (chưa có thì không phát).
-  (2) 2 TIẾNG — `pr_theme` (đoạn nhạc hiệu, CẮT KẾT THÚC NGAY SAU chữ "Agent P" để lean) + `pr_chatter` (3 tiếng kêu); có file → khai `AUDIO_SAMPLES` + `js/asset-groups.js` + chỉnh `PR_AGENT_AT` cho khớp đúng chữ "Agent P".
+- ✅ (04/12) TIẾNG anh gửi: `pr_theme` = nhạc vào hang Agent P từ TikTok @sporty_spawn 7659361818669894925 (cảnh 2, đoạn 9.22–12.85s; dò chữ bằng faster-whisper D:	oolswhisper-venv: "Agent" 11.76s, phách "P!" 12.32s) → `PR_AGENT_AT` 3.10s, biến hình đúng tiếng "P!" · `pr_chatter` = YouTube rVN0TTrDmGg "Perry The Platypus Growl" đoạn 0.15–0.75s (nén + limiter, -17.5 LUFS).
+  (cũ, đã xong 04/12) 2 TIẾNG — `pr_theme` (đoạn nhạc hiệu, CẮT KẾT THÚC NGAY SAU chữ "Agent P" để lean) + `pr_chatter` (3 tiếng kêu); có file → khai `AUDIO_SAMPLES` + `js/asset-groups.js` + chỉnh `PR_AGENT_AT` cho khớp đúng chữ "Agent P".
 - Tiếng đòn dùng tiếng chung: `lc_chomp` (cắn), `se_step_in` / `se_punch_high` / `se_kick` / `se_swing_kick` (karate), `se_whoosh_fast` / `se_impact_stop` / `se_punch_heavy` (móc câu).
