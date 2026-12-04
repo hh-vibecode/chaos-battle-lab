@@ -23210,7 +23210,7 @@ class Fighter {
     if(this.type==='breadcat' && this._bc && (this._bc.px||this._bc.jam>0)){ this.vx=0; this.vy=0; return; }   // 🍞 đang xoay vô cực / khựng lại vì gãy nghịch lý   // 🦫 đang gồng / hét biến hình / khựng dồn khí
     if(this.type==='catvader' && this._cvForce && this._cvForce.t<CV_FORCE_HOLD){ this.vx=0; this.vy=0; return; }   // ⚔️ đang mở vùng Force: đứng yên, khỏi tự lao vào đạn
     if(this.type==='mechaniccat' && this._gd && (this._gd.work>0||this._gd.board>0||this._gd.slashT>0||this._gd.aimT>0)){ this.vx=0; this.vy=0; return; }   // 🤖 đang lắp / phóng vào buồng lái / Gundam đang chém-ngắm
-    if(this.type==='poordog' && this._pd && this._pd.st==='lie'){ this.vx=0; this.vy=0; return; }   // 🥣 đang nằm   // 👁️ đang tan biến / đâm sau lưng
+    if(this.type==='poordog' && this._pd && this._pd.st==='lie'){ if(Math.hypot(this.vx,this.vy)>0.3){ this.vx*=0.94; this.vy*=0.94; this.x+=this.vx; this.y+=this.vy; } else { this.vx=0; this.vy=0; } return; }   // 🥣 đang nằm: không tự đi, nhưng bị đẩy (hét, va…) thì trượt NGAY theo lực rồi nằm im (anh 04/12: trước nằm thì đứng im, dậy mới bị đẩy)   // 👁️ đang tan biến / đâm sau lưng
     // đang lao vào sân (nhập trận) → chưa di chuyển logic
     if(this._entryTimer>0){ this.vx=0; this.vy=0; return; }
     if(this.type==='catexe' && _cxNR(this)){ _cxNrMove(this); return; }   // 💻 Not Responding: lao thẳng, dội tường
