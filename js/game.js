@@ -4289,7 +4289,7 @@ function _scHeadDraw(){
     // con số
     const pop=f._scPop>0 ? 1+0.45*Math.sin(f._scPop/18*Math.PI) : 1;
     const fs=Math.round((13+Math.min(20,v/14))*pop), jit=L>=2?(L-1)*0.9:0;
-    const nx=f.x+(Math.random()-0.5)*jit*2, ny=f.y-f.size-30+(Math.random()-0.5)*jit*2;
+    const nx=f.x+(Math.random()-0.5)*jit*2, ny=_footY(f)+12+(Math.random()-0.5)*jit*2;   // 👣 (anh 04/12: số dame che thanh máu) xuống DƯỚI CHÂN như mọi số đếm khác
     ctx.font=`900 ${fs}px "Press Start 2P", monospace`; ctx.textAlign='center'; ctx.textBaseline='middle';
     const txt=(L>=3?'💀':'')+v;
     ctx.shadowColor=col; ctx.shadowBlur=4+L*4+(L>=2?4*Math.sin(tt*0.3):0);
@@ -4299,9 +4299,9 @@ function _scHeadDraw(){
     // tia lửa bốc lên từ con số (mức ≥3)
     if(L>=3 && Math.random()<0.5) particles.push({x:nx+(Math.random()-0.5)*fs*1.5,y:ny-fs*0.4,vx:(Math.random()-0.5)*0.6,vy:-1-Math.random()*1.2,color:Math.random()<0.5?'#ff3d00':'#ffab00',gravity:0,life:20,maxLife:20,size:1.5+Math.random()*1.5,isFire:true});
     // vòng tiến độ tới cú hét
-    const pr=Math.min(1,(f._scTick||0)/SC_SCREAM_EVERY), cy2=ny+fs*0.5+8;
-    ctx.lineWidth=2.5; ctx.strokeStyle='rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(f.x,cy2,4.5,0,Math.PI*2); ctx.stroke();
-    ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(f.x,cy2,4.5,-Math.PI/2,-Math.PI/2+pr*Math.PI*2); ctx.stroke();
+    const pr=Math.min(1,(f._scTick||0)/SC_SCREAM_EVERY), cy2=_footY(f)+12, cx2=f.x+ctx.measureText(txt).width/2+10;   // vòng tiến độ tới cú hét: cạnh PHẢI con số
+    ctx.lineWidth=2.5; ctx.strokeStyle='rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(cx2,cy2,4.5,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(cx2,cy2,4.5,-Math.PI/2,-Math.PI/2+pr*Math.PI*2); ctx.stroke();
     ctx.restore();
   }
 }
@@ -19016,7 +19016,7 @@ function _gaugePaint(f,k,c0,c1,flash){ const w=f.size*HP_BAR_W, x=f.x-w/2, y=_ga
   const g=ctx.createLinearGradient(x,0,x+w,0); g.addColorStop(0,c0); g.addColorStop(1,c1); ctx.fillStyle=g; ctx.fillRect(x,y,fw,GAUGE_H);
   if(flash>0){ ctx.fillStyle=`rgba(255,255,255,${flash})`; ctx.fillRect(x,y,fw,GAUGE_H); } }
 const FOOT_OWN=new Set(['steve','doge','grumpycat','mewingcat','chillguy','angrycat','smartguy','hecker','boxingcat','ricardo','calmdog','battlecat','morsecat','rubikcat','supremearbiter','sans','drivercat','gigachad']);
-const _footY=f=>f.y+f.size*1.28+6, _footY2=f=>_footY(f)+(FOOT_OWN.has(f.type)?22:0);
+const _footY=f=>f.y+f.size*1.28+6, _footY2=f=>_footY(f)+(f.type==='screamcat'?34:FOOT_OWN.has(f.type)?22:0);   // Scream Cat: số dame to dưới chân → dấu địch gắn (karma…) lùi thêm
 const _hpCol=p=>p>0.55?'#3ecf5a':p>0.28?'#ffab2e':'#ff4d4d';
 function _drawUnitHpBar(u){
   _arPin(u);   // 🗿 quân triệu hồi đang là tượng: ghim lại đúng chỗ trước khi vẽ
