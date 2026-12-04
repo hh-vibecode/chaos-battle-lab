@@ -27628,6 +27628,7 @@ class Fighter {
       // 📏 ẢNH HẸP NGANG (bề ngang < 80% chiều cao, đã cắt sát nội dung): cạnh dài bị kéo bằng 2×size nên con ảnh dọc
       //    trông bé hơn hẳn con ảnh vuông cùng size → phóng phần HÌNH thêm 10% (hitbox giữ nguyên). Chill Guy đã tăng size riêng.
       if(dw/dh < SLIM_ASP && this.type!=='chillguy' && !(fanCtx && this.slotIdx===0)){ dw*=SLIM_K; dh*=SLIM_K; }
+      { const _hh=dh*Math.abs(scaleY||1)/2; this._visHalf=this._visHalf ? this._visHalf+(_hh-this._visHalf)*0.15 : _hh; }   // 🩸 nửa chiều cao HÌNH thật (mượt) → thanh máu nằm trên đỉnh hình, không đè người (anh 04/12)
       if(this.type==='bruceleecat') this._kfVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 🥋 khung clip vừa vẽ → dải mực bám nắm đấm
       if(this.type==='gigachad') this._gcVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft, punch:img===GC_PUNCH};   // 🗿 khung hình THẬT vừa vẽ → máy quay / chân chạm sàn / VFX nắm đấm dùng
       // 👁️ MR. FOLK: chốt TOẠ ĐỘ THẾ GIỚI của 2 con mắt để tia laze bắn ra ĐÚNG từ mắt. Tỉ lệ (u,v) đo THẲNG
@@ -29054,7 +29055,7 @@ class Fighter {
     const _gcBigBar=this.type==='gigachad' && this.size>=(this._gcBaseSize||this.size)*GIGACHAD_BIG_MUL;   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : s;
     const _hpOld=!!duoCtx || _sxUt(), bw=barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
-    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : _hpBarY(this), by=_hpOld ? _hyTop : _hy-HPB_NUM-1, bh=_hpOld ? 7 : HPB_H+HPB_NUM+1;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(6,Math.min(_hpBarY(this)-3, this.y-(this._visHalf||0)*0.94-HPB_H-(CD_OF[this.type]?8:0))), by=_hpOld ? _hyTop : _hy-HPB_NUM-1, bh=_hpOld ? 7 : HPB_H+HPB_NUM+1;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
