@@ -386,7 +386,7 @@
   | 3 kim cương | Full giáp kim cương (−30% dame) + kiếm kim cương |
   | sắt+vàng+kc | Đèn hiệu (6s: dame ×1.35, đánh nhanh hơn) |
   | còn lại | Ném 3 khối |
-- Số Claude TỰ ĐẶT (báo anh): `STV_DMG` tay 32 · que 25 · kiếm 42/50/55/64 · rìu 55/64/70/84 · bổ ×1.4 choáng 0.6s · Jockey 200 máu 26 dame/0.6s · Golem 38 dame/1.1s, tung 90.
-  Đo cân (popcat vô hạn máu): bản có lướt tới 1206–1874 dame / 25s (quá khoẻ) → đã hạ ~30%, CHƯA đo lại (hết lượt 10 trận). Lần sau đo lại 2–3 trận.
+- Số Claude TỰ ĐẶT (báo anh): `STV_DMG` (anh 04/12 "tăng lên tí") tay 40 · que 32 · kiếm 54/64/70/82 · rìu 70/82/90/108 · địch trong ~3 thân (size+130) thì VỌT tới chém · bổ ×1.4 choáng 0.6s · Jockey 200 máu 26 dame/0.6s · Golem 38 dame/1.1s, tung 90.
+  Đo cân (popcat vô hạn máu, 04/12): đi lại như meme + dame cũ = ~690 · chỉ tăng dame = vẫn ~650 (chỉ 7 đòn trúng / 25s) · thêm vọt tới chém = 897–956 (10–13 đòn trúng). Gặp Maxwell bản trước thua 10/10 — chưa thử lại bản này.
 - Tiếng: tiếng SFX Minecraft ngắn (`stv_*`) + câu "I… am Steve" / "FLINT AND STEEL!" / "CHICKEN JOCKEY!" của phim A Minecraft Movie (viral). Không dùng nhạc C418.
 - Ý tưởng điểm nhấn (bàn với anh): trận nào Steve ra 3 kim cương (5%³ hiếm) → khoảnh khắc "full diamond" là điểm nhấn tự nhiên; lọc seed có craft hiếm (giáp / Golem / Ender).
