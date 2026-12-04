@@ -18845,7 +18845,21 @@ function _camPageFlash(a, dk, black){
 function _lowTier(u){ return (u && (u.maxHp||0)<=250); }
 // 🩸 (anh 03/12: "thanh máu mình khó nhìn quá") KIỂU MỚI: SỐ MÁU to trắng viền đen nằm TRÊN, thanh dày màu phẳng viền đen đậm ở dưới. Vẽ chung cho meme + quân triệu hồi + cảnh Gary (_hpBarPaint).
 const HP_BAR_W=1.5, HPB_H=9, HPB_NUM=17;   // bề ngang = ×cỡ meme (~14% bề ngang video) · thanh cao 9 · số cao 17
-function _hpBarPaint(cx,hy,bw,h,o){   // hy = mép trên thanh · o: hp, max, trail, col, num (cỡ chữ, 0 = không số), ncol, shield (0..1)
+// 👾 (anh 04/12, thử) thanh máu kiểu GAME PIXEL — chọn bằng ?hpstyle=pixel | pixelseg (mặc định giữ kiểu hiện tại). Khối vuông, góc khuyết 1 ô, viền đen, 3 tông phẳng, số font pixel bóng cứng.
+const HPB_STYLE=(()=>{ try{ return new URLSearchParams(location.search).get('hpstyle')||''; }catch(e){ return ''; } })();
+const _PXC=p=>p>0.55?['#2f9e44','#5fd35a','#b6f59a']:p>0.28?['#c77d0a','#f5b630','#ffe28a']:['#b3261e','#ef4b44','#ff9d8f'];
+function _hpBarPixel(cx,hy,bw,h,o){ const q=h/5, x0=Math.round((cx-bw/2)/q)*q, n=Math.round(bw/q), y0=hy, R=(i,j,w,hh,c)=>{ ctx.fillStyle=c; ctx.fillRect(x0+i*q,y0+j*q,w*q,hh*q); };
+  const pct=Math.max(0,Math.min(1,o.hp/o.max)), tr=Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), f=Math.round(n*pct), t=Math.round(n*tr), C=o.col||_PXC(pct)[1], P=_PXC(pct), seg=HPB_STYLE==='pixelseg';
+  R(0,-1,n,1,'#0b0b12'); R(0,5,n,1,'#0b0b12'); R(-1,0,1,5,'#0b0b12'); R(n,0,1,5,'#0b0b12');   // viền đen, góc khuyết
+  R(0,0,n,5,'#262838'); R(0,4,n,1,'#1a1b26');
+  if(t>f) R(0,0,t,5,'#fff1a8');
+  if(f>0){ if(seg){ for(let i=0;i<f;i+=3){ const w=Math.min(2,f-i); R(i,0,w,5,P[1]); R(i,0,w,1,P[2]); R(i,4,w,1,P[0]); } }
+    else { R(0,0,f,5,o.col?C:P[1]); R(0,0,f,1,o.col?'rgba(255,255,255,0.45)':P[2]); R(0,4,f,1,o.col?'rgba(0,0,0,0.3)':P[0]); } }
+  if(!o.num) return; const fs=Math.round(o.num*0.62*10)/10, t2=String(Math.ceil(o.hp)), ty=y0-q*2.2;
+  ctx.font=`${fs}px "Press Start 2P",monospace`; ctx.textAlign='center'; ctx.textBaseline='bottom'; const d=Math.max(1,fs*0.14);
+  ctx.fillStyle='#0b0b12'; for(const [dx,dy] of [[-d,0],[d,0],[0,-d],[0,d],[d,d],[d*2,d*2]]) ctx.fillText(t2,cx+dx,ty+dy);   // viền + bóng cứng kiểu pixel
+  ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t2,cx,ty); }
+function _hpBarPaint(cx,hy,bw,h,o){ if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelseg') return _hpBarPixel(cx,hy,bw,h,o);   // hy = mép trên thanh · o: hp, max, trail, col, num (cỡ chữ, 0 = không số), ncol, shield (0..1)
   const bx=cx-bw/2, e=Math.max(1.3,h*0.24), rr=h*0.28, seg=(x,w,c)=>{ if(w>0.4){ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(x,hy,w,h,Math.min(rr,w/2)); ctx.fill(); } };
   const fw=bw*Math.max(0,Math.min(1,o.hp/o.max)), tw=bw*Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), sw=bw*(o.shield||0);
   ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(bx-e,hy-e,bw+sw+e*2,h+e*2,rr+e); ctx.fill();
