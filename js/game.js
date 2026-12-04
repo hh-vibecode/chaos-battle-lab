@@ -14043,7 +14043,7 @@ const STV_BLK=['WOOD','STONE','IRON','GOLD','DIAMOND'], STV_BLK_W=[35,30,18,12,5
 const STV_BLK_COL=['#8a6a3c','#8f8f8f','#d8af93','#fcee4b','#4aedd9'];
 const STV_DMG={ hand:32, stick:25, sword:[42,50,55,64], axe:[55,64,70,84] };   // (04/12) đo vs Popcat bất tử: bản ×1/0,7 ra 1200–1870 dame/25s → hạ ~30%
 const STV_SWING={ hand:_stvT(0.42), stick:_stvT(0.45), sword:_stvT(0.45), axe:_stvT(0.55) }, STV_REST={ hand:_stvT(0.38), stick:_stvT(0.4), sword:_stvT(0.4), axe:_stvT(0.55) };
-const STV_CRIT=1.5, STV_CRIT_EXTRA=_stvT(0.15), STV_FIRST_DIG=_stvT(1.0), STV_DIG_CD=_stvT(2.0), STV_DIG_T=_stvT(0.5), STV_CRAFT_T=_stvT(0.5);
+const STV_CRIT=1.5, STV_CRIT_EXTRA=_stvT(0.15), STV_FIRST_DIG=_stvT(1.0), STV_DIG_CD=_stvT(1.5), STV_DIG_T=_stvT(0.5), STV_CRAFT_T=_stvT(0.5), STV_HOLE_T=_stvT(0.7);   // (anh 04/12) đào 0.5s, hồi 1.5s · hố LIỀN lại ngay sau ~0.7s (không để đầy sân)
 const STV_CHOP_CD=_stvT(4), STV_CHOP_T=_stvT(0.5), STV_CHOP_MUL=1.4, STV_CHOP_STUN=_stvT(0.6), STV_CHOP_RANGE=70;
 const STV_SHIELD=[0,0.15,0.25,0.35], STV_ARMOR=0.3, STV_BEACON_T=_stvT(6), STV_BEACON_MUL=1.35, STV_BEACON_SPD=0.7;
 const STV_THROW=[22,28,35,38,55], STV_ARROW_DMG=30, STV_PEARL_DMG=80, STV_ANVIL_DMG=110, STV_ANVIL_STUN=_stvT(0.8), STV_APPLE_HEAL=180;
@@ -14202,7 +14202,7 @@ function _stvWorldTick(){
     if(F.k==='anvil' && F.t+1===F.T){ const o=F.o; if(o && !o.dead && o.hp>0){ _mwlHit(o,Math.round(STV_ANVIL_DMG*(F.f && F.f._stv ? _stvMul(F.f._stv) : 1)),F.f); if(o.stun!==undefined) o.stun=Math.max(o.stun||0,STV_ANVIL_STUN); addShake(9,12); playSample('stv_anvil',1.0,0.5); spawnParticles(o.x,o.y,'#5a5a5a',12); } }
     if(++F.t>=F.T) stvFx.splice(i,1); }
   for(let i=stvBeacons.length-1;i>=0;i--){ if(++stvBeacons[i].t>=stvBeacons[i].T) stvBeacons.splice(i,1); }
-  for(const h of stvHoles) h.t++; }
+  for(const h of stvHoles) h.t++; if(stvHoles.length) stvHoles=stvHoles.filter(h=>h.t<STV_HOLE_T); }
 // 🧍 chọn khung theo trạng thái
 function _stvPoseName(f,S){ const it=_stvItem(S), w=it?'_'+it:'';
   if(S.ph==='dig') return (Math.floor(S.t/_stvT(0.12))%2)?'DIG2':'DIG';
@@ -14225,7 +14225,7 @@ function _stvPix(im,x,y,w,h){ if(!im || !im.complete || !im.naturalWidth) return
 function _stvStrip(im,n,fr,x,y,w,h){ if(!im || !im.complete || !im.naturalWidth) return; const fh=im.naturalHeight/n, p=ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled=false; ctx.drawImage(im,0,(fr%n)*fh,im.naturalWidth,fh,x,y,w,h); ctx.imageSmoothingEnabled=p; }
 // dưới meme: lỗ đào trên sàn · vũng dung nham · chân đèn hiệu
 function _stvDrawUnder(){ if(!stvHoles.length && !stvPools.length && !stvBeacons.length) return; const u=W/480;
-  for(const h of stvHoles){ const a=Math.min(1,h.t/6); ctx.save(); ctx.globalAlpha=a; _stvPix(STV_ICON.I_DIRT,h.x-h.s,h.y-h.s*0.6,h.s*2,h.s*1.2); ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fillRect(h.x-h.s*0.6,h.y-h.s*0.3,h.s*1.2,h.s*0.6); ctx.restore(); }
+  for(const h of stvHoles){ const a=Math.max(0,Math.min(1,h.t/4,(STV_HOLE_T-h.t)/_stvT(0.25))); ctx.save(); ctx.globalAlpha=a; _stvPix(STV_ICON.I_DIRT,h.x-h.s,h.y-h.s*0.6,h.s*2,h.s*1.2); ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.fillRect(h.x-h.s*0.6,h.y-h.s*0.3,h.s*1.2,h.s*0.6); ctx.restore(); }
   for(const P of stvPools){ const a=Math.min(1,P.t/6,(P.T-P.t)/12), t=STV_ICON.FX_LAVA, n=20, fr=Math.floor(tick/5), c=P.r*0.85; ctx.save(); ctx.globalAlpha=a;
     ctx.beginPath(); ctx.ellipse(P.x,P.y,c,c*0.42,0,0,Math.PI*2); ctx.fillStyle='#5a1a05'; ctx.fill(); ctx.beginPath(); ctx.ellipse(P.x,P.y,c*0.93,c*0.37,0,0,Math.PI*2); ctx.clip();
     for(let ix=-1;ix<1;ix++) _stvStrip(t,n,fr+ix*3,P.x+ix*c,P.y-c*0.5,c,c); ctx.restore(); }
@@ -16361,7 +16361,7 @@ const CHAR_FACTS = {
 const CHAR_BLURB = {
   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 10, and every strike after it deals 30 more (10, 40, 70 … up to 190), so the more hits connect, the harder it gets. The combo resets when the clip loops. Every punch fires a black ink brush stream. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
   summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls.",
-  steve: "Starts bare-handed: punches, every 3rd hit a jumping crit. Every 2.4s digs the floor (or the wall he touches) for a random block — wood, stone, iron, gold or diamond. Three blocks craft something: a sword or axe (the axe stun-chops every 4s), flint and steel, a bow, an ender pearl that warps the enemy into the sky, a shield, a Chicken Jockey, a falling anvil, an Iron Golem, a lava bucket, a golden apple, full diamond armor or a beacon.",
+  steve: "Starts bare-handed: punches, every 3rd hit a jumping crit. Every 2s digs the floor (or the wall he touches) for a random block — wood, stone, iron, gold or diamond. Three blocks craft something: a sword or axe (the axe stun-chops every 4s), flint and steel, a bow, an ender pearl that warps the enemy into the sky, a shield, a Chicken Jockey, a falling anvil, an Iron Golem, a lava bucket, a golden apple, full diamond armor or a beacon.",
   meowl: "Every 1.9s it takes off, glides over the nearest enemy and dives talons first (120, knockback), leaving owl footprints. NEW SOUL: at 7s or 60% HP, then every 15s, it perches and sings for 4.2s while down drifts like snow: every enemy stands entranced and is pulled toward it, taking 45 every half second as feathers stick to it, while Meowl heals 30 per beat. The song ends with a HOOT: the feathers burst off and throw enemies back.",
   gigachadcat: "Cat form: no attacks; every hit it takes makes it let out a deep MEOW sound wave that throws enemies back and deals 50% of the damage it just took. At 60% HP it heals 25% and turns into GIGACHAD CAT, twice as big. Two separate moves, each on its own 3s cooldown, with a loud meow: an enemy right next to it gets grabbed, lifted overhead and suplexed backwards into the floor, WWE style (300); otherwise it rips a slab out of the floor (only the top layer, leaving a hole down to the rock core) and throws it (200 area).",
   battlecat: "Lives on money. While nothing hits it, the coins above its head grow exponentially (50 coins, doubling every 3s). One hit and it drops everything: the coins fly together into the most expensive cat it can afford. Wall Cat 100 (shoves, no damage, enemies target it first), Leg Cat 150 (long sweeping kick), two Crazed Macho Cats 250 (double shove), Can Can Cat 450 (nonstop high kicks), Titan Cat 800 (ground stomp), Bahamut Cat 2,000 (6-hit rush). At 5,000 coins, 20s without being hit, it buys the Cat God: one touch of a finger and the opponent is gone. No normal attack, but it bites anything it touches for 50.",

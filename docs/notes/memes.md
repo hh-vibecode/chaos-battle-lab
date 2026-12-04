@@ -367,7 +367,7 @@
 - Ảnh: dựng 3D bằng three.js từ TEXTURE GỐC Minecraft 1.20.4 (skin Steve, kiếm / rìu / que / bật lửa / táo vàng / xô dung nham / cung / ngọc Ender, giáp `diamond_layer_1/2`, khiên `shield_base_nopattern`, Iron Golem) — không vẽ lại.
   Khung `assets/img/steve/STV_<TƯ THẾ>[_<ĐỒ>]`, giáp `STV_A_*`, khiên lớp riêng `STV_SH_*` (vẽ DƯỚI thân), Golem `STV_GOLEM_*`, Chicken Jockey mượn ảnh của windguy (`WG_JOCKEY_IMGS`, boot.js DEPS).
   Bộ dựng lại ở `D:\tools\tmp\steve\` (steve.html + shot.js) — xoá sau khi anh duyệt.
-- Cơ chế: tay không đấm, cứ 3 đòn thì 1 cú NHẢY CHÍ MẠNG ×1.5 · đào sàn (hoặc đào tường nếu đang chạm tường — chỉ mất hình, vẫn nảy) mỗi 2s ra 1 khối
+- Cơ chế: tay không đấm, cứ 3 đòn thì 1 cú NHẢY CHÍ MẠNG ×1.5 · đào sàn (hoặc đào tường nếu đang chạm tường — chỉ mất hình, vẫn nảy) đào 0.5s, hồi 1.5s (anh 04/12), hố liền lại sau ~0.7s, ra 1 khối
   (gỗ 35 · đá 30 · sắt 18 · vàng 12 · kim cương 5) · đủ 3 khối → bảng chế tạo hiện 3 khối + đồ ra (`_stvRecipe`):
   | Khối | Ra |
   |---|---|
