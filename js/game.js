@@ -5865,8 +5865,12 @@ function _bxMusic(f){ if(f._bxFin && !bxDeath && fighters.some(o=>!o.dead && o.t
   const B=f._bx, mine=!!(bxDeath && bxDeath.f===f), on=(!f.dead && B && B.st!=='wait') || mine || (f._bxFin && f._bxMusK==='drop');
   if(f._bxFin && f._bxOldT && !mine && !f.dead && B && B.st!=='wait' && performance.now()>=f._bxOldT){ f._bxOldT=0; _sndRngKeep('bx_nostalgia'); }   // 🎲 bản cũ đổi về nostalgia ở đây (1 lần rút số) — giữ trận seed cũ y hệt
   const want=!on ? null : (mine || performance.now()<(f._bxDropT||0)) ? 'drop' : (B.st==='warm' && B.dmg>=BXD_DMG) ? 'ysr' : 'nos';
-  if(want===f._bxMusK && (f._bxMus || !want)) return;
+  // 🎵 (anh 04/12 "nhạc phần gồng 800 phát không đều") lúc GIỮ LỰC ≥800 tiếng gồng Plus Ultra phát MỘT MÌNH: tạm dừng nhạc nền, hết gồng thì chạy tiếp (pause / play không rút số ngẫu nhiên → trận không đổi)
+  if(want===f._bxMusK && f._bxMus){ const a=f._bxMus, hold=want==='nos' && B && B.st==='warm' && B.dmg>=BX_HOLD;
+    if(hold){ if(!a.paused) try{ a.pause(); }catch(e){} } else if(want==='nos' && a.paused){ try{ a.play().catch(()=>{}); }catch(e){} } return; }
+  if(want===f._bxMusK && !want) return;
   if(f._bxMus){ try{ f._bxMus.pause(); _longSfx.delete(f._bxMus); }catch(e){} f._bxMus=null; }
+  if(want && want!=='nos') _bxChgStop(f);   // You Say Run / nhịp dồn vào → tắt tiếng gồng, không chồng 2 bài
   f._bxMusK=want; if(!want) return;
   const a=playSample(want==='nos'?'bx_nostalgia':want==='ysr'?'bx_ysr':'bx_ysr_drop', want==='nos'?0.55:0.8); if(!a) return;
   if(want==='drop'){ try{ a.currentTime=Math.max(0,BXD_DROP-(BXD.toon-(performance.now()-bxDeath.t0))/1000); }catch(e){} if(f._bxFin) _bxEndMus=a; } else a.loop=true;
@@ -18792,9 +18796,9 @@ const PACE_K = 1.1;
 // 📏 (anh 29/11, video Shorts) meme NHỎ đi 10% — TỐC GIỮ NGUYÊN (PACE_K vẫn nhân vào tốc chạy).
 //    Chỉ chế độ quay Shorts (1vs1, 2vs2, LAST ONE STANDING); Commenter / Boss Raid giữ cỡ cũ.
 // 📏 (anh 03/12: "giảm hết đi cho bằng Spenn") 0.9 → 0.76: meme cao trung vị ~22% sàn như kênh Spenn (trước 26%).
-const SHORTS_SIZE_K = 0.76;   // (anh 04/12: "revert lại tất cả thay đổi về size") về đúng Ver 850
+const SHORTS_SIZE_K = 0.79;   // (03/12 tối, đo lại 8 video Spenn từng khung: nhân vật cao trung vị 23.4% sàn; mình 22.5% → +4%) · anh 04/12: giữ, không revert
 // 🔍 phóng riêng phần HÌNH meme ở chế độ quay Shorts (vùng va chạm giữ nguyên → seed không đổi). (anh 03/12: "cho bằng Spenn hết đi") meme cao ~165px trên khung 720×1280 như Spenn
-const SHORTS_VIS_K = 1;
+const SHORTS_VIS_K = 1.045;
 function _visK(){ return (fanCtx||bossCtx) ? 1 : SHORTS_VIS_K; }
 function _paceK(){ return PACE_K; }
 function _soloMoveMul(){ return ((fanCtx||bossCtx) ? FAN_MOVE_MUL : (ffa3Ctx||duoCtx) ? 1 : SOLO_MOVE_MUL) * PACE_K; }
@@ -19691,8 +19695,7 @@ function _gcCamBox(f){ if(!f || f.dead || f.type!=='gigachad' || f.size<(f._gcBa
   // cố định theo size, lấy theo dáng ĐẤM (rộng nhất) → đổi qua lại ảnh đứng/đấm máy quay không bị giật · 30 = chừa thanh máu trên đầu
   return {x0:f.x-f.size*1.35, x1:f.x+f.size*1.35, y0:f.y-f.size-30, y1:f.y+f.size*1.1}; }
 function _gcCamFitZ(x0,y0,x1,y1){ const p=24; return Math.min((_viewW||W)/((x1-x0)+p*2), (_viewH||H)/((y1-y0)+p*2)); }
-const SOLO_CAM_Z=1;   // (anh 04/12) bỏ phóng sân theo Spenn, về như cũ (trước 1.039)
-const _OLD_CAM_Z=1.039;   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn (zoom 1 = 94%) — chỉ phóng lúc vẽ, trận không đổi
+const SOLO_CAM_Z=1.039;   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn — chỉ phóng lúc vẽ, trận không đổi   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn (zoom 1 = 94%) — chỉ phóng lúc vẽ, trận không đổi
 const CAM_PAN_K=0.08;   // Spenn bám 0.05 nhưng 2 con của họ gần như không đứng im → cam trượt trung vị 0.23 sân/s; meme mình hay đứng tung chiêu nên phải bám chặt hơn mới ra cùng tốc
 function _camUpdate(){
   if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?1:SOLO_CAM_Z; _camInit=true; }
@@ -27585,7 +27588,7 @@ class Fighter {
                    : (this.type==='violinbee' && VB_FR.includes(img)) ? VB_VIS_MUL   // 🐝 khung chừa chỗ cho cánh
                    : (this.type==='pianocat' && img===attackAvatarImgs[i]) ? 1.1  // 🎹 khung 3 (Đánh đàn) nhìn bé hơn khung 1/2 → bù thêm 10%
                    : 1.0;
-      const _rcSz = this.type==='ricardo' ? (img===avatarImgs[i] ? 1.1 : 1.05) : 1;   // 🕺 Ricardo: avatar thường to thêm 10%, mọi ảnh khác (nhảy/đánh) thêm 5% — chỉ phần HÌNH
+      const _rcSz = this.type==='ricardo' ? (img===avatarImgs[i] ? 1.1 : 1.05) : this.type==='gigachadcat' ? 1.1 : 1;   // 😼 (anh 03/12) Gigacat to thêm 10%, chỉ phần HÌNH   // 🕺 Ricardo: avatar thường to thêm 10%, mọi ảnh khác (nhảy/đánh) thêm 5% — chỉ phần HÌNH
       const _d = s*2*_avMul*_rcSz*_visK();
       const crop=img._crop;
       let dw,dh,_sx,_sy,_sw,_sh;
