@@ -20,7 +20,7 @@ const BG_DUCK = new Set(['flyingcat_theme','bc_interstellar','gf_bigshot']), BG_
 for (const kv of (opt('--lvl', '') || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); BG_LEVEL[k] = +v; }   // --lvl key=0.6,key2=0.8: hạ/tăng mức 1 tiếng riêng cho video này (vd 2 meme nhạc đè nhau)
 const FFA = opt('--ffa', null) ? String(opt('--ffa')).split(',') : null;   // 🏆 --ffa k1,k2,k3,k4 = LAST ONE STANDING 4 người · --win <key> = con phải thắng (hoặc any)
 const A = opt('--a', FFA ? FFA[0] : undefined), B = opt('--b', FFA ? FFA[1] : undefined), DUO = !FFA && String(A).includes(','), TA = String(A).split(','), TB = String(B).split(','), DOMAIN = opt('--domain', null) == null ? null : +opt('--domain'),   // 👥 --a k1,k2 --b k3,k4 = trận 2vs2 (dùng chung nhạc ảo / --inject / trộn tiếng chuẩn của 1vs1) · --domain S: Stalin mở domain ở giây S (lấy từ render-duo)
-      FPS = +opt('--fps', 60), OFPS = +opt('--ofps', 50), VW = +opt('--w', 1440), VH = Math.round(VW * 16 / 9);
+      FPS = +opt('--fps', 60), OFPS = +opt('--ofps', 60)   /* (anh 04/12) 60 = khớp 60 nhịp game, không bỏ khung */, VW = +opt('--w', 1440), VH = Math.round(VW * 16 / 9);
 const WANT = +opt('--want', 5), MIN = +opt('--min', 0);   // --min: chạy thử ÍT NHẤT bấy nhiêu trận rồi mới chọn   // --win/--close: gom đủ bấy nhiêu trận đúng ý rồi chọn trận sát nhất
 const LEAN = opt('--lean', null) ? String(opt('--lean')).split(',') : null;
 const SONG = opt('--song', null) ? Object.fromEntries(String(opt('--song')).split(',').map(kv => kv.split('='))) : null;

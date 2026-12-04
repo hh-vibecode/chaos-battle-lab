@@ -3,6 +3,7 @@ name: xuat-video
 description: Xuất video MP4 của Chaos Battle Lab trên MacBook — phim Meme Cinema (render-cine.js), trận đấu giả lập 1vs1 (render-match.js), 2vs2 (render-duo.js), Boss Raid (render-boss.js). Chuẩn định dạng của anh, lệnh chạy nền, cách quay lại CHỈ đoạn bị sửa thay vì cả phim. Dùng khi anh bảo xuất / quay / render video. CHỈ chạy trên Mac (cần node + playwright + ffmpeg); máy Windows không xuất video.
 ---
 
+> 🎞️ (anh 04/12) Trận quay **60fps** (`--ofps 60`, giờ là mặc định render-match) — đừng ép `--ofps 50` nữa.
 > ✂️🚫 (anh 04/12) Video trận: giao BẢN GỐC render-match (không `short-open.py`, không cắt đuôi) — anh tự làm mở đầu + cắt cuối.
 
 # Xuất video (macOS)
