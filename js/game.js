@@ -8737,6 +8737,39 @@ function _bitePath(g,cx,cy,R,sd){
   }
   g.closePath();
 }
+// 🔨 (anh 04/12) BỊ CHEEMS GÕ: mỗi cú gõ đầu LÕM sâu thêm ở GIỮA (như meme Cheems gõ chày: đỉnh đầu bị nện tụt xuống).
+//    Bản ảnh biến dạng dựng 1 lần cho mỗi mức lõm (ép từng cột ảnh xuống theo đường cong chuông quanh giữa khung), viền + nháy đỏ dùng chung bản này.
+const CH_DENT_MAX=12, CH_DENT_STEP=0.025;   // tối đa 12 nấc · mỗi nấc tụt 2.5% chiều cao khung ở chính giữa (max 30%)
+function _chDentMask(u,base,img){
+  const lv=Math.min(CH_DENT_MAX,u._chDent|0); if(lv<=0) return base;
+  if(!u._chDentCache) u._chDentCache=new Map();
+  const hit=u._chDentCache.get(img); if(hit && hit.lv===lv && hit.base===base) return hit.cv;
+  const W0=base.width, H0=base.height, cv=document.createElement('canvas'); cv.width=W0; cv.height=H0; const g=cv.getContext('2d');
+  const cr=img._crop||{sx:0,sy:0,sw:W0,sh:H0};
+  const cells=((img._frames||1)>1) ? Array.from({length:img._frames},(_,k)=>{ const fw=W0/img._cols, fh=H0/img._rows; return {sx:(k%img._cols)*fw, sy:Math.floor(k/img._cols)*fh, sw:fw, sh:fh}; }) : [cr];
+  if(cells.length===1 && (cr.sx>0||cr.sy>0||cr.sw<W0||cr.sh<H0)) g.drawImage(base,0,0);   // ngoài khung cắt giữ nguyên
+  for(const c of cells){ const D=lv*CH_DENT_STEP*c.sh, sig=c.sw*0.16, cx=c.sx+c.sw/2, st=Math.max(1,Math.round(c.sw/160));
+    g.clearRect(c.sx,c.sy,c.sw,c.sh);
+    for(let x=c.sx; x<c.sx+c.sw; x+=st){ const w=Math.min(st,c.sx+c.sw-x), d=D*Math.exp(-(((x+w/2-cx)/sig)**2));
+      g.drawImage(base, x,c.sy,w,c.sh, x,c.sy+d,w,c.sh-d); } }   // cột giữa bị ép xuống (đỉnh đầu tụt), chân giữ nguyên
+  cv._noMask=true; cv._frames=img._frames; cv._cols=img._cols; cv._rows=img._rows;
+  u._chDentCache.set(img,{lv,base,cv}); return cv;
+}
+// ảnh THÂN đang vẽ sau mọi vết: Friend gặm (khuyết) → Cheems gõ (lõm). raw=true: chưa vết nào thì trả ảnh gốc (cho viền / bóng)
+function _bodyMask(u,img,raw){ const bit=(u._biteHoles&&u._biteHoles.length); if(!bit && !(u._chDent>0)) return raw?img:_stickerMask(img);
+  return _chDentMask(u, bit?_biteMask(u,img):_stickerMask(img), img); }
+// 💥 chữ BONK! mỗi cú Cheems gõ trúng — chày càng to chữ càng to
+const chBonks=[];
+function _chBonkDraw(){
+  for(let i=chBonks.length-1;i>=0;i--){ const b=chBonks[i], a=tick-b.t0; if(a<0||a>36){ chBonks.splice(i,1); continue; }
+    const u=a/36, pop=a<5?0.4+0.9*(a/5):a<9?1.3-0.3*((a-5)/4):1, fs=Math.round(b.fs*pop), y=b.y-u*b.fs*0.9;
+    ctx.save(); ctx.globalAlpha=u<0.7?1:1-(u-0.7)/0.3; ctx.translate(b.x,y); ctx.rotate(b.rot);
+    ctx.font=`900 ${fs}px Anton, Impact, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+    ctx.lineWidth=fs*0.28; ctx.strokeStyle='#1a1a1a'; ctx.strokeText('BONK!',0,0);
+    ctx.fillStyle='#ffd23f'; ctx.fillText('BONK!',0,0);
+    ctx.lineWidth=Math.max(1,fs*0.05); ctx.strokeStyle='#fff6c8'; ctx.strokeText('BONK!',0,-fs*0.04);
+    ctx.restore(); }
+}
 function _biteMask(u,img){
   const src=_stickerMask(img);
   if(!u._biteCache) u._biteCache=new Map();
@@ -25085,10 +25118,11 @@ class Fighter {
         addShake(4, 6);
         _hitParticles(e.x, e.y, '#c9a86a', 6);
         playSample('cheems_bongo', 0.85);
+        e._chDent=Math.min(CH_DENT_MAX,(e._chDent||0)+1);   // 🔨 (anh 04/12) đầu lõm thêm 1 nấc
+        chBonks.push({x:e.x+(this.x<e.x?-1:1)*e.size*0.25, y:e.y-e.size*0.95, t0:tick, fs:30*Math.pow(this._cheemsScale,1.8), rot:((tick*37)%9-4)*0.035});   // 💥 BONK! to theo chày (không dùng Math.random → trận giữ nguyên)
         // 15% tỉ lệ gõ choáng mỗi đòn thường
         if(Math.random()<0.15 && e.stun<=0){
           e.stun=45;   // 0.75s (trước là 90 tick = 1.5s)
-          floatTexts.push({x:e.x,y:e.y-e.size-28,text:'BONK!',color:'#c9a86a',life:60});
           playSound('stun');
         }
         if(this._cheemsStacks<15){ // giới hạn tối đa 15 stack, đánh thêm sau đó không cộng dồn nữa
@@ -27826,7 +27860,7 @@ class Fighter {
         // răng cưa. Dựng viền ĐÚNG ở cỡ đã phình (bù ngược lại phần scale) cho sắc nét.
         const _olK=(this.type==='chonkydog' && (this._cdgK||1)>1.05) ? Math.round(this._cdgK*10)/10 : 1;
         if(_olK>1) ctx.scale(1/_olK,1/_olK);
-        const _olImg=(this._biteHoles&&this._biteHoles.length) ? _biteMask(this,img) : img;   // 🦷 bị Friend gặm: viền ôm theo vết khuyết, lỗ cắn trong suốt hẳn
+        const _olImg=_bodyMask(this,img,true);   // 🦷 bị Friend gặm: viền ôm theo vết khuyết, lỗ cắn trong suốt hẳn
         _drawStickerOutline(_olImg,_sx,_sy,_sw,_sh, dw*_olK,dh*_olK, (MEME_RIM_SOLO && !(duoCtx||ffa3Ctx) ? Math.max(1, s*0.022) : Math.max(1.2, s*0.036) * ((duoCtx||ffa3Ctx)?2.4:1))*_olK, _tc);
         ctx.restore();
       }
@@ -27894,12 +27928,12 @@ class Fighter {
       }
       else if(!_lcRibbon){ if(this.type==='boxingcat') _bxAuraDraw(this,img,_sx,_sy,_sw,_sh,dw,dh); else if(this.type==='angrycat') _acAuraDraw(this,img,_sx,_sy,_sw,_sh,dw,dh);   // 🥊🔥 hào quang lửa lúc tích dame (sau lưng thân)
         if(this.type==='steve') _stvShieldUnder(this,img,dw,dh);   // 🛡️ khiên tay trái (lớp riêng, sau thân)
-        ctx.drawImage((this._biteHoles&&this._biteHoles.length) ? _biteMask(this,img) : _stickerMask(img), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh);   // 🦷 có vết Friend gặm thì vẽ bản đã khuyết
-        if((this._hitFl||0)>0 && (this._hitFl>>1)%2===0 && !this.dead) _hitRedDraw((this._biteHoles&&this._biteHoles.length) ? _biteMask(this,img) : _stickerMask(img), _sx,_sy,_sw,_sh, dw,dh);   // 💥 NHẤP NHÁY ĐỎ nhanh lúc trúng đòn (anh 01/12 tối: trắng khó nhìn)
+        ctx.drawImage(_bodyMask(this,img), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh);   // 🦷 có vết Friend gặm thì vẽ bản đã khuyết
+        if((this._hitFl||0)>0 && (this._hitFl>>1)%2===0 && !this.dead) _hitRedDraw(_bodyMask(this,img), _sx,_sy,_sw,_sh, dw,dh);   // 💥 NHẤP NHÁY ĐỎ nhanh lúc trúng đòn (anh 01/12 tối: trắng khó nhìn)
         if(this.type==='boxingcat') _bxHoldPost(this,img,dw,dh); }   // 🥊💪 giữ lực ≥800: bóng mặt + mắt sáng
       if(this.type==='catexe'){ this._cxXf=ctx.getTransform(); this._cxDraw={img,sx:_sx,sy:_sy,sw:_sw,sh:_sh,dw,dh}; }   // 💻 cho nhiễu RGB / loé sáng / bản sao bám đúng thân
       if(this.type==='droolingcat'){ this._dlXf=ctx.getTransform(); this._dlDW=dw; this._dlDH=dh; this._dlTick=tick; }   // 👄 chụp ĐÚNG phép biến hình đang vẽ ảnh (nhún, lắc, lật, phóng…) để dãi bám chuẩn mồm
-      const _silImg=(this._biteHoles&&this._biteHoles.length) ? _biteMask(this,img) : img;   // 🦷 đã bị Friend gặm khuyết → bóng đen cũng khuyết
+      const _silImg=_bodyMask(this,img,true);   // 🦷 đã bị Friend gặm khuyết → bóng đen cũng khuyết
       if((this._wcZapT||0)>0 && !this.dead && !_lcRibbon && !_fanBall) _wcDrawZap(this,img,_sx,_sy,_sw,_sh,dw,dh);   // ⚡💀 bị sét Wet Cat đánh: giật sáng lòi xương
       if(psCine && psCine.f===this && psCine.sil>0.01 && !_lcRibbon && !_fanBall){ ctx.save(); ctx.globalAlpha*=0.96*psCine.sil; ctx.drawImage(_frDarkMask(_silImg), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh); ctx.restore(); }
    // 🌀 Shinra Tensei: hoá BÓNG ĐEN
@@ -31668,6 +31702,7 @@ function loop(){
   if(_rfOn()) _rfDrawOver();   // 👁️ tay bóng tối đang bay / nện + nổ
   _bcDrawOver();       // 🍞 lát bánh mì bơ + mèo xoay vô cực + Big Bang
   _mmDrawOver();       // 🦫 tia điện Super Saiyan + quả khí dồn lúc khựng + vòng sóng
+  _chBonkDraw();       // 🔨 chữ BONK! Cheems gõ
   _scHeadDraw();       // 😱 số dame lớn nhất + hiệu ứng nguy hiểm trên đầu Scream Cat
   if(frRem && frRem.rec) _frRemDraw();   // 🐈‍⬛ cảnh cổng hắc ám vơ mảnh Friend: vẽ NỔI trên meme (meme thắng không che mất)
   _hmDrawOver();       // 🐹 vuốt tay bóng tối quặp ĐÈ lên con mồi đang bị cầm (cảm giác 3D) + bị nuốt chửng
