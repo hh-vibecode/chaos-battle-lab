@@ -53,6 +53,7 @@ async function openMatch(br, PORT, seed, cw) {
   if (LEAN) await pg.evaluate(() => { window.__leanMiss = new Set(); });
   await pg.evaluate(core.PAGE_PICK, { A, B, cw, DUO, TA, TB, FFA });   // chọn meme → màn chờ trận (lõi chung)
   if (LEAN) await pg.evaluate(async g => { await Promise.all(g.map(k => ASSETS.loadChar(k))); }, [A, B, 'misc', ...LEAN.filter(x => x !== '1')]);
+  await pg.evaluate(async g => { const ks = [...g]; if (g.includes('summonercat') && typeof SMN_POOL !== 'undefined') ks.push(...SMN_POOL); await Promise.all(ks.map(k => ASSETS.loadChar(k).catch(() => {}))); }, [...TA, ...TB].filter(Boolean));   // 📦 (04/12) mở nhóm ảnh của 2 meme + meme Summoner Cat có thể gọi ra — nhóm chưa mở thì ảnh hoãn tải mãi, trận không bắt đầu (treo ở openMatch)
   await pg.waitForTimeout(1500);
   await pg.waitForLoadState('networkidle').catch(() => {});   // ảnh/tiếng tải lười của 2 meme phải về HẾT trước khi bấm START (tải muộn giữa trận làm trận chạy lệch so với lúc thử)
   await pg.waitForTimeout(500);
