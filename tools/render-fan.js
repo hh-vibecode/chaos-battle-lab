@@ -49,9 +49,9 @@ async function openFan(br, PORT, seed, cw, bseed) {
   pg.on('pageerror', e => console.log('⚠️', e.message.slice(0, 160)));
   // ⏸️ ĐỒNG HỒ ẢO CHỜ ẢNH: đếm ảnh đang tải; STEP không cho đồng hồ chạy khi còn ảnh dở → lúc THỬ (chạy nhanh) và lúc QUAY (chạy chậm)
   //    ra y hệt nhau (25/11: ảnh trận về theo giờ thật làm thử ≠ quay, có trận thử còn chưa kịp vào trận).
-  await pg.addInitScript(() => { window.__pend = 0; const D = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  await pg.addInitScript(() => { window.__pend = 0; window.__pendSet = new Set(); const D = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
     Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, get() { return D.get.call(this); }, set(v) {
-      if (v && !this.__pw) { this.__pw = 1; window.__pend++; const done = () => { if (this.__pw) { this.__pw = 0; window.__pend--; } this.removeEventListener('load', done); this.removeEventListener('error', done); };
+      if (v && !this.__pw) { this.__pw = 1; window.__pend++; __pendSet.add(this); const done = () => { if (this.__pw) { this.__pw = 0; window.__pend--; __pendSet.delete(this); } this.removeEventListener('load', done); this.removeEventListener('error', done); };
         this.addEventListener('load', done); this.addEventListener('error', done); }
       D.set.call(this, v); } }); });
   await pg.goto(`http://127.0.0.1:${PORT}/`);
@@ -62,8 +62,9 @@ async function openFan(br, PORT, seed, cw, bseed) {
   await pg.evaluate(cw => { ARENA_FAN.ss = Math.max(1.2, (1080 * 0.92 - 24) * cw / 1920 / ARENA_FAN.h); for (const n of ['rv_arm', 'id_sword']) _fanImg(n); }, cw);   // 🔍 (anh 03/12) sân + meme + VFX vẽ ĐÚNG điểm ảnh video (trước ss 1.2 phóng lên 4K nên mờ)
   // 🖼️ tải sẵn ảnh MỌI meme có thể bị bốc (ảnh về muộn giữa chừng làm lúc thử ≠ lúc quay)
   await pg.evaluate(async FAN => { if (!FAN_SKILLS[FAN]) throw new Error('không có commenter ' + FAN);
+    await Promise.all(roster.filter(c => c && c.charKey).map(c => ASSETS.loadChar(c.charKey).catch(() => {})));   // 📦 mở nhóm ảnh của MỌI meme (04/12: nhóm summonercat chưa mở → ảnh hoãn tải mãi, máy quay treo ở đây)
     const urls = new Set(); for (const c of roster) { if (!c) continue; for (const k of ['avatarUrl', 'rageAvatarUrl']) if (c[k]) urls.add(c[k]); if (c.avatarUrl && window.ASSETS) urls.add(ASSETS.thumb(c.avatarUrl)); }
-    await Promise.all([...urls].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; }))); }, FAN);
+    const bad = []; await Promise.all([...urls].map(u => new Promise(r => { const i = new Image(); const to = setTimeout(() => { bad.push(String(u).slice(0, 140)); r(); }, 20000); i.onload = i.onerror = () => { clearTimeout(to); r(); }; i.src = u; }))); return bad; }, FAN).then(b => { if (b.length) console.log('⚠️ ảnh không tải xong sau 20s:', b.length, JSON.stringify(b.slice(0, 8))); });
   await pg.evaluate(async ({ DURS }) => {   // 🎼 phổ nhạc cho 4 con nhạc (như render-match) — giải mã sẵn hết vì đối thủ chưa biết trước
     window.__DURS = DURS; window.__pcm = {};
     const keys = [...MOSQUITO_SONGS, ...PIANO_SONGS, ...GUITAR_SONGS, ...BONGO_SONGS];
@@ -164,7 +165,7 @@ const fmt = r => `${(r.foes || []).join(' x ')} · ${r.res.join(' | ')} · ${r.w
   const simulate = async (sd, bs) => { const pg = await openFan(br, PORT, sd, SIMW || 960, bs);
     if (!args.includes('--slow')) await pg.evaluate(() => { for (const k of ['drawImage', 'fill', 'stroke', 'fillRect', 'strokeRect', 'fillText', 'strokeText', 'putImageData']) ctx[k] = () => {}; });   // ⚡ (anh 03/12: "vẽ mà chạy seed thì tới bh mới xong") DÒ SEED = SIM KHÔNG VẼ, logic trận giữ nguyên; chỉ lúc quay thật mới vẽ 4K. --slow = vẽ đủ như cũ
     if (PROBE) await pg.evaluate(fs.readFileSync(path.resolve(PROBE), 'utf8'));
-    for (;;) { const r = await pg.evaluate(STEP, { n: 240, FPS, HOLD: 0.5 }); if (r === true) break; if (r === 'wait') { await pg.waitForTimeout(15); continue; } if ((await pg.evaluate(() => __vt)) >= MAXSEC) break; }
+    let nw = 0; for (;;) { const r = await pg.evaluate(STEP, { n: 240, FPS, HOLD: 0.5 }); if (r === true) break; if (r === 'wait') { if (++nw % 200 === 0) console.log('⏸️ chờ ảnh', nw, JSON.stringify(await pg.evaluate(() => [__vt.toFixed(2), [...__pendSet].slice(0, 5).map(i => [String(i.src).slice(0, 120), i.loading, i.complete, i.isConnected])]))); await pg.waitForTimeout(15); continue; } if ((await pg.evaluate(() => __vt)) >= MAXSEC) break; }
     const r = await pg.evaluate(RESULT); if (PROBE) console.log('🔎 probe:', JSON.stringify(await pg.evaluate(() => window.__probeOut || null))); await pg.close(); return r; };
   let BS = BSEED;
   if (BSIM) {   // 🎡 bánh quay cố định (--seed), thử BSIM seed trận
