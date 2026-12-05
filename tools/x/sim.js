@@ -117,6 +117,11 @@ function cdpClient(wsUrl) {
 
   // 1 trận: mở tab → chọn meme → chờ ảnh 2 meme → START (lõi chung) → chạy theo đồng hồ ảo trong trang → kết quả + dòng máu để tìm lật kèo
   const extraGroups = {};   // cặp nào từng đòi nhóm ảnh ngoài 2 meme → nạp sẵn cho các seed sau
+  // 🐢 (05/12) TẮT VẼ thì tắt luôn shader WebGL (VfxGL): chrome-headless-shell vẽ WebGL bằng CPU (SwiftShader) → hào quang lửa / sóng chấn của Boxing Cat
+  //    làm 1 trận treo hàng chục phút. Chỉ là phần NHÌN (game không đọc kết quả vào logic). drawAura thật gọi Math.random 1 lần / ảnh mới
+  //    (mã cache maskOf) → bản tắt gọi y như vậy để dãy random có seed KHÔNG lệch so với render-match.
+  const VFX_OFF = `if(window.VfxGL){ const V=VfxGL; V.drawAura=(c,img,o)=>{ if(img&&o&&o.dyn==null&&!img._vfxId) img._vfxId=Math.random().toString(36).slice(2); return true; };
+    if(V.fx) for(const k of ['shockwave','motionBlur','twist','adjust']) if(V.fx[k]) V.fx[k]=()=>null; }`;
   async function runOne(B, seed, more) {
     const t = await openTab(); const t0 = Date.now();
     try {
@@ -131,7 +136,7 @@ function cdpClient(wsUrl) {
       for (let i = 0; i < 300 && !(await t.ev(`fighters.length>=2 && __raf.size>0`)); i++) await sleep(100);
       if (INJECT) await t.ev(INJECT);
       if (FORCE) await t.ev(FORCE);
-      if (!DRAW) await t.ev(`for(const k of ['drawImage','fill','stroke','fillRect','strokeRect','fillText','strokeText','putImageData']) ctx[k]=()=>{}; 1`);
+      if (!DRAW) await t.ev(`for(const k of ['drawImage','fill','stroke','fillRect','strokeRect','fillText','strokeText','putImageData']) ctx[k]=()=>{}; ${VFX_OFF} 1`);
       const r = await t.ev(`(async()=>{ const o=${JSON.stringify({ FPS, MAX, DPS, IMM, dummy: DPS && !IMM, stopAt: 14, extra: EXTRA || null })};
         if(o.dummy){ const d=fighters.find(f=>f.slotIdx===1); if(d){ d.type='__dummy__'; d.maxHp=d.hp=1e7; d._dmCD=30;
           d.doAbility=function(){ if(--this._dmCD>0) return; const e=this.enemy; if(e&&!e.dead&&Math.hypot(e.x-this.x,e.y-this.y)<this.size+(e.size||20)+MELEE_REACH){ e.takeDamage(40,this); this._dmCD=48; } }; } }
