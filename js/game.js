@@ -14093,10 +14093,10 @@ function _mwlDrawOver(){ const u=W/480;
 const STV_TPS=60*GAME_SPEED*TIME_SCALE, _stvT=s=>Math.round(s*STV_TPS);
 const STV_BLK=['WOOD','STONE','IRON','GOLD','DIAMOND'], STV_BLK_W=[35,30,18,12,5], STV_TIER=['STONE','IRON','GOLD','DIAMOND'];
 const STV_BLK_COL=['#8a6a3c','#8f8f8f','#d8af93','#fcee4b','#4aedd9'];
-const STV_DMG={ hand:40, stick:32, sword:[54,64,70,82], axe:[70,82,90,108] };   // (anh 04/12 "tăng lên tí") bản đi lại như meme thường đo ~690 dame/25s → +~28%
-const STV_SWING={ hand:_stvT(0.42), stick:_stvT(0.45), sword:_stvT(0.45), axe:_stvT(0.55) }, STV_REST={ hand:_stvT(0.38), stick:_stvT(0.4), sword:_stvT(0.4), axe:_stvT(0.55) };
+const STV_DMG={ hand:58, stick:46, sword:[78,92,100,118], axe:[100,118,130,155] };   // (anh 05/12) bỏ vọt tới chém → ít đòn trúng hơn, dame ×~1.45 bù lại   // (anh 04/12 "tăng lên tí") bản đi lại như meme thường đo ~690 dame/25s → +~28%
+const STV_SWING={ hand:_stvT(0.42), stick:_stvT(0.45), sword:_stvT(0.45), axe:_stvT(0.55) }, STV_REST={ hand:_stvT(0.3), stick:_stvT(0.32), sword:_stvT(0.32), axe:_stvT(0.45) };
 const STV_CRIT=1.5, STV_CRIT_EXTRA=_stvT(0.15), STV_FIRST_DIG=_stvT(1.0), STV_DIG_CD=_stvT(2.0), STV_DIG_T=_stvT(0.5), STV_CRAFT_T=_stvT(0.5), STV_HOLE_T=_stvT(0.7), STV_DIG2=0.25;   // (anh 04/12) đào 0.5s, hồi 2s, 25% ra 2 khối 1 lúc · hố LIỀN lại sau ~0.7s
-const STV_CHOP_CD=_stvT(4), STV_CHOP_T=_stvT(0.5), STV_CHOP_MUL=1.4, STV_CHOP_STUN=_stvT(0.6), STV_CHOP_RANGE=70;
+const STV_CHOP_CD=_stvT(4), STV_CHOP_T=_stvT(0.5), STV_CHOP_MUL=1.4, STV_CHOP_STUN=_stvT(0.6), STV_CHOP_RANGE=40, STV_MELEE=50;   // (anh 05/12) BỎ lao vào: đánh / bổ chỉ khi địch trong tầm tay
 const STV_SHIELD=[0,0.15,0.25,0.35], STV_ARMOR=0.3, STV_BEACON_T=_stvT(6), STV_BEACON_MUL=1.35, STV_BEACON_SPD=0.7;
 const STV_THROW=[22,28,35,38,55], STV_ARROW_DMG=30, STV_PEARL_DMG=80, STV_ANVIL_DMG=110, STV_ANVIL_STUN=_stvT(0.8), STV_APPLE_HEAL=180;
 const STV_FIRE_T=_stvT(3), STV_FIRE_TICK=18, STV_LAVA_T=_stvT(3), STV_LAVA_DMG=22, STV_FLY_T=_stvT(0.75), STV_LIE_T=_stvT(1.0);
@@ -14144,14 +14144,14 @@ function _stvTick(f){ const S=_stvS(f);
   if(S.inv.length>=3){ S.ph='craft'; S.t=0; S.T=STV_CRAFT_T; S.res=_stvRecipe(S.inv.slice(0,3)); S.craftInv=S.inv.slice(0,3); return; }
   const [o,gap]=_stvNear(f);
   if(o) S.dir=Math.sign(o.x-f.x)||S.dir;
-  if(S.ax>=0 && S.chopCd<=0 && o && gap<=f.size+STV_CHOP_RANGE){ S.ph='chop'; S.t=0; S.T=STV_CHOP_T; S.tgt=o; playSample('stv_swing',0.6,0.3); return; }
+  if(S.ax>=0 && S.chopCd<=0 && o && gap<=f.size+STV_CHOP_RANGE){   // (anh 05/12) không lao vào: chỉ bổ khi địch đã sát bên
+    S.ph='chop'; S.t=0; S.T=STV_CHOP_T; S.tgt=o; playSample('stv_swing',0.6,0.3); return; }
   if(S.digCd<=0){ S.ph='dig'; S.t=0; S.T=STV_DIG_T; return; }
-  if(o && gap<=f.size+130 && S.atkCd<=0){ const k=_stvKind(S); S.hitN++; S.crit=S.hitN%3===0; S.kind=k; S.ph='atk'; S.t=0; S.T=STV_SWING[k]+(S.crit?STV_CRIT_EXTRA:0); S.tgt=o;
+  if(o && gap<=f.size+STV_MELEE && S.atkCd<=0){ const k=_stvKind(S); S.hitN++; S.crit=S.hitN%3===0; S.kind=k; S.ph='atk'; S.t=0; S.T=STV_SWING[k]+(S.crit?STV_CRIT_EXTRA:0); S.tgt=o;
     if(k!=='hand') playSample('stv_swing',0.4,0.25); } }
 function _stvMul(S){ return S.buffT>0 ? STV_BEACON_MUL : 1; }
 function _stvPhase(f,S){ const o=S.tgt, ok=o && !o.dead && o.hp>0;
   if(S.ph==='atk'){ const at=Math.round(S.T*0.6);
-    if(S.t<at && ok){ const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1, stop=f.size+(o.size||20)*0.85; if(d>stop){ const sp=Math.min(d-stop,14*W/480); f.x+=dx/d*sp; f.y+=dy/d*sp; } }   // (anh 04/12) vọt tới vung đòn (địch trong ~3 thân)
     if(S.t===at && ok && Math.hypot(o.x-f.x,o.y-f.y)-(o.size||20)<=f.size+60){
       const k=S.kind, base=k==='hand'?STV_DMG.hand:k==='stick'?STV_DMG.stick:k==='sword'?STV_DMG.sword[S.sw]:STV_DMG.axe[S.ax];
       _mwlHit(o,Math.round(base*(S.crit?STV_CRIT:1)*_stvMul(S)),f);
@@ -14161,7 +14161,6 @@ function _stvPhase(f,S){ const o=S.tgt, ok=o && !o.dead && o.hp>0;
       if(k==='stick'){ S.stick--; if(S.stick<=0){ playSample('stv_break',0.8); spawnParticles(f.x+S.dir*f.size,f.y,'#6b4a2b',8); } } }
     if(S.t>=S.T){ S.atkCd=Math.round(STV_REST[S.kind]*(S.buffT>0?STV_BEACON_SPD:1)); _stvCancel(S); } return; }
   if(S.ph==='chop'){ const at=Math.round(S.T*0.6);
-    if(S.t<at && ok){ const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1, stop=f.size+(o.size||20)*0.8; if(d>stop){ const sp=Math.min(d-stop,9*W/480); f.x+=dx/d*sp; f.y+=dy/d*sp; } }
     if(S.t===at && ok && Math.hypot(o.x-f.x,o.y-f.y)-(o.size||20)<=f.size+45){
       _mwlHit(o,Math.round(STV_DMG.axe[S.ax]*STV_CHOP_MUL*_stvMul(S)),f); if(o.stun!==undefined) o.stun=Math.max(o.stun||0,STV_CHOP_STUN);
       if(fighters.includes(o) && !_hardCC(o)) o.vx+=S.dir*3;
@@ -23262,7 +23261,7 @@ class Fighter {
     if(this.type==='breadcat' && this._bc && (this._bc.px||this._bc.jam>0)){ this.vx=0; this.vy=0; return; }   // 🍞 đang xoay vô cực / khựng lại vì gãy nghịch lý   // 🦫 đang gồng / hét biến hình / khựng dồn khí
     if(this.type==='catvader' && this._cvForce && this._cvForce.t<CV_FORCE_HOLD){ this.vx=0; this.vy=0; return; }   // ⚔️ đang mở vùng Force: đứng yên, khỏi tự lao vào đạn
     if(this.type==='mechaniccat' && this._gd && (this._gd.work>0||this._gd.board>0||this._gd.slashT>0||this._gd.aimT>0)){ this.vx=0; this.vy=0; return; }   // 🤖 đang lắp / phóng vào buồng lái / Gundam đang chém-ngắm
-    if(this.type==='poordog' && this._pd && this._pd.st==='lie'){ if(Math.hypot(this.vx,this.vy)>0.3){ this.vx*=0.94; this.vy*=0.94; this.x+=this.vx; this.y+=this.vy; } else { this.vx=0; this.vy=0; } return; }   // 🥣 đang nằm: không tự đi, nhưng bị đẩy (hét, va…) thì trượt NGAY theo lực rồi nằm im (anh 04/12: trước nằm thì đứng im, dậy mới bị đẩy)   // 👁️ đang tan biến / đâm sau lưng
+    if(this.type==='poordog' && this._pd && this._pd.st==='lie'){ if(this._screamPushed){ const sp=Math.hypot(this.vx,this.vy), want=this.topSpeed*4*PD_SPD*_soloMoveMul(); if(sp>0.01 && sp<want){ this.vx*=want/sp; this.vy*=want/sp; } this.x+=this.vx; this.y+=this.vy; return; }   /* (anh 05/12) bị hét lúc nằm → văng NGAY tới tường như meme khác (trước: lực bị hãm, đứng dậy mới vọt đi) */ if(Math.hypot(this.vx,this.vy)>0.3){ this.vx*=0.94; this.vy*=0.94; this.x+=this.vx; this.y+=this.vy; } else { this.vx=0; this.vy=0; } return; }   // 🥣 đang nằm: không tự đi, nhưng bị đẩy (hét, va…) thì trượt NGAY theo lực rồi nằm im (anh 04/12: trước nằm thì đứng im, dậy mới bị đẩy)   // 👁️ đang tan biến / đâm sau lưng
     // đang lao vào sân (nhập trận) → chưa di chuyển logic
     if(this._entryTimer>0){ this.vx=0; this.vy=0; return; }
     if(this.type==='catexe' && _cxNR(this)){ _cxNrMove(this); return; }   // 💻 Not Responding: lao thẳng, dội tường
@@ -23323,7 +23322,7 @@ class Fighter {
     if(this.type==='slapcat' && (this._slapFreeze||0)>0){ this.vx*=0.7; this.vy*=0.7; this.x+=this.vx; this.y+=this.vy; return; }
     // 🐱 LOOOONG CAT: đầu rắn tự săn mồi (xem _lcMove), không dùng AI lang thang/đuổi địch
     if(this._stvFly){ this.vx=0; this.vy=0; return; }   // 🌌 đang bị Ngọc Ender / Iron Golem đưa lên trời
-    if(this.type==='steve' && this._stv && this._stv.ph==='chop'){ this.vx=0; this.vy=0; return; }   // ⛏️ (anh 04/12) Steve đi lại như meme thường; chỉ lúc nhảy bổ rìu là tự lao tới
+    if(this.type==='steve' && this._stv && this._stv.ph==='chop'){ this.vx=0; this.vy=0; return; }   // ⛏️ (anh 04/12) Steve đi lại như meme thường; nhảy bổ rìu tại chỗ (anh 05/12: không lao vào)
     if(this.type==='meowl' && _mwlBusy(this)){ this.vx=0; this.vy=0; return; }
     if(this.type==='gigachadcat' && _gkBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 😼 đang tóm / nhổ sàn: đứng tấn
     if(this.type==='loooongcat'){ if(this._lcPath){ _lcMove(this); return; } if(_lcWalk(this)) return; }   // chưa nối góc: đi lang thang như meme thường, tới GẦN 1 trong 4 cổng góc mới chui (anh 26/11)
