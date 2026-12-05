@@ -13432,7 +13432,12 @@ function _bbMelee(f,e,dist){ const B=_bbS(f); if(!B.knife || B.cast || B.mcd>0 |
   bbFx.push({k:'slash',f,e,a,t:0,T:12,s:Math.max(f.size,e.size||20)}); addShake(3,5); }
 // 🖼️ ảnh theo trạng thái (dùng CHUNG khung cắt với ảnh gốc → đổi ảnh không nhảy cỡ) — null = dùng ảnh mặc định
 function _bbFrame(f,img,base,atkBase){ const B=f._bb; if(!B) return null;
-  const pick=(im,b)=>{ if(!_bbOk(im) || !b) return null; if(!im._crop){ const c=b._crop||computeCropBox(b); if(!c) return null; im._crop=c; } return im; };
+  // (anh 05/12 "lỗi hiến tế") ảnh mất khiên / mất dao (400–500px) cùng bố cục ảnh gốc (1024px) → khung cắt của ảnh gốc phải CO theo tỉ lệ,
+  //   trước gán thẳng → cắt lố ra ngoài ảnh, Bibilabu chỉ còn 1 vệt mỏng méo sau khi hiến khiên / dao.
+  const pick=(im,b)=>{ if(!_bbOk(im) || !b) return null; if(!im._crop){ const c=b._crop||computeCropBox(b); if(!c) return null;
+    const k=im.naturalWidth/(c.iw||b.naturalWidth||im.naturalWidth), o=computeCropBox(im);   // + gộp khung của chính ảnh này → không lẹm mép (co tỉ lệ lệch ~2px)
+    let x0=c.sx*k, y0=c.sy*k, x1=(c.sx+c.sw)*k, y1=(c.sy+c.sh)*k; if(o){ x0=Math.min(x0,o.sx); y0=Math.min(y0,o.sy); x1=Math.max(x1,o.sx+o.sw); y1=Math.max(y1,o.sy+o.sh); }
+    x0=Math.floor(x0); y0=Math.floor(y0); im._crop={sx:x0, sy:y0, sw:Math.ceil(x1)-x0, sh:Math.ceil(y1)-y0, iw:im.naturalWidth, ih:im.naturalHeight}; } return im; };
   if(!B.knife) return pick(BB_IMG.NOWEAPON,base);
   if(!B.shield) return (img===atkBase && atkBase) ? pick(BB_IMG.ATK_NOSHIELD,atkBase) : pick(BB_IMG.NOSHIELD,base);
   return null; }
