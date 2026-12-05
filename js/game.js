@@ -13739,7 +13739,7 @@ function _smnWorldTick(){
     if(C.ph==='glow' && C.t>=SMN_GLOW_T){ C.ph='open'; C.t=0; playSample('se_teleport',0.6,0.6); }
     else if(C.ph==='open' && C.t>=SMN_OPEN_T){ C.ph='rise'; C.t=0; }
     else if(C.ph==='rise' && C.t>=SMN_RISE_T){ _smnSpawn(C); smnFx.push({k:'close',x:C.x,y:C.y,r:C.r,t:0,T:SMN_CLOSE_T}); smnCasts.splice(i,1); } }
-  for(const o of fighters){ if(o._smnOwner && o._smnOwner.dead && !o.dead){ spawnParticles(o.x,o.y,'#b388ff',12,false,false); _forceKill(o,null); } }
+  for(const o of fighters){ if(o._smnOwner && o._smnOwner.dead && !o.dead){ spawnParticles(o.x,o.y,'#b388ff',12,false,false); _susEject(o,null); } }   // (anh 05/12) Summoner chết → TẤT CẢ quân vỡ hết: loại thẳng, bỏ qua mọi cơ chế cứu mạng (Chill Guy bất tử, King Cheems 1 máu… trước kẹt 1 máu → trận hoà 90s)
   for(const o of fighters){ if(o._smnOwner && o.dead && !o._smnLost){ o._smnLost=true; _smnLostOne(o._smnOwner); } }   // ⏱️ quân chết → hồi chiêu gọi bớt 2s
   for(let i=smnFx.length-1;i>=0;i--){ if(++smnFx[i].t>=smnFx[i].T) smnFx.splice(i,1); } }
 function _smnLostOne(f){ if(!f || f.dead) return; const S=_smnS(f); S.cd=Math.max(0,S.cd-SMN_LOST_CUT); }
