@@ -84,11 +84,12 @@ if LEAN:
     fx = eq(fx, 'highpass=f=90,bass=g=-4:f=200:w=0.8,treble=g=2.5:f=4000')
     mus = eq(mus, 'highpass=f=50,bass=g=-6:f=220:w=0.8'); bg = eq(bg, 'highpass=f=50,bass=g=-6:f=220:w=0.8')
 out += fx
+DUCK_MIN = 0.8   # 🎚️ (anh 05/12: "nhạc giảm khi tấn công nhưng giảm vừa thôi, 10-20%") trước: nhạc nền còn 32%, nhạc meme còn 45% → 3vs1 đánh liên tục là nhạc chìm mất
 if bg.any() or (LEAN and mus.any()):   # 🎚️ nén nhạc nền theo tiếng đánh nhau: có tiếng là nhỏ xuống, hết tiếng to lại từ từ
     m = np.abs(fx).max(axis=1); h = int(0.01 * SR); m = np.maximum.reduceat(m, np.arange(0, len(m), h)); env = np.zeros_like(m); a, r = np.exp(-1 / 3), np.exp(-1 / 45); v = 0.0
     for i, x in enumerate(m): v = x + (v - x) * (a if x > v else r); env[i] = v
-    gain = np.clip(1 / (1 + (env / 0.06) ** 1.2), 0.32, 1.0); out += bg * np.repeat(gain, h)[:len(bg), None]   # nhạc khai BG_DUCK: nhường mạnh (tối đa −10 dB)
-    if LEAN: gm = np.clip(1 / (1 + (env / 0.08) ** 1.2), 0.45, 1.0); out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường vừa (tối đa −7 dB) — vẫn nghe rõ nhạc, cú đánh nổi lên
+    gain = np.clip(1 / (1 + (env / 0.06) ** 1.2), DUCK_MIN, 1.0); out += bg * np.repeat(gain, h)[:len(bg), None]   # nhạc khai BG_DUCK: nhường tối đa 20% (anh 05/12)
+    if LEAN: gm = np.clip(1 / (1 + (env / 0.08) ** 1.2), DUCK_MIN, 1.0); out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường tối đa 20% (anh 05/12)
     else: out += mus
 else:
     out += mus

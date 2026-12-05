@@ -23,6 +23,7 @@ const BSEED = opt('--bseed', null) == null ? null : +opt('--bseed');   // --bsee
 const BSIM = +opt('--bsim', 0);   // --bsim 5: giữ bánh quay của --seed, chạy thử 5 seed TRẬN (bseed = seed+1…+5) → lấy trận căng nhất rồi QUAY 1 lần (anh 25/11)
 const PROBE = opt('--probe', null);   // --probe file.js: chạy thêm JS đo đạc trong trang lúc CHẠY THỬ (sau khi mở trang); in window.__probeOut sau mỗi trận thử
 const SIMW = +opt('--simw', 0) || null;   // chạy thử ở bề rộng nào (mặc định = đúng bề rộng lúc quay → hạn chế lệch kết quả thử ↔ quay, xem skill tap-commenter)   // độ dài trận ưu tiên khi tự chọn seed
+const REDUB = opt('--redub', '');   // 🔊 (anh 05/12) --redub <bản quay cũ.mp4>: chạy lại ĐÚNG --seed/--bseed (cùng --w) KHÔNG chụp hình, chỉ lấy lịch tiếng → trộn lại → ghép vào HÌNH CŨ (chép nguyên luồng hình)
 let SEED = opt('--seed', null) == null ? null : +opt('--seed');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 const GPU = args.includes('--cpu') ? ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output']
@@ -193,18 +194,19 @@ const fmt = r => `${(r.foes || []).join(' x ')} · ${r.res.join(' | ')} · ${r.w
   const pg = await openFan(br, PORT, SEED, VW, BS);
   const cdp = await pg.context().newCDPSession(pg);
   const tmpV = OUT + '.video.mp4';
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(OFPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${VW}:${VH}:flags=lanczos`, '-threads', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(OFPS), tmpV], { stdio: ['pipe', 'inherit', 'inherit'] });
+  if (REDUB && !fs.existsSync(REDUB)) throw new Error('không thấy video --redub ' + REDUB);
+  const ff = REDUB ? null : spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(OFPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${VW}:${VH}:flags=lanczos`, '-threads', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(OFPS), tmpV], { stdio: ['pipe', 'inherit', 'inherit'] });
   let i = 0;
   for (;;) {
     const fin = await pg.evaluate(STEP, { n: 1, FPS, HOLD }); if (fin === 'wait') { await pg.waitForTimeout(15); continue; } i++;
-    if (Math.floor(i * OFPS / FPS) > Math.floor((i - 1) * OFPS / FPS)) { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, optimizeForSpeed: true });
+    if (!REDUB && Math.floor(i * OFPS / FPS) > Math.floor((i - 1) * OFPS / FPS)) { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, optimizeForSpeed: true });
       const buf = Buffer.from(data, 'base64'); if (i % 90 === 0) { try { fs.writeFileSync(LIVEF + '.tmp', buf); fs.renameSync(LIVEF + '.tmp', LIVEF); } catch (e) {} }
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     if (i % 60 === 0) { if (i % 300 === 0) ST.marks = await pg.evaluate(() => __marks); st({ prog: { vt: i / FPS, real: (Date.now() - T0) / 1000, stage: await pg.evaluate(() => __D.st) } }); }
     if (i % 600 === 0) console.log(`  ${(i / FPS).toFixed(0)}s video · ${((Date.now() - T0) / 1000).toFixed(0)}s`);
     if (fin || i > MAXSEC * FPS) break;
   }
-  ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  if (ff) { ff.stdin.end(); await new Promise(r => ff.on('close', r)); }
   const res = await pg.evaluate(RESULT), info = await pg.evaluate(() => ({ aud: __aud, lufs: SND_LUFS, music: [...SND_MUSIC], marks: __marks }));
   await br.close(); srv.close();
   console.log(`  kết quả: ${fmt(res)}`); st({ phase: 'trộn tiếng', marks: info.marks, result: fmt(res) }, true);
@@ -217,12 +219,13 @@ const fmt = r => `${(r.foes || []).join(' x ')} · ${r.res.join(' | ')} · ${r.w
     g *= music.has(a.key) ? 1 : a.vol * a.loud * a.duck;
     const f = path.join(ROOT, a.path); if (!fs.existsSync(f) || a.end - a.t <= 0.02) continue;
     plan.push({ f, t: a.t, end: a.end, ct: a.ct, loop: a.loop, rate: a.rate, keep: music.has(a.key), duck: false, g: g * 0.8 }); }
+  console.log('  🎵 nhạc trong bản trộn:', [...new Set(plan.filter(x => x.keep).map(x => path.basename(x.f)))].join(', ') || '(không có)');
   const planF = OUT + '.plan.json', wav = OUT + '.mix.wav'; fs.writeFileSync(planF, JSON.stringify({ dur: END, plan }));
   execFileSync('python3', [path.join(__dirname, 'mix-plan.py'), planF, wav], { stdio: 'inherit' });
   let LG = 0; try { const r = spawnSync('ffmpeg', ['-nostats', '-i', wav, '-af', 'alimiter=limit=0.95,ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
     const m = [...(r.stderr || '').matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); if (m) LG = Math.max(-20, Math.min(10, -14 - parseFloat(m[1]))); } catch (e) {}
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmpV, '-i', wav, '-filter_complex', `[1:a]alimiter=limit=0.95,volume=${LG.toFixed(2)}dB,alimiter=limit=0.89[a]`, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], { stdio: 'inherit' });
-  fs.unlinkSync(planF); fs.unlinkSync(wav); fs.unlinkSync(tmpV);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', REDUB || tmpV, '-i', wav, '-filter_complex', `[1:a]alimiter=limit=0.95,volume=${LG.toFixed(2)}dB,alimiter=limit=0.89[a]`, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], { stdio: 'inherit' });
+  fs.unlinkSync(planF); fs.unlinkSync(wav); if (!REDUB) fs.unlinkSync(tmpV);
   st({ phase: 'xong', done: OUT, marksFile: OUT + '.marks.json' }, true);
   console.log(`✅ ${OUT}  (seed ${SEED} · ${END.toFixed(1)}s · ${plan.length} tiếng · mất ${((Date.now() - T0) / 1000).toFixed(0)}s) · mốc: ${path.basename(OUT)}.marks.json`);
 })();

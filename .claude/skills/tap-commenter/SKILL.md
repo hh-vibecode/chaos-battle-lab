@@ -101,6 +101,13 @@ nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/De
   dưới meme. Chữ: tiếng lóng ngắn, mở bằng "bro …", chữ đen (hoặc đỏ) trên thẻ trắng.
 - Chèn NGAY SAU khi bánh dừng ở kết quả đáng phản ứng; mỗi lượt quay tối đa 1 meme, không chèn liên tục mọi lượt.
 - Phần trận để nguyên.
+- ⛔ (anh 05/12: "hết trận thêm meme làm gì") KHÔNG chèn meme nào SAU mốc `result_screen` (trận đã xong) — meme cuối phải nằm trước lúc trận kết thúc.
+- 🔄 (anh 05/12: "luồng edit bị lặp, sao cứ 5s bất tử xài hoài 1 meme, linh hoạt lên") KHÔNG gán cố định 1 kết quả = 1 meme. Mỗi tập chọn meme MỚI:
+  không dùng lại meme của 2–3 tập gần nhất (xem `out/fan/*.edit.json` + `docs/mau-edit/`), 1 tập không dùng 1 meme 2 lần, tiếng cũng xoay vòng (đừng tập nào cũng vine-boom).
+  ✍️ (anh 05/12) Caption TỰ VIẾT theo diễn biến bánh quay (đã có marks) — linh hoạt, không câu mẫu. KHÔNG cần lượt nào cũng chèn: có thể quay 2–3 buff rồi chèn 1 meme gộp
+  ("speed AND 2000 HP?? 💀"); đối thủ (commenter) gặp xui (Nothing / Nobody / 1 life) thì edit VUI, hả hê. ~4–5 meme / tập là vừa.
+  Kho ít thì kéo thêm meme có tiếng (như them-27-11) thay vì lặp. Đã dùng: P8 = i mean alright · rock eyebrow · oh hell nah grandpa · WTF · chipi chipi cat · shocked-surprised;
+  P9 = scared dog · nnerrvous dog · mr incredible uncanny · laughing cat hehe · leo gif. (Các tập trước: let the game begin, berserk skeletons, willem dafoe, lone wolf, speed.)
 - **Kho meme + sound của anh (Mac)**: `~/Desktop/#memesource/` (anh gọi "meme source"; thư mục con `happy/`). Trong đó:
   `let the game begin.mp4` = Anchorman (có tiếng) · `nnerrvous dog.gif` = chó nâu hoảng · `scared dog.mp4` = chó trắng · `i mean alright.mp4` = anh ăn burger trong xe (có tiếng)
   · `willem-dafoe.gif` · `berserk-skeletons.gif` + `berserk-skeleton-meme.mp3` · `cat-cat-turning-head.gif` = mèo cam nhếch mép · `sus-cat-2…gif` = mèo cam ăn
