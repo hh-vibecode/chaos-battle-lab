@@ -13709,7 +13709,7 @@ const SMN_TPS=60*GAME_SPEED*TIME_SCALE;
 const SMN_FIRST=Math.round(3*SMN_TPS), SMN_CD=Math.round(9*SMN_TPS), SMN_LOST_CUT=Math.round(2*SMN_TPS),   /* (anh 01/12) gọi mỗi 9s, lần đầu giây 3 · quân triệu hồi chết → lần gọi kế tiếp sớm 2s */ SMN_HP=200, SMN_MAX=3;
 const SMN_GLOW_T=Math.round(0.35*SMN_TPS), SMN_OPEN_T=Math.round(0.3*SMN_TPS), SMN_RISE_T=Math.round(0.75*SMN_TPS), SMN_CLOSE_T=Math.round(0.45*SMN_TPS);
 // meme phe tốt trong Lore (js/film-fin1c7.js GOOD) — bỏ các con có hiệu ứng TOÀN SÂN dễ đụng nhau khi gọi giữa trận (nhạc nền chung, domain, mặt trời, big bang, khí độc…)
-const SMN_POOL=['popcat','huhcat','clappingcat','berserkcat','boxingcat','bananacat','samuraicheems','kingcheems','nyancat','maxwell','mechaniccat','loooongcat','chonkydog','saiyanmarmot','chillguy'];
+const SMN_POOL=['popcat','huhcat','clappingcat','berserkcat','boxingcat','bananacat','samuraicheems','nyancat','maxwell','mechaniccat','chonkydog','saiyanmarmot'];   // (anh 05/12) bỏ King Cheems + Chill Guy (cơ chế không chết: 1 máu / bất tử) + Loooong Cat (cơ chế đặc biệt)
 const SMN_SLOT0=40;   // ô nhân vật phụ cho quân triệu hồi (không nằm trong picks)
 const _slotCharOverride={};
 let smnFx=[], smnCasts=[];   // smnCasts: vòng đang mở / meme đang trồi lên
