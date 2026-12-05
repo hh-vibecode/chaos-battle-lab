@@ -13546,7 +13546,12 @@ let btcCats=[], btcFx=[], btcCoins=[], btcGod=null, _btcGodBgm=null;
 const _btcH=a=>{ const s=Math.sin(a*127.1+311.7)*43758.5453; return s-Math.floor(s); };   // băm (hiệu ứng nhìn — không đụng Math.random)
 function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, ct:0, ti:-1, pop:0, sec:0, hit:false, sq:0, used:0, n:0}); }
 // (anh 05/12) mỗi con mèo CHỈ gọi 1 lần / trận (used = bitmask bậc đã mua) · mỗi con đã gọi → tiền tăng nhanh thêm 10% (×1.1 mỗi con) · đủ 2000 mà chưa có Bahamut → TỰ GỌI Bahamut luôn
-const BTC_RATE_UP=1.1, BTC_AUTO=5;   // bậc tự gọi khi tới mốc = Bahamut
+const BTC_RATE_UP=1.1, BTC_AUTO=5, BTC_AGE_K=20*BTC_TPS;   // bậc tự gọi khi tới mốc = Bahamut
+const BTC_REFUND=0.5;   // (anh 05/12) mèo đã gọi CHẾT → hoàn lại 50% giá (Macho ×2: mỗi con nửa phần)
+// 💰 cộng xu: đổi ngược ra đồng hồ tích xu (xu = 50 × 2^(ct/BTC_DBL)) để xu vẫn tăng tiếp theo cấp số nhân từ mức mới
+function _btcRefund(f,amt){ const B=_btcS(f); if(btcGod || amt<=0) return; const m=Math.min(BTC_MMAX, _btcMoney(f)+amt);
+  B.ct=Math.max(B.ct, BTC_DBL*Math.log2(m/BTC_M0)+1); B.pop=22; playSample('btc_coin',0.6,null,1.2);   // tiếng xu lúc xu về tới chủ
+  floatTexts.push({x:f.x, y:_footY(f)+f.size*0.6, text:'+'+Math.round(amt), color:'#ffd54f', life:40}); }
 function _btcBest(B,m){ for(let i=BTC_TIERS.length-1;i>=0;i--) if(m>=BTC_TIERS[i].price && !(B.used&(1<<i))) return i; return -1; }   // con đắt nhất mua nổi mà CHƯA gọi
 function _btcNext(B,t){ for(let i=t+1;i<BTC_TIERS.length;i++) if(!(B.used&(1<<i))) return i; return -1; }
 function _btcMoney(f){ const B=_btcS(f); return Math.min(BTC_MMAX, Math.floor(BTC_M0*Math.pow(2,B.ct/BTC_DBL)/10+0.02)*10); }
@@ -13564,7 +13569,8 @@ function _btcTick(f){ const B=_btcS(f); if(f.dead) return;
   if(B.sq>0) B.sq--; if(B.pop>0) B.pop--; if(B.lg && ++B.lg.t>BTC_PUNCH_T*1.4) B.lg=null;
   if(--B.meow<=0){ B.meow=BTC_MEOW_T; playSample('btc_meow',0.75); B.sq=Math.max(B.sq,16); }
   if(B.hit){ B.hit=false; if(B.ti>=0) _btcBurst(f); }   // chưa đủ mua con rẻ nhất thì giữ xu (gặp con đánh dồn dập vẫn gom được)
-  if(!btcGod){ B.ct+=Math.pow(BTC_RATE_UP,B.n);
+  B.age=(B.age||0)+1;   // ⏱️ tổng thời gian trong trận (không reset khi dính đòn)
+  if(!btcGod){ B.ct+=Math.pow(BTC_RATE_UP,B.n)*(1+B.age/BTC_AGE_K);   // (anh 05/12) ở trong trận càng lâu, cấp số nhân càng nhanh: 10s ×1.5 · 20s ×2 · 30s ×2.5
     const s=Math.floor(B.ct/BTC_TPS), t=_btcBest(B,_btcMoney(f));
     if(t>B.ti){ B.ti=t; B.pop=22; if(t<BTC_TIERS.length-1) playSample('btc_coin',0.55,null,1+0.07*t); }                  // lên bậc mới: số xu nảy lên
     else if(s>B.sec) playSample('btc_coin',0.22,null,0.9+0.03*Math.min(20,s));                                            // mỗi giây 1 tiếng xu, cao dần
@@ -13633,9 +13639,10 @@ function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
 function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
 // 🌍 xu đang bay + mèo đã mua
 function _btcWorldTick(){
-  for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(++C.t>=C.T){ btcCoins.splice(i,1); _btcSpawn(C); } }
+  for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(C.ref){ C.tx=C.f.x; C.ty=C.f.y; }   // xu hoàn lại bám theo Battle Cat
+    if(++C.t>=C.T){ btcCoins.splice(i,1); if(C.ref){ if(!C.f.dead) _btcRefund(C.f,C.ref); } else _btcSpawn(C); } }
   for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner, D=BTC_T[c.kind];
-    if(c.dead || c.hp<=0 || !own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); continue; }
+    if(c.dead || c.hp<=0 || !own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); if(own && !own.dead && !btcGod) btcCoins.push({f:own,t:0,T:BTC_COIN_T,ref:D.price*BTC_REFUND/(D.n||1),x:c.x,y:c.y,tx:own.x,ty:own.y,n:8+Math.round(D.price/250),s:own.size,seed:tick%991}); continue; }   // 💥 vỡ tan thành xu → bay về Battle Cat
     c.born++; c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--; if(c.ck>0) c.ck--; if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
     if((c.poisonTimer||0)>0){ c.poisonTimer--; c.poisonTickCD=Math.max(0,(c.poisonTickCD||0)-1);
       if(c.poisonTickCD<=0){ c.takeDamage(6*(c.poisonStacks||1), c._poisonSrc||null, false, true, '💀', null); c.poisonTickCD=60; } if(c.poisonTimer<=0) c.poisonStacks=0; }
