@@ -2120,6 +2120,17 @@
    "t": 25.7,
    "src": "render",
    "at": "2026-12-05T07:14:04.593Z"
+  },
+  {
+   "title": "Nyan Cat vs Boxing Cat",
+   "k": "nyan cat vs boxing cat",
+   "win": [
+    "nyancat"
+   ],
+   "seed": 20,
+   "t": 29.6,
+   "src": "render",
+   "at": "2026-12-05T11:24:23.880Z"
   }
  ]
 }
