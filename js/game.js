@@ -13709,7 +13709,7 @@ const SMN_TPS=60*GAME_SPEED*TIME_SCALE;
 const SMN_FIRST=Math.round(3*SMN_TPS), SMN_CD=Math.round(9*SMN_TPS), SMN_LOST_CUT=Math.round(2*SMN_TPS),   /* (anh 01/12) gọi mỗi 9s, lần đầu giây 3 · quân triệu hồi chết → lần gọi kế tiếp sớm 2s */ SMN_HP=200, SMN_MAX=3;
 const SMN_GLOW_T=Math.round(0.35*SMN_TPS), SMN_OPEN_T=Math.round(0.3*SMN_TPS), SMN_RISE_T=Math.round(0.75*SMN_TPS), SMN_CLOSE_T=Math.round(0.45*SMN_TPS);
 // meme phe tốt trong Lore (js/film-fin1c7.js GOOD) — bỏ các con có hiệu ứng TOÀN SÂN dễ đụng nhau khi gọi giữa trận (nhạc nền chung, domain, mặt trời, big bang, khí độc…)
-const SMN_POOL=['popcat','huhcat','clappingcat','berserkcat','boxingcat','bananacat','samuraicheems','nyancat','maxwell','mechaniccat','chonkydog','saiyanmarmot'];   // (anh 05/12) bỏ King Cheems + Chill Guy (cơ chế không chết: 1 máu / bất tử) + Loooong Cat (cơ chế đặc biệt)
+const SMN_POOL=['popcat','huhcat','clappingcat','berserkcat','boxingcat','bananacat','samuraicheems','nyancat','maxwell','mechaniccat','chonkydog','saiyanmarmot','cheems','grumpycat','applecat','kermit','spidercat','flowercat','loadingcat','yuki','wetcat','droolingcat','rubikcat','smartguy','scareddog','ninjacat','slapcat','bruceleecat','cornelius','knifecat','batcat','catvader','drivercat','scootercat','snoozecat','crunchycat','mlemcat','arabiccat','doorbellchud','alottadameguy','morsecat','pakistanguy','yellingwomen','trollface','poordog','gigachad','meowl','steve','dawae','gary','angrycat','hecker','aliencat','friend','depressedcat','friendeldritch','evillarry'];   // (anh 05/12) ≥50 con, gọi cả nhân vật Lore (Friend, Depressed, Giant Friend, Evil Larry… "thế mới hài"). BỎ: King Cheems + Chill Guy (không chết: 1 máu / bất tử), Loooong Cat; con có NHẠC NỀN chung (Piano, Guitar, Muỗi, Bongo, Ong, Sax, Azel…), domain / hiệu ứng toàn sân (Stalin, Mewing, Bread, LeSunshine, Commeowder, Sus Cat…), con có cách chết đặc biệt (Holy, Vampire, Crying, Infinity Doge, Capybara, Sans…)
 const SMN_SLOT0=40;   // ô nhân vật phụ cho quân triệu hồi (không nằm trong picks)
 const _slotCharOverride={};
 let smnFx=[], smnCasts=[];   // smnCasts: vòng đang mở / meme đang trồi lên
@@ -26422,7 +26422,7 @@ class Fighter {
     if(dmg>0 && !_susEjectKill && _btcImmune(this)){ if(!isBurn && !isDot && (this._btcImmT||0)!==tick){ this._btcImmT=tick; floatTexts.push({x:this.x,y:this.y-this.size-14,text:'IMMUNE',color:'#ffffff',life:24}); } return; }   // 🐱 Cat God đang hiện: bất tử
     // ⚔️ JONINN CHEEMS ĐỠ ĐÒN không phải đạn bay (cận chiến, AOE, tia...): cùng luật gạt — 30% / đang trong 1s đỡ liên tục, hết 1s nghỉ 4s.
     //    Đỡ được thì KHÔNG mất máu nhưng cũng KHÔNG phản lại. Cháy/độc (DOT) không đỡ; đạn đã tung xúc xắc lúc va chạm thì bỏ qua.
-    if(this.type==='samuraicheems' && dmg>0 && !isBurn && !isDot && !_smExecKill && attacker!==this && this._smRollTick!==tick
+    if(this.type==='samuraicheems' && dmg>0 && !isBurn && !isDot && !_smExecKill && !_susEjectKill && attacker!==this && this._smRollTick!==tick
        && !this._smDash && !this._smPre && !this._smSheathe && _smRoll(this,false)){
       const _ax=(attacker && attacker.x!==undefined)?attacker.x:this.x+(this._lastFacingLeft?-1:1), _ay=(attacker && attacker.y!==undefined)?attacker.y:this.y;
       _smParryFx(this,_ax,_ay,true); return;

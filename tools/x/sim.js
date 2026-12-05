@@ -26,10 +26,15 @@ const TMP = (process.platform === 'win32' && fs.existsSync('D:/tools')) ? 'D:/to
 const PROFILE = path.join(TMP, 'cbl-sim-profile'), PIDF = path.join(TMP, 'cbl-sim-pid.txt');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+function _pwShell() { try { const d = path.join(os.homedir(), 'Library/Caches/ms-playwright');
+  return fs.readdirSync(d).filter(n => /^chromium_headless_shell-\d+$/.test(n)).sort((a, b) => +b.split('-')[1] - +a.split('-')[1])
+    .flatMap(n => ['mac-arm64', 'mac-x64', 'mac'].map(a => path.join(d, n, 'chrome-headless-shell-' + a, 'chrome-headless-shell'))); } catch (e) { return []; } }
 function browserPath() {
   const c = process.platform === 'win32'
     ? ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe']
-    : ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Chromium.app/Contents/MacOS/Chromium'];
+    // 🍎 (anh 05/12: "không mở được Chrome nữa") Mac: ƯU TIÊN bản chrome-headless-shell của Playwright — chương trình RIÊNG, nhẹ hơn,
+    //    KHÔNG đụng Chrome của anh (Chrome thật chạy ngầm → anh bấm mở Chrome thì Mac tưởng đã mở, không hiện cửa sổ).
+    : [..._pwShell(), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Chromium.app/Contents/MacOS/Chromium'];
   const p = c.find(f => fs.existsSync(f)); if (!p) throw new Error('không thấy Edge/Chrome'); return p;
 }
 function stopBrowser() {   // chỉ tắt trình duyệt CỦA sim.js (đúng hồ sơ cbl-sim-profile)
