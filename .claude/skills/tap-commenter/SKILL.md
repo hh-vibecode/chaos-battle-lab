@@ -97,6 +97,9 @@ nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/De
 - **Edit ĐƠN GIẢN trong CapCut**: chỉ thêm meme (ảnh / video) + sound lên trên bản quay. Không hiệu ứng cầu kỳ.
 - **Góc nhìn (POV) = 3 con meme của kênh**: người chơi được buff mạnh / đông đồng minh / nhiều mạng → meme HOẢNG LOẠN, sợ, khóc, "no mercy";
   người chơi xui (NOTHING, NOBODY, 1 LIFE) → meme VUI, chế giễu ("lone wolf 😂", "okay good bro got all buff" mỉa).
+- ⛔ (anh 05/12, Part 9: "edit sound lộn xộn, m đè kém nó bị loạn") KHÔNG dán sticker ĐÈ lên video (`kind: sticker`) — tiếng meme chồng tiếng game thành loạn.
+  Mọi meme = KHUNG CHÈN RIÊNG LIỀN SAU kết quả (`kind: full`: bản quay dừng → meme full màn + thẻ chữ → quay tiếp). Edit VỪA PHẢI: ~3 meme / tập,
+  2 kết quả cùng ý (vd Nothing rồi 1 life) thì gộp 1 meme ở kết quả sau. Kiểu (b) bên dưới chỉ còn là lịch sử.
 - **3 kiểu chèn**: (a) cắt full màn 1–2s (thay hình game) · (b) dán sticker cạnh / góc bánh quay (bánh vẫn thấy kết quả) · (c) thẻ chữ trắng ở cạnh
   dưới meme. Chữ: tiếng lóng ngắn, mở bằng "bro …", chữ đen (hoặc đỏ) trên thẻ trắng.
 - Chèn NGAY SAU khi bánh dừng ở kết quả đáng phản ứng; mỗi lượt quay tối đa 1 meme, không chèn liên tục mọi lượt.
@@ -105,7 +108,7 @@ nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/De
 - 🔄 (anh 05/12: "luồng edit bị lặp, sao cứ 5s bất tử xài hoài 1 meme, linh hoạt lên") KHÔNG gán cố định 1 kết quả = 1 meme. Mỗi tập chọn meme MỚI:
   không dùng lại meme của 2–3 tập gần nhất (xem `out/fan/*.edit.json` + `docs/mau-edit/`), 1 tập không dùng 1 meme 2 lần, tiếng cũng xoay vòng (đừng tập nào cũng vine-boom).
   ✍️ (anh 05/12) Caption TỰ VIẾT theo diễn biến bánh quay (đã có marks) — linh hoạt, không câu mẫu. KHÔNG cần lượt nào cũng chèn: có thể quay 2–3 buff rồi chèn 1 meme gộp
-  ("speed AND 2000 HP?? 💀"); đối thủ (commenter) gặp xui (Nothing / Nobody / 1 life) thì edit VUI, hả hê. ~4–5 meme / tập là vừa.
+  ("speed AND 2000 HP?? 💀"); đối thủ (commenter) gặp xui (Nothing / Nobody / 1 life) thì edit VUI, hả hê. ~3 meme / tập là vừa (anh 05/12 — trước ghi 4–5).
   Kho ít thì kéo thêm meme có tiếng (như them-27-11) thay vì lặp. Đã dùng: P8 = i mean alright · rock eyebrow · oh hell nah grandpa · WTF · chipi chipi cat · shocked-surprised;
   P9 = scared dog · nnerrvous dog · mr incredible uncanny · laughing cat hehe · leo gif. (Các tập trước: let the game begin, berserk skeletons, willem dafoe, lone wolf, speed.)
 - **Kho meme + sound của anh (Mac)**: `~/Desktop/#memesource/` (anh gọi "meme source"; thư mục con `happy/`). Trong đó:
