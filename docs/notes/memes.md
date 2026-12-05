@@ -266,6 +266,7 @@
   Xu = 50 × 2^(giây không dính đòn / 3) (`BTC_M0`, `BTC_DBL`). Dính đòn → văng xu → tụ thành con đắt nhất mua nổi, đếm lại. Cháy / độc không làm văng xu; chưa đủ 100 xu thì dính đòn KHÔNG mất xu (gặp con đánh dồn như Huh Cat mới gom được).
   Bảng giá `BTC_TIERS`: Wall 100 (3s) · Leg 150 (4.8s) · Macho ×2 250 (7s) · Can Can 450 (9.5s) · Titan 800 (12s) · Bahamut 2000 (16s) · Cat God 5000 (20s, tự mua ngay không chờ dính đòn).
   🆕 (anh 05/12, Ver 877) MỖI CON CHỈ GỌI 1 LẦN / trận (`B.used`, bảng giá gạch chéo đỏ con đã gọi) · mỗi con đã gọi → xu tăng nhanh ×1.1 (`BTC_RATE_UP`) · đủ 2000 xu mà chưa có Bahamut → TỰ GỌI Bahamut (`BTC_AUTO`), không chờ dính đòn · dính đòn mà không còn con mới nào mua nổi → GIỮ xu.
+  🆕 (anh 05/12, Ver 885) KHÔNG MUA TITAN nữa (`skip:true` trong BTC_TIERS, `_btcBest/_btcNext` bỏ qua, ô bảng giá không sáng): gọi hết con nhỏ thì dính đòn GIỮ xu → tích thẳng 2000 tự gọi Bahamut. Combo Bahamut 10 cú (`BTC_BAHA_N`, trước 6). Đo 10 trận vs Violin Mosquito: 6/10 có Bahamut, seed 8 trúng 17 cú.
     Giả lập 10 trận (Huh Cat 5 thắng 5, Popcat 5 thua 5): chuỗi hay ra Wall → Leg → Macho → Can Can rồi trận hết trước khi tới Titan 800 / Bahamut 2000 → Bahamut CHƯA ra trận nào.
   Anh dặn: con rẻ be tầm Battle Cat (Wall / Leg / Can Can cao hơn vì người dài), từ Titan mới to · Wall Cat KHÔNG dame, chỉ húc đẩy · cắn 50 · con gây dame bằng chạm phải nghiêng người húc.
   Cat God = UNCREATION (`_btcGodStart`, 1.6s): dáng tranh Creation of Adam, ngón tay chạm → máu tụt 8 nấc → mặt thần kín màn hình → xoá sổ đúng 1 đối thủ gần nhất.
@@ -369,7 +370,7 @@
 - Ảnh: dựng 3D bằng three.js từ TEXTURE GỐC Minecraft 1.20.4 (skin Steve, kiếm / rìu / que / bật lửa / táo vàng / xô dung nham / cung / ngọc Ender, giáp `diamond_layer_1/2`, khiên `shield_base_nopattern`, Iron Golem) — không vẽ lại.
   Khung `assets/img/steve/STV_<TƯ THẾ>[_<ĐỒ>]`, giáp `STV_A_*`, khiên lớp riêng `STV_SH_*` (vẽ DƯỚI thân), Golem `STV_GOLEM_*`, Chicken Jockey mượn ảnh của windguy (`WG_JOCKEY_IMGS`, boot.js DEPS).
   Bộ dựng lại ở `D:\tools\tmp\steve\` (steve.html + shot.js) — xoá sau khi anh duyệt.
-- Cơ chế: tay không đấm, cứ 3 đòn thì 1 cú NHẢY CHÍ MẠNG ×1.5 · đào sàn (hoặc đào tường nếu đang chạm tường — chỉ mất hình, vẫn nảy) đào 0.5s, hồi 2s (anh 04/12), hố liền lại sau ~0.7s, ra 1 khối — 25% ra 2 khối 1 lúc (thừa khối thứ 4 thì giữ cho lượt chế sau). Steve đi lại như meme thường (không tự đuổi địch, không đứng im lúc đánh / đào / chế; chỉ cú bổ rìu tự lao tới)
+- Cơ chế: tay không đấm, cứ 3 đòn thì 1 cú NHẢY CHÍ MẠNG ×1.5 · đào sàn (hoặc đào tường nếu đang chạm tường — chỉ mất hình, vẫn nảy) đào 0.5s, hồi 2s (anh 04/12), hố liền lại sau ~0.7s, ra 1 khối — 25% ra 2 khối 1 lúc (thừa khối thứ 4 thì giữ cho lượt chế sau). Steve đi lại như meme thường (không tự đuổi địch, không lao vào — anh 05/12)
   (gỗ 35 · đá 30 · sắt 18 · vàng 12 · kim cương 5) · đủ 3 khối → bảng chế tạo hiện 3 khối + đồ ra (`_stvRecipe`):
   | Khối | Ra |
   |---|---|
@@ -388,7 +389,8 @@
   | 3 kim cương | Full giáp kim cương (−30% dame) + kiếm kim cương |
   | sắt+vàng+kc | Đèn hiệu (6s: dame ×1.35, đánh nhanh hơn) |
   | còn lại | Ném 3 khối |
-- Số Claude TỰ ĐẶT (báo anh): `STV_DMG` (anh 04/12 "tăng lên tí") tay 40 · que 32 · kiếm 54/64/70/82 · rìu 70/82/90/108 · địch trong ~3 thân (size+130) thì VỌT tới chém · bổ ×1.4 choáng 0.6s · Jockey 200 máu 26 dame/0.6s · Golem 38 dame/1.1s, tung 90.
+- (anh 05/12) BỎ LAO VÀO: chỉ đánh / bổ choáng khi địch trong tầm tay (`STV_MELEE` 50, bổ `STV_CHOP_RANGE` 40), không vọt tới. Rìu trước bị cầm NGƯỢC (lưỡi quay ra sau) → đã lật đầu rìu qua trục cán trên 40 khung `STV_[A_]<tư thế>_<cấp>_AXE` (dùng khung QUE cùng tư thế lấy trục, khung tay không làm nền) + lớp khiên `STV_SH_*_AXE` = hợp mọi bản khiên của tư thế.
+- Số Claude TỰ ĐẶT (báo anh): `STV_DMG` (05/12 bù bỏ lao vào) tay 72 · que 56 · kiếm 96/112/122/144 · rìu 122/144/158/188 · bổ ×1.4 choáng 0.6s · Jockey 200 máu 26 dame/0.6s · Golem 38 dame/1.1s, tung 90.
   Đo cân (popcat vô hạn máu, 04/12): đi lại như meme + dame cũ = ~690 · chỉ tăng dame = vẫn ~650 (chỉ 7 đòn trúng / 25s) · thêm vọt tới chém = 897–956 (10–13 đòn trúng). Gặp Maxwell bản trước thua 10/10 — chưa thử lại bản này.
 - Tiếng: tiếng SFX Minecraft ngắn (`stv_*`) + câu "I… am Steve" / "FLINT AND STEEL!" / "CHICKEN JOCKEY!" của phim A Minecraft Movie (viral). Không dùng nhạc C418.
 - Ý tưởng điểm nhấn (bàn với anh): trận nào Steve ra 3 kim cương (5%³ hiếm) → khoảnh khắc "full diamond" là điểm nhấn tự nhiên; lọc seed có craft hiếm (giáp / Golem / Ender).
