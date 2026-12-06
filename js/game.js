@@ -13553,16 +13553,18 @@ const BTC_TIERS=[
 BTC_TIERS[3].img._frames=6;   // 💃 dải 6 khung múa → viền màu team dựng riêng từng khung
 for(const D of BTC_TIERS) if(D.an) D.img._frames=D.an.n;   // 🎞️ lưới khung động → viền team cache riêng từng ô
 // ⬆️ (anh 06/12) DẠNG NÂNG CẤP = dạng tiến hoá thật trong game The Battle Cats (Evolved / True Form, cùng nguồn dữ liệu BTC_AN).
-//   Con đã gọi mà CÒN SỐNG → mua lại = lên dạng kế tiếp, giá 50% (BTC_UPK): avatar mới, hồi đầy máu, máu +50% / dame +30% mỗi cấp. Chết = gạch X, không gọi lại (1 mạng).
+//   (anh 06/12, thay luật mua nâng cấp) THỨC TỈNH TỰ ĐỘNG: con ra sân có số đếm 5s trên đầu (BTC_AW_T) → hết giờ lên dạng tiến hoá (1 dạng duy nhất),
+//   HỒI ĐẦY máu + máu tối đa +200 (BTC_AW_HP) + dame +30%. Shop không bán nâng cấp nữa. Chết = gạch X, không gọi lại (1 mạng).
 //   Can Can Cat đã là dạng cuối của Hip Hop Cat → không nâng. Cat God không nâng.
+//   Titan → Mythical Titan · Bahamut → Awakened Bahamut (anh 06/12: bỏ Jamiera + Crazed Bahamut).
 const BTC_UP={
   wall:[{name:'ERASER CAT', img:_btcImg('BTC_WALL_2'), h:3.817, ft:1.581, an:{cols:8,rows:2,n:15,hb:0.758,bb:[0.333,0.242,0.335,0.711],ws:1,hit:8,walk:[0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3],atk:[4,5,6,7,8,8,9,9,10,10,11,11,12,13,14]}}],
   leg:[{name:'MACHO LEG CAT', img:_btcImg('BTC_LEG_2'), h:6.559, ft:1.97, an:{cols:8,rows:2,n:16,hb:0.61,bb:[0.36,0.395,0.282,0.594],ws:1,hit:6,walk:[0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5],atk:[6,6,7,8,9,10,11,12,13,14,15]}}],
   macho:[{name:'MANIC MOHAWK CAT', img:_btcImg('BTC_MACHO_2'), h:2.963, ft:1.08, an:{cols:8,rows:5,n:33,hb:0.867,bb:[0.165,0.133,0.722,0.834],ws:1,hit:6,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],atk:[16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]}}],
-  titan:[{name:'MYTHICAL TITAN CAT', img:_btcImg('BTC_TITAN_2'), h:2.431, ft:1.288, an:{cols:8,rows:3,n:19,hb:0.774,bb:[0.307,0.233,0.384,0.751],ws:1,hit:16,walk:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5],atk:[6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18,18,18,18,18]}}, {name:'JAMIERA CAT', img:_btcImg('BTC_TITAN_3'), h:2.631, ft:1.331, an:{cols:8,rows:3,n:22,hb:0.993,bb:[0.309,0.014,0.38,0.957],ws:1,hit:16,walk:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5],atk:[6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,16,17,18,19,20,21,21,21,21,21,21,21]}}],
-  bahamut:[{name:'CRAZED BAHAMUT CAT', img:_btcImg('BTC_BAHAMUT_2'), h:2.509, ft:1.139, an:{cols:8,rows:4,n:25,hb:0.992,bb:[0.061,0.329,0.799,0.621],ws:2,hit:0,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],atk:[]}}, {name:'AWAKENED BAHAMUT CAT', img:_btcImg('BTC_BAHAMUT_3'), h:1.992, ft:0.732, an:{cols:8,rows:4,n:31,hb:0.988,bb:[0.048,0.037,0.938,0.951],ws:3,hit:0,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],atk:[]}}] };
+  titan:[{name:'MYTHICAL TITAN CAT', img:_btcImg('BTC_TITAN_2'), h:2.431, ft:1.288, an:{cols:8,rows:3,n:19,hb:0.774,bb:[0.307,0.233,0.384,0.751],ws:1,hit:16,walk:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5],atk:[6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18,18,18,18,18]}}],
+  bahamut:[{name:'AWAKENED BAHAMUT CAT', img:_btcImg('BTC_BAHAMUT_3'), h:1.992, ft:0.732, an:{cols:8,rows:4,n:31,hb:0.988,bb:[0.048,0.037,0.938,0.951],ws:3,hit:0,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],atk:[]}}] };
 for(const D of BTC_TIERS) if(BTC_UP[D.k]){ D.up=BTC_UP[D.k]; for(const U of D.up) U.img._frames=U.an.n; }
-const BTC_UPK=0.5, BTC_UP_HP=0.5, BTC_UP_DM=0.3;
+const BTC_AW_T=Math.round(5*BTC_TPS), BTC_AW_HP=200, BTC_UP_DM=0.3;
 const _btcForm=c=>{ const D=BTC_T[c.kind]; return (c.lv && D.up) ? D.up[c.lv-1] : D; };
 const _btcDm=c=>1+BTC_UP_DM*(c.lv||0);
 // ô khung i trên ảnh: [sx,sy,sw,sh] (lưới BTC_AN hoặc dải ngang D.fr của Can Can)
@@ -13589,7 +13591,7 @@ const BTC_TITAN_DMG=120, BTC_TITAN_CD=Math.round(1.8*BTC_TPS), BTC_TITAN_WIND=Ma
 const BTC_BAHA_HIT=36, BTC_BAHA_N=10, BTC_BAHA_GAP=Math.round(0.09*BTC_TPS), BTC_BAHA_CD=Math.round(1.5*BTC_TPS), BTC_BAHA_KB=14;     // 🐉 lao + 10 cú (anh 05/12: combo dài hơn, trước 6)
 let btcCats=[], btcFx=[], btcCoins=[], btcGod=null, _btcGodBgm=null;
 const _btcH=a=>{ const s=Math.sin(a*127.1+311.7)*43758.5453; return s-Math.floor(s); };   // băm (hiệu ứng nhìn — không đụng Math.random)
-function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, ct:0, ti:-1, pop:0, sec:0, hit:false, sq:0, used:0, n:0, lv:{}, o:f}); }
+function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, ct:0, ti:-1, pop:0, sec:0, hit:false, sq:0, used:0, n:0, o:f}); }
 // (anh 05/12) mỗi con mèo CHỈ gọi 1 lần / trận (used = bitmask bậc đã mua) · mỗi con đã gọi → tiền tăng nhanh thêm 10% (×1.1 mỗi con) · đủ 2000 mà chưa có Bahamut → TỰ GỌI Bahamut luôn
 const BTC_RATE_UP=1.1, BTC_AUTO=5, BTC_AGE_K=20*BTC_TPS;   // bậc tự gọi khi tới mốc = Bahamut
 const BTC_REFUND=0.5;   // (anh 05/12) mèo đã gọi CHẾT → hoàn lại 50% giá (Macho ×2: mỗi con nửa phần)
@@ -13597,11 +13599,9 @@ const BTC_REFUND=0.5;   // (anh 05/12) mèo đã gọi CHẾT → hoàn lại 50
 function _btcRefund(f,amt){ const B=_btcS(f); if(btcGod || amt<=0) return; const m=Math.min(BTC_MMAX, _btcMoney(f)+amt);
   B.ct=Math.max(B.ct, BTC_DBL*Math.log2(m/BTC_M0)+1); B.pop=22; playSample('btc_coin',0.6,null,1.2);   // tiếng xu lúc xu về tới chủ
   floatTexts.push({x:f.x, y:_footY(f)+f.size*0.6, text:'+'+Math.round(amt), color:'#ffd54f', life:40}); }
-// ⬆️ còn sống mới nâng được · giá: chưa gọi = giá gốc, đã gọi (còn sống, chưa max) = 50%
-function _btcAlive(f,k){ return btcCats.some(c=>c.owner===f && c.kind===k && !c.dead && c.hp>0); }
-function _btcCanUp(B,i){ const D=BTC_TIERS[i]; return !!(B.used&(1<<i)) && !!D.up && (B.lv[D.k]||0)<D.up.length && _btcAlive(B.o,D.k); }
-function _btcOpen(B,i){ const D=BTC_TIERS[i]; return !D.skip && (!(B.used&(1<<i)) || _btcCanUp(B,i)); }
-function _btcPrice(B,i){ const D=BTC_TIERS[i]; return (B.used&(1<<i)) ? Math.round(D.price*BTC_UPK) : D.price; }
+function _btcAlive(f,k){ return btcCats.find(c=>c.owner===f && c.kind===k && !c.dead && c.hp>0); }
+function _btcOpen(B,i){ const D=BTC_TIERS[i]; return !D.skip && !(B.used&(1<<i)); }
+function _btcPrice(B,i){ return BTC_TIERS[i].price; }
 function _btcBest(B,m){ let bi=-1, bp=-1; for(let i=BTC_TIERS.length-1;i>=0;i--){ if(!_btcOpen(B,i)) continue; const p=_btcPrice(B,i); if(m>=p && p>bp){ bp=p; bi=i; } } return bi; }   // món ĐẮT NHẤT mua nổi (con mới hoặc nâng cấp) · (anh 05/12) Titan skip
 function _btcNext(B,t){ const p0=t>=0?_btcPrice(B,t):0; let bi=-1, bp=1e9; for(let i=0;i<BTC_TIERS.length;i++){ if(!_btcOpen(B,i)) continue; const p=_btcPrice(B,i); if(p>p0 && p<bp){ bp=p; bi=i; } } return bi; }   // món kế tiếp đang để dành
 function _btcMoney(f){ const B=_btcS(f); return Math.min(BTC_MMAX, Math.floor(BTC_M0*Math.pow(2,B.ct/BTC_DBL)/10+0.02)*10); }
@@ -13635,23 +13635,22 @@ function _btcBiteFx(o,src){ btcFx.push({k:'bite', o, x:o.x, y:o.y, a:Math.atan2(
 // 💸 văng sạch xu: đủ tiền → xu tụ lại thành mèo; thiếu tiền → xu rơi lăn lóc
 function _btcBurst(f){ const B=_btcS(f), m=_btcMoney(f), t=_btcBest(B,m);
   if(t<0) return;   // không còn con nào mua nổi mà chưa gọi → giữ xu
-  const up=!!(B.used&(1<<t)), uc=up ? btcCats.find(c=>c.owner===f && c.kind===BTC_TIERS[t].k && !c.dead && c.hp>0) : null;
   B.ct=0; B.ti=-1; B.tp=0; B.sec=0; B.pop=0; B.used|=1<<t; B.n++;
   B.log=(B.log||'')+(t+1);   // sổ các con đã mua (dò seed: sim.js --extra)
   const D=BTC_TIERS[t], e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI), sz=f.size*(D.sz||1.4), d=f.size+sz*1.1;
   const x=Math.max(sz,Math.min(W-sz,f.x+Math.cos(a)*d)), y=Math.max(sz,Math.min(H-sz,f.y+Math.sin(a)*d));
   B.sq=16; addShake(3+t,6+t*2); playSample('btc_drop',0.5);
-  btcCoins.push({f,t:0,T:BTC_COIN_T,tier:t,x:f.x,y:f.y,tx:uc?uc.x:x,ty:uc?uc.y:y,a,sz,n:10+t*5,s:f.size,seed:tick%991,up,cat:uc}); }   // ⬆️ nâng cấp: xu bay thẳng vào con đang sống
+  btcCoins.push({f,t:0,T:BTC_COIN_T,tier:t,x:f.x,y:f.y,tx:x,ty:y,a,sz,n:10+t*5,s:f.size,seed:tick%991}); }
+// ⬆️ (anh 06/12) THỨC TỈNH: hết 5s đếm trên đầu → dạng tiến hoá, hồi đầy máu, máu tối đa +200, dame +30%
+function _btcAwaken(c){ const D=BTC_T[c.kind], U=D.up&&D.up[0]; if(!U) return; const ti=BTC_TIERS.indexOf(D);
+  c.lv=1; c.maxHp=D.hp+BTC_AW_HP; c.hp=c.maxHp; c._hpTrail=c.hp; c.sq=12; c.af=null; c.at0=null; btcFx.push({k:'pop',x:c.x,y:c.y,s:c.size,t:0,T:12,seed:tick%97});
+  addShake(ti>3?9:4,ti>3?14:7); floatTexts.push({x:c.x, y:c.y-c.size-30, text:'⬆ '+U.name, color:'#ffd54f', life:60, big:true, huge:ti>3});
+  playSample('btc_buy',0.6); playSample('btc_meow',0.5,null,[0.95,1.15,1.2,1.1,0.6,0.75][ti]); }
 function _btcSpawn(C){ const f=C.f, D=BTC_TIERS[C.tier]; if(f.dead) return;
   if(D.k==='god'){ _btcGodStart(f); return; }
-  if(C.up){ const B=_btcS(f), cs=btcCats.filter(c=>c.owner===f && c.kind===D.k && !c.dead && c.hp>0); if(!cs.length || !D.up) return;   // con đã chết giữa đường → mất xu
-    const lv=Math.min(D.up.length,(B.lv[D.k]||0)+1), U=D.up[lv-1]; B.lv[D.k]=lv;
-    for(const c of cs){ c.lv=lv; c.maxHp=Math.round(D.hp*(1+BTC_UP_HP*lv)); c.hp=c.maxHp; c.sq=12; c.af=null; c.at0=null; btcFx.push({k:'pop',x:c.x,y:c.y,s:c.size,t:0,T:12,seed:tick%97}); }
-    addShake(C.tier>3?9:4,C.tier>3?14:7); floatTexts.push({x:cs[0].x, y:cs[0].y-cs[0].size-30, text:'⬆ '+U.name, color:'#ffd54f', life:60, big:true, huge:C.tier>3});
-    playSample('btc_buy',0.6); playSample('btc_meow',0.5,null,[0.95,1.15,1.2,1.1,0.6,0.75][C.tier]); return; }
   for(let i=0;i<(D.n||1);i++){ const off=D.n>1?(i?1:-1)*C.sz*1.15:0, x=Math.max(C.sz,Math.min(W-C.sz,C.tx-Math.sin(C.a)*off)), y=Math.max(C.sz,Math.min(H-C.sz,C.ty+Math.cos(C.a)*off));
     btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:D.k, type:'btc'+D.k, x, y, hp:D.hp, maxHp:D.hp, size:C.sz, vx:Math.cos(C.a)*2, vy:Math.sin(C.a)*2,
-      flash:0, dead:false, stun:0, _atkCD:Math.round(0.15*BTC_TPS), _lastAngle:C.a, born:0, sq:12, ph:i*5,
+      flash:0, dead:false, stun:0, _atkCD:Math.round(0.15*BTC_TPS), _lastAngle:C.a, born:0, sq:12, ph:i*5, lv:0, aw:D.up?BTC_AW_T:0,
       takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ if(this.kind==='wall' && dmg>0 && !_killSilent) dmg=Math.max(1,Math.round(dmg*BTC_WALL_TAKE));   // 🧱 chỉ ăn 75% (đòn giết thẳng thì vẫn chết)
         _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
     btcFx.push({k:'pop',x,y,s:C.sz,t:0,T:12,seed:tick%97+i}); }
@@ -13695,11 +13694,11 @@ function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
 function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
 // 🌍 xu đang bay + mèo đã mua
 function _btcWorldTick(){
-  for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(C.ref){ C.tx=C.f.x; C.ty=C.f.y; } else if(C.cat){ C.tx=C.cat.x; C.ty=C.cat.y; }   // xu hoàn lại bám theo Battle Cat
+  for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(C.ref){ C.tx=C.f.x; C.ty=C.f.y; }   // xu hoàn lại bám theo Battle Cat
     if(++C.t>=C.T){ btcCoins.splice(i,1); if(C.ref){ if(!C.f.dead) _btcRefund(C.f,C.ref); } else _btcSpawn(C); } }
   for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner, D=BTC_T[c.kind];
     if(c.dead || c.hp<=0 || !own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); if(own && !own.dead && !btcGod) btcCoins.push({f:own,t:0,T:BTC_COIN_T,ref:D.price*BTC_REFUND/(D.n||1),x:c.x,y:c.y,tx:own.x,ty:own.y,n:8+Math.round(D.price/250),s:own.size,seed:tick%991}); continue; }   // 💥 vỡ tan thành xu → bay về Battle Cat
-    c.born++; c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--; if(c.ck>0) c.ck--; if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
+    c.born++; if(c.aw>0 && --c.aw===0) _btcAwaken(c); c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--; if(c.ck>0) c.ck--; if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
     if((c.poisonTimer||0)>0){ c.poisonTimer--; c.poisonTickCD=Math.max(0,(c.poisonTickCD||0)-1);
       if(c.poisonTickCD<=0){ c.takeDamage(6*(c.poisonStacks||1), c._poisonSrc||null, false, true, '💀', null); c.poisonTickCD=60; } if(c.poisonTimer<=0) c.poisonStacks=0; }
     c.stun=Math.max(0,(c.stun||0)-1); if(c.hp<=0) continue;
@@ -13893,13 +13892,18 @@ function _btcCoinsDraw(){ for(const C of btcCoins){ const k=C.t/C.T, r=C.s*0.17;
     if(k>BTC_OUT){ const q=Math.min(1,(k-BTC_OUT)/(1-BTC_OUT)*(1+0.25*h)), g=q*q; x+=(C.tx-x)*g; y+=(C.ty-y)*g; if(q>=1) continue; }
     _btcCoin(x,y,r*(0.8+0.4*h),C.t*0.5+i); }
   ctx.restore(); } }
+// ⏳ số đếm thức tỉnh trên đầu (trên thanh máu) — mỗi giây số mới nảy lên
+function _btcAwDraw(c){ const k=Math.max(0.55,Math.min(1,c.size/50)), n=Math.ceil(c.aw/BTC_TPS), fr=(c.aw%BTC_TPS)/BTC_TPS, pop=1+0.35*Math.max(0,fr-0.8)/0.2;
+  const fs=Math.round(HPB_NUM*2.2*pop), y=Math.max(6,c.y-c.size-19*k)-HPB_NUM*1.05*k-HPB_NUM*1.3;
+  ctx.save(); ctx.font=fs+'px "Press Start 2P",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  ctx.lineWidth=Math.max(3,fs*0.28); ctx.strokeStyle='#111'; ctx.strokeText(n,c.x,y); ctx.fillStyle=n<=1?'#ff7043':'#ffd54f'; ctx.fillText(n,c.x,y); ctx.restore(); }
 function _btcDrawCats(){
   for(const q of btcFx){ if(q.k!=='ghost') continue; const DB=q.lv?BTC_T.bahamut.up[q.lv-1]:BTC_T.bahamut; if(!DB.img._crop) continue; const cl=_btcCell(DB,q.fi||0), k=q.t/q.T, h=q.s*DB.h, w=h*cl[2]/cl[3];   // 🐉 bóng mờ Bahamut lúc lao
     ctx.save(); ctx.globalAlpha=0.32*(1-k); ctx.translate(q.x,q.y); ctx.scale(q.fr?-1:1,1); ctx.drawImage(DB.img,cl[0],cl[1],cl[2],cl[3],-w/2,-h/2,w,h); ctx.restore(); }
   for(const c of btcCats){ const D=_btcForm(c), im=D.img, hard=(c.stun||0)>0;   // ⬆️ dạng hiện tại (gốc hoặc nâng cấp)
     ctx.save(); if(c.flash>0 && !_lowTier(c)) ctx.filter='brightness(2.2)';
     const h=c.size*D.h, foot=c.size*D.ft, S0=c.size, Y0=c.y;
-    c.size=Math.min(S0,c.owner.size*0.85); c.y=Math.max(c.size+24,Y0+foot-h*(D.an?D.an.hb:D.fr?0.93:1)+c.size+4); _drawUnitHpBar(c); c.size=S0; c.y=Y0;   // thanh máu ngay trên đầu ảnh, con to không kéo thanh dài quá
+    c.size=Math.min(S0,c.owner.size*0.85); c.y=Math.max(c.size+24,Y0+foot-h*(D.an?D.an.hb:D.fr?0.93:1)+c.size+4); _drawUnitHpBar(c); if(c.aw>0) _btcAwDraw(c); c.size=S0; c.y=Y0;   // thanh máu ngay trên đầu ảnh, con to không kéo thanh dài quá
     const pop=Math.min(1,c.born/6), sq=c.sq>0?Math.sin(c.sq/12*Math.PI)*0.12:0, bob=(hard||D.an)?0:Math.abs(Math.sin((c.born+c.size)*0.18))*0.04;   // con có hoạt cảnh đi thật thì không nhún giả
     let lx=0, ly=0, lr=0; if(c.lg){ const k=Math.sin(Math.min(1,c.lg.t/BTC_PUNCH_T)*Math.PI); lx=Math.cos(c.lg.a)*c.size*0.4*k; ly=Math.sin(c.lg.a)*c.size*0.25*k; lr=c.lg.side*0.22*k+Math.cos(c.lg.a)*0.12*k; }   // 💪 huých: cả thân lao vào địch, nghiêng vai trái / phải
     if(c.st && !D.an){ const w2=Math.min(1,c.st.t/BTC_TITAN_WIND); if(c.st.t<BTC_TITAN_WIND){ ly-=c.size*0.25*w2*w2; lr+=(c._facingRight?1:-1)*0.12*w2; } }   // 🦍 giơ người lấy đà trước khi dậm
@@ -13976,15 +13980,13 @@ function _btcIcon(D,dark,k,lv){ k=k||D.k; const key=k+(lv||0)+(dark?1:0); if(_bt
   if(dark){ g.globalCompositeOperation='source-atop'; g.fillStyle='rgba(28,32,50,0.6)'; g.fillRect(0,0,144,144); } _btcSil.set(key,c); return c; }
 function _btcShopDraw(){ const f=fighters.find(o=>o.type==='battlecat' && !o.dead); if(!f) return; const B=_btcS(f), m=_btcMoney(f), god=btcGod&&btcGod.f===f, t=god?6:_btcBest(B,m), nx=god?-1:_btcNext(B,t), u=W/480;
   const gp=5*u, cw=(W-gp*6)/7, ch=cw*1.28, y0=H+W*0.055, prev=t>=0?_btcPrice(B,t):BTC_M0; ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
-  for(let i=0;i<7;i++){ const D=BTC_TIERS[i], used=!!(B.used&(1<<i)) && !(god&&i===6), alive=used && _btcAlive(f,D.k), lv=B.lv[D.k]||0, canUp=used && _btcCanUp(B,i), max=alive && !canUp, sold=used && !alive;   // (anh 06/12) chết = X · còn sống = hiện dạng nâng cấp kế tiếp (giá 50%) · hết dạng = MAX
+  for(let i=0;i<7;i++){ const D=BTC_TIERS[i], used=!!(B.used&(1<<i)) && !(god&&i===6), ac=used && _btcAlive(f,D.k), alive=!!ac, lv=ac?ac.lv||0:0, max=alive, sold=used && !alive;   // (anh 06/12) chết = X · còn sống = icon dạng hiện tại (đã thức tỉnh thì dạng mới)
     const P=_btcPrice(B,i), open=_btcOpen(B,i), on=open && m>=P && !god, cur=i===nx, x=i*(cw+gp), y=y0-(i===t?3*u:0);
     ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.fillStyle=on?'#fff3cd':max?'#3b4262':'#2b3046'; ctx.fill();
     if(cur){ const k=Math.max(0,Math.min(1,Math.log(m/prev)/Math.log(P/prev))); ctx.save(); ctx.clip(); ctx.fillStyle='#c98f12'; ctx.fillRect(x,y+ch*(1-k),cw,ch*k); ctx.restore(); }   // đang để dành tiền mua con này: đổ đầy dần
-    ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.lineWidth=(i===t||cur?3:1.6)*u; ctx.strokeStyle=i===t?'#ffffff':cur?'#ffd54f':canUp?'#7cff6b':'#111'; ctx.stroke();
-    const F=canUp?D.up[lv]:(alive&&lv&&D.up)?D.up[lv-1]:D, ic=_btcIcon(F,!on&&!cur&&!alive,D.k,canUp?lv+1:alive?lv:0), a=cw*0.84; if(ic) ctx.drawImage(ic,x+(cw-a)/2,y+cw*0.07,a,a);
-    const fs=cw*0.235; ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth=fs*0.3; ctx.strokeStyle='#111'; const ty=y+ch-fs*0.72, txt=max?'MAX':P; ctx.strokeText(txt,x+cw/2,ty); ctx.fillStyle=on||cur?'#ffd54f':max?'#cfd6ea':'#9aa3bd'; ctx.fillText(txt,x+cw/2,ty);
-    if(canUp){ const r=cw*0.15, ax=x+cw-r*1.05, ay=y+r*1.05; ctx.beginPath(); ctx.arc(ax,ay,r,0,Math.PI*2); ctx.fillStyle='#2e7d32'; ctx.fill(); ctx.lineWidth=1.6*u; ctx.strokeStyle='#111'; ctx.stroke();   // ⬆️ mũi tên nâng cấp
-      ctx.beginPath(); ctx.moveTo(ax,ay-r*0.6); ctx.lineTo(ax+r*0.55,ay+r*0.05); ctx.lineTo(ax+r*0.2,ay+r*0.05); ctx.lineTo(ax+r*0.2,ay+r*0.55); ctx.lineTo(ax-r*0.2,ay+r*0.55); ctx.lineTo(ax-r*0.2,ay+r*0.05); ctx.lineTo(ax-r*0.55,ay+r*0.05); ctx.closePath(); ctx.fillStyle='#ffffff'; ctx.fill(); }
+    ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.lineWidth=(i===t||cur?3:1.6)*u; ctx.strokeStyle=i===t?'#ffffff':cur?'#ffd54f':'#111'; ctx.stroke();
+    const F=(lv&&D.up)?D.up[lv-1]:D, ic=_btcIcon(F,!on&&!cur&&!alive,D.k,lv), a=cw*0.84; if(ic) ctx.drawImage(ic,x+(cw-a)/2,y+cw*0.07,a,a);
+    const fs=cw*0.235; ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth=fs*0.3; ctx.strokeStyle='#111'; const ty=y+ch-fs*0.72, txt=P; ctx.strokeText(txt,x+cw/2,ty); ctx.fillStyle=on||cur?'#ffd54f':max?'#cfd6ea':'#9aa3bd'; ctx.fillText(txt,x+cw/2,ty);
     if(sold){ ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.fillStyle='rgba(10,12,22,0.55)'; ctx.fill(); ctx.lineWidth=3.5*u; ctx.strokeStyle='#ef5350'; ctx.lineCap='round';   // đã chết → gạch chéo đỏ (1 mạng, không gọi lại)
       ctx.beginPath(); ctx.moveTo(x+cw*0.2,y+ch*0.2); ctx.lineTo(x+cw*0.8,y+ch*0.8); ctx.moveTo(x+cw*0.8,y+ch*0.2); ctx.lineTo(x+cw*0.2,y+ch*0.8); ctx.stroke(); } }
   ctx.restore(); }
