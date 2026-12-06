@@ -14636,11 +14636,15 @@ function _shcArmyStart(f,P){ P.army=true; P.ph='army'; P.t=0; f.vx=0; f.vy=0;
   for(let i=0;i<n-1;i++) list.push({y:top+sp*(i+0.5), ox:-dir*gx, d:0});   // hàng sau (vẽ trước) · (anh 06/12) cả đội hiện + HÉT CÙNG LÚC
   for(let i=0;i<n;i++) list.push({y:top+sp*i, ox:0, d:0});
   shcArmy={f,team:f.team,dir,x0,x:x0,s,list,t:0,hit:new Set()};
-  for(let i=0;i<3;i++) playSample('shc_scream_med',0.75,1.15); addShake(4,10); }
+  addShake(4,10); }
 function _shcArmyTick(f,P,cc){ P.t++;
   if(P.t<=SHC_ARMY_IN+SHC_ARMY_SCR && P.t>SHC_ARMY_IN && P.t%4===0) _shcLetter(f,0.9);
   if(P.t>=SHC_ARMY_IN+SHC_ARMY_SCR){ P.take=SHC_TAKES[1]; _shcBashStart(f,P); } }
+// 📢 (anh 06/12 "không thấy tiếng đồng thanh của shield wall") cả đội gào ĐỒNG THANH: nhiều giọng khác nhau (đoạn gào + cao độ + lệch vài nhịp), vào đúng lúc hoạt cảnh há miệng
+//   [nhịp lệch sau SHC_ARMY_IN, đoạn gào, âm lượng, cao độ] — giọng chính khớp 1.11s hét của cả đội
+const SHC_CHOIR=[[0,'shc_scream_med',0.85,1],[2,'shc_scream_med',0.55,0.86],[3,'shc_scream_long',0.5,1.1],[5,'shc_scream_short',0.5,0.94],[7,'shc_scream_med',0.45,1.14],[9,'shc_scream_long',0.4,0.8],[_shcT(0.5),'shc_scream_short',0.5,1.2]];
 function _shcArmyWorld(){ const A=shcArmy; if(!A) return; A.t++;
+  if(!A.f.dead) for(const [d,k,v,r] of SHC_CHOIR) if(A.t===SHC_ARMY_IN+d) playSample(k,v,Math.max(0.3,SHC_ARMY_SCR/_shcT(1)-d/_shcT(1)),r);
   const tr=A.t-SHC_ARMY_IN-SHC_ARMY_SCR; if(tr<0 && A.f.dead){ shcArmy=null; return; }
   if(tr<0){ if(A.t>SHC_ARMY_IN && A.t%10===0) for(const c of A.list) _shcLetter(null,0.7,A.x+c.ox+A.dir*A.s*0.12,c.y-A.s*0.1,A.dir); return; }   // cả đội cùng hét: con nào cũng phát chữ A (thưa hơn cho đỡ rối)
   const k=Math.min(1,tr/SHC_ARMY_RUN), e=k*k, x1=A.dir>0 ? W+A.s*2 : -A.s*2; A.x=A.x0+(x1-A.x0)*e;
