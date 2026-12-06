@@ -14604,8 +14604,8 @@ function _shcArmyStart(f,P){ P.army=true; P.ph='army'; P.t=0; f.vx=0; f.vy=0;
   // (anh 06/12) 2 HÀNG xếp khít, KHÔNG đè nhau: hàng trước n con dàn đều (cách nhau ≥ 1 thân), hàng sau n-1 con so le vào khe, lùi đủ 1 bề ngang thân
   const s=f.size, hc=0.85*(f._shcXf?f._shcXf.h:s*2*SHC_VIS_MUL), gx=hc*0.95, x0=dir>0 ? s*1.3+gx : W-s*1.3-gx, list=[];
   const top=H*0.04+hc*0.5, bot=H*0.96-hc*0.5, n=Math.max(2,Math.min(Math.ceil(SHC_ARMY_N/2),Math.floor((bot-top)/(hc*1.02))+1)), sp=(bot-top)/(n-1);
-  for(let i=0;i<n-1;i++) list.push({y:top+sp*(i+0.5), ox:-dir*gx, d:i*2+3});   // hàng sau (vẽ trước)
-  for(let i=0;i<n;i++) list.push({y:top+sp*i, ox:0, d:i*2});
+  for(let i=0;i<n-1;i++) list.push({y:top+sp*(i+0.5), ox:-dir*gx, d:0});   // hàng sau (vẽ trước) · (anh 06/12) cả đội hiện + HÉT CÙNG LÚC
+  for(let i=0;i<n;i++) list.push({y:top+sp*i, ox:0, d:0});
   shcArmy={f,team:f.team,dir,x0,x:x0,s,list,t:0,hit:new Set()};
   for(let i=0;i<3;i++) playSample('shc_scream_med',0.75,1.15); addShake(4,10); }
 function _shcArmyTick(f,P,cc){ P.t++;
@@ -14613,7 +14613,7 @@ function _shcArmyTick(f,P,cc){ P.t++;
   if(P.t>=SHC_ARMY_IN+SHC_ARMY_SCR){ P.take=SHC_TAKES[1]; _shcBashStart(f,P); } }
 function _shcArmyWorld(){ const A=shcArmy; if(!A) return; A.t++;
   const tr=A.t-SHC_ARMY_IN-SHC_ARMY_SCR; if(tr<0 && A.f.dead){ shcArmy=null; return; }
-  if(tr<0){ if(A.t>SHC_ARMY_IN && A.t%6===0) for(const c of A.list) if(!c.ox) _shcLetter(null,0.75,A.x+A.dir*A.s*0.12,c.y-A.s*0.1,A.dir); return; }   // chỉ hàng trước phát chữ A (đỡ rối)
+  if(tr<0){ if(A.t>SHC_ARMY_IN && A.t%10===0) for(const c of A.list) _shcLetter(null,0.7,A.x+c.ox+A.dir*A.s*0.12,c.y-A.s*0.1,A.dir); return; }   // cả đội cùng hét: con nào cũng phát chữ A (thưa hơn cho đỡ rối)
   const k=Math.min(1,tr/SHC_ARMY_RUN), e=k*k, x1=A.dir>0 ? W+A.s*2 : -A.s*2; A.x=A.x0+(x1-A.x0)*e;
   if(tr===0){ playSample('se_whoosh_fast',0.7,0.3); addShake(6,12); }
   for(const o of _mwlFoes(A.team)){ if(A.hit.has(o)) continue; const front=A.x+A.dir*A.s*0.6;
