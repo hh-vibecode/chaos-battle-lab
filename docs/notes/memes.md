@@ -266,6 +266,7 @@
   Xu = 50 × 2^(giây không dính đòn / 3) (`BTC_M0`, `BTC_DBL`). Dính đòn → văng xu → tụ thành con đắt nhất mua nổi, đếm lại. Cháy / độc không làm văng xu; chưa đủ 100 xu thì dính đòn KHÔNG mất xu (gặp con đánh dồn như Huh Cat mới gom được).
   Bảng giá `BTC_TIERS`: Wall 100 (3s) · Leg 150 (4.8s) · Macho ×2 250 (7s) · Can Can 450 (9.5s) · Titan 800 (12s) · Bahamut 2000 (16s) · Cat God 5000 (20s, tự mua ngay không chờ dính đòn).
   🆕 (anh 05/12, Ver 877) MỖI CON CHỈ GỌI 1 LẦN / trận (`B.used`, bảng giá gạch chéo đỏ con đã gọi) · mỗi con đã gọi → xu tăng nhanh ×1.1 (`BTC_RATE_UP`) · đủ 2000 xu mà chưa có Bahamut → TỰ GỌI Bahamut (`BTC_AUTO`), không chờ dính đòn · dính đòn mà không còn con mới nào mua nổi → GIỮ xu.
+  ↩️ (anh 06/12) BỎ luật dưới: Titan về lại shop cho MỌI trận — vụ bỏ Titan 05/12 chỉ là can thiệp cho đúng 1 trận (trận nào cần thì dùng --inject riêng, không đổi game).
   🆕 (anh 05/12, Ver 885) KHÔNG MUA TITAN nữa (`skip:true` trong BTC_TIERS, `_btcBest/_btcNext` bỏ qua, ô bảng giá không sáng): gọi hết con nhỏ thì dính đòn GIỮ xu → tích thẳng 2000 tự gọi Bahamut. Combo Bahamut 10 cú (`BTC_BAHA_N`, trước 6). Đo 10 trận vs Violin Mosquito: 6/10 có Bahamut, seed 8 trúng 17 cú.
     Giả lập 10 trận (Huh Cat 5 thắng 5, Popcat 5 thua 5): chuỗi hay ra Wall → Leg → Macho → Can Can rồi trận hết trước khi tới Titan 800 / Bahamut 2000 → Bahamut CHƯA ra trận nào.
   Anh dặn: con rẻ be tầm Battle Cat (Wall / Leg / Can Can cao hơn vì người dài), từ Titan mới to · Wall Cat KHÔNG dame, chỉ húc đẩy · cắn 50 · con gây dame bằng chạm phải nghiêng người húc.

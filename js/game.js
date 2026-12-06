@@ -13547,7 +13547,7 @@ const BTC_TIERS=[
   {k:'leg',     name:'LEG CAT',            price:150,  hp:90, sz:0.8,  h:4.061, ft:1.98, an:BTC_AN.leg, top:0.9,  img:_btcImg('BTC_LEG')},
   {k:'macho',   name:'CRAZED MACHO CAT',   price:250,  hp:80, sz:0.8,  h:2.362, ft:1.08, an:BTC_AN.macho, top:1.15, img:_btcImg('BTC_MACHO')},   // (anh 06/12) chỉ còn 1 con
   {k:'cancan',  name:'CAN CAN CAT',        price:450,  hp:200, sz:0.95, h:3.6,  ft:1.65,  top:1.3,  img:_btcImg('BTC_CANCAN'), fr:6},
-  {k:'titan',   name:'TITAN CAT',          price:800,  skip:true, hp:400, sz:1.7,  h:2.537, ft:1.269, an:BTC_AN.titan, top:0.75, img:_btcImg('BTC_TITAN')},
+  {k:'titan',   name:'TITAN CAT',          price:800,  hp:400, sz:1.7,  h:2.537, ft:1.269, an:BTC_AN.titan, top:0.75, img:_btcImg('BTC_TITAN')},
   {k:'bahamut', name:'BAHAMUT CAT',        price:2000, hp:450, sz:1.65, h:2.288, ft:1.139, an:BTC_AN.bahamut, top:2.0,  img:BTC_BAHAMUT_IMG},
   {k:'god',     name:'CAT GOD',            price:5000, img:BTC_GOD_IMG} ];
 BTC_TIERS[3].img._frames=6;   // 💃 dải 6 khung múa → viền màu team dựng riêng từng khung
