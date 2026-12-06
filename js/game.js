@@ -14525,9 +14525,9 @@ const SHC_POKE_CD=_shcT(0.55), SHC_POKE_HIT=_shcT(0.12), SHC_POKE_BACK=_shcT(0.1
       SHC_SCR_FIRST=_shcT(1.6), SHC_SCR_CD=_shcT(2.5), SHC_BLK_DMG=30, SHC_BLK_MAX=10,
       SHC_BASH_T=_shcT(0.45), SHC_BASH_SPD=15, SHC_BASH_DIST=90, SHC_BASH_KB=16, SHC_BASH_STUN=_shcT(0.3), SHC_BASH_REC=_shcT(0.15),
       SHC_ARMY_HP=0.3, SHC_ARMY_N=10, SHC_ARMY_IN=_shcT(0.25), SHC_ARMY_SCR=_shcT(1.11), SHC_ARMY_RUN=_shcT(0.8), SHC_ARMY_DMG=150, SHC_ARMY_KB=14, SHC_ARMY_STUN=_shcT(0.6);
-// (anh 06/12 tối) HÉT = KÉO địch về dần (SHC_PULL/tick, mạnh dần) + 10 dame/s (SHC_SCR_DPS) · kéo vào tầm (SHC_SLAM_R) → đập khiên NGAY, văng mạnh; văng trúng tường ăn thêm SHC_WALL_DMG
+// (anh 06/12 tối) HÉT = KÉO địch về dần (SHC_PULL/tick, mạnh dần) + 10 dame/s (SHC_SCR_DPS) · hét TRỌN tiếng xong, địch đã bị kéo sát → đập khiên NGAY, văng mạnh; văng trúng tường ăn thêm SHC_WALL_DMG
 //   hét xong mà địch còn xa → lao 1 lần NGẮN (tối đa SHC_BASH_DIST) · đánh thường chỉ chạm cận chiến, KHÔNG lướt
-const SHC_PULL=1.5, SHC_SCR_DPS=10, SHC_SLAM_R=14, SHC_WALL_DMG=60, SHC_FLY_T=_shcT(0.7);
+const SHC_PULL=1.5, SHC_SCR_DPS=10, SHC_WALL_DMG=60, SHC_FLY_T=_shcT(0.7);
 let shcFx=[], shcArmy=null;
 const _shcH=x=>{ const s=Math.sin(x*127.1+311.7)*43758.5453; return s-Math.floor(s); };
 function _shcS(f){ return f._shc||(f._shc={ph:null,t:0,T:0,tgt:null,dir:1,pokeCd:_shcT(0.3),scrCd:SHC_SCR_FIRST,take:null,blk:0,bdm:0,hit:false,army:false,n:0}); }
@@ -14543,8 +14543,7 @@ function _shcTick(f){ const P=_shcS(f);
   if(P.ph==='scr'){ if(cc){ _shcEnd(P); P.scrCd=_shcT(1); return; }   // bị khống chế giữa lúc hét → bỏ dở (giữ số kiếm đã chặn cho lần sau)
     P.t++; if(P.t%P.take.ev===0) _shcLetter(f,P.take.sz);
     _shcPull(f,P);
-    const [o,d]=_shcNearest(f); if(o && d<=f.size+(o.size||20)+SHC_SLAM_R){ _shcBashStart(f,P); return; }   // kéo vào tầm → đập khiên luôn
-    if(P.t>=P.T) _shcBashStart(f,P); return; }
+    if(P.t>=P.T) _shcBashStart(f,P); return; }   // (anh 06/12) HÉT TRỌN tiếng rồi mới đập khiên (địch đã bị kéo sát thì đập tại chỗ, còn xa thì lao ngắn)
   if(P.ph==='bash'){ _shcBash(f,P); return; }
   if(P.ph==='poke'){ _shcPoke(f,P,cc); return; }
   if(P.scrCd>0) P.scrCd--;
