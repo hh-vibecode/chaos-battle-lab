@@ -14521,10 +14521,13 @@ const SHC_TPS=60*GAME_SPEED*TIME_SCALE, _shcT=s=>Math.round(s*SHC_TPS);
 const SHC_SHEET=new Image(); SHC_SHEET._cols=8; SHC_SHEET._rows=4; SHC_SHEET._frames=30; SHC_SHEET._noMask=true; SHC_SHEET.src='assets/img/shieldcat/SC_SHEET.webp';
 const SHC_VIS_MUL=1.2, SHC_MOUTH=[0.56,0.55], SHC_SHIELD=[0.68,0.72];
 const SHC_TAKES=[{k:'shc_scream_long',d:2.09,w:0.3,dm:100,ev:3,sz:1.0},{k:'shc_scream_med',d:1.11,w:0.4,dm:80,ev:4,sz:0.85},{k:'shc_scream_short',d:0.55,w:0.3,dm:60,ev:5,sz:0.7}];
-const SHC_POKE_CD=_shcT(0.55), SHC_POKE_HIT=_shcT(0.12), SHC_POKE_BACK=_shcT(0.12), SHC_POKE_DMG=40, SHC_POKE_KB=2.5, SHC_POKE_R=80, SHC_POKE_LUNGE=9,
-      SHC_SCR_FIRST=_shcT(1.6), SHC_SCR_CD=_shcT(4.0), SHC_BLK_DMG=30, SHC_BLK_MAX=10,
-      SHC_BASH_T=_shcT(0.45), SHC_BASH_SPD=15, SHC_BASH_KB=9, SHC_BASH_STUN=_shcT(0.3), SHC_BASH_REC=_shcT(0.15),
+const SHC_POKE_CD=_shcT(0.55), SHC_POKE_HIT=_shcT(0.12), SHC_POKE_BACK=_shcT(0.12), SHC_POKE_DMG=40, SHC_POKE_KB=2.5,
+      SHC_SCR_FIRST=_shcT(1.6), SHC_SCR_CD=_shcT(2.5), SHC_BLK_DMG=30, SHC_BLK_MAX=10,
+      SHC_BASH_T=_shcT(0.45), SHC_BASH_SPD=15, SHC_BASH_DIST=90, SHC_BASH_KB=16, SHC_BASH_STUN=_shcT(0.3), SHC_BASH_REC=_shcT(0.15),
       SHC_ARMY_HP=0.3, SHC_ARMY_N=5, SHC_ARMY_IN=_shcT(0.25), SHC_ARMY_SCR=_shcT(1.11), SHC_ARMY_RUN=_shcT(0.8), SHC_ARMY_DMG=150, SHC_ARMY_KB=14, SHC_ARMY_STUN=_shcT(0.6);
+// (anh 06/12 tối) HÉT = KÉO địch về dần (SHC_PULL/tick, mạnh dần) + 10 dame/s (SHC_SCR_DPS) · kéo vào tầm (SHC_SLAM_R) → đập khiên NGAY, văng mạnh; văng trúng tường ăn thêm SHC_WALL_DMG
+//   hét xong mà địch còn xa → lao 1 lần NGẮN (tối đa SHC_BASH_DIST) · đánh thường chỉ chạm cận chiến, KHÔNG lướt
+const SHC_PULL=1.5, SHC_SCR_DPS=10, SHC_SLAM_R=14, SHC_WALL_DMG=60, SHC_FLY_T=_shcT(0.7);
 let shcFx=[], shcArmy=null;
 const _shcH=x=>{ const s=Math.sin(x*127.1+311.7)*43758.5453; return s-Math.floor(s); };
 function _shcS(f){ return f._shc||(f._shc={ph:null,t:0,T:0,tgt:null,dir:1,pokeCd:_shcT(0.3),scrCd:SHC_SCR_FIRST,take:null,blk:0,bdm:0,hit:false,army:false,n:0}); }
@@ -14539,6 +14542,8 @@ function _shcTick(f){ const P=_shcS(f);
   if(P.ph==='army'){ _shcArmyTick(f,P,cc); return; }
   if(P.ph==='scr'){ if(cc){ _shcEnd(P); P.scrCd=_shcT(1); return; }   // bị khống chế giữa lúc hét → bỏ dở (giữ số kiếm đã chặn cho lần sau)
     P.t++; if(P.t%P.take.ev===0) _shcLetter(f,P.take.sz);
+    _shcPull(f,P);
+    const [o,d]=_shcNearest(f); if(o && d<=f.size+(o.size||20)+SHC_SLAM_R){ _shcBashStart(f,P); return; }   // kéo vào tầm → đập khiên luôn
     if(P.t>=P.T) _shcBashStart(f,P); return; }
   if(P.ph==='bash'){ _shcBash(f,P); return; }
   if(P.ph==='poke'){ _shcPoke(f,P,cc); return; }
@@ -14546,13 +14551,11 @@ function _shcTick(f){ const P=_shcS(f);
   if(cc) return;
   if(!P.army && f.hp>0 && f.hp<=f.maxHp*SHC_ARMY_HP){ _shcArmyStart(f,P); return; }
   if(P.scrCd<=0){ _shcScream(f,P); return; }
-  const [o,d]=_shcNearest(f); if(!o || P.pokeCd>0 || d>f.size+(o.size||20)+SHC_POKE_R) return;
+  const [o,d]=_shcNearest(f); if(!o || P.pokeCd>0 || d>f.size+(o.size||20)+30) return;   // chỉ chạm cận chiến
   P.ph='poke'; P.t=0; P.tgt=o; P.dir=Math.sign(o.x-f.x)||P.dir; }
 // 🗡️ đâm kiếm
 function _shcPoke(f,P,cc){ P.t++; const o=P.tgt, u=W/480;
   if(cc){ _shcEnd(P); P.pokeCd=SHC_POKE_CD; return; }
-  if(P.t<=SHC_POKE_HIT && o && !o.dead){ const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1, gap=d-f.size-(o.size||20)-6;   // lướt tới theo nhát đâm
-    if(gap>0){ const sp=Math.min(gap,SHC_POKE_LUNGE*u); f.x=Math.max(f.size,Math.min(W-f.size,f.x+dx/d*sp)); f.y=Math.max(f.size,Math.min(H-f.size,f.y+dy/d*sp)); } }
   if(P.t===SHC_POKE_HIT && o && !o.dead && o.hp>0 && Math.hypot(o.x-f.x,o.y-f.y)<=f.size+(o.size||20)+34){
     _mwlHit(o,SHC_POKE_DMG,f);
     if(fighters.includes(o) && !_hardCC(o)){ const a=Math.atan2(o.y-f.y,o.x-f.x)||0; o.vx+=Math.cos(a)*SHC_POKE_KB; o.vy+=Math.sin(a)*SHC_POKE_KB; }
@@ -14562,6 +14565,12 @@ function _shcPoke(f,P,cc){ P.t++; const o=P.tgt, u=W/480;
 function _shcPick(){ const r=Math.random(); let acc=0; for(const T of SHC_TAKES){ acc+=T.w; if(r<acc) return T; } return SHC_TAKES[0]; }
 function _shcScream(f,P){ const T=_shcPick(); P.ph='scr'; P.t=0; P.take=T; P.T=_shcT(T.d); f.vx=0; f.vy=0;
   const [o]=_shcNearest(f); if(o) P.dir=Math.sign(o.x-f.x)||P.dir; playSample(T.k,1.0,T.d+0.05); addShake(2,4); }
+// 🧲 tiếng hét kéo địch lại gần dần + 10 dame/s
+function _shcPull(f,P){ const u=W/480, k=Math.min(1,P.t/_shcT(0.35)), dot=P.t%_shcT(0.5)===0;
+  for(const o of _mwlFoes(f.team)){
+    if(dot){ if(fighters.includes(o)) o.takeDamage(SHC_SCR_DPS/2,f,false,true,'😱'); else _summonTakeDamage(o,SHC_SCR_DPS/2,f,false,true,'😱'); if(o.dead || o.hp<=0) continue; }
+    if(o._gkHeld || o._gkStuck) continue; const dx=f.x-o.x, dy=f.y-o.y, d=Math.hypot(dx,dy)||1, stop=f.size+(o.size||20)+4; if(d<=stop) continue;
+    const sp=Math.min(d-stop,SHC_PULL*u*k); o.x+=dx/d*sp; o.y+=dy/d*sp; } }
 // chữ "A" bay ra từ miệng (vị trí miệng đọc lúc vẽ → không đụng logic)
 function _shcLetter(f,sz,ox,oy,dir){ const P=f&&f._shc, n=(P?P.n++:0)*1.37+tick*0.37+(ox||0)*0.013+(oy||0)*0.007;
   shcFx.push({k:'A',f:ox==null?f:null,ox,oy,dir:dir||(P?P.dir:1),a:(_shcH(n)-0.6)*1.5,v:(2.2+1.6*_shcH(n+3.3))*sz,sz,ph:_shcH(n+7.1)*6.28,t:0,T:_shcT(0.55)}); }
@@ -14576,16 +14585,16 @@ function _shcBlock(f,dmg,attacker,isBurn,isDot){ const P=f._shc; if(!P || (P.ph!
 // 💥 húc khiên
 function _shcBashStart(f,P){ const [o]=_shcNearest(f); P.bdm=(P.take?P.take.dm:70)+SHC_BLK_DMG*P.blk;
   if(!o){ _shcEnd(P); P.scrCd=SHC_SCR_CD; P.blk=0; return; }
-  P.ph='bash'; P.t=0; P.tgt=o; P.hit=false; P.dir=Math.sign(o.x-f.x)||P.dir; playSample('se_whoosh_fast',0.5,0.25); }
+  P.ph='bash'; P.t=0; P.tgt=o; P.hit=false; P.dist=0; P.dir=Math.sign(o.x-f.x)||P.dir; playSample('se_whoosh_fast',0.5,0.25); }
 function _shcBash(f,P){ P.t++; const o=P.tgt, ok=o && !o.dead && o.hp>0, u=W/480;
   if(!P.hit){
-    if(!ok || P.t>SHC_BASH_T){ _shcEnd(P); P.scrCd=SHC_SCR_CD; P.pokeCd=_shcT(0.2); P.blk=0; return; }
+    if(!ok || P.t>SHC_BASH_T || P.dist>=SHC_BASH_DIST*u){ _shcEnd(P); P.scrCd=SHC_SCR_CD; P.pokeCd=_shcT(0.2); P.blk=0; return; }
     const dx=o.x-f.x, dy=o.y-f.y, d=Math.hypot(dx,dy)||1, stop=f.size+(o.size||20)+6; P.dir=Math.sign(dx)||P.dir;
-    if(d>stop){ const sp=Math.min(d-stop,SHC_BASH_SPD*u); f.x=Math.max(f.size,Math.min(W-f.size,f.x+dx/d*sp)); f.y=Math.max(f.size,Math.min(H-f.size,f.y+dy/d*sp)); }
+    if(d>stop){ const sp=Math.min(d-stop,SHC_BASH_SPD*u,SHC_BASH_DIST*u-P.dist); P.dist+=sp; f.x=Math.max(f.size,Math.min(W-f.size,f.x+dx/d*sp)); f.y=Math.max(f.size,Math.min(H-f.size,f.y+dy/d*sp)); }
     if(P.t%2===0) shcFx.push({k:'streak',f,x:f.x,y:f.y,s:f.size,dir:P.dir,t:0,T:_shcT(0.18)});
     if(d<=stop+10){ P.hit=true; P.t=0; const a=Math.atan2(dy,dx)||0, kb=SHC_BASH_KB+0.5*P.blk;
       _mwlHit(o,P.bdm,f);
-      if(fighters.includes(o) && !_hardCC(o)){ o.vx+=Math.cos(a)*kb; o.vy+=Math.sin(a)*kb; o.stun=Math.max(o.stun||0,SHC_BASH_STUN); }
+      if(fighters.includes(o) && !_hardCC(o)){ o.vx+=Math.cos(a)*kb; o.vy+=Math.sin(a)*kb; o.stun=Math.max(o.stun||0,SHC_BASH_STUN); o._shcFly={t:SHC_FLY_T,f}; }   // văng → trúng tường ăn thêm dame (_shcWorldTick)
       playSample('se_punch_heavy',0.7,0.3); addShake(5+Math.min(5,P.blk),8);
       shcFx.push({k:'oct',x:o.x-P.dir*(o.size||20)*0.3,y:o.y,s:(o.size||20)*(1+0.06*P.blk),t:0,T:_shcT(0.32)}); P.blk=0; }
     return; }
@@ -14610,7 +14619,11 @@ function _shcArmyWorld(){ const A=shcArmy; if(!A) return; A.t++;
       if(fighters.includes(o) && !_hardCC(o)){ o.vx+=A.dir*SHC_ARMY_KB; o.vy+=(o.y<H/2?-1:1)*2; o.stun=Math.max(o.stun||0,SHC_ARMY_STUN); }
       playSample('se_punch_heavy',0.75,0.3); addShake(8,10); shcFx.push({k:'oct',x:o.x,y:o.y,s:(o.size||20)*1.5,t:0,T:_shcT(0.35)}); } }
   if(k>=1) shcArmy=null; }
-function _shcWorldTick(){ _shcArmyWorld(); for(let i=shcFx.length-1;i>=0;i--){ const q=shcFx[i]; q.t++; if(q.t>=q.T) shcFx.splice(i,1); } }
+function _shcWorldTick(){ _shcArmyWorld();
+  for(const o of fighters){ const Q=o._shcFly; if(!Q) continue; if(o.dead || o.hp<=0 || --Q.t<=0){ o._shcFly=null; continue; }   // 🧱 văng trúng tường
+    const L=o.x-o.size<=3, R=o.x+o.size>=W-3, T=o.y-o.size<=3, B=o.y+o.size>=H-3; if(!(L||R||T||B)) continue;
+    o._shcFly=null; o.takeDamage(SHC_WALL_DMG,Q.f); playSample('hit_heavy',0.6,0.25); addShake(6,9);
+    shcFx.push({k:'oct',x:L?o.x-o.size*0.8:R?o.x+o.size*0.8:o.x,y:T?o.y-o.size*0.8:B?o.y+o.size*0.8:o.y,s:(o.size||20)*0.8,t:0,T:_shcT(0.28)}); } for(let i=shcFx.length-1;i>=0;i--){ const q=shcFx[i]; q.t++; if(q.t>=q.T) shcFx.splice(i,1); } }
 // 🎞️ khung trong SC_SHEET
 function _shcScrFrame(t,T){ const up=_shcT(0.12), dn=_shcT(0.1);
   if(t<up) return 1+Math.min(3,Math.floor(t/up*4));
