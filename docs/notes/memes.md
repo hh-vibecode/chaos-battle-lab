@@ -298,6 +298,8 @@
   ② Cat God 2% quá hiếm cho video → khi quay lọc seed có Cat God, tiêu đề kiểu "2% chance" kích thảo luận ("có thật 2% không?") · ③ thêm Cat dạng tiến hoá (Titan Cat / Jamiera) khi đủ 3 lần gọi → cao trào cuối trận ·
   ④ lỗ thủng Cat God nuốt CẢ Battle Cat = cảnh "tự hại" rất dễ viral nếu đúng lúc sắp thắng → lọc seed chọn cảnh này.
 
+- 🐉💜 (anh 06/12) AWAKENED BAHAMUT = đòn THẬT của game: lưới khung riêng `BTC_BAHAMUT_3A` (mode 2 của unit 25 dạng 2, 46 khung ×2 nhịp, scale 0.6, canh chân + trục theo khung bay) → `BTC_UP.bahamut[0].ak`, `_btcBahaATick`: đấm #1 (khung 7) + #2 (khung 21) 80 dame → gồng → NỔ TÍM khung 77 = 200 dame vùng R 2.4×size + hất 14 → gồng tới khung 91; phát ×1.25. Khung 38–43 (vụ nổ) không viền team. Bahamut THƯỜNG giữ combo lao 10 cú (anh: "con thường thì thôi"). Can Can Cat = True Form của Hip Hop Cat (unit 32) → không có dạng thức tỉnh.
+- 🏓 (anh 06/12) Quân Battle Cat KHÔNG bám đuổi địch: ra sân phóng 1 lần về phía địch, sau đó chạy thẳng + nảy tường như meme thường, đánh xong nảy ngược (`_btcBounce`).
 ## 😼 Gigacat (tên cũ Gigachad Cat, anh đổi 26/11; key vẫn `gigachadcat`, 26/11/2026) — khối `GK_*` / `_gk*` trong js/game.js — việc dở: docs/notes/viec-do-26-11.md
 - ⏱️ (anh 03/12) bê quật (suplex): bê lên → đập xuống 0.9s → 0.7s (nhấc 0.3 · giữ 0.15 · quật 0.25). Choáng vẫn 1s.
 - 🔊 (anh 02/12) nhạc Gigachad `gk_theme` = bản cũ Ver 761 (0–5.2s myinstants, phát 1 lần sau khi hoá). Video Gigacat vs Ricardo dính bản quyền nhạc → anh bảo dùng bản cũ; ⚠️ bản cũ CÙNG bản thu với bản 15.1s (khớp 99.7%) nên có thể vẫn dính Content ID.
