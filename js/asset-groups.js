@@ -1,6 +1,12 @@
 // Tự sinh bởi tools/split_assets.py — đường dẫn file → nhóm tải ("critical" = tải trước khi vào game; tên nhân vật = tải khi nhân vật đó vào trận / tải ngầm)
 window.ASSET_GROUP={
 "assets/avatars/steve/avatarUrl.webp": "steve",
+"assets/avatars/shieldcat/avatarUrl.webp": "shieldcat",
+"assets/avatars/shieldcat/thumb.webp": "critical",
+"assets/img/shieldcat/SC_SHEET.webp": "shieldcat",
+"assets/audio/shc_scream_long.mp3": "shieldcat",
+"assets/audio/shc_scream_med.mp3": "shieldcat",
+"assets/audio/shc_scream_short.mp3": "shieldcat",
 "assets/avatars/steve/thumb.webp": "critical",
 "assets/img/steve/B_DIAMOND.webp": "steve",
 "assets/img/steve/B_GOLD.webp": "steve",
@@ -1785,6 +1791,7 @@ window.ASSET_GROUP={
 };
 window.AVATAR_THUMB={
 "assets/avatars/steve/avatarUrl.webp": "assets/avatars/steve/thumb.webp",
+"assets/avatars/shieldcat/avatarUrl.webp": "assets/avatars/shieldcat/thumb.webp",
 "assets/avatars/summonercat/avatarUrl.webp": "assets/avatars/summonercat/thumb.webp",
 "assets/avatars/meowl/avatarUrl.webp": "assets/avatars/meowl/thumb.webp",
 "assets/avatars/gigachadcat/avatarUrl.webp": "assets/avatars/gigachadcat/thumb.webp",

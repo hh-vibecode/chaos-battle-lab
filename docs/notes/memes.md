@@ -398,3 +398,10 @@
   Đo cân (popcat vô hạn máu, 04/12): đi lại như meme + dame cũ = ~690 · chỉ tăng dame = vẫn ~650 (chỉ 7 đòn trúng / 25s) · thêm vọt tới chém = 897–956 (10–13 đòn trúng). Gặp Maxwell bản trước thua 10/10 — chưa thử lại bản này.
 - Tiếng: tiếng SFX Minecraft ngắn (`stv_*`) + câu "I… am Steve" / "FLINT AND STEEL!" / "CHICKEN JOCKEY!" của phim A Minecraft Movie (viral). Không dùng nhạc C418.
 - Ý tưởng điểm nhấn (bàn với anh): trận nào Steve ra 3 kim cương (5%³ hiếm) → khoảnh khắc "full diamond" là điểm nhấn tự nhiên; lọc seed có craft hiếm (giáp / Golem / Ender).
+
+## 🛡️ Shield Cat (`shieldcat`, anh 06/12, phương án A) — khối `SHC_*` / `_shc*` trong js/game.js (ngay trước `function _hardCC`)
+- Nguồn: short youtube.com/shorts/_G0BY9BBwgc. Khung `assets/img/shieldcat/SC_SHEET.webp` (8×4, 30 khung từ video, tách nền): 0 đứng ngơ · 1–4 giơ kiếm · 5–27 gào vung kiếm · 28–29 hạ. Tiếng: 3 đoạn gào gốc `shc_scream_long/med/short` (2.09 / 1.11 / 0.55s).
+- Số em tự đặt: đâm kiếm lướt tới 40 / 0.55s · gào mỗi 4s (bốc đoạn 30/40/30%), đang gào khiên chặn MỌI dame (cả cháy/độc, nhưng chỉ đòn thật mới +1 kiếm, tối đa 10) · HÚC KHIÊN 60/80/100 theo đoạn gào +30 mỗi kiếm, văng + choáng 0.3s.
+  SHIELD ARMY (<30% máu, 1 lần): 5 bản sao cột ở mép sân sau lưng, gào đoạn vừa ×3 lớp tiếng 1.1s → càn ngang hết sân 0.8s: 150 + văng + choáng 0.6s, rồi con thật húc tiếp.
+- Đo cân bằng (10 trận vs Popcat bất tử): ~1050–1200 dame / 25s sau khi chỉnh. VFX riêng: chữ "A" bay từ miệng (gào dài = dày + to hơn) · khiên bát giác in lên điểm húc · kiếm đỏ nhỏ dưới chân = số đòn đã chặn.
+- 💡 Ý tưởng nâng chất (bàn với anh, CHƯA làm): đấu với meme đánh nhiều đòn nhỏ (Bongo, Steve) → khiên ăn 10 kiếm rồi húc 400 = khoảnh khắc lật kèo · Shield Army gặp Battle Cat (cũng gọi quân) = 2 đội quân đụng nhau.
