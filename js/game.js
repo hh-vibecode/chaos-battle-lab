@@ -3091,7 +3091,7 @@ function _registerBgMusic(el, baseVol){
 // KHUẾCH ĐẠI vượt ngưỡng 1.0 qua gain node (loa to lên)
 const WALL_SND_VOL=0.55, WALL_SND_GAP=12;   // 🧱 tiếng va tường: độ to · cách nhau tối thiểu 12 nhịp (0.2s) mỗi meme
 const DEATH_BREAK_VOL=2.0;   // 🧱 (anh 04/12: "tăng tiếng lego vỡ lên, cho mọi người biết là có con thua") 1.2 → 2.0 (~+4.4 dB)
-const _LOUD = { bat_grapple: 1.3 }; // hệ số > 1.0 cho tiếng cần to hơn max
+const _LOUD = { bat_grapple: 1.3, shc_scream_long: 2.2, shc_scream_med: 2.2, shc_scream_short: 2.2 };   // 🛡️ (anh 06/12) tiếng gào Shield Cat bị chìm giữa trận → to vượt chuẩn // hệ số > 1.0 cho tiếng cần to hơn max
 function _playLoud(el, gainVal){
   try{ if(AC.state==='suspended') AC.resume(); _ensureMix(); if(!_mixGain) return false;
     const s=AC.createMediaElementSource(el); _auReg(el, s);
@@ -13548,7 +13548,7 @@ const BTC_TIERS=[
   {k:'macho',   name:'CRAZED MACHO CAT',   price:250,  hp:80, sz:0.8,  h:2.362, ft:1.08, an:BTC_AN.macho, top:1.15, img:_btcImg('BTC_MACHO')},   // (anh 06/12) chỉ còn 1 con
   {k:'cancan',  name:'CAN CAN CAT',        price:450,  hp:200, sz:0.95, h:3.6,  ft:1.65,  top:1.3,  img:_btcImg('BTC_CANCAN'), fr:6},
   {k:'titan',   name:'TITAN CAT',          price:800,  hp:400, sz:1.7,  h:2.537, ft:1.269, an:BTC_AN.titan, top:0.75, img:_btcImg('BTC_TITAN')},
-  {k:'bahamut', name:'BAHAMUT CAT',        price:2000, hp:450, sz:1.65, h:2.288, ft:1.139, an:BTC_AN.bahamut, top:2.0,  img:BTC_BAHAMUT_IMG},
+  {k:'bahamut', name:'BAHAMUT CAT',        price:2000, hp:450, sz:1.98, h:2.288, ft:1.139, an:BTC_AN.bahamut, top:2.0,  img:BTC_BAHAMUT_IMG},
   {k:'god',     name:'CAT GOD',            price:5000, img:BTC_GOD_IMG} ];
 BTC_TIERS[3].img._frames=6;   // 💃 dải 6 khung múa → viền màu team dựng riêng từng khung
 for(const D of BTC_TIERS) if(D.an) D.img._frames=D.an.n;   // 🎞️ lưới khung động → viền team cache riêng từng ô
