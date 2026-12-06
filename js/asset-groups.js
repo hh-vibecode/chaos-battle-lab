@@ -500,6 +500,7 @@ window.ASSET_GROUP={
 "assets/img/battlecat/BTC_WALL.webp": "battlecat",
 "assets/img/battlecat/BTC_MACHO.webp": "battlecat",
 "assets/img/battlecat/BTC_GOD.webp": "battlecat",
+"assets/img/battlecat/BTC_FRESCO.webp": "battlecat",
 "assets/img/battlecat/BTC_LEG.webp": "battlecat",
 "assets/img/battlecat/BTC_CANCAN.webp": "battlecat",
 "assets/audio/btc_coin.mp3": "battlecat",

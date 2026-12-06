@@ -13737,24 +13737,31 @@ function _btcWorldTick(){
   }
   for(let i=btcFx.length-1;i>=0;i--){ const q=btcFx[i]; if(++q.t>=q.T) btcFx.splice(i,1); }
 }
-// ── ☝️ CAT GOD · UNCREATION ── (03/12, anh: "dứt điểm luôn đối thủ", "k có thời gian xuất hiện từ từ") chạy theo thời gian THẬT, cả trận đứng hình ~1.6s:
-//   0.00 thần phóng vào (dáng tranh Creation of Adam) → 0.40 NGÓN TAY CHẠM đối thủ: máu tụt 8 nấc, người nứt sáng → 0.98 mặt thần phóng kín màn hình → 1.15 XOÁ SỔ
-const BTC_GOD_IN=150, BTC_GOD_TOUCH=400, BTC_GOD_STEP=68, BTC_GOD_FACE=980, BTC_GOD_KILL=1150, BTC_GOD_END=1600;
-const BTC_GOD_TIP=[0.852,0.378], BTC_GOD_HEAD=[0.228,0.225];         // đầu ngón tay / mặt thần trên ảnh (đo)
+// ── ☝️🎨 CAT GOD · UNCREATION ── (anh 06/12: "god xuất hiện, xong cho cutscene kiểu tranh phục hưng, làm cho chuẩn, tầm 3s rồi kết thúc") chạy theo thời gian THẬT, cả trận đứng hình ~3s:
+//   0.00 thần phóng vào sân → 0.45 chớp trắng, CẮT sang BÍCH HOẠ "Sáng tạo Adam" (toạ độ màn hình, _btcGodScreen): Cat God (ảnh gốc vốn đúng dáng Adam) nằm trên đồi bên trái,
+//   đối thủ (ảnh thật, khoá dáng, nướng tông vữa) trong tấm áo choàng đỏ bên phải = chỗ của Chúa → 1.35 CẬN khe hở ngón tay ↔ đối thủ, ngón tay rướn dần → 2.05 CHẠM (impact)
+//   → bích hoạ nứt từ chỗ chạm, đối thủ bong ra từng mảng vữa rơi + chữ UNCREATION → 2.80 xoá sổ → 3.00 chớp về sân
+const BTC_GOD_IN=150, BTC_GOD_CUT=450, BTC_GOD_CLOSE=1350, BTC_GOD_TOUCH=2050, BTC_GOD_STEP=70, BTC_GOD_KILL=2800, BTC_GOD_END=3000;
+const BTC_GOD_TIP=[0.852,0.378];                                      // đầu ngón tay trên ảnh Cat God (đo)
+const BTC_FRESCO=_btcImg('BTC_FRESCO');                               // nền bích hoạ (GPT: chỉ đồi + trời + áo choàng, không người)
+// bố cục theo khung nhìn: tip = đầu ngón tay (phần vw, phần vh) lúc chạm · godW = bề ngang Cat God (phần vw) · foe = tâm đối thủ · foeS = cạnh dài đối thủ (phần vw) · gap0 = khe hở lúc đầu
+const BTC_FR={tip:[0.55,0.575], godW:0.68, foeY:0.52, foeS:0.34, gap0:0.06};   // đối thủ đặt sát ngón tay (mép trái = điểm chạm), nằm trong lòng áo choàng
 function _btcGodStart(f){ if(btcGod) return;
   let o=null, bd=1e9; for(const u of fighters){ if(u.team===f.team || u.dead || u._smnOwner) continue; const d=Math.hypot(u.x-f.x,u.y-f.y)+(_sdGone(u)?1e5:0); if(d<bd){ bd=d; o=u; } }
   if(!o) return;
-  btcGod={f, o, hp0:o.hp, t0:performance.now(), n:0, meow:false, face:false, dead:false, dir:o.x<W/2?-1:1};
+  const L=o._lastSprite;   // khoá đúng khung đang vẽ của đối thủ (dáng đứng yên suốt cutscene)
+  btcGod={f, o, hp0:o.hp, t0:performance.now(), n:0, meow:false, cut:false, crk:false, dead:false, dir:o.x<W/2?-1:1, spr:L&&L.img?{img:L.img,sx:L.sx,sy:L.sy,sw:L.sw,sh:L.sh,fl:!!(L.fl||L.flip)}:null};
   battleFreezeTimer=Math.max(battleFreezeTimer,2); _btcGodBgm=playSample('btc_god_bgm',0.9); playSample('btc_savage',0.9); addShake(14,16); }
 function _btcGodTick(){ if(!btcGod) return; const G=btcGod, ms=performance.now()-G.t0, o=G.o;
   if(!G.dead) battleFreezeTimer=Math.max(battleFreezeTimer,2);
   if(!G.meow && ms>=BTC_GOD_IN){ G.meow=true; playSample('btc_meow',1.0,null,0.7); }                                     // "meow" trầm của thần
-  while(G.n<8 && ms>=BTC_GOD_TOUCH+G.n*BTC_GOD_STEP){ G.n++; o.hp=Math.max(1,Math.round(G.hp0*(1-G.n/8.5)));             // ngón tay chạm: máu bay từng nấc
-    if(G.n===1){ playSample('btc_crit',1.0); addShake(16,18); } else { addShake(5,6); if(G.n%2) playSample('se_punch_heavy',0.45,0.12); } }
-  if(!G.face && ms>=BTC_GOD_FACE){ G.face=true; playSample('btc_savage',1.0,null,0.75); addShake(12,14); }
+  if(!G.cut && ms>=BTC_GOD_CUT){ G.cut=true; playSample('btc_crit',0.55,null,0.7); }                                     // cắt sang bích hoạ
+  while(G.n<8 && ms>=BTC_GOD_TOUCH+G.n*BTC_GOD_STEP){ G.n++; o.hp=Math.max(1,Math.round(G.hp0*(1-G.n/8.5)));             // chạm: máu tụt từng nấc (lúc vữa bong)
+    if(G.n===1){ playSample('btc_crit',1.0); addShake(16,18); } else if(G.n%3===0) playSample('se_rock_break',0.5,0.5,0.9+0.05*G.n); }
+  if(!G.crk && ms>=BTC_GOD_TOUCH+300){ G.crk=true; playSample('btc_savage',1.0,null,0.75); playSample('ar_stone_break',0.8,0.9); }   // mảng vữa đổ
   if(!G.dead && ms>=BTC_GOD_KILL){ G.dead=true; _susEject(o,G.f); addShake(18,24); }
-  if(_btcGodBgm && ms>BTC_GOD_KILL){ try{ _btcGodBgm.volume=Math.max(0,Math.min(1,(BTC_GOD_END-ms)/(BTC_GOD_END-BTC_GOD_KILL))); }catch(e){} }
-  if(ms>=BTC_GOD_END){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; } }
+  if(_btcGodBgm && ms>BTC_GOD_KILL){ try{ _btcGodBgm.volume=Math.max(0,Math.min(1,(BTC_GOD_END+400-ms)/(BTC_GOD_END+400-BTC_GOD_KILL))); }catch(e){} }
+  if(ms>=BTC_GOD_END+400){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; } }
 function _btcStopAll(){ if(_btcGodBgm){ _stopLoopAudio(_btcGodBgm); _btcGodBgm=null; } btcGod=null; btcCoins=[]; }
 // ===================== 📖 SUMMONER CAT (anh 29/11) — tách từ Holy Cat (ảnh mèo Xiêm cầm sách, GPT làm nét) =====================
 // Mỗi 6s (lần đầu giây 3): SÁCH sáng lên, chữ cổ bay ra → VÒNG MA THUẬT xoay hiện trên sàn (to nhỏ theo cỡ meme) → 1 MEME PHE TỐT trong Lore
@@ -13953,24 +13960,55 @@ function _btcDrawOver(){
   if(btcGod) _btcDrawGod();
 }
 // ☝️ cảnh UNCREATION (xem mốc giờ ở _btcGodStart)
-function _btcDrawGod(){ const G=btcGod, ms=performance.now()-G.t0, im=BTC_GOD_IMG, o=G.o, X=o.x, Y=o.y, s=o.size||40, B=Math.max(W,H)*3, all=c=>{ ctx.fillStyle=c; ctx.fillRect(-B,-B,B*2+W,B*2+H); };
+// ☝️ 0–0.45s trên sân: sân tối sầm, Cat God phóng vào phía đối thủ (rồi cắt sang bích hoạ — _btcGodScreen)
+function _btcDrawGod(){ const G=btcGod, ms=performance.now()-G.t0; if(ms>=BTC_GOD_CUT) return; const im=BTC_GOD_IMG, o=G.o, X=o.x, Y=o.y, s=o.size||40, B=Math.max(W,H)*3;
+  ctx.save(); const g=ctx.createRadialGradient(X,Y,s*1.5,X,Y,s*5.5), k=Math.min(1,ms/90); g.addColorStop(0,'rgba(6,3,14,0)'); g.addColorStop(1,`rgba(6,3,14,${0.86*k})`); ctx.fillStyle=g; ctx.fillRect(-B,-B,B*2+W,B*2+H);
+  if(im._crop){ const h=H*0.72, w=h*im.naturalWidth/im.naturalHeight, d=G.dir, e=1-Math.pow(1-Math.min(1,ms/BTC_GOD_IN),3), gap=s*1.7, off=(1-e)*W*1.3;
+    ctx.translate(X-d*(gap+off),Y-gap*0.7-off*0.6); ctx.scale(d,1); ctx.drawImage(im,-w*BTC_GOD_TIP[0],-h*BTC_GOD_TIP[1],w,h); }
+  ctx.restore(); }
+// 🎨 nướng ảnh sang tông BÍCH HOẠ 1 lần (bớt rực, ngả vữa ấm) — không filter mỗi khung
+function _btcFrescoBake(S,k){ if(!S || !S.img || !(S.sw>0)) return null; const M=420, r=Math.min(M/S.sw,M/S.sh), w=Math.max(1,Math.round(S.sw*r)), h=Math.max(1,Math.round(S.sh*r));
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
+  g.filter=`sepia(${k}) saturate(${1-k*0.8}) contrast(0.96)`; if(S.fl){ g.translate(w,0); g.scale(-1,1); } g.drawImage(S.img,S.sx,S.sy,S.sw,S.sh,0,0,w,h); g.setTransform(1,0,0,1,0,0); g.filter='none';
+  g.globalCompositeOperation='source-atop'; g.fillStyle=`rgba(200,165,115,${k*0.45})`; g.fillRect(0,0,w,h);
+  g.globalCompositeOperation='destination-out'; const fd=g.createLinearGradient(0,h*0.86,0,h); fd.addColorStop(0,'rgba(0,0,0,0)'); fd.addColorStop(1,'rgba(0,0,0,1)'); g.fillStyle=fd; g.fillRect(0,h*0.86,w,h*0.14);   // mép dưới tan vào tranh (ảnh cắt ngang hông không lộ mép thẳng)
+  return c; }
+// 🎨 cutscene bích hoạ — toạ độ MÀN HÌNH, phủ kín khung (gọi sau mọi lớp world, cạnh _feBoomScreen)
+function _btcGodScreen(){ const G=btcGod; if(!G) return; const ms=performance.now()-G.t0; if(ms<BTC_GOD_CUT || ms>=BTC_GOD_END) return;
+  const bg=BTC_FRESCO, gi=BTC_GOD_IMG; if(!bg._crop || !gi._crop) return;
+  if(G.foeC===undefined) G.foeC=_btcFrescoBake(G.spr,0.32);
+  if(!G.godC) G.godC=_btcFrescoBake({img:gi,sx:0,sy:0,sw:gi.naturalWidth,sh:gi.naturalHeight},0.12);
+  const vw=_viewW||W, vh=_viewH||H, F=BTC_FR, tX=vw*F.tip[0], tY=vh*F.tip[1];
+  const touch=ms>=BTC_GOD_TOUCH, close=ms>=BTC_GOD_CLOSE && !touch, ut=touch?(ms-BTC_GOD_TOUCH)/(BTC_GOD_KILL-BTC_GOD_TOUCH):0;
+  const reach=touch?1:Math.pow(Math.max(0,Math.min(1,(ms-BTC_GOD_CUT)/(BTC_GOD_TOUCH-BTC_GOD_CUT))),2.2), gx=vw*F.gap0*(1-reach);   // ngón tay rướn dần, chậm rồi nhanh
+  const fc=G.foeC, fS=vw*F.foeS, fw=fc?(fc.width>=fc.height?fS:fS*fc.width/fc.height):0, fh=fc?(fc.height>fc.width?fS:fS*fc.height/fc.width):0, fx=tX+fw*0.5, fy=vh*F.foeY;
+  const cX=fx-fw*0.5, cY=tY;                                                                                          // điểm chạm = mép trái đối thủ, ngang đầu ngón tay
+  ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0); ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1; ctx.filter='none';
+  ctx.fillStyle='#d8cbb0'; ctx.fillRect(0,0,vw,vh);
   ctx.save();
-  if(ms<BTC_GOD_KILL){
-    const g=ctx.createRadialGradient(X,Y,s*1.5,X,Y,s*5.5), k=Math.min(1,ms/90); g.addColorStop(0,'rgba(6,3,14,0)'); g.addColorStop(1,`rgba(6,3,14,${0.86*k})`); all(g);                   // tối sầm, chỉ còn đối thủ trong vùng sáng
-    if(ms>=BTC_GOD_TOUCH){ const n=G.n; ctx.lineJoin='round';                                                                                                                       // người nứt ra ánh sáng, mỗi nấc máu thêm 1 tia
-      for(let j=0;j<n*2;j++){ const a=j*2.4+_btcH(j+3)*0.7, L=s*(1.3+n*0.35+1.6*_btcH(j*5+n)), w=s*(0.05+0.07*_btcH(j*7+n)), ca=Math.cos(a), sa=Math.sin(a);
-        ctx.beginPath(); ctx.moveTo(X-sa*w,Y+ca*w); ctx.lineTo(X+ca*L,Y+sa*L); ctx.lineTo(X+sa*w,Y-ca*w); ctx.closePath(); ctx.fillStyle=j%3?'#ffffff':'#ffd54f'; ctx.fill(); } }
-    if(im._crop){ const h=H*0.72, w=h*im.naturalWidth/im.naturalHeight, d=G.dir, e=1-Math.pow(1-Math.min(1,ms/BTC_GOD_IN),3);
-      const tk=Math.max(0,Math.min(1,(ms-BTC_GOD_TOUCH+90)/90)), gap=s*(1.7-1.15*tk*tk), off=(1-e)*W*1.3, jx=ms>BTC_GOD_TOUCH?(_btcH(Math.floor(ms/34))-0.5)*s*0.1:0;                     // phóng vào → ngón tay rướn tới CHẠM
-      ctx.save(); ctx.translate(X-d*(gap+off)+jx,Y-gap*0.7-off*0.6); ctx.scale(d,1); ctx.drawImage(im,-w*BTC_GOD_TIP[0],-h*BTC_GOD_TIP[1],w,h); ctx.restore(); }
-    if(ms>=BTC_GOD_TOUCH && ms<BTC_GOD_TOUCH+70) all(ms<BTC_GOD_TOUCH+35?'#ffffff':'#000000');                                                                                       // impact frame lúc chạm
-    if(ms>=BTC_GOD_FACE && im._crop){ const u=(ms-BTC_GOD_FACE)/(BTC_GOD_KILL-BTC_GOD_FACE), hh=H*(5.6+4*u*u), ww=hh*im.naturalWidth/im.naturalHeight; all('#000000');               // 😱 mặt thần phóng kín màn hình
-      ctx.drawImage(im,W/2-ww*BTC_GOD_HEAD[0],H/2-hh*BTC_GOD_HEAD[1],ww,hh); } }
-  else { const u=(ms-BTC_GOD_KILL)/(BTC_GOD_END-BTC_GOD_KILL), k=1-u;
-    if(ms<BTC_GOD_KILL+45) all('#ffffff');
-    else { if(ms<BTC_GOD_KILL+90) all('#000000'); ctx.fillStyle='#ffffff'; const bw=s*2.2*k*k; ctx.fillRect(X-bw/2,-B,bw,B*2+H); ctx.fillStyle='#ffd54f'; ctx.fillRect(X-bw*0.7,-B,bw*0.12,B*2+H); ctx.fillRect(X+bw*0.58,-B,bw*0.12,B*2+H);   // cột sáng xoá sổ, khép lại thành 1 sợi
-      ctx.font=`900 ${Math.round(W*0.085)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.globalAlpha=Math.min(1,k*2.5);
-      ctx.lineWidth=W*0.022; ctx.strokeStyle='#111'; ctx.strokeText('UNCREATION',W/2,H*0.16); ctx.fillStyle='#ffffff'; ctx.fillText('UNCREATION',W/2,H*0.16); } }
+  if(close){ const u=(ms-BTC_GOD_CLOSE)/(BTC_GOD_TOUCH-BTC_GOD_CLOSE), z=2.1+0.3*u, mx=(tX-gx+cX)/2; ctx.translate(vw/2,vh/2); ctx.scale(z,z); ctx.translate(-mx,-cY); }   // 🔍 cận khe hở
+  else { const z=touch?1.06+0.03*ut:1+0.05*(ms-BTC_GOD_CUT)/(BTC_GOD_CLOSE-BTC_GOD_CUT); ctx.translate(vw/2,vh/2); ctx.scale(z,z); ctx.translate(-vw/2,-vh/2); }
+  const sh=touch&&ut<0.25?(1-ut/0.25)*vw*0.012:0; if(sh) ctx.translate((_btcH(Math.floor(ms/33))-0.5)*sh*2,(_btcH(Math.floor(ms/33)+7)-0.5)*sh*2);
+  { const k=Math.max(vw/bg.naturalWidth,vh/bg.naturalHeight), w=bg.naturalWidth*k, h=bg.naturalHeight*k; ctx.drawImage(bg,(vw-w)/2,(vh-h)/2,w,h); }   // nền phủ kín
+  { const gc=G.godC, w=vw*F.godW, h=w*gc.height/gc.width; ctx.drawImage(gc,tX-gx-w*BTC_GOD_TIP[0],tY-h*BTC_GOD_TIP[1],w,h); }                        // Cat God trên đồi = Adam
+  if(fc){ if(!touch || ut<0.18) ctx.drawImage(fc,fx-fw/2,fy-fh/2,fw,fh);                                                                              // đối thủ trong áo choàng = chỗ của Chúa
+    else { const N=7, cw=fc.width/N, chh=fc.height/N, dw=fw/N, dh=fh/N, D=Math.hypot(fw,fh);                                                        // 🧱 bong vữa: mảng gần chỗ chạm rơi trước
+      for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const px=fx-fw/2+i*dw, py=fy-fh/2+j*dh, d=Math.hypot(px+dw/2-cX,py+dh/2-cY)/D, st=0.18+d*0.5+_btcH(i*13+j*7)*0.08, q=Math.max(0,(ut-st)/0.35);
+        if(q>=1) continue; ctx.save(); ctx.globalAlpha=1-q*q; ctx.translate(px+dw/2+q*dw*(_btcH(i+j*5)-0.5)*1.5,py+dh/2+q*q*vh*0.22); ctx.rotate(q*(_btcH(i*3+j)-0.5)*2.2); ctx.drawImage(fc,i*cw,j*chh,cw,chh,-dw/2-0.5,-dh/2-0.5,dw+1,dh+1); ctx.restore(); } }
+    if(touch){ const u=Math.min(1,ut/0.3); ctx.strokeStyle='rgba(58,38,22,0.85)'; ctx.lineCap='round'; ctx.lineJoin='round';                       // ⚡ vết nứt toả từ chỗ chạm
+      for(let j=0;j<9;j++){ let a=-1.1+j*0.28+(_btcH(j*7)-0.5)*0.3, x=cX, y=cY, L=fS*(0.5+0.6*_btcH(j*3))*u; ctx.lineWidth=vw*0.004*(1-j%3*0.25); ctx.beginPath(); ctx.moveTo(x,y);
+        for(let s=0;s<6;s++){ a+=(_btcH(j*11+s)-0.5)*0.9; x+=Math.cos(a)*L/6; y+=Math.sin(a)*L/6; ctx.lineTo(x,y); } ctx.stroke(); } } }
+  if(touch && ut<0.28){ const u=ut/0.28; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=1-u; ctx.fillStyle='#fff4c8';               // ✨ tia sáng lúc chạm
+    for(let j=0;j<12;j++){ const a=j/12*Math.PI*2+0.13, L=vw*(0.12+0.3*u)*(j%2?0.6:1), w=vw*0.012*(1-u); ctx.beginPath(); ctx.moveTo(cX-Math.sin(a)*w,cY+Math.cos(a)*w); ctx.lineTo(cX+Math.cos(a)*L,cY+Math.sin(a)*L); ctx.lineTo(cX+Math.sin(a)*w,cY-Math.cos(a)*w); ctx.closePath(); ctx.fill(); }
+    ctx.restore(); }
+  ctx.restore();
+  { const v=ctx.createRadialGradient(vw/2,vh*0.5,vw*0.45,vw/2,vh*0.5,vh*0.75); v.addColorStop(0,'rgba(40,24,10,0)'); v.addColorStop(1,'rgba(40,24,10,0.55)'); ctx.fillStyle=v; ctx.fillRect(0,0,vw,vh); }   // góc tối như tranh cũ
+  if(touch && ut>0.12){ const a=Math.min(1,(ut-0.12)/0.2), fs=Math.round(vw*0.105); ctx.globalAlpha=a; ctx.font=`700 ${fs}px "Times New Roman",Georgia,serif`; ctx.textAlign='center'; ctx.textBaseline='middle';   // 🏛️ chữ khắc kiểu La Mã
+    if('letterSpacing' in ctx) ctx.letterSpacing=Math.round(fs*0.12)+'px'; ctx.lineJoin='round'; ctx.lineWidth=fs*0.16; ctx.strokeStyle='#2a1a0c'; ctx.strokeText('UNCREATION',vw/2,vh*0.15); ctx.fillStyle='#f1dfae'; ctx.fillText('UNCREATION',vw/2,vh*0.15);
+    if('letterSpacing' in ctx) ctx.letterSpacing='0px'; ctx.globalAlpha=1; }
+  let fl=0; if(ms<BTC_GOD_CUT+160) fl=1-(ms-BTC_GOD_CUT)/160; if(ms>=BTC_GOD_TOUCH && ms<BTC_GOD_TOUCH+40) fl=1; if(ms>=BTC_GOD_KILL) fl=Math.min(1,(ms-BTC_GOD_KILL)/(BTC_GOD_END-BTC_GOD_KILL)*1.6);   // chớp trắng: vào · chạm · ra
+  if(ms>=BTC_GOD_TOUCH+40 && ms<BTC_GOD_TOUCH+75){ ctx.fillStyle='#000'; ctx.fillRect(0,0,vw,vh); }                                                    // impact frame đen
+  if(fl>0){ ctx.globalAlpha=Math.min(1,fl); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,vw,vh); }
   ctx.restore(); }
 // 🏪 BẢNG GIÁ dưới sàn (chỗ CTA cũ) — chỉ hiện khi có Battle Cat trong trận: mua nổi = sáng · đang để dành = viền vàng + thanh chạy · chưa tới = bóng đen
 const _btcSil=new Map();
@@ -35717,6 +35755,7 @@ function loop(){
   if(_camOn) ctx.restore(); // 🎥
   _saWinText();     // "Pathetic."
   _bxDeathScreen();   // 💀 Boxing Cat DEATH PUNCH: khung ghép phủ kín màn (toạ độ màn hình)
+  _btcGodScreen();   // ☝️🎨 Cat God: cutscene bích hoạ Sáng tạo Adam phủ kín màn (toạ độ màn hình)
   _feBoomScreen();   // 💣 Giant Friend bom vĩ thú chạm meme: cutscene vòm nổ phủ kín màn
   _feShatPost();   // 🩸 Giant Friend form 3: cả khung vỡ kính → sân Huyết Nguyệt
   _sxPost();   // 💀 màn Undertale vỡ kính + ban nhạc góc dưới + nhạc Megalovania
