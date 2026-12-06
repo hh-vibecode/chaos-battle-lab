@@ -62,7 +62,7 @@ function cdpClient(wsUrl) {
   const IMM = has('--immortal'), DPS = has('--dps') || IMM, N = +opt('--n', 3), SEED = +opt('--seed', 1), MAX = +opt('--max', DPS ? 25 : 90), PAR = Math.max(1, +opt('--par', 1));
   const ARENA = opt('--arena', ''), SONG = opt('--song', '') ? Object.fromEntries(opt('--song').split(',').map(kv => kv.split('='))) : null;
   const INJECT = opt('--inject', '') ? fs.readFileSync(opt('--inject'), 'utf8') : null, FORCE = opt('--force', ''), EXTRA = opt('--extra', ''), DRAW = has('--draw') || has('--slow'), CW = +opt('--cw', 360), FPS = 60;   // --cw 1620: dò ở ĐÚNG cỡ quay 3K (03/12: trận Boxing Cat ra khác theo độ nét)
-  let vsArg = opt('--vs', DPS ? 'cheems' : ''); if (!vsArg) { console.log('thiếu --vs'); process.exit(2); }
+  let vsArg = opt('--vs', DPS ? 'cheems' : opt('--team', '') ? 'team' : ''); if (!vsArg) { console.log('thiếu --vs'); process.exit(2); }
   if (process.platform === 'win32' && fs.existsSync('D:/tools/ffmpeg') && !String(process.env.PATH).includes('tools/ffmpeg') && !String(process.env.PATH).includes('tools\\ffmpeg')) process.env.PATH = 'D:\\tools\\ffmpeg;' + process.env.PATH;   // ffprobe đo độ dài tiếng
   const DURS = core.audioDurations(ROOT), MC = core.mcSaid();
   let keep = has('--keep'), quitting = false;
@@ -110,7 +110,8 @@ function cdpClient(wsUrl) {
     return { ev, call, errs, close: () => C.send('Target.closeTarget', { targetId }).catch(() => {}) };
   }
 
-  let list = vsArg.split(',').filter(Boolean);
+  const TEAM = opt('--team', '') ? opt('--team').split(':').map(t => t.split(',')) : null;   // 👥 --team a1,a2,a3:b1,b2,b3 = TEAM BATTLE 3vs3 (như render-match --team)
+  let list = TEAM ? ['team'] : vsArg.split(',').filter(Boolean);
   if (vsArg === 'all') { const t = await openTab(); list = await t.ev(`roster.map(c=>c.charKey).filter(k=>k&&k!==${JSON.stringify(ME)}&&k!=='trainingdummy'&&k!=='fanchar')`); await t.close(); }
   const jobs = []; for (const o of list) for (let i = 0; i < N; i++) jobs.push([o, SEED + i]);
   console.log(`⚡ ${ME} vs ${list.length > 6 ? list.length + ' meme' : list.join(', ')} · ${jobs.length} trận · sân ${ARENA || 'mặc định'}${SONG ? ' · bài ' + opt('--song') : ''}${INJECT ? ' · inject ' + path.basename(opt('--inject')) : ''} · ${DRAW ? 'có vẽ' : 'tắt vẽ'} · song song ${PAR}`);
@@ -126,9 +127,9 @@ function cdpClient(wsUrl) {
     const t = await openTab(); const t0 = Date.now();
     try {
       await t.ev(`window.__leanMiss=new Set(); 1`);
-      await t.call(core.PAGE_PICK, { A: ME, B, cw: CW, DUO: false, TA: [ME], TB: [B], FFA: null });
-      const groups = [...new Set(['misc', ...(more || []), ...(extraGroups[B] || [])])];
-      await t.ev(`(async()=>{ await Promise.all([${JSON.stringify(ME)},${JSON.stringify(B)},...${JSON.stringify(groups)}].map(g=>ASSETS.loadChar(g)));
+      await t.call(core.PAGE_PICK, TEAM ? { A: TEAM[0][0], B: TEAM[1][0], cw: CW, DUO: false, TA: TEAM[0], TB: TEAM[1], FFA: null, TEAM } : { A: ME, B, cw: CW, DUO: false, TA: [ME], TB: [B], FFA: null });
+      const groups = [...new Set(['misc', ...(TEAM ? TEAM.flat() : []), ...(TEAM && TEAM.flat().includes('summonercat') ? ['__smn'] : []), ...(more || []), ...(extraGroups[B] || [])])];
+      await t.ev(`(async()=>{ const gs=[...new Set([${JSON.stringify(ME)},${JSON.stringify(B)},...${JSON.stringify(groups)}].flatMap(g=>g==='__smn'?(typeof SMN_POOL!=='undefined'?SMN_POOL:[]):g==='team'?[]:[g]))]; await Promise.all(gs.map(g=>ASSETS.loadChar(g).catch(()=>{})));
         await document.fonts.ready; for(let i=0;i<600 && ![...document.images].every(im=>im.complete);i++) await new Promise(r=>setTimeout(r,100)); return 1; })()`);
       await t.call(core.PAGE_MUSIC, { DURS });
       await t.ev(`window.__STEP=${core.STEP}; window.__RESULT=${core.RESULT}; 1`);
@@ -144,6 +145,7 @@ function cdpClient(wsUrl) {
         if(o.IMM) imm();
         const tr=[], side=s=>fighters.find(f=>f.slotIdx===s);
         for(;;){ const done=__STEP({ n:o.IMM?6:15, FPS:o.FPS, stopAt:o.stopAt, DOMAIN:null }); if(o.IMM) imm();
+          if(done===null){ await new Promise(r=>{ const mc=new MessageChannel(); mc.port1.onmessage=()=>r(); mc.port2.postMessage(0); }); continue; }   // 👥 Team Battle đang nạp ảnh quân mới
           const a=side(0), b=side(1); if(a&&b) tr.push([+__vt.toFixed(2), Math.max(0,Math.round(a.hp)), Math.max(0,Math.round(b.hp))]);
           if(o.dummy && a && a.dead) break;
           if(done || __vt>=o.MAX) break;

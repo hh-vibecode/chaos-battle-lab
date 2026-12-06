@@ -19,7 +19,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const BG_DUCK = new Set(['flyingcat_theme','bc_interstellar','gf_bigshot']), BG_LEVEL = { flyingcat_theme: 0.45, bc_interstellar: 0.6, gf_bigshot: 0.5, gf_boom: 2.0 };   // 🩸 (anh 01/12 tối "nhạc to thế") nhạc BIG SHOT (Giant Friend) nhỏ lại + nhường tiếng tích tụ / nổ · tiếng nổ bom vĩ thú +6 dB (phải là chỗ to nhất)   // 🌌 nhạc màn trắng Bread Cat: vừa phải + tự nhỏ xuống dưới tiếng hút / nổ (anh 18/11)
 for (const kv of (opt('--lvl', '') || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); BG_LEVEL[k] = +v; }   // --lvl key=0.6,key2=0.8: hạ/tăng mức 1 tiếng riêng cho video này (vd 2 meme nhạc đè nhau)
 const FFA = opt('--ffa', null) ? String(opt('--ffa')).split(',') : null;   // 🏆 --ffa k1,k2,k3,k4 = LAST ONE STANDING 4 người · --win <key> = con phải thắng (hoặc any)
-const A = opt('--a', FFA ? FFA[0] : undefined), B = opt('--b', FFA ? FFA[1] : undefined), DUO = !FFA && String(A).includes(','), TA = String(A).split(','), TB = String(B).split(','), DOMAIN = opt('--domain', null) == null ? null : +opt('--domain'),   // 👥 --a k1,k2 --b k3,k4 = trận 2vs2 (dùng chung nhạc ảo / --inject / trộn tiếng chuẩn của 1vs1) · --domain S: Stalin mở domain ở giây S (lấy từ render-duo)
+const TEAM = opt('--team', null) ? String(opt('--team')).split(':').map(t => t.split(',')) : null;   // 👥 --team a1,a2,a3:b1,b2,b3 = TEAM BATTLE 3vs3 (thua thì con kế ra, con thắng giữ máu)
+const A = opt('--a', FFA ? FFA[0] : TEAM ? TEAM[0][0] : undefined), B = opt('--b', FFA ? FFA[1] : TEAM ? TEAM[1][0] : undefined), DUO = !FFA && !TEAM && String(A).includes(','), TA = TEAM ? TEAM[0] : String(A).split(','), TB = TEAM ? TEAM[1] : String(B).split(','), DOMAIN = opt('--domain', null) == null ? null : +opt('--domain'),   // 👥 --a k1,k2 --b k3,k4 = trận 2vs2 (dùng chung nhạc ảo / --inject / trộn tiếng chuẩn của 1vs1) · --domain S: Stalin mở domain ở giây S (lấy từ render-duo)
       FPS = +opt('--fps', 60), OFPS = +opt('--ofps', 60)   /* (anh 04/12) 60 = khớp 60 nhịp game, không bỏ khung */, VW = +opt('--w', 1440), VH = Math.round(VW * 16 / 9);
 const WANT = +opt('--want', 5), MIN = +opt('--min', 0);   // --min: chạy thử ÍT NHẤT bấy nhiêu trận rồi mới chọn   // --win/--close: gom đủ bấy nhiêu trận đúng ý rồi chọn trận sát nhất
 const LEAN = opt('--lean', null) ? String(opt('--lean')).split(',') : null;
@@ -51,7 +52,7 @@ async function openMatch(br, PORT, seed, cw) {
   try { await pg.goto(_url, { timeout: 180000 }); } catch (e) { console.log('⚠️ tải trang chậm, tải lại:', e.message.slice(0, 80)); await pg.goto(_url, { timeout: 180000 }); }
   await pg.waitForFunction(() => !document.getElementById('bootScreen'), null, { timeout: 300000 });
   if (LEAN) await pg.evaluate(() => { window.__leanMiss = new Set(); });
-  await pg.evaluate(core.PAGE_PICK, { A, B, cw, DUO, TA, TB, FFA });   // chọn meme → màn chờ trận (lõi chung)
+  await pg.evaluate(core.PAGE_PICK, { A, B, cw, DUO, TA, TB, FFA, TEAM });   // chọn meme → màn chờ trận (lõi chung)
   if (LEAN) await pg.evaluate(async g => { await Promise.all(g.map(k => ASSETS.loadChar(k))); }, [A, B, 'misc', ...LEAN.filter(x => x !== '1')]);
   await pg.evaluate(async g => { const ks = [...g]; if (g.includes('summonercat') && typeof SMN_POOL !== 'undefined') ks.push(...SMN_POOL); await Promise.all(ks.map(k => ASSETS.loadChar(k).catch(() => {}))); }, [...TA, ...TB].filter(Boolean));   // 📦 (04/12) mở nhóm ảnh của 2 meme + meme Summoner Cat có thể gọi ra — nhóm chưa mở thì ảnh hoãn tải mãi, trận không bắt đầu (treo ở openMatch)
   await pg.waitForTimeout(1500);
@@ -75,7 +76,7 @@ const PAR = Math.max(1, +opt('--par', 1)), HW = args.includes('--hw') && process
 const VENC = HW ? ['-c:v', 'h264_videotoolbox', '-b:v', '25M', '-maxrate', '35M', '-bufsize', '50M', '-allow_sw', '1'] : ['-threads', opt('--thr', '0'), '-c:v', 'libx264', '-preset', PRESET, '-crf', '17'];   // --thr 4: nén ít luồng → nhẹ RAM ~1–2 GB (trận nặng như DEATH PUNCH hay bị ram-guard dừng, 03/12), chất lượng y hệt
 const STEP = core.STEP;   // chạy n khung theo đồng hồ ảo — lõi chung tools/x/match-core.js
 const RESULT = core.RESULT;   // kết quả trận — lõi chung tools/x/match-core.js
-const fmt = r => `${r.win ? (FFA ? r.win : (r.win === 'a' ? A : B)) + ' thắng' : 'hoà/chưa xong'} lúc ${r.t.toFixed(2)}s · ${r.hp.map(h => h[0] + ' ' + h[1] + '/' + h[2]).join(' · ')}${FAR ? ' · nuốt đạn xa ' + (r.far || 0) : ''}${r.dir ? ' · ' + r.dir : ''}${r.dom != null ? ' · domain ' + r.dom.toFixed(2) + 's' : ''}${(DUO || FFA) && r.wk != null ? ' · đội thắng còn ' + Math.round(r.wk * 100) + '% máu' : ''}${DUR ? ' · video ~' + vdur(r).toFixed(1) + 's' : ''}`;
+const fmt = r => `${r.win ? (FFA ? r.win : TEAM ? (r.win === 'a' ? TA : TB).join('+') : (r.win === 'a' ? A : B)) + ' thắng' : 'hoà/chưa xong'} lúc ${r.t.toFixed(2)}s · ${r.hp.map(h => h[0] + ' ' + h[1] + '/' + h[2]).join(' · ')}${FAR ? ' · nuốt đạn xa ' + (r.far || 0) : ''}${r.dir ? ' · ' + r.dir : ''}${r.dom != null ? ' · domain ' + r.dom.toFixed(2) + 's' : ''}${(DUO || FFA) && r.wk != null ? ' · đội thắng còn ' + Math.round(r.wk * 100) + '% máu' : ''}${DUR ? ' · video ~' + vdur(r).toFixed(1) + 's' : ''}`;
 const vdur = r => r.t + DUR_OFF;
 const PDUR = opt('--pdur', null) ? opt('--pdur').split('-').map(Number) : null;   // --pdur 20-25: video trong khoảng chỉ là ưu tiên PHỤ (anh dặn 10/11: thắng là được · trận SÁT trước, độ dài sau) — chỉ để chọn giữa các trận sát ngang nhau (máu còn lệch < 2%)
 const inP = r => !PDUR || (vdur(r) >= PDUR[0] && vdur(r) <= PDUR[1]);
@@ -130,7 +131,8 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(OFPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${VW}:${VH}:flags=lanczos`, ...VENC, '-pix_fmt', 'yuv420p', '-r', String(OFPS), tmpV], { stdio: ['pipe', 'inherit', 'inherit'] });
   let i = 0, hold = 0;
   for (;;) {
-    const fin = await pg.evaluate(STEP, { n: 1, FPS, stopAt: Math.round(TAIL * FPS), DOMAIN }); i++;
+    const fin = await pg.evaluate(STEP, { n: 1, FPS, stopAt: Math.round(TAIL * FPS), DOMAIN }); if (fin === null) { await new Promise(r => setTimeout(r, 15)); continue; }   // 👥 Team Battle đang nạp ảnh quân mới: không chụp
+    i++;
     // 🎞️ game chạy 1 tick/khung (luật game = 60 tick/s) → GIẢ LẬP luôn 60, video xuất OFPS (mặc định 50 — anh chốt 3/11): chỉ chụp khung nào sang ô 1/50s mới (bỏ đều 1/6)
     if (Math.floor(i * OFPS / FPS) > Math.floor((i - 1) * OFPS / FPS)) { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, clip: { ...rc, scale: 1 }, optimizeForSpeed: true });
       if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); }

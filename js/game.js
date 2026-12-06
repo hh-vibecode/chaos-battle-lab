@@ -19140,7 +19140,7 @@ function _camModeSolo(){
   // ⭐ 2vs2 VÀ 3-Way/4-Way (LAST ONE STANDING) NGƯỢC LẠI — user yêu cầu thu về ĐÚNG khung dọc 9:16 y hệt
   //    Solo 1vs1 (bỏ info panel, chỉ còn CTA), nên duoCtx/ffa3Ctx được PHÉP dùng camera dọc này
   //    (xem duoStart()/ffa3Start()/_camPaintWorldUI() cho phần riêng của mỗi chế độ).
-  return !rtBattleCtx && !tbBattleCtx && !fanCtx && !bossCtx;   // 👹 Boss Raid: sàn 16:9, không khung dọc
+  return !rtBattleCtx && !fanCtx && !bossCtx;   // 👹 Boss Raid: sàn 16:9, không khung dọc · 👥 (anh 06/12) Team Battle 3vs3 giờ cũng khung dọc 9:16 như 1vs1 (quay Short)
 }
 // ⭐ Fan Battle (1 đấu 3) dùng CHUNG khung dọc + sàn của 1vs1, chỉ khác là có 4 người trên sàn; 2vs2 cũng vậy
 // (4 người, xem trên) → điều kiện phải nới từ "đúng 2" thành "từ 2 trở lên". Các chế độ đông người khác
@@ -19807,6 +19807,28 @@ function _paintHud(c){
     c.strokeText('⚔', W/2, cy); c.fillStyle='#fff'; c.fillText('⚔', W/2, cy); }
   c.restore();
 }
+// 👥 (anh 06/12) Team Battle 3vs3 khung dọc — tiêu đề kiểu mẫu anh gửi: 2 cột 3 khung tên ĐỀU NHAU (đội 1 bên trái, đội 2 bên phải), "VS" giữa,
+//    chữ pixel Press Start 2P, khung màu theo meme (pha về tông vừa, chữ đen), viền đen + bóng đổ; con đã thua → khung + chữ XÁM.
+function _tbMix(hex,to,k){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(hex.length===4?'#'+[...hex.slice(1)].map(x=>x+x).join(''):hex), B=p(to);
+  return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join(''); }
+function _tbBoxCol(key){ let c=(CHAR_DEFS[key]&&CHAR_DEFS[key].color)||'#9aa0b0'; if(!/^#[0-9a-f]{3,6}$/i.test(c)) c='#9aa0b0';
+  c=_tbMix(c,'#a8acb8',0.3); const L=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).reduce((s,v,i)=>s+v*[0.3,0.59,0.11][i],0)/255;
+  return L<0.5 ? _tbMix(c,'#ffffff',(0.5-L)*1.3) : L>0.85 ? _tbMix(c,'#8a8f9c',0.25) : c; }
+function _tbHeaderPaint(c,maxW){ const R=tbState.rosters, vsW=W*0.13, bw=Math.min(W*0.38,(maxW-vsW)/2), bh=W*0.072, gap=W*0.022, y0=-W*0.30;
+  const names=R.map(t=>t.map(m=>(_nameParts(m.name||'').main||'').toUpperCase()));
+  let fs=Math.round(bh*0.5); for(;fs>6;fs--){ c.font=`bold ${fs}px "Press Start 2P",monospace`; if(names.flat().every(t=>c.measureText(t).width<=bw*0.86)) break; }
+  c.save(); c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round';
+  for(const team of [0,1]) for(let i=0;i<R[team].length;i++){
+    const x=team===0 ? W/2-vsW/2-bw : W/2+vsW/2, y=y0+i*(bh+gap), dead=i<tbState.activeIdx[team], cur=i===tbState.activeIdx[team], sh=bh*0.1;
+    c.fillStyle='#05060a'; c.beginPath(); c.roundRect(x+sh,y+sh,bw,bh,bh*0.14); c.fill();   // bóng đổ
+    c.fillStyle=dead?'#5c606b':_tbBoxCol(R[team][i].charKey); c.beginPath(); c.roundRect(x,y,bw,bh,bh*0.14); c.fill();
+    if(!dead){ c.fillStyle='rgba(255,255,255,0.22)'; c.fillRect(x+bh*0.14,y+bh*0.1,bw-bh*0.28,bh*0.12); }   // vệt sáng trên
+    c.lineWidth=Math.max(2,bh*0.09); c.strokeStyle=cur?'#ffffff':'#05060a'; c.beginPath(); c.roundRect(x,y,bw,bh,bh*0.14); c.stroke();
+    if(cur){ c.lineWidth=Math.max(1,bh*0.05); c.strokeStyle='#05060a'; c.beginPath(); c.roundRect(x-bh*0.07,y-bh*0.07,bw+bh*0.14,bh+bh*0.14,bh*0.2); c.stroke(); }
+    c.font=`bold ${fs}px "Press Start 2P",monospace`; c.fillStyle=dead?'#3a3d45':'#101114'; c.fillText(names[team][i], x+bw/2, y+bh*0.54); }
+  const vy=y0+(bh+gap)+bh/2; let vf=Math.round(bh*0.85); c.font=`bold ${vf}px "Press Start 2P",monospace`;
+  c.lineWidth=Math.max(4,vf*0.32); c.strokeStyle='#05060a'; c.strokeText('VS',W/2,vy+vf*0.06); c.fillStyle='#ffd34d'; c.fillText('VS',W/2,vy+vf*0.06);
+  c.restore(); }
 function _camPaintWorldUI(c, ctaOn){
   // ⭐ Fan Battle: 1 tên ở trên, dấu ⚔, rồi 3 tên xếp dọc phía dưới. 1vs1 vẫn đúng 2 dòng như cũ.
   const _NP=fanCtx?(1+_fanFoeN):ffa3Ctx?4:2;   // 🏆 LAST ONE STANDING: đủ 4 tên cho tiêu đề (đã bỏ HUD)
@@ -19876,6 +19898,8 @@ function _camPaintWorldUI(c, ctaOn){
       c.textAlign='left'; c.strokeText(_mains[b]||'', _cx+_gap/2, cy); c.fillStyle=_teamColor(b); c.fillText(_mains[b]||'', _cx+_gap/2, cy);
       c.textAlign='center'; c.font=`${Math.round(_fsR*1.1)}px serif`; c.strokeText('⚔', _cx, cy); c.fillStyle='#fff'; c.fillText('⚔', _cx, cy); c.textAlign='center'; };
     _row(0,1,-W*0.27); _row(2,3,-W*0.15);
+  } else if(tbBattleCtx && tbState){
+    _tbHeaderPaint(c,_maxW);   // 👥 Team Battle 3vs3: 2 cột khung tên + VS
   } else if(!fanCtx){
     _line(_t1, -W*0.30, _teamColor(0));
     _sub(_p1.title, -W*0.30+_fs*0.80, _teamColor(0));
@@ -20132,6 +20156,8 @@ function _camUpdate(){
   // 😈 Evil Gary đủ 5 cánh sao, cả trận đang đứng hình (quỷ bung cánh): zoom NHẸ vào nó; hết đứng hình thì khung tự trôi về
   if(egAwaken && egAwaken.f && !egAwaken.f.dead && performance.now()-egAwaken.t0<EG_AWAKE_MS){ const f=egAwaken.f;
     _camZ+=(EG_AWAKE_Z-_camZ)*0.08; _camX+=(f.x-_camX)*0.1; _camY+=(f.y-f.size*0.4-_camY)*0.1; return; }
+  if(tbBattleCtx){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H/2-_camY)*0.12; return; }   // 👥 Team Battle 3vs3: máy đứng toàn sân — zoom là cắt mất 2 cột khung tên
+  if(shcArmy){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H/2-_camY)*0.12; return; }   // 🛡️ Shield Army: kéo ra toàn sân cho thấy cả cột 5 Shield Cat ở mép sân (chỉ máy quay, không đổi trận)
   // 😱 Beluga trước Giant Friend: hét → zoom NHẸ · lời cuối → zoom NHANH, sát
   { const _bl=fighters.find(f=>f.type==='beluga' && !f.dead && ((f._blLW && !(f._blLW.bomb && !f._blLW.bomb.paused)) || (!f._blLW && (f._blAhT||0)>0)));   // 💣 nói xong câu cuối → nhả máy quay cho cảnh nổ
     if(_bl){ const _z=_bl._blLW?BL_LW_Z:BL_AHH_Z, _k=_bl._blLW?0.22:0.1; _camZ+=(_z-_camZ)*_k; _camX+=(_bl.x-_camX)*0.16; _camY+=(_bl.y-_bl.size*(_bl._blLW?0.75:0.3)-_camY)*0.16; return; } }   // lời cuối: căn vào MẶT Beluga (bom đang tới ở dưới khung)
@@ -26667,7 +26693,7 @@ class Fighter {
     // (thiếu !duoCtx ở đây từng khiến 2vs2 hễ có 1 người chết là CẢ TRẬN ngừng nhận dame luôn, kể cả đồng đội còn sống)
     // ⭐ Commenter Battle cũng là trận NHIỀU người như 3-Way/2vs2: 1 con ngã không có nghĩa là hết trận,
     //    nên không được khoá dame. Thiếu !fanCtx ở đây làm cả sàn bất tử ngay sau cái chết đầu tiên.
-    if(!ffa3Ctx && !duoCtx && !fanCtx && !bossCtx && fighters.some(f=>f.dead && !f._smnOwner && f._deathTick!==tick)) return;   // 📖 quân triệu hồi của Summoner Cat chết KHÔNG khoá trận
+    if(!ffa3Ctx && !duoCtx && !fanCtx && !bossCtx && !(this._smnOwner && this._smnOwner.dead) && fighters.some(f=>f.dead && !f._smnOwner && f._deathTick!==tick)) return;   // 👥 (06/12) quân Summoner mồ côi vẫn phải vỡ được (Team Battle kẹt: chủ chết, quân đứng mãi)   // 📖 quân triệu hồi của Summoner Cat chết KHÔNG khoá trận
     // 🥊 hộp trợ giúp +30% dame (Rick Roll dùng chung, mọi mode) — khuếch đại NGAY TẠI ĐÂY vì mọi đòn dame trong game
     // (mọi nhân vật) đều đi qua đúng 1 hàm này. ⚠️ hầu hết đạn bay (projectile) không truyền thẳng Fighter thật làm
     // attacker mà truyền tạm 1 object rỗng {team,x,y}, nên phải dùng _duoResolveAttacker() (Fighter thật thì trả thẳng,

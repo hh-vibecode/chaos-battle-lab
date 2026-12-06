@@ -24,7 +24,7 @@ const mcSaid = () => fs.existsSync(MC_SAID_F) ? fs.readFileSync(MC_SAID_F, 'utf8
 const VIEW = cw => ({ width: 1920, height: 1080, deviceScaleFactor: cw / 559 });
 
 // chọn 2 meme (hoặc 2vs2 / Last One Standing) → màn chờ trận
-const PAGE_PICK = ({ A, B, cw, DUO, TA, TB, FFA }) => { const n = k => roster.findIndex(c => c.charKey === k);
+const PAGE_PICK = ({ A, B, cw, DUO, TA, TB, FFA, TEAM }) => { const n = k => roster.findIndex(c => c.charKey === k);
     ARENA_NORMAL.ss = (cw + 0.4) / (ARENA_NORMAL.w * (1 + 30 / 480));   // canvas cam-mode Solo rộng đúng cw pixel
     if (FFA) { const idx = FFA.map(n); if (idx.some(i => i < 0)) throw new Error('không thấy nhân vật: ' + FFA.join(','));
       window.__ffaIdx = idx; _ffa3PickedIdxs = idx.slice(); ffa3Start(); return; }   // 🏆 LAST ONE STANDING: màn PRESS TO START
@@ -33,7 +33,10 @@ const PAGE_PICK = ({ A, B, cw, DUO, TA, TB, FFA }) => { const n = k => roster.fi
     if (n(A) < 0 || n(B) < 0) throw new Error('không thấy nhân vật ' + A + ' / ' + B);
     picks = [n(A), n(B)];
     document.querySelectorAll('.screen').forEach(el => el.classList.remove('active')); document.getElementById('selectScreen').classList.add('active');
-    goToBattle(); };
+    goToBattle();
+    if (TEAM) { const idx = TEAM.map(t => t.map(n)); if (idx.flat().some(i => i < 0)) throw new Error('không thấy nhân vật: ' + TEAM.flat().join(','));   // 👥 TEAM BATTLE 3vs3 (anh 06/12): thua thì con kế ra, con thắng giữ máu
+      tbState = { names: ['Team 1', 'Team 2'], rosters: idx.map(t => t.map(i => ({ rosterIdx: i, name: roster[i].name, avatarUrl: roster[i].avatarUrl, charKey: roster[i].charKey }))), activeIdx: [0, 0] };
+      tbBattleCtx = {}; window.__team = true; picks = [idx[0][0], idx[1][0]]; } };
 
 // 🎼 giải mã sẵn nhạc của 4 con nhạc (Mosquito/Piano/Guitar/Bongo) để máy dò nhịp đọc được phổ theo đồng hồ ảo
 const PAGE_MUSIC = async ({ DURS }) => {
@@ -83,7 +86,9 @@ const PAGE_START = seed => {
       for (let i = 0; i < N; i++) { const k = end - N + i, w = 0.42 - 0.5 * Math.cos(2 * Math.PI * i / N) + 0.08 * Math.cos(4 * Math.PI * i / N); re[i] = (k >= 0 && k < pcm.d.length ? pcm.d[k] * g : 0) * w; im[i] = 0; }
       fft(re, im); const tau = this.smoothingTimeConstant, mn = this.minDecibels, mx = this.maxDecibels;
       for (let i = 0; i < arr.length && i < N / 2; i++) { const mag = Math.hypot(re[i], im[i]) / N; sm[i] = tau * sm[i] + (1 - tau) * mag; const db = 20 * Math.log10(sm[i] || 1e-12); arr[i] = Math.max(0, Math.min(255, Math.round(255 * (db - mn) / (mx - mn)))); } };
+    if (window.__team) { const _la = loadAvatars; window.__loading = 0; loadAvatars = cb => { __loading++; _la(() => { __loading--; cb(); }); }; }   // 👥 thay quân: nạp ảnh xong mới chạy tiếp đồng hồ ảo (STEP chờ) → cùng seed ra cùng trận
     if (window.__ffaIdx) ffa3ActuallyStart(); else if (window.__duoIdx) duoActuallyStart(); else startGame('instant');   // = bấm ▶ START
+    if (window.__team) tbWatchForMatchEnd();
   };
 
 // chạy n khung (60 tick/s); true = trận đã xong (koTimer tới stopAt) hoặc vòng lặp game dừng
@@ -95,17 +100,20 @@ const STEP = ({ n, FPS, stopAt, DOMAIN }) => {
           const sp = Math.hypot(ap.vx, ap.vy) || 4, left = Math.max(0.08, DOMAIN - __vt) * 60 * GAME_SPEED * TIME_SCALE;
           const v = Math.min(9, Math.max(sp, d / left)), turn = __vt >= DOMAIN - 0.35 ? 1 : 0.18; ap.vx += (dx / d * v - ap.vx) * turn; ap.vy += (dy / d * v - ap.vy) * turn; } }
       if (st && st._slDomainUsed && window.__dom == null) window.__dom = __vt; }
+    if (window.__loading) return null;   // 👥 Team Battle đang nạp ảnh quân mới → chờ (null = chưa chạy khung nào, gọi lại sau)
     __vEnded();
     __tm.sort((a, b) => a.at - b.at || a.id - b.id);
     while (__tm.length && __tm[0].at <= __vt) { const t = __tm.shift(); if (t.rep) __tm.push({ ...t, at: t.at + t.rep }); try { t.fn(...t.a); } catch (e) {} }
     const q = [...__raf.values()]; __raf.clear(); for (const cb of q) cb(performance.now());
     __vt += 1 / FPS;
-    if (!__raf.size || (loop._koTimer || 0) >= stopAt) return true;
+    if (window.__loading) return null;   // 👥 vừa bắt đầu nạp quân mới trong khung này → chưa xét hết trận
+    const tbMid = window.__team && tbState && (() => { const d0 = fighters.filter(f => f.team === 0).every(f => f.dead), lt = d0 ? 0 : 1; return tbState.activeIdx[lt] + 1 < tbState.rosters[lt].length; })();   // 👥 quân giữa chừng ngã: chưa hết trận
+    if (!__raf.size || (!tbMid && (loop._koTimer || 0) >= stopAt)) return true;
   }
   return false;
 };
 
-const RESULT = () => ({ t: __vt, win: koWinner ? (window.__ffaIdx ? koWinner.type : window.__duoIdx ? (koWinner.team === 0 ? 'a' : 'b') : (koWinner.slotIdx === 0 ? 'a' : 'b')) : null, over: !!loop._koTimer, dom: window.__dom == null ? null : window.__dom,
+const RESULT = () => ({ t: __vt, tb: window.__team ? tbState.activeIdx.slice() : undefined, win: window.__team ? (() => { const a = fighters.some(f => f.team === 0 && !f.dead), b = fighters.some(f => f.team === 1 && !f.dead); return a && !b ? 'a' : b && !a ? 'b' : null; })() : koWinner ? (window.__ffaIdx ? koWinner.type : window.__duoIdx ? (koWinner.team === 0 ? 'a' : 'b') : (koWinner.slotIdx === 0 ? 'a' : 'b')) : null, over: !!loop._koTimer, dom: window.__dom == null ? null : window.__dom,
   wk: koWinner ? (() => { const T = window.__ffaIdx ? [koWinner] : fighters.filter(f => f.team === koWinner.team); return T.reduce((s, f) => s + Math.max(0, f.dead ? 0 : f.hp), 0) / T.reduce((s, f) => s + f.maxHp, 0); })() : null,
   hp: fighters.map(f => [f.type, Math.max(0, Math.round(f.hp)), f.maxHp]), far: typeof bhFarEat !== 'undefined' ? bhFarEat : 0, dir: typeof __director === 'function' ? __director() : '' });
 
