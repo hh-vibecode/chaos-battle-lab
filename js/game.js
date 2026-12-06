@@ -14524,7 +14524,7 @@ const SHC_TAKES=[{k:'shc_scream_long',d:2.09,w:0.3,dm:100,ev:3,sz:1.0},{k:'shc_s
 const SHC_POKE_CD=_shcT(0.55), SHC_POKE_HIT=_shcT(0.12), SHC_POKE_BACK=_shcT(0.12), SHC_POKE_DMG=40, SHC_POKE_KB=2.5,
       SHC_SCR_FIRST=_shcT(1.6), SHC_SCR_CD=_shcT(2.5), SHC_BLK_DMG=30, SHC_BLK_MAX=10,
       SHC_BASH_T=_shcT(0.45), SHC_BASH_SPD=15, SHC_BASH_DIST=90, SHC_BASH_KB=16, SHC_BASH_STUN=_shcT(0.3), SHC_BASH_REC=_shcT(0.15),
-      SHC_ARMY_HP=0.3, SHC_ARMY_N=5, SHC_ARMY_IN=_shcT(0.25), SHC_ARMY_SCR=_shcT(1.11), SHC_ARMY_RUN=_shcT(0.8), SHC_ARMY_DMG=150, SHC_ARMY_KB=14, SHC_ARMY_STUN=_shcT(0.6);
+      SHC_ARMY_HP=0.3, SHC_ARMY_N=10, SHC_ARMY_IN=_shcT(0.25), SHC_ARMY_SCR=_shcT(1.11), SHC_ARMY_RUN=_shcT(0.8), SHC_ARMY_DMG=150, SHC_ARMY_KB=14, SHC_ARMY_STUN=_shcT(0.6);
 // (anh 06/12 tối) HÉT = KÉO địch về dần (SHC_PULL/tick, mạnh dần) + 10 dame/s (SHC_SCR_DPS) · kéo vào tầm (SHC_SLAM_R) → đập khiên NGAY, văng mạnh; văng trúng tường ăn thêm SHC_WALL_DMG
 //   hét xong mà địch còn xa → lao 1 lần NGẮN (tối đa SHC_BASH_DIST) · đánh thường chỉ chạm cận chiến, KHÔNG lướt
 const SHC_PULL=1.5, SHC_SCR_DPS=10, SHC_SLAM_R=14, SHC_WALL_DMG=60, SHC_FLY_T=_shcT(0.7);
@@ -14566,11 +14566,11 @@ function _shcPick(){ const r=Math.random(); let acc=0; for(const T of SHC_TAKES)
 function _shcScream(f,P){ const T=_shcPick(); P.ph='scr'; P.t=0; P.take=T; P.T=_shcT(T.d); f.vx=0; f.vy=0;
   const [o]=_shcNearest(f); if(o) P.dir=Math.sign(o.x-f.x)||P.dir; playSample(T.k,1.0,T.d+0.05); addShake(2,4); }
 // 🧲 tiếng hét kéo địch lại gần dần + 10 dame/s
-function _shcPull(f,P){ const u=W/480, k=Math.min(1,P.t/_shcT(0.35)), dot=P.t%_shcT(0.5)===0;
+function _shcPull(f,P){ const u=W/480, k=Math.min(1,P.t/_shcT(0.35)), dot=P.t%_shcT(0.5)===0; P.pl=[];
   for(const o of _mwlFoes(f.team)){
     if(dot){ if(fighters.includes(o)) o.takeDamage(SHC_SCR_DPS/2,f,false,true,'😱'); else _summonTakeDamage(o,SHC_SCR_DPS/2,f,false,true,'😱'); if(o.dead || o.hp<=0) continue; }
     if(o._gkHeld || o._gkStuck) continue; const dx=f.x-o.x, dy=f.y-o.y, d=Math.hypot(dx,dy)||1, stop=f.size+(o.size||20)+4; if(d<=stop) continue;
-    const sp=Math.min(d-stop,SHC_PULL*u*k); o.x+=dx/d*sp; o.y+=dy/d*sp; } }
+    const sp=Math.min(d-stop,SHC_PULL*u*k); o.x+=dx/d*sp; o.y+=dy/d*sp; P.pl.push({o,ux:dx/d,uy:dy/d,k}); } }   // P.pl: ai đang bị lôi (vẽ vệt kéo)
 // chữ "A" bay ra từ miệng (vị trí miệng đọc lúc vẽ → không đụng logic)
 function _shcLetter(f,sz,ox,oy,dir){ const P=f&&f._shc, n=(P?P.n++:0)*1.37+tick*0.37+(ox||0)*0.013+(oy||0)*0.007;
   shcFx.push({k:'A',f:ox==null?f:null,ox,oy,dir:dir||(P?P.dir:1),a:(_shcH(n)-0.6)*1.5,v:(2.2+1.6*_shcH(n+3.3))*sz,sz,ph:_shcH(n+7.1)*6.28,t:0,T:_shcT(0.55)}); }
@@ -14602,8 +14602,11 @@ function _shcBash(f,P){ P.t++; const o=P.tgt, ok=o && !o.dead && o.hp>0, u=W/480
 // 🛡️🛡️🛡️ SHIELD ARMY
 function _shcArmyStart(f,P){ P.army=true; P.ph='army'; P.t=0; f.vx=0; f.vy=0;
   const [o]=_shcNearest(f); const dir=o ? (Math.sign(o.x-f.x)||1) : (f.x<W/2?1:-1); P.dir=dir;
-  const s=f.size, x0=dir>0 ? s*1.3 : W-s*1.3, list=[];
-  for(let i=0;i<SHC_ARMY_N;i++) list.push({y:H*(0.16+0.68*i/(SHC_ARMY_N-1)), d:i*2});
+  // (anh 06/12) 2 HÀNG xếp khít, KHÔNG đè nhau: hàng trước n con dàn đều (cách nhau ≥ 1 thân), hàng sau n-1 con so le vào khe, lùi đủ 1 bề ngang thân
+  const s=f.size, hc=0.85*(f._shcXf?f._shcXf.h:s*2*SHC_VIS_MUL), gx=hc*0.95, x0=dir>0 ? s*1.3+gx : W-s*1.3-gx, list=[];
+  const top=H*0.04+hc*0.5, bot=H*0.96-hc*0.5, n=Math.max(2,Math.min(Math.ceil(SHC_ARMY_N/2),Math.floor((bot-top)/(hc*1.02))+1)), sp=(bot-top)/(n-1);
+  for(let i=0;i<n-1;i++) list.push({y:top+sp*(i+0.5), ox:-dir*gx, d:i*2+3});   // hàng sau (vẽ trước)
+  for(let i=0;i<n;i++) list.push({y:top+sp*i, ox:0, d:i*2});
   shcArmy={f,team:f.team,dir,x0,x:x0,s,list,t:0,hit:new Set()};
   for(let i=0;i<3;i++) playSample('shc_scream_med',0.75,1.15); addShake(4,10); }
 function _shcArmyTick(f,P,cc){ P.t++;
@@ -14611,7 +14614,7 @@ function _shcArmyTick(f,P,cc){ P.t++;
   if(P.t>=SHC_ARMY_IN+SHC_ARMY_SCR){ P.take=SHC_TAKES[1]; _shcBashStart(f,P); } }
 function _shcArmyWorld(){ const A=shcArmy; if(!A) return; A.t++;
   const tr=A.t-SHC_ARMY_IN-SHC_ARMY_SCR; if(tr<0 && A.f.dead){ shcArmy=null; return; }
-  if(tr<0){ if(A.t>SHC_ARMY_IN && A.t%6===0) for(const c of A.list) _shcLetter(null,0.75,A.x+A.dir*A.s*0.12,c.y-A.s*0.1,A.dir); return; }
+  if(tr<0){ if(A.t>SHC_ARMY_IN && A.t%6===0) for(const c of A.list) if(!c.ox) _shcLetter(null,0.75,A.x+A.dir*A.s*0.12,c.y-A.s*0.1,A.dir); return; }   // chỉ hàng trước phát chữ A (đỡ rối)
   const k=Math.min(1,tr/SHC_ARMY_RUN), e=k*k, x1=A.dir>0 ? W+A.s*2 : -A.s*2; A.x=A.x0+(x1-A.x0)*e;
   if(tr===0){ playSample('se_whoosh_fast',0.7,0.3); addShake(6,12); }
   for(const o of _mwlFoes(A.team)){ if(A.hit.has(o)) continue; const front=A.x+A.dir*A.s*0.6;
@@ -14650,12 +14653,18 @@ function _shcLetterDraw(q,u){ let x0,y0; if(q.f){ if(q.f.dead) return; [x0,y0]=_
   const x=x0+Math.cos(base)*L+Math.sin(q.t*1.9+q.ph)*2*u, y=y0+Math.sin(base)*L-12*u*e+Math.cos(q.t*2.3+q.ph)*1.5*u, s=(20+16*e)*u*q.sz;
   ctx.globalAlpha=k<0.6?1:1-(k-0.6)/0.4; ctx.font=`900 ${s.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth=s*0.2; ctx.strokeText('A',x,y); ctx.fillText('A',x,y); }
 function _shcDrawOver(){ const u=W/480;
+  for(const f of fighters){ const P=f._shc; if(f.dead || !P || P.ph!=='scr' || !P.pl) continue;   // 💢 (anh 06/12) KHIÊU KHÍCH: dấu gân tức đỏ nhịp đập trên đầu địch đang bị lôi về phía Shield Cat
+    for(const q of P.pl){ const o=q.o, sz=o.size||20; if(o.dead) continue; const r=sz*0.36*(1+0.18*Math.abs(Math.sin(tick*0.32)))*Math.min(1,q.k*2), cx=o.x+(q.ux<0?1:-1)*sz*0.62, cy=o.y-sz*0.5;   // góc đầu (không đụng thanh máu)
+      ctx.save(); ctx.translate(cx,cy); ctx.lineCap='round'; ctx.lineJoin='round';
+      for(const [lw,c] of [[r*0.42,'#2a0a0a'],[r*0.26,'#ff3030']]){ ctx.lineWidth=lw; ctx.strokeStyle=c;
+        for(let k=0;k<4;k++){ ctx.save(); ctx.rotate(k*Math.PI/2+0.2); ctx.beginPath(); ctx.moveTo(r*0.2,r*0.95); ctx.quadraticCurveTo(r*0.2,r*0.2,r*0.95,r*0.2); ctx.stroke(); ctx.restore(); } }
+      ctx.restore(); } }
   const A=shcArmy; if(A){ const fl=A.dir<0, h=0.85*(A.f._shcXf?A.f._shcXf.h:A.s*2*SHC_VIS_MUL);
     const tr=A.t-SHC_ARMY_IN-SHC_ARMY_SCR, fi=tr>=0 ? 12 : (A.t<SHC_ARMY_IN ? 0 : _shcScrFrame(A.t-SHC_ARMY_IN,SHC_ARMY_SCR));
     for(const c of A.list){ const kin=Math.min(1,Math.max(0,(A.t-c.d)/SHC_ARMY_IN)), al=kin*(tr>=0 ? Math.max(0,Math.min(1,(1-Math.min(1,tr/SHC_ARMY_RUN))/0.3)) : 1);
       if(al<=0) continue; const yy=c.y-(1-kin)*A.s*0.8;
-      if(tr>=0) for(let j=1;j<=3;j++){ ctx.save(); ctx.globalAlpha=0.5*al/j; ctx.strokeStyle='#ffffff'; ctx.lineWidth=Math.max(1,2*u); ctx.lineCap='round'; ctx.beginPath(); const sx=A.x-A.dir*A.s*(0.5+j*0.35); ctx.moveTo(sx,yy-A.s*0.3+j*A.s*0.18); ctx.lineTo(sx-A.dir*A.s*0.9,yy-A.s*0.3+j*A.s*0.18); ctx.stroke(); ctx.restore(); }
-      _shcCell(fi,A.x,yy-h*0.08,h,fl,al); } }
+      if(tr>=0) for(let j=1;j<=3;j++){ ctx.save(); ctx.globalAlpha=0.5*al/j; ctx.strokeStyle='#ffffff'; ctx.lineWidth=Math.max(1,2*u); ctx.lineCap='round'; ctx.beginPath(); const sx=A.x+c.ox-A.dir*A.s*(0.5+j*0.35); ctx.moveTo(sx,yy-A.s*0.3+j*A.s*0.18); ctx.lineTo(sx-A.dir*A.s*0.9,yy-A.s*0.3+j*A.s*0.18); ctx.stroke(); ctx.restore(); }
+      _shcCell(fi,A.x+c.ox,yy-h*0.08,h,fl,al); } }
   ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.fillStyle='#ffffff'; ctx.strokeStyle='#2a1a10';
   for(const q of shcFx) if(q.k==='A') _shcLetterDraw(q,u);
   ctx.restore();
@@ -20210,7 +20219,7 @@ function _camUpdate(){
   if(egAwaken && egAwaken.f && !egAwaken.f.dead && performance.now()-egAwaken.t0<EG_AWAKE_MS){ const f=egAwaken.f;
     _camZ+=(EG_AWAKE_Z-_camZ)*0.08; _camX+=(f.x-_camX)*0.1; _camY+=(f.y-f.size*0.4-_camY)*0.1; return; }
   if(tbBattleCtx){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H/2-_camY)*0.12; return; }   // 👥 Team Battle 3vs3: máy đứng toàn sân — zoom là cắt mất 2 cột khung tên
-  if(shcArmy){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H/2-_camY)*0.12; return; }   // 🛡️ Shield Army: kéo ra toàn sân cho thấy cả cột 5 Shield Cat ở mép sân (chỉ máy quay, không đổi trận)
+  if(shcArmy){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H/2-_camY)*0.12; return; }   // 🛡️ Shield Army: kéo ra toàn sân cho thấy cả 2 hàng 10 Shield Cat ở mép sân (chỉ máy quay, không đổi trận)
   // 😱 Beluga trước Giant Friend: hét → zoom NHẸ · lời cuối → zoom NHANH, sát
   { const _bl=fighters.find(f=>f.type==='beluga' && !f.dead && ((f._blLW && !(f._blLW.bomb && !f._blLW.bomb.paused)) || (!f._blLW && (f._blAhT||0)>0)));   // 💣 nói xong câu cuối → nhả máy quay cho cảnh nổ
     if(_bl){ const _z=_bl._blLW?BL_LW_Z:BL_AHH_Z, _k=_bl._blLW?0.22:0.1; _camZ+=(_z-_camZ)*_k; _camX+=(_bl.x-_camX)*0.16; _camY+=(_bl.y-_bl.size*(_bl._blLW?0.75:0.3)-_camY)*0.16; return; } }   // lời cuối: căn vào MẶT Beluga (bom đang tới ở dưới khung)
