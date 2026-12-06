@@ -13562,8 +13562,8 @@ const BTC_UP={
   leg:[{name:'MACHO LEG CAT', img:_btcImg('BTC_LEG_2'), h:6.559, ft:1.97, an:{cols:8,rows:2,n:16,hb:0.61,bb:[0.36,0.395,0.282,0.594],ws:1,hit:6,walk:[0,0,0,0,0,1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5,5,5],atk:[6,6,7,8,9,10,11,12,13,14,15]}}],
   macho:[{name:'MANIC MOHAWK CAT', img:_btcImg('BTC_MACHO_2'), h:2.963, ft:1.08, an:{cols:8,rows:5,n:33,hb:0.867,bb:[0.165,0.133,0.722,0.834],ws:1,hit:6,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],atk:[16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]}}],
   titan:[{name:'MYTHICAL TITAN CAT', img:_btcImg('BTC_TITAN_2'), h:2.431, ft:1.288, an:{cols:8,rows:3,n:19,hb:0.774,bb:[0.307,0.233,0.384,0.751],ws:1,hit:16,walk:[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5],atk:[6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18,18,18,18,18]}}],
-  bahamut:[{name:'AWAKENED BAHAMUT CAT', img:_btcImg('BTC_BAHAMUT_3'), h:1.992, ft:0.732, an:{cols:8,rows:4,n:31,hb:0.988,bb:[0.048,0.037,0.938,0.951],ws:3,hit:0,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],atk:[]}}] };
-for(const D of BTC_TIERS) if(BTC_UP[D.k]){ D.up=BTC_UP[D.k]; for(const U of D.up) U.img._frames=U.an.n; }
+  bahamut:[{name:'AWAKENED BAHAMUT CAT', img:_btcImg('BTC_BAHAMUT_3'), h:1.992, ft:0.732, ak:{img:_btcImg('BTC_BAHAMUT_3A'), h:4.656, ft:1.798, an:{cols:8,rows:6,n:46}}, an:{cols:8,rows:4,n:31,hb:0.988,bb:[0.048,0.037,0.938,0.951],ws:3,hit:0,walk:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],atk:[]}}] };
+for(const D of BTC_TIERS) if(BTC_UP[D.k]){ D.up=BTC_UP[D.k]; for(const U of D.up){ U.img._frames=U.an.n; if(U.ak) U.ak.img._frames=U.ak.an.n; } }
 const BTC_AW_T=Math.round(5*BTC_TPS), BTC_AW_HP=200, BTC_UP_DM=0.3;
 const _btcForm=c=>{ const D=BTC_T[c.kind]; return (c.lv && D.up) ? D.up[c.lv-1] : D; };
 const _btcDm=c=>1+BTC_UP_DM*(c.lv||0);
@@ -13682,6 +13682,20 @@ function _btcTitanTick(c){ const S=c.st; S.t++; c.vx*=0.6; c.vy*=0.6;
       if(fighters.includes(o)) _btcPush(o,Math.atan2(dy,dx),BTC_TITAN_KB); }
     btcFx.push({k:'stomp',x:c.x,y:c.y+c.size*0.95,s:c.size,t:0,T:Math.round(0.6*BTC_TPS),seed:tick%97}); playSample('hit_heavy',hit?0.75:0.5,0.4); addShake(hit?11:6,hit?15:9); c.sq=12; }
   if(S.t>=BTC_TITAN_WIND+Math.round(0.2*BTC_TPS)){ c.st=null; c._atkCD=BTC_TITAN_CD; } }
+// 🐉💜 (anh 06/12 "combo bahamut trong game khác: đấm xong nổ tím xong gồng") AWAKENED BAHAMUT = đúng hoạt cảnh đánh của game (BTC_BAHAMUT_3A, 46 khung ×2 nhịp, phát nhanh ×1.25):
+//   khung đấm tay tím #1 + #2 → rung người gồng lấy đà → NỔ TÍM quanh người (dame vùng + hất văng) → đứng gồng. Hiệu ứng tím là của chính hoạt cảnh, code không vẽ thêm.
+const BTC_BA_SPD=1.25, _baT=f=>Math.round(f/30/BTC_BA_SPD*BTC_TPS);
+const BTC_BA_P=[_baT(7),_baT(21)], BTC_BA_X=_baT(77), BTC_BA_END=_baT(91), BTC_BA_PUNCH=80, BTC_BA_BOOM=200, BTC_BA_KB=14;
+function _btcBahaATick(c){ const B=c.ba, o=B.o; B.t++; c.vx*=0.5; c.vy*=0.5;
+  if(B.t===BTC_BA_P[0] || B.t===BTC_BA_P[1]){
+    if(o && !o.dead && o.hp>0 && Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.6){ const a=Math.atan2(o.y-c.y,o.x-c.x); _btcHit(o,Math.round(BTC_BA_PUNCH*_btcDm(c)),{team:c.team,x:c.x,y:c.y});
+      if(fighters.includes(o)) _btcPush(o,a,3); btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5,y:o.y-Math.sin(a)*(o.size||20)*0.4,a,big:true,t:0,T:14,s:c.size}); playSample('se_punch_heavy',0.7,0.25); addShake(5,7); }
+    else playSample('se_whoosh_fast',0.3,0.2); }
+  if(B.t===BTC_BA_X){ const R=c.size*2.4; let hit=false;   // 💥 nổ tím
+    for(const u of _btcFoes(c.team)){ const dx=u.x-c.x, dy=u.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(u.size||20)) continue; hit=true; _btcHit(u,Math.round(BTC_BA_BOOM*_btcDm(c)),{team:c.team,x:c.x,y:c.y});
+      if(fighters.includes(u)) _btcPush(u,Math.atan2(dy,dx),BTC_BA_KB); }
+    playSample('btc_crit',hit?0.9:0.6,0.6); playSample('hit_heavy',0.6,0.35); addShake(hit?14:8,hit?18:10); c.sq=10; }
+  if(B.t>=BTC_BA_END){ c.ba=null; c._atkCD=Math.round(0.5*BTC_TPS); } }
 // 🐉 Bahamut dồn 6 cú
 function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
   if(!o || o.dead || o.hp<=0){ c.fl=null; c._atkCD=Math.round(0.4*BTC_TPS); return; }
@@ -13709,7 +13723,7 @@ function _btcWorldTick(){
     for(const _t of ['_slowTimer','_iceSlowTimer','_maxwellSlowTimer','_droolSlowTimer','_cvSlowTimer','_pakistanSlowTimer','_sgSlowTimer','_depressDebuffTimer','_ldSawSlowT']) c[_t]=Math.max(0,(c[_t]||0)-1);
     const slow=((c._slowTimer>0)?0.75:1)*((c._depressDebuffTimer>0)?0.8:1)*((c._iceSlowTimer>0)?0.75:1)*((c._maxwellSlowTimer>0)?0.75:1)*((c._droolSlowTimer>0)?0.75:1)
       *((c._cvSlowTimer>0)?0.75:1)*((c._ldSawSlowT>0)?LD_SLOW:1)*((c._pakistanSlowTimer>0)?0.75:1)*((c._sgSlowTimer>0)?0.75:1)*_soulSlowMul(c)*_saSlowMul(c);
-    const top=5*MOVE_MULT*(c.kind==='bahamut'&&c.fl?0.2:D.top)*slow;
+    const top=5*MOVE_MULT*(c.kind==='bahamut'&&(c.fl||c.ba)?0.2:D.top)*slow;
     if((c._vertBounceCount||0)>2){ const k=(Math.random()<0.5?1:-1)*(Math.PI/9+Math.random()*Math.PI/9), sp=Math.hypot(c.vx,c.vy)||top*0.5; c.vx=Math.cos(c._lastAngle+k)*sp; c.vy=Math.sin(c._lastAngle+k)*sp; c._vertBounceCount=0; }
     c.vx*=0.992; c.vy*=0.992; const v=Math.hypot(c.vx,c.vy); if(v>0.05) c._lastAngle=Math.atan2(c.vy,c.vx);
     c._atkCD=Math.max(0,c._atkCD-1);
@@ -13719,14 +13733,14 @@ function _btcWorldTick(){
       if(v>top){ c.vx=c.vx/v*top; c.vy=c.vy/v*top; }
       const en=_findClosestEnemy(c.team,c.x,c.y); if(en && !c.kick) c._facingRight=en.x>c.x;
       // (anh 06/12) BỎ bám đuổi địch: chỉ lúc ra sân phóng về phía địch (_btcSpawn), còn lại chạy thẳng + nảy tường như meme thường; đánh xong thì NẢY NGƯỢC ra
-      if(c.kind==='bahamut' && !c.fl && Math.hypot(c.vx,c.vy)>top*0.6 && c.born%3===0) btcFx.push({k:'ghost',x:c.x,y:c.y,fr:!!c._facingRight,s:c.size,fi:c.af||0,lv:c.lv||0,t:0,T:10});   // 🐉 bóng mờ khi lao
-      const reach=c.size+MELEE_REACH, busy=!!(c.st||c.fl||c.kick||c.pn);
-      if(c.st) _btcTitanTick(c); else if(c.fl) _btcBahaTick(c); else if(c.kick) _btcLegTick(c); else if(c.pn) _btcPunchTick(c);
-      if(busy){ if(!(c.st||c.fl||c.kick||c.pn)) _btcBounce(c,top); }   // ra đòn xong → nảy ra
+      if(c.kind==='bahamut' && !c.fl && !c.ba && Math.hypot(c.vx,c.vy)>top*0.6 && c.born%3===0) btcFx.push({k:'ghost',x:c.x,y:c.y,fr:!!c._facingRight,s:c.size,fi:c.af||0,lv:c.lv||0,t:0,T:10});   // 🐉 bóng mờ khi lao
+      const reach=c.size+MELEE_REACH, busy=!!(c.st||c.fl||c.ba||c.kick||c.pn);
+      if(c.st) _btcTitanTick(c); else if(c.ba) _btcBahaATick(c); else if(c.fl) _btcBahaTick(c); else if(c.kick) _btcLegTick(c); else if(c.pn) _btcPunchTick(c);
+      if(busy){ if(!(c.st||c.fl||c.ba||c.kick||c.pn)) _btcBounce(c,top); }   // ra đòn xong → nảy ra
       else if(c._atkCD<=0){ const o=_btcNear(c,c.kind==='leg'?c.size*BTC_LEG_R*0.92:c.kind==='titan'?c.size+MELEE_REACH*1.6:reach);
         if(o){ const a=Math.atan2(o.y-c.y,o.x-c.x); c._tgt=o; if(c.kind==='cancan' || c.kind==='wall') c._bnc=true;
           if(c.kind==='titan'){ c.st={t:0}; c.vx*=0.2; c.vy*=0.2; }
-          else if(c.kind==='bahamut'){ c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; }
+          else if(c.kind==='bahamut'){ if(_btcForm(c).ak) c.ba={t:0,o}; else c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; }   // thức tỉnh: đòn THẬT của game (đấm → nổ tím → gồng)
           else if(c.kind==='leg') c.kick={t:0,a,x:o.x,y:o.y};
           else if(c.kind==='macho'){ c.pn={t:0,o}; c._atkCD=BTC_MACHO_CD; _btcPunchTick(c); }
           else if(c.kind==='cancan'){ c._atkCD=BTC_CAN_CD; c.ck=BTC_CAN_T; c.kn=(c.kn||0)+1; _btcHit(o,Math.round(BTC_CAN_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y}); _btcPush(o,a,c.kn%4?BTC_CAN_KB:BTC_CAN_KB*3);   // 💃 cú thứ 4 đá văng
@@ -13927,6 +13941,12 @@ function _btcDrawCats(){
     if(c.kick && !D.an){ const u=c.kick.t/BTC_LEG_T, k=u<0.45?Math.pow(u/0.45,2):1-Math.pow((u-0.45)/0.55,2); const py=foot-h*0.86; let r=Math.atan2(c.kick.y-(c.y+py),c.kick.x-c.x)-Math.PI/2; r=Math.atan2(Math.sin(r),Math.cos(r));   // 🦵 xoay quanh ĐẦU cho 2 chân vung tới đúng hướng địch, duỗi dài ra lúc trúng
       ctx.translate(c.x,c.y+py); ctx.rotate(r*k); ctx.scale(1,1+0.15*k); ctx.translate(0,-py+foot); }
     else { ctx.translate(c.x+lx,c.y+ly+foot); ctx.rotate(lr); }
+    const AK=c.ba&&D.ak&&D.ak.img._crop?D.ak:null;   // 🐉💜 đang ra đòn thức tỉnh → lưới khung đánh riêng (khung to hơn vì có vụ nổ), canh đúng chân + trục với khung bay
+    if(AK){ const h2=c.size*AK.h, f2=c.size*AK.ft; ctx.translate(0,f2-foot); ctx.scale((c._facingRight?-1:1)*pop,pop); ctx.translate(0,-h2/2);
+      const fi=Math.min(AK.an.n-1,Math.floor(c.ba.t*30*BTC_BA_SPD/BTC_TPS/2)), cl=_btcCell(AK,fi), w=h2*cl[2]/cl[3];
+      if(fi<38 || fi>43) _drawStickerOutline(AK.img,cl[0],cl[1],cl[2],cl[3],w,h2,Math.max(1.2,c.size*0.036)*((duoCtx||ffa3Ctx)?2.4:1),_teamColor(c.team));
+      ctx.drawImage(AK.img,cl[0],cl[1],cl[2],cl[3],-w/2,-h2/2,w,h2); ctx.restore(); ctx.restore();
+      if(hard && debuffVfxImgs.stun) _drawDebuffFX(debuffVfxImgs.stun, c.x, c.y-c.size*0.8, c.size*1.8); continue; }
     ctx.scale((c._facingRight?-1:1)*pop*(1+sq),pop*(1-sq*0.8-bob)); ctx.translate(0,-h/2);   // nhún quanh CHÂN
     if(im._crop){ const n=D.fr||1, fi=D.an?_btcAnFrame(c,D):n<2?0:c.ck>0?(c.kn%2?3:5):hard?0:[0,1,0,2,4,1][Math.floor(c.born/7)%6], cl=_btcCell(D,fi), w=h*cl[2]/cl[3];   // 💃 Can Can: múa liên tục, ra đòn = khung đá cao · 🎞️ con có BTC_AN: khung đi / đánh thật của game
       _drawStickerOutline(im,cl[0],cl[1],cl[2],cl[3],w,h,Math.max(1.2,c.size*0.036)*((duoCtx||ffa3Ctx)?2.4:1),_teamColor(c.team));   // viền màu team như mọi meme

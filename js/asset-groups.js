@@ -339,6 +339,8 @@ window.ASSET_GROUP={
 "assets/img/battlecat/BTC_MACHO_2.webp": "battlecat",
 "assets/img/battlecat/BTC_TITAN_2.webp": "battlecat",
 "assets/img/battlecat/BTC_BAHAMUT.webp": "battlecat",
+"assets/img/battlecat/BTC_BAHAMUT_3.webp": "battlecat",
+"assets/img/battlecat/BTC_BAHAMUT_3A.webp": "battlecat",
 "assets/avatars/meowl/avatarUrl.webp": "meowl",
 "assets/avatars/meowl/thumb.webp": "critical",
 "assets/audio/owl_newsoul.mp3": "meowl",
