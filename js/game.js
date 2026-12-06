@@ -13649,8 +13649,9 @@ function _btcAwaken(c){ const D=BTC_T[c.kind], U=D.up&&D.up[0]; if(!U) return; c
 function _btcSpawn(C){ const f=C.f, D=BTC_TIERS[C.tier]; if(f.dead) return;
   if(D.k==='god'){ _btcGodStart(f); return; }
   for(let i=0;i<(D.n||1);i++){ const off=D.n>1?(i?1:-1)*C.sz*1.15:0, x=Math.max(C.sz,Math.min(W-C.sz,C.tx-Math.sin(C.a)*off)), y=Math.max(C.sz,Math.min(H-C.sz,C.ty+Math.cos(C.a)*off));
-    btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:D.k, type:'btc'+D.k, x, y, hp:D.hp, maxHp:D.hp, size:C.sz, vx:Math.cos(C.a)*2, vy:Math.sin(C.a)*2,
-      flash:0, dead:false, stun:0, _atkCD:Math.round(0.15*BTC_TPS), _lastAngle:C.a, born:0, sq:12, ph:i*5, lv:0, aw:D.up?BTC_AW_T:0,
+    const e=_findClosestEnemy(f.team,x,y), a0=e?Math.atan2(e.y-y,e.x-x):C.a, v0=5*MOVE_MULT*(D.top||1);   // (anh 06/12) ra sân: phóng 1 lần về phía địch, sau đó tự nảy như meme thường
+    btcCats.push({ id:'btc_'+tick+'_'+btcCats.length, team:f.team, owner:f, kind:D.k, type:'btc'+D.k, x, y, hp:D.hp, maxHp:D.hp, size:C.sz, vx:Math.cos(a0)*v0, vy:Math.sin(a0)*v0,
+      flash:0, dead:false, stun:0, _atkCD:Math.round(0.15*BTC_TPS), _lastAngle:a0, born:0, sq:12, ph:i*5, lv:0, aw:D.up?BTC_AW_T:0,
       takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ if(this.kind==='wall' && dmg>0 && !_killSilent) dmg=Math.max(1,Math.round(dmg*BTC_WALL_TAKE));   // 🧱 chỉ ăn 75% (đòn giết thẳng thì vẫn chết)
         _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
     btcFx.push({k:'pop',x,y,s:C.sz,t:0,T:12,seed:tick%97+i}); }
@@ -13690,6 +13691,9 @@ function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
       btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5+(_btcH(tick)-0.5)*o.size*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.4+(_btcH(tick*3)-0.5)*o.size*0.6,a,big:last,t:0,T:last?16:10,s:c.size});
       playSample(last?'se_punch_heavy':'se_punch_high',last?0.8:0.35,0.2); if(last) addShake(6,9); }
     if(++F.n>=BTC_BAHA_N){ c.fl=null; c._atkCD=BTC_BAHA_CD; } } }
+// 🏓 (anh 06/12) đánh trúng xong NẢY NGƯỢC khỏi địch như meme thường (lệch góc nhẹ theo băm, không đụng Math.random)
+function _btcBounce(c,top){ const o=c._tgt; c._tgt=null; const a=(o&&!o.dead ? Math.atan2(c.y-o.y,c.x-o.x) : (c._lastAngle||0)+Math.PI)+(_btcH(c.born*7+c.x)-0.5)*0.9;
+  c.vx=Math.cos(a)*top; c.vy=Math.sin(a)*top; c._lastAngle=a; }
 // 🧱 Wall Cat được ƯU TIÊN nhắm: khoảng cách tới nó tính ×BTC_TAUNT (gọi trong get enemy() + _findClosestEnemy)
 function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
 // 🌍 xu đang bay + mèo đã mua
@@ -13714,12 +13718,13 @@ function _btcWorldTick(){
       if(v<top*0.55){ c.vx=Math.cos(c._lastAngle)*top*0.5; c.vy=Math.sin(c._lastAngle)*top*0.5; }
       if(v>top){ c.vx=c.vx/v*top; c.vy=c.vy/v*top; }
       const en=_findClosestEnemy(c.team,c.x,c.y); if(en && !c.kick) c._facingRight=en.x>c.x;
-      if(en && c.kind!=='wall' && !c.st && !c.kick){ const a=Math.atan2(en.y-c.y,en.x-c.x), kk=c.kind==='bahamut'?0.22:0.12; c.vx+=(Math.cos(a)*top-c.vx)*kk; c.vy+=(Math.sin(a)*top-c.vy)*kk; }   // mọi con (trừ Wall Cat) LAO THẲNG vào địch gần nhất
+      // (anh 06/12) BỎ bám đuổi địch: chỉ lúc ra sân phóng về phía địch (_btcSpawn), còn lại chạy thẳng + nảy tường như meme thường; đánh xong thì NẢY NGƯỢC ra
       if(c.kind==='bahamut' && !c.fl && Math.hypot(c.vx,c.vy)>top*0.6 && c.born%3===0) btcFx.push({k:'ghost',x:c.x,y:c.y,fr:!!c._facingRight,s:c.size,fi:c.af||0,lv:c.lv||0,t:0,T:10});   // 🐉 bóng mờ khi lao
-      const reach=c.size+MELEE_REACH;
+      const reach=c.size+MELEE_REACH, busy=!!(c.st||c.fl||c.kick||c.pn);
       if(c.st) _btcTitanTick(c); else if(c.fl) _btcBahaTick(c); else if(c.kick) _btcLegTick(c); else if(c.pn) _btcPunchTick(c);
+      if(busy){ if(!(c.st||c.fl||c.kick||c.pn)) _btcBounce(c,top); }   // ra đòn xong → nảy ra
       else if(c._atkCD<=0){ const o=_btcNear(c,c.kind==='leg'?c.size*BTC_LEG_R*0.92:c.kind==='titan'?c.size+MELEE_REACH*1.6:reach);
-        if(o){ const a=Math.atan2(o.y-c.y,o.x-c.x);
+        if(o){ const a=Math.atan2(o.y-c.y,o.x-c.x); c._tgt=o; if(c.kind==='cancan' || c.kind==='wall') c._bnc=true;
           if(c.kind==='titan'){ c.st={t:0}; c.vx*=0.2; c.vy*=0.2; }
           else if(c.kind==='bahamut'){ c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; }
           else if(c.kind==='leg') c.kick={t:0,a,x:o.x,y:o.y};
@@ -13727,7 +13732,8 @@ function _btcWorldTick(){
           else if(c.kind==='cancan'){ c._atkCD=BTC_CAN_CD; c.ck=BTC_CAN_T; c.kn=(c.kn||0)+1; _btcHit(o,Math.round(BTC_CAN_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y}); _btcPush(o,a,c.kn%4?BTC_CAN_KB:BTC_CAN_KB*3);   // 💃 cú thứ 4 đá văng
             btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.6-c.size*0.3,a,big:c.kn%4===0,t:0,T:11,s:c.size*0.9}); playSample(c.kn%4?'se_punch_high':'se_punch_heavy',c.kn%4?0.4:0.65,0.25); }
           else { c._atkCD=BTC_WALL_CD; c.wn=(c.wn||0)+1; c.lg={t:0,a,side:c.wn%2?1:-1}; c.at0=c.born; _btcPush(o,a,BTC_WALL_KB*_btcDm(c));   // 🧱 nghiêng cả bức tường húc đẩy địch lùi — KHÔNG có dame (anh 03/12)
-            btcFx.push({k:'shove',x:o.x-Math.cos(a)*(o.size||20)*0.8,y:o.y-Math.sin(a)*(o.size||20)*0.8,a,side:c.lg.side,n:0,t:0,T:14,s:c.size}); playSample('se_punch_heavy',0.45,0.25); addShake(3,5); } } }
+            btcFx.push({k:'shove',x:o.x-Math.cos(a)*(o.size||20)*0.8,y:o.y-Math.sin(a)*(o.size||20)*0.8,a,side:c.lg.side,n:0,t:0,T:14,s:c.size}); playSample('se_punch_heavy',0.45,0.25); addShake(3,5); }
+          if(c._bnc){ c._bnc=false; _btcBounce(c,top); } } }
     }
     c.x+=c.vx; c.y+=c.vy; const R=0.85, vert=Math.abs(c.vx)<Math.abs(c.vy)*0.6;
     if(c.x-c.size<0){ c.x=c.size; c.vx=Math.abs(c.vx)*R; c._vertBounceCount=0; c._lastAngle=Math.atan2(c.vy,c.vx); }
@@ -19882,15 +19888,16 @@ function _tbHeaderPaint(c,maxW){ const R=tbState.rosters, vsW=W*0.13, bw=Math.mi
   const names=R.map(t=>t.map(m=>(_nameParts(m.name||'').main||'').toUpperCase()));
   let fs=Math.round(bh*0.5); for(;fs>6;fs--){ c.font=`bold ${fs}px "Press Start 2P",monospace`; if(names.flat().every(t=>c.measureText(t).width<=bw*0.86)) break; }
   c.save(); c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round';
+  const nMax=Math.max(R[0].length,R[1].length);   // (anh 06/12) đội ít con hơn (vd 1vs3) → cột đó CĂN GIỮA theo chiều dọc, VS cũng ở giữa
   for(const team of [0,1]) for(let i=0;i<R[team].length;i++){
-    const x=team===0 ? W/2-vsW/2-bw : W/2+vsW/2, y=y0+i*(bh+gap), dead=i<tbState.activeIdx[team], cur=i===tbState.activeIdx[team], sh=bh*0.1;
+    const x=team===0 ? W/2-vsW/2-bw : W/2+vsW/2, y=y0+(i+(nMax-R[team].length)/2)*(bh+gap), dead=i<tbState.activeIdx[team], cur=i===tbState.activeIdx[team], sh=bh*0.1;
     c.fillStyle='#05060a'; c.beginPath(); c.roundRect(x+sh,y+sh,bw,bh,bh*0.14); c.fill();   // bóng đổ
     c.fillStyle=dead?'#5c606b':_tbBoxCol(R[team][i].charKey); c.beginPath(); c.roundRect(x,y,bw,bh,bh*0.14); c.fill();
     if(!dead){ c.fillStyle='rgba(255,255,255,0.22)'; c.fillRect(x+bh*0.14,y+bh*0.1,bw-bh*0.28,bh*0.12); }   // vệt sáng trên
     c.lineWidth=Math.max(2,bh*0.09); c.strokeStyle=cur?'#ffffff':'#05060a'; c.beginPath(); c.roundRect(x,y,bw,bh,bh*0.14); c.stroke();
     if(cur){ c.lineWidth=Math.max(1,bh*0.05); c.strokeStyle='#05060a'; c.beginPath(); c.roundRect(x-bh*0.07,y-bh*0.07,bw+bh*0.14,bh+bh*0.14,bh*0.2); c.stroke(); }
     c.font=`bold ${fs}px "Press Start 2P",monospace`; c.fillStyle=dead?'#3a3d45':'#101114'; c.fillText(names[team][i], x+bw/2, y+bh*0.54); }
-  const vy=y0+(bh+gap)+bh/2; let vf=Math.round(bh*0.85); c.font=`bold ${vf}px "Press Start 2P",monospace`;
+  const vy=y0+(nMax-1)*(bh+gap)/2+bh/2; let vf=Math.round(bh*0.85); c.font=`bold ${vf}px "Press Start 2P",monospace`;
   c.lineWidth=Math.max(4,vf*0.32); c.strokeStyle='#05060a'; c.strokeText('VS',W/2,vy+vf*0.06); c.fillStyle='#ffd34d'; c.fillText('VS',W/2,vy+vf*0.06);
   c.restore(); }
 function _camPaintWorldUI(c, ctaOn){
