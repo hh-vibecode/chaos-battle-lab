@@ -14270,20 +14270,31 @@ function _nlNoiseOver(a,roll){ const C=ctx.canvas, nz=_nlNoiseCv(); ctx.save(); 
   const oy=Math.floor(roll*C.height)%C.height; ctx.drawImage(nz,0,oy-C.height,C.width,C.height); ctx.drawImage(nz,0,oy,C.width,C.height); ctx.restore(); }
 function _nlTxt(s,x,y,fs,col,al){ ctx.font=`900 ${Math.round(fs)}px "Courier New",monospace`; ctx.textAlign=al||'left'; ctx.textBaseline='top';
   ctx.fillStyle='rgba(0,0,0,0.85)'; ctx.fillText(s,x+fs*0.07,y+fs*0.07); ctx.fillStyle=col; ctx.fillText(s,x,y); }
+// ◀◀ (anh 07/12, ảnh mẫu băng VHS: màn đen hạt + "◀◀ REWIND" trắng giữa) lúc tua: 1 lớp tối MỎNG + hạt nhiễu phủ MẶT SÀN, chữ to giữa sàn —
+//    vẽ ở lớp sàn (dưới meme) → 2 meme đi lùi đè lên chữ. Không còn sọc nhiễu / dòng OSD trên màn lúc tua.
+function _nlRewFloor(){ if(!nlRew) return; const u=W/480, t=nlRew.t, a=Math.min(1,t/6,Math.max(0,nlRew.n-t)/6);
+  ctx.save(); ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip();
+  ctx.globalAlpha=a; ctx.fillStyle='rgba(6,6,10,0.5)'; ctx.fillRect(0,0,W,H);
+  const nz=_nlNoiseCv(), tw=W/2, th=tw*160/90, ox=_nlH(t*3.7)*tw, oy=_nlH(t*5.3)*th; ctx.imageSmoothingEnabled=false; ctx.globalAlpha=0.13*a;   // hạt nhiễu đổi mỗi nhịp
+  for(let x=-ox;x<W;x+=tw) for(let y=-oy;y<H;y+=th) ctx.drawImage(nz,x,y,tw,th);
+  const by=(1-((t/NL_TPS)*0.35)%1)*H; ctx.globalAlpha=0.1*a; ctx.fillStyle='#fff'; ctx.fillRect(0,by,W,H*0.025);   // 1 vạch dò băng trôi lên
+  const fs=46*u, cx=W/2, cy=H/2; ctx.font=`700 ${Math.round(fs)}px "Courier New",monospace`; ctx.textBaseline='middle'; ctx.textAlign='left';
+  const tri=fs*0.62, gap=fs*0.12, txw=ctx.measureText('REWIND').width, tot=tri*2+gap*2+txw, x0=cx-tot/2;
+  const draw=(dx,col)=>{ ctx.fillStyle=col; if(t%36<26) for(let i=0;i<2;i++){ const x=x0+dx+i*tri; ctx.beginPath(); ctx.moveTo(x,cy+dx); ctx.lineTo(x+tri,cy+dx-tri*0.55); ctx.lineTo(x+tri,cy+dx+tri*0.55); ctx.closePath(); ctx.fill(); }
+    ctx.fillText('REWIND',x0+dx+tri*2+gap*2,cy+dx); };
+  ctx.globalAlpha=0.5*a; draw(2*u,'#000'); ctx.globalAlpha=0.85*a; draw(0,'#f4f4f4');
+  ctx.restore(); }
 function _nlScreenPost(){
   if(nlBlack){ const C=ctx.canvas; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#000'; ctx.fillRect(0,0,C.width,C.height); ctx.restore(); return; }
   if(nlOff){ _nlOffDraw(); return; }
   const C=ctx.canvas, u=C.width/480;
-  // ◀◀ đang tua: 1 sọc nhiễu VHS trôi lên + dấu tua kiểu đầu băng
-  if(nlRew){ const k=nlRew.t/NL_TPS; ctx.save(); ctx.setTransform(1,0,0,1,0,0); const nz=_nlNoiseCv(); ctx.imageSmoothingEnabled=false;
-    const y=(1-((k*0.45)%1))*C.height, bh=C.height*0.03; ctx.globalAlpha=0.5; ctx.drawImage(nz,0,(nlRew.t*7)%150,90,6,0,y,C.width,bh); ctx.restore(); }
   if(nlCrt){ const T=NL_CRT_T, t=nlCrt.t, a=T*0.4;
     if(t<a){ const k=_nlE(t/a); _nlSqueeze(1-0.985*k,1+0.05*k,k); }
     else { const k=_nlE((t-a)/(T-a)); _nlSqueeze(0.015+0.985*k,1.05-0.05*k,1-k); _nlNoiseOver(0.45*(1-k),k*0.6); } }
   // chữ OSD kiểu đầu băng: 1 DÒNG sát mép dưới màn (07/12: góc trên đè tên tiêu đề, dòng trên nữa đè câu CTA lúc máy zoom gần)
   const x=18*u, y=C.height*0.952, fs=24*u; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.font=`900 ${Math.round(fs)}px "Courier New",monospace`; const sp=ctx.measureText(' ').width;
   const line=(parts,col)=>{ let cx=x; for(const [t,show] of parts){ if(show!==false) _nlTxt(t,cx,y,fs,col); ctx.font=`900 ${Math.round(fs)}px "Courier New",monospace`; cx+=ctx.measureText(t).width+sp*1.5; } };
-  if(nlRew){ const r=Math.max(0,(nlRew.n-nlRew.t)/NL_TPS); line([['◀◀',nlRew.t%36<26],['REWIND'],['-0:0'+r.toFixed(1)]],'#fff'); }   // ◀◀ REWIND + đồng hồ lùi (ưu tiên hơn chữ kênh)
+  if(nlRew){}   // ◀◀ lúc tua: chữ nằm giữa SÀN (_nlRewFloor), dòng đáy để trống
   else if(nlOsd){ const k=nlOsd.t/NL_OSD_T; ctx.globalAlpha=k>0.8?(1-k)/0.2:1;
     const lb=nlOsd.k==='pause'?'II PAUSE':nlOsd.k==='rewind'?'◀◀ REWIND':nlOsd.k==='mute'?'MUTE':nlOsd.k==='vs'?'VS':nlOsd.lb; line([['CH '+String(nlOsd.ch).padStart(2,'0')],[lb]],'#3dff5a'); ctx.globalAlpha=1; }
   else if(nlFx.some(q=>q.k==='up' || q.k==='max')){ const q=nlFx.filter(q=>q.k==='up' || q.k==='max').pop(), k=q.t/q.T, big=q.k==='max';   // 🔊 bảng âm lượng kiểu TV ở đáy màn
@@ -31463,6 +31474,7 @@ function loop(){
   }
   // ===== 👁️ EVIL LARRY — KẾT "CON MẮT": mở ra giữa sàn, con ngươi bám theo kẻ còn sống =====
   _drawElEye();
+  _nlRewFloor();   // ◀◀ Larry tua ngược: lớp VHS mỏng + chữ REWIND phủ mặt sàn (dưới meme)
   if(_isleClip) ctx.restore();   // 🏝️ hết lớp hiệu ứng mặt sàn
   // ===== 🐱 LOOOONG CAT: vẽ cả con rắn mèo dọc vệt đã bò (xem _lcDraw) =====
   for(const _lf2 of fighters) if(_lf2.type==='loooongcat' && !_lf2.dead){ _lcPadsDraw(_lf2); _lcDraw(_lf2); }   // cổng LCD 2 góc dưới (cả lúc đếm ngược) + con rắn sau khi nối
