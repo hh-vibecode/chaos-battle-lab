@@ -438,3 +438,12 @@
 - Gồng (làm lại 07/12): sét đen gấp khúc chớp đổi hình mỗi 3 nhịp (bản cũ trông như cây) · lửa sáng 4 lớp ôm lưỡi kiếm chạy từ chắn lên mũi · đốm sáng bay lên · loé ngang + sao 4 cánh ở chắn · cột sáng từ mũi kiếm ·
   aura hình ngọn lửa trùm cả Maxwell + kiếm, SÓNG viền lửa nở ra mỗi 0.25s + vòng sóng loang trên sàn (`_xcSurround`).
 - ✅ 07/12: đã chạy thử (ép roll, Pop Cat 3000 máu: trúng đúng 1000; hạ gục giữa chừng vẫn chạy hết chuỗi) — Ver phát hành 07/12. Chưa: nghe tiếng trong video, đo cân bằng, roll tự nhiên.
+
+## ♾️ Mewing Cat — KẾT 2: INFINITE VOID (anh 07/12) — khối `IV_*` / `_iv*` trong js/game.js (ngay trước `_mwPurpleDraw`)
+- Đầu trận 50/50 (`_mewEnd`, Math.random CHỈ khi có Mewing → seed cũ của trận có Mewing đổi diễn biến): 'purple' = thanh màu cũ → đủ bộ 4 tư thế lần 2 = HOLLOW PURPLE ·
+  'void' = THANH MỚI (ô đen, sáng trắng → xanh lam; cảnh báo "⚠ INFINITE VOID n/4" trắng xanh) → đủ bộ lần 2 = INFINITE VOID. Cách đầy thanh GIỮ NGUYÊN như cũ (Claude tự đặt, báo anh).
+- Chiêu (~3s, trận đứng hình, mọi tiếng meme khác dừng): giọng "Ryōiki Tenkai" (`mw_ryoiki_tenkai`, có sẵn chưa dùng) + hoá Gojo → mực đen TRÒN văng ra từ Mewing, mực = cửa sổ nhìn vào lãnh địa, bọc kín cả màn (che cả tên trận, ẩn chữ HTML) →
+  lãnh địa theo ảnh mẫu anh gửi (dựng bằng CODE): nền đen tinh vân xanh, sao dạt ra, hố đen giữa (vành sáng trắng xanh, ánh vàng dưới trái, vệt xoáy, đốm sáng chạy vòng, chớp mở hố), mực trắng văng ở 4 góc ·
+  Mewing bay lên lơ lửng giữa hố, quầng xanh sau lưng, lắc nhẹ · khung KÉO RỘNG (×0.6) · địch rã thành hạt (màu lấy từ ảnh, phía gần hố rã trước) xoáy hút vào hố, máu tụt về 0 theo → tan hết = `_forceKill` (+ quân triệu hồi phe địch) = KẾT TRẬN. Lãnh địa ở lại tới màn kết.
+- Thanh máu vẽ lại trên lãnh địa (`_hbLast` nhớ vị trí thanh máu thế giới). Tiếng: mw_ryoiki_tenkai · kn_boom_low (mực kín màn, lúc tan hết) · ep3_shine + se_aura (hố mở) · se_whoosh_fast (mỗi meme bắt đầu rã).
+- ✅ 07/12: ép chiêu chụp soát (Pop Cat) + 6 trận tự nhiên vs Huh Cat không lỗi. Chưa: nghe tiếng trong video, xem 2vs2.
