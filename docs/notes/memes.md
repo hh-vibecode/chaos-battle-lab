@@ -437,6 +437,10 @@
 - Rút kiếm lên → chữ "HE'S WORTHY" (Press Start 2P, kem viền đỏ, nảy 0.12s, 1.4s). Kiếm cầm TRƯỚC MẶT 1 khoảng (chuôi lùi theo bề ngang kiếm, không đè mặt).
 - Gồng (làm lại 07/12): sét đen gấp khúc chớp đổi hình mỗi 3 nhịp (bản cũ trông như cây) · lửa sáng 4 lớp ôm lưỡi kiếm chạy từ chắn lên mũi · đốm sáng bay lên · loé ngang + sao 4 cánh ở chắn · cột sáng từ mũi kiếm ·
   aura hình ngọn lửa trùm cả Maxwell + kiếm, SÓNG viền lửa nở ra mỗi 0.25s + vòng sóng loang trên sàn (`_xcSurround`).
+- 🛡️ (anh 07/12) CẦM EXCALIBUR (suốt lúc `f._xc` còn: đi tới kiếm → giằng co → gồng → chém) = MIỄN choáng + khống chế cứng hẹn giờ + làm chậm (xoá mỗi nhịp, cạnh khối Chonky).
+  Chưa miễn được kiểu bị TÓM theo máy trạng thái của meme khác (Gigacat bê, Troll Face nuốt…) — xoá cờ đó sẽ hỏng chiêu của họ; cần thì bàn với anh.
+- 🎲 (anh 07/12) Bỏ luật 50% ra sổ Death Note ở lượt 1–2: mọi món ngẫu nhiên đều nhau (`_mwPickItem`), sổ + Excalibur vẫn 1 lần / trận.
+- 🎬 Kịch bản quay ép lần xoay 2 ra Excalibur: `tools/x/lab/steer-mx-xc.js` (anh cho phép, trận Maxwell vs Duolingo seed 7 sân space: 10/10 seed Maxwell thắng bằng nhát chém).
 - ✅ 07/12: đã chạy thử (ép roll, Pop Cat 3000 máu: trúng đúng 1000; hạ gục giữa chừng vẫn chạy hết chuỗi) — Ver phát hành 07/12. Chưa: nghe tiếng trong video, đo cân bằng, roll tự nhiên.
 
 ## ♾️ Mewing Cat — KẾT 2: INFINITE VOID (anh 07/12) — khối `IV_*` / `_iv*` trong js/game.js (ngay trước `_mwPurpleDraw`)

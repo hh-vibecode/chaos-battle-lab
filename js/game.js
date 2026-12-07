@@ -14508,6 +14508,7 @@ function _xcSword(gx,gy,L,rot,glow,hot,al){ const im=MAXWELL_EXCALIBUR_IMG; if(!
   ctx.globalAlpha=al; ctx.drawImage(im,-w/2,y0,w,L);
   if(hot>0.01){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=al*hot; ctx.drawImage(_xcTint('#ffffff'),-w/2,y0,w,L); }
   ctx.restore(); }
+function _mwPickItem(f,pool){ return pool[Math.floor(Math.random()*pool.length)]; }   // 🎲 Maxwell chọn món sau vòng xoay (hàm riêng để kịch bản quay --inject ép được món)
 function _xcStart(f){ const sz=f.size; f._xc={ph:'fly', t:0, sx:W/2, sy:H/2, fx0:f.x, fy0:f.y-sz*1.2, L0:sz*2.2, sink0:sz*0.62, sd:(f.x<W/2?1:-1), fl:f.x>W/2, ax:0, ay:0, ang:0, r0:0, r1:0, seed:Math.random()*999};
   playSample('se_whoosh_fast',0.8); floatTexts.push({x:f.x,y:f.y-sz-26,text:'⚔️ EXCALIBUR',color:'#ff4d6d',life:60,big:true}); }
 function _xcStuckGrip(X,L,sink){ return [X.sx, X.sy-(L*XC_GRIP-sink)]; }
@@ -23414,6 +23415,12 @@ class Fighter {
       this._slowTimer=0; this._iceSlowTimer=0; this._depressDebuffTimer=0; this._slipTimer=0; this._maxwellSlowTimer=0;
       this._droolSlowTimer=0; this._cvSlowTimer=0; this._ldSawSlowT=0; this._pakistanSlowTimer=0; this._sgSlowTimer=0; this._wcRainDot=0;
     }
+    // ⚔️ MAXWELL đang CẦM EXCALIBUR (từ lúc kiếm cắm sân tới hết nhát chém, anh 07/12): MIỄN choáng + khống chế cứng hẹn giờ (đóng băng, bẹp, ho, lú, nhảy, Pause…)
+    if(this.type==='maxwell' && !this.dead && this._xc){
+      this.stun=0; this._fkCough=0; this._mlemFreezeT=0; this._flatT=0; this._confuseTimer=0; this._rrDanceT=0; this._nlPauseT=0; this._mwlTrance=0;
+      this._slowTimer=0; this._iceSlowTimer=0; this._depressDebuffTimer=0; this._slipTimer=0; this._maxwellSlowTimer=0;
+      this._droolSlowTimer=0; this._cvSlowTimer=0; this._ldSawSlowT=0; this._pakistanSlowTimer=0; this._sgSlowTimer=0; this._wcRainDot=0;
+    }
     this.animTick++;
     // action state
     if(this.actionTimer>0){ this.actionTimer--; }
@@ -26282,8 +26289,7 @@ class Fighter {
           this._mwRollN=(this._mwRollN||0)+1;
           const _dnOK=!this._mwDnUsed && _dnTargets(this).length;   // 📓 sổ Death Note: ĐÚNG 1 LẦN MỖI TRẬN (và còn địch chưa bị ghi tên)
           const _mwPool=_mwKeys.filter(k=>(k!=='deathnote' || _dnOK) && (k!=='excalibur' || !this._mwXcUsed));
-          if(_dnOK && this._mwRollN<=2){ const _o=_mwPool.filter(k=>k!=='deathnote'); this._mwItem = Math.random()<0.5 ? 'deathnote' : _o[Math.floor(Math.random()*_o.length)]; }   // 📓 lượt roll 1 và 2: 50% ra sổ
-          else this._mwItem=_mwPool[Math.floor(Math.random()*_mwPool.length)];
+          this._mwItem=_mwPickItem(this,_mwPool);   // 🎲 (anh 07/12) mọi món ngẫu nhiên đều nhau — bỏ luật 50% ra sổ ở lượt 1–2
           if(this._mwItem==='deathnote') this._mwDnUsed=true;
           if(this._mwItem==='excalibur') this._mwXcUsed=true;
           this._mwSpinIcon=this._mwItem;
