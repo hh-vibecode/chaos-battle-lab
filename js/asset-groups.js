@@ -3,7 +3,7 @@ window.ASSET_GROUP={
 "assets/avatars/normallarry/avatarUrl.webp": "normallarry",
 "assets/avatars/normallarry/thumb.webp": "critical",
 "assets/audio/nl_vol.mp3": "normallarry",
-"assets/audio/nl_rewind.mp3": "normallarry",
+"assets/audio/nl_rew_tape.mp3": "normallarry",
 "assets/audio/nl_off.mp3": "normallarry",
 "assets/audio/nl_max.mp3": "normallarry",
 "assets/avatars/steve/avatarUrl.webp": "steve",

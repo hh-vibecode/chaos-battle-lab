@@ -842,7 +842,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     arabiccat: { key:'arabiccat', defaultName:'Arabic Cat', emoji:'🐱', color:'#ffb300', hp:1000, speed:5, size:45, skill:'' },
     doorbellchud: { key:'doorbellchud', defaultName:'Doorbell Chud', emoji:'🔔', color:'#90a4ae', hp:1000, speed:5, size:57, skill:'Đi đâu cũng vác theo cái chuông cửa treo lơ lửng trên đầu. Mò tới sát ai là ngước lên giật dây, chuông reng một cái đau một cái. Giật tới lần thứ 4 thì chuông chịu hết nổi, vỡ tan tành — còn mỗi sợi dây trong tay, thế là quật dây tới tấp từ xa, nhanh hơn hẳn nhưng mỗi phát nhẹ hơn.' },
     scootercat: { key:'scootercat', defaultName:'Scooter Cat', emoji:'🛵', color:'#ff7043', hp:1000, speed:5, size:47.5, skill:'Phóng xe máy vòng vòng khắp sàn. Cứ lao tới sát góc sàn là nghiêng xe drift một vòng cung thật gắt quay đầu ra giữa sân, ai đứng trên đường cua là bị tông hất văng, còn đường cua để lại thảm than hồng tí tách ai đạp phải cũng bén lửa. Bị đánh tụt nửa máu là bật Gas Gas Gas lên, vít ga phóng nhanh hẳn.' },
-    normallarry: { key:'normallarry', defaultName:'Larry - The Normal One', emoji:'📺', color:'#d8cbb3', hp:1000, speed:5, size:44, skill:'Larry trong phim Larry TV: áo choàng ngủ, ôm bỏng ngô, cầm điều khiển, ngồi trượt giữ khoảng cách. ĐÁNH THƯỜNG VOL+: mỗi ~1.2s bấm 1 nút, chấm hồng ngoại bay vào địch, thanh âm lượng 6 nút dưới chân địch — nấc 1 mỗi nút 6 dame, đủ 6 nút sang nấc 2 (66/nút), đủ 6 nút nữa sang nấc 3 (666/nút, MAX VOLUME hất văng). ĐIỀU KHIỂN 4s/lần, xoay 4 kênh: PAUSE (địch đứng hình 2s) · REWIND (địch tua về chỗ 3s trước, máu Larry tua về mức 3s trước) · MUTE (địch câm 3s, không ra chiêu, cả sân im 0.5s) · VS (Larry hoá 1 meme đánh mạnh trong 4s, nạp sẵn 15 stack: Scream Cat 150, Ricardo 150 dame, Cheems / Gigachad 15 stack, Boxing 150, Bruce Lee). THUA không vỡ: dừng 1 máu, điều khiển to bấm nút nguồn, TV tắt đen màn hình.' },
+    normallarry: { key:'normallarry', defaultName:'Larry - The Normal One', emoji:'📺', color:'#d8cbb3', hp:1000, speed:5, size:44, skill:'Larry trong phim Larry TV: áo choàng ngủ, ôm bỏng ngô, cầm điều khiển, đi lại như meme thường. ĐÁNH THƯỜNG VOL+: mỗi ~1.2s bấm 1 nút, tia nhiễu sóng TV phóng vào địch, thanh âm lượng 6 nút dưới chân địch — nấc 1 mỗi nút 6 dame, đủ 6 nút sang nấc 2 (66/nút), đủ 6 nút nữa sang nấc 3 (666/nút, MAX VOLUME hất văng). ĐIỀU KHIỂN 4s/lần, xoay 4 kênh: PAUSE (địch đứng hình 2s) · REWIND (tua ngược thật 3s: cả sân chạy lùi đúng 3s, 2 con đi lùi, đạn / quân rút về, máu + hồi chiêu về mốc 3s trước, tiếng tua băng) · MUTE (địch câm 3s, không ra chiêu, cả sân im 0.5s) · VS (Larry hoá 1 meme đánh mạnh trong 4s, nạp sẵn 15 stack: Scream Cat 150, Ricardo 150 dame, Cheems / Gigachad 15 stack, Boxing 150 không né, Bruce Lee, + 13 con đánh ngay: Popcat, Beluga, Grumpy, Yelling Women, Capybara, Driver, Smart Guy, Slap, Mlem, Berserk, A Lotta Dame, Doorbell Chud, Cornelius). THUA không vỡ: dừng 1 máu, điều khiển to bấm nút nguồn, TV tắt đen màn hình.' },
     samuraicheems: { key:'samuraicheems', defaultName:'Joninn Cheems', emoji:'⚔️', color:'#29b6f6', hp:1000, speed:5, size:53.24, skill:'Cầm kiếm múa Hơi Thở Của Nước, chém đâu nước bắn tới đó. Thỉnh thoảng gạt bật luôn đạn bắn tới, trả nguyên về mặt chủ nhân; đòn đánh khác thì đỡ gọn, không xước miếng lông nào. Địch tàn máu là lần áp sát kế tiếp lướt xuyên qua người, tra kiếm vào vỏ — rồi địch mới biết mình đã bị chém.' },
     morsecat: { key:'morsecat', defaultName:'Morse Code Cat', emoji:'📡', color:'#66bb6a', hp:1000, speed:5, size:45, skill:'Khởi động gõ 3 chữ cái lẻ, sau đó gõ từng từ của các câu gợi ý bằng mã Morse (SUS CAT IS IMPOSTER, FRIEND WILL KILL ALL… — bảng gõ hiện trên đầu, các từ ghép dần thành câu). Gõ tới đâu bắn dấu đó tới đó (chấm 10, gạch 20 dame); gõ xong cả chữ/từ thì bắn luôn chữ đó (30 dame). Mỗi dấu Morse (chấm/gạch) gõ xong tốc gõ +3% vĩnh viễn (cộng dồn).' },
 };
@@ -2916,7 +2916,7 @@ const AUDIO_SAMPLES = {};
       sx_megalovania: 'assets/audio/sx_megalovania.mp3', sx_blaster: 'assets/audio/sx_blaster.mp3', sx_dust: 'assets/audio/sx_dust.mp3',   // 💀 Sans: Megalovania sax cover (anh tải 20/11, 0.1→60s) · myinstants "Undertale Gaster blaster" (0.12→2.1s, đỉnh 0.91s = lúc bắn) · myinstants "Undertale - Dust Swoosh"
       sn_dream: 'assets/audio/sn_dream.mp3', sn_heaven: 'assets/audio/sn_heaven.mp3', sn_laugh: 'assets/audio/sn_laugh.mp3', sn_fire: 'assets/audio/sn_fire.mp3', sn_sizzle: 'assets/audio/sn_sizzle.mp3', sn_splash: 'assets/audio/sn_splash.mp3', sn_pop: 'assets/audio/sn_pop.mp3',   // 😴💭 giấc mơ Snooze: đàn hạc vào mơ ("Dreamy Harp 1") · hợp xướng thiên đường ("Angel choirrr") · quỷ cười ("Evil Laugh - Deep") · lửa · dầu xèo · tõm vào vạc (myinstants)
       bx_bell: 'assets/audio/bx_bell.mp3',
-      bx_nostalgia: 'assets/audio/bx_nostalgia.mp3', bx_ysr: 'assets/audio/bx_ysr.mp3', bx_ysr_drop: 'assets/audio/bx_ysr_drop.mp3', bx_boom: 'assets/audio/bx_boom.mp3', bx_pu_smash: 'assets/audio/bx_pu_smash.mp3', bx_pu_boom: 'assets/audio/bx_pu_boom.mp3', bx_pu_charge: 'assets/audio/bx_pu_charge.mp3',   /* 🥊 (anh 30/11) bx_ysr_drop = bản myinstants 19s (anh 30/11: chỉ cần đoạn cao trào, KHÔNG dùng bản dài) · bx_boom = myinstants super-explosion + nuke-bomb (-5 dB) trộn · bx_pu_* = myinstants 'All Might Plus Ultra J-Dub' đã TÁCH GIỌNG (Demucs htdemucs 2 lượt): smash = cú va 12.81s, boom = cú va 13.68s + đuôi ầm, charge = đoạn ầm dâng 5–12.6s */ ltv_static: 'assets/audio/ltv_static.mp3', ltv_sigh: 'assets/audio/ltv_sigh.mp3', ltv_click: 'assets/audio/ltv_click.mp3', ltv_beep: 'assets/audio/ltv_beep.mp3', nl_vol: 'assets/audio/nl_vol.mp3', nl_rewind: 'assets/audio/nl_rewind.mp3', nl_off: 'assets/audio/nl_off.mp3', nl_max: 'assets/audio/nl_max.mp3',   /* 📺 Larry - The Normal One: nl_vol = bíp TV cũ cắt 0.12s (ltv_beep) · nl_rewind = myinstants dj-rewind-sound-effect 0.85s · nl_off = myinstants tvturnoff-deltarune · nl_max = myinstants crt-tv-roars 0.65s */   // 📺 phim larrytv (anh 30/11): nhiễu TV · thở dài · bấm điều khiển · TV CRT chuyển kênh (myinstants)   // 🥊🎵 You Say Run (My Hero Academia OST, All Might — myinstants) khi DEATH PUNCH sẵn sàng / đoạn dồn lúc cutscene (anh 30/11)   // 🥊🎵 nhạc lúc Boxing Cat đấm gió tích dame — liljan2k1 "nostalgia.mp3" (SoundCloud, anh chọn 15/11; CÓ bản quyền → video dễ dính Content ID)     // 🥊🔔 Boxing Cat hết 2 lần né: chuông võ đài 3 tiếng — myinstants "Boxing Bell" (cắt 0–1.8s)
+      bx_nostalgia: 'assets/audio/bx_nostalgia.mp3', bx_ysr: 'assets/audio/bx_ysr.mp3', bx_ysr_drop: 'assets/audio/bx_ysr_drop.mp3', bx_boom: 'assets/audio/bx_boom.mp3', bx_pu_smash: 'assets/audio/bx_pu_smash.mp3', bx_pu_boom: 'assets/audio/bx_pu_boom.mp3', bx_pu_charge: 'assets/audio/bx_pu_charge.mp3',   /* 🥊 (anh 30/11) bx_ysr_drop = bản myinstants 19s (anh 30/11: chỉ cần đoạn cao trào, KHÔNG dùng bản dài) · bx_boom = myinstants super-explosion + nuke-bomb (-5 dB) trộn · bx_pu_* = myinstants 'All Might Plus Ultra J-Dub' đã TÁCH GIỌNG (Demucs htdemucs 2 lượt): smash = cú va 12.81s, boom = cú va 13.68s + đuôi ầm, charge = đoạn ầm dâng 5–12.6s */ ltv_static: 'assets/audio/ltv_static.mp3', ltv_sigh: 'assets/audio/ltv_sigh.mp3', ltv_click: 'assets/audio/ltv_click.mp3', ltv_beep: 'assets/audio/ltv_beep.mp3', nl_vol: 'assets/audio/nl_vol.mp3', nl_rew_tape: 'assets/audio/nl_rew_tape.mp3', nl_off: 'assets/audio/nl_off.mp3', nl_max: 'assets/audio/nl_max.mp3',   /* 📺 Larry - The Normal One: nl_vol = bíp TV cũ cắt 0.12s (ltv_beep) · nl_rewind = myinstants dj-rewind-sound-effect 0.85s · nl_off = myinstants tvturnoff-deltarune · nl_max = myinstants crt-tv-roars 0.65s */   // 📺 phim larrytv (anh 30/11): nhiễu TV · thở dài · bấm điều khiển · TV CRT chuyển kênh (myinstants)   // 🥊🎵 You Say Run (My Hero Academia OST, All Might — myinstants) khi DEATH PUNCH sẵn sàng / đoạn dồn lúc cutscene (anh 30/11)   // 🥊🎵 nhạc lúc Boxing Cat đấm gió tích dame — liljan2k1 "nostalgia.mp3" (SoundCloud, anh chọn 15/11; CÓ bản quyền → video dễ dính Content ID)     // 🥊🔔 Boxing Cat hết 2 lần né: chuông võ đài 3 tiếng — myinstants "Boxing Bell" (cắt 0–1.8s)
       lc_link: 'assets/audio/lc_link.mp3',     // 🐱📟 Loooong Cat nối đuôi vào cổng góc — myinstants "8 bit sound" (cắt 0.09–0.5s)
       lc_chomp: 'assets/audio/lc_chomp.mp3',   // 🐱 Loooong Cat cắn — myinstants "9. Cartoon Chomp" (cắt 0–0.3s)
       vamp_bite1: 'assets/audio/vamp_bite1.mp3',
@@ -5886,7 +5886,8 @@ function _bxTick(f){   // gọi trong doAbility
   if(!best) return;
   // 💨 mỗi lượt tích: 2 lần ĐẦU địch vào tầm → dịch chuyển tới chỗ xa địch nhất (giữ cú đấm đang tích) · lần THỨ 3 mới đấm (anh dặn 15/11)
   const lethal=best.hp!==undefined && B.dmg>=best.hp;   // 💀 đủ dame KẾT LIỄU con trong tầm → không né nữa, đấm luôn (anh dặn 15/11)
-  if(!lethal && (B.dodge||0)<BX_DODGE_N){ B.dodge=(B.dodge||0)+1; _bxBlink(f);
+  if(!lethal && !f._nlHost && (B.dodge||0)<BX_DODGE_N){   // 📺 Boxing do Larry hoá (VS): không né (anh 07/12)
+    B.dodge=(B.dodge||0)+1; _bxBlink(f);
     if(B.dodge===BX_DODGE_N) playSample('bx_bell',0.9);   // 🔔 ting ting ting: hết lượt né — lần tới địch vào tầm là ĂN ĐẤM (anh dặn 15/11)
     return; }
   _bxPunch(f,best);
@@ -14065,73 +14066,122 @@ function _btcShopDraw(){ const f=fighters.find(o=>o.type==='battlecat' && !o.dea
 function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const k=Math.sin(Math.min(1,B.sq/16)*Math.PI)*0.1; return [1+k,1-k]; }
 // ===================== 📺 LARRY — THE NORMAL ONE (anh 07/12) =====================
 // Larry trong phim Larry TV: áo choàng ngủ trùm mũ, ôm bỏng ngô, cầm điều khiển (assets/avatars/normallarry/avatarUrl.webp — ẢNH GỐC LTV_LARRY_HOOD_CUT ghép hộp bỏng ngô + điều khiển của phim, KHÔNG vẽ AI — anh 07/12).
-// Không lao vào đánh: ngồi trượt giữ khoảng cách. Cả sân = 1 kênh TV Larry đang xem.
-//  · ĐÁNH THƯỜNG = VOL+ (anh 07/12): ~1.2s chĩa điều khiển bấm 1 nút → chấm hồng ngoại bay vào địch, thanh âm lượng 6 nút DƯỚI CHÂN địch.
+// (anh 07/12) Đi lại như meme thường. Cả sân = 1 kênh TV Larry đang xem.
+//  · ĐÁNH THƯỜNG = VOL+ (anh 07/12): ~1.2s chĩa điều khiển bấm 1 nút → KHUNG MÀN TV NHIỄU SÓNG TOẢ RA từ người Larry (anh 07/12: không bắn từ điều khiển) — viền chữ nhật 4:3 bằng tuyết đen trắng, viền màu nấc, quét qua ai người đó ăn dame, thanh âm lượng 6 nút DƯỚI CHÂN địch.
 //    Nấc 1: mỗi nút 6 dame → đủ 6 nút sang nấc 2 (66 / nút) → đủ 6 nút sang nấc 3 (666 / nút = MAX VOLUME).
-//  · ĐIỀU KHIỂN 4s / lần, xoay vòng 4 kênh: PAUSE (địch đứng hình 2s) · REWIND (địch tua về chỗ 3s trước, máu Larry tua về mức 3s trước)
+//  · ĐIỀU KHIỂN 4s / lần, xoay vòng 4 kênh: PAUSE (địch đứng hình 2s) · REWIND (anh 07/12: TUA NGƯỢC THẬT 3s, đúng tốc độ thật — cả sân chạy lùi: 2 con đi lùi, đạn / quân rút về, máu + hồi chiêu về mốc 3s trước; chỉ VOL+ và hẹn giờ điều khiển của Larry giữ nguyên)
 //    · MUTE (địch câm 3s: chỉ đi lại, không ra chiêu; cả sân im 0.5s) · VS (HUD đổi thành "<meme> VS <địch>", Larry hoá 1 meme đánh mạnh trong 4s, nạp sẵn 15 stack).
-//    Hoạt cảnh mỗi lần bấm (TV co thành vạch → bung + chữ OSD góc màn) gói trong ≤1s cho trận không dài.
+//    Mỗi lần bấm: tiếng bấm + chữ OSD góc màn. Chớp màn TV (co thành vạch → bung) CHỈ khi biến thân / về Larry (anh 07/12). PAUSE: meme địch phủ nhiễu nhẹ.
 //  · THUA: không vỡ — dừng ở 1 máu, điều khiển to hiện ra bấm nút nguồn, TV tắt (co vạch → chấm → đen) → hết trận.
 const NL_TPS=60*GAME_SPEED*TIME_SCALE, _nlS=s=>Math.round(s*NL_TPS);
-const NL_VOL_T=_nlS(1.2), NL_VOL_FIRST=_nlS(1.0), NL_VOL_N=6, NL_VOL_DMG=[6,66,666], NL_DOT_T=_nlS(0.14);
+const NL_VOL_T=_nlS(1.2), NL_VOL_FIRST=_nlS(1.0), NL_VOL_N=6, NL_VOL_DMG=[6,66,666], NL_WAVE_GO=_nlS(0.24), NL_WAVE_T=_nlS(0.36);   // khung màn TV nhiễu sóng toả từ Larry: 0.24s nở tới quá địch xa nhất → mờ tắt tới 0.36s
 const NL_REM_T=_nlS(4), NL_CRT_T=_nlS(0.34), NL_OSD_T=_nlS(1.0);
-const NL_PAUSE_T=_nlS(2), NL_MUTE_T=_nlS(3), NL_HUSH_T=_nlS(0.5), NL_REW_BACK=_nlS(3), NL_REW_ANIM=_nlS(0.55), NL_VS_T=_nlS(4);
+const NL_PAUSE_T=_nlS(2), NL_MUTE_T=_nlS(3), NL_HUSH_T=_nlS(0.5), NL_REW_BACK=_nlS(3), NL_VS_T=_nlS(4);
 const NL_OFF_RISE=_nlS(0.35), NL_OFF_PRESS=_nlS(0.5), NL_OFF_SQ=_nlS(0.68), NL_OFF_DOT=_nlS(0.86), NL_OFF_FADE=_nlS(1.1), NL_OFF_END=_nlS(1.35);
-const NL_POOL=['screamcat','ricardo','cheems','gigachad','boxingcat','bruceleecat'], NL_SLOT0=120;   // meme đánh mạnh Larry hoá thành (ô phụ 120+, không đụng ô Summoner 40+)
+// 📺 VS: meme Larry có thể hoá thành (ô phụ 120+, không đụng ô Summoner 40+). Anh 07/12: CHỈ con ĐÁNH ĐƯỢC NGAY trong 4s biến thân, KHÔNG lấy con có buff / hồi máu
+//    tác động lên Larry (máu dùng chung), không con gọi quân / để vật thể ở lại sân, không con cơ chế cần thời gian (tích, nghi lễ, vẽ, đếm ngược).
+//    Đã loại: doge (Buff Doge hồi máu + tăng máu tối đa), vampirecat / friend (hút máu), catvader (rút kiếm đóng băng cả trận), kingcheems / germancat / suscat / bibilabu (gọi quân),
+//    trollface (nuốt địch), applecat / knifecat (vật thể ở lại / bay về chủ), uiacat / kermit (đổi dạng theo máu), maxwell / lebronsunshine / aliencat / holycat (cần tích / chờ).
+const NL_POOL=['screamcat','ricardo','cheems','gigachad','boxingcat','bruceleecat','popcat','beluga','grumpycat','yellingwomen','capybara','drivercat','smartguy','slapcat','mlemcat','berserkcat','alottadameguy','doorbellchud','cornelius'], NL_SLOT0=120, NL_PICKS=2;
 const NL_CH=[{k:'pause',ch:2,lb:'PAUSE'},{k:'vs',ch:3,lb:'VS'},{k:'rewind',ch:4,lb:'REWIND'},{k:'mute',ch:5,lb:'MUTE'}];   // VS ra sớm (lần bấm 2): hoá meme 4s đẩy cú 666 về ~20–22s video · REWIND sau đó = lật kèo cuối trận
 const NL_LED=[0.879,0.567];   // đèn hồng ngoại đầu điều khiển trên ảnh avatar (đo trên ảnh ghép 395×420)
 const NL_REMOTE_IMG=new Image();   // điều khiển to lúc tắt TV (ảnh gốc của phim Larry TV) — chỉ nạp khi trận có Larry
 const NL_COL=['#3dff5a','#ffd84a','#ff3b30'];
+let nlHist=[], nlRew=null, _nlRewAcc=0;   // ◀◀ REWIND: lịch sử 3s của cả sân (mỗi nhịp 1 bản chụp) · đang tua
 let nlDots=[], nlCrt=null, nlOsd=null, nlOff=null, nlBlack=false, nlFx=[], _nlCv=null, _nlNoise=null;
 var nlHushUntil=-1;   // MUTE: cả sân im tới tick này (var: playSample đọc được ở mọi lúc)
 const _nlH=a=>{ const s=Math.sin(a*12.9898+78.233)*43758.5453; return s-Math.floor(s); }, _nlCl=v=>v<0?0:v>1?1:v, _nlE=k=>k*k*(3-2*k);
 // 📦 trận có Larry → nạp sẵn ảnh 6 meme có thể hoá thành (cùng cách Summoner Cat) + ảnh điều khiển to
 function _nlPoolSlots(){ const out=[]; if(!(picks||[]).some(p=>{ const c=roster[p]; return c && c.charKey==='normallarry'; })) return out;
   if(!NL_REMOTE_IMG.src) NL_REMOTE_IMG.src='assets/img/larrytv/LTV_REMOTE.png';
-  NL_POOL.forEach((k,j)=>{ const r=roster.find(x=>x.charKey===k); if(!r) return; _slotCharOverride[NL_SLOT0+j]=r; out.push(NL_SLOT0+j); if(window.ASSETS) ASSETS.loadChar(k); }); return out; }
-function _nlSt(f){ return f._nl||(f._nl={vol:0, tier:0, volCD:NL_VOL_FIRST, rem:NL_REM_T, ch:0, hist:[], led:0, rew:null, tgt:null}); }
+  NL_POOL.forEach((k,j)=>{ const r=roster.find(x=>x.charKey===k); if(r) _slotCharOverride[NL_SLOT0+j]=r; }); return out; }   // chỉ gán ô (không nạp gì) — ảnh + tiếng của 2 con bốc sẵn nạp ở _nlPick
+const _nlOk=k=>{ const j=NL_POOL.indexOf(k); return j>=0 && !!_slotCharOverride[NL_SLOT0+j] && !fighters.some(o=>o.type===k); };
+// 🎲 đầu trận bốc sẵn 2 meme sẽ hoá (theo dãy random của trận → cùng seed ra cùng con) rồi nạp ảnh + tiếng đủ của đúng 2 con đó (không nạp cả bể cho nhẹ RAM)
+function _nlPick(N){ const c=NL_POOL.filter(_nlOk); N.picks=[]; N.vsN=0;
+  while(N.picks.length<NL_PICKS && c.length) N.picks.push(c.splice(Math.floor(Math.random()*c.length),1)[0]);
+  for(const k of N.picks){ const slot=NL_SLOT0+NL_POOL.indexOf(k), go=()=>{ let n=0; _loadSlotImgs(slot,()=>{ if(++n===13) _applyNoMaskFlags(); }); };
+    if(window.ASSETS) ASSETS.loadChar(k).then(go,go); else go(); } }
+function _nlSt(f){ return f._nl||(f._nl={vol:0, tier:0, volCD:NL_VOL_FIRST, rem:NL_REM_T, ch:0, led:0, tgt:null}); }
 // đầu điều khiển (đèn hồng ngoại) theo khung hình vừa vẽ
 function _nlLedXY(f){ const v=f._nlVis; if(!v) return [f.x+f.size*0.8, f.y-f.size*0.2]; return [v.x+(v.fl?-1:1)*(NL_LED[0]-0.5)*v.w, v.y+(NL_LED[1]-0.5)*v.h]; }
 // ⏱️ gọi trong _updateCore
 function _nlTick(f){ const N=_nlSt(f); if(f.dead || f._nlOff) return;
+  if(!N.picks) _nlPick(N);
   if(N.led>0) N.led--;
-  if(N.rew) _nlRewTick(f,N);
-  else { N.hist.push({hp:f.hp, p:fighters.filter(o=>o.team!==f.team && !o.dead).map(o=>[o,o.x,o.y])}); if(N.hist.length>NL_REW_BACK) N.hist.shift(); }   // 📼 lịch sử 3s cho REWIND
   if((f._entryTimer||0)>0 || !fighters.some(o=>o.team!==f.team && !o.dead)) return;   // hết địch (trận xong) thì thôi bấm
   if((f.stun||0)>0 || _hardCC(f)) return;
   if(--N.volCD<=0){ N.volCD=NL_VOL_T; _nlVolPress(f,N); }
   if(--N.rem<=0){ N.rem=NL_REM_T; _nlRemote(f,N); } }
-// 🔊 VOL+ : bấm 1 nút → chấm hồng ngoại bay vào địch gần nhất
+// 🔊 VOL+ : bấm 1 nút → KHUNG MÀN TV nhiễu sóng TOẢ RA từ người Larry (anh 07/12: bỏ chấm đỏ, rồi bỏ tia bắn từ điều khiển) — nở dần,
+//    viền quét qua địch nào (meme + quân triệu hồi) thì địch đó ăn dame của nấc; mỗi lần bấm chỉ cộng 1 nút âm lượng
+const _nlFoes=f=>{ const o=fighters.filter(x=>x.team!==f.team && !x.dead && !(x.hp<=0)); for(const A of _hpSummonArrays()) for(const u of A) if(u && !u.dead && u.team!==f.team && !(u.hp!==undefined && u.hp<=0)) o.push(u); return o; };
 function _nlVolPress(f,N){ const e=_findClosestEnemy(f.team,f.x,f.y); if(!e) return; N.tgt=e; N.led=_nlS(0.12);
-  const p=_nlLedXY(f); nlDots.push({f,e,x0:p[0],y0:p[1],t:0}); playSample('ltv_click',0.5); }
-function _nlDotHit(d){ const f=d.f, e=d.e, N=_nlSt(f); if(f.dead || !e || e.dead || (e.hp!==undefined && e.hp<=0)) return;
+  const cx=f.x, cy=f.y-f.size*0.15; let R=0; for(const o of _nlFoes(f)) R=Math.max(R,Math.abs(o.x-cx)+(o.size||20)*0.4,Math.abs(o.y-cy)/0.75+(o.size||20)*0.4);
+  nlDots.push({f,e,cx,cy,R:R*1.12+12,t:0,tier:N.tier,hit:new Set(),inc:false,sd:tick%97}); playSample('ltv_click',0.5); }
+function _nlWaveR(d){ return d.R*(1-Math.pow(1-_nlCl(d.t/NL_WAVE_GO),2)); }
+function _nlWaveTick(d){ const f=d.f; if(f.dead || (!fighters.includes(f) && !f._nlAway)) return; const r=_nlWaveR(d);
+  for(const o of _nlFoes(f)){ if(d.hit.has(o) || Math.abs(o.x-d.cx)>r || Math.abs(o.y-d.cy)>r*0.75) continue; d.hit.add(o); _nlDotHit(d,o); } }
+function _nlDotHit(d,e){ const f=d.f, N=_nlSt(f); if(f.dead || !e || e.dead || (e.hp!==undefined && e.hp<=0)) return;
   if(!fighters.includes(f) && !f._nlAway) return;
-  const dmg=NL_VOL_DMG[N.tier];
+  const dmg=NL_VOL_DMG[d.tier];
   if(e instanceof Fighter) e.takeDamage(dmg,f); else _summonTakeDamage(e,dmg,f);
+  if(d.inc) return; d.inc=true;   // 1 lần bấm = 1 nút âm lượng (dù quét trúng mấy con)
   if(N.vol<NL_VOL_N) N.vol++;
   playSample('nl_vol',0.45+0.15*N.tier,null,1+0.06*N.vol+0.22*N.tier);
   if(N.tier===2){ addShake(14,16); playSample('nl_max',0.95); nlFx.push({k:'max',e,t:0,T:_nlS(0.7)});
-    if(fighters.includes(e) && !_hardCC(e) && !HR_IMMUNE.has(e.type)){ const a=Math.atan2(e.y-f.y,e.x-f.x); e.vx+=Math.cos(a)*9; e.vy+=Math.sin(a)*9; } }
+    if(fighters.includes(e) && !_hardCC(e) && !HR_IMMUNE.has(e.type)){ const a=Math.atan2(e.y-d.cy,e.x-d.cx); e.vx+=Math.cos(a)*9; e.vy+=Math.sin(a)*9; } }
   else addShake(2+N.tier*4,6);
   if(N.vol>=NL_VOL_N && N.tier<2){ N.tier++; N.vol=0; nlFx.push({k:'up',e,t:0,T:_nlS(0.6),tier:N.tier}); } }
 // 📺 bấm điều khiển: chuyển kênh (co vạch → bung) + tác dụng của kênh
 function _nlCrtStart(){ nlCrt={t:0}; }
-function _nlCanVs(f){ return fighters.includes(f) && !f._nlAway && !_hardCC(f) && !(f.stun>0) && NL_POOL.some((k,j)=>_slotCharOverride[NL_SLOT0+j] && !fighters.some(o=>o.type===k)); }
+function _nlCanVs(f){ return fighters.includes(f) && !f._nlAway && !_hardCC(f) && !(f.stun>0) && NL_POOL.some(_nlOk); }
 function _nlRemote(f,N){ let c=NL_CH[N.ch%NL_CH.length]; if(c.k==='vs' && !_nlCanVs(f)){ N.ch++; c=NL_CH[N.ch%NL_CH.length]; }
-  N.ch++; N.led=_nlS(0.2); playSample('ltv_click',1.0); playSample('ltv_static',0.4,0.3); _nlCrtStart();
+  N.ch++; N.led=_nlS(0.2); playSample('ltv_click',1.0);
+  if(c.k==='vs'){ playSample('ltv_static',0.4,0.3); _nlCrtStart(); }   // 📺 chớp màn TV (co vạch → bung) CHỈ dùng cho biến thân (anh 07/12)
   nlOsd={t:0,ch:c.ch,lb:c.lb,k:c.k};
   const foes=fighters.filter(o=>o.team!==f.team && !o.dead);
   if(c.k==='pause'){ for(const o of foes) o._nlPauseT=NL_PAUSE_T; }
   else if(c.k==='mute'){ for(const o of foes){ o._nlMuteT=NL_MUTE_T; _stopFighterSfx(o); } nlHushUntil=tick+NL_HUSH_T; }
-  else if(c.k==='rewind') _nlRewStart(f,N);
+  else if(c.k==='rewind') _nlRewStart(f);
   else if(c.k==='vs') _nlTransform(f); }
-// ◀◀ REWIND: chạy NGƯỢC lịch sử 3s trong 0.55s — địch trôi lùi đúng đường cũ, máu Larry tua về mức 3s trước (chỉ tăng, không giảm)
-function _nlRewStart(f,N){ if(N.hist.length<4) return; const H=N.hist; N.hist=[]; N.rew={t:0,H,hp0:f.hp,hp1:Math.max(f.hp,H[0].hp)};
-  for(const s of H[H.length-1].p) s[0]._nlRewT=NL_REW_ANIM+2; playSample('nl_rewind',0.9); }
-function _nlRewTick(f,N){ const R=N.rew; R.t++; const e=_nlE(_nlCl(R.t/NL_REW_ANIM)), S=R.H[Math.round((R.H.length-1)*(1-e))];
-  for(const [o,x,y] of S.p){ if(o.dead || !fighters.includes(o)) continue; o.x=x; o.y=y; o.vx=0; o.vy=0; }
-  f.hp=Math.round(R.hp0+(R.hp1-R.hp0)*e);
-  if(R.t>=NL_REW_ANIM){ if(R.hp1>R.hp0) floatTexts.push({x:f.x,y:f.y-f.size-26,text:'◀◀ +'+(R.hp1-R.hp0),color:'#3dff5a',life:50,big:true}); N.rew=null; } }
+// ◀◀ REWIND (anh 07/12: "rút lùi theo thời gian thật, chuẩn, không tua nhanh"): mỗi nhịp chụp lại CẢ SÂN (meme, đạn, quân triệu hồi, vật thể skill);
+//    tua = phát ngược từng bản chụp đúng 1 nhịp / 1 nhịp → 3s tua mất đúng 3s, ai cũng đi lùi, đạn bay ngược về chủ, quân vừa gọi chui lại, máu / hồi chiêu / stack về mốc cũ.
+//    Giữ nguyên (không tua): trạng thái điều khiển + VOL+ của Larry (_nl), hạt / chữ bay. Đang hoá meme (VS) thì không ghi (lịch sử xoá).
+const NL_REW_SKIP=new Set(['_nl','_nlVis','_nlPauseT','_nlMuteT','_nlRewT','_nlAway','_nlOv','_nlHost','_nlT','_nlOff','_nlOffDone']);
+function _nlRewArrs(){ return [fighters, projectiles, bombs, rfHands, duoWords, vbBees,
+  acFx, airCracks, alienUfos, apples, arDust, arPoofs, arStoneBits, bananaPeels, batRangs, batSwarm, bbFx, bbSum, bcFx, bcToasts, blackHoles, bongoRings, btcCats, btcFx, bxFx, bxQuake,
+  capybaraKnives, cars, ccFx, ccKibs, cdgDust, clapFx, cmBul, cmFx, cnCooks, cnPans, cnTexts, commanderSoldiers, coughBlobs, coughGerms, cryCats, cvFx, cxFx, cxGhosts, dawaeSwarm,
+  dcRageFx, dcShards, dddComboFx, deathShards, dogeClones, dogeFx, dogeKnights, dpRipples, droolPuddles, egHitFx, egWisps, emoDmgFx, esgNotes, evilSouls, fanFx, fdSmoke, feClaws, feWaves,
+  fireBursts, fkPuffs, fkSkulls, fkWisps, flBreaks, flowerShatters, flowers, gdBooms, gdQi, germanSoldiers, gkFx, gkPits, gkSlabs, heckerBolts, hmShadows, hmWisps,
+  holyBeams, holyFires, holyLasers, hwParts, idMito, impactStars, kfFx, kingHealRings, kingLasers, kingSummonFx, knifeBoomerangs, lbBalls, lbFx, ldBlood, ldMist, ldSplats, ldSprayP,
+  lightningBolts, loadingArrows, maxwellTnts, mewingStatues, mlemSplashFx, mmFly, mmFx, mmWall, mspClones, musicNoteFx, mvPulses, mwBits, mwKitkat, mwShards, mwlFx, njKamui, njSmoke,
+  pdFx, pdPeels, pdTexts, popRingFx, psDust, psShards, rainbowTrails, rbBits, rcFx, rrRollTexts, saBolts, saxSquirtles, saxWaves, scEcho, scEmbers, scFires, scPuffs, scaredGhosts,
+  sdActors, sdFx, sdProjs, sdZzz, shcFx, slapPortals, smFx, smnCasts, smnFx, snPops, snowBursts, speedLines, stalinBlasts, stalinCharges, stvBeacons, stvFx, stvHoles, stvPools, stvShots,
+  susExplosions, susFx, susSummons, swordSlashes, sxAsh, sxBlasters, sxFx, uiaClones, vfxAnims, wgChickens, wgFallItems, yukiFish]; }
+function _nlSnapObj(o){ const p=Object.assign({},o); let n=null;
+  for(const k in p){ const v=p[k]; if(!v || typeof v!=='object' || NL_REW_SKIP.has(k)) continue;
+    if(Array.isArray(v)){ if(v.length<=256) (n||(n=[])).push([v,v.slice()]); }
+    else if(Object.getPrototypeOf(v)===Object.prototype) (n||(n=[])).push([v,Object.assign({},v)]); }
+  return {o,p,n}; }
+function _nlRestoreObj(r){ const o=r.o, p=r.p;
+  for(const k of Object.keys(o)) if(!(k in p) && !NL_REW_SKIP.has(k)) delete o[k];
+  for(const k in p) if(!NL_REW_SKIP.has(k)) o[k]=p[k];
+  if(r.n) for(const [v,c] of r.n){ if(Array.isArray(v)){ v.length=0; for(const x of c) v.push(x); } else { for(const k of Object.keys(v)) if(!(k in c)) delete v[k]; Object.assign(v,c); } } }
+// 📼 gọi CUỐI mỗi nhịp thế giới: chụp cả sân (chỉ khi trận có Larry đang ở sân)
+const _NL_EMPTY={m:[],s:null};
+function _nlRewRec(){ if(nlRew) return; if(!fighters.some(f=>f.type==='normallarry' && !f.dead && !f._nlOff)){ if(nlHist.length) nlHist=[]; return; }
+  const A=_nlRewArrs(), S=new Array(A.length);
+  for(let i=0;i<A.length;i++){ const a=A[i]; if(!a || !a.length){ S[i]=a?_NL_EMPTY:null; continue; } S[i]={m:a.slice(), s:a.length>150?null:a.map(_nlSnapObj)}; }
+  nlHist.push(S); if(nlHist.length>NL_REW_BACK) nlHist.shift(); }
+function _nlRewApply(S){ const A=_nlRewArrs(); for(let i=0;i<A.length;i++){ const a=A[i], s=S[i]; if(!a || !s) continue; a.length=0; for(const x of s.m) a.push(x); if(s.s) for(const r of s.s) _nlRestoreObj(r); } }
+function _nlRewStart(f){ if(nlHist.length<_nlS(0.5)) return; nlRew={L:f,t:0,n:nlHist.length}; _nlRewAcc=0; nlDots=[]; nlFx=[]; nlOsd=null; floatTexts.length=0;
+  for(const o of fighters) _stopFighterSfx(o);
+  playSample('nl_rew_tape',0.75,null,Math.max(0.8,Math.min(1.2,2.77/(nlHist.length/NL_TPS)))); }   // 📼 tiếng tua băng VHS rít đều, kéo dài khớp đúng thời gian tua
+// gọi thay cho cả vòng tick thế giới lúc đang tua: mỗi nhịp lùi 1 bản chụp
+function _nlRewPlay(){ _nlRewAcc+=GAME_SPEED*TIME_SCALE;
+  while(_nlRewAcc>=1 && nlRew){ _nlRewAcc-=1; nlRew.t++; const S=nlHist.pop(); if(S) _nlRewApply(S);
+    if(nlCrt && ++nlCrt.t>=NL_CRT_T) nlCrt=null; if(nlOsd && ++nlOsd.t>=NL_OSD_T) nlOsd=null;
+    if(!nlHist.length){ nlRew=null; _nlRewAcc=0; playSample('ltv_click',0.9); } } }
 // VS: Larry hoá 1 meme đánh mạnh 4s (máu dùng chung), nạp sẵn 15 stack
 function _nlStack(m){ const k=m.type;
   if(k==='screamcat'){ m._scMax=150; m._scPop=18; }
@@ -14140,8 +14190,10 @@ function _nlStack(m){ const k=m.type;
   else if(k==='gigachad') m.size*=Math.pow(1.02,15);
   else if(k==='boxingcat') m._bx={st:'warm',t:0,inc:BX_INC0,dmg:150,w:0}; }
 function _nlTransform(L){ const idx=fighters.indexOf(L); if(idx<0) return;
-  const opts=NL_POOL.filter((k,j)=>_slotCharOverride[NL_SLOT0+j] && !fighters.some(o=>o.type===k)); if(!opts.length) return;
-  const key=opts[Math.floor(Math.random()*opts.length)], slot=NL_SLOT0+NL_POOL.indexOf(key);
+  const N=_nlSt(L); if(!N.picks) _nlPick(N); let key=null;
+  for(let i=0;i<N.picks.length && !key;i++){ const k=N.picks[(N.vsN+i)%N.picks.length]; if(_nlOk(k)) key=k; }   // lần VS thứ 1 → con bốc 1, lần 2 → con bốc 2, …
+  if(!key){ const opts=NL_POOL.filter(_nlOk); if(!opts.length) return; key=opts[0]; }
+  N.vsN++; const slot=NL_SLOT0+NL_POOL.indexOf(key);
   const m=new Fighter(slot,L.team,L.x,L.y);
   m.maxHp=L.maxHp; m.hp=L.hp; m._hpTrail=L._hpTrail; m._entryTimer=0; m._introLock=6; m.vx=0; m.vy=0; m._nlHost=L; m._nlT=NL_VS_T;
   _nlStack(m); L._nlAway=m; fighters[idx]=m;
@@ -14149,7 +14201,7 @@ function _nlTransform(L){ const idx=fighters.indexOf(L); if(idx<0) return;
   spawnParticles(m.x,m.y,'#e8f4ff',14,false,true); }
 function _nlRevert(m){ const L=m._nlHost; if(!L) return null; const i=fighters.indexOf(m); _stopFighterSfx(m);
   L.x=m.x; L.y=m.y; L.vx=0; L.vy=0; L.stun=0; L.hp=Math.max(1,Math.min(L.maxHp,Math.round(m.hp))); L._hpTrail=m._hpTrail; L._nlAway=null;
-  m._nlHost=null; m.dead=true; if(i>=0) fighters[i]=L; _nlHudBack(L); const N=_nlSt(L); N.rem=NL_REM_T; N.hist=[]; return L; }
+  m._nlHost=null; m.dead=true; if(i>=0) fighters[i]=L; _nlHudBack(L); const N=_nlSt(L); N.rem=NL_REM_T; return L; }
 function _nlHudBack(L){ const o=L._nlOv; if(!o) return; L._nlOv=null; const so=L.slotIdx; if(o.has) _slotCharOverride[so]=o.v; else delete _slotCharOverride[so]; }
 function _nlClearOv(){ for(const k of Object.keys(_slotCharOverride)) if(_slotCharOverride[k] && _slotCharOverride[k]._nlOv) delete _slotCharOverride[k]; }   // vào trận mới: bỏ tên tạm còn sót
 // 💀 THUA: ghim 1 máu → điều khiển to bấm nút nguồn → TV tắt → đen
@@ -14162,7 +14214,7 @@ function _nlOffTick(){ const O=nlOff; O.t++;
     L.takeDamage(99999,O.atk,false,false,'',null,false,true); } }
 // 🌍 gọi trong vòng tick thế giới
 function _nlWorldTick(){
-  for(let i=nlDots.length-1;i>=0;i--){ const d=nlDots[i]; if(++d.t>=NL_DOT_T){ nlDots.splice(i,1); _nlDotHit(d); } }
+  for(let i=nlDots.length-1;i>=0;i--){ const d=nlDots[i]; d.t++; if(d.t<=NL_WAVE_GO+1) _nlWaveTick(d); if(d.t>=NL_WAVE_T) nlDots.splice(i,1); }
   for(let i=nlFx.length-1;i>=0;i--) if(++nlFx[i].t>=nlFx[i].T) nlFx.splice(i,1);
   if(nlCrt && ++nlCrt.t>=NL_CRT_T) nlCrt=null;
   if(nlOsd && ++nlOsd.t>=NL_OSD_T) nlOsd=null;
@@ -14170,24 +14222,40 @@ function _nlWorldTick(){
     if(--m._nlT<=0 || !fighters.some(o=>o.team!==m.team && !o.dead)){   // hết 4s (hoặc địch đã gục) → bấm về kênh Larry
       if(_nlRevert(m)){ _nlCrtStart(); nlOsd={t:0,ch:1,lb:'LARRY',k:'back'}; playSample('ltv_click',1.0); playSample('ltv_static',0.4,0.3); } } }
   if(nlOff) _nlOffTick(); }
-// 🛋️ (07/12, thử 4 trận: trượt né thì meme cận chiến không với tới → thắng 1000/1000, chán) NGỒI YÊN xem TV: chỉ trôi theo lực đẩy rồi dừng dần
-function _nlMove(f){ f.vx*=0.86; f.vy*=0.86; f.x+=f.vx; f.y+=f.vy; }
 // ── VẼ (thế giới) ──
 function _nlDrawOver(){ const u=W/480;
   for(const f of fighters){ if(f.type!=='normallarry' || f.dead) continue; const N=f._nl; if(!N) continue;
     if(N.led>0){ const p=_nlLedXY(f), k=N.led/_nlS(0.2), r=9*u*(0.6+0.6*k); ctx.save(); ctx.globalCompositeOperation='lighter'; const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r);
       g.addColorStop(0,'rgba(255,240,240,0.95)'); g.addColorStop(0.35,'rgba(255,40,40,0.8)'); g.addColorStop(1,'rgba(255,0,0,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p[0],p[1],r,0,Math.PI*2); ctx.fill(); ctx.restore(); }
     if(!f._nlOff) _nlVolDraw(f,N,u); }
-  for(const d of nlDots){ const e=d.e; if(!e) continue; const k=d.t/NL_DOT_T, x=d.x0+(e.x-d.x0)*k, y=d.y0+(e.y-e.size*0.2-d.y0)*k, px=d.x0+(e.x-d.x0)*Math.max(0,k-0.35), py=d.y0+(e.y-e.size*0.2-d.y0)*Math.max(0,k-0.35);
-    ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.strokeStyle='rgba(255,40,40,0.55)'; ctx.lineWidth=3*u; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(x,y); ctx.stroke();
-    ctx.fillStyle='#ff3b30'; ctx.beginPath(); ctx.arc(x,y,3.4*u,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,1.5*u,0,Math.PI*2); ctx.fill(); ctx.restore(); }
-  for(const q of nlFx){ const e=q.e; if(!e) continue; const k=q.t/q.T;
-    if(q.k==='up' || q.k==='max'){ const big=q.k==='max', fs=(big?34:20)*u*(1+0.25*Math.sin(Math.min(1,k*4)*Math.PI)), tx=big?'MAX VOLUME':'VOL ×'+NL_VOL_DMG[q.tier];
-      ctx.save(); ctx.globalAlpha=k>0.75?(1-k)/0.25:1; ctx.font=`900 ${Math.round(fs)}px "Courier New",monospace`; ctx.textAlign='center'; ctx.textBaseline='middle';
-      const y=e.y-e.size*(big?3.3:2.2)-k*10*u, jx=big?(_nlH(q.t*3.1)-0.5)*6*u:0, hw=ctx.measureText(tx).width/2+4*u, cx=Math.max(hw,Math.min(W-hw,e.x))+jx; ctx.lineWidth=5*u; ctx.strokeStyle='#000'; ctx.strokeText(tx,cx,y); ctx.fillStyle=NL_COL[big?2:q.tier]; ctx.fillText(tx,cx,y); ctx.restore(); } }
+  for(const d of nlDots) _nlWaveDraw(d,u);
+  // (07/12) chữ VOL ×66 / MAX VOLUME không nổi trên đầu địch nữa (đè tên tiêu đề) → hiện ở dòng đầu băng mép dưới (_nlScreenPost)
+  // ⏸️ PAUSE (anh 07/12): meme địch đứng hình phủ NHIỄU NHẸ (tuyết TV ôm đúng hình meme + 1 vạch dò băng) — ảnh meme không đổi
+  for(const o of fighters){ if(o.dead || !((o._nlPauseT||0)>0) || o._nlPauseT>9000) continue; _nlPauseNoise(o); }
   // 🔇 MUTE: chữ dưới chân địch đang câm
   for(const o of fighters){ if(o.dead || !((o._nlMuteT||0)>0)) continue; ctx.save(); ctx.font=`900 ${Math.round(11*u)}px "Courier New",monospace`; ctx.textAlign='center'; ctx.textBaseline='top';
     const y=_footY2(o)+20*u; ctx.lineWidth=3*u; ctx.strokeStyle='#000'; ctx.strokeText('MUTE',o.x,y); ctx.fillStyle='#3dff5a'; ctx.fillText('MUTE',o.x,y); ctx.restore(); } }
+// ⏸️ nhiễu nhẹ ôm theo hình meme (khung vừa vẽ, đúng phép biến đổi thật _lastSprite.xf) — tuyết đổi mỗi 3 nhịp
+let _nlPzC=null;
+function _nlPauseNoise(o){ const S=o._lastSprite; if(!S || !S.img || !S.dw) return; const L=_bxdLocal(o), k=_bxdPx(L), w=S.dw, h=S.dh, cw=Math.ceil(w*k)+2, ch=Math.ceil(h*k)+2;
+  const c=_nlPzC||(_nlPzC=document.createElement('canvas')); if(c.width<cw||c.height<ch){ c.width=Math.max(c.width,cw); c.height=Math.max(c.height,ch); }
+  const g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.clearRect(0,0,c.width,c.height);
+  try{ g.drawImage(S.img,S.sx,S.sy,S.sw,S.sh,0,0,w*k,h*k); }catch(_){ return; }
+  g.globalCompositeOperation='source-atop'; g.imageSmoothingEnabled=false; const nz=_nlNoiseCv(), px=Math.max(2,Math.round(ctx.canvas.width/480*1.8)), sd=Math.floor(tick/3);
+  for(let y=-((sd*37)%160)*px; y<ch; y+=160*px) for(let x=-((sd*53)%90)*px; x<cw; x+=90*px) g.drawImage(nz,x,y,90*px,160*px);
+  const ly=((tick*0.9)%(ch*1.4))-ch*0.2; g.fillStyle='rgba(255,255,255,0.9)'; g.fillRect(0,ly,cw,Math.max(2,ch*0.025));   // vạch dò băng trôi xuống
+  g.globalCompositeOperation='source-over';
+  ctx.save(); ctx.globalAlpha=0.25; ctx.transform(L.a,L.b,L.c,L.d,L.e,L.f); ctx.drawImage(c,0,0,cw,ch,-w/2,-h/2,cw/k,ch/k); ctx.restore(); }
+// 📺 khung màn TV nhiễu sóng toả ra: viền chữ nhật 4:3 bo góc như màn TV cũ, ruột viền là tuyết đen trắng trôi, 2 mép màu nấc âm lượng — nở từ người Larry, mờ dần khi nở hết
+function _nlWaveDraw(d,u){ const r=_nlWaveR(d); if(r<4) return; const hh=r*0.75, k=d.t/NL_WAVE_GO, a=k<=1?1-0.35*k:0.65*(1-_nlCl((d.t-NL_WAVE_GO)/(NL_WAVE_T-NL_WAVE_GO)));
+  if(a<=0.01) return; const bw=Math.min(r*0.5,(9+d.tier*3)*u), cr=r*0.14, px=2.2*u, nz=_nlNoiseCv(), col=NL_COL[d.tier], x0=d.cx-r, y0=d.cy-hh;
+  const RR=(x,y,w,h,q)=>{ if(ctx.roundRect) ctx.roundRect(x,y,w,h,q); else ctx.rect(x,y,w,h); };
+  ctx.save(); ctx.globalAlpha=a; ctx.beginPath(); RR(x0,y0,2*r,2*hh,cr); RR(x0+bw,y0+bw,2*r-2*bw,2*hh-2*bw,Math.max(0,cr-bw)); ctx.clip('evenodd');
+  ctx.imageSmoothingEnabled=false; const sx=((d.sd*13+tick*5)%90)*px, sy=((d.sd*7+tick*3)%160)*px;
+  for(let y=y0-sy; y<d.cy+hh; y+=160*px) for(let x=x0-sx; x<d.cx+r; x+=90*px) ctx.drawImage(nz,x,y,90*px,160*px);   // tuyết trôi trong viền
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha=a; ctx.lineWidth=1.4*u; ctx.strokeStyle=col; ctx.beginPath(); RR(x0,y0,2*r,2*hh,cr); ctx.stroke();
+  ctx.beginPath(); RR(x0+bw,y0+bw,2*r-2*bw,2*hh-2*bw,Math.max(0,cr-bw)); ctx.stroke(); ctx.restore(); }
 // thanh âm lượng kiểu TV cũ dưới chân địch đang bị nhắm: 6 nút cao dần + "×6 / ×66 / ×666"
 function _nlVolDraw(f,N,u){ const e=N.tgt; if(!e || e.dead || (e.hp!==undefined && e.hp<=0)) return; if(e instanceof Fighter && !fighters.includes(e)) return;
   const n=NL_VOL_N, cw=7*u, ch=12*u, g=2.2*u, tw=n*cw+(n-1)*g, x0=e.x-tw/2+6*u, yb=_footY2(e)+4*u+ch, col=NL_COL[N.tier];
@@ -14214,19 +14282,22 @@ function _nlScreenPost(){
   if(nlBlack){ const C=ctx.canvas; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#000'; ctx.fillRect(0,0,C.width,C.height); ctx.restore(); return; }
   if(nlOff){ _nlOffDraw(); return; }
   const C=ctx.canvas, u=C.width/480;
-  // ◀◀ đang tua: sọc nhiễu VHS trôi xuống
-  const L=fighters.find(f=>f.type==='normallarry' && f._nl && f._nl.rew);
-  if(L){ const k=L._nl.rew.t/NL_REW_ANIM; ctx.save(); ctx.setTransform(1,0,0,1,0,0); const nz=_nlNoiseCv(); ctx.imageSmoothingEnabled=false;
-    for(let i=0;i<2;i++){ const y=((k*1.7+i*0.5)%1)*C.height, bh=C.height*0.035; ctx.globalAlpha=0.55; ctx.drawImage(nz,0,(i*40)%150,90,6,0,y,C.width,bh); } ctx.restore(); }
+  // ◀◀ đang tua: 1 sọc nhiễu VHS trôi lên + dấu tua kiểu đầu băng
+  if(nlRew){ const k=nlRew.t/NL_TPS; ctx.save(); ctx.setTransform(1,0,0,1,0,0); const nz=_nlNoiseCv(); ctx.imageSmoothingEnabled=false;
+    const y=(1-((k*0.45)%1))*C.height, bh=C.height*0.03; ctx.globalAlpha=0.5; ctx.drawImage(nz,0,(nlRew.t*7)%150,90,6,0,y,C.width,bh); ctx.restore(); }
   if(nlCrt){ const T=NL_CRT_T, t=nlCrt.t, a=T*0.4;
     if(t<a){ const k=_nlE(t/a); _nlSqueeze(1-0.985*k,1+0.05*k,k); }
     else { const k=_nlE((t-a)/(T-a)); _nlSqueeze(0.015+0.985*k,1.05-0.05*k,1-k); _nlNoiseOver(0.45*(1-k),k*0.6); } }
-  // chữ OSD góc trên trái (xanh kiểu đầu băng)
-  const x=20*u, y=C.height*0.035; ctx.save(); ctx.setTransform(1,0,0,1,0,0);
-  if(nlOsd){ const k=nlOsd.t/NL_OSD_T; ctx.globalAlpha=k>0.8?(1-k)/0.2:1; _nlTxt('CH '+String(nlOsd.ch).padStart(2,'0'),x,y,34*u,'#3dff5a');
-    const lb=nlOsd.k==='pause'?'II  PAUSE':nlOsd.k==='rewind'?'<<  REWIND':nlOsd.k==='mute'?'MUTE':nlOsd.k==='vs'?'VS':nlOsd.lb; _nlTxt(lb,x,y+40*u,24*u,'#3dff5a'); ctx.globalAlpha=1; }
-  else if(fighters.some(o=>(o._nlPauseT||0)>0 && o._nlPauseT<9000) && tick%40<26) _nlTxt('II  PAUSE',x,y,24*u,'#3dff5a');
-  else if(fighters.some(o=>(o._nlMuteT||0)>0)) _nlTxt('MUTE',x,y,24*u,'#3dff5a');
+  // chữ OSD kiểu đầu băng: 1 DÒNG sát mép dưới màn (07/12: góc trên đè tên tiêu đề, dòng trên nữa đè câu CTA lúc máy zoom gần)
+  const x=18*u, y=C.height*0.952, fs=24*u; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.font=`900 ${Math.round(fs)}px "Courier New",monospace`; const sp=ctx.measureText(' ').width;
+  const line=(parts,col)=>{ let cx=x; for(const [t,show] of parts){ if(show!==false) _nlTxt(t,cx,y,fs,col); ctx.font=`900 ${Math.round(fs)}px "Courier New",monospace`; cx+=ctx.measureText(t).width+sp*1.5; } };
+  if(nlRew){ const r=Math.max(0,(nlRew.n-nlRew.t)/NL_TPS); line([['◀◀',nlRew.t%36<26],['REWIND'],['-0:0'+r.toFixed(1)]],'#fff'); }   // ◀◀ REWIND + đồng hồ lùi (ưu tiên hơn chữ kênh)
+  else if(nlOsd){ const k=nlOsd.t/NL_OSD_T; ctx.globalAlpha=k>0.8?(1-k)/0.2:1;
+    const lb=nlOsd.k==='pause'?'II PAUSE':nlOsd.k==='rewind'?'◀◀ REWIND':nlOsd.k==='mute'?'MUTE':nlOsd.k==='vs'?'VS':nlOsd.lb; line([['CH '+String(nlOsd.ch).padStart(2,'0')],[lb]],'#3dff5a'); ctx.globalAlpha=1; }
+  else if(nlFx.some(q=>q.k==='up' || q.k==='max')){ const q=nlFx.filter(q=>q.k==='up' || q.k==='max').pop(), k=q.t/q.T, big=q.k==='max';   // 🔊 bảng âm lượng kiểu TV ở đáy màn
+    ctx.globalAlpha=k>0.75?(1-k)/0.25:1; line(big?[['VOLUME'],['||||||||||||'],['MAX']]:[['VOLUME'],['×'+NL_VOL_DMG[q.tier]]], NL_COL[big?2:q.tier]); ctx.globalAlpha=1; }
+  else if(fighters.some(o=>(o._nlPauseT||0)>0 && o._nlPauseT<9000) && tick%40<26) _nlTxt('II PAUSE',x,y,fs,'#3dff5a');
+  else if(fighters.some(o=>(o._nlMuteT||0)>0)) _nlTxt('MUTE',x,y,fs,'#3dff5a');
   ctx.restore(); }
 // 💀 tắt TV: điều khiển to trồi lên → bấm nút nguồn → khung co thành vạch → chấm → đen
 function _nlOffDraw(){ const O=nlOff, t=O.t, C=ctx.canvas, w=C.width, h=C.height, u=w/480;
@@ -16906,7 +16977,7 @@ const CHAR_FACTS = {
 };
 // giới thiệu ngắn 2-3 dòng cho màn chờ (tiếng Anh, game full English) — viết tay dựa trên cơ chế thật, không tự động cắt câu
 const CHAR_BLURB = {
-  normallarry: "Sits in a bathrobe and points the remote. VOL+ every second (6, then 66, then 666 per notch). Every 4s it changes the channel: PAUSE, REWIND, MUTE, or switch to another meme's broadcast. When it loses, it just turns the TV off.",
+  normallarry: "Wears a bathrobe and points the remote. VOL+ every second (6, then 66, then 666 per notch). Every 4s it changes the channel: PAUSE, REWIND, MUTE, or switch to another meme's broadcast. When it loses, it just turns the TV off.",
   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 10, and every strike after it deals 30 more (10, 40, 70 … up to 190), so the more hits connect, the harder it gets. The combo resets when the clip loops. Every punch fires a black ink brush stream. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
   summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls.",
   shieldcat: "Pokes with a red sword. Every 4s it raises its shield and screams one of three screams from the clip: while screaming the shield blocks ALL damage and every blocked hit adds a sword under its feet. Then SHIELD BASH: charges in for 60/80/100 (by scream length) +30 per blocked hit, with knockback and a short stun. Below 30% HP, once: SHIELD ARMY, five Shield Cats line up at the edge, scream together and charge across the whole arena (150, knockback, stun).",
@@ -22159,7 +22230,10 @@ function loadAvatars(cb){
   const _slots=[...Array.from({length:picks.length},(_,i)=>i), ..._smnPoolSlots(), ..._nlPoolSlots()];   // 📖 + ô phụ: meme Summoner Cat có thể gọi ra (nạp sẵn ảnh)
   const total=13*_slots.length; // 13 loại ảnh × số slot đang chơi
   function done(){ loaded++; if(loaded===total){ _applyNoMaskFlags(); cb(); } }
-  _slots.forEach(i=>{
+  _slots.forEach(i=>_loadSlotImgs(i,done));
+}
+// nạp 13 loại ảnh của 1 ô (gọi done() đúng 13 lần) — tách ra từ loadAvatars (07/12) để Larry nạp ảnh meme hoá thân giữa trận
+function _loadSlotImgs(i,done){
     const char=getSlotChar(i);
     if(char && char.avatarUrl){
       const img=new Image();
@@ -22262,7 +22336,6 @@ function loadAvatars(cb){
       img.onerror=()=>{ vfxImgs2[i]=null; done(); };
       img.src=char.vfxUrl2;
     } else { vfxImgs2[i]=null; done(); }
-  });
 }
 
 // tên có dạng "Tên - Biệt hiệu" → tách tên chính (trên) + biệt hiệu (dưới), bỏ dấu gạch
@@ -23854,7 +23927,6 @@ class Fighter {
     if(this.type==='slapcat' && (this._slapFreeze||0)>0){ this.vx*=0.7; this.vy*=0.7; this.x+=this.vx; this.y+=this.vy; return; }
     // 🐱 LOOOONG CAT: đầu rắn tự săn mồi (xem _lcMove), không dùng AI lang thang/đuổi địch
     if(this._stvFly){ this.vx=0; this.vy=0; return; }   // 🌌 đang bị Ngọc Ender / Iron Golem đưa lên trời
-    if(this.type==='normallarry'){ _nlMove(this); return; }   // 📺 ngồi trượt giữ khoảng cách
     if(this.type==='shieldcat' && _shcBusy(this)){ this.vx=0; this.vy=0; return; }   // 🛡️ đang đâm / gào / húc: vị trí do _shcTick lái
     if(this.type==='steve' && this._stv && this._stv.ph==='chop'){ this.vx=0; this.vy=0; return; }   // ⛏️ (anh 04/12) Steve đi lại như meme thường; nhảy bổ rìu tại chỗ (anh 05/12: không lao vào)
     if(this.type==='meowl' && _mwlBusy(this)){ this.vx=0; this.vy=0; return; }
@@ -30532,7 +30604,7 @@ function startGame(skipVsIntro){
   document.getElementById('pauseOverlay').classList.remove('visible');
   stopAllBattleMusic();
   _gameTickAccum=0;
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; nlDots=[]; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   _matchStats=Array.from({length:8},()=>({dmg:0,hits:0,healed:0,attempted:0}));
   screenShake={x:0,y:0,dur:0,str:0}; afterImages=[]; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0; _camReset(); _hitRings=[];
   loop._koTimer=null; loop._resInit=false; loop._resT=null; loop._resClick=false; loop._rtDone=false; loop._statsT=0; loop._lbPrompted=false; loop._ctaText=null; loop._mechShown=false; loop._fanDone=false; loop._wcMeowDone=false;
@@ -30970,7 +31042,7 @@ function resetGame(){
   document.getElementById('pauseOverlay').classList.remove('visible');
   _gameTickAccum=0;
   stopAllBattleMusic();
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; nlDots=[]; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
   showVsWaitScreen();
 }
@@ -32172,7 +32244,10 @@ function loop(){
   _bbDrawUnder();  // 🐕🦊 lỗ triệu hồi + đầu Doge há mõm (dưới meme)
   _cxDrawUnder(); // 💻 vệt kéo cửa sổ XP + loé sáng sau đầu + bản sao treo hình (dưới meme)
   _cmDrawUnder(); // 🎖️ sàn sepia + tối sầm + chớp lửa hắt sàn + vết cháy / vùng lửa (Commander hồi tưởng) — DƯỚI meme
-  if(hitStopFrames > 0){
+  if(nlRew){
+    _nlRewPlay();   // 📺◀◀ Larry REWIND: cả sân chạy lùi từng nhịp (không chạy logic trận)
+    fighters.forEach(f=>f.draw());
+  } else if(hitStopFrames > 0){
     hitStopFrames--; // micro freeze cho cú nặng → chỉ vẽ, không update
     fighters.forEach(f=>f.draw());
   } else if(battleFreezeTimer > 0){
@@ -32245,6 +32320,7 @@ function loop(){
       _rfWorldTick();    // 👁️ Friend Raid: 2 tay bóng tối / chuyển phase / chiêu phase 2
       _mmWorldTick();    // 🦫 Saiyan Marmot: giữ / bắn bay / ghim tường / văng khỏi sàn — chốt vị trí SAU va chạm thân
       _arPinAll();       // 🗿 tượng: ghim cứng sau MỌI lực của tick này
+      _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
       _gameTickAccum -= 1;
     }
     fighters.forEach(f=>f.draw());
@@ -37351,7 +37427,7 @@ function closeFan(){
   document.getElementById('mainMenuScreen').classList.add('active');
 }
 function _ffa3ClearArrays(){
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; nlDots=[]; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; kfFx=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
 }
 function ffa3Start(){
