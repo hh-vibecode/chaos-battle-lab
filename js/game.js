@@ -14087,7 +14087,7 @@ const NL_CH=[{k:'pause',ch:2,lb:'PAUSE'},{k:'vs',ch:3,lb:'VS'},{k:'rewind',ch:4,
 const NL_LED=[0.879,0.567];   // đèn hồng ngoại đầu điều khiển trên ảnh avatar (đo trên ảnh ghép 395×420)
 const NL_REMOTE_IMG=new Image();   // điều khiển to lúc tắt TV (ảnh gốc của phim Larry TV) — chỉ nạp khi trận có Larry
 const NL_COL=['#3dff5a','#ffd84a','#ff3b30'];
-let nlHist=[], nlRew=null, _nlRewAcc=0;   // ◀◀ REWIND: lịch sử 3s của cả sân (mỗi nhịp 1 bản chụp) · đang tua
+let nlHist=[], nlRew=null, _nlRewAcc=0; const NL_REW_SPD=1.3;   // (anh 07/12) tua ×1.3 (3s lùi ≈ 2.3s) — 1x thật thì hơi lâu   // ◀◀ REWIND: lịch sử 3s của cả sân (mỗi nhịp 1 bản chụp) · đang tua
 let nlDots=[], nlCrt=null, nlOsd=null, nlOff=null, nlBlack=false, nlFx=[], _nlCv=null, _nlNoise=null;
 var nlHushUntil=-1;   // MUTE: cả sân im tới tick này (var: playSample đọc được ở mọi lúc)
 const _nlH=a=>{ const s=Math.sin(a*12.9898+78.233)*43758.5453; return s-Math.floor(s); }, _nlCl=v=>v<0?0:v>1?1:v, _nlE=k=>k*k*(3-2*k);
@@ -14169,12 +14169,13 @@ function _nlRewRec(){ if(nlRew) return; if(!fighters.some(f=>f.type==='normallar
   for(let i=0;i<A.length;i++){ const a=A[i]; if(!a || !a.length){ S[i]=a?_NL_EMPTY:null; continue; } S[i]={m:a.slice(), s:a.length>150?null:a.map(_nlSnapObj)}; }
   nlHist.push(S); if(nlHist.length>NL_REW_BACK) nlHist.shift(); }
 function _nlRewApply(S){ const A=_nlRewArrs(); for(let i=0;i<A.length;i++){ const a=A[i], s=S[i]; if(!a || !s) continue; a.length=0; for(const x of s.m) a.push(x); if(s.s) for(const r of s.s) _nlRestoreObj(r); } }
-function _nlRewStart(f){ if(nlHist.length<_nlS(0.5)) return; nlRew={L:f,t:0,n:nlHist.length}; _nlRewAcc=0; nlDots=[]; nlFx=[]; nlOsd=null; floatTexts.length=0;
+function _nlRewStart(f){ if(nlHist.length<_nlS(0.5)) return; nlRew={L:f,t:0,n:nlHist.length,keep:fighters.filter(o=>o.team!==f.team).map(o=>[o,o.hp,o._hpTrail])}; _nlRewAcc=0;   // (anh 07/12) MÁU meme địch GIỮ NGUYÊN lúc tua — mọi thứ khác (buff, stack, hồi chiêu, vị trí…) quay về
+  nlDots=[]; nlFx=[]; nlOsd=null; floatTexts.length=0;
   for(const o of fighters) _stopFighterSfx(o);
-  playSample('nl_rew_tape',0.75,null,Math.max(0.8,Math.min(1.2,2.77/(nlHist.length/NL_TPS)))); }   // 📼 tiếng tua băng VHS rít đều, kéo dài khớp đúng thời gian tua
+  playSample('nl_rew_tape',0.75,null,Math.max(0.8,Math.min(1.6,2.77*NL_REW_SPD/(nlHist.length/NL_TPS)))); }   // 📼 tiếng tua băng VHS rít đều, kéo dài khớp đúng thời gian tua
 // gọi thay cho cả vòng tick thế giới lúc đang tua: mỗi nhịp lùi 1 bản chụp
-function _nlRewPlay(){ _nlRewAcc+=GAME_SPEED*TIME_SCALE;
-  while(_nlRewAcc>=1 && nlRew){ _nlRewAcc-=1; nlRew.t++; const S=nlHist.pop(); if(S) _nlRewApply(S);
+function _nlRewPlay(){ _nlRewAcc+=GAME_SPEED*TIME_SCALE*NL_REW_SPD;
+  while(_nlRewAcc>=1 && nlRew){ _nlRewAcc-=1; nlRew.t++; const S=nlHist.pop(); if(S){ _nlRewApply(S); for(const [o,h,tr] of nlRew.keep){ o.hp=h; o._hpTrail=tr; } }
     if(nlCrt && ++nlCrt.t>=NL_CRT_T) nlCrt=null; if(nlOsd && ++nlOsd.t>=NL_OSD_T) nlOsd=null;
     if(!nlHist.length){ nlRew=null; _nlRewAcc=0; playSample('ltv_click',0.9); } } }
 // VS: Larry hoá 1 meme đánh mạnh 4s (máu dùng chung), nạp sẵn 15 stack
