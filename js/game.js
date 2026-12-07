@@ -14067,14 +14067,14 @@ function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const 
 // ===================== 📺 LARRY — THE NORMAL ONE (anh 07/12) =====================
 // Larry trong phim Larry TV: áo choàng ngủ trùm mũ, ôm bỏng ngô, cầm điều khiển (assets/avatars/normallarry/avatarUrl.webp — ẢNH GỐC LTV_LARRY_HOOD_CUT ghép hộp bỏng ngô + điều khiển của phim, KHÔNG vẽ AI — anh 07/12).
 // (anh 07/12) Đi lại như meme thường. Cả sân = 1 kênh TV Larry đang xem.
-//  · ĐÁNH THƯỜNG = VOL+ (anh 07/12): ~1.2s chĩa điều khiển bấm 1 nút → KHUNG MÀN TV NHIỄU SÓNG TOẢ RA từ người Larry (anh 07/12: không bắn từ điều khiển) — viền chữ nhật 4:3 bằng tuyết đen trắng, viền màu nấc, quét qua ai người đó ăn dame, thanh âm lượng 6 nút DƯỚI CHÂN địch.
+//  · ĐÁNH THƯỜNG = VOL+ (anh 07/12): ~1.2s chĩa điều khiển bấm 1 nút → SÓNG TÍN HIỆU ))) toả từ người Larry về phía địch (anh 07/12: "kiểu signal, làm đơn giản thôi") — 3 vạch cung màu nấc, thanh âm lượng 6 nút DƯỚI CHÂN địch.
 //    Nấc 1: mỗi nút 6 dame → đủ 6 nút sang nấc 2 (66 / nút) → đủ 6 nút sang nấc 3 (666 / nút = MAX VOLUME).
 //  · ĐIỀU KHIỂN 4s / lần, xoay vòng 4 kênh: PAUSE (địch đứng hình 2s) · REWIND (anh 07/12: TUA NGƯỢC THẬT 3s, đúng tốc độ thật — cả sân chạy lùi: 2 con đi lùi, đạn / quân rút về, máu + hồi chiêu về mốc 3s trước; chỉ VOL+ và hẹn giờ điều khiển của Larry giữ nguyên)
 //    · MUTE (địch câm 3s: chỉ đi lại, không ra chiêu; cả sân im 0.5s) · VS (HUD đổi thành "<meme> VS <địch>", Larry hoá 1 meme đánh mạnh trong 4s, nạp sẵn 15 stack).
 //    Mỗi lần bấm: tiếng bấm + chữ OSD góc màn. Chớp màn TV (co thành vạch → bung) CHỈ khi biến thân / về Larry (anh 07/12). PAUSE: meme địch phủ nhiễu nhẹ.
 //  · THUA: không vỡ — dừng ở 1 máu, điều khiển to hiện ra bấm nút nguồn, TV tắt (co vạch → chấm → đen) → hết trận.
 const NL_TPS=60*GAME_SPEED*TIME_SCALE, _nlS=s=>Math.round(s*NL_TPS);
-const NL_VOL_T=_nlS(1.2), NL_VOL_FIRST=_nlS(1.0), NL_VOL_N=6, NL_VOL_DMG=[6,66,666], NL_WAVE_GO=_nlS(0.24), NL_WAVE_T=_nlS(0.36);   // khung màn TV nhiễu sóng toả từ Larry: 0.24s nở tới quá địch xa nhất → mờ tắt tới 0.36s
+const NL_VOL_T=_nlS(1.2), NL_VOL_FIRST=_nlS(1.0), NL_VOL_N=6, NL_VOL_DMG=[6,66,666], NL_SIG_GO=_nlS(0.2), NL_SIG_GAP=_nlS(0.05), NL_SIG_T=_nlS(0.2)+2*_nlS(0.05)+2;   // sóng tín hiệu ))) : cung đầu 0.2s chạm địch, 3 cung cách nhau 0.05s
 const NL_REM_T=_nlS(4), NL_CRT_T=_nlS(0.34), NL_OSD_T=_nlS(1.0);
 const NL_PAUSE_T=_nlS(2), NL_MUTE_T=_nlS(3), NL_HUSH_T=_nlS(0.5), NL_REW_BACK=_nlS(3), NL_VS_T=_nlS(4);
 const NL_OFF_RISE=_nlS(0.35), NL_OFF_PRESS=_nlS(0.5), NL_OFF_SQ=_nlS(0.68), NL_OFF_DOT=_nlS(0.86), NL_OFF_FADE=_nlS(1.1), NL_OFF_END=_nlS(1.35);
@@ -14112,15 +14112,10 @@ function _nlTick(f){ const N=_nlSt(f); if(f.dead || f._nlOff) return;
   if((f.stun||0)>0 || _hardCC(f)) return;
   if(--N.volCD<=0){ N.volCD=NL_VOL_T; _nlVolPress(f,N); }
   if(--N.rem<=0){ N.rem=NL_REM_T; _nlRemote(f,N); } }
-// 🔊 VOL+ : bấm 1 nút → KHUNG MÀN TV nhiễu sóng TOẢ RA từ người Larry (anh 07/12: bỏ chấm đỏ, rồi bỏ tia bắn từ điều khiển) — nở dần,
-//    viền quét qua địch nào (meme + quân triệu hồi) thì địch đó ăn dame của nấc; mỗi lần bấm chỉ cộng 1 nút âm lượng
-const _nlFoes=f=>{ const o=fighters.filter(x=>x.team!==f.team && !x.dead && !(x.hp<=0)); for(const A of _hpSummonArrays()) for(const u of A) if(u && !u.dead && u.team!==f.team && !(u.hp!==undefined && u.hp<=0)) o.push(u); return o; };
+// 🔊 VOL+ : bấm 1 nút → SÓNG TÍN HIỆU ))) toả từ người Larry về phía địch gần nhất (anh 07/12: bỏ chấm đỏ → bỏ tia từ điều khiển → bỏ khung tuyết "ố dề";
+//    "kiểu signal, làm đơn giản thôi"): 3 vạch cung phẳng màu nấc âm lượng, cung đầu chạm địch là trúng
 function _nlVolPress(f,N){ const e=_findClosestEnemy(f.team,f.x,f.y); if(!e) return; N.tgt=e; N.led=_nlS(0.12);
-  const cx=f.x, cy=f.y-f.size*0.15; let R=0; for(const o of _nlFoes(f)) R=Math.max(R,Math.abs(o.x-cx)+(o.size||20)*0.4,Math.abs(o.y-cy)/0.75+(o.size||20)*0.4);
-  nlDots.push({f,e,cx,cy,R:R*1.12+12,t:0,tier:N.tier,hit:new Set(),inc:false,sd:tick%97}); playSample('ltv_click',0.5); }
-function _nlWaveR(d){ return d.R*(1-Math.pow(1-_nlCl(d.t/NL_WAVE_GO),2)); }
-function _nlWaveTick(d){ const f=d.f; if(f.dead || (!fighters.includes(f) && !f._nlAway)) return; const r=_nlWaveR(d);
-  for(const o of _nlFoes(f)){ if(d.hit.has(o) || Math.abs(o.x-d.cx)>r || Math.abs(o.y-d.cy)>r*0.75) continue; d.hit.add(o); _nlDotHit(d,o); } }
+  nlDots.push({f,e,cx:f.x,cy:f.y-f.size*0.15,t:0,tier:N.tier,inc:false,hit:false}); playSample('ltv_click',0.5); }
 function _nlDotHit(d,e){ const f=d.f, N=_nlSt(f); if(f.dead || !e || e.dead || (e.hp!==undefined && e.hp<=0)) return;
   if(!fighters.includes(f) && !f._nlAway) return;
   const dmg=NL_VOL_DMG[d.tier];
@@ -14214,7 +14209,7 @@ function _nlOffTick(){ const O=nlOff; O.t++;
     L.takeDamage(99999,O.atk,false,false,'',null,false,true); } }
 // 🌍 gọi trong vòng tick thế giới
 function _nlWorldTick(){
-  for(let i=nlDots.length-1;i>=0;i--){ const d=nlDots[i]; d.t++; if(d.t<=NL_WAVE_GO+1) _nlWaveTick(d); if(d.t>=NL_WAVE_T) nlDots.splice(i,1); }
+  for(let i=nlDots.length-1;i>=0;i--){ const d=nlDots[i]; d.t++; if(!d.hit && d.t>=NL_SIG_GO){ d.hit=true; _nlDotHit(d,d.e); } if(d.t>=NL_SIG_T) nlDots.splice(i,1); }
   for(let i=nlFx.length-1;i>=0;i--) if(++nlFx[i].t>=nlFx[i].T) nlFx.splice(i,1);
   if(nlCrt && ++nlCrt.t>=NL_CRT_T) nlCrt=null;
   if(nlOsd && ++nlOsd.t>=NL_OSD_T) nlOsd=null;
@@ -14228,7 +14223,7 @@ function _nlDrawOver(){ const u=W/480;
     if(N.led>0){ const p=_nlLedXY(f), k=N.led/_nlS(0.2), r=9*u*(0.6+0.6*k); ctx.save(); ctx.globalCompositeOperation='lighter'; const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r);
       g.addColorStop(0,'rgba(255,240,240,0.95)'); g.addColorStop(0.35,'rgba(255,40,40,0.8)'); g.addColorStop(1,'rgba(255,0,0,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p[0],p[1],r,0,Math.PI*2); ctx.fill(); ctx.restore(); }
     if(!f._nlOff) _nlVolDraw(f,N,u); }
-  for(const d of nlDots) _nlWaveDraw(d,u);
+  for(const d of nlDots) _nlSigDraw(d,u);
   // (07/12) chữ VOL ×66 / MAX VOLUME không nổi trên đầu địch nữa (đè tên tiêu đề) → hiện ở dòng đầu băng mép dưới (_nlScreenPost)
   // ⏸️ PAUSE (anh 07/12): meme địch đứng hình phủ NHIỄU NHẸ (tuyết TV ôm đúng hình meme + 1 vạch dò băng) — ảnh meme không đổi
   for(const o of fighters){ if(o.dead || !((o._nlPauseT||0)>0) || o._nlPauseT>9000) continue; _nlPauseNoise(o); }
@@ -14246,16 +14241,13 @@ function _nlPauseNoise(o){ const S=o._lastSprite; if(!S || !S.img || !S.dw) retu
   const ly=((tick*0.9)%(ch*1.4))-ch*0.2; g.fillStyle='rgba(255,255,255,0.9)'; g.fillRect(0,ly,cw,Math.max(2,ch*0.025));   // vạch dò băng trôi xuống
   g.globalCompositeOperation='source-over';
   ctx.save(); ctx.globalAlpha=0.25; ctx.transform(L.a,L.b,L.c,L.d,L.e,L.f); ctx.drawImage(c,0,0,cw,ch,-w/2,-h/2,cw/k,ch/k); ctx.restore(); }
-// 📺 khung màn TV nhiễu sóng toả ra: viền chữ nhật 4:3 bo góc như màn TV cũ, ruột viền là tuyết đen trắng trôi, 2 mép màu nấc âm lượng — nở từ người Larry, mờ dần khi nở hết
-function _nlWaveDraw(d,u){ const r=_nlWaveR(d); if(r<4) return; const hh=r*0.75, k=d.t/NL_WAVE_GO, a=k<=1?1-0.35*k:0.65*(1-_nlCl((d.t-NL_WAVE_GO)/(NL_WAVE_T-NL_WAVE_GO)));
-  if(a<=0.01) return; const bw=Math.min(r*0.5,(9+d.tier*3)*u), cr=r*0.14, px=2.2*u, nz=_nlNoiseCv(), col=NL_COL[d.tier], x0=d.cx-r, y0=d.cy-hh;
-  const RR=(x,y,w,h,q)=>{ if(ctx.roundRect) ctx.roundRect(x,y,w,h,q); else ctx.rect(x,y,w,h); };
-  ctx.save(); ctx.globalAlpha=a; ctx.beginPath(); RR(x0,y0,2*r,2*hh,cr); RR(x0+bw,y0+bw,2*r-2*bw,2*hh-2*bw,Math.max(0,cr-bw)); ctx.clip('evenodd');
-  ctx.imageSmoothingEnabled=false; const sx=((d.sd*13+tick*5)%90)*px, sy=((d.sd*7+tick*3)%160)*px;
-  for(let y=y0-sy; y<d.cy+hh; y+=160*px) for(let x=x0-sx; x<d.cx+r; x+=90*px) ctx.drawImage(nz,x,y,90*px,160*px);   // tuyết trôi trong viền
-  ctx.restore();
-  ctx.save(); ctx.globalAlpha=a; ctx.lineWidth=1.4*u; ctx.strokeStyle=col; ctx.beginPath(); RR(x0,y0,2*r,2*hh,cr); ctx.stroke();
-  ctx.beginPath(); RR(x0+bw,y0+bw,2*r-2*bw,2*hh-2*bw,Math.max(0,cr-bw)); ctx.stroke(); ctx.restore(); }
+// 📶 sóng tín hiệu ))) : 3 cung (±28°) hướng về địch, nở từ sát thân Larry tới địch, viền tối mỏng cho rõ trên mọi nền, mờ dần lúc tới nơi
+function _nlSigDraw(d,u){ const e=d.e; if(!e) return; const x1=e.x, y1=e.y-e.size*0.2, ang=Math.atan2(y1-d.cy,x1-d.cx), D=Math.max(10,Math.hypot(x1-d.cx,y1-d.cy)-e.size*0.35), r0=Math.min(D*0.5,d.f.size*0.7);
+  ctx.save(); ctx.lineCap='round';
+  for(let i=0;i<3;i++){ const k=_nlCl((d.t-i*NL_SIG_GAP)/NL_SIG_GO); if(k<=0 || k>=1 && d.t>NL_SIG_GO+i*NL_SIG_GAP+2) continue; const r=r0+(D-r0)*k, a=k<0.75?1:1-(k-0.75)/0.25;
+    ctx.globalAlpha=Math.max(0,a); ctx.beginPath(); ctx.arc(d.cx,d.cy,r,ang-0.49,ang+0.49);
+    ctx.lineWidth=5.4*u; ctx.strokeStyle='rgba(0,0,0,0.5)'; ctx.stroke(); ctx.lineWidth=3*u; ctx.strokeStyle=NL_COL[d.tier]; ctx.stroke(); }
+  ctx.restore(); }
 // thanh âm lượng kiểu TV cũ dưới chân địch đang bị nhắm: 6 nút cao dần + "×6 / ×66 / ×666"
 function _nlVolDraw(f,N,u){ const e=N.tgt; if(!e || e.dead || (e.hp!==undefined && e.hp<=0)) return; if(e instanceof Fighter && !fighters.includes(e)) return;
   const n=NL_VOL_N, cw=7*u, ch=12*u, g=2.2*u, tw=n*cw+(n-1)*g, x0=e.x-tw/2+6*u, yb=_footY2(e)+4*u+ch, col=NL_COL[N.tier];
