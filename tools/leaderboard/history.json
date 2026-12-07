@@ -2241,6 +2241,17 @@
    "t": 20.3,
    "src": "render",
    "at": "2026-12-07T09:15:09.532Z"
+  },
+  {
+   "title": "Maxwell vs Duolingo",
+   "k": "maxwell vs duolingo",
+   "win": [
+    "maxwell"
+   ],
+   "seed": 6,
+   "t": 21.7,
+   "src": "render",
+   "at": "2026-12-07T09:35:37.005Z"
   }
  ]
 }

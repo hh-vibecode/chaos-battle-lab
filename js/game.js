@@ -769,7 +769,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     applecat:   { key:'applecat',   defaultName:'Apple Cat',    emoji:'🍎', color:'#e53935', hp:1000, speed:5, size:43, skill:'Ngay khi vào trận và mỗi 4s, thả 1 quả táo nảy khắp sân — va trúng đối thủ gây 70 dame rồi bật ngược lại như va tường, không đẩy lùi đối thủ.' },
     cheems:     { key:'cheems',     defaultName:'Cheems',      emoji:'🔨', color:'#c9a86a', hp:1000, speed:5, size:47, skill:'Cận chiến, gõ chày: dame gốc 20, tốc đánh 3, 15% tỉ lệ gây choáng 0.75s mỗi đòn. Mỗi lần gõ trúng: dame +3.5 cộng dồn (làm tròn xuống số nguyên khi gây dame thật), chày to thêm 3.5% (tầm đánh cũng tăng theo), tối đa 15 lần cộng dồn (dame tối đa 72). Càng đánh càng mạnh, tới khi đạt giới hạn.' },
     // ── 3 con mới ──
-    maxwell:    { key:'maxwell',    defaultName:'Maxwell - The Cat', emoji:'🐈‍⬛', color:'#37474f', hp:1000, speed:5, size:43, skill:'Xoay vòng vật phẩm Minecraft ngẫu nhiên (2s, vẫn di chuyển được) rồi trang bị 6s là tự vỡ xoay lại (không cần đánh hết lượt): Kiếm kim cương (150 dmg), Kiếm gỗ (80 dmg), Xô dung nham (tầm xa 40 dmg+cháy), Thịt steak (hồi 100 HP, đầy máu thì dư thành khiên +20% tốc 10s), Hòm TNT (đặt bẫy AOE 200 dmg + choáng 1.5s cho mọi người trong bán kính khi có địch lại gần), Cung tên (tầm xa 75 dmg, tốc bắn 1 mũi/s), Minigun (bắn liên thanh tầm xa 10 dmg/viên, 9 khung/viên — y hệt ụ súng máy của Mechanic Cat), EXCALIBUR (1 lần / trận: kiếm văng ra cắm giữa sân, Maxwell tới giằng co rút kiếm 1.5s, giơ kiếm gồng 3.5s — kiếm to dần, giây thứ 3 địch bị áp chế đứng yên — rồi chém dọc 1 nhát về phía địch, xẻ 1 vạch sân tới tận mép, 1000 dame mọi địch trên đường chém).' },
+    maxwell:    { key:'maxwell',    defaultName:'Maxwell - The Cat', emoji:'🐈‍⬛', color:'#37474f', hp:1000, speed:5, size:43, skill:'Xoay vòng vật phẩm Minecraft ngẫu nhiên (2s, vẫn di chuyển được) rồi trang bị 6s là tự vỡ xoay lại (không cần đánh hết lượt): Kiếm kim cương (150 dmg), Kiếm gỗ (80 dmg), Xô dung nham (tầm xa 40 dmg+cháy), Thịt steak (hồi 100 HP, đầy máu thì dư thành khiên +20% tốc 10s), Hòm TNT (đặt bẫy AOE 200 dmg + choáng 1.5s cho mọi người trong bán kính khi có địch lại gần), Cung tên (tầm xa 75 dmg, tốc bắn 1 mũi/s), Minigun (bắn liên thanh tầm xa 10 dmg/viên, 9 khung/viên — y hệt ụ súng máy của Mechanic Cat), EXCALIBUR (1 lần / trận: kiếm văng ra cắm giữa sân rồi nằm chờ, Maxwell vẫn đánh + xoay món như thường; khi Maxwell CHẠM kiếm thì bỏ món đang cầm, giằng co rút kiếm 1.5s, giơ kiếm gồng 3.5s — kiếm to dần, giây thứ 3 địch bị áp chế đứng yên — rồi chém dọc 1 nhát về phía địch, xẻ 1 vạch sân tới tận mép, 1000 dame mọi địch trên đường chém).' },
     yellingwomen:{ key:'yellingwomen', defaultName:'Yelling Women', emoji:'💢', color:'#e91e63', hp:1000, speed:5, size:39, skill:'Mỗi 3s dừng tích lực rồi chửi, bắn tung toé 12 icon chửi thề ra mọi hướng (50 dmg/icon). 30% tích lực vòng đỏ: ném mèo + đĩa salad bay thẳng vào địch, 180 dame thật, không thể né.' },
     pakistanguy:{ key:'pakistanguy', defaultName:'Pakistan Guy', emoji:'😞', color:'#01411c', hp:1000, speed:5, size:47, skill:'Mỗi 3s hét "I\'m disappointed": sóng âm bay thẳng về phía địch, trúng gây 120 dame + chậm 1s. Không cần áp sát, bám đuổi mục tiêu.' },
     kingcheems: { key:'kingcheems', defaultName:'King Cheems', emoji:'👑', color:'#ffd700', hp:1000, speed:5, size:45, skill:'Bắn tia laser vàng từ đầu trượng vào địch mỗi 2s (75 dmg, tầm xa). Dưới 50% máu: ngừng tấn công hẳn, triệu hồi 2 Doge Knight (250 HP, 75 dmg cận chiến) từ mép sàn gần nhất, chuyển sang toả hào quang xanh hồi 50 HP cho 2 Knight mỗi 4s (bản thân King không được hồi). Còn Knight sống thì King bất tử, hết máu chỉ dừng ở 1 HP kèm khiên; mỗi lần King bị đánh cả 2 Knight vào RAGE 3s (x2 tốc đánh, +35% tốc chạy); hết sạch Knight thì King quay lại bắn laser bình thường.' },
@@ -14524,10 +14524,15 @@ function _xcMove(f){ const X=f._xc; if(!X || f.dead) return false;
 function _xcDust(x,y,n,sz,up){ for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=0.8+Math.random()*1.8; mxXcFx.push({k:'dust',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.4-(up||0),dr:0.9,t:0,T:24+Math.random()*14,s:sz*(0.18+Math.random()*0.16)}); } }
 function _xcRocks(x,y,n,sz,vz){ for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=0.6+Math.random()*2.2; mxXcFx.push({k:'rock',x:x+Math.cos(a)*sz*0.3,y,z:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.4,vz:(vz||3)*(0.6+Math.random()*0.7),thrown:true,rot:Math.random()*6,vr:(Math.random()-0.5)*0.3,t:0,T:40,s:sz*(0.07+Math.random()*0.08)}); } }
 // gọi mỗi nhịp trong khối Maxwell (pha 'excal') — trả true khi xong
+// (anh 07/12) kiếm văng ra cắm giữa sân rồi NẰM CHỜ: Maxwell vẫn đi / đánh / xoay món như thường; chỉ khi THÂN Maxwell CHẠM chỗ kiếm cắm
+//   mới bỏ món đang cầm và vào giằng co rút kiếm. Trả true đúng nhịp chạm.
+function _xcIdle(f){ const X=f._xc; if(!X || f.dead || (X.ph!=='fly' && X.ph!=='stuck')) return false; X.t++; const sz=f.size;
+  if(X.ph==='fly'){ if(X.t>=XC_FLY){ X.ph='stuck'; X.t=0;
+      playSample('se_sword_clash',0.85,0.7); playSample('kn_boom_low',0.7,0.9); addShake(7,10); _xcDust(X.sx,X.sy,10,sz,0.3); _xcRocks(X.sx,X.sy,6,sz,3.2); } return false; }
+  if(Math.hypot(f.x-X.sx, f.y-(X.sy-sz*0.55)) > sz*1.3) return false;
+  X.ph='go'; X.t=0; X.sd=f.x<X.sx?1:-1; X.ax=X.sx-X.sd*sz*0.95; X.ay=X.sy-sz*0.55; X.fl=X.sd<0; return true; }
 function _xcTick(f){ const X=f._xc; if(!X) return true; X.t++; const sz=f.size;
-  if(X.ph==='fly'){ if(X.t>=XC_FLY){ X.ph='go'; X.t=0; X.ax=X.sx-X.sd*sz*0.95; X.ay=X.sy-sz*0.55;
-      playSample('se_sword_clash',0.85,0.7); playSample('kn_boom_low',0.7,0.9); addShake(7,10); _xcDust(X.sx,X.sy,10,sz,0.3); _xcRocks(X.sx,X.sy,6,sz,3.2); } }
-  else if(X.ph==='go'){ X.sd=f.x<X.sx?1:-1; X.ax=X.sx-X.sd*sz*0.95; X.fl=X.sd<0;
+  if(X.ph==='go'){ X.sd=f.x<X.sx?1:-1; X.ax=X.sx-X.sd*sz*0.95; X.fl=X.sd<0;
     if(Math.hypot(f.x-X.ax,f.y-X.ay)<5 || X.t>_nlS(6)){ X.ph='pull'; X.t=0; f.x=X.ax; f.y=X.ay; X.tug=0; playSample('se_tremor',0.5,1.5); } }
   else if(X.ph==='pull'){ const P=_xcPull(X); if(P.n>X.tug){ X.tug=P.n; playSample('se_impact_stop',0.45); addShake(3,5); _xcDust(X.sx,X.sy,5,sz,0.4); _xcRocks(X.sx,X.sy,2,sz,2.2); }
     if(X.t>=XC_PULL){ X.ph='chg'; X.t=0; playSample('se_rock_break',0.8,0.9); playSample('ep3_shine',0.9); playSample('se_charge',0.6,3.5); playSample('se_aura',0.45,3.5);
@@ -14603,7 +14608,7 @@ function _xcDrawFloor(){ if(!mxScars.length && !fighters.some(f=>f._xc)) return;
     if(a>0.01){ ctx.fillStyle=`rgba(26,0,14,${a})`; ctx.fillRect(0,0,W,H);
       const gx=f.x, gy=f.y+sz*0.6, R=sz*3.2, g=ctx.createRadialGradient(gx,gy,0,gx,gy,R); g.addColorStop(0,`rgba(255,30,70,${0.55*a})`); g.addColorStop(1,'rgba(255,0,40,0)');
       ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(gx,gy,R,R*0.45,0,0,Math.PI*2); ctx.fill(); }
-    if(X.ph==='go' || X.ph==='pull' || (X.ph==='chg' && X.t<XC_FLIP*3)){ const al=X.ph==='chg'?1-X.t/(XC_FLIP*3):1; ctx.strokeStyle=`rgba(20,10,14,${0.75*al})`; ctx.lineWidth=2.2*u; ctx.lineCap='round';   // vết nứt toả quanh chỗ cắm
+    if(X.ph==='stuck' || X.ph==='go' || X.ph==='pull' || (X.ph==='chg' && X.t<XC_FLIP*3)){ const al=X.ph==='chg'?1-X.t/(XC_FLIP*3):1; ctx.strokeStyle=`rgba(20,10,14,${0.75*al})`; ctx.lineWidth=2.2*u; ctx.lineCap='round';   // vết nứt toả quanh chỗ cắm
       for(let i=0;i<7;i++){ const an=i*0.9+X.seed, r=sz*(0.45+0.5*_xcH(X.seed+i)); ctx.beginPath(); ctx.moveTo(X.sx,X.sy); ctx.lineTo(X.sx+Math.cos(an)*r*0.5+3*u,X.sy+Math.sin(an)*r*0.22); ctx.lineTo(X.sx+Math.cos(an)*r,X.sy+Math.sin(an)*r*0.42); ctx.stroke(); } } }
   for(const S of mxScars) _xcScar(S,u);
   ctx.restore(); }
@@ -14711,7 +14716,7 @@ function _xcDrawOver(){ const u=W/480;
     if(X.ph==='fly'){ const k=X.t/XC_FLY, e=_xcE(k), L=X.L0, [ex,ey]=_xcStuckGrip(X,L,X.sink0), x=X.fx0+(ex-X.fx0)*e, y=X.fy0+(ey-X.fy0)*e-Math.sin(Math.PI*k)*H*0.2, rot=Math.PI+(1-e)*Math.PI*4*X.sd;
       ctx.save(); ctx.fillStyle='rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(X.fx0+(X.sx-X.fx0)*e, f.y+sz*0.6+(X.sy-f.y-sz*0.6)*e, sz*0.5, sz*0.16, 0,0,Math.PI*2); ctx.fill(); ctx.restore();
       if(k>0.85){ ctx.save(); ctx.beginPath(); ctx.rect(X.sx-L*2,X.sy-L*3,L*4,L*3); ctx.clip(); _xcSword(x,y,L,rot,0.3,0,1); ctx.restore(); } else _xcSword(x,y,L,rot,0.3,0,1); }
-    else if(X.ph==='go' || X.ph==='pull'){ const P=X.ph==='pull'?_xcPull(X):{n:0,jerk:0}, L=X.L0, sink=X.sink0*(1-0.16*P.n-0.06*P.jerk), [gx,gy]=_xcStuckGrip(X,L,sink), jit=X.ph==='pull'?Math.sin(X.t*1.3)*0.045:0;
+    else if(X.ph==='stuck' || X.ph==='go' || X.ph==='pull'){ const P=X.ph==='pull'?_xcPull(X):{n:0,jerk:0}, L=X.L0, sink=X.sink0*(1-0.16*P.n-0.06*P.jerk), [gx,gy]=_xcStuckGrip(X,L,sink), jit=X.ph==='pull'?Math.sin(X.t*1.3)*0.045:0;
       ctx.save(); ctx.beginPath(); ctx.rect(X.sx-L*2,X.sy-L*3,L*4,L*3); ctx.clip(); _xcSword(gx+jit*sz*0.4,gy,L,Math.PI+jit,0.25+0.15*Math.sin(X.t*0.12)+(X.ph==='pull'?0.25*P.jerk:0),0,1); ctx.restore(); }
     else if(X.ph==='chg'){ const k=X.t/XC_CHG, L=X.L0*(1+1.7*_xcE(k)), kf=_xcE(X.t/XC_FLIP), [hx,hy]=_xcHandGrip(f,X,L), [sx0,sy0]=_xcStuckGrip(X,X.L0,0), gx=sx0+(hx-sx0)*kf, gy=sy0+(hy-sy0)*kf-Math.sin(Math.PI*kf)*sz*0.8, rot=Math.PI*(1-kf)*(-X.sd);
       const aA=_xcCl(k/0.08)*(1-_xcCl((k-0.32)/0.15)), aB=_xcCl((k-0.25)/0.12), kC=_xcCl((k-0.5)/0.5);
@@ -23415,8 +23420,8 @@ class Fighter {
       this._slowTimer=0; this._iceSlowTimer=0; this._depressDebuffTimer=0; this._slipTimer=0; this._maxwellSlowTimer=0;
       this._droolSlowTimer=0; this._cvSlowTimer=0; this._ldSawSlowT=0; this._pakistanSlowTimer=0; this._sgSlowTimer=0; this._wcRainDot=0;
     }
-    // ⚔️ MAXWELL đang CẦM EXCALIBUR (từ lúc kiếm cắm sân tới hết nhát chém, anh 07/12): MIỄN choáng + khống chế cứng hẹn giờ (đóng băng, bẹp, ho, lú, nhảy, Pause…)
-    if(this.type==='maxwell' && !this.dead && this._xc){
+    // ⚔️ MAXWELL đang CẦM EXCALIBUR (từ lúc chạm kiếm tới hết nhát chém, anh 07/12): MIỄN choáng + khống chế cứng hẹn giờ (đóng băng, bẹp, ho, lú, nhảy, Pause…)
+    if(this.type==='maxwell' && !this.dead && this._xc && this._xc.ph!=='fly' && this._xc.ph!=='stuck'){
       this.stun=0; this._fkCough=0; this._mlemFreezeT=0; this._flatT=0; this._confuseTimer=0; this._rrDanceT=0; this._nlPauseT=0; this._mwlTrance=0;
       this._slowTimer=0; this._iceSlowTimer=0; this._depressDebuffTimer=0; this._slipTimer=0; this._maxwellSlowTimer=0;
       this._droolSlowTimer=0; this._cvSlowTimer=0; this._ldSawSlowT=0; this._pakistanSlowTimer=0; this._sgSlowTimer=0; this._wcRainDot=0;
@@ -26269,6 +26274,12 @@ class Fighter {
       const _mwKeys=['diamond_sword','wooden_sword','lava_bucket','steak','tnt','bow','minigun','lightsaber','leviathan','deathnote','excalibur'];   // ⚔️ excalibur: 1 lần / trận (_mwXcUsed)
       _dnTick(this);   // 📓 đang viết tên vào Death Note
       _lvTick(this);   // 🪓 rìu Leviathan đang bay/găm/quay về (chạy cả khi đã hết thời gian cầm)
+      if(this._xc && _xcIdle(this)){   // ⚔️ chạm Excalibur đang cắm: BỎ món đang cầm (vỡ vụn), dừng xoay → giằng co rút kiếm
+        const _d=_mwDefs[this._mwItem];
+        if(this._mwItem==='deathnote' && this._dnW) _dnEnd(this);
+        if(this._mwPhase==='using' && _d) _spawnDeathShards(this.x, this.y, this.size*0.5, _d.color);
+        this._mwItem=null; this._mwSpinIcon=null; this._mwUseTimer=0; this._mwPhase='excal';
+      }
       // 🎵 nhạc quay vòng maxwell_dance (28s): PHÁT khi đang xoay/vừa hiện ra (spin/reveal — cùng lúc GIF đang chạy),
       // TẠM DỪNG (không reset currentTime) khi đang dùng đồ/ăn/chờ — phát TIẾP đúng chỗ cũ khi xoay lại
       const _mwSpinning = (this._mwPhase==='spin' || this._mwPhase==='reveal');
@@ -26311,7 +26322,7 @@ class Fighter {
             playSample('eating_minecraft',0.8);
             this._mwPhase='eating'; this._mwEatTimer=96; // 1.6s vừa ăn vừa rung người kiểu Minecraft
           } else if(this._mwItem==='excalibur'){
-            _xcStart(this); this._mwPhase='excal';   // ⚔️ kiếm văng ra cắm giữa sân (xem khối MAXWELL — EXCALIBUR)
+            _xcStart(this); this._mwItem=null; this._mwPhase='postuse_wait'; this._mwPostUseTimer=60;   // ⚔️ kiếm văng ra cắm giữa sân rồi nằm chờ — Maxwell xoay món tiếp như thường (xem _xcIdle)
           } else if(this._mwItem==='tnt'){
             maxwellTnts.push({x:this.x,y:this.y,team:this.team,owner:this,id:Math.random()});
             floatTexts.push({x:this.x,y:this.y-this.size-16,text:'TNT SET',color:'#ff7043',life:50,big:true});
