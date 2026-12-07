@@ -85,7 +85,7 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\
       fs.writeFileSync(tmp, html.replace('</body>', `<script>window.addEventListener('load',()=>document.fonts.ready.then(()=>window.renderLB(${JSON.stringify(LB)})));</script></body>`));
       const prof = path.join(fs.existsSync('D:/tools/tmp') ? 'D:/tools/tmp' : os.tmpdir(), 'lb-edge-profile'); try { fs.rmSync(png, { force: true }); } catch (e) {}   // ⛔ Windows: hồ sơ trình duyệt ở D, không ở C
       execFileSync(exe, ['--headless=new', '--disable-audio-output', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${prof}`, '--window-size=1080,1920', '--force-device-scale-factor=2', '--virtual-time-budget=8000', `--screenshot=${png}`, 'file:///' + tmp.replace(/\\/g, '/')], { stdio: 'ignore', timeout: 120000 });
-      fs.rmSync(tmp, { force: true }); try { fs.rmSync(prof, { recursive: true, force: true }); } catch (e) {}   // dùng xong xoá hồ sơ tạm
+      fs.rmSync(tmp, { force: true }); try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 }); } catch (e) {}   // dùng xong xoá hồ sơ tạm (Edge nhả file chậm → thử lại)
       if (!fs.existsSync(png)) throw new Error('Edge không chụp được ' + png); pngs.push(png); }
   } else {
   const br = await PW.chromium.launch({ args: ['--disable-audio-output'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
