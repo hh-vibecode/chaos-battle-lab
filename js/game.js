@@ -10520,6 +10520,9 @@ function _mwBigBolt(x1,y1,x2,y2,w,a){
 // khung KÉO RỘNG ra · mọi meme địch RÃ thành hạt bị hút xoáy vào hố đen (máu tụt về 0 theo) → tan hết là KẾT TRẬN. Lãnh địa ở lại tới hết màn kết.
 const IV_T={ink0:150, ink1:750, ring0:600, ring1:900, zoom0:1000, zoom1:2300, dis0:1300, disStep:130, disDur:1000, life:1100};
 let ivV=null;
+const MEW_VOID_IMG=new Image(); MEW_VOID_IMG.src='assets/img/mewingcat/MEW_VOID_BG.jpg';   // 🖼️ khung lãnh địa anh gửi (07/12: "đưa gì bê nguyên vào") — xoá nhân vật giữa hố + chữ góc; trên / dưới nối bằng 2 dải nền 2 bên của CHÍNH ảnh đó (xoay dọc, mép lượn) cho đủ khổ dọc; phóng ×3
+const IV_PLATE={cx:1074, cy:1440, r:210};
+const MEW_VOID_DISC=new Image(); MEW_VOID_DISC.src='assets/img/mewingcat/MEW_VOID_RING.webp';   // 🌀 đĩa xoáy quanh lỗ (cung xoáy sạch của chính ảnh, lặp 3 lần) — tâm ảnh = tâm hố, cùng tỉ lệ ×3   // tâm + bán kính lòng hố đen trong ảnh (đo trên ảnh gốc ×3)
 function _ivH(i){ const x=Math.sin(i*91.7+17.3)*43758.5453; return x-Math.floor(x); }
 function _ivE(x){ x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); }
 function _ivSS(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
@@ -10553,37 +10556,69 @@ function _ivBlob(x,y,r,sd,drops){   // vệt mực TRÒN kiểu ảnh mẫu: kh�
   const arc=(ax,ay,ar)=>{ ctx.moveTo(ax+ar,ay); ctx.arc(ax,ay,ar,0,Math.PI*2); };
   arc(x,y,r); for(let i=0;i<7;i++){ const a=_ivH(sd+i*3.1)*Math.PI*2, d=r*(0.55+0.3*_ivH(sd+i*5.3)); arc(x+Math.cos(a)*d,y+Math.sin(a)*d,r*(0.32+0.28*_ivH(sd+i*7.7))); }
   if(drops) for(let i=0;i<9;i++){ const a=_ivH(sd+i*13.3)*Math.PI*2, d=r*(1.15+0.8*_ivH(sd+i*5.9)), rr=r*(0.04+0.1*_ivH(sd+i*2.2)); arc(x+Math.cos(a)*d,y+Math.sin(a)*d,rr); } }
-function _ivVoid(ms,cx,cy,Wc,Hc,U){ const t=ms/1000;
-  ctx.fillStyle='#02040c'; ctx.fillRect(0,0,Wc,Hc);
-  ctx.globalCompositeOperation='lighter';
-  const NC=['30,64,175','14,116,144','49,46,129','8,60,98','37,99,235','15,23,82'];
-  for(let i=0;i<6;i++){ const a=_ivH(i*4.1)*Math.PI*2+t*0.05*(i%2?1:-1), d=U*(0.3+0.45*_ivH(i*2.7)), x=cx+Math.cos(a)*d*1.3, y=cy+Math.sin(a)*d, r=U*(0.38+0.3*_ivH(i*6.3));   // tinh vân xanh trôi chậm
-    const g=ctx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(${NC[i]},0.42)`); g.addColorStop(0.55,`rgba(${NC[i]},0.14)`); g.addColorStop(1,`rgba(${NC[i]},0)`); ctx.fillStyle=g; ctx.fillRect(x-r,y-r,r*2,r*2); }
-  const D=Math.hypot(Wc,Hc)*0.62;
-  for(let i=0;i<150;i++){ const a=_ivH(i*1.37)*Math.PI*2, ph=(_ivH(i*2.91)+t*(0.05+0.09*_ivH(i*3.3)))%1, r=U*0.12+D*ph*ph, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;   // sao trôi DẠT RA xa (cảm giác lùi vào vô hạn)
-    const al=Math.min(1,ph*4)*(1-ph)*(0.5+0.5*Math.sin(t*3+i)), sz=(0.6+1.8*ph)*U/700; ctx.fillStyle=`rgba(${_ivH(i*9.1)>0.6?'190,225,255':'240,248,255'},${al})`; ctx.fillRect(x-sz,y-sz,sz*2,sz*2); }
+// 🎨 TẤM NỀN DỰNG 1 LẦN lúc mở chiêu (anh 07/12 chê bản vẽ phẳng "xấu ế" so với ảnh mẫu) — chất liệu nằm ở đây, mỗi khung chỉ xoay / dời các tấm:
+//   · VÀNH hố đen = ~2600 sợi sáng cong (trắng xanh, ánh vàng mép dưới trái, sáng dồn 2 "cánh" trái + phải trên) + bản làm mờ cộng đè → toả sáng mềm
+//   · CÁNH KHÓI xoáy ra xa (nét to, rất mờ, làm mờ mạnh) · TINH VÂN khói xanh dồn 2 bên + sao · MỰC TRẮNG văng 4 góc: khối loang + giọt li ti + đốm mực đen lấm tấm
+//   Toàn bộ băm theo số (không Math.random → không xáo seed trận).
+function _ivBlur(cv,px){ const b=document.createElement('canvas'); b.width=cv.width; b.height=cv.height; const g=b.getContext('2d'); g.filter=`blur(${px}px)`; g.drawImage(cv,0,0); return b; }
+function _ivMakeTex(Wc,Hc){ let n=0; const H=()=>_ivH((++n)*0.7131+0.37), T={};
+  { const S=1024, c=S/2, R0=S*0.25, cv=document.createElement('canvas'); cv.width=cv.height=S; const g=cv.getContext('2d'); g.globalCompositeOperation='lighter'; g.lineCap='round';
+    for(let i=0;i<2600;i++){ const q=Math.pow(H(),1.8), r=R0*(1.0+0.95*q), a0=H()*Math.PI*2, len=0.12+1.2*H()*(0.45+q), dr=(H()-0.5)*R0*0.3*(0.3+q), am=a0+len/2;
+      const wing=0.25+0.75*Math.max(Math.pow(Math.max(0,Math.cos(am-Math.PI*1.02)),3), Math.pow(Math.max(0,Math.cos(am+0.75)),3), 0.25*Math.pow(Math.max(0,Math.cos(am-0.3)),2));
+      const gold=(Math.sin(am)>0.25 && Math.cos(am)<0.35 && r<R0*1.18 && H()<0.7) || H()<0.04, hr=H();
+      const col=gold?'255,212,150':(hr<0.55?'228,240,255':(hr<0.85?'165,205,255':'120,160,240')), al=(0.035+0.12*H())*wing*(1-0.55*q)*(r<R0*1.06?1.6:1);
+      g.strokeStyle=`rgba(${col},${Math.min(0.5,al)})`; g.lineWidth=(0.7+2.6*H())*(1+1.3*q); g.beginPath();
+      for(let j=0;j<=12;j++){ const a=a0+len*j/12, rr=r+dr*j/12+Math.sin(j*0.9+i)*R0*0.008; const x=c+Math.cos(a)*rr, y=c+Math.sin(a)*rr; j?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); }
+    g.strokeStyle='rgba(240,248,255,0.95)'; g.lineWidth=3.2; g.beginPath(); g.arc(c,c,R0*1.005,0,Math.PI*2); g.stroke();   // mép vành sắc
+    g.strokeStyle='rgba(255,210,140,0.75)'; g.lineWidth=7; g.beginPath(); g.arc(c,c,R0*1.02,1.7,3.35); g.stroke();       // ánh vàng mép dưới trái
+    const b1=_ivBlur(cv,9), b2=_ivBlur(cv,26); g.drawImage(b1,0,0); g.globalAlpha=0.8; g.drawImage(b2,0,0); g.globalAlpha=1;   // toả sáng mềm 2 tầng
+    T.disk={cv,R0}; }
+  { const S=1024, c=S/2, R0=S*0.25*0.5, cv=document.createElement('canvas'); cv.width=cv.height=S; const g=cv.getContext('2d'); g.globalCompositeOperation='lighter'; g.lineCap='round';
+    for(let i=0;i<340;i++){ const q=H(), r=R0*(1.7+2.1*q), a0=H()*Math.PI*2, len=0.5+1.6*H(), dr=R0*(0.25+0.9*H())*(H()<0.5?1:-0.4), am=a0+len/2;
+      const wing=0.2+0.8*Math.max(Math.pow(Math.max(0,Math.cos(am-Math.PI)),2), Math.pow(Math.max(0,Math.cos(am+0.6)),2));
+      g.strokeStyle=`rgba(${H()<0.7?'190,215,255':'120,165,235'},${(0.03+0.06*H())*wing*(1-0.5*q)})`; g.lineWidth=6+22*H(); g.beginPath();
+      for(let j=0;j<=14;j++){ const a=a0+len*j/14, rr=r+dr*j/14; const x=c+Math.cos(a)*rr, y=c+Math.sin(a)*rr; j?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); }
+    T.wing={cv:_ivBlur(cv,14), R0}; }
+  { const w=Math.max(160,Math.round(Wc/3)), h=Math.max(160,Math.round(Hc/3)), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d');
+    const bg=g.createLinearGradient(0,0,w,h); bg.addColorStop(0,'#030916'); bg.addColorStop(0.5,'#01030a'); bg.addColorStop(1,'#04101f'); g.fillStyle=bg; g.fillRect(0,0,w,h);
+    const NC=['22,52,140','10,92,132','34,44,118','64,118,196','8,34,78','18,70,120'];
+    g.globalCompositeOperation='lighter';
+    for(let i=0;i<46;i++){ const side=H()<0.5, x=(side?H()*0.42:0.58+H()*0.42)*w, y=H()*h, r=w*(0.12+0.38*H()), col=NC[Math.floor(H()*NC.length)], al=0.12+0.22*H(), gr=g.createRadialGradient(x,y,0,x,y,r);
+      gr.addColorStop(0,`rgba(${col},${al})`); gr.addColorStop(0.6,`rgba(${col},${al*0.35})`); gr.addColorStop(1,`rgba(${col},0)`); g.fillStyle=gr; g.fillRect(x-r,y-r,r*2,r*2); }
+    g.lineCap='round'; for(let i=0;i<70;i++){ const x=(H()<0.5?H()*0.45:0.55+H()*0.45)*w, y=H()*h, L=w*(0.1+0.3*H()), a=H()*Math.PI*2;   // sợi khói
+      g.strokeStyle=`rgba(${H()<0.5?'140,190,255':'90,150,220'},${0.04+0.06*H()})`; g.lineWidth=2+6*H(); g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+Math.cos(a)*L*0.5+Math.sin(a)*L*0.3,y+Math.sin(a)*L*0.5-Math.cos(a)*L*0.3,x+Math.cos(a)*L,y+Math.sin(a)*L); g.stroke(); }
+    const nb=_ivBlur(cv,5); g.globalCompositeOperation='source-over'; g.drawImage(nb,0,0); g.globalCompositeOperation='lighter';
+    for(let i=0;i<420;i++){ const x=H()*w, y=H()*h, b=Math.pow(H(),3), r=0.35+1.4*b; g.fillStyle=`rgba(${H()<0.7?'235,245,255':'170,210,255'},${0.25+0.75*b})`; g.fillRect(x-r/2,y-r/2,r,r); }   // sao
+    T.neb=cv; }
+  { const w=Math.max(160,Math.round(Wc/2)), h=Math.max(160,Math.round(Hc/2)), cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d'), U2=Math.min(w,h);
+    const C=[[0.0,0.0,0.36],[1.02,0.02,0.3],[1.0,1.0,0.34],[-0.02,0.97,0.3],[1.04,0.5,0.1],[-0.04,0.42,0.09]];
+    g.fillStyle='#eef2f8';
+    for(const [fx,fy,fr] of C){ const X=fx*w, Y=fy*h, R=U2*fr; g.beginPath();   // khối mực loang = chồng nhiều vòng tròn lệch
+      for(let k=0;k<34;k++){ const a=H()*Math.PI*2, d=R*0.75*Math.sqrt(H()), rr=R*(0.18+0.32*H()); g.moveTo(X+Math.cos(a)*d+rr,Y+Math.sin(a)*d); g.arc(X+Math.cos(a)*d,Y+Math.sin(a)*d,rr,0,Math.PI*2); }
+      for(let k=0;k<150;k++){ const a=H()*Math.PI*2, d=R*(0.85+0.9*Math.pow(H(),1.5)), rr=U2*(0.002+0.02*Math.pow(H(),3)); g.moveTo(X+Math.cos(a)*d+rr,Y+Math.sin(a)*d); g.arc(X+Math.cos(a)*d,Y+Math.sin(a)*d,rr,0,Math.PI*2); }   // giọt văng li ti
+      g.fill(); }
+    g.fillStyle='#05070c';
+    for(const [fx,fy,fr] of C){ const X=fx*w, Y=fy*h, R=U2*fr; for(let k=0;k<7;k++){ const a=H()*Math.PI*2, d=R*0.85*Math.sqrt(H()), bx=X+Math.cos(a)*d, by=Y+Math.sin(a)*d, br=U2*(0.006+0.03*Math.pow(H(),2)); g.beginPath();   // đốm mực đen lấm tấm trên mực trắng
+        g.arc(bx,by,br,0,Math.PI*2); for(let j=0;j<6;j++){ const a2=H()*Math.PI*2, d2=br*(1.1+1.4*H()), r2=br*(0.12+0.3*H()); g.moveTo(bx+Math.cos(a2)*d2+r2,by+Math.sin(a2)*d2); g.arc(bx+Math.cos(a2)*d2,by+Math.sin(a2)*d2,r2,0,Math.PI*2); } g.fill(); } }
+    g.fillStyle='rgba(238,242,248,0.85)'; for(let k=0;k<70;k++){ const x=H()*w, y=H()*h, r=U2*(0.002+0.009*Math.pow(H(),2)); g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); }   // giọt trắng lạc giữa nền tối
+    T.ink=cv; }
+  return T; }
+function _ivVoid(ms,cx,cy,Wc,Hc,U,T){ const t=ms/1000, pad=U*0.06, dx=Math.sin(t*0.35)*pad*0.5, dy=Math.cos(t*0.27)*pad*0.4;
+  ctx.drawImage(T.neb,-pad+dx,-pad+dy,Wc+pad*2,Hc+pad*2);   // tinh vân trôi chậm
+  ctx.globalCompositeOperation='lighter'; for(let i=0;i<50;i++){ const x=_ivH(i*1.37)*Wc, y=_ivH(i*2.91)*Hc, al=Math.max(0,Math.sin(t*2.4+i*1.7))*0.8, sz=U/600*(1+1.5*_ivH(i*3.3)); ctx.fillStyle=`rgba(235,245,255,${al})`; ctx.fillRect(x-sz,y-sz,sz*2,sz*2); }   // sao nhấp nháy
   ctx.globalCompositeOperation='source-over'; }
-function _ivHole(ms,cx,cy,U,u){ const t=ms/1000, op=_ivSS((ms-IV_T.ring0)/(IV_T.ring1-IV_T.ring0)), R=U*0.2*(0.15+0.85*op)*(1+0.06*Math.exp(-Math.max(0,ms-IV_T.ring1)/250))*(1+0.025*Math.sin(t*2.2)); if(op<=0) return;
-  ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
-  let g=ctx.createRadialGradient(cx,cy,R*0.9,cx,cy,R*2); g.addColorStop(0,`rgba(150,200,255,${0.35*op})`); g.addColorStop(0.4,`rgba(70,130,230,${0.14*op})`); g.addColorStop(1,'rgba(20,60,160,0)'); ctx.fillStyle=g; ctx.fillRect(cx-R*2,cy-R*2,R*4,R*4);   // quầng sáng quanh hố
-  for(let i=0;i<7;i++){ const th0=_ivH(i*3.7)*Math.PI*2+t*0.55, N=24;   // vệt xoáy xoắn ốc toả ra (như sương sáng cuộn quanh hố)
-    for(let j=0;j<N;j++){ const a0=th0+j*0.15, a1=a0+0.15, r0=R*(1.04+0.12*j/N*3), r1=R*(1.04+0.12*(j+1)/N*3), al=op*0.45*(1-j/N)*(0.6+0.4*_ivH(i*2.1));
-      ctx.strokeStyle=`rgba(${i%3?'200,225,255':'255,236,200'},${al})`; ctx.lineWidth=(6-4*j/N)*u; ctx.beginPath(); ctx.moveTo(cx+Math.cos(a0)*r0,cy+Math.sin(a0)*r0); ctx.lineTo(cx+Math.cos(a1)*r1,cy+Math.sin(a1)*r1); ctx.stroke(); } }
-  for(let i=0;i<46;i++){ const hr=_ivH(i*1.9), r=R*(0.99+0.3*hr*hr), a0=_ivH(i*4.3)*Math.PI*2+t*(1.6-1.8*hr), len=0.35+1.1*_ivH(i*6.1), al=op*(0.25+0.5*_ivH(i*8.3))*(1-hr*0.6);   // vệt sáng quay quanh vành
-    ctx.strokeStyle=`rgba(${_ivH(i*7.7)>0.75?'255,226,170':(_ivH(i*5.5)>0.4?'235,245,255':'140,190,255')},${al})`; ctx.lineWidth=(1+2.6*_ivH(i*3.3))*u; ctx.beginPath(); ctx.arc(cx,cy,r,a0,a0+len); ctx.stroke(); }
-  ctx.globalCompositeOperation='source-over';
-  g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*0.97); g.addColorStop(0,'#000'); g.addColorStop(0.85,'#010208'); g.addColorStop(1,'#060a18'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R*0.97,0,Math.PI*2); ctx.fill();   // lòng hố ĐEN
-  ctx.globalCompositeOperation='lighter';
-  ctx.strokeStyle=`rgba(120,175,255,${0.5*op})`; ctx.lineWidth=R*0.1; ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
-  ctx.strokeStyle=`rgba(240,248,255,${0.95*op})`; ctx.lineWidth=R*0.035; ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();   // vành sáng trắng xanh
-  ctx.strokeStyle=`rgba(255,214,150,${0.6*op})`; ctx.lineWidth=R*0.06; ctx.beginPath(); ctx.arc(cx,cy,R*1.01,1.75,3.3); ctx.stroke();   // ánh vàng phía dưới trái
-  const ha=t*1.9, hx=cx+Math.cos(ha)*R, hy=cy+Math.sin(ha)*R; g=ctx.createRadialGradient(hx,hy,0,hx,hy,R*0.35); g.addColorStop(0,`rgba(255,255,255,${0.8*op})`); g.addColorStop(1,'rgba(160,210,255,0)'); ctx.fillStyle=g; ctx.fillRect(hx-R*0.35,hy-R*0.35,R*0.7,R*0.7);   // đốm sáng chạy vòng
-  if(ms<IV_T.ring1+300){ const k=_ivE((ms-IV_T.ring0)/500), fr=R*(1+1.8*k); ctx.strokeStyle=`rgba(255,255,255,${0.9*(1-k)})`; ctx.lineWidth=R*0.08*(1-k); ctx.beginPath(); ctx.arc(cx,cy,fr,0,Math.PI*2); ctx.stroke(); }   // chớp mở hố
+function _ivHole(ms,cx,cy,U,u,T,hz){ const t=ms/1000, op=_ivSS((ms-IV_T.ring0)/(IV_T.ring1-IV_T.ring0)), im=MEW_VOID_IMG;   // 🖼️ KHUNG ANH GỬI làm nền lãnh địa + chuyển động bằng code
+  const R=U*0.13*hz*(1+0.012*Math.sin(t*2.2));   // bán kính lòng hố trên màn
+  if(im.complete && im.naturalWidth){ const k=R/IV_PLATE.r, rot=Math.sin(t*0.45)*0.012;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot); ctx.drawImage(im,-IV_PLATE.cx*k,-IV_PLATE.cy*k,im.naturalWidth*k,im.naturalHeight*k);
+    const D=MEW_VOID_DISC; if(D.complete && D.naturalWidth){ const S=D.naturalWidth*k; ctx.rotate(-t*0.7); ctx.drawImage(D,-S/2,-S/2,S,S); }   // 🌀 CHỈ phần giữa quay: xoáy quanh lỗ đen
+    ctx.restore(); }
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  const ha=-t*1.3, hx=cx+Math.cos(ha)*R*1.02, hy=cy+Math.sin(ha)*R*1.02, fg=ctx.createRadialGradient(hx,hy,0,hx,hy,R*0.3); fg.addColorStop(0,'rgba(255,255,255,0.6)'); fg.addColorStop(1,'rgba(160,210,255,0)'); ctx.fillStyle=fg; ctx.fillRect(hx-R*0.3,hy-R*0.3,R*0.6,R*0.6);   // đốm sáng chạy theo vành
+  if(op>0 && ms<IV_T.ring1+350){ const k=_ivE((ms-IV_T.ring0)/550), fr=R*(1+2.2*k); ctx.strokeStyle=`rgba(255,255,255,${0.85*(1-k)})`; ctx.lineWidth=R*0.09*(1-k); ctx.beginPath(); ctx.arc(cx,cy,fr,0,Math.PI*2); ctx.stroke(); }   // chớp mở hố
   ctx.restore(); return R; }
-function _ivInkFrame(ms,Wc,Hc,U){ const k=_ivE((ms-IV_T.ring0)/350); if(k<=0) return; const t=ms/1000;   // mực TRẮNG văng viền màn (theo ảnh mẫu) + vài giọt mực đen trên đó
-  const P=[[0.0,0.0,0.13],[1.0,0.04,0.12],[1.0,0.97,0.14],[0.02,0.95,0.12],[0.98,0.52,0.07],[0.0,0.4,0.06]];
-  ctx.save(); ctx.fillStyle='#eef3fa'; ctx.beginPath(); P.forEach(([fx,fy,fr],i)=>_ivBlob(fx*Wc,fy*Hc,U*fr*k*(1+0.03*Math.sin(t*1.7+i)),40+i*17,true)); ctx.fill();
-  ctx.fillStyle='#05070d'; ctx.beginPath(); P.forEach(([fx,fy,fr],i)=>{ for(let j=0;j<3;j++){ const a=_ivH(i*9+j)*Math.PI*2, d=U*fr*k*0.55*_ivH(i*3+j*5), x=fx*Wc+Math.cos(a)*d, y=fy*Hc+Math.sin(a)*d; _ivBlob(x,y,U*fr*k*(0.06+0.06*_ivH(i+j*4)),90+i*7+j,false); } }); ctx.fill(); ctx.restore(); }
+function _ivInkFrame(ms,Wc,Hc,U,T){ const k=_ivE((ms-IV_T.ring0)/380); if(k<=0) return; const t=ms/1000, sc=(1+0.45*(1-k))*(1+0.008*Math.sin(t*1.3));   // mực trắng ÙA VÀO từ ngoài mép rồi thở nhẹ
+  ctx.save(); ctx.globalAlpha=Math.min(1,k*1.4); ctx.translate(Wc/2,Hc/2); ctx.scale(sc,sc); ctx.drawImage(T.ink,-Wc/2,-Hc/2,Wc,Hc); ctx.restore(); }
 function _ivPrep(q,u,sn,hx,hy,Z,ms0){ const cv=document.createElement('canvas'), K=150/Math.max(sn.dw,sn.dh), cw=Math.max(8,Math.round(sn.dw*K)), ch=Math.max(8,Math.round(sn.dh*K)); cv.width=cw; cv.height=ch;
   const g=cv.getContext('2d'); try{ g.drawImage(sn.img,sn.sx,sn.sy,sn.sw,sn.sh,0,0,cw,ch); }catch(e){ return null; }
   let data=null; try{ data=g.getImageData(0,0,cw,ch).data; }catch(e){}
@@ -10598,19 +10633,19 @@ function _ivScreen(){ const q=ivV; if(!q) return; const ms=performance.now()-q.t
   if(!q.snap) { // ⚡ 0–0.15s: chưa có mực — Mewing nảy to 1 nhịp
     return; }
   const sf=q.snap.get(f); if(!sf){ return; }
-  const c0=sf.M.transformPoint(new DOMPoint(0,0)), lift=U*0.045*_ivE((ms-IV_T.ink0)/500), bob=Math.sin(ms/380)*U*0.006, cx=c0.x, cy=c0.y-lift;
+  const c0=sf.M.transformPoint(new DOMPoint(0,0)), fly=_ivSS((ms-IV_T.ink0)/600), bob=Math.sin(ms/380)*U*0.006, cx=Wc/2, cy=Hc*0.47, dX=(cx-c0.x)*fly, dY=(cy-c0.y)*fly, lift=0;   // 😤 Mewing BAY vào giữa khung = tâm hố đen
   const z=1-0.4*_ivSS((ms-IV_T.zoom0)/(IV_T.zoom1-IV_T.zoom0)), Z=_ivZ(cx,cy,z);
   ctx.save(); ctx.setTransform(1,0,0,1,0,0);
   const kInk=_ivSS((ms-IV_T.ink0)/(IV_T.ink1-IV_T.ink0)), full=kInk>=1;
   if(!full){ ctx.beginPath(); const Dm=Math.hypot(Wc,Hc);   // 🖤 mực đen văng ra từ Mewing = CỬA SỔ nhìn vào lãnh địa
-    _ivBlob(cx,cy,U*0.08+Dm*0.72*kInk,7,true);
-    for(let i=0;i<12;i++){ const a=_ivH(i*2.3)*Math.PI*2, d=Dm*kInk*(0.3+0.6*_ivH(i*4.9)), r=U*(0.05+0.14*_ivH(i*7.1))*Math.sqrt(kInk); _ivBlob(cx+Math.cos(a)*d,cy+Math.sin(a)*d,r,20+i*11,true); }   // vệt mực văng xa đi trước
+    _ivBlob(c0.x,c0.y,U*0.08+Dm*0.72*kInk,7,true);
+    for(let i=0;i<12;i++){ const a=_ivH(i*2.3)*Math.PI*2, d=Dm*kInk*(0.3+0.6*_ivH(i*4.9)), r=U*(0.05+0.14*_ivH(i*7.1))*Math.sqrt(kInk); _ivBlob(c0.x+Math.cos(a)*d,c0.y+Math.sin(a)*d,r,20+i*11,true); }   // vệt mực văng xa đi trước
     ctx.clip(); }
   else if(!q.htmlOff){ q.htmlOff=true; for(const id of ['bottomCtaMsg','mechInfoWrap']){ const el=document.getElementById(id); if(el && el.style.display!=='none') el.style.display='none'; }
     for(const id of ['duoCtaMsg','ffa3CtaMsg']){ const el=document.getElementById(id); if(el && el.innerHTML) el.innerHTML=''; } }   // bọc đen TOÀN BỘ: ẩn cả chữ HTML ngoài khung (trận sau tự hiện lại)
-  _ivVoid(ms,cx,cy,Wc,Hc,U);
-  const R=_ivHole(ms,cx,cy,U,u)||U*0.2;
-  _ivInkFrame(ms,Wc,Hc,U);
+  if(!q.tex) q.tex=_ivMakeTex(Wc,Hc);   // 🎨 dựng tấm nền 1 lần
+  if(!(MEW_VOID_IMG.complete && MEW_VOID_IMG.naturalWidth)) _ivVoid(ms,cx,cy,Wc,Hc,U,q.tex);   // nền dự phòng khi ảnh chưa tải
+  const R=_ivHole(ms,cx,cy,U,u,q.tex,1.3-0.3*_ivSS((ms-IV_T.zoom0)/(IV_T.zoom1-IV_T.zoom0)))||U*0.3;   // khung kéo rộng: hố co từ ×1.3 về ×1
   // 👥 meme trên nền lãnh địa (khung kéo rộng ra theo z) — địch rã dần thành hạt bị hút vào hố
   const parts=[];
   for(const [o,sn] of q.snap){ if(o===f) continue; const M=Z.multiply(sn.M), fi=q.foes.indexOf(o);
@@ -10628,13 +10663,13 @@ function _ivScreen(){ const q=ivV; if(!q) return; const ms=performance.now()-q.t
     if(a>0.15){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=Math.min(1,(a-0.15)*2)*(1-a); ctx.fillStyle='#9fd4ff'; ctx.fillRect(x-sz*0.35,y-sz*0.35,sz*0.7,sz*0.7); ctx.globalCompositeOperation='source-over'; } }
   ctx.globalAlpha=1;
   // 😤 Mewing (dáng Gojo) bay lên lơ lửng giữa hố đen: quầng xanh sau lưng · lắc nhẹ
-  const rot=Math.sin(ms/520)*0.035, sc=1+0.14*Math.exp(-Math.max(0,ms-IV_T.ink0)/220), Mf=new DOMMatrix().translateSelf(0,-lift-bob).multiplySelf(Z).multiplySelf(sf.M).rotateSelf(rot*180/Math.PI).scaleSelf(sc,sc);
+  const rot=Math.sin(ms/520)*0.035, sc=1+0.14*Math.exp(-Math.max(0,ms-IV_T.ink0)/220), Mf=new DOMMatrix().multiplySelf(Z).translateSelf(dX,dY-bob).multiplySelf(sf.M).rotateSelf(rot*180/Math.PI).scaleSelf(sc,sc);
   ctx.setTransform(Mf.scale(1.1,1.1)); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.55+0.15*Math.sin(ms/200); try{ ctx.drawImage(_ivTint(sf,'#8fd0ff'),-sf.dw/2,-sf.dh/2,sf.dw,sf.dh); }catch(e){} ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
   _ivDrawSprite(sf,Mf,1);
   // 🩸 thanh máu KHÔNG biến mất: vẽ lại trên lãnh địa (địch tụt dần về 0 theo lúc rã)
   for(const [o,sn] of q.snap){ const hb=sn.hb; if(!hb || (o.dead && !q.foes.includes(o))) continue; const fi=q.foes.indexOf(o); let hp=o.hp;
     if(fi>=0){ const D=q.dis.get(o); const pr=D&&D.cells?D.i/Math.max(1,D.cells.length):(ms>=IV_T.dis0+fi*IV_T.disStep?1:0); if(pr>=1 && (!D||!D.cells||ms>D.cells[D.cells.length-1].rt+80)) continue; hp=(q.killed?0:o.hp)*(1-pr); }
-    const Mb=(o===f?new DOMMatrix().translateSelf(0,-lift-bob):new DOMMatrix()).multiplySelf(Z).multiplySelf(sn.cam); ctx.setTransform(Mb);
+    const Mb=(o===f?new DOMMatrix().multiplySelf(Z).translateSelf(dX,dY-bob):new DOMMatrix().multiplySelf(Z)).multiplySelf(sn.cam); ctx.setTransform(Mb);
     _hpBarPaint(hb.x,hb.hy,hb.bw,hb.h,{hp:Math.max(0,hp), max:o.maxHp, trail:Math.max(hp,o._hpTrail||hp), num:hb.n, ncol:'#ffffff', col:_hpCol(Math.max(0,hp)/o.maxHp)}); }
   ctx.restore(); }
 function _mwPurpleDraw(){

@@ -529,6 +529,8 @@ window.ASSET_GROUP={
 "assets/audio/mw_gojo.mp3": "mewingcat",
 "assets/audio/mw_gojo_travel.mp3": "mewingcat",
 "assets/img/mewingcat/MEW_GOJO_IMG.webp": "mewingcat",
+"assets/img/mewingcat/MEW_VOID_BG.jpg": "mewingcat",
+"assets/img/mewingcat/MEW_VOID_RING.webp": "mewingcat",
 "assets/img/misc/CAT_DREAM_IMG.webp": "misc",
 "assets/img/susdog/SD_CUPID.webp": "susdog",
 "assets/img/susdog/SD_WOLF.webp": "susdog",

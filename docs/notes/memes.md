@@ -446,4 +446,7 @@
   lãnh địa theo ảnh mẫu anh gửi (dựng bằng CODE): nền đen tinh vân xanh, sao dạt ra, hố đen giữa (vành sáng trắng xanh, ánh vàng dưới trái, vệt xoáy, đốm sáng chạy vòng, chớp mở hố), mực trắng văng ở 4 góc ·
   Mewing bay lên lơ lửng giữa hố, quầng xanh sau lưng, lắc nhẹ · khung KÉO RỘNG (×0.6) · địch rã thành hạt (màu lấy từ ảnh, phía gần hố rã trước) xoáy hút vào hố, máu tụt về 0 theo → tan hết = `_forceKill` (+ quân triệu hồi phe địch) = KẾT TRẬN. Lãnh địa ở lại tới màn kết.
 - Thanh máu vẽ lại trên lãnh địa (`_hbLast` nhớ vị trí thanh máu thế giới). Tiếng: mw_ryoiki_tenkai · kn_boom_low (mực kín màn, lúc tan hết) · ep3_shine + se_aura (hố mở) · se_whoosh_fast (mỗi meme bắt đầu rã).
+- 🖼️ (anh 07/12 chê bản dựng code "xấu": "đưa gì bê nguyên vào") NỀN = CHÍNH ẢNH ANH GỬI: `MEW_VOID_BG.jpg` (xoá Gojo + chữ, phóng ×3, nới dọc bằng 2 dải nền 2 bên của ảnh, mép lượn; tâm hố `IV_PLATE`).
+  Chuyển động (anh: "chỉ cần zoom vs cái ở giữa chuyển động, đừng làm phức tạp"): khung kéo rộng + ĐĨA XOÁY quanh lỗ quay (`MEW_VOID_RING.webp` = cung xoáy sạch bên trái ảnh lặp 3 lần, mép mờ) + đốm sáng chạy vành + chớp mở hố. Đã bỏ lớp vệt sáng code chồng lên.
+  Dựng lại ảnh: `_source/mewingcat/ivlayers.py` (nền) + `ivdisc.py` (đĩa) (gitignore, chỉ trên PC) — ảnh sạch gốc ở `_source/mewingcat/void_clean.png` (gitignore).
 - ✅ 07/12: ép chiêu chụp soát (Pop Cat) + 6 trận tự nhiên vs Huh Cat không lỗi. Chưa: nghe tiếng trong video, xem 2vs2.
