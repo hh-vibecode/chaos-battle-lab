@@ -424,3 +424,7 @@
 - Thử lại sau khi đi lại thường + tua thật + bể 19 con (07/12 tối, 10 trận, sân noel): thắng 9/10 (thua Huh Cat seed 1, Huh còn 712) · 22.98–25.93s (dài hơn ~3s vì tua thật) · 3 trận LẬT KÈO ở 21.5s (cú 666). Mỗi trận chỉ kịp hoá 1 lần (lần bấm 2). Chữ đầu băng (CH / ◀◀ REWIND / II PAUSE) giờ 1 dòng sát mép dưới màn (góc trên đè tên tiêu đề, dòng trên nữa đè câu CTA lúc máy zoom).
 - Thử (07/12, 10 trận, bản cũ): vs Huh Cat 20.2s · Boxing 20.07s (Larry còn 615) · Berserk 21.27s (còn 694) — cú 666 gần như chắc kết trận ở nút thứ 13. Popcat bất tử: 6048 dame/25s (vì 666/nút sau khi lên nấc 3). Larry đang KHOẺ: thắng cả 10 trận thử → nếu anh muốn cân hơn: giảm PAUSE / MUTE, hoặc REWIND chỉ hồi một nửa.
 - 💡 Ý tưởng nâng chất (bàn với anh, CHƯA làm): Larry đấu Evil Larry → kênh VS hoá thành Evil Larry (2 Larry cùng 1 vũ trụ) · REWIND đúng lúc đối thủ vừa tung chiêu to = đối thủ phải tung lại (khoảnh khắc lật kèo người xem nhớ) · bỏng ngô vơi dần theo máu.
+
+## 🐶 Sus Dog (`susdog`) — khối `SD_*` / `_sd*` trong js/game.js
+- (anh 07/12) ĐÊM GỌN 2.5s (`SD_NIGHT_S`): bỏ ngủ + lẩn vào bóng tối. Đêm xuống chỉ tối trời + sói hú; Sus Dog vẫn đi lại, bắn súng Xạ thủ… như thường (trước đây đêm đứng im → đang cầm súng thì khựng). Mắt sói đỏ rình ở mép 0.35s → giây 0.8 sói lao ra từ mép GẦN địch, vồ lướt qua 200 → trời sáng đúng mốc 2.5s. Ngày giữ nguyên 300 tick.
+- Đo (sân noel, đấu Popcat vô hạn máu): bản mới 1237 dame / 25s (6 trận), bản cũ 1223 (4 trận) — sức gần như không đổi.

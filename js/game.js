@@ -830,7 +830,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     vampirecat: { key:'vampirecat', defaultName:'Vampire Cat', emoji:'🧛', color:'#4a148c', hp:1000, speed:5, size:47, skill:'Cận chiến chậm rãi nhưng hút máu: mỗi cú cắn 75 dame (dạng Dơi Khổng Lồ 100) và hồi lại một nửa sát thương vừa gây thành HP. Có tỉ lệ tan thành đàn dơi nhỏ bay áp sát về phía kẻ vừa đánh, miễn nhiễm hoàn toàn trong lúc bay, giãn cách 2s giữa 2 lần né. Đặc biệt sợ lửa — dính cháy/burn thì đau gấp đôi bình thường (độc/DOT khác thì bình thường). Đòn lẽ ra kết liễu nó lần đầu sẽ biến nó thành Dơi Khổng Lồ: hồi về 300 máu, hết bị giới hạn tốc đánh, chạy nhanh hơn hẳn — nhưng chỉ đổi dạng được đúng 1 lần, chết lần hai là chết thật.' },
     mlemcat: { key:'mlemcat', defaultName:'Mlem Cat', emoji:'😋', color:'#ff8a65', hp:1000, speed:5, size:44, skill:'Tầm liếm xa gấp 3 tầm cận chiến chuẩn, lè lưỡi ra liếm khi địch vào tầm. Mỗi lần liếm trúng gây 60 sát thương và giật nhẹ địch về phía mình, đồng thời tầm liếm tự nới rộng thêm 5% — không giới hạn số lần cộng dồn, liếm càng nhiều lưỡi càng dài. Mỗi cú liếm cũng cộng thêm một nấc chậm cho địch — không giới hạn số nấc cộng dồn — khiến MỌI tốc độ của nạn nhân ì dần: chạy chậm lại, hồi chiêu lâu hơn, tích chiêu cũng chậm theo. Liếm càng nhiều, địch càng đứng hình. Mỗi cú liếm trúng còn có 10% ĐÓNG BĂNG địch 1s: cứng đơ tại chỗ, cả người phủ băng giá xanh trắng.' },
     trollface: { key:'trollface', defaultName:'Troll Face', emoji:'😏', color:'#cfd8dc', hp:1000, speed:5, size:44, skill:'Chạm được ai là ĐỚP gọn kẻ đó vào trong người 2s (chồm lên đổi dạng chớp nhoáng nửa giây kiểu jumpscare rồi về lại hình thường, chỉ khác là phình to thêm 30% và đi chậm còn một nửa trong lúc ngậm). Nạn nhân BIẾN MẤT hẳn khỏi sàn trong bụng nó: không mất máu, nhưng cũng KHÔNG dùng/kích hoạt được bất kỳ skill nào (chỉ mấy skill môi trường sẵn có trên sàn như lửa của Fine Dog hay sự kiện của The Unknown Guy là vẫn tác động vào được). Hết 2s nó quay về hướng XA NHẤT rồi NHỔ mạnh nạn nhân bay đi; đập vào tường ăn 200. Nhổ xong 4s sau mới đớp được con tiếp theo. Nuốt đúng mấy con có kỹ năng DOT thì chính Troll Face bốc cháy trong bụng, mất máu theo đúng nhịp DOT của con đó. Tụt dưới 30% máu là nó đổi hẳn sang DẠNG ÁC MỘNG: to hẳn lên gần 50%, chạy nhanh hơn 230%, chịu ít hơn 25% sát thương từ mọi nguồn, thôi hẳn chuyện nuốt-nhổ mà lao vào CẮN, mỗi miếng 75 sát thương.' },
-    susdog: { key:'susdog', defaultName:'Sus Dog', emoji:'🐶', color:'#a1887f', hp:1000, speed:5, size:44, skill:'Chơi Ma Sói với cả sàn: đêm xuống Sus Dog lăn ra ngủ còn ma sói lao vào vồ lướt qua địch, trời sáng thì một dân làng ngẫu nhiên ghé qua ban phước. Bác sĩ hồi máu, Bảo vệ đỡ đòn, Xạ thủ ném súng, Thần tình yêu nối dây chia đau, hiếm lắm mới gặp Phù thuỷ tặng lọ bất tử cho mình và lọ độc cho địch.' },
+    susdog: { key:'susdog', defaultName:'Sus Dog', emoji:'🐶', color:'#a1887f', hp:1000, speed:5, size:44, skill:'Chơi Ma Sói với cả sàn: đêm xuống (≤2.5s) trời tối, sói hú, ma sói lao vào vồ lướt qua địch — Sus Dog vẫn đi lại, đánh bình thường, trời sáng thì một dân làng ngẫu nhiên ghé qua ban phước. Bác sĩ hồi máu, Bảo vệ đỡ đòn, Xạ thủ ném súng, Thần tình yêu nối dây chia đau, hiếm lắm mới gặp Phù thuỷ tặng lọ bất tử cho mình và lọ độc cho địch.' },
     berserkcat: { key:'berserkcat', defaultName:'Berserk Cat', emoji:'😾', color:'#b71c1c', hp:1000, speed:5, size:44, skill:'CÀNG ÍT MÁU CÀNG MẠNH: cứ mất 3% máu là thêm 1 nấc — +3% dame chém, −1% dame nhận vào, +1% tốc đánh, +1% tầm với, kiếm dài thêm 2%, đổi lại chạy chậm đi 1%. Dưới 30% máu: miễn nhiễm mọi hiệu ứng đẩy lùi và choáng. Người nháy đỏ, lửa đỏ bốc ngùn ngụt theo cơn điên. Vung đại kiếm vòng cung bổ về phía địch (100 dame gốc), với xa hơn cận chiến thường.' },
     friend: { key:'friend', defaultName:'Friend', emoji:'🐈‍⬛', color:'#4a148c', hp:1000, speed:5, size:44, skill:'Thỉnh thoảng há miệng nuốt chửng luôn viên đạn bay tới rồi hồi máu bằng đúng sức đạn đó. Mỗi 2s hoá bóng đêm lao xuyên qua địch rồi rút về trong chớp mắt (100 dame), không gì chạm được nó. Địch còn 70% máu là bị đánh dấu: Friend thôi lướt, từ đó cứ 5s cả sàn tắt đèn — con mồi đứng chết trân trong bóng tối, Friend lặng lẽ luồn ra sau lưng ngoạm một miếng (200 dame), mỗi miếng khoét mất một mảng trên người nó.' },
     friendeldritch: { key:'friendeldritch', defaultName:'Giant Friend', emoji:'👁️', color:'#1a0630', hp:1000, speed:3.5, size:88, skill:'Bản khổng lồ của Friend (to gấp 2), KHÔNG dùng chiêu cũ của Friend. Nền quanh sàn đấu đen tuyền, chỉ còn sao trời lấp lánh. Mỗi 5s GẦM: cả sàn rung chuyển, 10 đợt sóng âm trong 1.5s, mỗi đợt 20 dame lên mọi địch trên sân + đẩy lùi nhẹ. Địch lại gần: Friend lao nhẹ người tới húc, 50 dame cận chiến + đẩy lùi nhẹ (0.6s/lần). Địch lại gần 1 trong 4 góc sân: bàn tay bóng tối thò ra từ màn đêm cào 100 dame (mỗi góc 1s/lần).' },
@@ -6096,8 +6096,8 @@ let flowerSpotlight=0, flowerSpotlightX=0, flowerSpotlightY=0; // vùng tối vi
 let flowerSeqT=0, flowerSeqFC=null, flowerSeqT0=0; // chuỗi hiệu ứng Siêu Việt 2s (120 tick) — cố tình tick Ở TẦNG loop() (KHÔNG đặt trong doAbility()/update() của Fighter), vì battleFreezeTimer đóng băng toàn bộ fighters.forEach(update) nên timer đặt trong đó sẽ không bao giờ chạy được lúc đang đóng băng
 let susSummons=[]; // Sus Cat summons
 // ==================== 🐶🌙 SUS DOG — MA SÓI ====================
-// Vào trận CHƯA có ngày/đêm; 2s sau trời tối lần đầu, hết đêm đầu mới bắt đầu chu kỳ NGÀY 5s → ĐÊM 3s, lặp tới hết trận. Mỗi pha có ĐÚNG 1 sự kiện, luôn rơi vào giây thứ 2 của pha:
-//  • ĐÊM: màn tối lại (vẫn thấy meme), trăng mọc, Sus Dog NGỦ (đứng im, không làm gì). Giây thứ 2 MA SÓI lao
+// Vào trận CHƯA có ngày/đêm; 2s sau trời tối lần đầu, hết đêm đầu mới bắt đầu chu kỳ NGÀY 5s → ĐÊM ≤2.5s, lặp tới hết trận. Mỗi pha có ĐÚNG 1 sự kiện, luôn rơi vào giây thứ 2 của pha:
+//  • ĐÊM: màn tối lại (vẫn thấy meme), trăng mọc, Sus Dog vẫn đi lại, bắn… như thường (07/12). 0.5s sau MA SÓI lao
 //    vào từ ngoài màn, VỒ LƯỚT THẲNG qua địch gây 200 rồi chạy tuốt ra khỏi màn.
 //  • NGÀY: mặt trời mọc, giây thứ 2 một DÂN LÀNG ngẫu nhiên xuất hiện cạnh Sus Dog ban buff:
 //    Bác sĩ (hồi 100) · Bảo vệ (chặn 2 đòn) · Phù thuỷ 10% (lọ xanh = bất tử 3s lúc sắp chết kiểu Chill Guy,
@@ -6105,9 +6105,9 @@ let susSummons=[]; // Sus Cat summons
 //    (2 mũi tên nối Sus Dog với địch 5s — Sus Dog ăn bao nhiêu dame, địch ăn y bấy nhiêu).
 // Chu kỳ đếm trong update() (_sdCycle) — chạy CẢ LÚC CHOÁNG, đúng luật "choáng chỉ khoá con meme".
 const SD_DAY_T=300, SD_EVENT_AT=120;   // ☀️ ban ngày 300 tick (như cũ)
-// 🌙 ĐÊM (~3s) chạy theo sự kiện: ngủ → lùi vào bóng tối (ngủ→biến mất 1.25s) → chìm hẳn SD_WOLF_DELAY thì sói lao ra →
-//    sói chạy khỏi màn SD_DAWN_DELAY thì trời sáng, Sus Dog hiện lại. SD_NIGHT_MAX: chốt an toàn.
-const SD_SLEEP_TO_GONE_S=1.25, SD_WOLF_DELAY_S=0.5, SD_DAWN_DELAY_S=0.5, SD_NIGHT_MAX=900;   // giây THẬT (quy theo _egTps)
+// (anh 07/12) ĐÊM GỌN ~2.5s: Sus Dog KHÔNG ngủ / không lẩn vào bóng tối nữa — vẫn đi lại, bắn súng… bình thường (tránh khựng lúc đang cầm vũ khí);
+//    trời tối + sói hú → mắt sói rình ở mép → SD_WOLF_AT_S sói lao ra từ mép gần địch, vồ lướt qua → trời sáng đúng mốc SD_NIGHT_S (cả đêm = 2.5s).
+const SD_WOLF_AT_S=0.8, SD_WOLF_EYES_S=0.35, SD_NIGHT_S=2.5;   // giây THẬT (quy theo _egTps)
 const SD_ROLES=[   // w = trọng số random: phù thuỷ 10%, 4 vai còn lại chia đều 90%. slot = ô ảnh upload (trống → emoji)
   {k:'doctor', art:'doctor', em:'🧑‍⚕️', name:'DOCTOR', col:'#69f0ae', w:22.5, slot:()=>skill2AvatarImgs},
   {k:'guard', art:'guard',  em:'💂',   name:'GUARD',  col:'#90caf9', w:22.5, slot:()=>skill3AvatarImgs},
@@ -16270,33 +16270,26 @@ function _sdCycle(f){
     f._sdPreT=(f._sdPreT||0)+1;
     if(f._sdPreT>=SD_FIRST_NIGHT_AT){
       f._sdStarted=true; f._sdNight=true; f._sdT=0; f._sdEventDone=false; f._sdSkyT=0; f._sdDay=1; sdBanner={text:'NIGHT FALLS…', sub:'🌙 NIGHT 1', col:'#b3c1ff', t:0, T:110};
-      f.vx*=0.3; f.vy*=0.3;
-      playSample('snooze', 0.75);   // 😴 tiếng lăn ra ngủ — cùng mẫu với Snooze Cat
       _sdHowl(f);                   // 🐺 trăng lên → sói hú
-      f._sdWaitT=0;                 // (ngủ một lúc rồi mới lùi vào bóng tối — xem dưới)
+      f._sdWaitT=0;
     }
     return;
   }
-  _sdHideTick(f);
   f._sdT=(f._sdT||0)+1;
   if(f._sdSkyT!==undefined) f._sdSkyT++;
   let _flip=false;
   if(f._sdNight){
-    if(!f._sdHide && f._sdT>=Math.round(SD_SLEEP_TO_GONE_S*_egTps())-SD_HIDE_T) _sdHideStart(f);   // 🌑 ngủ xong → lùi vào bóng tối (chìm hẳn đúng mốc SD_SLEEP_TO_GONE_S)
-    if(!f._sdEventDone){ if(_sdGone(f) && ++f._sdWaitT>=Math.round(SD_WOLF_DELAY_S*_egTps())){ f._sdEventDone=true; f._sdWaitT=0; _sdWerewolf(f); } }   // 🐺 chìm hẳn 0.5s → sói lao ra
-    else if(!sdActors.some(a=>a.kind==='wolf' && a.owner===f) && ++f._sdWaitT>=Math.round(SD_DAWN_DELAY_S*_egTps())) _flip=true;   // ☀️ sói chạy mất 0.5s → trời sáng
-    if(f._sdT>=SD_NIGHT_MAX) _flip=true;
+    if(!f._sdEventDone){ if(f._sdT>=Math.round(SD_WOLF_AT_S*_egTps())){ f._sdEventDone=true; f._sdWaitT=0; _sdWerewolf(f); } }   // 🐺 trời vừa tối 0.5s → sói lao ra
+    if(f._sdT>=Math.round(SD_NIGHT_S*_egTps())) _flip=true;
   } else {
     if(f._sdT===SD_EVENT_AT && !f._sdEventDone){ f._sdEventDone=true; _sdDayBuff(f); }
     if(f._sdT>=SD_DAY_T) _flip=true;
   }
-  if(f._sdNight && f._sdT%20===0 && _sdHideK(f)<0.5) _sdSpawnZzz(f);   // 😴 đang ngủ: chữ Zzz bay lên trên đầu (y kiểu Snooze Cat) — đã chìm vào bóng tối thì thôi
   if(_flip){
     f._sdNight=!f._sdNight; f._sdT=0; f._sdEventDone=false; f._sdSkyT=0; f._sdWaitT=0;
     if(f._sdNight){ f._sdDay=(f._sdDay||1)+1; sdBanner={text:'NIGHT FALLS…', sub:'🌙 NIGHT '+f._sdDay, col:'#b3c1ff', t:0, T:110}; }
     else sdBanner={text:'THE VILLAGE WAKES UP', sub:'☀️ DAY '+(f._sdDay||1), col:'#ffe08a', t:0, T:110};
-    if(f._sdNight){ f.vx*=0.3; f.vy*=0.3; playSample('snooze', 0.75); _sdHowl(f); }
-    else if(f._sdHide){ f._sdHide.out=true; f._sdHide.t2=0; }   // ☀️ trời sáng: từ bóng tối hiện ra lại
+    if(f._sdNight) _sdHowl(f);
   }
 }
 // 🌑 ĐÊM XUỐNG: Sus Dog lùi dần về mép sàn gần nhất rồi LẨN HẲN vào bóng tối (hoá bóng đen rồi biến mất) — con sói lao ra từ
@@ -16320,7 +16313,7 @@ function _sdHideK(f){   // 0 = bình thường → 1 = chìm hẳn trong bóng t
 function _sdWerewolf(f){
   const e=_sdFoe(f); if(!e) return;
   const ox=(_worldOX||0)+e.size*2.5;                       // xuất phát NGOÀI khung nhìn
-  const fromLeft = f._sdHide ? f._sdHide.side<0 : e.x < W/2;   // lao ra từ đúng phía bóng tối Sus Dog vừa lùi vào (nó hoá sói)
+  const fromLeft = e.x < W/2;   // lao ra từ mép GẦN địch (đường vồ ngắn, đêm gọn)
   sdActors.push({kind:'wolf', owner:f, target:e, x:fromLeft ? -ox : W+ox, y:e.y, t:0, bites:0, vx:0, vy:0, fl:!fromLeft});
   floatTexts.push({x:e.x,y:e.y-e.size-26,text:'🐺 WEREWOLF',color:'#ff5252',life:60,big:true});
 }
@@ -16580,9 +16573,10 @@ function _sdDraw(){
   for(const f of fighters){
     if(f.type!=='susdog' || f.dead) continue;
     // 👀 MẮT SÓI rình ở mép sàn ngay trước lúc ma sói vồ (đêm, ~0.8s trước sự kiện) — chớp mắt thỉnh thoảng
-    if(f._sdNight && !f._sdEventDone && _sdGone(f)){   // (0.5s chờ sau khi Sus Dog chìm hẳn, ngay trước lúc sói lao ra)
+    const _eyeT=f._sdT-Math.round((SD_WOLF_AT_S-SD_WOLF_EYES_S)*_egTps());
+    if(f._sdNight && !f._sdEventDone && _eyeT>=0){   // 0.3s cuối trước lúc sói lao ra
       const e=_sdFoe(f);
-      if(e){ const fromLeft=f._sdHide?f._sdHide.side<0:e.x<W/2, ex=fromLeft?16:W-16, ey=e.y-e.size*0.15, a=Math.min(1,(f._sdWaitT||0)/12);
+      if(e){ const fromLeft=e.x<W/2, ex=fromLeft?16:W-16, ey=e.y-e.size*0.15, a=Math.min(1,_eyeT/8);
         ctx.save(); ctx.globalCompositeOperation='lighter';
         for(const dx of [-13,13]){ const g=ctx.createRadialGradient(ex+dx,ey,0,ex+dx,ey,24); g.addColorStop(0,`rgba(255,50,30,${0.95*a})`); g.addColorStop(0.35,`rgba(255,20,0,${0.45*a})`); g.addColorStop(1,'rgba(255,0,0,0)');
           ctx.fillStyle=g; ctx.beginPath(); ctx.arc(ex+dx,ey,24,0,Math.PI*2); ctx.fill();
@@ -23957,7 +23951,6 @@ class Fighter {
     // 😎 Chill Guy: đang khựng 1 nhịp chờ tiếng nổ bất tử phát xong (_cgKillWindT) → đứng YÊN TUYỆT ĐỐI,
     // chưa bay/đấm gì cả (xem doAbility() — hết nhịp mới thực thi đòn kết liễu thật).
     if(this.type==='chillguy' && (this._cgKillWindT||0)>0){ this.vx=0; this.vy=0; return; }
-    if(this.type==='susdog' && this._sdNight && !this.dead){ this.vx=0; this.vy=0; return; }
     if(_FR_TYPES.has(this.type) && (this._frDashT||0)>0){ return; }
     if(this.type==='chonkydog' && this._cdgPhase){ this.vx=0; this.vy=0; return; }
     if(this.type==='samuraicheems' && (this._smDash || this._smSheathe)){ return; }
@@ -24504,7 +24497,6 @@ class Fighter {
     // 🐶 SUS DOG: không có đòn đánh thường. Đêm thì ngủ (không làm gì); ngày mà đang cầm súng xạ thủ ném cho
     // thì bắn liền 3 viên về phía địch gần nhất, mỗi viên 50, hết 3 viên là mất súng.
     if(this.type==='susdog'){
-      if(this._sdNight) return;
       if((this._sdGun||0)>0 && --this._sdGunCD<=0){
         const _e=_findClosestEnemy(this.team,this.x,this.y);
         if(_e){
@@ -28245,7 +28237,7 @@ class Fighter {
       } else img=avatarImgs[i];
     } else if(this.type==='susdog'){
       // 🐶 ban đêm đang ngủ → ảnh "lúc ngủ" (ô trống thì giữ avatar); ban ngày luôn là avatar
-      img = (this._sdNight && attackAvatarImgs[i]) ? attackAvatarImgs[i] : avatarImgs[i];
+      img = avatarImgs[i];   // (07/12) đêm không ngủ nữa → luôn ảnh thường
     } else if(this.type==='berserkcat'){
       // 😾 đang vung kiếm → ảnh "Vung kiếm"; đang chạy → lật vòng 3 khung di chuyển; đứng yên → avatar.
       // Thiếu khung nào thì tự bỏ khung đó (filter) cho khỏi nháy về avatar.
