@@ -428,3 +428,13 @@
 ## 🐶 Sus Dog (`susdog`) — khối `SD_*` / `_sd*` trong js/game.js
 - (anh 07/12) ĐÊM GỌN 2.5s (`SD_NIGHT_S`): bỏ ngủ + lẩn vào bóng tối. Đêm xuống chỉ tối trời + sói hú; Sus Dog vẫn đi lại, bắn súng Xạ thủ… như thường (trước đây đêm đứng im → đang cầm súng thì khựng). Mắt sói đỏ rình ở mép 0.35s → giây 0.8 sói lao ra từ mép GẦN địch, vồ lướt qua 200 → trời sáng đúng mốc 2.5s. Ngày giữ nguyên 300 tick.
 - Đo (sân noel, đấu Popcat vô hạn máu): bản mới 1237 dame / 25s (6 trận), bản cũ 1223 (4 trận) — sức gần như không đổi.
+
+## ⚔️ Maxwell — EXCALIBUR (anh 07/12) — khối `XC_*` / `_xc*` trong js/game.js (ngay trước khối Gigacat)
+- Roll ra (1 lần / trận, `_mwXcUsed`) → kiếm văng ra CẮM GIỮA SÂN (0.55s) → Maxwell đi tới → chạm lần đầu: giằng co 1.5s (3 nhịp kéo, giật lùi theo nhịp, kiếm nhích lên) → giơ kiếm gồng 3.5s đứng yên, KHÔNG quay theo địch; kiếm to dần ×2.7; giây 3 địch bị ÁP CHẾ đứng yên (`_xcPin`, nằm trong `_hardCC`) → chém dọc về phía địch: lặng 0.2s chấm đỏ loé → vung 0.07s → khung va chạm (chẻ đôi đen/trắng theo đường chém · nền trắng bóng đen viền đỏ · trắng tắt dần) → MÀN SÁNG dựng đứng chạy dọc vết xẻ tới mép sân trong 0.15s (chân trắng → đỉnh đỏ, tia sáng vọt lên), đá vỡ 3D + bụi bật 2 mép; vệt vung trăng khuyết; vết xẻ = RÃNH SÂU 3D (mép lởm chởm, thành rãnh phía xa lộ ra, nứt nhánh, dung nham đáy nguội 2.5s, ở lại hết trận), 1000 dame mọi địch trên đường chém.
+- VFX học từ video mẫu anh gửi (TikTok @dialogical, cảnh Excalibur bóng tối, 4.5–7.8s + 9–12.3s; bản tải ở `D:\meme-anime-lab-videos\ref-excal\`). Dựng lại bằng code, KHÔNG cắt khung phim (bản quyền).
+- Ảnh kiếm: GPT vẽ phông xanh (`_source/maxwell/excalibur_raw.png`) → gkey → `assets/img/maxwell/MAXWELL_EXCALIBUR_IMG.webp` 204×720.
+- Tiếng (tiếng chung, không mượn signature): se_whoosh_fast · se_sword_clash+kn_boom_low (cắm) · se_tremor + se_impact_stop (giằng co) · se_rock_break+ep3_shine (rút) · se_charge+se_aura (gồng) · se_katana_a (vung) · se_big_slash+se_super_hit (chém).
+- Rút kiếm lên → chữ "HE'S WORTHY" (Press Start 2P, kem viền đỏ, nảy 0.12s, 1.4s). Kiếm cầm TRƯỚC MẶT 1 khoảng (chuôi lùi theo bề ngang kiếm, không đè mặt).
+- Gồng (làm lại 07/12): sét đen gấp khúc chớp đổi hình mỗi 3 nhịp (bản cũ trông như cây) · lửa sáng 4 lớp ôm lưỡi kiếm chạy từ chắn lên mũi · đốm sáng bay lên · loé ngang + sao 4 cánh ở chắn · cột sáng từ mũi kiếm ·
+  aura hình ngọn lửa trùm cả Maxwell + kiếm, SÓNG viền lửa nở ra mỗi 0.25s + vòng sóng loang trên sàn (`_xcSurround`).
+- ✅ 07/12: đã chạy thử (ép roll, Pop Cat 3000 máu: trúng đúng 1000; hạ gục giữa chừng vẫn chạy hết chuỗi) — Ver phát hành 07/12. Chưa: nghe tiếng trong video, đo cân bằng, roll tự nhiên.
