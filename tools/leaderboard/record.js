@@ -22,12 +22,16 @@ const latest = k => { const L = loadHistory().renders.filter(e => same(e.k, k));
 //    make.js ghi vào "Thieu ket qua.txt" mục CẦN HỎI ANH (vd Ninja Cat vs Sans: quay 3 lần, lần cuối Ninja thắng nhưng anh bảo Sans thắng).
 //    ⚠️ KHÔNG khớp lần quay theo độ dài video: anh luôn rút gọn video trước khi đăng (`dur` trong history.json chỉ là độ dài video trên kênh, để tham khảo).
 // pubAt: ngày make.js thấy Short trên kênh và khoá vào bảng (báo cáo tuần: "trận mới tính")
+// 🔑 (07/12) khoá trong results.json khớp tiêu đề kênh BỎ QUA đuôi " meme battle" (anh đổi tiêu đề cũ thêm đuôi → kết quả anh chốt không bị mất, không sinh khoá trùng).
+//    Nhiều khoá cùng tên: ưu tiên khoá đã khoá đúng mã video id → khoá đã khoá bất kỳ → khoá trùng y → khoá khác.
+function keyOf(db, k, id) { const L = Object.keys(db.matches).filter(x => same(x, k)); if (!L.length) return k;
+  return L.find(x => id && db.matches[x].pub === id) || L.find(x => db.matches[x].pub) || (L.includes(k) ? k : L[0]); }
 function publish(k, id) {
-  const db = load(), cur = db.matches[k]; if (cur && cur.pub) return cur;
+  const db = load(); k = keyOf(db, k, id); const cur = db.matches[k]; if (cur && cur.pub) return cur;
   const L = loadHistory().renders.filter(e => same(e.k, k)), wins = new Set(L.map(e => [...(e.win || [])].sort().join(',')));
   if (wins.size > 1 && !(cur && cur.src === 'anh')) return { conflict: L.length };
   const h = latest(k); let r = cur;
   if (h && (!cur || !cur.at || h.at.slice(0, 10) >= cur.at)) r = { title: h.title, win: h.win, seed: h.seed, t: h.t, src: h.src, at: h.at.slice(0, 10) };
   if (!r) return null;
   r.pub = id; r.pubAt = new Date().toISOString().slice(0, 10); db.matches[k] = r; fs.writeFileSync(FILE, JSON.stringify(db, null, 1) + '\n'); return r; }
-module.exports = { record, publish, load, loadHistory, latest, norm, FILE, HFILE };
+module.exports = { record, publish, keyOf, same, load, loadHistory, latest, norm, FILE, HFILE };

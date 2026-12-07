@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '../..'), args = process.argv.slice(2), opt
 const CHANNEL = 'https://www.youtube.com/@meme-autobattler/shorts';
 const START_ID = 'mijHGZlNGV0';   // "Gigachad vs Infinity Doge" — Short đầu tiên của 01/11/2026 (anh chỉ mốc)
 const OUT_DIR = opt('--out', path.join(os.homedir(), 'Desktop/Meme Battles/0. Leaderboard'));
-const { load, norm, publish, latest } = require('./record.js');
+const { load, norm, publish, latest, keyOf } = require('./record.js');
 
 // tên trong tiêu đề → key meme: lấy defaultName trong CHAR_DEFS (phần trước " - ") + vài tên gọi tắt anh hay dùng
 const G = fs.readFileSync(path.join(ROOT, 'js/game.js'), 'utf8'), DEFS = {};
@@ -49,16 +49,15 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\
 
 (async () => {
   const all = shorts(), cut = all.findIndex(e => e.id === START_ID);
-  try { const KD = path.join(ROOT, 'out', 'bao-cao-kenh'); fs.mkdirSync(KD, { recursive: true }); fs.writeFileSync(path.join(KD, 'shorts-latest.json'), JSON.stringify(all)); } catch (e) {}   // tiêu đề Short cho báo cáo kênh (tools/kenh/build.js)
   if (cut < 0) throw new Error('không thấy Short mốc 01/11 (' + START_ID + ') trong danh sách kênh');
-  const db = load().matches, st = {}, missing = [], seenId = new Set(), seenTitle = new Set(), list = []; let counted = 0;
+  const DB = load(), db = DB.matches, has = k => !!db[keyOf(DB, k)], st = {}, missing = [], seenId = new Set(), seenTitle = new Set(), list = []; let counted = 0;
   for (const e of all.slice(0, cut + 1)) {
     if (/lore/i.test(e.title) || seenId.has(e.id)) continue; seenId.add(e.id);
     let nt = norm(e.title);
     { const c = norm(e.title.replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+(?!Meme Battle\s*$).*$/i, ''));   // (29/11) tiêu đề có đuôi lạ (hashtag, "- The Meme Battle You Need…") → khớp sổ theo phần "A vs B"
-      if (!db[nt] && !latest(nt) && (db[c] || latest(c))) nt = c; }
+      if (!has(nt) && !latest(nt) && (has(c) || latest(c))) nt = c; }
     if (seenTitle.has(nt)) { missing.push(`TRÙNG TIÊU ĐỀ (đếm 1 lần): ${e.title}  [${e.id}]`); continue; } seenTitle.add(nt);
-    const r = publish(nt, e.id) || db[nt], teams = r && r.teams || teamsOf(e.title);   // ✅ Short đã lên kênh → lấy lần quay trong history.json vào leaderboard (khoá theo mã video) · teams ghi tay > tiêu đề
+    const r = publish(nt, e.id) || db[keyOf(DB, nt, e.id)], teams = r && r.teams || teamsOf(e.title);   // ✅ Short đã lên kênh → lấy lần quay trong history.json vào leaderboard (khoá theo mã video) · teams ghi tay > tiêu đề
     if (teams.length < 2 || teams.flat().some(k => !k)) { missing.push(`TÊN MEME LẠ: ${e.title}  [${e.id}]`); continue; }
     if (r && r.conflict) { missing.push(`CẦN HỎI ANH AI THẮNG (quay ${r.conflict} lần, người thắng khác nhau — anh bảo rồi ghi "win" + src:"anh" vào results.json): ${e.title}  [${e.id}]`); continue; }
     if (!r) { missing.push(`CHƯA CÓ KẾT QUẢ: ${e.title}  [${e.id}]`); continue; }
@@ -84,9 +83,10 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\
       const LB = { period: 'SINCE 01/11/2026', updated: `${dd}/${mm}/${d.getFullYear()}`, matches: counted, rows, page, pages: 2, cut: CUT };
       const tmp = path.join(__dirname, `_lb-page${page}.html`), png = path.join(OUT_DIR, `Leaderboard ${stamp} (${page}-2).png`);
       fs.writeFileSync(tmp, html.replace('</body>', `<script>window.addEventListener('load',()=>document.fonts.ready.then(()=>window.renderLB(${JSON.stringify(LB)})));</script></body>`));
-      const prof = path.join(os.tmpdir(), 'lb-edge-profile'); try { fs.rmSync(png, { force: true }); } catch (e) {}
+      const prof = path.join(fs.existsSync('D:/tools/tmp') ? 'D:/tools/tmp' : os.tmpdir(), 'lb-edge-profile'); try { fs.rmSync(png, { force: true }); } catch (e) {}   // ⛔ Windows: hồ sơ trình duyệt ở D, không ở C
       execFileSync(exe, ['--headless=new', '--disable-audio-output', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${prof}`, '--window-size=1080,1920', '--force-device-scale-factor=2', '--virtual-time-budget=8000', `--screenshot=${png}`, 'file:///' + tmp.replace(/\\/g, '/')], { stdio: 'ignore', timeout: 120000 });
-      fs.rmSync(tmp, { force: true }); if (!fs.existsSync(png)) throw new Error('Edge không chụp được ' + png); pngs.push(png); }
+      fs.rmSync(tmp, { force: true }); try { fs.rmSync(prof, { recursive: true, force: true }); } catch (e) {}   // dùng xong xoá hồ sơ tạm
+      if (!fs.existsSync(png)) throw new Error('Edge không chụp được ' + png); pngs.push(png); }
   } else {
   const br = await PW.chromium.launch({ args: ['--disable-audio-output'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
   for (const page of [1, 2]) {
@@ -95,8 +95,8 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\
     await pg.waitForTimeout(400);
     const png = path.join(OUT_DIR, `Leaderboard ${stamp} (${page}-2).png`); await pg.screenshot({ path: png }); pngs.push(png); }
   await br.close(); }
-  // 📋 (anh 29/11) chi tiết để anh SOÁT: trận nào được tính, ai thắng, trận nào MỚI tính từ lần chạy trước — Studio tab 📊 Kênh đọc file này
-  try { const KD = path.join(ROOT, 'out', 'bao-cao-kenh'); fs.mkdirSync(KD, { recursive: true });
+  // 📋 (anh 29/11) chi tiết để anh SOÁT: trận nào được tính, ai thắng, trận nào MỚI tính từ lần chạy trước (07/12: chuyển từ out/bao-cao-kenh sang out/leaderboard)
+  try { const KD = path.join(ROOT, 'out', 'leaderboard'); fs.mkdirSync(KD, { recursive: true });
     const LF = path.join(KD, 'leaderboard-latest.json'), prev = (() => { try { return JSON.parse(fs.readFileSync(LF, 'utf8')); } catch (e) { return null; } })();
     const old = new Set(prev ? prev.matches.map(m => m.id) : []), nm = k => NAME[k] || short(DEFS[k] || k);
     const det = { updated: `${dd}/${mm}/${d.getFullYear()}`, at: d.toISOString(), prevAt: prev ? prev.at : null, counted, rows: rows.map(({ img, ...x }) => x),

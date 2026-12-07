@@ -729,6 +729,114 @@
    "at": "2026-11-25",
    "pub": "mn240GYQae0",
    "pubAt": "2026-11-30"
+  },
+  "shield cat vs maxwell meme battle": {
+   "title": "Shield Cat vs Maxwell - Meme Battle",
+   "win": [
+    "shieldcat"
+   ],
+   "seed": 5,
+   "t": 27.3,
+   "src": "render",
+   "at": "2026-12-06",
+   "pub": "qFFRxuTRVO8",
+   "pubAt": "2026-12-07"
+  },
+  "battle cat vs violin mosquito meme battle": {
+   "title": "Battle Cat vs Violin Mosquito - Meme Battle",
+   "win": [
+    "battlecat"
+   ],
+   "seed": 8,
+   "t": 24,
+   "src": "render",
+   "at": "2026-12-06",
+   "pub": "BIgh03bMj0Q",
+   "pubAt": "2026-12-07"
+  },
+  "battle cat vs gigacat meme battle": {
+   "title": "Battle Cat vs Gigacat - Meme Battle",
+   "win": [
+    "battlecat"
+   ],
+   "seed": 8,
+   "t": 26.9,
+   "src": "render",
+   "at": "2026-12-05",
+   "pub": "wODoSuTrtuA",
+   "pubAt": "2026-12-07"
+  },
+  "boxing cat vs evil larry meme battle": {
+   "title": "Boxing Cat vs Evil Larry - Meme Battle",
+   "win": [
+    "boxingcat"
+   ],
+   "seed": 110,
+   "t": 29.2,
+   "src": "render",
+   "at": "2026-12-04",
+   "pub": "iHI-nIw-Adc",
+   "pubAt": "2026-12-07"
+  },
+  "beluga vs giant friend meme battle": {
+   "title": "Beluga vs Giant Friend - Meme Battle",
+   "win": [
+    "friendeldritch"
+   ],
+   "seed": 9,
+   "t": 27.4,
+   "src": "render",
+   "at": "2026-12-03",
+   "pub": "p3S8fkcMDfc",
+   "pubAt": "2026-12-07"
+  },
+  "bruce lee cat vs electric guitar cat meme battle": {
+   "title": "Bruce Lee Cat vs Electric Guitar Cat - Meme Battle",
+   "win": [
+    "bruceleecat"
+   ],
+   "seed": 12,
+   "t": 25.7,
+   "src": "render",
+   "at": "2026-12-03",
+   "pub": "ECmtj4LMqCY",
+   "pubAt": "2026-12-07"
+  },
+  "cat exe vs chill guy meme battle": {
+   "title": "Cat.exe vs Chill Guy",
+   "win": [
+    "chillguy"
+   ],
+   "seed": 23,
+   "t": 20.1,
+   "src": "render",
+   "at": "2026-12-02",
+   "pub": "WIeOGnRz1F0",
+   "pubAt": "2026-12-07"
+  },
+  "adolf catler vs evil larry meme battle": {
+   "title": "Adolf Catler vs Evil Larry",
+   "win": [
+    "feuerkatze"
+   ],
+   "seed": 372395006,
+   "t": 30.5,
+   "src": "render",
+   "at": "2026-11-26",
+   "pub": "Rkudu2n6a2M",
+   "pubAt": "2026-12-07"
+  },
+  "azel vs battle cat meme battle": {
+   "title": "Azel vs Battle Cat",
+   "win": [
+    "battlecat"
+   ],
+   "seed": 649902643,
+   "t": 23.7,
+   "src": "render",
+   "at": "2026-11-29",
+   "pub": "aNKVqYrr9Qs",
+   "pubAt": "2026-12-07"
   }
  }
 }
