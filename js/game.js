@@ -14064,7 +14064,7 @@ function _btcShopDraw(){ const f=fighters.find(o=>o.type==='battlecat' && !o.dea
 // 🔍 nhún thân Battle Cat (gọi trong draw của Fighter)
 function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const k=Math.sin(Math.min(1,B.sq/16)*Math.PI)*0.1; return [1+k,1-k]; }
 // ===================== 📺 LARRY — THE NORMAL ONE (anh 07/12) =====================
-// Larry trong phim Larry TV: áo choàng ngủ trùm mũ, ôm bỏng ngô, cầm điều khiển (assets/avatars/normallarry/avatarUrl.webp — GPT vẽ từ ảnh gốc LTV_LARRY_HOOD_CUT).
+// Larry trong phim Larry TV: áo choàng ngủ trùm mũ, ôm bỏng ngô, cầm điều khiển (assets/avatars/normallarry/avatarUrl.webp — ẢNH GỐC LTV_LARRY_HOOD_CUT ghép hộp bỏng ngô + điều khiển của phim, KHÔNG vẽ AI — anh 07/12).
 // Không lao vào đánh: ngồi trượt giữ khoảng cách. Cả sân = 1 kênh TV Larry đang xem.
 //  · ĐÁNH THƯỜNG = VOL+ (anh 07/12): ~1.2s chĩa điều khiển bấm 1 nút → chấm hồng ngoại bay vào địch, thanh âm lượng 6 nút DƯỚI CHÂN địch.
 //    Nấc 1: mỗi nút 6 dame → đủ 6 nút sang nấc 2 (66 / nút) → đủ 6 nút sang nấc 3 (666 / nút = MAX VOLUME).
@@ -14079,7 +14079,7 @@ const NL_PAUSE_T=_nlS(2), NL_MUTE_T=_nlS(3), NL_HUSH_T=_nlS(0.5), NL_REW_BACK=_n
 const NL_OFF_RISE=_nlS(0.35), NL_OFF_PRESS=_nlS(0.5), NL_OFF_SQ=_nlS(0.68), NL_OFF_DOT=_nlS(0.86), NL_OFF_FADE=_nlS(1.1), NL_OFF_END=_nlS(1.35);
 const NL_POOL=['screamcat','ricardo','cheems','gigachad','boxingcat','bruceleecat'], NL_SLOT0=120;   // meme đánh mạnh Larry hoá thành (ô phụ 120+, không đụng ô Summoner 40+)
 const NL_CH=[{k:'pause',ch:2,lb:'PAUSE'},{k:'vs',ch:3,lb:'VS'},{k:'rewind',ch:4,lb:'REWIND'},{k:'mute',ch:5,lb:'MUTE'}];   // VS ra sớm (lần bấm 2): hoá meme 4s đẩy cú 666 về ~20–22s video · REWIND sau đó = lật kèo cuối trận
-const NL_LED=[0.918,0.352];   // đèn hồng ngoại đầu điều khiển trên ảnh avatar (đo từ ảnh: px 1098,441 / khung cắt 80..1189 × 21..1215)
+const NL_LED=[0.879,0.567];   // đèn hồng ngoại đầu điều khiển trên ảnh avatar (đo trên ảnh ghép 395×420)
 const NL_REMOTE_IMG=new Image();   // điều khiển to lúc tắt TV (ảnh gốc của phim Larry TV) — chỉ nạp khi trận có Larry
 const NL_COL=['#3dff5a','#ffd84a','#ff3b30'];
 let nlDots=[], nlCrt=null, nlOsd=null, nlOff=null, nlBlack=false, nlFx=[], _nlCv=null, _nlNoise=null;
