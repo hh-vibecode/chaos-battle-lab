@@ -14097,7 +14097,7 @@ function _nlTick(f){ const N=_nlSt(f); if(f.dead || f._nlOff) return;
   if(N.led>0) N.led--;
   if(N.rew) _nlRewTick(f,N);
   else { N.hist.push({hp:f.hp, p:fighters.filter(o=>o.team!==f.team && !o.dead).map(o=>[o,o.x,o.y])}); if(N.hist.length>NL_REW_BACK) N.hist.shift(); }   // 📼 lịch sử 3s cho REWIND
-  if((f._entryTimer||0)>0) return;
+  if((f._entryTimer||0)>0 || !fighters.some(o=>o.team!==f.team && !o.dead)) return;   // hết địch (trận xong) thì thôi bấm
   if((f.stun||0)>0 || _hardCC(f)) return;
   if(--N.volCD<=0){ N.volCD=NL_VOL_T; _nlVolPress(f,N); }
   if(--N.rem<=0){ N.rem=NL_REM_T; _nlRemote(f,N); } }
