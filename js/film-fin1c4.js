@@ -280,57 +280,50 @@
   //    → ④ ĐƯỜNG HẦM: vệt sáng tím-hồng-trắng lao toả từ tâm + đốm sáng trắng nổ bay qua → trắng xoá → ⑤ HỐ ĐEN viền vòng sáng trắng (ánh cầu vồng),
   //    nền vũ trụ xanh đen + dải tinh vân trắng, Gojo đứng làm bóng đen bên phải, đứng yên → vệt MỰC TRẮNG quét ngang → ⑥ vòm từ ngoài.
   //    Chữ trên màn hình CHỈ tiếng Anh (anh dặn).
-  function gojoCard(F,g,t,sc,cx,cy,o){ const c=K.prep(F.I[pick(F,'G6')]); if(!c) return; const VH=F.VH, h=VH*sc, w=h*c.sw/c.sh; o=o||{};
-    g.save(); if(o.sil){ g.globalCompositeOperation='lighter'; g.globalAlpha=0.55; const rim=K.tinted(c,'rgb(200,230,255)'); for(const [dx,dy] of [[-2.5,0],[2.5,0],[0,-2.5]]) g.drawImage(rim,cx-w/2+dx,cy-h/2+dy,w,h); g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
+  const FADEB=new Map();   // bản ảnh mờ dần mép dưới (bán thân không lộ mép cắt thẳng) — dựng 1 lần / ảnh
+  function fadeBot(c){ let r=FADEB.get(c.src); if(r) return r; const cv=K.mk(c.sw,c.sh), x=cv.getContext('2d'); x.drawImage(c.src,c.sx,c.sy,c.sw,c.sh,0,0,c.sw,c.sh);
+    x.globalCompositeOperation='destination-out'; const gr=x.createLinearGradient(0,c.sh*0.8,0,c.sh); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); x.fillStyle=gr; x.fillRect(0,0,c.sw,c.sh);
+    r={src:cv,sx:0,sy:0,sw:c.sw,sh:c.sh}; FADEB.set(c.src,r); return r; }
+  function gojoCard(F,g,t,sc,cx,cy,o){ o=o||{}; const c0=K.prep(F.I[pick(F,'G6')]); if(!c0) return; let c=o.tone?K.toned(c0,o.tone):c0; if(o.fadeB) c=fadeBot(c);   /* tone: HOÀ vào cảnh (không nổi như PNG dán) */ const VH=F.VH, h=VH*sc, w=h*c.sw/c.sh;
+    g.save(); if(o.a!=null) g.globalAlpha=o.a; if(o.sil){ g.globalCompositeOperation='lighter'; g.globalAlpha=0.55; const rim=K.tinted(c,'rgb(200,230,255)'); for(const [dx,dy] of [[-2.5,0],[2.5,0],[0,-2.5]]) g.drawImage(rim,cx-w/2+dx,cy-h/2+dy,w,h); g.globalCompositeOperation='source-over'; g.globalAlpha=1; }
     g.drawImage(c.src,c.sx,c.sy,c.sw,c.sh,cx-w/2,cy-h/2,w,h);
     if(o.sil){ g.globalAlpha=0.86; g.drawImage(K.tinted(c,'#070a14'),cx-w/2,cy-h/2,w,h); }
-    g.restore(); }
-  // ③ mực đen bắn tung: các cụm đốm tròn méo văng ra từ tâm, lớn dần (nền trắng)
-  function inkBurst(g,cx,cy,VW,u,col,seed){ g.save(); g.fillStyle=col; const n=46;
-    for(let i=0;i<n;i++){ const an=hash(seed+i*1.7)*TAU, sp=0.35+0.9*hash(seed+i*2.3), d=VW*0.62*sp*eout(Math.min(1,u*1.25)), r=VW*(0.012+0.05*hash(seed+i*3.1))*(0.4+0.8*u)*(1-0.4*sp);
-      const x=cx+Math.cos(an)*d, y=cy+Math.sin(an)*d*0.75; g.beginPath();
-      for(let j=0;j<5;j++){ const a2=hash(seed+i*7+j)*TAU, rr=r*(0.4+0.7*hash(seed+i*9+j)), x2=x+Math.cos(a2)*r*0.7, y2=y+Math.sin(a2)*r*0.7; g.moveTo(x2+rr,y2); g.arc(x2,y2,rr,0,TAU); }
-      g.moveTo(x+r,y); g.arc(x,y,r,0,TAU); g.fill();
-      if(i%3===0){ g.beginPath(); g.lineWidth=r*0.35; g.strokeStyle=col; g.moveTo(cx+Math.cos(an)*d*0.55,cy+Math.sin(an)*d*0.55*0.75); g.lineTo(x,y); g.stroke(); } }   // vệt mực nối về tâm
-    const core=VW*0.07*eout(Math.min(1,u*2)); g.beginPath(); g.arc(cx,cy,core,0,TAU); g.fill(); g.restore(); }
-  // ④ đường hầm: vệt tím-hồng-trắng toả từ tâm, lao về máy + đốm sáng trắng nổ bay qua
-  function warpTunnel(g,VW,VH,t,u){ const cx=VW*0.5, cy=VH*0.5; g.save(); const bg=g.createRadialGradient(cx,cy,0,cx,cy,VW*0.7); bg.addColorStop(0,'#3a1450'); bg.addColorStop(0.5,'#180826'); bg.addColorStop(1,'#07020c'); g.fillStyle=bg; g.fillRect(0,0,VW,VH);
-    g.globalCompositeOperation='lighter'; g.lineCap='round'; const cols=['255,90,220','170,90,255','255,255,255','255,60,150','130,110,255'];
-    for(let i=0;i<360;i++){ const an=hash(i*1.31)*TAU, ph=(hash(i*2.71)+t*(1.1+1.4*hash(i*3.9)))%1, r0=VW*0.04+VW*0.9*ph*ph, L=VW*(0.08+0.35*ph)*(0.5+hash(i*5.3)), w=1+5.5*ph*hash(i*6.7);
-      g.strokeStyle=`rgba(${cols[i%5]},${0.85*Math.min(1,ph*2.5)})`; g.lineWidth=w; g.beginPath(); g.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0*0.62); g.lineTo(cx+Math.cos(an)*(r0+L),cy+Math.sin(an)*(r0+L)*0.62); g.stroke(); }
-    for(let i=0;i<5;i++){ const ph=(t*0.9+hash(i*8.1))%1, an=hash(i*4.4)*TAU, d=VW*0.6*ph*ph, R=VW*(0.02+0.09*ph); const x=cx+Math.cos(an)*d, y=cy+Math.sin(an)*d*0.6;   // đốm sáng trắng nổ bay qua
-      const gr=g.createRadialGradient(x,y,0,x,y,R*1.8); gr.addColorStop(0,`rgba(255,255,255,${0.95*(1-ph*0.6)})`); gr.addColorStop(0.45,`rgba(255,235,255,${0.6*(1-ph)})`); gr.addColorStop(1,'rgba(255,200,255,0)'); g.fillStyle=gr; g.fillRect(x-R*1.8,y-R*1.8,R*3.6,R*3.6); }
-    g.restore(); }
-  // ⑤ HỐ ĐEN viền vòng sáng (đĩa bồi tụ) — nền vũ trụ xanh đen, dải tinh vân trắng
-  function blackHole(g,VW,VH,t,u){ g.save(); const bg=g.createRadialGradient(VW*0.4,VH*0.5,0,VW*0.4,VH*0.5,VW*0.8); bg.addColorStop(0,'#16223e'); bg.addColorStop(0.5,'#0a1020'); bg.addColorStop(1,'#020308'); g.fillStyle=bg; g.fillRect(0,0,VW,VH);
-    g.globalCompositeOperation='lighter';
-    for(let i=0;i<120;i++){ g.globalAlpha=0.35+0.65*hash(i*3.3); g.fillStyle=i%9?'#ffffff':'#bfe6ff'; const s=0.6+1.6*hash(i*7.1); g.fillRect(VW*hash(i*1.9),VH*hash(i*2.7),s,s); } g.globalAlpha=1;
-    for(let i=0;i<34;i++){ const f=i/34, x=lerp(VW*0.45,VW*1.05,f)+(hash(i*5.5)-0.5)*90+t*12, y=lerp(VH*0.58,VH*0.42,f)+(hash(i*6.6)-0.5)*70, R=40+70*hash(i*7.7);   // dải tinh vân trắng trôi
-      const gr=g.createRadialGradient(x,y,0,x,y,R); gr.addColorStop(0,`rgba(225,240,255,${0.22+0.18*hash(i)})`); gr.addColorStop(1,'rgba(200,225,255,0)'); g.fillStyle=gr; g.fillRect(x-R,y-R,2*R,2*R); }
-    const hx=VW*0.38, hy=VH*0.5, R=VH*0.3*(1+0.04*u), rot=t*0.6;
-    for(let k=0;k<5;k++){ const rr=R*(1.08+k*0.07), a=0.5-k*0.08; g.strokeStyle=`rgba(235,245,255,${a})`; g.lineWidth=R*(0.1-k*0.012); g.beginPath(); g.ellipse(hx,hy,rr,rr*0.92,rot*0.1,0,TAU); g.stroke(); }   // đĩa sáng nhiều lớp
-    for(const [dc,col] of [[-3,'255,120,120'],[3,'120,170,255'],[0,'255,240,190']]){ g.strokeStyle=`rgba(${col},0.55)`; g.lineWidth=2.5; g.beginPath(); g.ellipse(hx+dc,hy,R*1.05,R*0.97,0,rot,rot+4.6); g.stroke(); }   // viền ánh cầu vồng (tách màu)
-    const glow=g.createRadialGradient(hx,hy,R*0.9,hx,hy,R*1.9); glow.addColorStop(0,'rgba(220,235,255,0.35)'); glow.addColorStop(1,'rgba(220,235,255,0)'); g.fillStyle=glow; g.fillRect(hx-R*2,hy-R*2,R*4,R*4);
-    g.globalCompositeOperation='source-over'; g.fillStyle='#000'; g.beginPath(); g.ellipse(hx,hy,R,R*0.92,0,0,TAU); g.fill();   // lõi đen
-    g.globalCompositeOperation='lighter'; g.strokeStyle='rgba(255,255,255,0.9)'; g.lineWidth=2; g.beginPath(); g.ellipse(hx,hy,R*1.01,R*0.93,0,0,TAU); g.stroke();   // vòng photon mảnh
     g.restore(); }
   // vệt MỰC TRẮNG quét ngang (chuyển cảnh)
   function inkSmear(g,VW,VH,u,col){ if(u<=0||u>=1) return; g.save(); g.fillStyle=col; const x1=lerp(-0.2,1.3,eout(u))*VW;
     for(let i=0;i<60;i++){ const fx=hash(i*1.3), x=lerp(-VW*0.2,x1,fx), y=VH*(0.25+0.5*hash(i*2.9))+Math.sin(fx*7)*VH*0.08, r=VH*(0.03+0.09*hash(i*3.7))*(0.5+fx);
       g.beginPath(); g.arc(x,y,r,0,TAU); g.fill(); }
     g.fillRect(-VW*0.2,VH*0.38,x1+VW*0.2,VH*0.24); g.restore(); }
+  // 🌌 (anh 08/12: "trong game hiệu ứng mở domain còn đẹp hơn") ③–⑤ DỰNG THEO GAME (js/game.js _ivScreen / _ivHole): MỰC ĐEN văng ra từ Gojo = CỬA SỔ nhìn vào lãnh địa
+  //   → mực phủ kín → hố đen = KHUNG ẢNH anh gửi (MEW_VOID_BG, tâm hố IVP) + đĩa xoáy quanh lỗ (MEW_VOID_RING) quay, đốm sáng chạy theo vành, chớp vòng lúc mở hố
+  //   → khung KÉO RỘNG (hố ×1.3 → ×1) · Gojo BAY vào giữa hố, lơ lửng. Bỏ đường hầm tím + hố đen vẽ tay cũ.
+  const VOIDTONE={desat:0.22, env:['#7c8ab4',0.38], foot:0.6, rim:['#e2f0ff',0.6,'top'], wrap:['#5d7cc4',0.55]};   // ánh lãnh địa: xanh lạnh, sáng vành hắt từ trên, tối dần về chân
+  const IVP={cx:1074,cy:1440,r:210}, ss=x=>{ x=clamp(x,0,1); return x*x*(3-2*x); };
+  function ivBlob(g,x,y,r,sd,drops){ const arc=(ax,ay,ar)=>{ g.moveTo(ax+ar,ay); g.arc(ax,ay,ar,0,TAU); }; arc(x,y,r);
+    for(let i=0;i<7;i++){ const a=hash(sd+i*3.1)*TAU, d=r*(0.55+0.3*hash(sd+i*5.3)); arc(x+Math.cos(a)*d,y+Math.sin(a)*d,r*(0.32+0.28*hash(sd+i*7.7))); }
+    if(drops) for(let i=0;i<9;i++){ const a=hash(sd+i*13.3)*TAU, d=r*(1.15+0.8*hash(sd+i*5.9)), rr=r*(0.04+0.1*hash(sd+i*2.2)); arc(x+Math.cos(a)*d,y+Math.sin(a)*d,rr); } }
+  function voidPlate(F,g,t,cx,cy,R,ring){ const im=F.I.VBG; g.save(); g.fillStyle='#02040a'; g.fillRect(0,0,F.VW,F.VH);
+    if(im&&im.naturalWidth){ const k=R/IVP.r; g.translate(cx,cy); g.rotate(Math.sin(t*0.45)*0.012); g.drawImage(im,-IVP.cx*k,-IVP.cy*k,im.naturalWidth*k,im.naturalHeight*k);
+      const D=F.I.VRING; if(D&&D.naturalWidth){ const S=D.naturalWidth*k; g.rotate(-t*0.7); g.drawImage(D,-S/2,-S/2,S,S); } }   // 🌀 chỉ phần giữa quay: xoáy quanh lỗ đen
+    g.restore(); g.save(); g.globalCompositeOperation='lighter';
+    const ha=-t*1.3, hx=cx+Math.cos(ha)*R*1.02, hy=cy+Math.sin(ha)*R*1.02, fg=g.createRadialGradient(hx,hy,0,hx,hy,R*0.3); fg.addColorStop(0,'rgba(255,255,255,0.6)'); fg.addColorStop(1,'rgba(160,210,255,0)'); g.fillStyle=fg; g.fillRect(hx-R*0.3,hy-R*0.3,R*0.6,R*0.6);   // đốm sáng chạy theo vành
+    if(ring>0&&ring<1){ const k=eout(ring); g.strokeStyle='rgba(255,255,255,'+(0.85*(1-k))+')'; g.lineWidth=R*0.09*(1-k); g.beginPath(); g.arc(cx,cy,R*(1+2.2*k),0,TAU); g.stroke(); }   // chớp vòng lúc mở hố
+    g.restore(); }
+  function domainVoid(F,t){ const g=F.g, VW=F.VW, VH=F.VH, HX=VW*0.5, HY=VH*0.47, T0=T.dImp, TI=T.dImp+0.9, TR=TI;
+    const kInk=ss((t-T0)/(TI-T0)), hz=1.3-0.3*ss((t-TR)/0.9), R=VH*0.22*hz*(1+0.012*Math.sin(t*2.2)), fly=ss((t-(T0+0.3))/0.9);
+    const gx=lerp(VW*0.5,HX,fly), gy=lerp(VH*0.58,HY-VH*0.01,fly)+Math.sin(t*2.6)*VH*0.006*fly, gs=lerp(1.02+0.06*Math.min(1,(t-T0)/0.4),0.44,fly);
+    if(kInk<1){ g.save(); g.fillStyle='#fff6f6'; g.fillRect(0,0,VW,VH); g.beginPath(); const Dm=Math.hypot(VW,VH), c0x=VW*0.5, c0y=VH*0.45;   // 🖤 mực đen văng ra từ Gojo = cửa sổ nhìn vào lãnh địa
+      ivBlob(g,c0x,c0y,VH*0.08+Dm*0.72*kInk,7,true);
+      for(let i=0;i<12;i++){ const a=hash(i*2.3)*TAU, d=Dm*kInk*(0.3+0.6*hash(i*4.9)), r=VH*(0.05+0.14*hash(i*7.1))*Math.sqrt(kInk); ivBlob(g,c0x+Math.cos(a)*d,c0y+Math.sin(a)*d,r,20+i*11,true); }
+      g.clip(); voidPlate(F,g,t,HX,HY,R,0); g.restore(); }
+    else voidPlate(F,g,t,HX,HY,R,(t-TR)/0.55);
+    const m=ss((fly-0.15)/0.45); if(m<1) gojoCard(F,g,t,gs,gx,gy,{fadeB:true}); if(m>0) gojoCard(F,g,t,gs,gx,gy,{tone:VOIDTONE,fadeB:true,a:m}); }   // ánh lãnh địa phủ dần lên Gojo khi bay vào hố
   function domainFX(F,t){ const g=F.g, VW=F.VW, VH=F.VH;
     if(t>=T.dom&&t<T.dEye) sixEye(g,VW,VH,t,seg(t,T.dom,T.dEye));   // ① cực cận mắt Lục Nhãn (băng mắt kéo lên)
     if(t>=T.dEye&&t<T.dImp){ const u=seg(t,T.dEye,T.dImp); g.save(); const bg=g.createLinearGradient(0,0,0,VH); bg.addColorStop(0,'#fff6f6'); bg.addColorStop(1,'#f1dfe6'); g.fillStyle=bg; g.fillRect(0,0,VW,VH); g.restore();   // ② giơ tay kết ấn trên nền trắng hồng
       if(t<T.dEye+0.08) K.flash(F,1-seg(t,T.dEye,T.dEye+0.08),'#bff4ff');
       gojoCard(F,g,t,0.98+0.04*u,VW*0.5,VH*0.58); }
-    if(t>=T.dImp&&t<T.dVoid){ const u=seg(t,T.dImp,T.dVoid); g.save(); g.fillStyle='#fff6f6'; g.fillRect(0,0,VW,VH); g.restore();   // ③ mực đen bắn tung từ sau lưng
-      inkBurst(g,VW*0.5,VH*0.42,VW,u,'#08060c',3); gojoCard(F,g,t,1.02+0.06*u,VW*0.5,VH*0.58); }   // mực loang SAU LƯNG, Gojo vẫn rõ (clip gốc 20.9–21.3)
-    if(t>=T.dVoid&&t<T.dIn){ const u=seg(t,T.dVoid,T.dIn); warpTunnel(g,VW,VH,t,u);   // ④ đường hầm tím
-      if(u<0.12) inkBurst(g,VW*0.5,VH*0.5,VW,0.85+u,'rgba(8,6,12,'+(1-u/0.12)+')',3);
-      if(t>=T.dIn-0.12) K.flash(F,seg(t,T.dIn-0.12,T.dIn),'#ffffff'); }   // → trắng xoá
-    if(t>=T.dIn&&t<T.dOut){ const u=seg(t,T.dIn,T.dOut); blackHole(g,VW,VH,t,u); gojoCard(F,g,t,0.7,VW*0.74,VH*0.6,{sil:true});   // ⑤ hố đen + Gojo bóng đen bên phải
-      if(t<T.dIn+0.12) K.flash(F,1-seg(t,T.dIn,T.dIn+0.12),'#ffffff');
+    if(t>=T.dImp&&t<T.dOut){ domainVoid(F,t);   // ③–⑤ mực đen = cửa sổ → hố đen lãnh địa (theo game), Gojo bay vào giữa hố
       voidTitle(g,VW,VH,t,T.dIn+0.15,'INFINITE VOID');
       inkSmear(g,VW,VH,seg(t,T.dOut-0.28,T.dOut),'#f4f8ff'); }   // vệt mực trắng quét ngang → sang cảnh ngoài
     if(t>=T.dOut&&t<T.dOut+0.15) K.flash(F,0.75*(1-seg(t,T.dOut,T.dOut+0.15)),'#e8f2ff');   // ⑥ từ ngoài
@@ -738,7 +731,7 @@
       GD1:'assets/img/cine/FIN_G_DODGE_1.png', GD2:'assets/img/cine/FIN_G_DODGE_2.png', GD3:'assets/img/cine/FIN_G_DODGE_3.png',
       PP1:'assets/img/cine/FIN_P_PUNCH_1.png', PP2:'assets/img/cine/FIN_P_PUNCH_2.png', PP3:'assets/img/cine/FIN_P_PUNCH_3.png', PP4:'assets/img/cine/FIN_P_PUNCH_4.png',
       mB:'assets/img/cine/MVD_GOJO_BLAST.png', dB:'assets/img/cine/MVD_PAIN_PUSH.png', mK:'assets/img/cine/MVD_GOJO_KB.png', dK:'assets/img/cine/MVD_PAIN_KB.png',
-      mG:'assets/img/mewingcat/MEW_GOJO_IMG.webp', dP:'assets/img/depressedcat/DP_PAIN_IMG.webp', HPO:'assets/img/cine/FIN_HP_ORB.png', HPT:'assets/img/cine/FIN_HP_TRAIL.png',   // (16/11) Hollow Purple vẽ GPT trên nền đen (cộng sáng): cầu xoáy + đường hầm khi bay
+      mG:'assets/img/mewingcat/MEW_GOJO_IMG.webp', dP:'assets/img/depressedcat/DP_PAIN_IMG.webp', VBG:'assets/img/mewingcat/MEW_VOID_BG.jpg', VRING:'assets/img/mewingcat/MEW_VOID_RING.webp', HPO:'assets/img/cine/FIN_HP_ORB.png', HPT:'assets/img/cine/FIN_HP_TRAIL.png',   // (16/11) Hollow Purple vẽ GPT trên nền đen (cộng sáng): cầu xoáy + đường hầm khi bay
      
       // (13/11 anh: "trừ cảnh giao tranh tay chân thì dùng nguyên bản meme") — lãnh địa = ảnh GỐC Gojo Cat chỉ kéo băng bịt mắt lên; còn lại = ảnh gốc y nguyên
       G6:'assets/img/cine/FIN_G6_EYE.png', G7:'assets/img/mewingcat/MEW_GOJO_IMG.webp', G9:'assets/img/mewingcat/MEW_GOJO_IMG.webp', P6:'assets/img/depressedcat/DP_PAIN_IMG.webp', P7:'assets/img/depressedcat/DP_PAIN_IMG.webp', P8:'assets/img/cine/FIN_P8.png', P9:'assets/img/depressedcat/DP_PAIN_IMG.webp',
@@ -801,7 +794,7 @@
         E.rgb(t,T.clash+0.2,0.6,10), E.rgb(t,10.55,0.6,10), E.zoom(t,T.push-0.15,0.15,0.35), E.rgb(t,T.push+0.33,0.9,14),
         E.duotone(t,T.cast,T.sh-0.02,'#300504','#ff4a30',0.3,0.85),                                  // Pain dồn lực Shinra: cả khung đỏ – đen
         E.burn(t,T.sh+0.38,T.sh+0.9,0.13), E.rgb(t,T.sh+1.03,1.0,18),                              // nổ Shinra: cháy trắng dần → giữ trắng → tách RGB nhạt dần
-        E.invert(t,T.dVoid,2), E.cycle(t,T.dVoid+0.07,T.dIn,3,60), E.zoom(t,T.dVoid,0.2,0.45),        // bành trướng lãnh địa: âm bản → đổi màu liên tục + đường hầm
+        E.invert(t,T.dImp+0.9,2),        // bành trướng lãnh địa: 2 khung âm bản lúc hố mở (08/12 bỏ đổi màu liên tục + đường hầm — lãnh địa giữ đúng màu ảnh gốc)
         E.cycle(t,T.smoke+0.2,T.fire,3,-40), E.zoom(t,T.fire+0.33,0.16,0.4), E.rgb(t,T.fire+0.33,0.8,14),   // Hollow Purple tụ (đổi màu đỏ ↔ xanh ↔ tím) → bắn: đường hầm + tách RGB
         E.rgb(t,T.block,1.4,6+8*Math.abs(Math.sin(t*20))), E.duotone(t,T.heave-0.8,T.heave-0.34,'#3a0806','#ff6a50',0.12,0.42),   // đỡ cầu: rung tách màu · dồn sức hất: tím – đen
         E.burn(t,T.boom+0.27,T.boom+0.75,0.13), E.rgb(t,T.boom+0.88,1.2,16)); },
