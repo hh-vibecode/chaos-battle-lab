@@ -39,7 +39,7 @@
     'sans','uiacat','aliencat','epicsaxguy','finedog','pianocat','screamcat','rubikcat'];
   const IMG={ PG:'assets/img/cine/FIN_C7_PL_GROUND.webp', PL:'assets/img/cine/FIN_C7_PL_LOW.webp', PH:'assets/img/cine/FIN_C7_PL_HIGH.jpg', PV:'assets/img/cine/FIN_C7_PL_VAST.webp',
     GOJO:'assets/img/mewingcat/MEW_GOJO_IMG.webp', PAIN:'assets/img/depressedcat/DP_PAIN_IMG.webp', VADER:av('catvader'),
-    DB:'assets/avatars/doge/rageAvatarUrl.webp', DH:'assets/img/doge/DG_HAKI_IDLE.webp', FR:av('friend'),
+    DB:'assets/avatars/doge/rageAvatarUrl.webp', DH:'assets/img/doge/DG_HAKI_IDLE.webp', FR:'assets/img/cine/FIN_FRIEND_FORM1.png',   /* (anh 08/12) Giant Friend DẠNG 1 — không mắt (FE_FORM_1 phóng ×4 giữ điểm ảnh, bỏ viền trắng) */
     MLEM:'assets/img/cine/FIN_AKA_MLEM.png', CHUD:'assets/img/cine/FIN_AKA_CHUD.png', NINJA:'assets/img/cine/FIN_AKA_NINJA.png', BAT:'assets/img/cine/FIN_AKA_BAT.png',   /* anh 23/11: nhóm Akatsuki PHẢI mặc áo (ảnh gốc khoác áo mây đỏ, dùng từ các cảnh Final trước) */ SHAR:'assets/img/ninjacat/NJ_SHARINGAN.webp', GARY:av('evilgary') };
   // 👹 binh đoàn quỷ triệu hồi (anh 23/11: "tự kiếm model, đa dạng, hắc ám hơn, không dùng model cũ phần 1, quỷ to quỷ bé, cả LINH HỒN lẫn THỰC THỂ") — GPT vẽ cùng nét, quay mặt TRÁI (về phe thiện)
   //   s = cao so với 1 meme · sp = linh hồn (bán trong suốt, lơ lửng, đáy tan) · w = tỉ lệ xuất hiện
@@ -49,7 +49,7 @@
   for(const k of GOOD) IMG['M_'+k]=av(k);
   // điểm chi tiết ĐO trên ảnh gốc bằng tools/x/plate-grid.html (u,v = tỉ lệ ảnh GỐC, chưa cắt sát)
   const PT={ painEyes:[[0.460,0.286],[0.697,0.257]], painFace:[0.58,0.30], gojoBand:[0.49,0.38], gojoChest:[0.25,0.80], vaderGlove:[0.23,0.885],
-    frEyes:[[0.57,0.27],[0.72,0.27]], frMid:[0.645,0.30], chillEyes:[[0.545,0.18],[0.678,0.181]] };
+    frEyes:[], frMid:[0.47,0.30], chillEyes:[[0.545,0.18],[0.678,0.181]] };
 
   // ───────── BẢNG MÀU từng đoạn ─────────
   //   sky: [đỉnh, giữa, chân trời] · cl: mây [bóng, giữa, sáng] · under: ánh hắt đáy mây · gnd: nhuộm nền (multiply) · haze: sương xa · dark: tối dần về tiền cảnh
@@ -144,10 +144,13 @@
   function skyUp(F,t,P,o){ o=o||{}; const g=F.g, cx=o.cx==null?VW/2:o.cx, cy=o.cy==null?VH*0.3:o.cy;
     const sg=g.createRadialGradient(cx,cy,0,cx,cy,VW*0.9); sg.addColorStop(0,P.sky[2]); sg.addColorStop(0.45,P.sky[1]); sg.addColorStop(1,P.sky[0]); g.fillStyle=sg; g.fillRect(-40,-40,VW+80,VH+80);
     for(const gl of (o.glow||[])) lighter(g,()=>glowDot(g,gl[0],gl[1],gl[2],gl[3],gl[4]));
-    const x=buf2(F), sw=o.swirl==null?0.03:o.swirl, hole=o.hole||0, blow=o.blow||0;
+    const x=buf2(F), sw=o.swirl==null?0.03:o.swirl, hole=o.hole||0, blow=o.blow||0, part=o.part||0, pa=o.pa||0, nx=-Math.sin(pa), ny=Math.cos(pa);
+    if(part>0) lighter(g,()=>{ g.save(); g.translate(cx,cy); g.rotate(pa); const W=VW*(0.08+0.5*part), lg=g.createLinearGradient(0,-W,0,W); lg.addColorStop(0,'rgba(255,90,50,0)'); lg.addColorStop(0.5,'rgba(255,200,150,'+(0.85*Math.min(1,part*2))+')'); lg.addColorStop(1,'rgba(255,90,50,0)'); g.fillStyle=lg; g.fillRect(-VW*2,-W,VW*4,W*2); g.restore(); });   // khe trời sáng rực giữa 2 nửa mây
+    if(o.behind) o.behind();
     // trần mây nhìn từ DƯỚI lên: khối mây tròn mềm rải ngẫu nhiên phủ kín trời (chừa tâm), xa tâm = gần máy → to + tối hơn; vẽ từ tâm (xa) ra mép (gần)
     const CL=[]; for(let i=0;i<54;i++){ const f=Math.pow(hash(i*7.1+3),0.7), a0=hash(i*3.3+1)*TAU; CL.push({f,a0,i}); } CL.sort((p,q)=>p.f-q.f);
-    for(const cl of CL){ const {f,a0,i}=cl, a=a0+t*sw*(1.2-0.6*f), rr=VW*(0.16+0.85*f)+blow*VW*(0.5-0.25*f)+hole*VW*0.2*(1-f), px=cx+Math.cos(a)*rr, py=cy+Math.sin(a)*rr*0.8, s=VW*(0.2+0.42*f)*(0.8+0.4*hash(i+5));
+    for(const cl of CL){ const {f,a0,i}=cl, a=a0+t*sw*(1.2-0.6*f), rr=VW*(0.16+0.85*f)+blow*VW*(0.5-0.25*f)+hole*VW*0.2*(1-f), s=VW*(0.2+0.42*f)*(0.8+0.4*hash(i+5)); let px=cx+Math.cos(a)*rr, py=cy+Math.sin(a)*rr*0.8;
+      if(part>0){ const d=(px-cx)*nx+(py-cy)*ny, sd=d>=0?1:-1, sh=part*VW*(0.42-0.18*f)*(1+0.15*hash(i*2.9)); px+=nx*sd*sh; py+=ny*sd*sh; }   // 2 nửa trần mây trôi tách ra (gần máy trôi ít hơn — đã ở sát mép)
       if(px<-s||px>VW+s||py<-s||py>VH+s) continue; const lit=Math.atan2(cy-py,cx-px); x.save(); x.translate(px,py); x.rotate(lit); x.drawImage(blob(P,i%6),-s/2,-s*0.36,s,s*0.72); x.restore(); }
     x.globalCompositeOperation='source-atop';
     if(o.glow2>0){ x.globalCompositeOperation='lighter'; const rg=x.createRadialGradient(cx,cy,0,cx,cy,VW*0.75); rg.addColorStop(0,'rgba(255,170,90,'+(0.75*o.glow2)+')'); rg.addColorStop(0.35,'rgba(255,60,40,'+(0.5*o.glow2)+')'); rg.addColorStop(1,'rgba(120,10,20,0)');
@@ -520,22 +523,47 @@
     motes(F,t,{n:20,col:'200,130,255',sp:-14,a:0.6*k,seed:70}); });
   // Friend (ảnh GỐC, giữ nét điểm ảnh) — vẽ theo bề RỘNG thân (to tràn khung)
   function friend(F,x,yBottom,w,o){ o=o||{}; const b=bake(F,'FR','friend',2,0); if(!b) return null; const h=w/b.ar; return meme(F,'FR',x,yBottom,h,Object.assign({tone:'friend'},o)); }
-  function frEyes(g,m,a){ if(!m||a<=0.01) return; lighter(g,()=>{ const r=m.h*0.05; [[PT.frEyes[0],'255,240,80'],[PT.frEyes[1],'255,120,200']].forEach(([[uu,vv],col])=>{ const [ex,ey]=m.pt(uu,vv); glowDot(g,ex,ey,r*3,col,0.7*a); glowDot(g,ex,ey,r,'255,255,255',0.6*a); }); }); }
-  S(T.sky,T.dive,{co:'toàn',goc:'giun',loai:'chuyển cảnh',hd:'Ngước thẳng lên: trần mây dày ĐỎ RỰC từ bên trong, xoáy quanh 1 tâm, sét đỏ trong mây, đập theo nhịp tim',anh:['PL'],sfx:['l2p_rumble']},(F,t,u)=>{
-    const P=PAL.red, vw={p:'PL',zm:1.1,cx:0.5,cy:0.6}, M=plateView(F,vw,u), k=seg(t,T.sky,T.dive), beat=Math.pow(Math.max(0,Math.sin(t*Math.PI*1.6)),6);
-    skyUp(F,t,P,{cx:VW*0.5,cy:VH*0.3,swirl:0.05+0.1*k,glow2:0.25+0.6*k+0.25*beat,bolt:k}); plate(F,M,P,{dark:0.8}); ash(F,t,0.3); });
-  S(T.dive,T.brake,{co:'toàn',goc:'giun',loai:'ra chiêu',hd:'Friend XÉ TOẠC trần mây: lỗ mây rách toang, vòng mây bị thổi bạt, vệt lửa ma sát; lao thẳng xuống, to dần',anh:['PL','FR'],sfx:['fin_meteor','se_whoosh_fast']},(F,t,u)=>{
+  function frEyes(g,m,a){ if(!m||a<=0.01||!PT.frEyes.length) return;   /* dạng 1 KHÔNG mắt → không loé mắt */ lighter(g,()=>{ const r=m.h*0.05; [[PT.frEyes[0],'255,240,80'],[PT.frEyes[1],'255,120,200']].forEach(([[uu,vv],col])=>{ const [ex,ey]=m.pt(uu,vv); glowDot(g,ex,ey,r*3,col,0.7*a); glowDot(g,ex,ey,r,'255,255,255',0.6*a); }); }); }
+  // 🌠 (anh 08/12, mẫu YouTube 0–6s: "các meme nhìn thấy Friend xuất hiện y như nhìn thấy thiên thạch", "góc cam zoom rộng thể hiện độ to lớn")
+  //   trời mây ĐỨNG YÊN bắt đầu nứt → cận 2 meme phe thiện NGƯỚC NHÌN sững sờ (ánh đỏ rọi từ trên, tro rơi, máy rung) → TOÀN RỘNG: Friend hạ xuống như thiên thạch trên bãi chiến trường tí hon
+  const SKY2=T.sky+0.75, SKY3=T.sky+1.3;
+  function lookUp(F,t,t0,t1,key,o){ const P=PAL.red, g=F.g, lt=LS(t,t0), k=seg(t,t0,t1), fr=Math.floor(t*12), sh=VH*0.004*(1+k);
+    g.save(); g.translate((hash(fr)-0.5)*sh*2,(hash(fr+7)-0.5)*sh*2);
+    skyBand(F,t,P,VH*1.05,{red:0.9,redX:o.rx,wind:0,cs:1.6});   // trời đỏ phía sau (máy dưới thấp, ngước lên)
+    lighter(g,()=>glowDot(g,o.rx,-VH*0.15,VW*0.75,'255,140,80',0.35+0.25*k));   // ánh rọi từ khe trời trên cao
+    const z=1+0.06*eout(k); g.translate(o.x,VH*0.4); g.scale(z,z); meme(F,key,0,0,VH*o.h,{tone:'redB',flip:o.flip,anchor:[o.fu,o.fv,0,0]}); g.restore();   // CẬN MẶT (neo mặt giữa khung), tông đỏ tối hoà ánh trời
+    ash(F,t,0.5); motes(F,t,{n:24,col:'255,110,50',core:'255,220,160',sp:30,a:0.5,seed:o.seed}); }
+  S(T.sky,SKY2,{co:'toàn',goc:'giun',loai:'chuyển cảnh',hd:'Ngước thẳng lên: trần mây ĐỎ đứng yên, im phăng phắc → giữa trời NỨT 1 đường sáng đỏ, 2 nửa mây bắt đầu tách',anh:['PL'],sfx:['l2p_rumble']},(F,t,u)=>{
+    const P=PAL.red, vw={p:'PL',zm:1.1,cx:0.5,cy:0.6}, M=plateView(F,vw,u), k=seg(t,T.sky,SKY2), part=0.3*eio(seg(t,T.sky+0.25,SKY2));
+    skyUp(F,t,P,{cx:VW*0.5,cy:VH*0.3,swirl:0,glow2:0.3+0.4*k,part,pa:0.35}); plate(F,M,P,{dark:0.8}); ash(F,t,0.3); });
+  S(SKY2,SKY3,{co:'cận',goc:'giun',loai:'đối mặt',hd:'Cận Buff Doge NGƯỚC nhìn trời, ánh đỏ rọi xuống mặt, tro rơi, máy rung nhẹ',anh:['DB'],sfx:[]},(F,t,u)=>lookUp(F,t,SKY2,SKY3,'DB',{x:VW*0.56,h:2.3,fu:0.5,fv:0.13,rx:VW*0.4,seed:91}));
+  S(SKY3,T.dive,{co:'cận',goc:'giun',loai:'đối mặt',hd:'Cận Chill Guy NGƯỚC nhìn trời sững sờ (không còn chill), ánh đỏ đậm dần',anh:['M_chillguy'],sfx:[]},(F,t,u)=>lookUp(F,t,SKY3,T.dive,'M_chillguy',{x:VW*0.44,h:2.0,fu:0.42,fv:0.17,rx:VW*0.62,seed:92}));
+  S(T.dive,T.brake,{co:'toàn',goc:'ngang',loai:'ra chiêu',hd:'TOÀN RỘNG (mẫu anh): trần mây tách đôi, Giant Friend dạng 1 (không mắt) HẠ XUỐNG như thiên thạch qua khe, đáy rực lửa, chậm dần rồi treo trên chân trời; 2 phe tí hon bên dưới',anh:['PV','FR','DM_brute','DM_wraith'],sfx:['fin_meteor','se_whoosh_fast']},(F,t,u)=>{
     const P=PAL.red, vw={p:'PL',zm:1.06,cx:0.5,cy:0.62}, M=plateView(F,vw,u), g=F.g, k=seg(t,T.dive,T.brake), hole=eout(seg(t,T.dive,T.dive+0.7)), cx=VW*0.5, cy=VH*0.3;
-    skyUp(F,t,P,{cx,cy,swirl:0.15,glow2:0.9,bolt:0.6,hole,blow:0.35*eout(k)});
-    const w=VW*lerp(0.06,1.05,ein(k)*0.85+k*0.15), m=friend(F,cx+Math.sin(t*9)*2*k,cy+w*0.5,w,{rot:Math.sin(t*3)*0.04});
-    if(m){ lighter(g,()=>{ for(let i=0;i<26;i++){ const an=hash(i+950)*TAU, r0=m.w*0.42, L=VW*(0.2+0.5*hash(i+951))*(0.4+k); const sx=cx+Math.cos(an)*r0, sy=cy+Math.sin(an)*r0*0.8;
+    { const P=PAL.red, vw={p:'PV',zm:1.0,cx:0.5,cy:0.266,zm2:1.035}, M=plateView(F,vw,u), g=F.g, k=seg(t,T.dive,T.brake), fr=Math.floor(t*12), cx=VW*0.56;
+      const d=eout(seg(k,0,0.9)), fw=VW*lerp(0.4,0.5,d), yb=lerp(-VH*0.06,M.hz-VH*0.1,d)+Math.sin(t*1.7)*VH*0.006, part=eout(seg(k,0,0.7)), shk=VH*0.006*(1-k*0.6);
+      g.save(); g.translate((hash(fr)-0.5)*shk*2,(hash(fr+3)-0.5)*shk*2);
+      skyBand(F,t,P,M.hz,{red:0.55+0.4*k,redX:cx,wind:0.15,cs:1.2,up:1});   // mây ĐỨNG YÊN (gió gần 0)
+      lighter(g,()=>{ const W=VW*(0.12+0.3*part), lg=g.createLinearGradient(cx-W,0,cx+W,0); lg.addColorStop(0,'rgba(255,80,40,0)'); lg.addColorStop(0.5,'rgba(255,190,130,'+(0.55*part)+')'); lg.addColorStop(1,'rgba(255,80,40,0)'); g.fillStyle=lg; g.fillRect(cx-W,0,W*2,M.hz); });   // cột sáng khe trời
+      const m=friend(F,cx,yb,fw,{rot:Math.sin(t*1.1)*0.015});
+      if(m){ lighter(g,()=>{ glowDot(g,cx,yb-fw*0.08,fw*0.75,'255,110,50',0.55*(1-0.5*d)); glowDot(g,cx,yb,fw*0.35,'255,220,170',0.4*(1-d)); });   // đáy rực như thiên thạch (nguội dần khi phanh)
+        g.save(); g.lineCap='round'; for(let i=0;i<22;i++){ const xx=cx+(hash(i*3.1)-0.5)*fw*0.95, L=VH*(0.2+0.4*hash(i*5.3))*(1-d*0.8), y0=yb-fw*(0.25+0.5*hash(i*7.7)); g.strokeStyle='rgba(255,150,90,'+(0.35*(1-d))+')'; g.lineWidth=1.5+3*hash(i); g.beginPath(); g.moveTo(xx,y0); g.lineTo(xx,y0-L); g.stroke(); } g.restore(); }   // vệt ma sát dọc thân (hết khi chậm lại)
+      g.save(); for(let i=0;i<14;i++){ const sd=i%2?1:-1, j=i>>1, bw=VW*(0.34+0.12*hash(i*2.3)), bx=cx+sd*(VW*(0.02+0.1*j)+part*VW*(0.32+0.05*j))-bw/2, by=-VH*0.1+VH*0.07*hash(i*4.1)+j*VH*0.015;
+        g.globalAlpha=0.95; g.drawImage(blob(P,i%6),bx,by,bw,bw*0.5); } g.restore();   // trần mây TÁCH ĐÔI trượt ra 2 bên, Friend chui ra từ khe
+      plate(F,M,P,{light:[[cx,M.hz,VW*0.5,'255,70,30',0.12+0.25*d]]});
+      g.save(); g.globalCompositeOperation='multiply'; const sg=g.createRadialGradient(cx,M.hz+VH*0.1,0,cx,M.hz+VH*0.1,VW*0.55*d+1); sg.addColorStop(0,'rgba(40,20,30,0.7)'); sg.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=sg; g.fillRect(0,M.hz-VH*0.02,VW,VH); g.restore();   // bóng Friend phủ dần xuống bãi
+      army(F,M,t,{all:true,dark:0.35}); gojoSplit(F,t,M.X(0.17),M.Y(0.6),M.hOf(0.6,1.9),{still:true,tone:'cold'});
+      wisps(F,t,{n:10,x0:-80,x1:VW+80,y:M.hz+VH*0.06,r:90,a:0.3+0.2*d,tint:'110,50,46',seed:85,sp:30});
+      g.restore(); motes(F,t,{n:30,col:'255,110,50',core:'255,220,160',sp:26,up:true,a:0.5,seed:86}); return; }
+    let m=null; const part=eout(seg(t,T.dive,T.dive+1.1)), w=VW*lerp(0.05,1.0,ein(seg(k,0.15,1))*0.9+seg(k,0.15,1)*0.1);   // (anh 08/12) trời ĐỨNG YÊN TÁCH ĐÔI → Friend dạng 1 HẠ XUỐNG qua khe
+    skyUp(F,t,P,{cx,cy,swirl:0,glow2:0.8,bolt:0.3,part,pa:0.35,behind:()=>{ if(k>0.08) m=friend(F,cx+Math.sin(t*1.3)*4,cy+w*0.62,w,{rot:Math.sin(t*1.1)*0.02}); }});   // Friend SAU lớp mây: chui ra từ khe
+    if(m&&false){ lighter(g,()=>{ for(let i=0;i<26;i++){ const an=hash(i+950)*TAU, r0=m.w*0.42, L=VW*(0.2+0.5*hash(i+951))*(0.4+k); const sx=cx+Math.cos(an)*r0, sy=cy+Math.sin(an)*r0*0.8;
         const gr=g.createLinearGradient(sx,sy,sx+Math.cos(an)*L,sy+Math.sin(an)*L); gr.addColorStop(0,'rgba(255,200,120,0.75)'); gr.addColorStop(0.3,'rgba(255,100,40,0.45)'); gr.addColorStop(1,'rgba(120,20,20,0)'); g.strokeStyle=gr; g.lineWidth=(4+10*hash(i+952))*(0.4+k); g.beginPath(); g.moveTo(sx,sy); g.lineTo(sx+Math.cos(an)*L,sy+Math.sin(an)*L); g.stroke(); } });   // vệt lửa ma sát toả ra quanh thân
       frEyes(g,m,0.4+0.6*k); }
-    plate(F,M,P,{dark:0.8});
-    K.speedLines(F,{k:0.3+0.4*k,cx,cy,n:46}); });
+    plate(F,M,P,{dark:0.8}); });
   S(T.brake,T.hover,{co:'cận',goc:'giun',loai:'ra chiêu',hd:'KHÔNG NỔ: Friend PHANH gấp giữa trời ngay trên đầu (vượt xuống chút rồi bật lại), lửa tắt dần, gió ép xuống thổi bạt mây + bụi',anh:['PL','FR'],sfx:['fin_brake_boom','l2p_rumble']},(F,t,u)=>{
     const P=PAL.red, vw={p:'PL',zm:1.06,cx:0.5,cy:0.62}, M=plateView(F,vw,u), g=F.g, lt=LS(t,T.brake), cx=VW*0.5, cy=VH*0.3;
-    skyUp(F,t,P,{cx,cy,swirl:0.1,glow2:0.7-0.3*seg(lt,0,1.5),hole:1,blow:0.35+0.3*eout(seg(lt,0,0.8))});
+    skyUp(F,t,P,{cx,cy,swirl:0,glow2:0.7-0.3*seg(lt,0,1.5),part:1,pa:0.35,blow:0.2+0.2*eout(seg(lt,0,0.8))});
     const k=seg(lt,0,0.5), w=VW*(lt<0.12?lerp(1.05,1.32,eout(lt/0.12)):lerp(1.32,1.2,backOut(k)*0+eout(k))), bob=Math.sin(lt*2.2)*4;
     const fb=bake(F,'FR','friend',2,0), m=fb?meme(F,'FR',0,0,w/fb.ar,{tone:'friend',anchor:[PT.frMid[0],PT.frMid[1],cx,VH*0.36+bob],rot:0.02*Math.sin(lt*2)}):null;   // mặt (mắt + răng) luôn trong khung, thân tràn mép
     frEyes(g,m,0.8+0.2*Math.sin(t*6));
@@ -562,7 +590,7 @@
     g.fillStyle=P.sky[0]; g.fillRect(0,0,VW,VH); plate(F,M,P,{dark:0.4}); gojoSplit(F,t,M.X(0.43),M.Y(0.55),M.hOf(0.55,1.15),{still:true,tone:'cold'}); goodRing(F,M,t);
     g.save(); g.globalCompositeOperation='multiply'; const sx=lerp(-VW*0.6,VW*0.3,eout(k)), lg=g.createLinearGradient(sx,0,sx+VW*0.7,0); lg.addColorStop(0,'rgba(30,20,30,1)'); lg.addColorStop(1,'rgba(255,255,255,1)'); g.fillStyle=lg; g.fillRect(0,0,VW,VH); g.restore();
     g.save(); g.strokeStyle='rgba(210,215,225,0.35)'; g.lineWidth=1.2; for(let i=0;i<40;i++){ const f=((t*1.4)+hash(i+1200))%1, y=hash(i+1201)*VH, x=lerp(-60,VW+60,f); g.beginPath(); g.moveTo(x,y); g.lineTo(x+40,y+6); g.stroke(); } g.restore(); });
-  S(T.face,T.wide,{co:'cực cận',goc:'giun',loai:'đối mặt',hd:'Cực cận mặt Friend: 2 mắt vàng / hồng sáng rực, nhe răng',anh:['PL','FR'],sfx:[]},(F,t,u)=>{
+  S(T.face,T.wide,{co:'cực cận',goc:'giun',loai:'đối mặt',hd:'Cực cận mặt Friend dạng 1: không mắt, chỉ 2 hàm răng trắng nhe ra',anh:['PL','FR'],sfx:[]},(F,t,u)=>{
     const P=PAL.red, g=F.g, lt=LS(t,T.face); skyUp(F,t,P,{cx:VW*0.5,cy:VH*0.2,glow2:0.5,swirl:0.06});
     const b=bake(F,'FR','friend',2,0); if(!b) return; const sh=(hash(Math.floor(t*30))-0.5)*3, m=meme(F,'FR',0,0,VH*3.1*(1+0.01*lt),{tone:'friend',anchor:[PT.frMid[0],PT.frMid[1],VW*0.5+sh,VH*0.42]});
     frEyes(g,m,0.7+0.3*Math.sin(t*7)); });
