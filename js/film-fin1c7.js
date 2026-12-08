@@ -17,7 +17,7 @@
 (function(){
   if(!window.CineKit || CineKit.films.fin1c7) return;
   const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c7.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:'';
-  for(const [gl,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['VfxBoom','vfx-boom.js']]) if(!window[gl]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
+  for(const [gl,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['VfxBoom','vfx-boom.js'],['Fin1Fight','fin1-fight.js'],['Fin1Anime','fin1-anime.js']]) if(!window[gl]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   const K=CineKit, {seg,lerp,clamp,hash}=K, EA=K.EASE, eout=EA.eout, ein=EA.ein, eio=EA.eio, TAU=Math.PI*2, B=window.VfxBoom, VW=960, VH=540;
   const backOut=k=>{ const s=1.7; k-=1; return 1+k*k*((s+1)*k+s); };
 
@@ -731,6 +731,84 @@
       if(t>=T.brake&&t<T.brake+0.25){ g.save(); g.globalAlpha=0.5*(1-seg(t,T.brake,T.brake+0.25)); g.fillStyle='#ffd8c0'; g.fillRect(0,0,VW,VH); g.restore(); }   // loé ngắn đúng khung phanh (không nổ)
       finish(F,t);
       if(t>=T.boom&&t<T.boom+0.35){ g.save(); g.globalAlpha=1-seg(t,T.boom+0.15,T.boom+0.35); g.fillStyle='#fff'; g.fillRect(0,0,VW,VH); g.restore(); } } };
-  CineKit.film(def);
+  // ═════════ 🎌 ĐOẠN ANIME 3s: NẮM ĐẤM HAKI ÉP TRƯỜNG LỰC (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt · "ưu tiên dùng nguyên bản") ═════════
+  //   Chèn ở giây gốc AX (vết nứt vừa bắt đầu lan) — thế giới đứng hình (RETIME giãn 0.001s → AD giây), vẽ 2D toàn khung, chỉ dùng ảnh GỐC (DH Doge Haki · VADER):
+  //   ① 1 khung impact trắng-đen ② CỰC CẬN điểm chạm: nắm đấm Haki đen to tràn khung ép mặt trường lực đỏ, vết nứt lan từng khung (vẽ trên 2), sét ĐEN bò quanh nắm đấm, vạch tập trung
+  //   ③ cận mặt Catvader sau trường lực: kính nứt chằng chịt phủ khung, ánh đỏ chớp ④ toàn 2 màu: 2 bóng đen trên nền đỏ, mạng nứt trắng toả khắp vòm ⑤ tràng impact đen / trắng → trắng → cắt về cú vỡ gốc.
+  const AX=T.crack+0.05, AZ=0.001, AD=3.0, au=t=>(t-AX)/AZ, inAn=t=>{ const u=au(t); return u>=0&&u<1; };
+  const FIST=[0.85,0.75], VFACE=[0.51,0.37];
+  // 🗡️ (anh 08/12: "cảnh đánh lén… làm cho bất ngờ và dramatic hơn") đoạn anime 2.2s ngay sau cú đâm, giây gốc AX2 — chỉ ảnh GỐC (GOJO · VADER):
+  //   ① khựng: khung trắng đen, CHỈ lưỡi kiếm còn màu đỏ ② thời gian ngừng: cận Gojo bị xuyên ngực, ánh đỏ hắt lên, 3 cầu tím chập chờn TẮT dần
+  //   ③ bóng tối sau vai Gojo: Catvader đen kịt hiện ra, CHỈ đôi mắt lộ dần (tiếng thở máy) ④ chớp đỏ → về cảnh gốc. Hướng lưỡi kiếm = cảnh gốc (xuống trái).
+  const AX2=T.stab+0.6, AD2=2.2, au2=t=>(t-AX2)/AZ, inAn2=t=>{ const u=au2(t); return u>=0&&u<1; }, anyAn=t=>inAn(t)||inAn2(t), BDX=-0.88, BDY=0.47;
+  function blade(g,x,y,L,w,a){ if(a<=0.01) return; lighter(g,()=>{ g.lineCap='round'; for(const [lw,col] of [[w*5,'rgba(255,40,30,'+(0.35*a)+')'],[w*2.2,'rgba(255,70,50,'+(0.8*a)+')'],[w*0.8,'rgba(255,240,235,'+a+')']]){ g.strokeStyle=col; g.lineWidth=lw; g.beginPath(); g.moveTo(x,y); g.lineTo(x+BDX*L,y+BDY*L); g.stroke(); } }); }
+  function animeStab(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, s0=au2(t)*AD2, s=A.on2(s0), fr=Math.floor(s0*12), gc=K.prep(F.I.GOJO);
+    const gojoAt=(x,y,h)=>{ const w=gc?h*gc.sw/gc.sh:h*0.8; return [x+(PT.gojoChest[0]-0.5)*w, y-(1-PT.gojoChest[1])*h]; };
+    g.save();
+    if(s<0.12){ const [cx,cy]=gojoAt(VW*0.5,VH*1.08,VH*1.0); A.impactBW(F,VW,VH,[{key:'GOJO',x:VW*0.5,y:VH*1.08,h:VH*1.0}],cx,cy,true,51); blade(g,cx,cy,VW*0.9,3,1); g.restore(); return; }   // ① khựng — chỉ lưỡi kiếm có màu
+    if(s<1.0){ const k=(s-0.12)/0.88;   // ② thời gian NGỪNG
+      A.cam(g,VW,VH,{z:1+0.06*k,r:-0.02*k});
+      A.duo(g,VW,VH,'#100c16','#1e1626',{});
+      for(let i=0;i<3;i++){ const on=A.hash(fr*3+i)>0.25*(1+2*k); if(on) lighter(g,()=>glowDot(g,VW*(0.3+0.2*i),VH*0.1,VH*0.22*(1-0.6*k),'190,120,255',0.7*(1-k))); }   // 3 cầu tím chập chờn, TẮT dần
+      const h=VH*1.35, x=VW*0.52, y=VH*1.2; A.fighter(F,'GOJO',x,y,h,{shade:'#05030a',shadeA:0.35+0.25*k}); const [cx,cy]=gojoAt(x,y,h); lighter(g,()=>glowDot(g,cx,cy-VH*0.1,VH*0.8,'255,40,30',0.22));   /* không viền (đỡ kiểu sticker) — ánh đỏ kiếm hắt lên */
+      lighter(g,()=>glowDot(g,cx,cy,VH*0.35,'255,50,35',0.55)); blade(g,cx,cy,VW*0.8,3.5,1);
+      lighter(g,()=>{ for(let i=0;i<10;i++){ const an=A.hash(i*3.3)*TAU, d=VH*(0.03+0.12*A.hash(i*5.1)+0.05*k); g.fillStyle='rgba(255,'+(150+80*A.hash(i))+',120,'+(0.8*(1-k*0.5))+')'; g.fillRect(cx+Math.cos(an)*d,cy+Math.sin(an)*d,2.5,2.5); } });   // tia lửa đứng im giữa không trung
+      g.restore(); return; }
+    if(s<1.9){ const k=(s-1.0)/0.9;   // ③ bóng tối sau vai: Catvader hiện ra, CHỈ đôi mắt lộ dần
+      A.cam(g,VW,VH,{z:1+0.05*k});
+      g.fillStyle='#030204'; g.fillRect(-VW,-VH,VW*3,VH*3);
+      lighter(g,()=>glowDot(g,VW*0.62,VH*0.72,VH*0.7,'255,30,20',0.18+0.12*k));   // ánh đỏ kiếm từ dưới hắt lên
+      const vh=VH*1.15, vx=VW*0.64, vy=VH*1.12; A.fighter(F,'VADER',vx,vy,vh,{shade:'#000',shadeA:0.86,rim:'255,50,40'});
+      const vc=K.prep(F.I.VADER); if(vc){ const w=vh*vc.sw/vc.sh, ea=Math.min(1,Math.max(0,(k-0.25)/0.5)); if(ea>0){ g.save(); g.globalAlpha=ea; const ey=vy-(1-VFACE[1])*vh, eh=vh*0.075; g.beginPath(); g.rect(vx-w*0.3,ey-eh*1.1,w*0.6,eh*1.4); g.clip();
+        g.drawImage(vc.src,vc.sx,vc.sy,vc.sw,vc.sh,vx-w/2,vy-vh,w,vh); g.restore(); } }   // đôi mắt cau có lộ ra giữa bóng tối
+      A.fighter(F,'GOJO',VW*0.16,VH*1.25,VH*1.5,{sil:'#000',flip:true}); blade(g,VW*0.34,VH*0.62,VW*0.45,2.5,0.9);   // vai Gojo (tiền cảnh, bóng đen) + lưỡi kiếm nối 2 người
+      g.restore(); return; }
+    if(s<2.08){ const [cx,cy]=gojoAt(VW*0.5,VH*1.08,VH*1.0); A.impactBW(F,VW,VH,[{key:'GOJO',x:VW*0.5,y:VH*1.08,h:VH*1.0},{key:'VADER',x:VW*0.82,y:VH*1.06,h:VH*0.8}],cx,cy,fr%2===0,53+fr); blade(g,cx,cy,VW*0.9,3,1); g.restore(); return; }
+    g.fillStyle='#c4120e'; g.fillRect(-VW,-VH,VW*3,VH*3); g.restore(); }   // ④ chớp đỏ → về cảnh gốc   // đo trên ảnh gốc DG_HAKI_IDLE / catvader avatarUrl
+  function blackBolt(g,x,y,an,L,sd,w){ let px=x, py=y; const pts=[[px,py]]; for(let i=1;i<=7;i++){ const a=an+(hash(sd*13+i)-0.5)*1.4; px+=Math.cos(a)*L/7; py+=Math.sin(a)*L/7; pts.push([px,py]); }
+    g.save(); g.lineJoin='round'; g.lineCap='round'; for(const [lw,col] of [[w*1.8,'rgba(255,40,30,0.5)'],[w,'#050304']]){ g.strokeStyle=col; g.lineWidth=lw; g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke(); } g.restore(); }
+  function crackWeb(g,x,y,R,k,sd,col,w){ if(k<=0) return; g.save(); g.lineCap='round'; g.strokeStyle=col; for(let i=0;i<16;i++){ const an=i/16*TAU+(hash(sd+i)-0.5)*0.35, L=R*(0.45+0.55*hash(sd+i*3))*Math.min(1,k*(1.2+0.6*hash(sd+i*5)));
+      let px=x, py=y; g.lineWidth=w*(0.6+0.8*hash(sd+i*7)); g.beginPath(); g.moveTo(px,py); for(let j=1;j<=6;j++){ const a=an+(hash(sd*7+i*11+j)-0.5)*0.5; px=x+Math.cos(a)*L*j/6; py=y+Math.sin(a)*L*j/6; g.lineTo(px,py); } g.stroke();
+      if(k>0.35) for(let r=1;r<=3;r++){ const rr=R*r*0.22*Math.min(1,(k-0.35)*2.5); if(rr>L) break; g.lineWidth=w*0.5; g.beginPath(); g.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr); g.lineTo(x+Math.cos(an+TAU/16)*rr*1.05,y+Math.sin(an+TAU/16)*rr*1.05); g.stroke(); } }   // vòng nứt ngang (mạng nhện)
+    g.restore(); }
+  function animeHaki(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, s0=au(t)*AD, s=A.on2(s0), fr=Math.floor(s0*12), C=[VW*0.52,VH*0.5];
+    g.save();
+    if(s<0.1){ A.impactBW(F,VW,VH,[{key:'DH',x:VW*0.26,y:VH*1.08,h:VH*1.15},{key:'VADER',x:VW*0.8,y:VH*1.04,h:VH*0.85}],C[0],C[1],true,41); g.restore(); return; }   // ① khựng
+    if(s<1.5){ const k=(s-0.1)/1.4, sh=VH*0.004*(1+3*k);   // ② CỰC CẬN điểm chạm
+      A.cam(g,VW,VH,{z:1+0.1*eout(k),x:(A.hash(fr)-0.5)*sh*2,y:(A.hash(fr+5)-0.5)*sh*2});
+      A.duo(g,VW,VH,'#07040a','#3a0608',{});
+      const fcx=C[0]+VH*1.25, rx=VH*1.25, ry=VH*1.7;
+      A.fighter(F,'VADER',VW*0.86,VH*1.15,VH*1.25,{shade:'#1a0406',shadeA:0.55});   // Catvader mờ sau mặt trường lực
+      forceField(g,t+s,fcx,C[1],rx,ry,1.25,C[0],C[1],0,900);
+      crackWeb(g,C[0],C[1],VH*(0.25+0.75*eout(k)),0.25+0.75*k,77,'rgba(255,235,225,0.95)',2.2);   // vết nứt lan từng khung
+      lighter(g,()=>glowDot(g,C[0],C[1],VH*(0.35+0.1*Math.sin(s*40)),'255,60,40',0.7));
+      A.focus(g,VW,VH,C[0],C[1],{n:56,r0:0.42,col:'rgba(255,255,255,0.55)',seed:fr});
+      const dc=K.prep(F.I.DH); if(dc){ const h=VH*2.3, w=h*dc.sw/dc.sh, push=VH*0.02*Math.sin(s*30)*(0.3+k); A.fighter(F,'DH',C[0]-(FIST[0]-0.5)*w-push,C[1]-(FIST[1]-1)*h,h,{rim:'255,70,50',shade:'#120306',shadeA:0.3}); }   // nắm đấm Haki đen tràn khung, ép vào điểm chạm
+      for(let i=0;i<3;i++){ const sd=fr*7+i; blackBolt(g,C[0]+(A.hash(sd)-0.6)*VH*0.3,C[1]+(A.hash(sd+1)-0.5)*VH*0.4,A.hash(sd+2)*TAU,VH*(0.25+0.35*A.hash(sd+3)),sd,3+2*A.hash(sd+4)); }   // sét ĐEN của Haki bò quanh nắm đấm
+      g.restore(); return; }
+    if(s<2.25){ const k=(s-1.5)/0.75;   // ③ cận mặt Catvader sau trường lực nứt
+      A.cam(g,VW,VH,{z:1+0.08*k,x:(A.hash(fr)-0.5)*4,y:(A.hash(fr+2)-0.5)*4});
+      A.duo(g,VW,VH,'#12030a','#5a0c10',{});
+      const vc=K.prep(F.I.VADER); if(vc){ const h=VH*2.0, w=h*vc.sw/vc.sh; A.fighter(F,'VADER',VW*0.56-(VFACE[0]-0.5)*w,VH*0.5-(VFACE[1]-1)*h,h,{rim:'255,80,60',shade:'#2a0408',shadeA:0.25+0.2*(fr%2)}); }
+      lighter(g,()=>{ g.fillStyle='rgba(255,40,30,'+(0.12+0.08*(fr%2))+')'; g.fillRect(-VW,-VH,VW*3,VH*3); });   // ánh đỏ trường lực chớp
+      crackWeb(g,-VW*0.05,VH*0.45,VW*1.25,0.55+0.45*k,78,'rgba(255,240,235,0.9)',2.4);   // kính nứt phủ cả khung (điểm chạm ngoài mép trái)
+      g.restore(); return; }
+    if(s<2.75){ const k=(s-2.25)/0.5;   // ④ toàn 2 màu: bóng đen trên nền đỏ, mạng nứt trắng toả khắp vòm
+      A.duo(g,VW,VH,'#b3120f','#d82a1a',{});
+      A.fighter(F,'VADER',VW*0.76,VH*1.0,VH*0.7,{sil:'#060305'}); A.fighter(F,'DH',VW*0.3,VH*1.06,VH*1.05,{sil:'#060305'});
+      g.save(); g.beginPath(); g.ellipse(VW*0.74,VH*0.58,VH*0.36,VH*0.42,0,0,TAU); g.clip(); crackWeb(g,VW*0.45,VH*0.55,VH*0.9,0.7+0.3*k,79,'rgba(255,255,255,0.95)',2.6); g.restore();
+      g.strokeStyle='rgba(255,255,255,0.95)'; g.lineWidth=3; g.beginPath(); g.ellipse(VW*0.74,VH*0.58,VH*0.36,VH*0.42,0,0,TAU); g.stroke();
+      A.star4(g,VW*0.45,VH*0.55,VH*(0.2+0.25*k),'255,255,255',0.9);
+      g.restore(); return; }
+    if(s<2.92){ A.impactBW(F,VW,VH,[{key:'DH',x:VW*0.3,y:VH*1.06,h:VH*1.05},{key:'VADER',x:VW*0.76,y:VH*1.0,h:VH*0.7}],VW*0.45,VH*0.55,fr%2===0,43+fr); g.restore(); return; }   // ⑤ tràng impact đen / trắng
+    g.fillStyle='#fffaf6'; g.fillRect(-VW,-VH,VW*3,VH*3); g.restore(); }   // → trắng, cắt về cú vỡ gốc
+  { const imp=def.impact, gr=def.grade, sk=def.shake, po=def.post, sc=def.screen;
+    def.impact=t=>anyAn(t)?0:imp(t); def.grade=t=>anyAn(t)?null:gr(t); def.shake=t=>anyAn(t)?0:sk(t); def.post=function(F,t){ return anyAn(t)?{shocks:[]}:po.call(this,F,t); };
+    def.screen=function(F,t){ if(inAn(t)){ animeHaki(F,t); return; } if(inAn2(t)){ animeStab(F,t); return; } return sc.call(this,F,t); };
+    const at=x=>AX+AZ*(x/AD); def.sfx=def.sfx.concat([[at(0.02),'se_impact_stop',0.8,0.6,'🎌 anime Haki: thời gian NGỪNG, nắm đấm ép trường lực'],[at(0.3),'ep3_quake',0.55,1.2,'+ lực ép rền, vết nứt lan (lớp của anime Haki)'],
+      [at(1.5),'se_glass',0.35,0.5,'+ kính trường lực rạn trước mặt Catvader (lớp của anime Haki)'],[at(2.72),'se_whoosh_fast',0.6,0.4,'+ tràng impact trước cú vỡ (lớp của anime Haki)']]);
+    const at2=x=>AX2+AZ*(x/AD2); def.sfx=def.sfx.concat([[at2(0.02),'se_impact_stop',0.7,0.5,'🗡️ anime đánh lén: thời gian NGỪNG, chỉ lưỡi kiếm còn màu'],[at2(1.05),'l2p_rumble',0.55,1.0,'bóng tối sau vai Gojo: Catvader hiện ra, chỉ đôi mắt lộ dần (rền trầm — tiếng thở máy để dành cho lúc lộ diện)'],[at2(1.92),'se_whoosh_fast',0.55,0.4,'+ chớp đỏ, về cảnh gốc (lớp của anime đánh lén)']]); }
+  const RETIME=[[0,AX2,1],[AX2,AX2+AZ,AD2/AZ],[AX2+AZ,AX,1],[AX,AX+AZ,AD/AZ],[AX+AZ,T.DUR,1]];   /* 🎌 (08/12) chèn đoạn anime 3s ở AX */
+  CineKit.film(window.Fin1Fight?Fin1Fight.retime(RETIME,def):def);
   window.__fin1c7SH=SH;   // cho công cụ xuất bảng phân cảnh
 })();
