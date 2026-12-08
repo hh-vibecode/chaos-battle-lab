@@ -57,6 +57,7 @@
   const K=CineKit, {seg,lerp,clamp,hash}=K, E=K.EASE, eio=E.eio, eout=E.eout, ein=E.ein, C=K.cam||null, TAU=Math.PI*2;
   const FX=()=>window.CineKitFx;
   // ⚡ vệt tốc độ cao dùng chung (js/fin1-fight.js) — nạp nếu xem riêng cảnh này
+  if(!window.Fin1Anime){ try{ const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c4.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:''; const x=new XMLHttpRequest(); x.open('GET',BASE+'fin1-anime.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }   // 🎌 khung đánh anime dùng chung
   if(!window.Fin1Fight){ try{ const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c4.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:''; const x=new XMLHttpRequest(); x.open('GET',BASE+'fin1-fight.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   // 9/11: chèn chuỗi BÀNH TRƯỚNG LÃNH ĐỊA (dom → dEye → dImp → dVoid → dIn → dOut, ~5.1s) → mọi mốc từ imp trở đi lùi +4.0s (cảnh 46s → 50s)
   const T={ cuG:2.2, cuP:2.9, dash:3.6, clash:4.05, sep:13.0, pushC:13.8, push:14.45, crash:15.3, still:16.6, rise:18.0, cast:19.8, gUp:21.0, dom:21.5,
@@ -651,6 +652,52 @@
   const IMP=C?C.negFrames([T.heave+0.25],0.07,'inv',[T.clash,10.35,T.push,T.sh,T.boom]):()=>0;   // 12/11: bản cũ chớp 12 lần / 50s → chỉ 6 cú quyết định
   const at=(t,a,d)=>t>=a&&t<a+d;
   // ───────── CHUYỂN CẢNH che khung (10/11, học fight-1 qua TransNetV2 — meme-anime-lab/playbook/luat.md mục Chuyển cảnh) ─────────
+  // ═════════ 🎌 ĐOẠN ANIME 3.5s kiểu JJK (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt) — chèn ĐÚNG khung VA NHAU MẠNH (giây gốc AX) ═════════
+  //   Thế giới 3D đứng hình (RETIME giãn 0.001s → AD giây), cả khung vẽ 2D: ① nắm đấm Pain KHỰNG trước Vô hạn của Gojo (vòng sóng đứng yên giữa không trung)
+  //   ② 6 nhịp đổi đòn (mỗi nhịp: 2 khung impact đen–trắng → khung màu: xanh khi Gojo đánh / cam-tím khi Pain đánh, máy xoay nghiêng) ③ cùng lấy đà (khung chéo 2 màu)
+  //   ④ 2 nắm đấm va giữa khung: 3 khung impact đảo màu → vòng sóng trắng → trả về cảnh 3D (bật tách). Vẽ trên 2 (12 hình/giây).
+  const AX=10.56, AZ=0.001,   /* sau khi khung impact DOOON của cú va (10.35–10.55) tắt */ AD=3.5, au=t=>(t-AX)/AZ, inAn=t=>{ const u=au(t); return u>=0&&u<1; };
+  const ANB=[0.95,1.2,1.45,1.7,1.95,2.2];   // 6 nhịp đổi đòn
+  function animeJJK(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, VW=F.VW, VH=F.VH, s0=au(t)*AD, s=A.on2(s0), fr=Math.floor(s0*24);
+    const GB='120,200,255', PO='255,140,70', CX=VW*0.5, CY=VH*0.42;
+    g.save();
+    if(s<0.95){   // ① VÔ HẠN chặn nắm đấm
+      const k=Math.min(1,s/0.95), lunge=Math.min(1,s/0.12), stop=s>=0.12, tr=stop?(A.hash(fr)-0.5)*3:0;
+      if(s>=0.08&&s<0.16){ A.cam(g,VW,VH,{z:1.04}); A.impactBW(F,VW,VH,[{key:'GP1',x:VW*0.3,y:VH*1.12,h:VH*1.05},{key:'PP3',x:VW*0.68,y:VH*1.12,h:VH*1.02}],CX,CY,true,21); g.restore(); return; }
+      A.cam(g,VW,VH,{z:1+0.1*k,x:-VW*0.02*k});
+      A.duo(g,VW,VH,'#081032','#173f9e',{cx:0.32,cy:0.45,r:0.38}); A.focus(g,VW,VH,CX,CY,{n:56,r0:0.32,col:'rgba(190,225,255,0.35)',seed:11});
+      A.fighter(F,'GP1',VW*0.3,VH*1.12,VH*1.05,{rim:GB,shade:'#0a1640',shadeA:0.28});
+      for(let i=0;i<4;i++){ const r=VH*(0.07+0.07*i)*(stop?1:lunge); A.ring(g,VW*0.475,CY+VH*0.02,r,2.2,'205,235,255',(0.85-0.18*i)*(stop?1:lunge),{sq:1.15}); }   // vòng Vô hạn ĐỨNG YÊN giữa không trung
+      A.fighter(F,'PP3',VW*(0.76-0.08*lunge)+tr,VH*1.12,VH*1.02,{rim:PO,shade:'#2a0a20',shadeA:0.3});
+      if(stop) A.spikes(g,VW*0.475,CY+VH*0.02,VH*0.16,'230,245,255',0.55+0.3*A.hash(fr+3),fr%3,12);
+    } else if(s<2.45){   // ② 6 nhịp đổi đòn
+      let i=0; for(let j=0;j<ANB.length;j++) if(s>=ANB[j]) i=j; const b=s-ANB[i], gj=i%2===0, sd=40+i*7, rot=(gj?-1:1)*(0.08+0.1*A.hash(sd)), z=1.06+0.12*A.hash(sd+1);
+      const ax=gj?VW*0.25:VW*0.75, dx=gj?VW*0.75:VW*0.25, atk=gj?(i%4===0?'GP2':'GP3'):(i%4===1?'PP2':'PP3'), def=gj?(i%4===0?'P1':'PP4'):(i%4===1?'GD1':'GD2');
+      const hx=lerp(ax,dx,0.5)+(gj?1:-1)*VW*0.04, hy=VH*(0.4+0.06*(A.hash(sd+2)-0.5));
+      if(b<0.08){ A.cam(g,VW,VH,{r:rot,z}); A.impactBW(F,VW,VH,[{key:atk,x:ax+(gj?1:-1)*VW*0.05,y:VH*1.1,h:VH*0.98,flip:false},{key:def,x:dx+(gj?1:-1)*VW*0.04,y:VH*1.1,h:VH*0.95}],hx,hy,i%2===1,sd); g.restore(); return; }
+      const e=Math.min(1,(b-0.08)/0.1), rec=Math.min(1,(b-0.08)/0.17);
+      A.cam(g,VW,VH,{r:rot*(1-0.3*e),z:z+0.04*e,x:(gj?-1:1)*VW*0.02*e});
+      if(gj) A.duo(g,VW,VH,'#050d33','#2f7dff',{cx:hx/VW,cy:hy/VH,r:0.3+0.06*e}); else A.duo(g,VW,VH,'#1f0420','#ff6a2a',{cx:hx/VW,cy:hy/VH,r:0.3+0.06*e});
+      A.speed(g,VW,VH,gj?0:Math.PI,{n:36,col:gj?'rgba(200,230,255,0.45)':'rgba(255,220,190,0.45)',seed:sd});
+      A.fighter(F,def,dx+(gj?1:-1)*VW*0.06*rec,VH*1.1,VH*0.9,{rot:(gj?1:-1)*0.08*rec,rim:gj?PO:GB,shade:'#05040a',shadeA:0.4});
+      A.fighter(F,atk,ax+(gj?1:-1)*VW*(0.06+0.04*e),VH*1.1,VH*0.94,{rim:gj?GB:PO,ghost:[(gj?1:-1)*VW*0.035,0,3,gj?'#6ab8ff':'#ff8a4a']});
+      A.smear(g,ax-(gj?1:-1)*VW*0.12,hy+VH*0.03,hx,hy,VH*0.05,gj?'150,210,255':'255,170,110',1-e*0.5);
+      A.spikes(g,hx,hy,VH*0.22*(0.7+0.3*e),'255,255,255',0.9*(1-0.4*rec),sd,14); A.star4(g,hx,hy,VH*0.3*(1-0.5*rec),gj?'200,235,255':'255,220,180',1-rec*0.6);
+    } else if(s<2.85){   // ③ cùng lấy đà — khung chéo 2 màu
+      const k=(s-2.45)/0.4; A.cam(g,VW,VH,{z:1+0.15*k});
+      A.duo(g,VW,VH,'#0b2a8f','#c8401c',{diag:0.02}); A.focus(g,VW,VH,CX,CY,{n:64,r0:0.22,col:'rgba(255,255,255,0.55)',seed:17});
+      A.fighter(F,'GP1',VW*(0.26-0.03*k),VH*1.2,VH*1.2,{rim:GB,shade:'#0a1640',shadeA:0.3}); A.fighter(F,'PP1',VW*(0.75+0.03*k),VH*1.2,VH*1.17,{rim:PO,shade:'#2a0a20',shadeA:0.3});
+      g.save(); g.globalCompositeOperation='lighter'; g.strokeStyle='rgba(255,255,255,'+(0.6+0.4*A.hash(fr))+')'; g.lineWidth=3; g.beginPath(); g.moveTo(VW*0.77,0); g.lineTo(VW*0.27,VH); g.stroke(); g.restore();   // đường chia lửa giữa 2 phe
+    } else {   // ④ 2 nắm đấm VA giữa khung
+      const b=s-2.85;
+      if(b<0.21){ const inv=Math.floor(b/0.07)%2===1; A.cam(g,VW,VH,{z:1.08,r:inv?0.05:-0.03}); A.impactBW(F,VW,VH,[{key:'GP3',x:VW*0.3,y:VH*1.1,h:VH*1.0},{key:'PP3',x:VW*0.7,y:VH*1.1,h:VH*0.98}],CX,CY,inv,33+Math.floor(b/0.07)); g.restore(); return; }
+      const k=Math.min(1,(b-0.21)/0.44), sh=(A.hash(fr)-0.5)*14*(1-k);
+      A.cam(g,VW,VH,{z:1.06,x:sh,y:sh*0.5}); A.duo(g,VW,VH,'#0b2a8f','#c8401c',{diag:0}); A.focus(g,VW,VH,CX,CY,{n:70,r0:0.12+0.5*k,col:'rgba(255,255,255,'+(0.7*(1-k))+')',seed:23});
+      A.fighter(F,'GP3',VW*(0.3-0.04*k),VH*1.1,VH*1.0,{rim:GB,shade:'#0a1640',shadeA:0.25}); A.fighter(F,'PP3',VW*(0.7+0.04*k),VH*1.1,VH*0.98,{rim:PO,shade:'#2a0a20',shadeA:0.25});
+      for(let i=0;i<3;i++) A.ring(g,CX,CY,VH*(0.05+1.1*k)*(1-0.22*i),10*(1-k)+1,'255,255,255',(1-k)*(1-0.25*i),{sq:0.55});
+      A.spikes(g,CX,CY,VH*(0.25+0.2*k),'255,255,255',1-k,29,18); A.star4(g,CX,CY,VH*0.5*(1-k*0.6),'255,255,255',1-k*0.7);
+    }
+    g.restore(); }
   const SMEAR=[[8.9,-1]];   // 12/11: chỉ giữ 1 khung nhoè (cú Gojo bị đấm trượt lùi)   // [giây cắt, hướng ngang trên màn hình]
   let SMC=null;
   function smearFrame(F,k){ const c=F.g.canvas, g=F.g; if(!SMC) SMC=document.createElement('canvas'); if(SMC.width!==c.width||SMC.height!==c.height){ SMC.width=c.width; SMC.height=c.height; }
@@ -670,7 +717,7 @@
   //   [giây cũ đầu, cuối, hệ số]: đòn đánh ×1 (giữ tốc), quãng 2 bên đứng thủ thế giữa các pha ×2–3 (nhịp THỞ 1.2–1.8s như bản gốc JJK), đối mặt / giằng co / lãnh địa giãn ra.
   // 12/11 tối (anh: bản giãn đều "lê thê", phải NHANH – CHẬM ĐAN XEN): tràng đòn chạy nhanh hơn gốc (×0.85–0.9), mỗi hiệp 1 nhịp THỞ rõ (×1.6–2.2),
   //   đoạn truyện / dư chấn về tốc độ gốc, chỉ giữ chậm chỗ căng thật (lãnh địa, Pain gồng đỡ Hollow Purple, đối mặt cuối). [giây cũ a, b, hệ số]
-  const RETIME=[[0,2.2,1.3],[2.2,3.6,2.2],[3.6,4.05,0.5],[4.05,4.55,0.75],[4.55,5.0,0.8],[5.0,5.8,0.75],[5.8,6.3,0.8],[6.3,7.45,0.8],[7.45,8.15,0.9],[8.15,9.4,0.8],[9.4,10.0,1.2],[10.0,10.95,0.75],[10.95,11.6,0.8],
+  const RETIME=[[0,2.2,1.3],[2.2,3.6,2.2],[3.6,4.05,0.5],[4.05,4.55,0.75],[4.55,5.0,0.8],[5.0,5.8,0.75],[5.8,6.3,0.8],[6.3,7.45,0.8],[7.45,8.15,0.9],[8.15,9.4,0.8],[9.4,10.0,1.2],[10.0,10.56,0.75],[10.56,10.561,3500],[10.561,10.95,0.75],   /* 🎌 (08/12) đoạn anime 3.5s tại cú VA NHAU MẠNH (AX=10.45, AZ=0.001) */[10.95,11.6,0.8],
     [11.6,12.6,1.1],[12.6,13.8,1.1],   /* (16/11 anh: tay đôi nhanh hơn) trao đổi ×0.75–0.8, chỉ 1 nhịp thở ngắn giữa trận (9.4–10) */[13.8,16.6,1],[16.6,18.0,1.5],[18.0,21.5,1.0],[21.5,26.6,1.4],[26.6,TCZ,1.0],[TCZ,TCZ+ZF,ZX/ZF],[TCZ+ZF,29.8,1.0],[29.8,34.6,1.0],[34.6,35.9,1.0],[35.9,38.6,1.6],[38.6,41.7,1.0],
     [41.7,43.2,2.397],[43.2,45.6,1.15],[45.6,47.0,1.7],[47.0,50.0,1.3]];
   const RT=(()=>{ let n=0; return RETIME.map(([a,b,k])=>{ const o={a,b,k,n0:n}; n+=(b-a)*k; o.n1=n; return o; }); })();
@@ -700,6 +747,8 @@
     // 🔊 (10/11 sửa theo tools/x/sfx-lint.js) [giây, key, to, dài, NHÃN]. Mỗi chiêu 1 tiếng riêng: giọng "Shinra Tensei" (ps_shinra) CHỈ lúc cast, cắt 1.5s lấy phần giọng
     //    (phần nổ trong file kêu sớm hơn hình 5s); Almighty Push = ep3_force; bỏ tiếng mượn fr_dash / sm_schwing / lightsaber / mewing_statue_break.
     sfx:[
+      [AX+AZ*0.0171,'se_impact_stop',0.9,0.6,'🎌 anime: nắm đấm Pain KHỰNG trước Vô hạn của Gojo'],[AX+AZ*0.2714,'punch1',0.8,0.3,'🎌 anime: tràng ĐỔI ĐÒN tay đôi mở màn (Gojo đấm trước)'],[AX+AZ*0.4143,'se_punch_high',0.75,0.3,'+ Gojo đấm tiếp (lớp của tràng đổi đòn)'],[AX+AZ*0.5571,'punch2',0.8,0.3,'+ Gojo đấm lần 3 (lớp của tràng đổi đòn)'],
+      [AX+AZ*0.7000,'ep3_whoosh',0.7,0.4,'+ cả 2 cùng lấy đà (lớp mở cú va nắm đấm)'],[AX+AZ*0.8143,'se_super_hit',1,0.9,'🎌 anime: 2 nắm đấm VA giữa khung'],[AX+AZ*0.8200,'cine_deep_impact',0.7,0.8,'+ lớp trầm của cú va nắm đấm (anime)'],
       [T.cuG,'ep3_shine',0.5,1.26,'cận Gojo thủ thế, hào quang xanh bật lên'],   // (23/11: bỏ tiếng chuông l2p_shimmer)
       [T.cuP,'dp_cloak',0.7,0.98,'cận Pain, áo choàng Akatsuki phất'],
       [T.dash,'ep3_whoosh',0.8,null,'+ 2 bên lấy đà lao vào nhau'],
@@ -743,11 +792,11 @@
     theme:t=>theme(t), shots:window.Fin1Fight?Fin1Fight.cutify(shots,{keep:[[T.land,T.look]]}):shots,   // (13/11 anh: hạn chế zoom / máy trượt trong khung 3D — cắt góc tĩnh)
     panels:t=>C?C.splitFace(t,T.split,T.wide-T.split,{tx:-490,ty:78,tz:0,dist:190,yaw:16,pitch:-4,fov:40,ox:-0.25},{tx:505,ty:105,tz:0,dist:190,yaw:-16,pitch:-4,fov:40,ox:0.25})   /* 9/11: ảnh nghiêng (G9/P9) → mỗi ô hiện TRỌN ĐẦU 1 con, tâm máy dời vào giữa ô (ox ±0.25) */:null,
     // 🎬 EDIT kiểu CapCut / AMV (16/11, skill edit-video): impact frame 2 màu đặc ở cú quyết định, duotone lúc dồn lực, cháy trắng ở vụ nổ, đổi màu liên tục ở chiêu, tách RGB sau va chạm
-    impact:t=>{ { const u=zu(t); if(u>=0&&u<=1) return 0; }   // 3 khung impact của điểm tụ vẽ tay trong zoneScreen
+    impact:t=>{ if(inAn(t)) return 0; { const u=zu(t); if(u>=0&&u<=1) return 0; }   // 3 khung impact của điểm tụ vẽ tay trong zoneScreen
       if(at(t,T.rest-0.18,0.18)) return 0; const E=K.edit;
       return E.first(E.impacts(t,T.clash,6,'blue',2), E.impacts(t,10.35,6,'blue',2), E.impacts(t,T.push,10,'red',2), E.impacts(t,T.sh-0.02,12,'red',2),
         E.impacts(t,T.dImp,8,'blue',2), E.impacts(t,T.fire,10,'purple',2), E.impacts(t,T.heave+0.25,10,'purple',1), E.impacts(t,T.boom,8,'purple',2)) || IMP(t); },
-    grade:t=>{ const E=K.edit; { const u=zu(t); if(u>=0&&u<ZPH.flash) return {sat:lerp(1,0.12,Math.min(1,u/ZPH.conv)),bright:lerp(1,0.8,Math.min(1,u/ZPH.conv))}; const b=zBlast(t); if(b>=0&&b<1.6) return {bright:1+1.6*(1-b/1.6),contrast:1.2,white:Math.max(0,1-b/0.5)}; }   // lặng: rút hết màu · sau nổ: phơi sáng cao rồi hạ dần (photon còn toả)
+    grade:t=>{ if(inAn(t)) return null; const E=K.edit; { const u=zu(t); if(u>=0&&u<ZPH.flash) return {sat:lerp(1,0.12,Math.min(1,u/ZPH.conv)),bright:lerp(1,0.8,Math.min(1,u/ZPH.conv))}; const b=zBlast(t); if(b>=0&&b<1.6) return {bright:1+1.6*(1-b/1.6),contrast:1.2,white:Math.max(0,1-b/0.5)}; }   // lặng: rút hết màu · sau nổ: phơi sáng cao rồi hạ dần (photon còn toả)
       return E.mix(
         E.rgb(t,T.clash+0.2,0.6,10), E.rgb(t,10.55,0.6,10), E.zoom(t,T.push-0.15,0.15,0.35), E.rgb(t,T.push+0.33,0.9,14),
         E.duotone(t,T.cast,T.sh-0.02,'#300504','#ff4a30',0.3,0.85),                                  // Pain dồn lực Shinra: cả khung đỏ – đen
@@ -756,7 +805,7 @@
         E.cycle(t,T.smoke+0.2,T.fire,3,-40), E.zoom(t,T.fire+0.33,0.16,0.4), E.rgb(t,T.fire+0.33,0.8,14),   // Hollow Purple tụ (đổi màu đỏ ↔ xanh ↔ tím) → bắn: đường hầm + tách RGB
         E.rgb(t,T.block,1.4,6+8*Math.abs(Math.sin(t*20))), E.duotone(t,T.heave-0.8,T.heave-0.34,'#3a0806','#ff6a50',0.12,0.42),   // đỡ cầu: rung tách màu · dồn sức hất: tím – đen
         E.burn(t,T.boom+0.27,T.boom+0.75,0.13), E.rgb(t,T.boom+0.88,1.2,16)); },
-    shake:t=>{ { const u=zu(t); if(u>=0&&u<=1) return u<ZPH.sil?0:u<ZPH.flash?1+7*(u-ZPH.sil)/(ZPH.flash-ZPH.sil):u<ZPH.blast?0:30; const b=zBlast(t); if(b>=0&&b<1.8) return 30*(1-b/1.8); }   // lặng = ĐỨNG IM tuyệt đối · tích tụ rung tăng dần · nổ rung cực mạnh
+    shake:t=>{ if(inAn(t)) return 0; { const u=zu(t); if(u>=0&&u<=1) return u<ZPH.sil?0:u<ZPH.flash?1+7*(u-ZPH.sil)/(ZPH.flash-ZPH.sil):u<ZPH.blast?0:30; const b=zBlast(t); if(b>=0&&b<1.8) return 30*(1-b/1.8); }   // lặng = ĐỨNG IM tuyệt đối · tích tụ rung tăng dần · nổ rung cực mạnh
       let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
       h(T.clash,12,0.45); h(5.3,9,0.35); h(6.9,9,0.35); h(8.45,10,0.4); h(10.35,18,0.6); h(11.95,9,0.35); h(T.push,16,0.5); h(T.push+0.95,26,1.1);
       h(T.dVoid,14,0.8); h(T.dOut,12,0.7); h(T.sh,26,1.6); h(T.wave,18,1.0); h(T.land+0.95,10,0.5); h(T.block,12,0.5); h(T.heave+0.25,16,0.6); h(T.boom,22,1.4);
@@ -861,14 +910,14 @@
       // đối diện: bụi bay ngang, vòng ánh 2 phe dưới chân
       if(t>=T.face){ K.smoke(F,{x:0,z:0,t0:T.face,n:16,spread:1600,rise:30,life:4,size:110,seed:260,swirl:0.4,a:0.4,tint:'150,120,140'}); }
     },
-    post(F,t){ const fx={shocks:[]}; if(F.panels) return fx;
+    post(F,t){ const fx={shocks:[]}; if(F.panels||inAn(t)) return fx;
       { const b=zBlast(t); if(b>=0&&b<1.4){ fx.shocks.push({x:ZP.x,y:ZP.y,z:0,r:200+9000*eout(b/1.4),w:900,str:60*(1-b/1.4)}); fx.chroma=Math.max(fx.chroma||0,0.5*(1-b/1.4)); } }   // sóng chấn vụ nổ bóp méo cả khung
       const sh=(a,x,y,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z:0,r:20+rm*eout(u),w:26,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,2*(1-u)); } };
       for(const [tt,cx] of HITS) sh(tt,cx,80,360,0.45,22); sh(10.35,0,80,520,0.7,34); sh(T.push,-240,80,420,0.5,28); sh(T.sh,PCX,SKYY,2400,1.4,48); sh(T.block,PCX-90,150,360,0.5,26); sh(T.heave+0.25,PCX+200,150,420,0.6,30); sh(T.boom,400,3350,3000,1.6,46);
       if(t>=T.block&&t<T.heave){ fx.shocks.push({x:pain(t).x-90,y:150,z:0,r:120+20*Math.sin(t*20),w:30,str:12}); fx.chroma=Math.max(fx.chroma||0,1); }
       if(t>=T.fire&&t<T.block){ fx.zoom={x:PCX-90,y:150,z:0,k:0.12*seg(t,T.fire,T.block)}; fx.chroma=Math.max(fx.chroma||0,1.5*seg(t,T.fire,T.block)); }
       return fx; },
-    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH; godFlash(F,t,T.heave-0.34,T.heave+0.02); K.shatter(F,t,T.cuP,T.dash,{cx:0.5,cy:0.48,col:'200,160,255',mode:'in',out:0.28});   // 💠 không gian nứt mảng bị hút vào giữa 2 con → vỡ tung lúc lao
+    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH; if(inAn(t)){ animeJJK(F,t); return; } godFlash(F,t,T.heave-0.34,T.heave+0.02); K.shatter(F,t,T.cuP,T.dash,{cx:0.5,cy:0.48,col:'200,160,255',mode:'in',out:0.28});   // 💠 không gian nứt mảng bị hút vào giữa 2 con → vỡ tung lúc lao
       // xoáy màu lúc Gojo mở lãnh địa (vẽ dưới chữ) — tâm ở Gojo trên màn hình
       domainFX(F,t);   // 🌌 bành trướng lãnh địa (vẽ dưới chữ)
       if(t>=T.dash&&t<T.clash) K.panLines(F,{k:0.9,ang:0,n:30});

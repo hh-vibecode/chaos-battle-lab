@@ -34,7 +34,9 @@
 
   const ICY={desat:0.35, env:['#7aa6c8',0.42], foot:0, rim:['#eef8ff',0.55,'top'], wrap:['#a8d8f0',0.5]};   // tông nướng Doge trong khối băng
   // ═════════ CÔNG CỤ VẼ 2D ═════════
-  function cover(g,im,zm,cx,cy){ if(!im||!im.naturalWidth) return; const sc=Math.max(VW/im.naturalWidth,VH/im.naturalHeight)*zm*1.03, w=im.naturalWidth*sc, h=im.naturalHeight*sc; g.drawImage(im,VW*0.5-w*cx,VH*0.5-h*cy,w,h); }
+  function cover(g,im,zm,cx,cy){ if(!im||!im.naturalWidth) return; const sc=Math.max(VW/im.naturalWidth,VH/im.naturalHeight)*zm*1.03, w=im.naturalWidth*sc, h=im.naturalHeight*sc; g.drawImage(im,Math.min(0,Math.max(VW-w,VW*0.5-w*cx)),Math.min(0,Math.max(VH-h,VH*0.5-h*cy)),w,h); }   // 🧷 (08/12) chặn mép: nền luôn phủ kín khung (trước đây dời lệch hở dải đen)
+  // 🧷 (anh 08/12: meme / vật không được TRƯỢT trên nền) máy đẩy = phóng CẢ KHUNG quanh tâm (nền + meme + toà nhà + hiệu ứng cùng lúc), không chỉ phóng tấm nền
+  function camZoom(F,z){ if(z===1) return; const g=F.g; g.translate(VW/2,VH/2); g.scale(z,z); g.translate(-VW/2,-VH/2); }
   function bg(F,key,zm,cx,cy,o){ const g=F.g; o=o||{}; g.save(); if(o.alpha!=null) g.globalAlpha=o.alpha; if(o.blur) g.filter='blur('+o.blur+'px)'; cover(g,F.I[key],zm,cx==null?0.5:cx,cy==null?0.5:cy); g.restore(); }
   // ảnh meme: chân đặt ở (x,y), cao h px · o: flip, rot, sx, sy, alpha, shadow, glow:'#màu', glowA, tint:'#màu', tintA, ghost:[dx,dy,n], dark
   function spr(F,key,x,y,h,o){ o=o||{}; let c=K.prep(F.I[key]); if(!c) return null; const tn=o.tone===undefined?F.tone:o.tone; if(tn) c=K.toned(c,tn,h>500?1400:h>200?720:320);   // hoà cảnh (K.toned — luật 20/11)
@@ -141,7 +143,7 @@
     // A4 trung: Doge nhìn quanh (lật mặt), Clapping đứng cạnh
     [5.4,6.8,(F,t,u)=>{ bg(F,'BPARK',1.6,0.5,0.66); const fl=(t>=5.85&&t<6.35); spr(F,"D0",VW*0.4,VH*0.92,VH*0.6*0.72,{flip:fl}); spr(F,'K0',VW*0.64,VH*0.92,VH*0.6); fireflies(F.g,t,8); }],
     // B1 bụi cây tối: 2 cặp mắt loé (Chud đỏ · Mlem vàng), tiếng xích rít
-    [6.8,8.0,(F,t,u)=>{ const g=F.g; bg(F,'BTREE',lerp(1.0,1.06,u),0.5,0.5); g.fillStyle='rgba(0,0,0,0.35)'; g.fillRect(0,0,VW,VH);
+    [6.8,8.0,(F,t,u)=>{ const g=F.g; camZoom(F,lerp(1.0,1.06,u)); bg(F,'BTREE',1.0,0.5,0.5); g.fillStyle='rgba(0,0,0,0.35)'; g.fillRect(0,0,VW,VH);
       eyes(g,VW*0.34,VH*0.42,14,5,'255,40,30',seg(t,7.05,7.2)); eyes(g,VW*0.63,VH*0.55,11,4,'255,220,80',seg(t,7.4,7.55));
       if(t>7.2) chain(F,chainPts([VW*0.30,VH*0.5],[VW*0.27,VH*0.95],10,3,t),9,{hot:0.6}); }],
     // B2 trung Doge: 2 xích nung đỏ vụt từ bóng cây bên trái quấn chặt
@@ -197,7 +199,7 @@
       g.save(); g.globalCompositeOperation='lighter'; puff(g,-VW*0.05,VH*0.45,VW*(0.4+0.9*L),0.4+0.55*L,'255,215,120');
       for(let i=0;i<26;i++){ const x=((hash(i+600)*VW*1.4+t*VW*1.6)%(VW*1.4))-VW*0.2, y=VH*hash(i+610); g.strokeStyle='rgba(255,230,170,'+(0.5*L*hash(i+620))+')'; g.lineWidth=1.5; g.beginPath(); g.moveTo(x,y); g.lineTo(x+40,y-4); g.stroke(); } g.restore(); }],
     // E1 quảng trường: Chud đứng → vệt vàng xé ngang cuốn Chud bay khỏi khung
-    [24.1,25.3,(F,t,u)=>{ const g=F.g; bg(F,'BPARK',1.0+0.03*u,0.5,0.62); const fx=VW*0.6, fy=VH*0.84, ch=VH*0.56, sy=fy-ch*0.5, t0=T.ram-0.07, t1=T.ram, t2=T.ram+0.3;
+    [24.1,25.3,(F,t,u)=>{ const g=F.g; camZoom(F,1.0+0.03*u); bg(F,'BPARK',1.0,0.5,0.62); const fx=VW*0.6, fy=VH*0.84, ch=VH*0.56, sy=fy-ch*0.5, t0=T.ram-0.07, t1=T.ram, t2=T.ram+0.3;
       const hx=t<t0?-VW*0.3:t<t1?lerp(-VW*0.2,fx,(t-t0)/(t1-t0)):lerp(fx,VW*1.5,ein(seg(t,t1,t2)));
       if(t<t1) spr(F,'CK0',fx,fy+Math.sin(t*7)*1.2,ch,{tint:t>=t0?'#ffc040':null,tintA:0.5*seg(t,t0,t1)});
       else if(hx<VW*1.3) spr(F,'CHF',hx-ch*0.15,fy-(hx-fx)*0.12,ch,{rot:0.9*seg(t,t1,t2),ghost:[ch*0.35,-6,3],shadow:false});
@@ -205,7 +207,7 @@
         g.save(); g.globalCompositeOperation='lighter'; for(let i=0;i<26;i++){ const yy=sy+(hash(i*7+3)-0.5)*VH*0.5, ln=VW*(0.1+0.25*hash(i*7+5)), xx=((hash(i*7+1)*VW*1.6+(t-t0)*VW*5)%(VW*1.6))-VW*0.3; g.strokeStyle='rgba(255,240,200,'+(0.5*fade*hash(i*7+9))+')'; g.lineWidth=1+2*hash(i*7+11); g.beginPath(); g.moveTo(xx,yy); g.lineTo(xx+ln,yy); g.stroke(); } g.restore(); }
       if(t>=t1){ dust(g,fx,fy,seg(t,t1,t1+1.0),VW*0.18,'130,110,110',77); sparks(g,fx,sy,t1,t,22,VW*0.4,'255,200,90',61); } }],
     // E2 toàn phố: vệt vàng xuyên 3 toà nhà, nổ nối tiếp
-    [25.3,28.4,(F,t,u)=>{ const g=F.g; bg(F,'BCITY2',lerp(1.0,1.03,u),0.5,0.5); const hs=[T.h1,T.h2,T.h3], X=TWX.map(x=>x*VW), hy=TWY;
+    [25.3,28.4,(F,t,u)=>{ const g=F.g; camZoom(F,lerp(1.0,1.03,u)); bg(F,'BCITY2',1.0,0.5,0.5); const hs=[T.h1,T.h2,T.h3], X=TWX.map(x=>x*VW), hy=TWY;
       const hx=t<T.h1?lerp(-VW*0.1,X[0],seg(t,T.b1,T.h1)):t<T.h2?lerp(X[0],X[1],seg(t,T.h1,T.h2)):t<T.h3?lerp(X[1],X[2],seg(t,T.h2,T.h3)):lerp(X[2],VW*1.3,seg(t,T.h3,T.h3+0.25));
       for(let i=0;i<3;i++) tower(F,i,t,hs[i]);
       streak(g,-VW*0.1,hy,hx,hy,VH*0.07,'255,190,60','255,255,240',1-0.5*seg(t,T.h3+0.4,T.h3+1.5));   // VỆT KÉO DÀI LIỀN MẠCH xuyên cả 3 toà
@@ -213,7 +215,7 @@
         for(let j=0;j<7;j++) puff(g,bx+(hash(i*10+j)-0.5)*VW*0.1,hy-v*VH*0.12*(0.5+hash(i*10+j+5))-j*8,VH*(0.06+0.06*hash(i*10+j+7))*(1+v),Math.min(0.55,v*1.2)*(1-seg(t,te+2,te+4)),'70,60,62');
         rockFly(F,bx,hy,te,t,10,VW*0.4,i*40+3,14); sparks(g,bx,hy,te,t,36,VW*0.3,'255,220,140',i*50+7); } }],
     // E3 thở: chân 3 toà nhà gãy cháy âm ỉ, cột bụi bốc cao
-    [28.4,30.4,(F,t,u)=>{ const g=F.g; bg(F,'BCITY2',lerp(1.03,1.0,u),0.5,0.5); for(let i=0;i<3;i++) tower(F,i,t,[T.h1,T.h2,T.h3][i]);
+    [28.4,30.4,(F,t,u)=>{ const g=F.g; camZoom(F,lerp(1.03,1.0,u)); bg(F,'BCITY2',1.0,0.5,0.5); for(let i=0;i<3;i++) tower(F,i,t,[T.h1,T.h2,T.h3][i]);
       for(let i=0;i<3;i++){ const bx=VW*TWX[i]; puff(g,bx,TWY,VH*0.1*(1+0.2*Math.sin(t*12+i)),0.65,'255,130,40');
         for(let j=0;j<12;j++){ const rise=((t-28.4)*0.5+j/12)%1; puff(g,bx+(hash(i*10+j)-0.5)*VW*0.1+rise*VW*0.03,TWY-rise*VH*0.5,VH*(0.07+0.05*hash(i*10+j+3))*(1+2.2*rise),0.7*(1-rise*0.8),j%4===0?'120,70,50':'62,52,56'); } }   // CỘT KHÓI DÀY cuộn lên liên tục, chân hắt ánh lửa
       for(let i=0;i<18;i++){ const f=((t*0.6)+hash(i+880))%1; g.fillStyle='rgba(255,'+(140+80*hash(i+881)|0)+',60,'+(0.9*(1-f))+')'; g.fillRect(VW*(0.15+0.7*hash(i+882))+Math.sin(t*3+i)*8,TWY-f*VH*0.4,2,2); } }],   // tàn lửa bay lên

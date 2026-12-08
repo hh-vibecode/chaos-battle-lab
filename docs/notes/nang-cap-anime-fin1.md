@@ -1,0 +1,30 @@
+# NÂNG CẤP ĐỒ HOẠ FINAL 1 — khung đánh anime + chống trượt (anh 08/12/2026)
+
+Anh: "t muốn các cảnh căng ở mỗi fight m nâng cấp hết đồ hoạ lên" · "t muốn các khung hình dạng anime fight vài s ở các cảnh giao tranh chủ chốt"
+· "kiểm soát, tránh tình trạng meme bị trượt ở khung nền… t muốn mọi thứ liên kết và nhuần nhuyễn hơn" · duyệt bảng dưới ("làm hết đi").
+(Friend pixel KHÔNG sửa: ảnh gốc meme Friend VỐN là pixel art — giữ nguyên, đúng luật ảnh gốc.)
+
+## Luật chống TRƯỢT (áp mọi phim, mọi shot)
+- Nguyên nhân đã tìm thấy: shot nền 2D có máy trôi (plate phóng / lia: `zm2`, `cx2`, `zm` theo thời gian) nhưng meme đặt bằng TOẠ ĐỘ MÀN HÌNH (`VW*0.6`, `VH*1.07`, cỡ `VH*0.8`)
+  → nền phóng to còn meme đứng yên cỡ cũ = meme trượt trên nền.
+- Cách đúng: meme / vật / hiệu ứng mặt đất đặt bằng TOẠ ĐỘ NỀN (`M.X(u)`, `M.Y(v)`, cỡ nhân `M.s`) hoặc ghim bằng `M.pin(x,y,h)` (toạ độ màn hình ở đầu shot → đi theo nền).
+  Chỉ meme ĐANG TỰ CHẠY mà máy bám theo (vd Doge lao, máy lia theo) mới được neo theo màn hình — lúc đó NỀN phải trôi đúng ngược hướng chạy.
+- Shot 3D (Fin1City, K.sprite / W.actor): meme ở toạ độ thế giới → không trượt theo máy; còn nguy cơ "trượt chân" (ảnh đứng yên mà thân dời đi) → luôn có động tác (nhún bước, bụi chân, nghiêng người) khi dời chỗ.
+
+## Đoạn ANIME chèn vào (mỗi trận 1 kiểu riêng, meme = ảnh gốc / bóng ảnh gốc tô 2 màu, không vẽ lại)
+| Trận | Chèn ở | Đoạn anime | Trạng thái |
+|---|---|---|---|
+| Gojo vs Pain `fin1c4` | 10.95 (va nhau mạnh) | 3.5s kiểu JJK: nắm đấm Pain khựng trước Vô hạn (vòng sóng đứng yên), đổi đòn máy xoay vòng, nét nhoè, 2 màu xanh / cam-tím, impact frame đen trắng → bật tách | ĐÃ VIẾT CODE (`animeJJK`, AX=10.45 gốc → giây mới 10.95–14.45; module chung `js/fin1-anime.js`) — CHƯA CHỤP SOÁT (RAM) |
+| Doge vs Chud `fin1f1` | 35.1 (roi xích vs đấm) | 3s kiểu One Punch: tràng đấm hàng chục bóng nắm đấm, xích đỏ quất xuyên, sét vàng-đen, cú cuối impact frame xích đứt | chưa |
+| Bat vs Pop + Huh `fin1f2` | 21 (chữ HUH đuổi) | 3s kiểu truyện tranh: khung chia ô manga, Bat lộn né giữa chữ HUH chậm, phi tiêu xẻ đôi chữ H, ô vỡ thành vụ nổ | chưa |
+| Ninja vs Berserk `fin1f3` | 37.35 (nhát chém cuối) | 2s iaido: nền trắng phẳng, 2 bóng đen lao qua nhau, 1 vạch đỏ, khựng, rồi mới đứt | chưa |
+| Chill Guy vs Pain `fin1c6` | 13.2 (né 4 món đồ) | 2.5s chậm kiểu Matrix: lướt né giữa cột đèn / mảng tường bay chậm, vệt mực, đồ lướt sượt mặt | chưa |
+| Kết: Doge vs Catvader `fin1c7` | 18.9 (đấm trường lực) | 3s: nắm đấm Haki ép trường lực đỏ, vết nứt lan từng khung, sét đen, vỡ mảnh kính, impact frame | chưa |
+Kèm: vụ nổ lớn = mô phỏng Blender (`tools/blender/boom_sim.py`): Gojo vs Pain 33.35 (Shinra chạm lãnh địa) + 48.58 (nổ tím) · Bat 24.1 (nổ giữa cầu).
+
+## Soát trượt đã làm / còn
+- ✅ fin1c7 đã sửa (`M.pin` trong plateView): Pain thở (T.a1), Gojo tụ cầu (T.a3), Catvader sau lưng Gojo (T.split), Catvader lộ diện (T.reveal), Friend toàn cảnh (T.wide). fin1f1 đã sửa (`camZoom`: phóng cả khung): 6.8 bụi cây, 24.1 Chud, 25.3 + 28.4 ba toà nhà. CHƯA chụp soát.
+- Còn soát: fin1f1 (bg cover zoom theo shot), fin1 c1–c3, fin1c5, fin1f2/f3/c4/c6 (3D: soát trượt chân).
+
+## RAM
+08/12 máy chỉ trống ~3 GB (Chrome của anh ~2.4 GB). Blender bake + chụp / xuất phim: chạy từng việc, lưới nhỏ trước, ram-guard 2500 MB.

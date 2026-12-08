@@ -175,7 +175,7 @@
  },
  {
   "t0": 11.55,
-  "t1": 12.17,
+  "t1": 11.59,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "THỞ: 2 bên bật ra xa",
@@ -188,8 +188,67 @@
   "ghiChu": ""
  },
  {
-  "t0": 12.17,
-  "t1": 13.06,
+  "t0": 11.59,
+  "t1": 14.04,
+  "co": "cận",
+  "goc": "ngang",
+  "hanhDong": "🎌 ANIME: nắm đấm Pain KHỰNG trước Vô hạn của Gojo (vòng sóng đứng yên, khung xanh) → tràng ĐỔI ĐÒN 6 nhịp (máy giật nghiêng mỗi nhịp: 2 khung impact đen trắng → khung màu xanh khi Gojo đánh / cam-tím khi Pain đánh, bên trúng giật lùi)",
+  "loai": "đánh",
+  "anh": [
+   "GP2",
+   "GP3",
+   "PP2",
+   "PP3",
+   "P1",
+   "PP4",
+   "GD1",
+   "GD2"
+  ],
+  "sfx": [
+   "se_impact_stop",
+   "punch1",
+   "se_punch_high",
+   "punch2"
+  ],
+  "ghiChu": "🎌 đoạn anime 2D (08/12)"
+ },
+ {
+  "t0": 14.04,
+  "t1": 15.09,
+  "co": "cận",
+  "goc": "ngang",
+  "hanhDong": "🎌 ANIME: cả 2 cùng lấy đà (khung chéo xanh | cam) → 2 nắm đấm VA giữa khung: 3 khung impact đảo màu → vòng sóng trắng → về cảnh 3D bật tách",
+  "loai": "đánh",
+  "anh": [
+   "GP1",
+   "PP1",
+   "GP3",
+   "PP3"
+  ],
+  "sfx": [
+   "ep3_whoosh",
+   "se_super_hit",
+   "cine_deep_impact"
+  ],
+  "ghiChu": "🎌 đoạn anime 2D (08/12)"
+ },
+ {
+  "t0": 15.09,
+  "t1": 15.67,
+  "co": "toàn",
+  "goc": "ngang",
+  "hanhDong": "THỞ: 2 bên bật ra xa",
+  "loai": "thở",
+  "anh": [
+   "G1",
+   "P1"
+  ],
+  "sfx": [],
+  "ghiChu": ""
+ },
+ {
+  "t0": 15.67,
+  "t1": 16.56,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "pha 6: Gojo dồn tới đấm, Pain đỡ trượt lùi",
@@ -205,8 +264,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 13.06,
-  "t1": 13.67,
+  "t0": 16.56,
+  "t1": 17.17,
   "co": "trung",
   "goc": "giun",
   "hanhDong": "góc thấp: 2 bên tách, Pain đâm vỡ kính cửa hàng",
@@ -219,8 +278,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 13.67,
-  "t1": 14.55,
+  "t0": 17.17,
+  "t1": 18.05,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "tách ra, 2 bên thở, máy lùi xa",
@@ -229,12 +288,14 @@
    "G1",
    "P1"
   ],
-  "sfx": ["se_glass"],
+  "sfx": [
+   "se_glass"
+  ],
   "ghiChu": ""
  },
  {
-  "t0": 14.55,
-  "t1": 15.07,
+  "t0": 18.05,
+  "t1": 18.57,
   "co": "cận",
   "goc": "chéo",
   "hanhDong": "Pain gồng ALMIGHTY PUSH, vòng lực co vào",
@@ -248,8 +309,8 @@
   "ghiChu": "chữ ALMIGHTY PUSH"
  },
  {
-  "t0": 15.07,
-  "t1": 15.22,
+  "t0": 18.57,
+  "t1": 18.72,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "bức tường lực trúng Gojo",
@@ -261,8 +322,8 @@
   "ghiChu": "khung loé va chạm 0.15s, âm bản đỏ"
  },
  {
-  "t0": 15.22,
-  "t1": 15.92,
+  "t0": 18.72,
+  "t1": 19.42,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "Gojo bị hất văng xa",
@@ -277,8 +338,8 @@
   "ghiChu": "đường hầm tốc độ"
  },
  {
-  "t0": 15.92,
-  "t1": 17.22,
+  "t0": 19.42,
+  "t1": 20.72,
   "co": "toàn",
   "goc": "chéo",
   "hanhDong": "Gojo đâm vào toà nhà cuối đại lộ, khói bụi bùng",
@@ -293,8 +354,8 @@
   "ghiChu": "âm bản ở 15.4"
  },
  {
-  "t0": 17.22,
-  "t1": 19.22,
+  "t0": 20.72,
+  "t1": 22.72,
   "co": "trung",
   "goc": "chéo",
   "hanhDong": "Pain đứng nhìn, gió bụi",
@@ -302,12 +363,14 @@
   "anh": [
    "P1"
   ],
-  "sfx": ["l2p_riser"],
+  "sfx": [
+   "l2p_riser"
+  ],
   "ghiChu": "quãng lặng"
  },
  {
-  "t0": 19.22,
-  "t1": 21.12,
+  "t0": 22.72,
+  "t1": 24.62,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "Pain bay thẳng lên trời giữa khe các toà",
@@ -319,8 +382,8 @@
   "ghiChu": "trăng máu sau lưng"
  },
  {
-  "t0": 21.12,
-  "t1": 22.32,
+  "t0": 24.62,
+  "t1": 25.82,
   "co": "trung",
   "goc": "chim",
   "hanhDong": "Pain giữa trời dang tay, thành phố nhỏ bên dưới",
@@ -334,8 +397,8 @@
   "ghiChu": "chữ SHINRA TENSEI"
  },
  {
-  "t0": 22.32,
-  "t1": 22.82,
+  "t0": 25.82,
+  "t1": 26.32,
   "co": "cận",
   "goc": "giun",
   "hanhDong": "Gojo trong đống đổ nát ngẩng lên",
@@ -347,8 +410,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 22.82,
-  "t1": 23.89,
+  "t0": 26.32,
+  "t1": 27.39,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "① kết ấn tĩnh trên nền trắng hồng",
@@ -362,8 +425,8 @@
   "ghiChu": "gojo-domain-1"
  },
  {
-  "t0": 23.89,
-  "t1": 24.6,
+  "t0": 27.39,
+  "t1": 28.1,
   "co": "đặc tả",
   "goc": "ngang",
   "hanhDong": "② cực cận mắt: băng mắt nhếch, lộ mắt xanh",
@@ -373,8 +436,8 @@
   "ghiChu": "vẽ bằng code (sixEye)"
  },
  {
-  "t0": 24.6,
-  "t1": 25.16,
+  "t0": 28.1,
+  "t1": 28.66,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "③ mực đen bung từ sau lưng, Gojo vẫn rõ",
@@ -388,8 +451,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 25.16,
-  "t1": 26.97,
+  "t0": 28.66,
+  "t1": 30.47,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "④ hư không bung, đường hầm tím lao về máy",
@@ -402,8 +465,8 @@
   "ghiChu": "→ trắng xoá"
  },
  {
-  "t0": 26.97,
-  "t1": 28.8,
+  "t0": 30.47,
+  "t1": 32.3,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "⑤ bên trong Vô Lượng Không Xứ: hố đen, Gojo bóng đen bên phải",
@@ -417,8 +480,8 @@
   "ghiChu": "chữ INFINITE VOID"
  },
  {
-  "t0": 28.8,
-  "t1": 29.92,
+  "t0": 32.3,
+  "t1": 33.42,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "⑥ từ ngoài: vòm sao trồi lên giữa đống đổ nát",
@@ -433,8 +496,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 29.92,
-  "t1": 30.25,
+  "t0": 33.42,
+  "t1": 33.75,
   "co": "toàn",
   "goc": "chim",
   "hanhDong": "Shinra dồn lực: nền đen, chấm sáng co lại",
@@ -444,8 +507,8 @@
   "ghiChu": "co lại rồi bùng"
  },
  {
-  "t0": 30.25,
-  "t1": 30.9,
+  "t0": 33.75,
+  "t1": 34.4,
   "co": "toàn",
   "goc": "chim",
   "hanhDong": "SHINRA TENSEI: sóng lan tròn, nhà đổ rạp từ tâm ra → sóng chạm quả cầu lãnh địa",
@@ -459,8 +522,8 @@
   "ghiChu": "âm bản đỏ"
  },
  {
-  "t0": 30.9,
-  "t1": 33.35,
+  "t0": 34.4,
+  "t1": 36.85,
   "co": "cận",
   "goc": "ngang",
   "hanhDong": "DỪNG THỜI GIAN: Shinra chạm lãnh địa — năng lượng dồn về 1 điểm, CÂM LẶNG tuyệt đối, rồi tích tụ (sét xanh / cam, vụn bị hút)",
@@ -472,8 +535,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 33.35,
-  "t1": 35.56,
+  "t0": 36.85,
+  "t1": 39.06,
   "co": "toàn",
   "goc": "chim",
   "hanhDong": "loé chữ thập → impact frame → điểm tụ NỔ thành nhiều khối cầu lửa, sóng quét sập cả vùng",
@@ -488,8 +551,8 @@
   "ghiChu": "impact trắng – đen"
  },
  {
-  "t0": 35.56,
-  "t1": 36.56,
+  "t0": 39.06,
+  "t1": 40.06,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "sát đất cạnh vòm: tường sóng ập tới, vòm đứng vững",
@@ -501,8 +564,8 @@
   "ghiChu": "→ trắng xoá"
  },
  {
-  "t0": 36.56,
-  "t1": 38.15,
+  "t0": 40.06,
+  "t1": 41.65,
   "co": "toàn",
   "goc": "chim",
   "hanhDong": "quãng lặng: hố khổng lồ, bụi nâu, nhà trơ gốc",
@@ -512,8 +575,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 38.15,
-  "t1": 38.76,
+  "t0": 41.65,
+  "t1": 42.26,
   "co": "trung",
   "goc": "giun",
   "hanhDong": "góc thấp nhìn lên Pain lơ lửng trên trời trước khi rơi",
@@ -525,8 +588,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 38.76,
-  "t1": 40.36,
+  "t0": 42.26,
+  "t1": 43.86,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "Pain rơi xuống, đập đất giữa hố, bụi bật vòng",
@@ -542,8 +605,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 40.36,
-  "t1": 41.36,
+  "t0": 43.86,
+  "t1": 44.86,
   "co": "cận",
   "goc": "ngang",
   "hanhDong": "cận Pain, máy đẩy chậm vào mặt, nhìn vào khói",
@@ -555,8 +618,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 41.36,
-  "t1": 42.16,
+  "t0": 44.86,
+  "t1": 45.66,
   "co": "toàn",
   "goc": "qua vai",
   "hanhDong": "trong khói ánh xanh + đỏ, bóng Gojo",
@@ -573,8 +636,8 @@
   "ghiChu": "chữ HOLLOW PURPLE"
  },
  {
-  "t0": 42.16,
-  "t1": 42.66,
+  "t0": 45.66,
+  "t1": 46.16,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "cầu tím xé khói lao thẳng vào máy",
@@ -586,8 +649,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 42.66,
-  "t1": 43.75,
+  "t0": 46.16,
+  "t1": 47.25,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "Pain đỡ cầu bằng trường lực, bị đẩy trượt lùi",
@@ -601,8 +664,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 43.75,
-  "t1": 44.71,
+  "t0": 47.25,
+  "t1": 48.21,
   "co": "cận",
   "goc": "chéo",
   "hanhDong": "cận Pain gồng đỡ",
@@ -610,12 +673,14 @@
   "anh": [
    "P8"
   ],
-  "sfx": ["mw_gojo_travel"],
+  "sfx": [
+   "mw_gojo_travel"
+  ],
   "ghiChu": ""
  },
  {
-  "t0": 44.71,
-  "t1": 45.66,
+  "t0": 48.21,
+  "t1": 49.16,
   "co": "trung",
   "goc": "chéo",
   "hanhDong": "cầu ép, Pain cày nền",
@@ -627,8 +692,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 45.66,
-  "t1": 46.95,
+  "t0": 49.16,
+  "t1": 50.45,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "toàn: Pain trượt lùi trước cầu tím",
@@ -640,8 +705,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 46.95,
-  "t1": 47.58,
+  "t0": 50.45,
+  "t1": 51.08,
   "co": "cận",
   "goc": "giun",
   "hanhDong": "Pain dồn hết sức ALMIGHTY PUSH, hất cầu lên",
@@ -655,8 +720,8 @@
   "ghiChu": "âm bản"
  },
  {
-  "t0": 47.58,
-  "t1": 48.28,
+  "t0": 51.08,
+  "t1": 51.78,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "theo cầu tím bay vút lên trời",
@@ -669,8 +734,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 48.28,
-  "t1": 48.58,
+  "t0": 51.78,
+  "t1": 52.08,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "co lại trước nổ",
@@ -680,8 +745,8 @@
   "ghiChu": "co lại rồi bùng"
  },
  {
-  "t0": 48.58,
-  "t1": 50.08,
+  "t0": 52.08,
+  "t1": 53.58,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "NỔ TÍM trên không, ánh tím phủ thành phố",
@@ -695,8 +760,8 @@
   "ghiChu": "âm bản đỏ"
  },
  {
-  "t0": 50.08,
-  "t1": 54.08,
+  "t0": 53.58,
+  "t1": 57.58,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "quãng lặng: hạt tím rơi, trời quang",

@@ -83,9 +83,12 @@
   const PLT={ PG:{hz:0.585,k:0.87,sky:true}, PV:{hz:0.515,k:0.25,sky:true}, PL:{hz:0.9,k:0,sky:true}, PH:{hz:null,k:0.15,sky:false} };
   // vw = {p, zm, cx, cy, zm2, cx2, cy2, blur} → khung nhìn (u = tiến độ shot cho máy trôi rất nhẹ)
   function plateView(F,vw,u){ const k=eio(clamp(u,0,1)), zm=lerp(vw.zm,vw.zm2==null?vw.zm:vw.zm2,k), cx=lerp(vw.cx,vw.cx2==null?vw.cx:vw.cx2,k), cy=lerp(vw.cy,vw.cy2==null?vw.cy:vw.cy2,k);
-    const im=F.I[vw.p], iw=im&&im.naturalWidth||1536, ih=im&&im.naturalHeight||1024, s=Math.max(VW/iw,VH/ih)*zm*1.02, W=iw*s, H=ih*s, pl=PLT[vw.p];
-    let x0=clamp(VW/2-cx*W,VW-W,0), y0=Math.max(VH/2-cy*H,VH-H); if(!pl.sky) y0=Math.min(y0,0);
+    const im=F.I[vw.p], iw=im&&im.naturalWidth||1536, ih=im&&im.naturalHeight||1024, pl=PLT[vw.p];
+    const geo=(zm,cx,cy)=>{ const s=Math.max(VW/iw,VH/ih)*zm*1.02, W=iw*s, H=ih*s; let x0=clamp(VW/2-cx*W,VW-W,0), y0=Math.max(VH/2-cy*H,VH-H); if(!pl.sky) y0=Math.min(y0,0); return {s,W,H,x0,y0}; };
+    const {s,W,H,x0,y0}=geo(zm,cx,cy), G0=geo(vw.zm,vw.cx,vw.cy);
     const M={vw,p:vw.p,s,W,H,x0,y0,X:u=>x0+u*W,Y:v=>y0+v*H,hz:pl.hz!=null?y0+pl.hz*H:null};
+    // 🧷 (anh 08/12: meme không được TRƯỢT trên nền) ghim: toạ độ màn hình ở ĐẦU shot → đi theo nền khi máy trôi (phóng / lia). Trả [x, y, cỡ].
+    M.pin=(x,y,h)=>[x0+(x-G0.x0)/G0.W*W, y0+(y-G0.y0)/G0.H*H, (h||0)*W/G0.W];
     M.at=(u,v)=>[M.X(u),M.Y(v)]; M.hOf=(v,mul)=>Math.max(3,(pl.hz!=null?pl.k*(v-pl.hz):pl.k*(0.85+0.3*v))*H*(mul||1)); return M; }
   // vẽ tấm nền: nhuộm bảng màu (multiply) + sương xa ở chân trời + tối dần về tiền cảnh (độ tương phản giảm theo khoảng cách)
   function plate(F,M,P,o){ o=o||{}; const im=F.I[M.p]; if(!im||!im.complete||!im.naturalWidth) return; const x=buf(F), bl=(M.vw.blur||0)*SCx(F);
@@ -255,7 +258,7 @@
     skyBand(F,t,P,M.hz,{glow:[[VW*0.24,VH*0.08,VW*0.55,'205,120,255',0.6-0.2*u],[VW*0.24,VH*0.08,VW*0.14,'255,230,255',0.35-0.15*u]]});
     plate(F,M,P,{light:[[VW*0.24,VH*0.1,VW*0.7,'150,90,200',0.22]]});
     wisps(F,t,{n:7,x0:-80,x1:VW+80,y:M.hz+VH*0.04,r:90,a:0.42,tint:'110,86,124',seed:11});
-    const br=gasp(t), m=meme(F,'PAIN',VW*0.6,VH*1.07-br*6+u*8,VH*0.8*(1+0.012*br),{tone:'pur',fade:0.3,sy:1-0.018*br,rot:-0.03+0.01*br,mist:['120,90,140',0.75]});
+    const br=gasp(t), [px,py,ph]=M.pin(VW*0.6,VH*1.07,VH*0.8), m=meme(F,'PAIN',px,py-br*6+u*8,ph*(1+0.012*br),{tone:'pur',fade:0.3,sy:1-0.018*br,rot:-0.03+0.01*br,mist:['120,90,140',0.75]});
     rinne(g,m,0.35*Math.max(0,Math.sin(t*9))*(0.6+0.4*hash(Math.floor(t*12))),VH*0.012);
     wisps(F,t,{n:6,x0:VW*0.3,x1:VW*0.95,y:VH*0.98,r:110,a:0.55,tint:'96,78,110',seed:12,sp:12});
     motes(F,t,{n:55,col:'200,120,255',core:'240,210,255',sp:26,a:0.9,seed:3}); });
@@ -268,13 +271,13 @@
     lighter(g,()=>{ const lg=g.createLinearGradient(0,0,0,VH*0.6); lg.addColorStop(0,'rgba(180,100,255,'+(0.38*up)+')'); lg.addColorStop(1,'rgba(180,100,255,0)'); g.fillStyle=lg; g.fillRect(0,0,VW,VH); });   // para: ánh tím đổ từ trên
     motes(F,t,{n:30,col:'200,120,255',sp:30,a:0.7,seed:4,r:2.2}); });
   S(T.a3,T.a4,{co:'toàn',goc:'giun',loai:'ra chiêu',hd:'Ngước từ chỗ Pain: Gojo lơ lửng nhỏ trên cao, trên đầu TỤ 3 CẦU TÍM lớn dần, hút gió + đá vụn bay lên',anh:['PL','GOJO'],sfx:['ep3_charge']},(F,t,u)=>{
-    const P=PAL.pur, lt=LS(t,T.a3), vw={p:'PL',zm:1.12,cx:0.5,cy:0.6,zm2:1.17}, M=plateView(F,vw,u), g=F.g, gx=VW*0.5, gy=VH*0.4+Math.sin(t*1.7)*3, gr=eout(seg(t,T.a3,T.a4));
+    const P=PAL.pur, lt=LS(t,T.a3), vw={p:'PL',zm:1.12,cx:0.5,cy:0.6,zm2:1.17}, M=plateView(F,vw,u), g=F.g, [gx,gy0,gs]=M.pin(VW*0.5,VH*0.4,1), gy=gy0+Math.sin(t*1.7)*3, gr=eout(seg(t,T.a3,T.a4));   // 🧷 Gojo ghim theo nền (máy đẩy nhẹ)
     skyUp(F,t,P,{cx:gx,cy:gy-VH*0.12,swirl:0.05+0.08*gr,glow:[[gx,gy-VH*0.12,VW*0.5,'190,110,255',0.35+0.4*gr]]});
     windLines(g,t,gx,gy-VH*0.12,true,0.6+0.4*gr,34,70,'220,200,255');
     for(let i=0;i<14;i++){ const ph=((t-T.a3)*0.45+hash(i+60))%1, x0=VW*(0.08+0.84*hash(i+61)), y=lerp(VH*1.02,gy,ein(ph)), x=lerp(x0,gx,ein(ph)*0.8); rock(g,x,y,(4+8*hash(i+62))*(1-0.6*ph),t*2+i,'#241c2c'); }   // đá vụn bị hút bay lên
     plate(F,M,P,{dark:0.6,light:[[gx,gy,VW*0.6,'170,100,230',0.3]]});
-    const m=meme(F,'GOJO',gx,gy+VH*0.06,VH*0.27,{tone:'pur',fade:0.25,back:['190,120,255',0.5]});
-    const R=lerp(4,20,gr); [[-0.075,0.03],[0,-0.015],[0.075,0.03]].forEach(([dx,dy],i)=>orb(g,gx+dx*VW,gy-VH*0.27+dy*VH,R*(0.85+0.15*Math.sin(t*7+i)),t+i,eout(seg(t,T.a3+0.1*i,T.a3+0.4+0.1*i))));
+    const m=meme(F,'GOJO',gx,gy+VH*0.06*gs,VH*0.27*gs,{tone:'pur',fade:0.25,back:['190,120,255',0.5]});
+    const R=lerp(4,20,gr)*gs; [[-0.075,0.03],[0,-0.015],[0.075,0.03]].forEach(([dx,dy],i)=>orb(g,gx+dx*VW*gs,gy+(-0.27+dy)*VH*gs,R*(0.85+0.15*Math.sin(t*7+i)),t+i,eout(seg(t,T.a3+0.1*i,T.a3+0.4+0.1*i))));
     motes(F,t,{n:24,col:'200,120,255',sp:-20,a:0.6,seed:6}); });
   S(T.a4,T.stab,{co:'trung',goc:'giun',loai:'ra chiêu',hd:'Gojo cận trung góc thấp: 3 cầu tím TO trên đầu, tóc bay, lớp Vô hạn mờ đi; chữ HOLLOW PURPLE → LẶNG → tiếng bật kiếm, ánh đỏ loé sau lưng',anh:['PL','GOJO'],sfx:['se_charge','lightsaber_on']},(F,t,u)=>{
     const P=PAL.pur, vw={p:'PL',zm:1.4,cx:0.5,cy:0.62,blur:2.5}, M=plateView(F,vw,u), g=F.g, gr=eout(seg(t,T.a4,T.hush)), hush=seg(t,T.hush,T.hush+0.2), red=seg(t,T.ignite,T.ignite+0.1)*(0.7+0.3*Math.sin(t*40));
@@ -321,11 +324,11 @@
     const P=PAL.night, lt=LS(t,T.split), vw={p:'PG',zm:2.0,cx:0.5,cy:0.66,blur:3,zm2:2.05}, M=plateView(F,vw,u), g=F.g;
     skyBand(F,t,P,M.hz,{cs:1.4}); plate(F,M,P); wisps(F,t,{n:6,x0:-60,x1:VW+60,y:M.hz+VH*0.05,r:90,a:0.4,tint:'80,66,84',seed:33});
     // Catvader đứng ngay SAU LƯNG Gojo (lùi sau 1 chút → nhỏ hơn): thân Gojo che kín, nửa trên rơi xuống mới lộ ra — ngược sáng, chỉ ánh kiếm đỏ hắt lên
-    const rv=seg(lt,0.4,1.3), vx=VW*0.665, vy=VH*0.875, vh=VH*0.58;
+    const rv=seg(lt,0.4,1.3), [vx,vy,vh]=M.pin(VW*0.665,VH*0.875,VH*0.58), [gjx,gjy,gjh]=M.pin(VW*0.66,VH*0.92,VH*0.74);   // 🧷 ghim theo nền (máy đẩy 2.0→2.05)
     lighter(g,()=>glowDot(g,vx-VW*0.1,VH*0.78,VH*0.5,'255,40,30',0.22+0.25*rv));
     const vm=meme(F,'VADER',vx,vy,vh,{tone:'saber',fade:0.12,dark:0.62-0.42*rv,back:['255,40,30',0.25+0.25*rv],shadow:[vy,0.45],mist:['60,50,60',0.5]});
     const [hx,hy]=vm.pt(PT.vaderGlove[0],PT.vaderGlove[1]), an=Math.PI-0.1, L=VH*0.66; saber(g,hx,hy,hx+Math.cos(an)*L,hy+Math.sin(an)*L,VH*0.011,1);   // kiếm còn chìa ngang sau nhát chém (thân Gojo che phần giữa)
-    gojoSplit(F,t,VW*0.66,VH*0.92,VH*0.74);
+    gojoSplit(F,t,gjx,gjy,gjh);
     wisps(F,t,{n:5,x0:VW*0.1,x1:VW*0.9,y:VH*0.96,r:120,a:0.5,tint:'70,60,74',seed:34,sp:6}); });
   // Gojo ĐỨT ĐÔI: cắt chính ẢNH GỐC theo đường ngang (v=CUTV của ảnh đã cắt sát)
   const CUTV=0.7;   // cắt ngang dưới cằm / ngực — không cắt qua mặt
@@ -346,7 +349,7 @@
     const P=PAL.night, lt=LS(t,T.reveal), vw={p:'PL',zm:1.3,cx:0.5,cy:0.6,blur:2,zm2:1.35}, M=plateView(F,vw,u), g=F.g;
     skyUp(F,t,P,{cx:VW*0.55,cy:-VH*0.25,swirl:0.02}); plate(F,M,P,{dark:0.75});
     lighter(g,()=>glowDot(g,VW*0.4,VH*0.5,VH*0.7,'255,40,30',0.32));
-    const br=Math.sin(lt*2.2)*0.5+0.5, m=meme(F,'VADER',VW*0.57,VH*1.12,VH*1.06*(1+0.006*br),{tone:'saber',fade:0.12,back:['255,40,30',0.45]});
+    const br=Math.sin(lt*2.2)*0.5+0.5, [vx,vy,vh]=M.pin(VW*0.57,VH*1.12,VH*1.06), m=meme(F,'VADER',vx,vy,vh*(1+0.006*br),{tone:'saber',fade:0.12,back:['255,40,30',0.45]});
     const [hx,hy]=m.pt(PT.vaderGlove[0],PT.vaderGlove[1]), L=VH*0.82, an=-1.86; saber(g,hx,hy,hx+Math.cos(an)*L,hy+Math.sin(an)*L,VH*0.014,1);
     lighter(g,()=>glowDot(g,hx+Math.cos(an)*L*0.4,hy+Math.sin(an)*L*0.4,VH*0.35,'255,50,40',0.28));
     wisps(F,t,{n:9,x0:-100,x1:VW+100,y:VH*0.75,dy:VH*0.5,r:150,a:0.35,tint:'64,52,60',seed:41,sp:22}); });
@@ -566,7 +569,7 @@
   S(T.wide,T.split2,{co:'toàn',goc:'ngang',loai:'thở',hd:'Toàn chênh lệch: trái 47 meme tụ quanh xác Gojo · phải biển quỷ đông tới chân trời · trên trời chân + bụng Friend khổng lồ tràn nửa trời (chỉ thấy 1 phần)',anh:['PV','FR','DM_brute','DM_wraith','M_chillguy'],sfx:[]},(F,t,u)=>{
     const P=PAL.red, vw={p:'PV',zm:1.0,cx:0.5,cy:0.266,zm2:1.03}, M=plateView(F,vw,u), g=F.g, lt=LS(t,T.wide);
     skyBand(F,t,P,M.hz,{red:0.6,redX:VW*0.7,wind:2,cs:1.2});
-    friend(F,VW*0.74,M.hz-VH*0.05+Math.sin(lt*1.9)*VH*0.01,VW*1.25,{});   // cỡ thành phố: chỉ thấy chân + bụng tràn nửa trời, mặt ở ngoài khung
+    { const [fx,,fw]=M.pin(VW*0.74,0,VW*1.25); friend(F,fx,M.hz-VH*0.05*fw/(VW*1.25)+Math.sin(lt*1.9)*VH*0.01,fw,{}); }   // 🧷 ghim theo nền   // cỡ thành phố: chỉ thấy chân + bụng tràn nửa trời, mặt ở ngoài khung
     plate(F,M,P); army(F,M,t,{all:true,dark:0.3}); gojoSplit(F,t,M.X(0.17),M.Y(0.6),M.hOf(0.6,1.9),{still:true,tone:'cold'});
     // cả 47 con phe thiện tụ thành khối bên trái (4 hàng so le, hàng sau nhỏ + nhạt dần) — vẫn lép vế trước biển quỷ
     const L=RING.map((m,i)=>{ const row=i%4, c=Math.floor(i/4); return {key:m.key,k:m.k,s:m.s,v:0.575+row*0.028+0.01*hash(i+600),u:0.02+(c+0.5*(row%2)+0.4*hash(i+601))*0.026}; }).sort((a,b)=>a.v-b.v);

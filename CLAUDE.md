@@ -108,6 +108,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Kịch bản trước (skill `viet-kich-ban`, mẫu `.claude/skills/viet-kich-ban/mau-cua-anh.md`) → anh duyệt → mới dựng (skill `dung-phim`). Đòn nào cũng có phản ứng (đỡ / né / trúng + bật lùi).
 - Không giới hạn thời lượng: số anh nói là xấp xỉ, cần dài cho đủ cảnh thì cứ dài, không nén tới mức vội.
 - CẮT CẢNH, không cho máy bám / trượt trong khung 3D. Mỗi pha 1 góc tĩnh.
+- 🧷 (anh 08/12: "meme bị trượt ở khung nền… muốn mọi thứ liên kết, nhuần nhuyễn") Nền 2D có máy trôi (phóng / lia) thì meme + vật + hiệu ứng mặt đất PHẢI đặt theo TOẠ ĐỘ NỀN (`M.X/M.Y`, cỡ × `M.s`, hoặc `M.pin`), KHÔNG toạ độ màn hình. Soát + kế hoạch nâng cấp anime Final 1: `docs/notes/nang-cap-anime-fin1.md`.
 - Nhịp: shot TB 1.3–1.8s nhưng NHANH – CHẬM ĐAN XEN (bùng nổ cực nhanh → khựng / thở → căng chậm). Không giãn đều. Không theo AMV. Mỗi trận 1 cấu trúc riêng.
 - Pha nhanh (húc, lướt, tràng đòn) = vệt tốc độ / bóng mờ / smear + VFX va chạm, không cần vẽ người.
 - Tỉ lệ nhất quán giữa vật khổng lồ và meme ở mọi góc (meme ~100–170 đơn vị thế giới). Vật khổng lồ trông to = đưa máy lại gần, không phóng to meme.
