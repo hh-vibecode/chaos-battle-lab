@@ -14564,7 +14564,8 @@ function _xcHit(f,X){ const c=Math.cos(X.ang), s=Math.sin(X.ang), sz=f.size; let
   if(c>1e-6) tE=Math.min(tE,(W-f.x)/c); if(c<-1e-6) tE=Math.min(tE,-f.x/c); if(s>1e-6) tE=Math.min(tE,(H-f.y)/s); if(s<-1e-6) tE=Math.min(tE,-f.y/s);
   tE=Math.max(sz,tE); X.len=tE; const hw=sz*1.1;
   const on=o=>{ const px=o.x-f.x, py=o.y-f.y, al=px*c+py*s, pp=Math.abs(-px*s+py*c); return al>-(o.size||30)*0.5 && al<tE+(o.size||30) && pp<hw+(o.size||30)*0.7; };
-  for(const o of fighters) if(o.team!==f.team && !o.dead && on(o)) o.takeDamage(XC_DMG,f);
+  for(const o of fighters) if(o.team!==f.team && !o.dead && on(o)){ o.takeDamage(XC_DMG,f);
+    if(typeof EFK!=='undefined') EFK.play('maxwell/XSlash',o.x,o.y,{scale:(o.size||30)*0.6}); }   // 🎆 (anh 08/12) chữ X chém đỏ → sao 8 cánh → nổ đỏ hồng (Effekseer, mẫu tktk01 Sword8) trên người trúng nhát chém
   for(const u of _summonFoes(f.team)) if(on(u)) _summonTakeDamage(u,XC_DMG,f);
   const S={x0:f.x+c*sz*0.5,y0:f.y+s*sz*0.5,x1:f.x+c*tE,y1:f.y+s*tE,t:0,sd:X.seed,sz}; mxScars.push(S); X.scar=S;
   for(let i=0;i<26;i++){ const q=0.05+0.95*i/26, sd=i%2?1:-1, dl=XC_IF1+XC_IF2-1+Math.round(q*_nlS(0.15)), sp=0.6+Math.random()*1.6;   // đá vỡ bật lên 2 mép rãnh khi mặt sóng chạy qua
@@ -23122,6 +23123,7 @@ class Fighter {
     this._ywRedMode = false; // 30% roll lúc bắt đầu tích lực — true = ném mèo thay vì bắn icon
     // ── Maxwell - The Cat: state machine 'spin'(2s, di chuyển bình thường + xoay icon) → 'reveal'(0.3s, dừng chọn) → 'using'(đánh tới khi hết bền) → ('postuse_wait' 1s riêng cho TNT/steak) → lặp lại ──
     this._mwPhase = 'spin';
+    if(this.type==='maxwell' && typeof EFK!=='undefined') EFK.want('maxwell/XSlash');   // 🎆 nạp sẵn hiệu ứng Effekseer nhát chém Excalibur ngay đầu trận
     this._mwSpinTimer = 120;   // 2s xoay vòng
     this._mwRevealTimer = 0;   // 0.3s dừng lại chọn
     this._mwPostUseTimer = 0;  // 1s chờ sau khi đặt TNT/ăn steak rồi mới xoay lại
@@ -32841,6 +32843,7 @@ function loop(){
   _darkDraw();         // 🌑 khí đen hắc ám bao quanh nạn nhân
   _saDrawOver();       // 😏 thanh SMUG của Arbiter
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
+  if(typeof EFK!=='undefined') EFK.draw();   // 🎆 hiệu ứng Effekseer (cộng sáng trên meme) — không có hiệu ứng nào sống thì bỏ qua
   _laDrawHits();       // ✨ nhát sáng lúc mũi tên Yaka của Loading Cat trúng địch
 
   // ===== GERMAN SOLDIERS update + draw =====

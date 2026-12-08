@@ -11,7 +11,7 @@ const PAIRS = TEAM ? [[TEAM[0][0], TEAM[1][0]]] : opt('--p', 'cheems:huhcat').sp
   const br = await chromium.launch({ args: ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
   require('./ram-guard.js')({ name: 'match-shot', onLow: () => { try { br.close(); } catch (e) {} } });
   try { for (const [A, B] of PAIRS) {
-    const pg = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: core.VIEW(CW).deviceScaleFactor }); pg.on('pageerror', e => console.log('⚠️', A, B, e.message.slice(0, 160)));
+    const pg = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: core.VIEW(CW).deviceScaleFactor }); pg.on('pageerror', e => console.log('⚠️', A, B, e.message.slice(0, 160))); if (process.env.SHOT_LOG) pg.on('console', m => console.log('🖥️', m.text().slice(0, 200)));   // SHOT_LOG=1: in log trang (gỡ lỗi)
     await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?lean=1&arena=${ARENA}${QS ? '&' + QS : ''}`); await pg.waitForFunction(() => !document.getElementById('bootScreen'), null, { timeout: 120000 });
     await pg.evaluate(core.PAGE_PICK, { A, B, cw: CW, TEAM }); await pg.evaluate(async g => { if (g.includes('summonercat') && typeof SMN_POOL !== 'undefined') g = [...g, ...SMN_POOL]; await Promise.all(g.map(k => ASSETS.loadChar(k).catch(() => {}))); }, TEAM ? TEAM.flat() : [A, B]);   // trang nhẹ (?lean=1): nạp đủ đồ 2 meme TRƯỚC khi đóng băng đồng hồ
     await pg.waitForLoadState('networkidle').catch(() => {}); await pg.waitForTimeout(400); await pg.evaluate(() => document.fonts.ready);

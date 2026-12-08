@@ -4,7 +4,7 @@
 // Các hàm PAGE_* / STEP / RESULT chạy TRONG TRANG (playwright: pg.evaluate(fn, arg) · CDP thô: `(${fn})(${JSON.stringify(arg)})`) — không dùng biến ngoài.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+const MIME = { '.wasm': 'application/wasm', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 
 // ⏱️ độ dài THẬT của mọi file tiếng (ffprobe, lưu cache tools/.audio-dur.json) — để tiếng trong trang chạy theo đồng hồ ảo, hết bài đúng lúc
 function audioDurations(ROOT) {
@@ -101,6 +101,7 @@ const STEP = ({ n, FPS, stopAt, DOMAIN }) => {
           const v = Math.min(9, Math.max(sp, d / left)), turn = __vt >= DOMAIN - 0.35 ? 1 : 0.18; ap.vx += (dx / d * v - ap.vx) * turn; ap.vy += (dy / d * v - ap.vy) * turn; } }
       if (st && st._slDomainUsed && window.__dom == null) window.__dom = __vt; }
     if (window.__loading) return null;   // 👥 Team Battle đang nạp ảnh quân mới → chờ (null = chưa chạy khung nào, gọi lại sau)
+    if (typeof EFK !== 'undefined' && EFK.pending()) return null;   // 🎆 hiệu ứng Effekseer đang nạp → chờ nạp xong (không thì video thiếu hiệu ứng)
     __vEnded();
     __tm.sort((a, b) => a.at - b.at || a.id - b.id);
     while (__tm.length && __tm[0].at <= __vt) { const t = __tm.shift(); if (t.rep) __tm.push({ ...t, at: t.at + t.rep }); try { t.fn(...t.a); } catch (e) {} }

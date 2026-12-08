@@ -447,6 +447,7 @@
   0.9s dải sáng tím-hồng + hạt vàng từ KHẮP MÀN HÌNH xoáy hút vào lưỡi kiếm (`_xcGather`, không lưu trạng thái, tính theo nhịp) → k 0.78 cột sáng vọt lên, bóng tối ngả đỏ, sàn hắt đỏ → chém; tối tan sau khung va chạm.
   Bỏ dải tím cũ (`_xcRibbons`); sóng viền lửa toả RA chỉ chạy sau k 0.78 (lúc đang hút vào không toả ra).
   Tiếng mới (anh chê tiếng rút + gồng cũ chưa cool): `mx_xc_draw` "shiing" ngân (rút) · `mx_xc_dark` (tối ập xuống) · `mx_xc_gather` riser dâng tới đỉnh đúng nhát chém — bỏ chồng rock_break / shine / charge / aura.
+- 🎆 (anh 08/12) Nhát chém trúng địch: thêm hiệu ứng Effekseer `maxwell/XSlash` (tktk01 Sword8 — chữ X đỏ → sao 8 cánh → nổ đỏ hồng) trên mỗi địch trúng chém. Chỉ nâng NHÁT CHÉM (anh: "nâng cấp phần chém cuối thôi") — đã thử loé đỏ BloodLance ở mũi kiếm rồi bỏ. Công cụ: `docs/notes/vfx-cong-cu.md`.
 - ✅ 07/12: đã chạy thử (ép roll, Pop Cat 3000 máu: trúng đúng 1000; hạ gục giữa chừng vẫn chạy hết chuỗi) — Ver phát hành 07/12. Chưa: nghe tiếng trong video, đo cân bằng, roll tự nhiên.
 
 ## ♾️ Mewing Cat — KẾT 2: INFINITE VOID (anh 07/12) — khối `IV_*` / `_iv*` trong js/game.js (ngay trước `_mwPurpleDraw`)

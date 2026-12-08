@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '..', '..'), PORT = +opt('--port', 8765), P
 // node tools/x/serve.js --stop [--port 8765]  -> stop the server started earlier (pid file in the temp dir)
 if (args.includes('--stop')) { try { process.kill(+fs.readFileSync(PIDF, 'utf8')); console.log('server stopped'); } catch (e) { console.log('no server running'); } fs.rmSync(PIDF, { force: true }); process.exit(0); }
 fs.writeFileSync(PIDF, String(process.pid));
-const MIME = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webp':'image/webp', '.png':'image/png', '.jpg':'image/jpeg', '.gif':'image/gif', '.mp3':'audio/mpeg', '.wav':'audio/wav', '.ogg':'audio/ogg', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.ttf':'font/ttf', '.mp4':'video/mp4' };
+const MIME = { '.wasm': 'application/wasm', '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webp':'image/webp', '.png':'image/png', '.jpg':'image/jpeg', '.gif':'image/gif', '.mp3':'audio/mpeg', '.wav':'audio/wav', '.ogg':'audio/ogg', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.ttf':'font/ttf', '.mp4':'video/mp4' };
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p === '/') p = '/index.html';
   const f = path.join(ROOT, path.normalize(p).replace(/^([\\/])+/, ''));

@@ -1,0 +1,17 @@
+<!doctype html><html><body style="margin:0;background:#111">
+<canvas id="g" width="320" height="320"></canvas>
+<script src="/web/effekseer.min.js"></script>
+<script>
+const cv=document.getElementById('g'), gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
+let ctx=null; window.__ready=false;
+effekseer.initRuntime('/web/effekseer.wasm',()=>{ ctx=effekseer.createContext(); ctx.init(gl); window.__ready=true; },()=>{ window.__err='init'; });
+function load(path,scale){ return new Promise(res=>{ window.__keep=res; const tm=setTimeout(()=>{ console.log('ERR timeout',path); res(null); },5000); const e=ctx.loadEffect(path,scale||1,()=>{ clearTimeout(tm); res(e); },(r,p)=>{ clearTimeout(tm); res(null); console.log('ERR',r,p); }); }); }
+// render 1 effect: returns array of dataURL at given frames
+window.shoot=async(path,frames,cam)=>{ const e=await load(path,1); if(!e) return null; ctx.stopAll();
+  cam=cam||{d:30,h:6,ty:3,fov:35};
+  ctx.setProjectionPerspective(cam.fov,1,1,500); ctx.setCameraLookAt(0,cam.h,cam.d, 0,cam.ty,0, 0,1,0);
+  const h=ctx.play(e,0,0,0); const out=[]; let f=0; const max=Math.max(...frames);
+  for(f=0; f<=max; f++){ if(f>0) ctx.update(1);
+    if(frames.includes(f)){ gl.clearColor(0.06,0.03,0.08,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); ctx.draw(); out.push(cv.toDataURL('image/jpeg',0.8)); } }
+  ctx.stopAll(); ctx.update(1); return out; };
+</script></body></html>

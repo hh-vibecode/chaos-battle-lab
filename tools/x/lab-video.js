@@ -34,7 +34,7 @@ const VW = +opt('--w', 720), VH = +opt('--h', 1280), FPS = +opt('--fps', 30), KB
 const VDIR = path.join(ROOT, 'video'), INDEX = path.join(VDIR, 'films.json'); fs.mkdirSync(VDIR, { recursive: true });
 const PROFILE = path.join((process.platform === 'win32' && fs.existsSync('D:/tools') ? 'D:/tools/tmp' : os.tmpdir()), 'lab-video-profile-' + CDPP);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
+const MIME = { '.wasm': 'application/wasm', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
 let gotFile = null;
 const srv = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
