@@ -62,6 +62,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Đừng tự thêm tính năng / hiệu ứng anh không yêu cầu.
 - 🎯 (anh 26/11) MỌI việc nhắm tối ưu cho YOUTUBE (giữ chân người xem, khác biệt, không lặp).
 - 🧹 (anh 03/12, chê VFX muỗi rối mắt) VFX = ƯU TIÊN SIGNATURE, GỌN: mỗi meme 1–2 hiệu ứng chất riêng nhìn là nhận ra, nét phẳng rõ; KHÔNG chồng quầng sáng + sét + vòng + hạt + bóp méo lên nhau, không làm phức tạp trận đấu. Mẫu: Violin Mosquito (1 sợi dây đàn + 1 giọt máu).
+- 🎌 (anh 08/12) VFX hướng tới chất KHUNG ANIME nhưng chỉ ~50% — là game: gọn, mượt, hợp trận, KHÔNG over. Anh không chơi game nữa, app chỉ chạy ngầm để QUAY → được đẩy đồ hoạ lên tối đa (vẫn giữ luật RAM).
 - ✨ (anh 26/11) MỖI MEME VFX RIÊNG — không dùng lại VFX / shader / kiểu hiệu ứng của meme khác (YouTube chấm thấp nội dung lặp). Sáng tạo theo đúng nguồn gốc meme.
 - 🔊 (anh 26/11) Người xem rất thích meme CÓ NHẠC / SOUND đi kèm → ưu tiên tìm sound VIRAL, độ nhận diện cao, sound meme nổi tiếng cho từng meme.
   Ưu tiên CUTSCENE / tương tác đặc biệt (kiểu Adolf Catler, Pain, Gojo). Làm xong meme → ghi ý tưởng nâng chất lượng (giữ chân + tạo thảo luận) vào docs/notes/memes.md để bàn với anh.
