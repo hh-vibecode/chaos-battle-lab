@@ -64,6 +64,8 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - 🎯 (anh 26/11) MỌI việc nhắm tối ưu cho YOUTUBE (giữ chân người xem, khác biệt, không lặp).
 - 🧹 (anh 03/12, chê VFX muỗi rối mắt) VFX = ƯU TIÊN SIGNATURE, GỌN: mỗi meme 1–2 hiệu ứng chất riêng nhìn là nhận ra, nét phẳng rõ; KHÔNG chồng quầng sáng + sét + vòng + hạt + bóp méo lên nhau, không làm phức tạp trận đấu. Mẫu: Violin Mosquito (1 sợi dây đàn + 1 giọt máu).
 - 🛠️ (anh 08/12) LÀM VFX: ƯU TIÊN CÔNG CỤ dựng hiệu ứng ĐẸP (Effekseer — editor hạt kiểu anime, chạy web MIT; Blender dựng sẵn chuỗi khung; lớp hậu kỳ glow) thay vì tự vẽ bằng code. Chỉ thứ ĐƠN GIẢN (vạch, chớp, rung, số) mới viết code. Thử nghiệm + cách dùng: `docs/notes/vfx-cong-cu.md`.
+- 🪨 (anh 08/12, duyệt Blender thay code) VỠ SÀN / VIỀN = ẢNH BLENDER, không vẽ bằng code: `tools/blender/floor_dmg.py` → `assets/img/floor/` (6 hố · 3 hố nhổ sàn · 3+3 viền gãy · 10 mảnh văng, ĐA DẠNG + lật / đổi cỡ theo seed).
+  Mặt mảng vỡ PHỦ ĐÚNG lớp sàn / viền 2D của game (không đổi đồ hoạ sân), lõi đá lấy màu chính sàn chỗ đó. Vỡ sàn mới → `_fdAdd('pit'|'hole',x,y,r,seed)`; viền gãy → `_gcEdgeBreak` (đã đóng dấu đá `_fdRailStamp`); mảnh văng → `_fdChunk`. Vết chém Maxwell giữ nguyên (anh ưng).
 - 🎌 (anh 08/12) VFX hướng tới chất KHUNG ANIME nhưng chỉ ~50% — là game: gọn, mượt, hợp trận, KHÔNG over. Anh không chơi game nữa, app chỉ chạy ngầm để QUAY → được đẩy đồ hoạ lên tối đa (vẫn giữ luật RAM).
 - ✨ (anh 26/11) MỖI MEME VFX RIÊNG — không dùng lại VFX / shader / kiểu hiệu ứng của meme khác (YouTube chấm thấp nội dung lặp). Sáng tạo theo đúng nguồn gốc meme.
 - 🔊 (anh 26/11) Người xem rất thích meme CÓ NHẠC / SOUND đi kèm → ưu tiên tìm sound VIRAL, độ nhận diện cao, sound meme nổi tiếng cho từng meme.

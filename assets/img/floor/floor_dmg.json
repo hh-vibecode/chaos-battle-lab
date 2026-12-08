@@ -1,0 +1,78 @@
+{
+ "w": 768,
+ "h": 512,
+ "span": 2.0,
+ "R": 0.36,
+ "elev": 39,
+ "items": [
+  {
+   "kind": "pit",
+   "file": "floor_pit_11.webp"
+  },
+  {
+   "kind": "pit",
+   "file": "floor_pit_23.webp"
+  },
+  {
+   "kind": "pit",
+   "file": "floor_pit_37.webp"
+  },
+  {
+   "kind": "pit",
+   "file": "floor_pit_41.webp"
+  },
+  {
+   "kind": "pit",
+   "file": "floor_pit_58.webp"
+  },
+  {
+   "kind": "pit",
+   "file": "floor_pit_72.webp"
+  },
+  {
+   "kind": "hole",
+   "file": "floor_hole_5.webp"
+  },
+  {
+   "kind": "hole",
+   "file": "floor_hole_17.webp"
+  },
+  {
+   "kind": "hole",
+   "file": "floor_hole_29.webp"
+  }
+ ],
+ "lref": 0.9445996284484863,
+ "chunks": {
+  "file": "floor_chunks.webp",
+  "cell": 128,
+  "cols": 5,
+  "n": 10,
+  "span": 1.0
+ },
+ "rail": {
+  "wb": 0.22,
+  "gl": 0.74,
+  "span": 2.0,
+  "files": {
+   "rail_h_3.webp": {
+    "vert": 0
+   },
+   "rail_v_3.webp": {
+    "vert": 1
+   },
+   "rail_h_8.webp": {
+    "vert": 0
+   },
+   "rail_v_8.webp": {
+    "vert": 1
+   },
+   "rail_h_13.webp": {
+    "vert": 0
+   },
+   "rail_v_13.webp": {
+    "vert": 1
+   }
+  }
+ }
+}
