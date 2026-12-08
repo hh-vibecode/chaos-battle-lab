@@ -10,7 +10,7 @@
 (function(){
   if(!window.CineKit || CineKit.films.fin1f3) return;
   const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1f3.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:'';
-  for(const [g,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['Fin1City','fin1-city.js'],['Fin1Fight','fin1-fight.js']]) if(!window[g]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
+  for(const [g,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['Fin1City','fin1-city.js'],['Fin1Fight','fin1-fight.js'],['Fin1Anime','fin1-anime.js']]) if(!window[g]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   const K=CineKit, {seg,lerp,clamp,hash}=K, E=K.EASE, eout=E.eout, ein=E.ein, eio=E.eio, C=K.cam, W=window.Fin1Fight, TAU=Math.PI*2;
   const FX=()=>window.CineKitFx;
   const T={ walk:0.3, crow:3.0, gather:4.0, formed:5.4, draw:6.6, kun:8.4, leap:9.15, clash:9.6, gen:10.1, genE:10.9, off:11.4, wind:11.9, slam:12.6, perch:13.0, sweep:14.0, glass:14.5,
@@ -388,7 +388,41 @@
   const SMEAR=[[T.leap+0.1,-1],[T.hit60-0.04,1],[T.turnB-0.04,1],[T.f4-0.04,-1]];
   // 🎵 (13/11 anh chốt: nhạc anime CHẠY DÀI, theme mỗi bài 1 lần) mở đầu KHÔNG nhạc (gió, quạ) → Kokuten (Naruto Shippuden) từ cú kunai
   //    → Berserk nổi điên: Forces (Berserk 1997, Susumu Hirasawa) → LẶNG 0.5s trước nhát lướt qua nhau → ảo thuật: Senya (theme Itachi) tới hết. Âm lượng quy về -25 LUFS.
-  const RETIME=[[0,T.fr3+0.45,1],[T.fr3+0.45,(T.fr3+0.85),3.0],[(T.fr3+0.85),T.cut-0.28,2.0],[T.cut-0.28,T.DUR,1]];   // zoom chậm ×3 · vận lực ×2   // (16/11) GỒNG SLOW-MO rồi lao cực nhanh
+  // ═════════ 🎌 ĐOẠN ANIME 2s kiểu IAIDO (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt · "ưu tiên dùng nguyên bản") ═════════
+  //   Chèn ở giây gốc AX (2 con vừa lướt qua nhau, quay lưng vào nhau) — thế giới đứng hình (RETIME giãn 0.001s → AD giây), vẽ 2D toàn khung:
+  //   ① nền giấy trắng phẳng, 2 BÓNG ĐEN (ảnh NS + B_SWEEP gốc tô đặc) vút qua nhau, vệt mực ② KHỰNG: quay lưng vào nhau, im — 1 VẠCH ĐỎ hiện trong không trung ở điểm giao
+  //   ③ cận Ninja: vạch đỏ chạy ngang người ④ 2 khung impact đỏ / đen → cắt về cảnh gốc: kiếm gãy, đứt đôi. Chỉ trắng – đen – đỏ.
+  const AX=T.cut+0.32, AZ=0.001, AD=2.0, au=t=>(t-AX)/AZ, inAn=t=>{ const u=au(t); return u>=0&&u<1; };
+  function animeIai(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, VW=F.VW, VH=F.VH, s0=au(t)*AD, s=A.on2(s0), fr=Math.floor(s0*24);
+    const GY=VH*0.8, NX=VW*0.78, BX=VW*0.22, NH=VH*0.5, BH2=VH*0.6, INK='#0a0a0c', PAPER='#f2efe8', RED='200,16,30';
+    const nk=pick(F,'NS'), bk=pick(F,'B_SWEEP');
+    const redLine=(x0,y0,x1,y1,k,w)=>{ if(k<=0) return; A.smear(g,x0,y0,lerp(x0,x1,k),lerp(y0,y1,k),w,RED,1,'source-over'); };
+    g.save();
+    if(s>=1.65){   // ④ impact đỏ / đen xen kẽ, cuối cùng khung trắng: vạch đỏ cắt ngang bóng Ninja
+      const ph=Math.floor((s-1.65)/0.0834), inv=ph%2===0, last=s>=1.9;
+      if(last){ A.duo(g,VW,VH,PAPER); } else A.duo(g,VW,VH,inv?'rgb('+RED+')':INK);
+      const fg=last?INK:(inv?INK:'rgb('+RED+')'); A.cam(g,VW,VH,{z:1.5,x:-(NX-VW/2)*1.5,y:-(GY-NH*0.5-VH/2)*1.5});
+      A.fighter(F,nk,NX,GY,NH,{flip:true,sil:fg}); if(!last) A.spikes(g,NX,GY-NH*0.48,VH*0.45,inv?'10,10,12':'200,16,30',1,ph+4,16);
+      if(last){ g.save(); g.strokeStyle='rgb('+RED+')'; g.lineWidth=3; g.beginPath(); g.moveTo(NX-NH*0.7,GY-NH*0.36); g.lineTo(NX+NH*0.7,GY-NH*0.62); g.stroke(); g.restore(); }
+      g.restore(); return; }
+    A.duo(g,VW,VH,PAPER);   // giấy trắng
+    if(s<0.35){   // ① vút qua nhau
+      g.fillStyle=INK; g.fillRect(-VW,GY,VW*3,2);   // 1 nét chân trời
+      const k=eout(Math.min(1,s/0.25)), nx=lerp(BX-VW*0.1,NX,k), bx=lerp(NX+VW*0.1,BX,k);
+      A.speed(g,VW,VH,0,{n:30,col:'rgba(10,10,12,0.55)',seed:21});
+      A.smear(g,nx-VW*0.5*(1-k)-VW*0.05,GY-NH*0.5,nx,GY-NH*0.5,NH*0.25,'10,10,12',0.6*(1-k*0.6),'source-over'); A.smear(g,bx+VW*0.5*(1-k)+VW*0.05,GY-BH2*0.45,bx,GY-BH2*0.45,BH2*0.25,'10,10,12',0.6*(1-k*0.6),'source-over');
+      A.fighter(F,bk,bx,GY,BH2,{sil:INK}); A.fighter(F,nk,nx,GY,NH,{flip:true,sil:INK});
+      if(s>=0.1&&s<0.2) A.star4(g,VW*0.5,GY-VH*0.28,VH*0.3,'200,16,30',1);
+    } else if(s<1.3){   // ② KHỰNG: quay lưng, im lặng; vạch đỏ hiện ở điểm giao
+      const z=1+0.04*(s-0.35)/0.95; A.cam(g,VW,VH,{z}); g.fillStyle=INK; g.fillRect(-VW,GY,VW*3,2);
+      A.fighter(F,bk,BX,GY,BH2,{sil:INK}); A.fighter(F,nk,NX,GY,NH,{flip:true,sil:INK});
+      redLine(VW*0.46,GY-VH*0.22,VW*0.68,GY-VH*0.31,Math.min(1,Math.max(0,(s-0.6)/0.12)),VH*0.012);
+    } else {   // ③ cận Ninja: vạch đỏ chạy ngang người
+      const k=Math.min(1,(s-1.3)/0.25); A.cam(g,VW,VH,{z:1.5,x:-(NX-VW/2)*1.5,y:-(GY-NH*0.5-VH/2)*1.5}); g.fillStyle=INK; g.fillRect(-VW,GY,VW*3,2);
+      A.fighter(F,nk,NX,GY,NH,{flip:true,sil:INK}); redLine(NX-NH*0.7,GY-NH*0.36,NX+NH*0.7,GY-NH*0.62,k,NH*0.02);
+    }
+    g.restore(); }
+  const RETIME=[[0,T.fr3+0.45,1],[T.fr3+0.45,(T.fr3+0.85),3.0],[(T.fr3+0.85),T.cut-0.28,2.0],[T.cut-0.28,AX,1],[AX,AX+AZ,AD/AZ],[AX+AZ,T.DUR,1]];   // 🎌 (08/12) chèn đoạn iaido 2s ở AX   // zoom chậm ×3 · vận lực ×2   // (16/11) GỒNG SLOW-MO rồi lao cực nhanh
   CineKit.film(W.retime(RETIME,{ id:'fin1f3', title:'Final 1 · Fight · Ninja Cat vs Berserk Cat', DUR:T.DUR, VW:960, VH:540, fadeIn:false, fadeOut:false,
     imgs:IMG, cast:['ninja','nj','bk'],
     sfx:[[0.5,'l2p_rumble',0.45,null,'+ đại lộ đổ nát, gió bụi rền (lớp đuôi của cột sáng)'],[0.05,'se_beam',0.8,null,'cột sáng đỏ giáng xuống giữa đại lộ'],
@@ -429,6 +463,7 @@
       [(T.fr3+0.85),'ed_hit4',0.9,0.9,'Berserk GIẬM MẠNH xuống đất: đất vỡ toả, sóng chấn'],[(T.fr3+0.85)+0.1,'se_rock_break',0.6,0.7,'+ lớp trầm: mặt đường rung nứt dưới cú giậm'],[(T.fr3+0.85)+0.4,'se_tremor',0.6,0.94,'+ cả 2 vận lực: đất rung, đá nổi lên (lớp đuôi của cú giậm)'],[T.read-0.12,'ep3_shine',0.5,0.84,'+ đặc tả mắt Berserk loé đỏ, gồng kiếm (lớp của tiếng vận lực)'],
       [T.cut-0.6,'se_big_slash',1,0.4,'Berserk vung đại kiếm chém'],
       [T.cut-0.28,'se_machdash',0.8,0.6,'+ 2 con hoá vệt lao vượt qua nhau (lớp đầu của nhát chém)'],[T.cut-0.12,'se_super_hit',1,0.44,'2 lưỡi kiếm va nhau ở điểm giao (chém), loé'],[T.cut-0.12-1.3,'ed_hit3',0.55,null,'+ lớp edit: tụ lực trong lúc vận lực rồi nổ đúng nhát lướt qua nhau'],
+      [AX+AZ*0.0100,'se_whoosh_fast',0.6,0.4,'🎌 anime iaido: 2 bóng đen vút qua nhau trên nền giấy trắng'],[AX+AZ*0.3000,'se_slash',0.85,null,'🎌 anime: vạch đỏ hiện trong không trung — tiếng rút kiếm iai'],[AX+AZ*0.8250,'cine_deep_impact',0.8,0.5,'🎌 anime: 2 khung impact đỏ / đen — vạch đỏ cắt ngang Ninja'],
       [T.cut+TB,'l2p_shatter',0.9,0.9,'+ kiếm Ninja gãy đôi, mũi kiếm văng xoay tít (lớp của nhát chém)'],[T.cut+TSPLIT,'cine_flesh',0.7,null,'+ Ninja đứt ngang người, nửa trên trượt đổ (lớp của nhát chém)'],
       [T.cut+TBLD,'cine_heavy_slow',0.8,0.8,'+ cả dãy nhà hai bên đường bị xẻ ngang đổ sập (lớp đuôi của nhát chém)'],
       [T.crows,'fin_crow_fly',1,1.2,'2 nửa người hoá bầy quạ vỗ cánh bay tán loạn'],[T.crows+0.4,'fin_crow_caw',0.8,null,'+ quạ kêu giữa bầy quạ bay'],
@@ -440,16 +475,16 @@
     mus:[],   // 🔇 (anh 23/11) BỎ HẾT nhạc nền — anh tự lồng nhạc khi dựng; phim chỉ giữ tiếng hiệu ứng + đòn đánh
     theme:t=>theme(t), shots,
     // 🎬 EDIT (16/11, skill edit-video): impact frame 2 màu ở 3 cú quyết định · gồng lực: đỏ – đen · lướt qua nhau: đường hầm + tách RGB
-    impact:t=>{ const E=K.edit; return E.first(E.impacts(t,(T.fr3+0.85),4,'red',3),E.impacts(t,T.clash,6,'blue',2),E.impacts(t,T.turnB,6,'red',2),E.impacts(t,T.cut-0.12,10,'red',2)); },
-    grade:t=>{ const E=K.edit; return E.mix(E.rgb(t,T.clash+0.2,0.5,8),E.duotone(t,T.fr3+0.5,T.cut-0.3,'#3a0806','#ff6a50',0.25,0.7),E.zoom(t,T.cut-0.28,0.16,0.4),E.rgb(t,T.cut+0.2,0.9,14),E.duotone(t,T.howl,T.brk,'#3a0806','#ff5a40',0.3,0.75),E.burn(t,T.brk-0.1,T.brk+0.05,0.06)); },
-    shake:t=>{ let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
+    impact:t=>{ if(inAn(t)) return 0; const E=K.edit; return E.first(E.impacts(t,(T.fr3+0.85),4,'red',3),E.impacts(t,T.clash,6,'blue',2),E.impacts(t,T.turnB,6,'red',2),E.impacts(t,T.cut-0.12,10,'red',2)); },
+    grade:t=>{ if(inAn(t)) return null; const E=K.edit; return E.mix(E.rgb(t,T.clash+0.2,0.5,8),E.duotone(t,T.fr3+0.5,T.cut-0.3,'#3a0806','#ff6a50',0.25,0.7),E.zoom(t,T.cut-0.28,0.16,0.4),E.rgb(t,T.cut+0.2,0.9,14),E.duotone(t,T.howl,T.brk,'#3a0806','#ff5a40',0.3,0.75),E.burn(t,T.brk-0.1,T.brk+0.05,0.06)); },
+    shake:t=>{ if(inAn(t)) return 0; let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
       h(0.05,8,0.5); h(T.clash,12,0.5); h(T.slam,14,0.6); h(T.sweep,8,0.4); h(T.glass,6,0.4); h(T.c3,6,0.3); h(T.turnB,12,0.5); h(T.f4,7,0.3); h(T.fr1,6,0.3); h(T.fr2,7,0.3); h(T.fr3,8,0.4); h((T.fr3+0.85),16,0.7); h(T.cut,18,0.8); h(T.brk,10,0.4);
       if(t>=T.howl&&t<T.brk) s=Math.max(s,4+3*seg(t,T.howl,T.howl+0.5)); if(t>=T.fall) s=0;
       if(t>=T.rage&&t<T.fr1-0.6) s=Math.max(s,1.5+2*seg(t,T.rage,T.fr1-0.6)); return s; },
-    world, panels, post(F,t){ const fx={shocks:[]}; if(t>=T.fall) return fx; const sh=(a,x,y,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z:0,r:20+rm*eout(u),w:26,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,1.5*(1-u)); } };
+    world, panels, post(F,t){ const fx={shocks:[]}; if(t>=T.fall||inAn(t)) return fx; const sh=(a,x,y,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z:0,r:20+rm*eout(u),w:26,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,1.5*(1-u)); } };
       sh(T.clash,-110,110,420,0.6,26); sh(T.slam,120,20,520,0.7,24); sh(T.turnB,30,150,420,0.6,26); sh(T.cut,-330,90,520,0.7,30); sh(T.howl,-300,90,700,1.0,26);
       if(t>=T.rage&&t<T.fr1-0.6){ fx.chroma=Math.max(fx.chroma||0,0.8); } return fx; },
-    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH; F.t=t;
+    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH; F.t=t; if(inAn(t)){ animeIai(F,t); return; }
       if(t>=T.cut+TBLD-0.04&&t<T.cut+TBLD+0.7){ const u=seg(t,T.cut+TBLD-0.04,T.cut+TBLD+0.08), f=1-seg(t,T.cut+TBLD+0.15,T.cut+TBLD+0.7), y0=VH*0.47, y1=VH*0.33, xe=VW*u;
         g.save(); g.globalCompositeOperation='lighter'; g.lineCap='round';
         for(const [lw,col,al] of [[26,'255,50,30',0.35],[10,'255,120,90',0.7],[3,'255,250,245',1]]){ g.strokeStyle=`rgba(${col},${al*f})`; g.lineWidth=lw; g.beginPath(); g.moveTo(0,y0); g.lineTo(xe,y0+(y1-y0)*(xe/VW)); g.stroke(); }

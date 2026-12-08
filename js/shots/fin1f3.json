@@ -26,12 +26,13 @@
   {"t0":35.05,"t1":36.25,"co":"trung","goc":"giun","hanhDong":"zoom chậm vào Berserk từ góc thấp (slow-mo)","loai":"ra chiêu","anh":["B_CHARGE"],"sfx":[],"ghiChu":""},
   {"t0":36.25,"t1":37.15,"co":"toàn","goc":"giun","hanhDong":"Berserk GIẬM MẠNH xuống đất: đất vỡ toả, sóng chấn, rung","loai":"ra chiêu","anh":["B_CHARGE"],"sfx":["ed_hit4","ep3_shine","se_rock_break","se_big_slash","se_tremor"],"ghiChu":""},
   {"t0":37.15,"t1":37.35,"co":"cực cận","goc":"ngang","hanhDong":"đặc tả mắt Berserk loé đỏ","loai":"đối mặt","anh":["B_CHARGE"],"sfx":[],"ghiChu":""},
-  {"t0":37.35,"t1":37.99,"co":"toàn","goc":"ngang","hanhDong":"2 con LAO VƯỢT QUA NHAU (2 vệt, loé ở điểm giao) → hiện ra quay lưng vào nhau, khựng","loai":"đánh","anh":["B_SWEEP"],"sfx":["se_machdash","se_super_hit"],"ghiChu":""},
-  {"t0":37.99,"t1":39.07,"co":"trung","goc":"ngang","hanhDong":"cận Ninja: mũi kiếm GÃY văng xoay tít · vạch sáng hiện ngang người → nửa trên trượt đổ","loai":"ra chiêu","anh":["NS"],"sfx":["l2p_shatter","cine_flesh"],"ghiChu":""},
-  {"t0":39.07,"t1":39.87,"co":"toàn","goc":"chim","hanhDong":"toàn cao: CẢ DÃY NHÀ 2 bên đường bị xẻ ngang, đổ sập","loai":"nổ lớn","anh":[],"sfx":["cine_heavy_slow"],"ghiChu":""},
-  {"t0":39.87,"t1":41.07,"co":"trung","goc":"ngang","hanhDong":"2 nửa người nằm trên đường — lặng","loai":"thở","anh":[],"sfx":["fin_crow_fly"],"ghiChu":""},
-  {"t0":41.07,"t1":42.27,"co":"toàn","goc":"giun","hanhDong":"2 nửa hoá bầy quạ bay vút lên trời, máy ngước theo","loai":"chuyển cảnh","anh":[],"sfx":["fin_crow_caw"],"ghiChu":""},
-  {"t0":42.27,"t1":44.47,"co":"toàn","goc":"giun","hanhDong":"THẾ GIỚI ẢO THUẬT: trời đỏ, 2 mắt Sharingan, quạ lượn","loai":"chuyển cảnh","anh":["NJS"],"sfx":["l2p_sub","bk_howl"],"ghiChu":""},
-  {"t0":44.47,"t1":46.02,"co":"trung","goc":"giun","hanhDong":"góc giun: Berserk hú lên, hào quang bùng","loai":"ra chiêu","anh":["BH"],"sfx":[],"ghiChu":""},
-  {"t0":46.02,"t1":48.07,"co":"toàn","goc":"ngang","hanhDong":"chém vỡ ảo cảnh → mảnh kính rơi, lộ công viên trận Chud vs Doge","loai":"chuyển cảnh","anh":["B_CHOP3"],"sfx":["se_glass","l2p_shatter"],"ghiChu":""}
+  {"t0":37.35,"t1":37.95,"co":"toàn","goc":"ngang","hanhDong":"2 con LAO VƯỢT QUA NHAU (2 vệt, loé ở điểm giao) → hiện ra quay lưng vào nhau","loai":"đánh","anh":["B_SWEEP"],"sfx":["se_machdash","se_super_hit"],"ghiChu":""},
+  {"t0":37.95,"t1":39.951,"co":"toàn","goc":"ngang","hanhDong":"🎌 ANIME iaido: nền giấy trắng, 2 bóng đen vút qua nhau → KHỰNG quay lưng, 1 vạch đỏ hiện giữa không trung → cận Ninja: vạch đỏ chạy ngang người → 2 khung impact đỏ / đen","loai":"đánh","anh":["NS","B_SWEEP"],"sfx":["se_whoosh_fast","se_slash","cine_deep_impact"],"ghiChu":"anime 08/12, thế giới đứng hình (RETIME)"},
+  {"t0":39.951,"t1":41.071,"co":"trung","goc":"ngang","hanhDong":"cận Ninja: mũi kiếm GÃY văng xoay tít · vạch sáng hiện ngang người → nửa trên trượt đổ","loai":"ra chiêu","anh":["NS"],"sfx":["l2p_shatter","cine_flesh"],"ghiChu":""},
+  {"t0":41.071,"t1":41.871,"co":"toàn","goc":"chim","hanhDong":"toàn cao: CẢ DÃY NHÀ 2 bên đường bị xẻ ngang, đổ sập","loai":"nổ lớn","anh":[],"sfx":["cine_heavy_slow"],"ghiChu":""},
+  {"t0":41.871,"t1":43.071,"co":"trung","goc":"ngang","hanhDong":"2 nửa người nằm trên đường — lặng","loai":"thở","anh":[],"sfx":["fin_crow_fly"],"ghiChu":""},
+  {"t0":43.071,"t1":44.271,"co":"toàn","goc":"giun","hanhDong":"2 nửa hoá bầy quạ bay vút lên trời, máy ngước theo","loai":"chuyển cảnh","anh":[],"sfx":["fin_crow_caw"],"ghiChu":""},
+  {"t0":44.271,"t1":46.471,"co":"toàn","goc":"giun","hanhDong":"THẾ GIỚI ẢO THUẬT: trời đỏ, 2 mắt Sharingan, quạ lượn","loai":"chuyển cảnh","anh":["NJS"],"sfx":["l2p_sub","bk_howl"],"ghiChu":""},
+  {"t0":46.471,"t1":48.021,"co":"trung","goc":"giun","hanhDong":"góc giun: Berserk hú lên, hào quang bùng","loai":"ra chiêu","anh":["BH"],"sfx":[],"ghiChu":""},
+  {"t0":48.021,"t1":50.071,"co":"toàn","goc":"ngang","hanhDong":"chém vỡ ảo cảnh → mảnh kính rơi, lộ công viên trận Chud vs Doge","loai":"chuyển cảnh","anh":["B_CHOP3"],"sfx":["se_glass","l2p_shatter"],"ghiChu":""}
 ]
