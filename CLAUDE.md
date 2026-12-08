@@ -11,6 +11,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 📌 (01/12 tối) Giant Friend Huyết Nguyệt + One-Winged Angel + quay lại Beluga vs Giant Friend: Mac ĐÃ LÀM. CLAP chấm tiếng đã cài Mac (`tools/x/clap-score.py`). Còn mở (làm sau): VFX Sound cho lab → `docs/notes/viec-do-01-12-win.md`.
 📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.
    Thư mục đã có sẵn (PC `D:\0.van-phong-ao\…`, Mac `~/Projects/chaos-battle-lab`) GIỮ NGUYÊN, không tự đổi tên. Lab tìm được repo game cả 2 kiểu tên.
+🌐 (anh 08/12) KHÔNG XÀI LAB TRÊN MÁY NỮA — chỉ xem ONLINE: https://meme-lab.memelab8584.workers.dev/ (mật khẩu trong `meme-lab-pass.txt`, không dán chat). Xuất phim xong → phát hành films.json rồi chạy `meme-anime-lab/lab/day-len.js` (chép bản mới sang R2); sửa worker.js → `day-len.js --worker`. Đừng bật `lab/server.js` cho anh xem.
 🧪 (anh 01/12) GAME CHỈ CÒN ĐÁNH NHAU: Meme Cinema + VFX Lab đã CHUYỂN sang LAB RIÊNG = repo `meme-anime-lab` (`lab/server.js` → http://localhost:8790, 2 tab Phim · Kho VFX — anh 07/12 BỎ tab YouTube / báo cáo kênh,
    giao diện meme — chữ tiếng Việt dùng font Anton, KHÔNG dùng Impact vì thiếu dấu). Lab đọc thẳng repo game nằm cạnh (`../chaos-battle-lab` hoặc `~/Projects/chaos-battle-lab`, hoặc `GAME_DIR`):
    films.json, out/status, out/bao-cao-kenh, tài nguyên game qua `/game/<đường dẫn>` (ảnh meme, tiếng, cine-kit) → làm phim vẫn dùng công cụ trong repo game như cũ.
