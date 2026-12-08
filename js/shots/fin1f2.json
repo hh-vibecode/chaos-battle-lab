@@ -17,13 +17,14 @@
   {"t0":19.6,"t1":21,"co":"cận","goc":"giun","hanhDong":"Huh gồng hết sức, quầng hồng tụ lại","loai":"ra chiêu","anh":["U0"],"sfx":["se_charge"],"ghiChu":""},
   {"t0":21,"t1":22,"co":"toàn","goc":"ngang","hanhDong":"chữ HUH KHỔNG LỒ phóng ra, cày qua xe C, máy lia theo","loai":"ra chiêu","anh":["U0"],"sfx":["huh_sample","cine_impact_jr1","se_step_in"],"ghiChu":""},
   {"t0":22,"t1":23,"co":"toàn","goc":"ngang","hanhDong":"Bat bị dồn ra giữa cầu, chữ HUH đuổi sau lưng","loai":"đánh","anh":["A0"],"sfx":[],"ghiChu":""},
-  {"t0":23,"t1":23.5,"co":"trung","goc":"qua vai","hanhDong":"qua vai Bat: chữ HUH lấp kín khung","loai":"đối mặt","anh":["AVB"],"sfx":[],"ghiChu":""},
-  {"t0":23.5,"t1":24.1,"co":"cận","goc":"ngang","hanhDong":"Bat vung NẮM PHI TIÊU toả quạt, phi tiêu đầu lao vào chữ HUH","loai":"đánh","anh":["AT"],"sfx":["se_swing_kick"],"ghiChu":""},
-  {"t0":24.1,"t1":25.6,"co":"toàn","goc":"ngang","hanhDong":"NỔ LỚN giữa cầu → máy lướt xuống 1 phi tiêu chệch cắm đường, đèn đỏ mờ","loai":"nổ lớn","anh":[],"sfx":["br_boom","kn_boom_low","ep3_klunk"],"ghiChu":""},
-  {"t0":25.6,"t1":27.4,"co":"toàn","goc":"ngang","hanhDong":"khói đen dày, im ắng; dây móc vút lên khỏi khói","loai":"thở","anh":[],"sfx":["bat_grapple"],"ghiChu":""},
-  {"t0":27.4,"t1":30,"co":"trung","goc":"ngang","hanhDong":"Pop + Huh hí hửng đi vào khói tìm xác Batman","loai":"đối mặt","anh":["P0","U0"],"sfx":[],"ghiChu":""},
-  {"t0":30,"t1":32.2,"co":"toàn","goc":"chim","hanhDong":"khói tan: trống trơn, vòng 6 bom dơi nháy nhanh dần quanh chân 2 con","loai":"đối mặt","anh":["P0","U0"],"sfx":["br_tick"],"ghiChu":""},
-  {"t0":32.2,"t1":33.2,"co":"cận","goc":"ngang","hanhDong":"Huh từ từ quay sang Pop: \"huh?\"","loai":"đối mặt","anh":["U0"],"sfx":["huh_sample"],"ghiChu":""},
-  {"t0":33.2,"t1":34,"co":"cận","goc":"ngang","hanhDong":"Pop quay sang Huh: \"pop\" khẽ","loai":"đối mặt","anh":["P0"],"sfx":["popcat"],"ghiChu":""},
-  {"t0":34,"t1":36,"co":"toàn","goc":"ngang","hanhDong":"BÙM — vòng khói của vụ nổ lao vào máy, qua lỗ sang Ninja vs Berserk","loai":"chuyển cảnh","anh":[],"sfx":["br_boom"],"ghiChu":""}
+  {"t0":23,"t1":23.49,"co":"trung","goc":"qua vai","hanhDong":"qua vai Bat: chữ HUH lấp kín khung","loai":"đối mặt","anh":["AVB"],"sfx":[],"ghiChu":""},
+  {"t0":23.49,"t1":25.09,"co":"toàn","goc":"ngang","hanhDong":"🎌 ANIME truyện tranh: 3 ô manga (Bat nheo mắt · chữ HUH lao tới · Huh hét) → 1 ô lớn: Bat lộn tròn qua chữ HUH chậm","loai":"đánh","anh":["BPE","U0","BRO"],"sfx":["se_whoosh_fast"],"ghiChu":"anime 08/12, thế giới đứng hình (RETIME)"},
+  {"t0":25.09,"t1":26.511,"co":"cận","goc":"ngang","hanhDong":"🎌 ANIME: Bat ném nắm phi tiêu dơi → phi tiêu cắm giữa chữ H, xẻ đôi → cả trang vỡ thành mảnh lộ quầng nổ","loai":"đánh","anh":["AT"],"sfx":["se_swing_kick","se_slash","se_glass"],"ghiChu":"anime 08/12"},
+  {"t0":26.511,"t1":28.011,"co":"toàn","goc":"ngang","hanhDong":"NỔ LỚN giữa cầu → máy lướt xuống 1 phi tiêu chệch cắm đường, đèn đỏ mờ","loai":"nổ lớn","anh":[],"sfx":["br_boom","kn_boom_low","ep3_klunk"],"ghiChu":""},
+  {"t0":28.011,"t1":29.811,"co":"toàn","goc":"ngang","hanhDong":"khói đen dày, im ắng; dây móc vút lên khỏi khói","loai":"thở","anh":[],"sfx":["bat_grapple"],"ghiChu":""},
+  {"t0":29.811,"t1":32.411,"co":"trung","goc":"ngang","hanhDong":"Pop + Huh hí hửng đi vào khói tìm xác Batman","loai":"đối mặt","anh":["P0","U0"],"sfx":[],"ghiChu":""},
+  {"t0":32.411,"t1":34.611,"co":"toàn","goc":"chim","hanhDong":"khói tan: trống trơn, vòng 6 bom dơi nháy nhanh dần quanh chân 2 con","loai":"đối mặt","anh":["P0","U0"],"sfx":["br_tick"],"ghiChu":""},
+  {"t0":34.611,"t1":35.611,"co":"cận","goc":"ngang","hanhDong":"Huh từ từ quay sang Pop: \"huh?\"","loai":"đối mặt","anh":["U0"],"sfx":["huh_sample"],"ghiChu":""},
+  {"t0":35.611,"t1":36.411,"co":"cận","goc":"ngang","hanhDong":"Pop quay sang Huh: \"pop\" khẽ","loai":"đối mặt","anh":["P0"],"sfx":["popcat"],"ghiChu":""},
+  {"t0":36.411,"t1":38.411,"co":"toàn","goc":"ngang","hanhDong":"BÙM — vòng khói của vụ nổ lao vào máy, qua lỗ sang Ninja vs Berserk","loai":"chuyển cảnh","anh":[],"sfx":["br_boom"],"ghiChu":""}
 ]

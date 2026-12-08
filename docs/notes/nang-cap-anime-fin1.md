@@ -11,12 +11,18 @@ Anh: "t muốn các cảnh căng ở mỗi fight m nâng cấp hết đồ hoạ
   Chỉ meme ĐANG TỰ CHẠY mà máy bám theo (vd Doge lao, máy lia theo) mới được neo theo màn hình — lúc đó NỀN phải trôi đúng ngược hướng chạy.
 - Shot 3D (Fin1City, K.sprite / W.actor): meme ở toạ độ thế giới → không trượt theo máy; còn nguy cơ "trượt chân" (ảnh đứng yên mà thân dời đi) → luôn có động tác (nhún bước, bụi chân, nghiêng người) khi dời chỗ.
 
+## Ưu tiên NGUYÊN BẢN (anh 08/12: "hoạt hoạ ưu tiên dùng nguyên bản càng tốt, hạn chế vẽ thêm trừ khi bắt buộc")
+- Đoạn anime chỉ dùng ảnh / đồ ĐÃ CÓ trong phim (ảnh tư thế meme, chữ HUH của chiêu, hình phi tiêu, xích…) — đổi màu / viền / bóng / cắt ô, KHÔNG vẽ thêm tư thế, KHÔNG ảnh GPT mới.
+- Hình mới bằng code chỉ cho thứ bắt buộc phẳng: vạch tập trung, vệt nhoè, gai va chạm, mảnh vỡ.
+- Bài học f1: nhân bản ảnh nhoè (DZ) làm "hàng chục nắm đấm" trông như chó nhỏ bay → dùng vệt smear thay.
+- Bài học f2: `panel()` vẽ viền sau khi `fn()` đổi path → phải dựng lại path ô trước khi stroke (lỗi vạch đen chạy khắp khung).
+
 ## Đoạn ANIME chèn vào (mỗi trận 1 kiểu riêng, meme = ảnh gốc / bóng ảnh gốc tô 2 màu, không vẽ lại)
 | Trận | Chèn ở | Đoạn anime | Trạng thái |
 |---|---|---|---|
 | Gojo vs Pain `fin1c4` | 10.95 (va nhau mạnh) | 3.5s kiểu JJK: nắm đấm Pain khựng trước Vô hạn (vòng sóng đứng yên), đổi đòn máy xoay vòng, nét nhoè, 2 màu xanh / cam-tím, impact frame đen trắng → bật tách | ✅ Ver 920 (`animeJJK`, AX=10.56 gốc → giây mới 11.59–15.09; module chung `js/fin1-anime.js`) |
 | Doge vs Chud `fin1f1` | 35.1 (roi xích vs đấm) | 3s kiểu One Punch: tràng đấm hàng chục bóng nắm đấm, xích đỏ quất xuyên, sét vàng-đen, cú cuối impact frame xích đứt | ✅ Ver 921 (`animeOPM`, AX=38.95 gốc → giây mới 35.68–38.68; vệt đấm = smear từ vai, bỏ bóng DZ vì trông như chó nhỏ bay) |
-| Bat vs Pop + Huh `fin1f2` | 21 (chữ HUH đuổi) | 3s kiểu truyện tranh: khung chia ô manga, Bat lộn né giữa chữ HUH chậm, phi tiêu xẻ đôi chữ H, ô vỡ thành vụ nổ | chưa |
+| Bat vs Pop + Huh `fin1f2` | 21 (chữ HUH đuổi) | 3s kiểu truyện tranh: khung chia ô manga, Bat lộn né giữa chữ HUH chậm, phi tiêu xẻ đôi chữ H, ô vỡ thành vụ nổ | ✅ Ver 922 (`animeComic`, AX=23.49 gốc → giây mới 23.49–26.49, thay cú ném cũ; sau đó +2.411s, phim 38.41s) |
 | Ninja vs Berserk `fin1f3` | 37.35 (nhát chém cuối) | 2s iaido: nền trắng phẳng, 2 bóng đen lao qua nhau, 1 vạch đỏ, khựng, rồi mới đứt | chưa |
 | Chill Guy vs Pain `fin1c6` | 13.2 (né 4 món đồ) | 2.5s chậm kiểu Matrix: lướt né giữa cột đèn / mảng tường bay chậm, vệt mực, đồ lướt sượt mặt | chưa |
 | Kết: Doge vs Catvader `fin1c7` | 18.9 (đấm trường lực) | 3s: nắm đấm Haki ép trường lực đỏ, vết nứt lan từng khung, sét đen, vỡ mảnh kính, impact frame | chưa |

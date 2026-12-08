@@ -9,7 +9,7 @@
 (function(){
   if(!window.CineKit || CineKit.films.fin1f2) return;
   const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1f2.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:'';
-  for(const [g,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['Fin1City','fin1-city.js'],['Fin1Fight','fin1-fight.js']]) if(!window[g]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
+  for(const [g,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['Fin1City','fin1-city.js'],['Fin1Fight','fin1-fight.js'],['Fin1Anime','fin1-anime.js']]) if(!window[g]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   const K=CineKit, {seg,lerp,clamp,hash}=K, E=K.EASE, eout=E.eout, ein=E.ein, eio=E.eio, C=K.cam, W=window.Fin1Fight, TAU=Math.PI*2;
   const FX=()=>window.CineKitFx;
   const T={ col:0.3, look:2.4, perch:4.4, eyeB:6.4, scan:7.4, spot:10.4, fire:11.3, beamHit:12.1, land:12.9, car1:13.4, fl1:14.8, fl2:15.15, fl3:15.5, fl4:15.85, pil:16.2, cease:17.8,
@@ -257,11 +257,56 @@
     for(const [lw,col,al] of [[th*1.45,'190,196,207',0.25],[th*1.15,'203,208,218',0.5],[th,'212,216,225',0.78],[th*0.5,'228,231,237',0.6]]){ g.strokeStyle=`rgba(${col},${al})`; g.lineWidth=lw; g.beginPath(); g.arc(cx,cy,R*0.78,0,TAU); g.stroke(); }
     for(let i=0;i<22;i++){ const an=i/22*TAU+t*1.6, w=1+0.08*Math.sin(i*2.3+t*4); popCloud(g,i,cx+Math.cos(an)*R*0.78*w,cy+Math.sin(an)*R*0.78*w,th*0.75,an+t*0.6,0.5); }
     g.restore(); }
+  // ═════════ 🎌 ĐOẠN ANIME 3s kiểu TRUYỆN TRANH (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt · "ưu tiên dùng nguyên bản, hạn chế vẽ thêm") ═════════
+  //   Chèn ở giây gốc AX (chữ HUH vừa lấp kín khung), THAY cú ném phi tiêu 23.49→24.08 (bảng RETIME nén khúc đó ~0) → hết đoạn là NỔ giữa cầu.
+  //   ① 3 ô manga hiện lần lượt: Bat nheo mắt · chữ HUH lao tới · Huh hét ② 1 ô lớn: Bat lộn tròn qua chữ HUH (chậm) ③ 2 ô: Bat ném nắm phi tiêu dơi toả quạt
+  //   ④ phi tiêu cắm giữa chữ H → H bị xẻ đôi ⑤ cả trang vỡ thành mảnh → nổ. Chỉ dùng đồ có sẵn: ảnh Bat (BPE/BRO/AT), Huh (U0), chữ HUH đúng kiểu chiêu, phi tiêu = hình dơi của game (rangPath).
+  const AX=23.49, AZ=0.001, AD=3.0, au=t=>(t-AX)/AZ, inAn=t=>{ const u=au(t); return u>=0&&u<1; };
+  const HUHF='bold PXpx Impact,"Arial Black",sans-serif';
+  function huh2d(g,txt,x,y,px,o){ o=o||{}; g.save(); g.translate(x,y); if(o.rot) g.rotate(o.rot); g.font=HUHF.replace('PX',Math.round(px)); g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
+    g.lineWidth=px*0.09; g.strokeStyle='#e91e63'; g.fillStyle='#ffffff'; if(o.clip) o.clip(g); g.strokeText(txt,0,0); g.fillText(txt,0,0); g.restore(); }   // đúng kiểu chữ HUH của chiêu (huhText / bigHuh)
+  function rang2d(g,x,y,sz,rot){ g.save(); g.translate(x,y); g.rotate(rot); rangPath(g,sz); g.fillStyle='#0b0b10'; g.fill(); g.lineWidth=Math.max(1,sz*0.06); g.strokeStyle='#c8102e'; g.stroke(); g.restore(); }
+  function panel(g,poly,bg,fn){ const P=poly.map(([x,y])=>[x*VW0,y*VH0]); g.save(); g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.save(); g.clip(); g.fillStyle=bg; g.fillRect(-VW0,-VH0,VW0*3,VH0*3); fn(); g.restore(); g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath();   /* vẽ lại khung ô (fn đã đổi path) */
+    g.lineWidth=7; g.strokeStyle='#08080a'; g.lineJoin='miter'; g.stroke(); g.restore(); }
+  const VW0=960, VH0=540;
+  function animeComic(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, VW=VW0, VH=VH0, s0=au(t)*AD, s=A.on2(s0), fr=Math.floor(s0*24);
+    g.save(); g.fillStyle='#f4f1ec'; g.fillRect(0,0,VW,VH);   // giấy trắng (khe giữa các ô)
+    if(s<0.75){   // ① 3 ô hiện lần lượt
+      panel(g,[[0.02,0.03],[0.42,0.03],[0.36,0.97],[0.02,0.97]],'#120c22',()=>{ A.speed(g,VW,VH,Math.PI/2,{n:26,col:'rgba(120,100,200,0.35)',seed:2}); A.fighter(F,'BPE',VW*0.2,VH*1.55,VH*1.6,{rim:'255,200,80',shade:'#06040c',shadeA:0.15}); });
+      if(s>=0.15) panel(g,[[0.45,0.03],[0.98,0.03],[0.98,0.5],[0.43,0.56]],'#ff4f9a',()=>{ const k=Math.min(1,(s-0.15)/0.45); A.speed(g,VW,VH,0,{n:34,col:'rgba(255,255,255,0.7)',seed:4});
+        for(let i=3;i>=1;i--){ g.globalAlpha=0.18; huh2d(g,'HUH',VW*(0.95-0.22*k)+i*VW*0.05,VH*0.3,VH*(0.34+0.12*k)); } g.globalAlpha=1; huh2d(g,'HUH',VW*(0.95-0.22*k),VH*0.3,VH*(0.34+0.12*k)); });
+      if(s>=0.3) panel(g,[[0.43,0.6],[0.98,0.54],[0.98,0.97],[0.39,0.97]],'#ffd23a',()=>{ A.focus(g,VW,VH,VW*0.72,VH*0.78,{n:40,r0:0.12,col:'rgba(30,10,20,0.55)',seed:6}); A.fighter(F,'U0',VW*0.72,VH*1.12,VH*0.62,{rim:'233,30,99'}); });
+    } else if(s<1.6){   // ② Bat lộn tròn qua chữ HUH (chậm)
+      const k=(s-0.75)/0.85;
+      panel(g,[[0.02,0.03],[0.98,0.03],[0.98,0.97],[0.02,0.97]],'#0c1030',()=>{ A.speed(g,VW,VH,-0.25,{n:40,col:'rgba(150,170,255,0.35)',seed:8});
+        huh2d(g,'HUH',VW*(1.15-0.9*k),VH*0.72,VH*0.62,{rot:-0.05});
+        const bx=VW*lerp(0.78,0.26,k), by=VH*(0.62-0.42*Math.sin(Math.PI*k)); A.fighter(F,'BRO',bx,by+VH*0.18,VH*0.36,{rot:-k*TAU*0.9,ghost:[-VW*0.03,VH*0.012,3,null],rim:'255,60,60'}); });
+    } else if(s<2.2){   // ③ ném nắm phi tiêu
+      const k=(s-1.6)/0.6;
+      panel(g,[[0.02,0.03],[0.5,0.03],[0.44,0.97],[0.02,0.97]],'#c8102e',()=>{ A.focus(g,VW,VH,VW*0.12,VH*0.42,{n:44,r0:0.2,col:'rgba(20,0,4,0.55)',seed:10}); A.fighter(F,'AT',VW*(0.27+0.02*k),VH*1.08,VH*1.0,{rim:'255,230,200'}); });
+      panel(g,[[0.53,0.03],[0.98,0.03],[0.98,0.97],[0.47,0.97]],'#ff4f9a',()=>{ huh2d(g,'H',VW*0.86,VH*0.5,VH*0.78); A.speed(g,VW,VH,0,{n:24,col:'rgba(255,255,255,0.5)',seed:12});
+        for(let i=0;i<5;i++){ const a=(i-2)*0.16, x=VW*lerp(0.5,0.82,k)+0, y=VH*0.5+Math.sin(a)*VH*0.6*k; rang2d(g,x,y,VH*0.07,t*30+i); } });
+    } else if(s<2.6){   // ④ phi tiêu cắm giữa chữ H → xẻ đôi
+      const cut=s>=2.35, sp=cut?Math.min(1,(s-2.35)/0.2):0;
+      panel(g,[[0.02,0.03],[0.98,0.03],[0.98,0.97],[0.02,0.97]],'#ff4f9a',()=>{ A.focus(g,VW,VH,VW*0.5,VH*0.5,{n:56,r0:0.3,col:'rgba(255,255,255,0.6)',seed:14});
+        const half=(top)=>huh2d(g,'H',VW*0.5+(top?-1:1)*VW*0.05*sp,VH*0.52+(top?-1:1)*VH*0.06*sp,VH*1.05,{rot:(top?-1:1)*0.05*sp,clip:gg=>{ gg.beginPath(); if(top){ gg.moveTo(-VW,-VH); gg.lineTo(VW,-VH); gg.lineTo(VW,-VH*0.05); gg.lineTo(-VW,VH*0.08); } else { gg.moveTo(-VW,VH*0.08); gg.lineTo(VW,-VH*0.05); gg.lineTo(VW,VH); gg.lineTo(-VW,VH); } gg.closePath(); gg.clip(); }});
+        half(true); half(false); rang2d(g,VW*0.5,VH*0.52,VH*0.11,0.3);
+        if(cut&&sp<1){ g.save(); g.strokeStyle='rgba(255,255,255,'+(1-sp)+')'; g.lineWidth=6; g.beginPath(); g.moveTo(0,VH*0.6); g.lineTo(VW,VH*0.47); g.stroke(); g.restore(); } });
+    } else {   // ⑤ cả trang (ô H vừa xẻ) vỡ thành mảnh hình nêm từ tâm → lộ quầng nổ trắng-cam phía sau
+      const k=(s-2.6)/0.4, kk=k*k, n=16; g.fillStyle='#08080a'; g.fillRect(0,0,VW,VH);
+      g.save(); g.globalCompositeOperation='lighter'; const rg=g.createRadialGradient(VW*0.5,VH*0.52,0,VW*0.5,VH*0.52,VW*(0.12+0.55*k)); rg.addColorStop(0,'rgba(255,250,235,1)'); rg.addColorStop(0.45,'rgba(255,170,80,0.85)'); rg.addColorStop(1,'rgba(255,60,30,0)'); g.fillStyle=rg; g.fillRect(0,0,VW,VH); g.restore();
+      for(let i=0;i<n;i++){ const a=(i+A.hash(i)*0.5)/n*TAU, b=(i+1+A.hash(i+1)*0.5)/n*TAU, m=(a+b)/2, d=VW*(0.02+0.5*kk)*(0.7+0.6*A.hash(i+7)), R=VW*1.2;
+        g.save(); g.translate(VW*0.5+Math.cos(m)*d,VH*0.52+Math.sin(m)*d); g.rotate(kk*(A.hash(i+5)-0.5)*1.2); g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(a)*R,Math.sin(a)*R); g.lineTo(Math.cos(b)*R,Math.sin(b)*R); g.closePath();
+        g.fillStyle=i%2?'#ff4f9a':'#ff6aab'; g.fill(); g.save(); g.clip(); huh2d(g,'H',0,0,VH*1.05); g.restore();
+        g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(a)*R,Math.sin(a)*R); g.lineTo(Math.cos(b)*R,Math.sin(b)*R); g.closePath(); g.lineWidth=5; g.strokeStyle='#08080a'; g.stroke(); g.restore(); }
+    }
+    g.restore(); }
   // 🎵 (13/11 anh chốt: nhạc epic CHẠY DÀI) The Batman 2022 — Giacchino (bản trailer 1:42): đọc từ giây 30 → đoạn cao trào (file 46s+) rơi đúng lúc minigun / chữ HUH;
   //    TẮT PHỤT khi khói tan lộ vòng bom (hài) → chỉ còn tích tắc → nổ. Không lặp file. Âm lượng quy về cùng mức nhạc cũ (-25 LUFS sau vol).
   const BUSY=[T.beamHit,T.land,T.car1+0.3,T.fl1,T.fl2,T.fl3,T.fl4,T.pil+0.3,T.cease+0.1];   // chừa chỗ cho tiếng va chạm chính (không đè 2 tiếng cùng lúc)
   const POPK=FIRE.filter((s,i)=>i===0||BUSY.every(b=>Math.abs(s-b)>0.17)).map((s,i)=>[s,'popcat',i===0?0.85:0.38,null,i===0?'Pop xả MINIGUN vòng khói lên tháp (phát đầu)':'+ minigun: phát pop liên thanh (lớp của loạt bắn)']);
-  CineKit.film({ id:'fin1f2', title:'Final 1 · Fight · Bat Cat vs Pop Cat + Huh Cat', DUR:T.DUR, VW:960, VH:540, fadeIn:false, fadeOut:false,   // vào từ cột sáng nổ của fin1c5, ra qua lỗ vòng khói sang fin1f3
+  const RT2=[[0,AX,1],[AX,AX+AZ,AD/AZ],[AX+AZ,T.boom-0.02,0.001/(T.boom-0.02-AX-AZ)],[T.boom-0.02,T.DUR,1]];   // 🎌 chèn anime 3s, nén cú ném phi tiêu cũ (đoạn anime đã kể)
+  CineKit.film(W.retime(RT2,{ id:'fin1f2', title:'Final 1 · Fight · Bat Cat vs Pop Cat + Huh Cat', DUR:T.DUR, VW:960, VH:540, fadeIn:false, fadeOut:false,   // vào từ cột sáng nổ của fin1c5, ra qua lỗ vòng khói sang fin1f3
     imgs:IMG, cast:['bat','br','pop','huh'],
     sfxOk:{ popcat:'đòn thường của Pop Cat: MỖI phát vòng khói 1 tiếng pop, đúng như game — minigun = cả loạt pop', huh_sample:'Huh bắn HUH + kêu huh? (tiếng của chính nó)', br_boom:'bom dơi: mỗi lần nổ 1 tiếng' },
     sfx:[[0.1,'l2p_rumble',0.4,2.3,'cầu treo trong đêm, gió trên cầu'],
@@ -281,7 +326,7 @@
       [T.huhC,'se_charge',0.55,1.4,'Huh gồng hết sức, quầng hồng tụ lại'],
       [T.huhF,'huh_sample',1,null,'Huh bắn chữ HUH KHỔNG LỒ bám theo Bat'],[T.huhF+0.1,'cine_impact_jr1',0.5,0.9,'+ lớp trầm: tiếng nổ dội khi chữ HUH khổng lồ phóng đi'],
       [KNOCK,'se_step_in',0.8,0.58,'chữ HUH cày qua xe C, hất văng'],
-      [T.throw,'se_swing_kick',0.6,0.6,'Bat vung tay ném nắm phi tiêu toả quạt'],
+      [AX+AZ*0.5333,'se_swing_kick',0.7,0.6,'🎌 anime (ô truyện): Bat vung tay ném nắm phi tiêu dơi toả quạt'],[AX+AZ*0.2500,'se_whoosh_fast',0.6,0.6,'🎌 anime (ô truyện): Bat lộn tròn qua chữ HUH'],[AX+AZ*0.7833,'se_slash',0.8,0.5,'🎌 anime: phi tiêu xẻ đôi chữ H'],[AX+AZ*0.8667,'se_glass',0.6,0.5,'+ cả trang truyện vỡ mảnh (lớp mở vụ nổ)'],
       [T.boom,'br_boom',1,null,'phi tiêu đâm trúng chữ HUH: NỔ LỚN giữa cầu'],[T.boom+0.1,'kn_boom_low',0.6,null,'+ lớp trầm: sóng nổ quét cầu, dây cáp rung'],
       [T.boom+0.5,'ep3_klunk',0.45,null,'+ 4 phi tiêu chệch cắm xuống mặt đường quanh tâm nổ (lớp đuôi của vụ nổ)'],
       [T.smoke+1.6,'bat_grapple',0.5,2.8,'dây móc vút lên khỏi khói — Bat biến mất'],
@@ -293,12 +338,12 @@
     duckAuto:{decisive:[T.boom,T.det]},
     mus:[],   // 🔇 (anh 23/11) BỎ HẾT nhạc nền — anh tự lồng nhạc khi dựng; phim chỉ giữ tiếng hiệu ứng + đòn đánh
     theme:t=>theme(t), shots, panels,
-    impact:C.negFrames([T.beamHit],0.07,'inv',[T.boom]),
-    shake:t=>{ let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
+    impact:(nf=>t=>inAn(t)?0:nf(t))(C.negFrames([T.beamHit],0.07,'inv',[T.boom])),
+    shake:t=>{ if(inAn(t)) return 0; let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
       h(T.col,6,0.5); if(t>=T.fire&&t<T.cease) s=Math.max(s,1.5+1.5*seg(t,T.fire,T.fire+2)); h(T.beamHit,8,0.4); h(T.fl4,7,0.4); h(KNOCK,6,0.4); h(T.boom,18,1.1); h(T.det,20,1.2); return s; },
-    world, post(F,t){ const fx={shocks:[]}; if(F.panels) return fx; const sh=(a,x,y,z,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z,r:20+rm*eout(u),w:26,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,1.5*(1-u)); } };
+    world, post(F,t){ const fx={shocks:[]}; if(F.panels||inAn(t)) return fx; const sh=(a,x,y,z,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z,r:20+rm*eout(u),w:26,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,1.5*(1-u)); } };
       sh(T.col,-580,0,15,300,0.5,10); sh(T.huhF,-600,80,90,260,0.4,14); sh(T.boom,HITP[0],HITP[1],HITP[2],700,0.8,28); return fx; },
-    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH;
+    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH; if(inAn(t)){ animeComic(F,t); return; }
       detective(F,t); giantRing(F,t);
       if(t>=T.fl1&&t<T.pil) K.speedLines(F,{k:0.3,n:40,r0:0.45});
       if(t>=T.giant&&t<T.hole) K.speedLines(F,{k:0.4*seg(t,T.giant,T.hole),n:60,r0:0.5});
@@ -306,5 +351,5 @@
       if(t>=T.eyeB+0.1&&t<T.eyeB+0.2) K.flash(F,0.25,'#ffffff');
       K.sfxText(F,'POP POP POP',VW*0.26,VH*0.3,{t0:T.fire+0.2,life:0.8,px:54,rot:-8,col:'#ffd6a0'});
       K.letterbox(F,t>=T.perch&&t<T.scan?0.7:(t>=T.ring&&t<T.det?0.6:0));
-      K.vignette(F,t>=T.boom&&t<T.clear?0.7:0.5); } });
+      K.vignette(F,t>=T.boom&&t<T.clear?0.7:0.5); } }));
 })();
