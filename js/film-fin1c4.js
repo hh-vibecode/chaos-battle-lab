@@ -57,6 +57,7 @@
   const K=CineKit, {seg,lerp,clamp,hash}=K, E=K.EASE, eio=E.eio, eout=E.eout, ein=E.ein, C=K.cam||null, TAU=Math.PI*2;
   const FX=()=>window.CineKitFx;
   // ⚡ vệt tốc độ cao dùng chung (js/fin1-fight.js) — nạp nếu xem riêng cảnh này
+  if(!window.VfxBoom){ try{ const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c4.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:''; const x=new XMLHttpRequest(); x.open('GET',BASE+'vfx-boom.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }   // 💥 nấm lửa mô phỏng Blender
   if(!window.Fin1Anime){ try{ const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c4.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:''; const x=new XMLHttpRequest(); x.open('GET',BASE+'fin1-anime.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }   // 🎌 khung đánh anime dùng chung
   if(!window.Fin1Fight){ try{ const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c4.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:''; const x=new XMLHttpRequest(); x.open('GET',BASE+'fin1-fight.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   // 9/11: chèn chuỗi BÀNH TRƯỚNG LÃNH ĐỊA (dom → dEye → dImp → dVoid → dIn → dOut, ~5.1s) → mọi mốc từ imp trở đi lùi +4.0s (cảnh 46s → 50s)
@@ -254,6 +255,15 @@
     return {x,y,z,im,sm,lean}; }
 
   // ───────── HIỆU ỨNG riêng ─────────
+  // ⚪ (08/12, mẫu anh gửi) SHINRA = VÒM TRẮNG phồng từ tâm, NUỐT thành phố (nhìn từ trên: khối cầu trắng rực, viền xanh ngọc, mép răng cưa nơi nhà bị nuốt)
+  //   bán kính đi đúng tốc sóng sập nhà (4300/s) → toà nào bị vòm chạm là sập; tới mép hố CR_R thì tắt
+  const BSZ=48000;   // bề ngang ô mô phỏng nấm lửa điểm tụ (đv thế giới) — nấm cao ~21000, vượt hẳn mọi toà
+  function shinraDome(F,t){ if(t<T.sh||t>=TCZ) return; const r=Math.min(CR_R,4300*(t-T.sh)+120); const P=K.proj(F.B,PCX,r*0.38,0); if(!P) return; const R=r*P.s, fr=Math.floor(t*24);
+    F.list.push({d:P.d-r*1.1, fn:()=>{ const g=F.g; g.save();
+      const gl=g.createRadialGradient(P.x,P.y,R*0.9,P.x,P.y,R*1.45); gl.addColorStop(0,'rgba(120,255,225,0.55)'); gl.addColorStop(1,'rgba(120,255,225,0)'); g.fillStyle=gl; g.fillRect(P.x-R*1.5,P.y-R*1.5,R*3,R*3);   // quầng xanh ngọc
+      g.beginPath(); for(let i=0;i<=72;i++){ const an=i/72*TAU, j=1+(Math.sin(an)>0.1?0.05*(hash(i*3.1+fr)-0.3):0.01*hash(i)); const x=P.x+Math.cos(an)*R*j, y=P.y+Math.sin(an)*R*j; i?g.lineTo(x,y):g.moveTo(x,y); } g.closePath();   // mép dưới răng cưa (nhà bị nuốt)
+      const core=g.createRadialGradient(P.x-R*0.2,P.y-R*0.25,R*0.1,P.x,P.y,R); core.addColorStop(0,'#ffffff'); core.addColorStop(0.75,'#f6fffb'); core.addColorStop(1,'#bff8ea'); g.fillStyle=core; g.fill();
+      g.lineWidth=Math.max(2,R*0.025); g.strokeStyle='rgba(90,240,210,0.9)'; g.stroke(); g.restore(); }}); }
   function orb(F,x,y,z,r,col,a){ if(a<=0.01) return; const P=K.proj(F.B,x,y,z); if(!P) return; const R=r*P.s;
     F.list.push({d:P.d-40, fn:()=>{ const g=F.g; g.save(); g.globalCompositeOperation='lighter';
       let gr=g.createRadialGradient(P.x,P.y,0,P.x,P.y,R*2.6); gr.addColorStop(0,`rgba(${col},${0.55*a})`); gr.addColorStop(1,`rgba(${col},0)`); g.fillStyle=gr; g.fillRect(P.x-R*2.6,P.y-R*2.6,R*5.2,R*5.2);
@@ -491,6 +501,15 @@
       for(let i=0;i<3;i++){ const s=fr*11+i*3; bolt(g,Q.x,Q.y,Math.PI+(hash(s)-0.5)*2.4,Ry*(0.35+0.4*hash(s+1)),Ry*0.03,s,i%2?'white':'purple',false); }
       g.restore(); }}); }
   // 💥 NỔ TÍM trên không: lõi trắng → vỏ cầu tím viền sắc nở nhanh, sét tím toả, đĩa xung kích ngang cắt mây
+  // 💜 (08/12 mẫu anh: "vụ nổ to phải như này") khối nổ tím MÔ PHỎNG Blender (VFX_BOOM_SIM_PURPLE, cel 4 tông) giữa trời:
+  //   bản mô phỏng mọc từ đất (đáy phẳng) → vẽ 2 nửa: nửa trên như cũ + nửa dưới LẬT NGƯỢC tối hơn = khối cầu nổ lơ lửng, nở rồi tan dần
+  const PSIM={frames:40,cols:6,px:384,ph:294,fps:15};
+  function purpleSim(F,x,y,z,t,t0,W){ const u=t-t0; if(u<0||u>=3.4) return; const im=F.I.SIMP; if(!im||!im.naturalWidth) return; const M=PSIM;
+    const fi=Math.min(M.frames-1,Math.floor(Math.floor(u*M.fps/2)*2)), ex=Math.max(0,u-M.frames/M.fps), a=1-Math.max(0,(u-2.6)/0.8), c=fi%M.cols, r=Math.floor(fi/M.cols);
+    const P=K.proj(F.B,x,y,z); if(!P) return; const sz=W*P.s*(1+0.06*ex), sh=sz*M.ph/M.px, cut=sh*0.82;   // nửa dưới khung bỏ phần đáy phẳng
+    F.list.push({d:P.d-45, fn:()=>{ const g=F.g; g.save(); g.globalAlpha=a;
+      g.save(); g.translate(P.x,P.y); g.scale(1,-0.85); g.filter='brightness(0.62)'; g.drawImage(im,c*M.px,r*M.ph,M.px,M.ph*0.82,-sz/2,-cut,sz,cut); g.restore();   // nửa dưới lật, tối (khuất sáng)
+      g.drawImage(im,c*M.px,r*M.ph,M.px,M.ph*0.82,P.x-sz/2,P.y-cut,sz,cut); g.restore(); }}); }
   function purpleBlast(F,x,y,z,t,t0){ const u=seg(t,t0,t0+2.0); if(t<t0||u>=1) return; const P=K.proj(F.B,x,y,z); if(!P) return; const fr=Math.floor(t*16);
     const Rw=180+2900*eout(Math.min(1,u*1.6)), R=Rw*P.s, a=1-ein(u);
     F.list.push({d:P.d-50, fn:()=>{ const g=F.g; g.save(); g.globalCompositeOperation='lighter';
@@ -622,9 +641,9 @@
     S(T.dEye,T.dOut,{tx:CRASH_X+60,ty:100,tz:0,dist:300,yaw:0,pitch:-14,fov:46}),   // dưới lớp mắt / hư không vẽ trên màn hình (vòng bung lộ thế giới quanh Gojo)
     S(T.dOut,T.imp,{tx:CRASH_X+300,ty:520,tz:0,dist:2700,yaw:90,pitch:-7,fov:56},{tx:CRASH_X+300,ty:560,tz:0,dist:2450,yaw:92,pitch:-8,fov:56}),   // TỪ NGOÀI: vòm sao trồi lên giữa đống đổ nát
     S(T.imp,T.sh,{tx:PCX+900,ty:0,tz:600,dist:11000,yaw:-18,pitch:60,fov:52}),
-    S(T.sh,TCZ,{tx:PCX+900,ty:0,tz:600,dist:11000,yaw:-18,pitch:60,fov:52}),        // GÓC CHIM: nhà đổ rạp từ tâm ra → sóng chạm vòm
+    S(T.sh,TCZ,{tx:PCX-500,ty:0,tz:0,dist:16000,yaw:-18,pitch:72,fov:50},{tx:PCX-500,ty:0,tz:0,dist:14500,yaw:-20,pitch:72,fov:50},'eout'),   // (08/12) GÓC CHIM CAO hơn mái nhà: thấy VÒM TRẮNG Shinra phồng từ tâm nuốt thành phố, chạm vòm lãnh địa        // GÓC CHIM: nhà đổ rạp từ tâm ra → sóng chạm vòm
     S(TCZ,TCZ+ZF*ZPH.flash,{tx:ZP.x,ty:ZP.y,tz:0,dist:3600,yaw:-55,pitch:6,fov:52}),   // (16/11) DỪNG THỜI GIAN: cận điểm chạm trên mép vòm — dồn về 1 điểm, câm lặng, tích tụ
-    S(TCZ+ZF*ZPH.flash,T.wave,{tx:ZP.x,ty:1400,tz:0,dist:16000,yaw:-25,pitch:28,fov:56}),   // loé → NỔ càn quét cả vùng (toàn cảnh rộng)
+    S(TCZ+ZF*ZPH.flash,T.wave,{tx:ZP.x,ty:4500,tz:0,dist:15000,yaw:-25,pitch:20,fov:58}),   // (08/12 mẫu anh) máy TRONG thành phố, cao hơn mái nhà nhìn xuống: thành phố trải tới chân trời, NẤM LỬA vươn cao hơn hẳn   // loé → NỔ càn quét cả vùng (toàn cảnh rộng)
     S(T.wave,T.rest,{tx:CRASH_X+300,ty:800,tz:0,dist:4200,yaw:-55,pitch:10,fov:56,ox:-0.1},{tx:CRASH_X+300,ty:800,tz:0,dist:4000,yaw:-57,pitch:10,fov:56,ox:-0.1},'lin'),   // sát đất cạnh vòm, nhìn về tâm
     S(T.rest,T.land-0.6,{tx:0,ty:300,tz:0,dist:5200,yaw:-35,pitch:20,fov:50},{tx:0,ty:300,tz:0,dist:5040,yaw:-33,pitch:19,fov:50}),
     S(T.land-0.6,T.land,{tx:PCX,ty:SKYY+40,tz:0,dist:560,yaw:-20,pitch:-38,fov:50},{tx:PCX,ty:SKYY+40,tz:0,dist:520,yaw:-24,pitch:-40,fov:50}),   // góc thấp nhìn lên Pain lơ lửng trên trời trước khi rơi
@@ -638,7 +657,8 @@
     S(37.8,T.heave,{tx:520,ty:120,tz:0,dist:1600,yaw:-28,pitch:20,fov:52},{tx:520,ty:120,tz:0,dist:1520,yaw:-28,pitch:20,fov:52}),   // (16/11) góc rộng chếch: cả vòng mặt đất chấn vỡ quanh Pain (rồi khung LOÉ THẦN phủ lên)
     S(T.heave,T.up,{tx:530,ty:100,tz:0,dist:240,yaw:-24,pitch:-14,roll:-6,fov:48},{tx:530,ty:100,tz:0,dist:220,yaw:-26,pitch:-16,roll:-7,fov:48}),
     S(T.up,T.imp2,{tx:470,ty:500,tz:0,dist:800,yaw:-20,pitch:-60,fov:58},{tx:470,ty:1600,tz:0,dist:1100,yaw:-26,pitch:-64,fov:58}),
-    S(T.imp2,T.rest2,{tx:200,ty:300,tz:0,dist:2400,yaw:-20,pitch:-34,fov:62},{tx:200,ty:320,tz:0,dist:2300,yaw:-16,pitch:-33,fov:62}),    // GÓC GIUN từ hố nhìn nổ tím trên trời
+    S(T.imp2,T.boom,{tx:200,ty:300,tz:0,dist:2400,yaw:-20,pitch:-34,fov:62},{tx:200,ty:320,tz:0,dist:2360,yaw:-19,pitch:-34,fov:62}),
+    S(T.boom,T.rest2,{tx:300,ty:1700,tz:0,dist:3400,yaw:-18,pitch:-40,fov:66},{tx:300,ty:1750,tz:0,dist:3300,yaw:-16,pitch:-40,fov:66}),   // (08/12) GÓC GIUN lùi + ngẩng: trọn KHỐI NỔ TÍM mô phỏng giữa trời    // GÓC GIUN từ hố nhìn nổ tím trên trời
     S(T.rest2,T.face,{tx:0,ty:220,tz:0,dist:3800,yaw:-90,pitch:3,fov:50},{tx:0,ty:220,tz:0,dist:3600,yaw:-90,pitch:3,fov:50}),
     S(T.face,T.face+1.2,{tx:0,ty:70,tz:0,dist:1250,yaw:0,pitch:-4,fov:44,oy:0.05},{tx:0,ty:70,tz:0,dist:1210,yaw:0,pitch:-4,fov:44,oy:0.05}),
     S(T.face+1.2,T.cuG2,{tx:86,ty:90,tz:-81,dist:1000,yaw:-80,pitch:-3,fov:46},{tx:86,ty:90,tz:-81,dist:960,yaw:-79,pitch:-3,fov:46}),   // trung two-shot: sau vai Gojo (tiền cảnh trái) nhìn sang Pain
@@ -648,7 +668,7 @@
     S(T.wide,T.DUR,{tx:0,ty:160,tz:0,dist:1500,yaw:0,pitch:-3,fov:48},{tx:0,ty:200,tz:0,dist:2100,yaw:0,pitch:-2,fov:48},'eout') ];
 
   const HITS=[[T.clash,0,'220,200,255'],[5.3,100,'140,200,255'],[6.9,-60,'140,200,255'],[8.45,-115,'210,150,255'],[10.35,0,'255,230,255'],[11.95,60,'160,200,255']];
-  const IMP=C?C.negFrames([T.heave+0.25],0.07,'inv',[T.clash,10.35,T.push,T.sh,T.boom]):()=>0;   // 12/11: bản cũ chớp 12 lần / 50s → chỉ 6 cú quyết định
+  const IMP=C?C.negFrames([T.heave+0.25],0.07,'inv',[T.clash,10.35,T.push,T.boom]):()=>0;   /* (08/12) bỏ T.sh: đoạn Shinra giãn ×4 → 2 khung đỏ / âm bản thành 0.56s trắng che VÒM */   // 12/11: bản cũ chớp 12 lần / 50s → chỉ 6 cú quyết định
   const at=(t,a,d)=>t>=a&&t<a+d;
   // ───────── CHUYỂN CẢNH che khung (10/11, học fight-1 qua TransNetV2 — meme-anime-lab/playbook/luat.md mục Chuyển cảnh) ─────────
   // ═════════ 🎌 ĐOẠN ANIME 3.5s kiểu JJK (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt) — chèn ĐÚNG khung VA NHAU MẠNH (giây gốc AX) ═════════
@@ -717,7 +737,7 @@
   // 12/11 tối (anh: bản giãn đều "lê thê", phải NHANH – CHẬM ĐAN XEN): tràng đòn chạy nhanh hơn gốc (×0.85–0.9), mỗi hiệp 1 nhịp THỞ rõ (×1.6–2.2),
   //   đoạn truyện / dư chấn về tốc độ gốc, chỉ giữ chậm chỗ căng thật (lãnh địa, Pain gồng đỡ Hollow Purple, đối mặt cuối). [giây cũ a, b, hệ số]
   const RETIME=[[0,2.2,1.3],[2.2,3.6,2.2],[3.6,4.05,0.5],[4.05,4.55,0.75],[4.55,5.0,0.8],[5.0,5.8,0.75],[5.8,6.3,0.8],[6.3,7.45,0.8],[7.45,8.15,0.9],[8.15,9.4,0.8],[9.4,10.0,1.2],[10.0,10.56,0.75],[10.56,10.561,3500],[10.561,10.95,0.75],   /* 🎌 (08/12) đoạn anime 3.5s tại cú VA NHAU MẠNH (AX=10.45, AZ=0.001) */[10.95,11.6,0.8],
-    [11.6,12.6,1.1],[12.6,13.8,1.1],   /* (16/11 anh: tay đôi nhanh hơn) trao đổi ×0.75–0.8, chỉ 1 nhịp thở ngắn giữa trận (9.4–10) */[13.8,16.6,1],[16.6,18.0,1.5],[18.0,21.5,1.0],[21.5,26.6,1.4],[26.6,TCZ,1.0],[TCZ,TCZ+ZF,ZX/ZF],[TCZ+ZF,29.8,1.0],[29.8,34.6,1.0],[34.6,35.9,1.0],[35.9,38.6,1.6],[38.6,41.7,1.0],
+    [11.6,12.6,1.1],[12.6,13.8,1.1],   /* (16/11 anh: tay đôi nhanh hơn) trao đổi ×0.75–0.8, chỉ 1 nhịp thở ngắn giữa trận (9.4–10) */[13.8,16.6,1],[16.6,18.0,1.5],[18.0,21.5,1.0],[21.5,26.6,1.4],[26.6,T.sh,1.0],[T.sh,TCZ,4.0],   /* (08/12) giãn ×4: thấy rõ VÒM TRẮNG Shinra nuốt thành phố từ trên cao */[TCZ,TCZ+ZF,ZX/ZF],[TCZ+ZF,29.8,1.0],[29.8,34.6,1.0],[34.6,35.9,1.0],[35.9,38.6,1.6],[38.6,41.7,1.0],
     [41.7,43.2,2.397],[43.2,45.6,1.15],[45.6,47.0,1.7],[47.0,50.0,1.3]];
   const RT=(()=>{ let n=0; return RETIME.map(([a,b,k])=>{ const o={a,b,k,n0:n}; n+=(b-a)*k; o.n1=n; return o; }); })();
   const Rold=tn=>{ for(const r of RT) if(tn<r.n1) return r.a+(tn-r.n0)/r.k; const L=RT[RT.length-1]; return L.b+(tn-L.n1); };   // giây mới → giây cũ
@@ -737,7 +757,7 @@
       GD1:'assets/img/cine/FIN_G_DODGE_1.png', GD2:'assets/img/cine/FIN_G_DODGE_2.png', GD3:'assets/img/cine/FIN_G_DODGE_3.png',
       PP1:'assets/img/cine/FIN_P_PUNCH_1.png', PP2:'assets/img/cine/FIN_P_PUNCH_2.png', PP3:'assets/img/cine/FIN_P_PUNCH_3.png', PP4:'assets/img/cine/FIN_P_PUNCH_4.png',
       mB:'assets/img/cine/MVD_GOJO_BLAST.png', dB:'assets/img/cine/MVD_PAIN_PUSH.png', mK:'assets/img/cine/MVD_GOJO_KB.png', dK:'assets/img/cine/MVD_PAIN_KB.png',
-      mG:'assets/img/mewingcat/MEW_GOJO_IMG.webp', dP:'assets/img/depressedcat/DP_PAIN_IMG.webp', VBG:'assets/img/mewingcat/MEW_VOID_BG.jpg', VRING:'assets/img/mewingcat/MEW_VOID_RING.webp', HPO:'assets/img/cine/FIN_HP_ORB.png', HPT:'assets/img/cine/FIN_HP_TRAIL.png',   // (16/11) Hollow Purple vẽ GPT trên nền đen (cộng sáng): cầu xoáy + đường hầm khi bay
+      mG:'assets/img/mewingcat/MEW_GOJO_IMG.webp', dP:'assets/img/depressedcat/DP_PAIN_IMG.webp', SIMF:'assets/img/cine/VFX_BOOM_SIM_FIRE.png', SIMP:'assets/img/cine/VFX_BOOM_SIM_PURPLE.png', VBG:'assets/img/mewingcat/MEW_VOID_BG.jpg', VRING:'assets/img/mewingcat/MEW_VOID_RING.webp', HPO:'assets/img/cine/FIN_HP_ORB.png', HPT:'assets/img/cine/FIN_HP_TRAIL.png',   // (16/11) Hollow Purple vẽ GPT trên nền đen (cộng sáng): cầu xoáy + đường hầm khi bay
      
       // (13/11 anh: "trừ cảnh giao tranh tay chân thì dùng nguyên bản meme") — lãnh địa = ảnh GỐC Gojo Cat chỉ kéo băng bịt mắt lên; còn lại = ảnh gốc y nguyên
       G6:'assets/img/cine/FIN_G6_EYE.png', G7:'assets/img/mewingcat/MEW_GOJO_IMG.webp', G9:'assets/img/mewingcat/MEW_GOJO_IMG.webp', P6:'assets/img/depressedcat/DP_PAIN_IMG.webp', P7:'assets/img/depressedcat/DP_PAIN_IMG.webp', P8:'assets/img/cine/FIN_P8.png', P9:'assets/img/depressedcat/DP_PAIN_IMG.webp',
@@ -793,13 +813,13 @@
     // 🎬 EDIT kiểu CapCut / AMV (16/11, skill edit-video): impact frame 2 màu đặc ở cú quyết định, duotone lúc dồn lực, cháy trắng ở vụ nổ, đổi màu liên tục ở chiêu, tách RGB sau va chạm
     impact:t=>{ if(inAn(t)) return 0; { const u=zu(t); if(u>=0&&u<=1) return 0; }   // 3 khung impact của điểm tụ vẽ tay trong zoneScreen
       if(at(t,T.rest-0.18,0.18)) return 0; const E=K.edit;
-      return E.first(E.impacts(t,T.clash,6,'blue',2), E.impacts(t,10.35,6,'blue',2), E.impacts(t,T.push,10,'red',2), E.impacts(t,T.sh-0.02,12,'red',2),
+      return E.first(E.impacts(t,T.clash,6,'blue',2), E.impacts(t,10.35,6,'blue',2), E.impacts(t,T.push,10,'red',2), E.impacts(t,T.sh-0.02,1,'red',2),
         E.impacts(t,T.dImp,8,'blue',2), E.impacts(t,T.fire,10,'purple',2), E.impacts(t,T.heave+0.25,10,'purple',1), E.impacts(t,T.boom,8,'purple',2)) || IMP(t); },
     grade:t=>{ if(inAn(t)) return null; const E=K.edit; { const u=zu(t); if(u>=0&&u<ZPH.flash) return {sat:lerp(1,0.12,Math.min(1,u/ZPH.conv)),bright:lerp(1,0.8,Math.min(1,u/ZPH.conv))}; const b=zBlast(t); if(b>=0&&b<1.6) return {bright:1+1.6*(1-b/1.6),contrast:1.2,white:Math.max(0,1-b/0.5)}; }   // lặng: rút hết màu · sau nổ: phơi sáng cao rồi hạ dần (photon còn toả)
       return E.mix(
         E.rgb(t,T.clash+0.2,0.6,10), E.rgb(t,10.55,0.6,10), E.zoom(t,T.push-0.15,0.15,0.35), E.rgb(t,T.push+0.33,0.9,14),
         E.duotone(t,T.cast,T.sh-0.02,'#300504','#ff4a30',0.3,0.85),                                  // Pain dồn lực Shinra: cả khung đỏ – đen
-        E.burn(t,T.sh+0.38,T.sh+0.9,0.13), E.rgb(t,T.sh+1.03,1.0,18),                              // nổ Shinra: cháy trắng dần → giữ trắng → tách RGB nhạt dần
+        E.rgb(t,T.sh+1.03,1.0,18),   /* (08/12) bỏ cháy trắng cả khung lúc Shinra — để thấy VÒM TRẮNG nuốt thành phố */                              // nổ Shinra: cháy trắng dần → giữ trắng → tách RGB nhạt dần
         E.invert(t,T.dImp+0.9,2),        // bành trướng lãnh địa: 2 khung âm bản lúc hố mở (08/12 bỏ đổi màu liên tục + đường hầm — lãnh địa giữ đúng màu ảnh gốc)
         E.cycle(t,T.smoke+0.2,T.fire,3,-40), E.zoom(t,T.fire+0.33,0.16,0.4), E.rgb(t,T.fire+0.33,0.8,14),   // Hollow Purple tụ (đổi màu đỏ ↔ xanh ↔ tím) → bắn: đường hầm + tách RGB
         E.rgb(t,T.block,1.4,6+8*Math.abs(Math.sin(t*20))), E.duotone(t,T.heave-0.8,T.heave-0.34,'#3a0806','#ff6a50',0.12,0.42),   // đỡ cầu: rung tách màu · dồn sức hất: tím – đen
@@ -811,7 +831,7 @@
       if(t>=T.cast&&t<T.imp) s=Math.max(s,1.5+2*seg(t,T.cast,T.imp)); if(t>=T.block&&t<T.heave) s=Math.max(s,3.5); return s; },
     world(F,t){ const I=F.I, th=theme(t); const g0=gojo(hs(t)), p0=pain(hs(t));
       pano(F,t,th);   // 🌄 phông vẽ sau mọi toà nhà
-      ruinGround(F,t);
+      ruinGround(F,t); shinraDome(F,t);
       for(const b of BL) drawBuilding(F,b,t,th);
       if(t>=T.cuG&&t<T.dash+0.05){ const k=seg(t,T.cuG,T.dash);   // ⚡ (16/11) gồng mở trận: Gojo vô hạn (vòng gợn xanh) · Pain trọng lực (mảnh vụn xoáy HÚT về Pain)
         for(let i=0;i<3;i++){ const ph=((t-T.cuG)*0.9+i/3)%1; K.ring(F,-420,0,40+260*ph,6,0.55*(1-ph)*k,'130,190,255'); }
@@ -864,12 +884,16 @@
         for(const [yy,k] of [[250,0.75],[700,0.5],[1300,0.3]]){ const rr=r-yy*0.35; if(rr>0) hring(F,PCX,yy,0,rr,200,fa*k,'255,240,225'); }   // 11/11: tường sóng nén dựng đứng ở mặt sóng
         for(let i=0;i<18;i++){ const an=i/18*TAU+0.17, P0=Math.min(r,9000); K.smoke(F,{x:PCX+Math.cos(an)*P0,z:Math.sin(an)*P0,y:0,t0:t-0.01,n:1,spread:10,rise:500,life:0.6,size:700,seed:900+i,a:0.35*fa,tint:'150,118,90'}); }
         orb(F,PCX,SKYY,0,260+120*Math.sin(t*10),'255,250,240',1-seg(t,T.sh,T.sh+1.2)); }
-      if(t>=T.sh){ const glowA=1-seg(t,T.sh,T.sh+0.5); if(glowA>0) orb(F,PCX,SKYY,0,1600*eout(seg(t,T.sh,T.sh+0.5)),'255,240,220',glowA); }
+      if(t>=T.sh){ const glowA=1-seg(t,T.sh,T.sh+0.1); if(glowA>0) orb(F,PCX,SKYY,0,700*eout(seg(t,T.sh,T.sh+0.1)),'255,240,220',glowA); }   // (08/12) loé ngắn + nhỏ: không che VÒM TRẮNG bên dưới (máy góc chim nhìn qua Pain)
       // 💥 (16/11) ĐIỂM TỤ NỔ: lửa phồng thành NHIỀU KHỐI CẦU (kiểu Anno) rồi hoá khói, sóng xung kích quét cả thành phố
       { const b=zBlast(t); if(b>=0&&b<5){ const g1=eout(Math.min(1,b/1.4));
-        for(let i=0;i<9;i++){ const ox=(hash(i*3.1+50)-0.5)*1800*g1, oy=hash(i*3.7+51)*1400*g1, r=(500+2600*g1)*(0.55+0.6*hash(i*4.3+52)), cool=Math.min(1,Math.max(0,(b-0.25)/1.2));
+        if(window.VfxBoom) VfxBoom.simSprite(F,b,{t0:-0.32,key:'SIMF',meta:{frames:50,cols:6,px:768,ph:549,fps:15,ground:[0.5,1]},x:ZP.x,z:0,size:BSZ,twos:true,hold:true});   // 💥 (08/12 mẫu anh) NẤM LỬA mô phỏng Blender (t = giây kể từ nổ)
+        { const HM=BSZ*549/768, warm=(y,r,a)=>{ const P=K.proj(F.B,ZP.x,y,0); if(!P||a<=0.01) return; const R=r*P.s; F.list.push({d:P.d-60, fn:()=>{ const g=F.g; g.save(); g.globalCompositeOperation='lighter'; const gr=g.createRadialGradient(P.x,P.y,0,P.x,P.y,R); gr.addColorStop(0,'rgba(255,236,200,'+a+')'); gr.addColorStop(0.35,'rgba(255,150,60,'+(0.7*a)+')'); gr.addColorStop(1,'rgba(255,90,30,0)'); g.fillStyle=gr; g.fillRect(P.x-R,P.y-R,R*2,R*2); g.restore(); }}); };
+          warm(HM*0.6,BSZ*0.26,0.85*Math.max(0,1-b/3.2)); warm(HM*0.25,BSZ*0.14,0.7*Math.max(0,1-b/2.4)); }   // 🔥 lõi nấm RỰC cam – trắng (mẫu anh: nổ to sáng rực, nguội dần thành khói)
+        { const HM=BSZ*549/768; for(const [yy,r0,dl] of [[HM*0.62,0.42,0.25],[HM*0.36,0.22,0.4],[HM*0.8,0.55,0.55]]){ const k=eout(Math.min(1,Math.max(0,(b-dl)/1.6))); if(b>dl) hring(F,ZP.x,yy,0,BSZ*(r0*0.4+r0*1.1*k),260,0.9*(1-Math.max(0,(b-dl-1.4)/1.6)),'255,244,226'); } }   // vòng sóng NGANG sáng quanh mũ + thân nấm
+        if(b<0.9) for(let i=0;i<9;i++){ const ox=(hash(i*3.1+50)-0.5)*1800*g1, oy=hash(i*3.7+51)*1400*g1, r=(500+2600*g1)*(0.55+0.6*hash(i*4.3+52)), cool=Math.min(1,Math.max(0,(b-0.25)/1.2));
           const col=cool<0.5?'255,'+Math.round(250-80*cool*2)+','+Math.round(235-160*cool*2):Math.round(255-130*(cool-0.5)*2)+','+Math.round(170-70*(cool-0.5)*2)+','+Math.round(75+20*(cool-0.5)*2);
-          orb(F,ZP.x+ox,ZP.y+oy,(hash(i*5.9+53)-0.5)*1200*g1,r,col,Math.max(0,1-b/4.2)); }
+          orb(F,ZP.x+ox,ZP.y+oy,(hash(i*5.9+53)-0.5)*1200*g1,r,col,Math.max(0,1-b/4.2)*(1-b/0.9)); }   // cầu lửa CHỚP đầu tiên (mờ dần, nhường nấm mô phỏng)
         for(let i=0;i<3;i++){ const rr=300+11000*eout(Math.min(1,(b-i*0.12)/2.0)); if(b>i*0.12) K.ring(F,ZP.x,0,rr,420-i*90,0.95*(1-b/2.4)*(1-i*0.25),'255,240,220'); }
         if(b>0.02){ K.smoke(F,{x:ZP.x,z:0,t0:TCZ+ZF,n:34,spread:7000,rise:1400,life:7,size:1500,seed:4321,a:0.6,tint:'122,96,80'}); K.debris(F,{x:ZP.x,y:300,z:0,t0:TCZ+ZF,n:70,speed:4200,life:2.6,size:220,seed:4333,col:'#3a3034'}); } } }
       // bụi dày sau Shinra: phủ cả hố
@@ -903,7 +927,7 @@
         K.debris(F,{x:bx+60,y:20,z:0,t0:tl,n:40,speed:1500,life:1.6,size:16,seed:611,col:'#4a3e44'}); K.smoke(F,{x:bx+60,z:0,t0:tl,n:18,spread:800,rise:160,life:2,size:200,seed:612,a:0.55,tint:'130,104,96'});
         for(let j=0;j<7;j++){ const tj=tl+0.06+j*0.1; if(t<tj) continue; const yj=150+3200*ein(seg(tj,tl,T.imp2)), u=seg(t,tj,tj+0.7); if(u<1) hring(F,bx,yj,0,100+620*eout(u),40,0.85*(1-u),'215,160,255'); } }   // vòng âm thanh nối nhau dọc đường bay
       // NỔ TÍM trên không
-      if(t>=T.boom){ const bx=pain(T.heave).x-90, by=150+3200; purpleBlast(F,bx,by,0,t,T.boom);
+      if(t>=T.boom){ const bx=pain(T.heave).x-90, by=150+3200; purpleBlast(F,bx,by,0,t,T.boom); purpleSim(F,bx,by,0,t,T.boom+0.05,13000);
         for(let i=0;i<2;i++){ const uu=seg(t,T.boom+i*0.15,T.boom+1.8+i*0.15); orb(F,bx,by,0,400+5200*eout(uu),'200,140,255',0.22*(1-uu)); } }
       if(t>=T.rest2&&t<T.face+1){ for(let i=0;i<24;i++){ const ph=((t-T.rest2)*0.3+hash(i*3.3))%1; orb(F,-2000+4000*hash(i*1.7),2400-2200*ph,-1000+2000*hash(i*2.9),14,'210,170,255',0.6*(1-ph)); } }
       // đối diện: bụi bay ngang, vòng ánh 2 phe dưới chân
@@ -941,7 +965,7 @@
         if(u>0.8) K.flash(F,(u-0.8)/0.2,'#fff6ea'); }
       if(t>=T.rest&&t<T.rest+0.5) K.flash(F,1-seg(t,T.rest,T.rest+0.5),'#fff6ea');
       // loé
-      if(at(t,T.push,0.05)) K.flash(F,0.6,'#ffffff'); if(at(t,T.sh,0.08)) K.flash(F,0.9,'#fff'); if(at(t,T.fire,0.05)) K.flash(F,0.55,'#d6b8ff');
+      if(at(t,T.push,0.05)) K.flash(F,0.6,'#ffffff'); if(at(t,T.sh,0.03)) K.flash(F,0.7,'#fff'); if(at(t,T.fire,0.05)) K.flash(F,0.55,'#d6b8ff');
       if(t>=T.boom&&t<T.boom+0.8) K.flash(F,0.8*(1-seg(t,T.boom,T.boom+0.8)),'#e6ccff');
       if(t>=T.boom+0.3&&t<T.face){ g.save(); g.globalCompositeOperation='lighter'; const a=0.3*(1-seg(t,T.boom+0.3,T.face)); const gr=g.createRadialGradient(VW*0.5,0,0,VW*0.5,0,VW); gr.addColorStop(0,`rgba(190,120,255,${a})`); gr.addColorStop(1,'rgba(190,120,255,0)'); g.fillStyle=gr; g.fillRect(0,0,VW,VH); g.restore(); }
       // chia khung: phủ màu 2 phe + vạch

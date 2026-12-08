@@ -33,7 +33,7 @@ ds.cache_frame_start = 1; ds.cache_frame_end = N; ds.use_adaptive_domain = False
 ds.alpha = -0.15;   # bụi nguội hơi nặng (bám đất), khí nóng vẫn bốc nhờ beta
 ds.beta = BETA; ds.vorticity = 0.22; ds.time_scale = TS
 ds.use_dissolve_smoke = True; ds.dissolve_speed = 70; ds.use_dissolve_smoke_log = True
-ds.burning_rate = 0.55; ds.flame_smoke = 1.8; ds.flame_vorticity = 0.5; ds.flame_ignition = 1.25; ds.flame_max_temp = 3.0
+ds.burning_rate = opt('--burn', 0.55);   # (08/12) --burn thấp = lửa cháy LÂU hơn (nổ phép kiểu anime: lõi lửa còn sáng khi nấm đã bốc) ds.flame_smoke = 1.8; ds.flame_vorticity = 0.5; ds.flame_ignition = 1.25; ds.flame_max_temp = 3.0
 ds.use_noise = False
 try: ds.cache_data_format = 'OPENVDB'
 except Exception: pass
@@ -178,7 +178,10 @@ Fn = max(1e-6, float(np.percentile(np.concatenate([p[2][p[2] > 1e-3] for p in pr
 
 C = lambda *c: np.array(c, np.float32)
 SMOKE = [C(.24, .19, .20), C(.45, .38, .36), C(.70, .62, .55), C(.94, .88, .78)]
-WARM = [C(.42, .16, .12), C(.74, .34, .17), C(.95, .60, .30), C(1.0, .86, .60)]   # khói ĐƯỢC LỬA HẮT SÁNG (gần lửa) — cel 2 vùng, không chuyển mờ
+WARM = [C(.42, .16, .12), C(.74, .34, .17), C(.95, .60, .30), C(1.0, .86, .60)]
+if PAL == 'purple':   # (08/12, mẫu anh gửi) khói TÍM ĐEN, gần lửa hắt hồng tím — không ra khói nâu
+    SMOKE = [C(.12, .06, .18), C(.26, .14, .36), C(.46, .30, .58), C(.78, .64, .88)]
+    WARM = [C(.40, .08, .38), C(.72, .20, .62), C(.96, .50, .86), C(1.0, .84, .96)]   # khói ĐƯỢC LỬA HẮT SÁNG (gần lửa) — cel 2 vùng, không chuyển mờ
 FIREP = {'fire': [C(.66, .16, .08), C(.95, .44, .10), C(1, .80, .24), C(1, .98, .88)],
          'cyan': [C(.16, .30, .70), C(.16, .66, 1), C(.56, .96, 1), C(1, 1, 1)],
          'purple': [C(.30, .10, .60), C(.62, .30, 1), C(.88, .70, 1), C(1, 1, 1)]}[PAL]

@@ -508,10 +508,10 @@
  },
  {
   "t0": 33.75,
-  "t1": 34.4,
+  "t1": 35.119,
   "co": "toàn",
   "goc": "chim",
-  "hanhDong": "SHINRA TENSEI: sóng lan tròn, nhà đổ rạp từ tâm ra → sóng chạm quả cầu lãnh địa",
+  "hanhDong": "SHINRA TENSEI: VÒM TRẮNG phồng từ tâm nuốt thành phố (góc chim), nhà sập theo mép vòm → vòm chạm quả cầu lãnh địa",
   "loai": "ra chiêu",
   "anh": [],
   "sfx": [
@@ -522,8 +522,8 @@
   "ghiChu": "âm bản đỏ"
  },
  {
-  "t0": 34.4,
-  "t1": 36.85,
+  "t0": 35.119,
+  "t1": 37.569,
   "co": "cận",
   "goc": "ngang",
   "hanhDong": "DỪNG THỜI GIAN: Shinra chạm lãnh địa — năng lượng dồn về 1 điểm, CÂM LẶNG tuyệt đối, rồi tích tụ (sét xanh / cam, vụn bị hút)",
@@ -535,11 +535,11 @@
   "ghiChu": ""
  },
  {
-  "t0": 36.85,
-  "t1": 39.06,
+  "t0": 37.569,
+  "t1": 39.779,
   "co": "toàn",
   "goc": "chim",
-  "hanhDong": "loé chữ thập → impact frame → điểm tụ NỔ thành nhiều khối cầu lửa, sóng quét sập cả vùng",
+  "hanhDong": "loé chữ thập → impact frame → điểm tụ NỔ: nấm lửa mô phỏng Blender + vòng sóng ngang quanh mũ nấm, sóng quét sập cả vùng",
   "loai": "nổ lớn",
   "anh": [],
   "sfx": [
@@ -551,8 +551,8 @@
   "ghiChu": "impact trắng – đen"
  },
  {
-  "t0": 39.06,
-  "t1": 40.06,
+  "t0": 39.779,
+  "t1": 40.779,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "sát đất cạnh vòm: tường sóng ập tới, vòm đứng vững",
@@ -564,8 +564,8 @@
   "ghiChu": "→ trắng xoá"
  },
  {
-  "t0": 40.06,
-  "t1": 41.65,
+  "t0": 40.779,
+  "t1": 42.369,
   "co": "toàn",
   "goc": "chim",
   "hanhDong": "quãng lặng: hố khổng lồ, bụi nâu, nhà trơ gốc",
@@ -575,8 +575,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 41.65,
-  "t1": 42.26,
+  "t0": 42.369,
+  "t1": 42.979,
   "co": "trung",
   "goc": "giun",
   "hanhDong": "góc thấp nhìn lên Pain lơ lửng trên trời trước khi rơi",
@@ -588,8 +588,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 42.26,
-  "t1": 43.86,
+  "t0": 42.979,
+  "t1": 44.579,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "Pain rơi xuống, đập đất giữa hố, bụi bật vòng",
@@ -605,8 +605,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 43.86,
-  "t1": 44.86,
+  "t0": 44.579,
+  "t1": 45.579,
   "co": "cận",
   "goc": "ngang",
   "hanhDong": "cận Pain, máy đẩy chậm vào mặt, nhìn vào khói",
@@ -618,8 +618,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 44.86,
-  "t1": 45.66,
+  "t0": 45.579,
+  "t1": 46.379,
   "co": "toàn",
   "goc": "qua vai",
   "hanhDong": "trong khói ánh xanh + đỏ, bóng Gojo",
@@ -636,8 +636,8 @@
   "ghiChu": "chữ HOLLOW PURPLE"
  },
  {
-  "t0": 45.66,
-  "t1": 46.16,
+  "t0": 46.379,
+  "t1": 46.879,
   "co": "trung",
   "goc": "ngang",
   "hanhDong": "cầu tím xé khói lao thẳng vào máy",
@@ -649,8 +649,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 46.16,
-  "t1": 47.25,
+  "t0": 46.879,
+  "t1": 47.969,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "Pain đỡ cầu bằng trường lực, bị đẩy trượt lùi",
@@ -664,8 +664,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 47.25,
-  "t1": 48.21,
+  "t0": 47.969,
+  "t1": 48.929,
   "co": "cận",
   "goc": "chéo",
   "hanhDong": "cận Pain gồng đỡ",
@@ -679,8 +679,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 48.21,
-  "t1": 49.16,
+  "t0": 48.929,
+  "t1": 49.879,
   "co": "trung",
   "goc": "chéo",
   "hanhDong": "cầu ép, Pain cày nền",
@@ -692,8 +692,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 49.16,
-  "t1": 50.45,
+  "t0": 49.879,
+  "t1": 51.169,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "toàn: Pain trượt lùi trước cầu tím",
@@ -705,8 +705,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 50.45,
-  "t1": 51.08,
+  "t0": 51.169,
+  "t1": 51.799,
   "co": "cận",
   "goc": "giun",
   "hanhDong": "Pain dồn hết sức ALMIGHTY PUSH, hất cầu lên",
@@ -720,8 +720,8 @@
   "ghiChu": "âm bản"
  },
  {
-  "t0": 51.08,
-  "t1": 51.78,
+  "t0": 51.799,
+  "t1": 52.499,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "theo cầu tím bay vút lên trời",
@@ -734,8 +734,8 @@
   "ghiChu": ""
  },
  {
-  "t0": 51.78,
-  "t1": 52.08,
+  "t0": 52.499,
+  "t1": 52.799,
   "co": "toàn",
   "goc": "giun",
   "hanhDong": "co lại trước nổ",
@@ -745,11 +745,11 @@
   "ghiChu": "co lại rồi bùng"
  },
  {
-  "t0": 52.08,
-  "t1": 53.58,
+  "t0": 52.799,
+  "t1": 54.299,
   "co": "toàn",
   "goc": "giun",
-  "hanhDong": "NỔ TÍM trên không, ánh tím phủ thành phố",
+  "hanhDong": "NỔ TÍM giữa trời: khối mây nổ tím mô phỏng Blender nở tròn, vòng sóng ngang, ánh tím phủ thành phố (góc giun lùi + ngẩng)",
   "loai": "nổ lớn",
   "anh": [],
   "sfx": [
@@ -760,8 +760,8 @@
   "ghiChu": "âm bản đỏ"
  },
  {
-  "t0": 53.58,
-  "t1": 57.58,
+  "t0": 54.299,
+  "t1": 58.299,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "quãng lặng: hạt tím rơi, trời quang",
