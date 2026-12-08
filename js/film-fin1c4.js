@@ -84,17 +84,23 @@
     GP1:140, GP2:138, GP3:138, GP4:138, GD1:140, GD2:117, GD3:128, PP1:136, PP2:139, PP3:139, PP4:140};   // sprite sheet đòn (10/11): cao theo px trong sheet × tỉ lệ khung đứng thủ thế = G1/P1
 
   // ───────── THÀNH PHỐ 2.5D: đại lộ dọc trục x (Gojo trái, Pain phải), nhà 2 bên |z| ≥ 1100, toà chắn cuối đường bên trái ─────────
-  const BL=[];
+  const BL=[], CR_R=6000, CR_RIM=1800, CITY_X0=-16000, CITY_X1=16000, CITY_ROWS=8;   // 🏙️ (anh 08/12) thành phố bao kín mọi phía · hố Shinra bán kính CR_R ở trung tâm
   (function build(){ let sd=1;
     for(const side of [-1,1]) for(let row=0;row<3;row++){ let x=-2550; const z0=1100+row*1350;
       while(x<4600){ const w=650+380*hash(sd*1.3), d=700+350*hash(sd*2.1), st=row===0?4+Math.floor(5*hash(sd*3.7)):10+Math.floor(18*Math.pow(hash(sd*4.9),1.3));
         BL.push({x0:x,x1:x+w,z0:side>0?z0:-z0-d,z1:side>0?z0+d:-z0,h:st*STY,st,seed:sd,hue:hash(sd*5.3)}); x+=w+140+260*hash(sd*6.1); sd++; } }
+    { let se=50000; const mk=(x,w,z0,d,side,row)=>{ const st=row===0?4+Math.floor(5*hash(se*3.7)):10+Math.floor(18*Math.pow(hash(se*4.9),1.3)); BL.push({x0:x,x1:x+w,z0:side>0?z0:-z0-d,z1:side>0?z0+d:-z0,h:st*STY,st,seed:se,hue:hash(se*5.3)}); se++; };
+      for(const side of [-1,1]) for(let row=0;row<CITY_ROWS;row++){ const z0=1100+row*1350, mine=BL.filter(b=>(side>0?b.z0===z0:b.z1===-z0));   // 3 dãy sát đại lộ (đã duyệt) giữ nguyên, chỉ nối dài 2 đầu · dãy 4–8 mới
+        const xr0=mine.length?Math.min(...mine.map(b=>b.x0))-140:null, xr1=mine.length?Math.max(...mine.map(b=>b.x1))+140:CITY_X0;
+        if(xr0!=null){ let x=xr0; while(x>CITY_X0){ const w=650+380*hash(se*1.3), d=700+350*hash(se*2.1); mk(x-w,w,z0,d,side,row); x-=w+140+260*hash(se*6.1); } }
+        let x=xr1; while(x<CITY_X1){ const w=650+380*hash(se*1.3), d=700+350*hash(se*2.1), gap=140+260*hash(se*6.1); mk(x,w,z0,d,side,row); x+=w+gap; } }
+      for(const [xa,xb] of [[CITY_X0,-3500],[7200,CITY_X1]]){ let x=xa; while(x<xb){ const w=700+400*hash(se*1.3), st=8+Math.floor(14*hash(se*4.9)); BL.push({x0:x,x1:Math.min(xb,x+w),z0:-950,z1:950,h:st*STY,st,seed:se,hue:hash(se*5.3)}); x+=w+160+240*hash(se*6.1); se++; } } }   // nhà chắn 2 đầu đại lộ (xa) → nhìn dọc đường không thấy đất trống
     BL.push({x0:-3350,x1:CRASH_X-50,z0:-950,z1:950,h:14*STY,st:14,seed:777,hue:0.4,crash:true});   // toà chắn cuối đại lộ (Gojo đâm vào)
     for(const b of BL){ b.cx=(b.x0+b.x1)/2; b.cz=(b.z0+b.z1)/2; const dd=Math.hypot(b.cx-PCX,b.cz)||1, r1=hash(b.seed*1.7), r2=hash(b.seed*2.9), r3=hash(b.seed*4.3);
-      b.ta=T.sh+dd/4300+(r1-0.5)*0.22;                         // lệch thời điểm từng toà
-      b.hf=dd<4500?0.86+0.1*r2:0.5+0.45*r2; b.dur=0.35+0.95*r3;   // gần tâm: san gần phẳng · xa tâm: còn trơ khung cao thấp khác nhau · sập nhanh / chậm khác nhau
+      b.ta=dd<CR_R+CR_RIM?T.sh+dd/4300+(r1-0.5)*0.22:1e9;   // lệch thời điểm từng toà · NGOÀI vành hố: đứng nguyên (Shinra khoét 1 miếng ở trung tâm)
+      b.hf=dd<CR_R?(dd<4500?0.86+0.1*r2:0.7+0.25*r2):(0.2+0.4*r2)*(1-(dd-CR_R)/CR_RIM); b.dur=0.35+0.95*r3;   // trong hố san gần phẳng · vành hố sập dở (thấp dần ra ngoài)   // gần tâm: san gần phẳng · xa tâm: còn trơ khung cao thấp khác nhau · sập nhanh / chậm khác nhau
       b.lean=(0.1+0.45*hash(b.seed*6.1))*(r1<0.15?0:1); b.ldx=(b.cx-PCX)/dd; b.ldz=b.cz/dd;   // nghiêng ngả RA XA tâm Shinra (vài toà sụp thẳng)
-      b.ta=Math.min(b.ta,TCZ+ZF+0.02+Math.hypot(b.cx-ZP.x,b.cz)/7000);   // (16/11) vụ nổ ĐIỂM TỤ quét sập mọi toà quanh đó theo sóng nổ (nhanh hơn sóng Shinra)
+      if(b.ta<1e8) b.ta=Math.min(b.ta,TCZ+ZF+0.02+Math.hypot(b.cx-ZP.x,b.cz)/7000);   // (16/11) vụ nổ ĐIỂM TỤ quét sập mọi toà quanh đó theo sóng nổ (nhanh hơn sóng Shinra)
       if(!b.crash&&[[b.x0,b.z0],[b.x1,b.z0],[b.x0,b.z1],[b.x1,b.z1]].every(([x,z])=>Math.hypot(x-DOME_C,z)<DOME_R*0.95)) b.ta=1e9; } })();   // 🛡️ nằm TRỌN trong vòm lãnh địa của Gojo → đứng vững
   const fogMix=(c,f,k)=>c.map((v,i)=>Math.round(lerp(v,f[i],k)));
   // màu trung bình 1 dải ảnh (y0–y1 theo tỉ lệ cao) — nhớ lại theo ảnh · mẫu lặp của ảnh theo từng context vẽ
@@ -126,7 +132,7 @@
     g.fillStyle=gb; g.fillRect(xL,hy-ih*s*0.02,xR-xL,yB-hy+ih*s*0.02+1); }
   function drawBuilding(F,b,t,th){ const B=F.B, k=t>=b.ta?eout(seg(t,b.ta,b.ta+(b.dur||0.55))):0, h=b.h*(1-(b.hf||0.93)*k), lean=k*(b.lean||0);   // k = độ đổ (sóng Shinra) · mỗi toà đổ 1 kiểu
     const crashShake=(b.crash&&t>=T.push+0.95&&t<T.push+1.6)?(hash(Math.floor(t*40))-0.5)*30:0;
-    const pc=K.proj(B,b.cx,h*0.5,b.cz); if(!pc) return;
+    const pc=K.proj(B,b.cx,h*0.5,b.cz); if(!pc) return; { const rr=Math.max(b.x1-b.x0,b.z1-b.z0,h)*pc.s; if(pc.x+rr<-F.VW*0.2||pc.x-rr>F.VW*1.2||pc.y-rr>F.VH*1.3||pc.y+rr<-F.VH*0.6) return; }   // ngoài khung: bỏ (thành phố lớn)
     F.list.push({d:pc.d+Math.max(b.x1-b.x0,b.z1-b.z0)*0.35, fn:()=>{ const g=F.g, cam=B.pos, fogK=clamp((pc.d-2500)/9000,0,0.85)*((t>=T.imp&&t<T.wave)?0.22:1), fog=th.fogRGB;
       const base=th.bld(b), lit=k<0.2&&t<T.sh+0.2;
       const P=(x,y,z)=>K.proj(B,x+crashShake+(b.ldx||0)*lean*y,y,z+(b.ldz||0)*lean*y);   // nghiêng: đỉnh lệch ra xa tâm nổ
@@ -391,10 +397,10 @@
     if(t<T.heave+0.3&&Math.floor(t*14)%2===0) for(let i=0;i<1;i++){ const fr=Math.floor(t*14)+i*31; F.list.push({d:-1e6, fn:()=>{ const P=K.proj(F.B,cx+(hash(fr)-0.5)*700,20,cz+(hash(fr+1)-0.5)*400); if(!P) return; bolt(F.g,P.x,P.y,-Math.PI/2+(hash(fr+2)-0.5)*1.4,260*P.s+60,4,fr,'red',true); }}); }   // sét đỏ chớp quanh
     K.smoke(F,{x:cx,z:cz,t0:t0+0.3,n:16,spread:900*(1+burst),rise:220,life:2.2,size:260,seed:611,a:0.5,tint:'150,40,36'}); }
   // 🏚️ SAU SHINRA: nền vỡ lõm tan nát khắp nơi (hố lõm + mảng vỡ + vết nứt dài) — hiện dần theo sóng (4300/s), trừ trong vòm lãnh địa
-  const RUIN=Array.from({length:90},(_,i)=>{ const an=hash(i*2.7)*TAU, r=500+7500*Math.sqrt(hash(i*6.1)), x=PCX+Math.cos(an)*r, z=Math.sin(an)*r*0.7; return {x,z,R:120+420*hash(i*3.9),seed:i,ta:T.sh+r/4300+0.1}; }).filter(c=>Math.hypot(c.x-DOME_C,c.z)>DOME_R+c.R);
+  const RUIN=Array.from({length:90},(_,i)=>{ const an=hash(i*2.7)*TAU, r=500+(CR_R-600)*Math.sqrt(hash(i*6.1)), x=PCX+Math.cos(an)*r, z=Math.sin(an)*r*0.7; return {x,z,R:120+420*hash(i*3.9),seed:i,ta:T.sh+r/4300+0.1}; }).filter(c=>Math.hypot(c.x-DOME_C,c.z)>DOME_R+c.R);
   function ruinGround(F,t){ if(t<T.sh+0.05||t>=T.face+30) return; const B=F.B;
     { const k=E.eout(seg(t,T.sh+0.05,T.sh+0.6)); groundDisk(F,PCX,0,1500*k,'rgba(14,10,12,0.72)','rgba(120,96,96,0.6)',7,7,40); groundDisk(F,PCX,0,700*k,'rgba(6,4,6,0.6)',null,9,4,30); }   // hố lõm lớn giữa (tâm Shinra), lõm sâu ở giữa
-    for(let i=0;i<16;i++){ const an=i/16*TAU+hash(i*1.3)*0.3, L=Math.min(9000,(t-T.sh)*4300); if(L<100) continue; const pts=[[PCX,0]]; let x=PCX, z=0; for(let j=1;j<=9;j++){ x+=Math.cos(an+(hash(i*13+j)-0.5)*0.7)*L/9; z+=Math.sin(an+(hash(i*17+j)-0.5)*0.7)*L/9*0.75; if(Math.hypot(x-DOME_C,z)<DOME_R) break; pts.push([x,z]); }
+    for(let i=0;i<16;i++){ const an=i/16*TAU+hash(i*1.3)*0.3, L=Math.min(CR_R*1.05,(t-T.sh)*4300); if(L<100) continue; const pts=[[PCX,0]]; let x=PCX, z=0; for(let j=1;j<=9;j++){ x+=Math.cos(an+(hash(i*13+j)-0.5)*0.7)*L/9; z+=Math.sin(an+(hash(i*17+j)-0.5)*0.7)*L/9*0.75; if(Math.hypot(x-DOME_C,z)<DOME_R) break; pts.push([x,z]); }
       if(pts.length>1) groundLine(F,pts,26,'rgba(10,6,8,0.85)'); }   // vết nứt dài toả khắp thành phố
     for(const c of RUIN){ if(t<c.ta) continue; groundDisk(F,c.x,c.z,c.R*E.eout(seg(t,c.ta,c.ta+0.35)),'rgba(16,11,13,0.68)','rgba(120,100,100,0.5)',c.seed,3,12); } }
   function godFlash(F,t,t0,t1){ if(t<t0||t>=t1) return; const g=F.g, VW=F.VW, VH=F.VH, im=F.I.dP; const c=im&&K.prep(im); if(!c) return; const u=seg(t,t0,t1), fl=Math.floor(t*30);
