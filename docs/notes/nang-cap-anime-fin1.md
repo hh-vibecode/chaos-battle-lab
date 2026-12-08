@@ -25,7 +25,7 @@ Anh: "t muốn các cảnh căng ở mỗi fight m nâng cấp hết đồ hoạ
 | Bat vs Pop + Huh `fin1f2` | 21 (chữ HUH đuổi) | 3s kiểu truyện tranh: khung chia ô manga, Bat lộn né giữa chữ HUH chậm, phi tiêu xẻ đôi chữ H, ô vỡ thành vụ nổ | ✅ Ver 922 (`animeComic`, AX=23.49 gốc → giây mới 23.49–26.49, thay cú ném cũ; sau đó +2.411s, phim 38.41s) |
 | Ninja vs Berserk `fin1f3` | 37.35 (nhát chém cuối) | 2s iaido: nền trắng phẳng, 2 bóng đen lao qua nhau, 1 vạch đỏ, khựng, rồi mới đứt | ✅ Ver 923 (`animeIai`, AX=T.cut+0.32 gốc → giây mới 37.95–39.95; bóng = ảnh NS + B_SWEEP tô đặc; sau đó +2.001s, phim 50.07s) |
 | Chill Guy vs Pain `fin1c6` | 13.2 (né 4 món đồ) | 2.5s chậm kiểu bullet-time: lướt né giữa cột đèn / mảng tường bay chậm, vệt mực, đồ lướt sượt mặt | ✅ Ver 924 (`animeBT`, AX=T.fire+0.31 gốc → giây mới 13.50–16.00; CG gốc + cột đèn / mảnh tường cắt từ FIN_C6_OBJS; phim 31.04s) |
-| Kết: Doge vs Catvader `fin1c7` | 18.9 (đấm trường lực) | 3s: nắm đấm Haki ép trường lực đỏ, vết nứt lan từng khung, sét đen, vỡ mảnh kính, impact frame | chưa |
+| Kết: Doge vs Catvader `fin1c7` | 18.9 (đấm trường lực) | 3s: nắm đấm Haki ép trường lực đỏ, vết nứt lan từng khung, sét đen, vỡ mảnh kính, impact frame | ✅ Ver 930 (`animeHaki`) |
 Kèm: vụ nổ lớn = mô phỏng Blender (`tools/blender/boom_sim.py`): Gojo vs Pain 33.35 (Shinra chạm lãnh địa) + 48.58 (nổ tím) · Bat 24.1 (nổ giữa cầu).
 
 ## Đợt 08/12 chiều (anh: domain theo game · thành phố to · vụ nổ như reel Pinterest · Friend dạng 1 như mẫu YouTube mXcMtyzfWhE 0–6s)
@@ -33,7 +33,8 @@ Kèm: vụ nổ lớn = mô phỏng Blender (`tools/blender/boom_sim.py`): Gojo 
 - ✅ Ver 926 fin1c4 thành phố 8 dãy mỗi bên, dài ±16 km, nhà chắn 2 đầu đại lộ; Shinra khoét hố CR_R=6000 ở tâm, ngoài vành đứng nguyên.
 - ✅ Ver 927 fin1c4 vụ nổ: Shinra = vòm trắng góc chim cao (giãn ×4, bỏ 2 khung đỏ/âm bản T.sh khỏi IMP vì giãn ra thành 0,56s trắng) · điểm tụ = nấm lửa SIMF cỡ BSZ=48000 + lõi rực cam trắng + vòng sóng ngang, máy trong thành phố · nổ tím = VFX_BOOM_SIM_PURPLE vẽ 2 nửa (nửa dưới lật, tối) thành khối cầu giữa trời, máy giun lùi + ngẩng (shot riêng T.boom→T.rest2).
 - ✅ Ver 928 fin1c7 Friend: ảnh FIN_FRIEND_FORM1.png (FE_FORM_1 ×4 điểm ảnh, bỏ viền trắng, KHÔNG mắt → frEyes tắt) · trời đứng yên nứt → cận Doge / Chill Guy ngước nhìn (lookUp, tông redB) → toàn rộng Friend hạ như thiên thạch qua khe mây tách đôi (skyUp có part / pa / behind).
-- Chưa: anime Doge vs Catvader (fin1c7 18.9) · XUẤT LẠI video các phim đã sửa (f2, f3, c4, c6, c7) bằng film-video.js — chờ anh duyệt ảnh out/review/fin1 rồi xuất từng phim.
+- ✅ Ver 930 fin1c7: anime ĐÁNH LÉN 2.2s (AX2=T.stab+0.6: khựng trắng đen chỉ kiếm đỏ → thời gian ngừng → Catvader trong bóng tối chỉ lộ mắt) + anime Doge vs Catvader 3s (AX=T.crack+0.05: nắm đấm Haki ép trường lực, nứt lan, cận Catvader sau kính nứt, 2 bóng đen nền đỏ). Ver 931 kiếm laze dày ×1.8 (anh: "lưỡi kiếm bé thế").
+- ✅ Ver 932 đã XUẤT LẠI video f2, f3, c6, c4, c7 + phát hành video/films.json.
 
 ## Soát trượt đã làm / còn
 - ✅ fin1c7 đã sửa (`M.pin` trong plateView): Pain thở (T.a1), Gojo tụ cầu (T.a3), Catvader sau lưng Gojo (T.split), Catvader lộ diện (T.reveal), Friend toàn cảnh (T.wide). fin1f1 đã sửa (`camZoom`: phóng cả khung): 6.8 bụi cây, 24.1 Chud, 25.3 + 28.4 ba toà nhà. CHƯA chụp soát.
