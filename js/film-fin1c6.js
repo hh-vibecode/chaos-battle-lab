@@ -8,7 +8,7 @@
 (function(){
   if(!window.CineKit || CineKit.films.fin1c6) return;
   const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1c6.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:'';
-  for(const [gl,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['Fin1City','fin1-city.js'],['Fin1Fight','fin1-fight.js']]) if(!window[gl]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
+  for(const [gl,f] of [['PIXI_FILTERS_GLSL','vendor/pixi-filters/glsl.js'],['Fin1City','fin1-city.js'],['Fin1Fight','fin1-fight.js'],['Fin1Anime','fin1-anime.js']]) if(!window[gl]){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+f+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   const K=CineKit, {seg,lerp,clamp,hash}=K, EA=K.EASE, eout=EA.eout, ein=EA.ein, eio=EA.eio, TAU=Math.PI*2, W=window.Fin1Fight;
   const T={ help:2.6, tilt:4.4, dive:5.8, crash:6.5, sense:7.2, turn:8.6, carHit:9.55, emerge:10.2, rin:11.1, lift:11.8, fire:13.4, f2:14.2, f3:15.0, f4:15.8, half:16.6, halfHit:17.05, clear:18.2, rage:19.4, rage2:20.9, say:21.9, block:22.8, nod:23.6, run:24.3, face:25.3, ready:26.7, DUR:28.3 };
   const H=120;
@@ -216,7 +216,35 @@
   function strobe(t){ for(const [t0,seq] of STROBES){ const L=seq.split(' '), i=Math.floor((t-t0)/FR); if(i>=0&&i<L.length) return {kind:L[i],t0}; } return null; }
   const IMPC={bw:{fg:'#000000',bg:'#ffffff'}, wb:{fg:'#ffffff',bg:'#000000'}};
   // ⏱️ nhanh – chậm đan xen: linh cảm / khói tan / thủ thế CHẬM · né, đập NHANH
-  const RETIME=[[0,T.help,1],[T.help,T.tilt,0.95],[T.tilt,T.dive,1],[T.dive,T.sense,0.9],[T.sense,T.turn,1.15],[T.turn,T.emerge,0.9],[T.emerge,T.fire,1],[T.fire,T.half,0.9],
+  // ═════════ 🎌 ĐOẠN ANIME 2.5s BULLET-TIME (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt · "ưu tiên dùng nguyên bản") ═════════
+  //   Chèn ở giây gốc AX (Chill Guy vừa bật nhảy, cột đèn sắp cắm xuống chỗ vừa đứng) — thế giới đứng hình (RETIME giãn 0.001s → AD giây), vẽ 2D toàn khung:
+  //   ① 1 khung impact trắng (thời gian ngừng) ② CHẬM: Chill Guy lơ lửng giữa cú nhảy trước trăng máu phẳng, bóng mờ vệt nhảy sau lưng, cột đèn trôi chậm sượt ngay dưới người,
+  //   vòng sóng không khí bám đuôi cột đèn (chất bullet-time), bụi đá lơ lửng ③ thời gian chạy lại: cột đèn vút xuống, loé trắng → cắt về cảnh gốc đúng lúc cột đèn cắm đất.
+  //   Ảnh: CG (Chill Guy gốc) + cột đèn / mảnh tường cắt từ FIN_C6_OBJS (đồ đã có trong phim) — không vẽ thêm.
+  const AX=T.fire+0.31, AZ=0.001, AD=2.5, au=t=>(t-AX)/AZ, inAn=t=>{ const u=au(t); return u>=0&&u<1; };
+  function objD(F,k,x,y,h,rot,a){ const im=F.I.OBJ; if(!im||!im.naturalWidth) return; const b=OB[k], g=F.g, w=h*b[2]/b[3]; g.save(); if(a!=null) g.globalAlpha=a; g.translate(x,y); g.rotate(rot||0); g.drawImage(im,b[0],b[1],b[2],b[3],-w/2,-h/2,w,h); g.restore(); }
+  function animeBT(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, VW=F.VW, VH=F.VH, s0=au(t)*AD, s=A.on2(s0), fr=Math.floor(s0*24);
+    const GY=VH*1.02, CH=VH*0.62, L0=[VW*1.35,VH*-0.1], L1=[VW*0.6,VH*1.08], dx=L1[0]-L0[0], dy=L1[1]-L0[1], ang=Math.atan2(dy,dx), LR=Math.atan2(-dx,dy), LH=VH*0.8;
+    const lamp=p=>[lerp(L0[0],L1[0],p),lerp(L0[1],L1[1],p)];
+    const cg=u=>({x:lerp(VW*0.56,VW*0.42,u), y:GY-VH*(0.1+0.14*Math.sin(Math.PI*(0.15+0.6*u))), rot:-0.15-0.16*u});
+    g.save();
+    if(s<0.12){ const c=cg(0); A.impactBW(F,VW,VH,[{key:'CG',x:c.x,y:c.y,h:CH,flip:true,rot:c.rot}],c.x,c.y-CH*0.5,true,31); g.restore(); return; }   // ① thời gian NGỪNG
+    const slow=s<2.1, u=slow?(s-0.12)/1.98:1, p=slow?lerp(0.5,0.8,u):lerp(0.8,1.1,eout(Math.min(1,(s-2.1)/0.15)));
+    A.cam(g,VW,VH,{z:1+0.08*u,r:lerp(-0.03,0.03,u)});
+    A.duo(g,VW,VH,'#0d0507','#9a1c16',{cx:0.47,cy:0.4,r:0.2});   // trời đen + trăng máu phẳng (cel)
+    for(let i=0;i<40;i++){ const x=(A.hash(i*3+1)*1.2-0.1)*VW+u*VW*0.02*(A.hash(i)-0.5), y=A.hash(i*5+2)*VH*0.95, r=1+2.5*A.hash(i*7+3); g.fillStyle='rgba(220,170,150,'+(0.25+0.4*A.hash(i*11))+')'; g.fillRect(x,y,r,r); }   // bụi lơ lửng (đứng gần im)
+    objD(F,'w3',VW*0.18+u*VW*0.015,VH*0.3-u*VH*0.01,VH*0.16,0.3+u*0.08,0.9); objD(F,'w2',VW*0.86-u*VW*0.01,VH*0.62,VH*0.2,-0.4-u*0.06,0.9);   // mảnh tường trôi chậm
+    const c=cg(u);
+    if(slow) for(let j=3;j>=1;j--){ const q=cg(Math.max(0,u-0.09*j-0.06)); A.fighter(F,'CG',q.x+j*VW*0.03,q.y+j*VH*0.012,CH,{flip:true,rot:q.rot,sil:'#c0463a',a:0.3}); }   // bóng mờ vệt nhảy
+    else A.smear(g,c.x+VW*0.25,c.y-CH*0.45,c.x,c.y-CH*0.45,CH*0.3,'90,20,16',0.7,'source-over');
+    A.fighter(F,'CG',c.x,c.y,CH,{flip:true,rot:c.rot,rim:'255,120,90',shade:'#14060a',shadeA:0.28});
+    const [lx,ly]=lamp(p);
+    if(slow) for(let i=1;i<=5;i++){ const ux=dx/Math.hypot(dx,dy), uy=dy/Math.hypot(dx,dy), rx=lx-ux*(LH*0.28+i*VH*0.085), ry=ly-uy*(LH*0.28+i*VH*0.085), R=VH*(0.05+0.028*i); A.ring(g,rx,ry,R*0.32,3,'255,225,205',0.75-0.12*i,{sq:1/0.32,rot:ang}); }   // vòng sóng không khí bám đuôi
+    else A.speed(g,VW,VH,ang,{n:34,col:'rgba(255,220,200,0.55)',seed:fr});
+    objD(F,'lamp',lx,ly,LH,LR,1);
+    if(s>=2.32){ g.restore(); g.save(); g.fillStyle='rgba(255,250,245,'+(s>=2.4?1:0.7)+')'; g.fillRect(0,0,VW,VH); }   // ③ loé trắng → cắt
+    g.restore(); }
+  const RETIME=[[0,T.help,1],[T.help,T.tilt,0.95],[T.tilt,T.dive,1],[T.dive,T.sense,0.9],[T.sense,T.turn,1.15],[T.turn,T.emerge,0.9],[T.emerge,T.fire,1],[T.fire,AX,0.9],[AX,AX+AZ,AD/AZ],[AX+AZ,T.half,0.9],   /* 🎌 (08/12) đoạn bullet-time 2.5s ở AX */
     [T.half,T.halfHit,0.9],[T.halfHit,T.clear,1.1],[T.clear,T.rage,1.1],[T.rage,T.say,1.1],[T.say,T.block,1],[T.block,T.face,1],[T.face,T.DUR,1.1]];
   const def={ id:'fin1c6', title:'Final 1 · Chill Guy', cast:['cry','chillguy','dp','mw'], sfxOk:{pd_truck_crash:'tiếng xe đâm CHUNG (không phải tiếng đặc trưng Poor Dog)'}, DUR:T.DUR, VW:960, VH:540, fadeIn:false, fadeOut:false, imgs:IMG, theme:t=>theme(t), shots, world,
     // 🔊 không nhạc nền (tiếng thành phố + đám đông) · LẶNG lúc linh cảm · tiếng va chạm NGẮT khi hết cú (anh 17/11)
@@ -227,6 +255,7 @@
             [T.carHit,'pd_truck_crash',1,0.58,'xe đâm sầm, lật nhào trên mặt đường — Chill Guy nhảy né kịp'],
       [T.emerge+0.2,'dp_rinnegan',0.8,T.lift-T.emerge-0.2,'Depressed (Pain) lơ lửng bước ra từ khói, Rinnegan loé'],
       [T.lift,'l2p_riser',0.6,T.fire-T.lift,'cột đèn, mảng tường bị hút lên lơ lửng quanh Pain'],
+      [AX+AZ*0.0080,'se_impact_stop',0.8,0.6,'🎌 anime bullet-time: thời gian NGỪNG giữa cú nhảy né cột đèn'],[AX+AZ*0.2800,'ep3_whoosh',0.45,1.2,'+ cột đèn trôi chậm sượt dưới người, gió kéo dài (lớp của bullet-time)'],[AX+AZ*0.8320,'se_whoosh_fast',0.7,0.4,'+ thời gian chạy lại: cột đèn vút xuống (lớp mở cú cắm đất)'],
       [T.fire+0.32,'se_rock_break',0.8,0.43,'cột đèn đập xuống chỗ Chill Guy vừa né'],[T.f2+0.32,'se_wall_break',0.8,0.43,'mảng tường lớn vỡ tung'],[T.f3+0.32,'kn_boom_low',0.65,0.5,'mảng tường nhỏ nổ bụi'],[T.f4+0.32,'cine_strongpunch',0.75,0.43,'mảng tường cuối rơi đập xuống đất'],
       [T.halfHit,'cine_impact_jr1',1,1.2,'NỬA TOÀ NHÀ đập trúng Chill Guy'],[T.halfHit+0.12,'se_tremor',0.5,1.0,'+ đất rung, bụi phủ kín (lớp của cú nện)'],
       [T.rage,'l2p_riser',0.6,T.rage2-T.rage,'cực cận: Chill Guy hoá bóng đen, 2 mắt trắng rực, nộ dâng lên'],[T.rage2,'chillguy_uppercut',0.9,T.say-T.rage2,'I\'M NOT CHILL ANYMORE: hào quang nộ bùng toàn thân'],[T.rage2+0.02,'kn_boom_low',0.55,0.5,'+ lớp nổ trầm: hào quang nộ BÙNG như vụ nổ, đất nứt (lớp của tiếng nộ)'],
@@ -235,17 +264,17 @@
     // 🎵 KHÔNG nhạc nền / tiếng nền (anh 18/11: anh tự thêm) — chỉ tim đập căng thẳng lúc linh cảm · TIM ĐẬP TO lúc nộ (tắt phụt khi hiện chữ) · câu Gojo CHỈ BẰNG CHỮ (anh 19/11: không lồng giọng)
     mus:[{src:'assets/audio/cine_heart.mp3',ra:T.sense+0.3,rb:T.turn,off:0,vol:0.6,fi:0.12,fo:0.12},
       {src:'assets/audio/cine_heart.mp3',ra:T.rage,rb:T.say,off:0,vol:1.0,fi:0.05,fo:0.02}],
-    impact:t=>{ const s=strobe(t); return s&&IMPC[s.kind]?IMPC[s.kind]:0; },
-    grade:t=>{ const s=strobe(t); if(t>=T.rage&&t<T.rage2) return null;   // khung nộ Gon: trắng tinh trên đen tuyệt đối (không chỉnh màu đè)
+    impact:t=>{ if(inAn(t)) return 0; const s=strobe(t); return s&&IMPC[s.kind]?IMPC[s.kind]:0; },
+    grade:t=>{ if(inAn(t)) return null; const s=strobe(t); if(t>=T.rage&&t<T.rage2) return null;   // khung nộ Gon: trắng tinh trên đen tuyệt đối (không chỉnh màu đè)
       if(s&&s.kind==='w') return {white:1}; if(s&&s.kind==='k') return {bright:0.02};
       if(t>=T.sense+0.5&&t<T.turn) return {sat:0.55,bright:0.92};   // linh cảm: màu nhạt đi
       const E=K.edit; return E.mix(E.burn(t,T.halfHit+0.34,T.halfHit+0.5,0.1),E.rgb(t,T.carHit+0.1,0.4,6),E.rgb(t,T.rage2+0.1,0.5,10),E.duotone(t,T.rage2,T.block,'#0a0000','#ff3a22',0.08,0.45)); },
-    shake:t=>{ let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
+    shake:t=>{ if(inAn(t)) return 0; let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
       if(t<T.sense) s=1; h(T.crash,10,0.5); h(T.carHit,14,0.6); for(const x of [T.fire,T.f2,T.f3,T.f4]) h(x+0.32,6,0.3); h(T.halfHit,24,1.0); h(T.rage,6,0.8); if(t>=T.rage&&t<T.block) s=Math.max(s,t<T.rage2?2:t<T.say?4:2); h(T.rage2,12,0.6);
       if(t>=T.ready) s=Math.max(s,1+2*seg(t,T.ready,T.DUR)); return s; },
-    post(F,t){ const fx={shocks:[]}, sh=(a,x,y,z,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z,r:20+rm*eout(u),w:30,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,0.3*(1-u)); } };
+    post(F,t){ if(inAn(t)) return {shocks:[]}; const fx={shocks:[]}, sh=(a,x,y,z,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({x,y,z,r:20+rm*eout(u),w:30,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,0.3*(1-u)); } };
       sh(T.crash,BX,40,BZ+200,700,0.5,16); sh(T.carHit,SAFE,40,SZ,600,0.5,20); sh(T.halfHit,DODGE[4],60,SZ,900,0.8,30); sh(T.rage,DODGE[4],80,EZ,500,0.7,16); sh(T.rage2,DODGE[4],100,EZ,800,0.7,24); return fx; },
-    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH;
+    screen(F,t){ const g=F.g, VW=F.VW, VH=F.VH; if(inAn(t)){ animeBT(F,t); return; }
       const s=strobe(t); if(s&&s.kind==='k'){ const L=VW*0.12, W=VH*0.008; g.save(); g.globalCompositeOperation='lighter'; g.fillStyle='rgba(255,255,255,0.95)';   // sao 4 cánh nhỏ ở tâm
         for(let i=0;i<4;i++){ const an=i*Math.PI/2, len=i%2?L*0.6:L, c=Math.cos(an), sn=Math.sin(an); g.beginPath(); g.moveTo(VW/2-sn*W,VH/2+c*W); g.lineTo(VW/2+c*len,VH/2+sn*len); g.lineTo(VW/2+sn*W,VH/2-c*W); g.closePath(); g.fill(); } g.restore(); }
       if(t>=T.dive&&t<T.dive+0.32) K.speedLines(F,{k:0.35,n:40,r0:0.45});

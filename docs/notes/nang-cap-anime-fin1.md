@@ -24,7 +24,7 @@ Anh: "t muốn các cảnh căng ở mỗi fight m nâng cấp hết đồ hoạ
 | Doge vs Chud `fin1f1` | 35.1 (roi xích vs đấm) | 3s kiểu One Punch: tràng đấm hàng chục bóng nắm đấm, xích đỏ quất xuyên, sét vàng-đen, cú cuối impact frame xích đứt | ✅ Ver 921 (`animeOPM`, AX=38.95 gốc → giây mới 35.68–38.68; vệt đấm = smear từ vai, bỏ bóng DZ vì trông như chó nhỏ bay) |
 | Bat vs Pop + Huh `fin1f2` | 21 (chữ HUH đuổi) | 3s kiểu truyện tranh: khung chia ô manga, Bat lộn né giữa chữ HUH chậm, phi tiêu xẻ đôi chữ H, ô vỡ thành vụ nổ | ✅ Ver 922 (`animeComic`, AX=23.49 gốc → giây mới 23.49–26.49, thay cú ném cũ; sau đó +2.411s, phim 38.41s) |
 | Ninja vs Berserk `fin1f3` | 37.35 (nhát chém cuối) | 2s iaido: nền trắng phẳng, 2 bóng đen lao qua nhau, 1 vạch đỏ, khựng, rồi mới đứt | ✅ Ver 923 (`animeIai`, AX=T.cut+0.32 gốc → giây mới 37.95–39.95; bóng = ảnh NS + B_SWEEP tô đặc; sau đó +2.001s, phim 50.07s) |
-| Chill Guy vs Pain `fin1c6` | 13.2 (né 4 món đồ) | 2.5s chậm kiểu Matrix: lướt né giữa cột đèn / mảng tường bay chậm, vệt mực, đồ lướt sượt mặt | chưa |
+| Chill Guy vs Pain `fin1c6` | 13.2 (né 4 món đồ) | 2.5s chậm kiểu bullet-time: lướt né giữa cột đèn / mảng tường bay chậm, vệt mực, đồ lướt sượt mặt | ✅ Ver 924 (`animeBT`, AX=T.fire+0.31 gốc → giây mới 13.50–16.00; CG gốc + cột đèn / mảnh tường cắt từ FIN_C6_OBJS; phim 31.04s) |
 | Kết: Doge vs Catvader `fin1c7` | 18.9 (đấm trường lực) | 3s: nắm đấm Haki ép trường lực đỏ, vết nứt lan từng khung, sét đen, vỡ mảnh kính, impact frame | chưa |
 Kèm: vụ nổ lớn = mô phỏng Blender (`tools/blender/boom_sim.py`): Gojo vs Pain 33.35 (Shinra chạm lãnh địa) + 48.58 (nổ tím) · Bat 24.1 (nổ giữa cầu).
 
