@@ -235,7 +235,7 @@
       const gr=g.createRadialGradient(x,y,0,x,y,R); gr.addColorStop(0,'rgba(255,255,255,'+a+')'); gr.addColorStop(0.45,'rgba('+col+','+a+')'); gr.addColorStop(1,'rgba('+col+','+(0.25*a)+')'); g.fillStyle=gr; g.beginPath(); g.arc(x,y,R,0,TAU); g.fill();
       const fr=Math.floor(t*16); if(fr%2===0&&window.VfxGL&&VfxGL.boltSet) VfxGL.boltSet(g,x,y,hash(fr*3)*TAU,R*2.2,Math.max(1.2,R*0.07),fr*7,{branches:false,core:'#fbf2ff',rim:'#b06aff',glow:'rgba(170,90,255,0.35)'}); }); }
   // lưỡi kiếm laze: quầng đỏ nhiều lớp + lõi trắng
-  function saber(g,x0,y0,x1,y1,w,a){ if(a<=0.01) return; g.save(); g.lineCap='round'; g.globalCompositeOperation='lighter';
+  function saber(g,x0,y0,x1,y1,w,a){ if(a<=0.01) return; w*=1.8;   /* (anh 08/12: "lưỡi kiếm bé thế") mọi kiếm laze dày lên */ g.save(); g.lineCap='round'; g.globalCompositeOperation='lighter';
     for(const [lw,c,al] of [[w*7,'255,30,20',0.16],[w*3.4,'255,50,30',0.42],[w*1.7,'255,120,90',0.8]]){ g.strokeStyle='rgba('+c+','+(al*a)+')'; g.lineWidth=lw; g.beginPath(); g.moveTo(x0,y0); g.lineTo(x1,y1); g.stroke(); }
     g.globalCompositeOperation='source-over'; g.strokeStyle='rgba(255,250,245,'+a+')'; g.lineWidth=Math.max(1,w*0.75); g.beginPath(); g.moveTo(x0,y0); g.lineTo(x1,y1); g.stroke(); g.restore(); }
   // mắt Rinnegan sáng (vòng tím + lõi trắng) tại 2 điểm đo
@@ -303,7 +303,7 @@
     lighter(g,()=>glowDot(g,VW*0.36,VH*0.72,VH*0.55,'255,40,30',0.45));
     const jit=hs?(hash(Math.floor(t*60))-0.5)*7:0;
     const m=meme(F,'GOJO',0,0,VH*1.24,{tone:'night',anchor:[PT.gojoBand[0],PT.gojoBand[1],VW*0.53+jit,VH*0.3+sag*VH*0.035],rot:0.05*sag,back:['255,50,40',0.6]});
-    const [ex,ey]=m.pt(PT.gojoChest[0],PT.gojoChest[1]), L=VH*0.5*eout(seg(t,T.stab,T.stab+0.06)), dx=-0.88, dy=0.47;
+    const [ex,ey]=m.pt(PT.gojoChest[0],PT.gojoChest[1]), L=VH*0.85*eout(seg(t,T.stab,T.stab+0.06)), dx=-0.88, dy=0.47;
     lighter(g,()=>{ glowDot(g,ex,ey,VH*0.22,'255,120,60',0.85*(1-0.5*sag)); glowDot(g,ex,ey,VH*0.06,'255,240,220',0.9); });
     saber(g,ex,ey,ex+dx*L,ey+dy*L,VH*0.012,1);
     lighter(g,()=>{ for(let i=0;i<18;i++){ const f=((lt*1.6)+hash(i+90))%1, an=-2.6+hash(i+91)*2.2, d=VH*0.35*f; g.fillStyle='rgba(255,'+(180+70*hash(i+92)|0)+',120,'+(1-f)+')'; g.fillRect(ex+Math.cos(an)*d,ey+Math.sin(an)*d+f*f*40,2.4,2.4); } });   // tia lửa toé ở vết đâm
@@ -741,7 +741,7 @@
   //   ① khựng: khung trắng đen, CHỈ lưỡi kiếm còn màu đỏ ② thời gian ngừng: cận Gojo bị xuyên ngực, ánh đỏ hắt lên, 3 cầu tím chập chờn TẮT dần
   //   ③ bóng tối sau vai Gojo: Catvader đen kịt hiện ra, CHỈ đôi mắt lộ dần (tiếng thở máy) ④ chớp đỏ → về cảnh gốc. Hướng lưỡi kiếm = cảnh gốc (xuống trái).
   const AX2=T.stab+0.6, AD2=2.2, au2=t=>(t-AX2)/AZ, inAn2=t=>{ const u=au2(t); return u>=0&&u<1; }, anyAn=t=>inAn(t)||inAn2(t), BDX=-0.88, BDY=0.47;
-  function blade(g,x,y,L,w,a){ if(a<=0.01) return; lighter(g,()=>{ g.lineCap='round'; for(const [lw,col] of [[w*5,'rgba(255,40,30,'+(0.35*a)+')'],[w*2.2,'rgba(255,70,50,'+(0.8*a)+')'],[w*0.8,'rgba(255,240,235,'+a+')']]){ g.strokeStyle=col; g.lineWidth=lw; g.beginPath(); g.moveTo(x,y); g.lineTo(x+BDX*L,y+BDY*L); g.stroke(); } }); }
+  function blade(g,x,y,L,w,a){ if(a<=0.01) return; w*=3; lighter(g,()=>{ g.lineCap='round'; for(const [lw,col] of [[w*5,'rgba(255,40,30,'+(0.35*a)+')'],[w*2.2,'rgba(255,70,50,'+(0.8*a)+')'],[w*0.8,'rgba(255,240,235,'+a+')']]){ g.strokeStyle=col; g.lineWidth=lw; g.beginPath(); g.moveTo(x,y); g.lineTo(x+BDX*L,y+BDY*L); g.stroke(); } }); }
   function animeStab(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, s0=au2(t)*AD2, s=A.on2(s0), fr=Math.floor(s0*12), gc=K.prep(F.I.GOJO);
     const gojoAt=(x,y,h)=>{ const w=gc?h*gc.sw/gc.sh:h*0.8; return [x+(PT.gojoChest[0]-0.5)*w, y-(1-PT.gojoChest[1])*h]; };
     g.save();
