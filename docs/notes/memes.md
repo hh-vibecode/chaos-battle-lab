@@ -443,6 +443,10 @@
   Chưa miễn được kiểu bị TÓM theo máy trạng thái của meme khác (Gigacat bê, Troll Face nuốt…) — xoá cờ đó sẽ hỏng chiêu của họ; cần thì bàn với anh.
 - 🎲 (anh 07/12) Bỏ luật 50% ra sổ Death Note ở lượt 1–2: mọi món ngẫu nhiên đều nhau (`_mwPickItem`), sổ + Excalibur vẫn 1 lần / trận.
 - 🎬 Kịch bản quay ép lần xoay 2 ra Excalibur: `tools/x/lab/steer-mx-xc.js` (anh cho phép, trận Maxwell vs Duolingo seed 6 sân space — luồng chạm mới: 5/10 seed Maxwell thắng bằng nhát chém).
+- 🌑 (anh 08/12, mẫu YouTube f1JT8z-3cV0 "Saber Alter Excalibur Morgan" — CHỈ lấy hình, tiếng video là nhạc phim có giọng hát → không dùng) GỒNG KIỂU SABER: rút ra → 0.45s sân TỐI OM (`_xcDark`, quầng sáng chừa quanh Maxwell + kiếm, thanh máu + hồi chiêu vẽ lại nổi trên lớp tối) →
+  0.9s dải sáng tím-hồng + hạt vàng từ KHẮP MÀN HÌNH xoáy hút vào lưỡi kiếm (`_xcGather`, không lưu trạng thái, tính theo nhịp) → k 0.78 cột sáng vọt lên, bóng tối ngả đỏ, sàn hắt đỏ → chém; tối tan sau khung va chạm.
+  Bỏ dải tím cũ (`_xcRibbons`); sóng viền lửa toả RA chỉ chạy sau k 0.78 (lúc đang hút vào không toả ra).
+  Tiếng mới (anh chê tiếng rút + gồng cũ chưa cool): `mx_xc_draw` "shiing" ngân (rút) · `mx_xc_dark` (tối ập xuống) · `mx_xc_gather` riser dâng tới đỉnh đúng nhát chém — bỏ chồng rock_break / shine / charge / aura.
 - ✅ 07/12: đã chạy thử (ép roll, Pop Cat 3000 máu: trúng đúng 1000; hạ gục giữa chừng vẫn chạy hết chuỗi) — Ver phát hành 07/12. Chưa: nghe tiếng trong video, đo cân bằng, roll tự nhiên.
 
 ## ♾️ Mewing Cat — KẾT 2: INFINITE VOID (anh 07/12) — khối `IV_*` / `_iv*` trong js/game.js (ngay trước `_mwPurpleDraw`)
