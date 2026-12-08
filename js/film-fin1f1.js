@@ -10,6 +10,7 @@
 (function(){
   if(!window.CineKit || CineKit.films.fin1f1) return;
   const BASE=((document.currentScript&&document.currentScript.src)||'js/film-fin1f1.js').replace(/film-[^\/]*$/,''), V=window.GAME_VERSION?'?v='+GAME_VERSION.build:'';
+  if(!window.Fin1Anime){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+'fin1-anime.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }   // 🎌 khung đánh anime dùng chung
   if(!window.Fin1Fight){ try{ const x=new XMLHttpRequest(); x.open('GET',BASE+'fin1-fight.js'+V,false); x.send(); (0,eval)(x.responseText); }catch(e){} }
   const K=CineKit, {seg,lerp,clamp,hash}=K, EA=K.EASE, eout=EA.eout, ein=EA.ein, eio=EA.eio, C=K.cam, TAU=Math.PI*2, VW=960, VH=540;
   const T={ strikeD:2.2, strikeK:2.55, landD:3.9, landK:4.4, look:5.4, lurk:6.8, bind:8.4, mlem:9.2, lick:9.5, frz:9.82, out:11.4, laugh:13.6, puzzle:15.2,
@@ -281,6 +282,39 @@
     NET_A.forEach((p,i)=>{ const k=clamp((t-T.release-0.04*i)/0.3,0,1); if(k<=0) return; const s=hd[i%2]; chain(F,chainPts(s,p,k<1?-50*(1-k):12,k<1?30*(1-k):2,t,k),10,{}); if(k>=1) sparks(g,p[0],p[1],T.release+0.04*i+0.3,t,14,120,'255,150,70',300+i); });
     if(t>=T.netDone) NET_X.forEach(([p,q],i)=>chain(F,chainPts(NET_A[p],NET_A[q],18,1,t,seg(t,T.netDone+0.03*i,T.netDone+0.03*i+0.25)),8,{})); }
 
+  // ═════════ 🎌 ĐOẠN ANIME 3s kiểu ONE PUNCH (anh 08/12: khung đánh anime ở cảnh giao tranh chủ chốt) — chèn ngay trước cú roi thứ ba (giây gốc AX) ═════════
+  //   Thế giới đứng hình (RETIME giãn 0.001s → AD giây), vẽ 2D toàn khung: ① 6 xích nung đỏ vây từ mép khung ② TRÀNG ĐẤM: Doge giữa khung, hàng chục VỆT ĐẤM vàng trắng từ vai phóng ra
+  //   phía trước như hàng chục nắm đấm, từng xích bị đấm văng (tia lửa + sao), nền vàng–trắng vạch đen kiểu manga, xen khung tối impact ③ 1 xích lẻn từ SAU LƯNG → impact đỏ
+  //   → cắt về cảnh gốc đúng lúc roi thứ ba quất trúng Doge. Vẽ trên 2 (12 hình/giây). Ảnh: DB (Buff Doge gốc) — không vẽ lại; vệt đấm = hiệu ứng (vệt nhoè + gai va chạm).
+  const AX=38.95, AZ=0.001, AD=3.0, au=t=>(t-AX)/AZ, inAn=t=>{ const u=au(t); return u>=0&&u<1; };
+  const OPC=[[-0.05,0.18],[1.05,0.1],[-0.05,0.62],[1.05,0.7],[0.3,-0.08],[0.72,-0.08]];   // 6 xích: điểm vào từ mép (tỉ lệ khung)
+  const OPH=[0.75,0.95,1.15,1.35,1.55,1.75];   // giây bị đấm văng của từng xích
+  function animeOPM(F,t){ const A=window.Fin1Anime; if(!A) return; const g=F.g, s0=au(t)*AD, s=A.on2(s0), fr=Math.floor(s0*24), CX=VW*0.5, CY=VH*0.5, DX=VW*0.5, DY=VH*1.12, DH=VH*0.86;
+    g.save();
+    const tip=(i,k)=>{ const [ex,ey]=OPC[i]; const ax=CX+(ex<0.5?-1:1)*VW*0.27, ay=ey<0?VH*0.14:CY+(ey>0.5?VH*0.12:-VH*0.12); return [lerp(ex*VW,ax,k),lerp(ey*VH,ay,k)]; };   // đầu xích dừng ở TẦM NẮM ĐẤM, ngoài thân
+    const chains=(base)=>{ for(let i=0;i<6;i++){ const [ex,ey]=OPC[i], hit=OPH[i]; let k=Math.min(1,s/0.5), off=0; if(s>=hit){ off=Math.min(1,(s-hit)/0.25); k=1-off; } if(k<=0.02) continue; const [x,y]=tip(i,k);
+        chain(F,chainPts([ex*VW,ey*VH],[x,y],20*(1-k)+off*60,12*(1-k)+off*30,t),10,{hot:base}); } };
+    if(s<0.55){   // ① xích vây
+      A.cam(g,VW,VH,{z:1+0.06*s/0.55}); A.duo(g,VW,VH,'#140304','#5a0a08',{cx:0.5,cy:0.55,r:0.34}); A.focus(g,VW,VH,CX,CY,{n:48,r0:0.34,col:'rgba(255,80,40,0.35)',seed:5});
+      A.fighter(F,'DB',DX,DY,DH,{rim:'255,200,80',shade:'#1a0806',shadeA:0.35}); chains(1);
+    } else if(s<2.15){   // ② TRÀNG ĐẤM
+      const bt=Math.floor((s-0.55)/0.1333), dark=bt%4===3, jit=(A.hash(fr)-0.5)*8;
+      A.cam(g,VW,VH,{z:1.06+0.02*Math.sin(bt*2.3),r:(A.hash(bt+90)-0.5)*0.08,x:jit,y:jit*0.4});
+      if(dark){ A.duo(g,VW,VH,'#050506'); A.focus(g,VW,VH,CX,CY,{n:64,r0:0.2,col:'#f4f1ec',seed:bt+3}); A.fighter(F,'DB',DX,DY,DH,{sil:'#f4f1ec'}); chains(0.3); g.restore(); return; }
+      A.duo(g,VW,VH,bt%2?'#ffd23a':'#fff3c4','#ffffff',{cx:0.5,cy:0.45,r:0.2}); A.focus(g,VW,VH,CX,CY,{n:72,r0:0.26,col:'rgba(20,12,6,0.85)',seed:bt+7});
+      A.fighter(F,'DB',DX+jit*0.5,DY,DH,{rim:'255,255,255',shade:'#3a2004',shadeA:0.12}); chains(1);
+      for(let j=0;j<10;j++){ const i=(j+bt)%6, [px,py]=tip(i,1), sx=A.hash(bt*9+j), side=px<CX?-1:1, ox=DX+side*DH*0.3, oy=DY-DH*0.7, ex=lerp(ox,px,0.6+0.4*sx)+(A.hash(bt*3+j)-0.5)*VW*0.05, ey=lerp(oy,py,0.6+0.4*sx)+(A.hash(bt*4+j)-0.5)*VH*0.1;
+        A.smear(g,ox,oy,ex,ey,VH*(0.045+0.035*sx),'70,34,8',0.55,'source-over'); A.smear(g,ox,oy,ex,ey,VH*(0.035+0.03*sx),'255,236,170',0.8);   /* viền mực tối dưới + vệt sáng trên */ A.spikes(g,ex,ey,VH*(0.05+0.05*sx),'255,255,255',0.85,bt*11+j,9); }
+      for(let i=0;i<6;i++){ const hit=OPH[i], d=s-hit; if(d>=0&&d<0.3){ const [x,y]=tip(i,1); A.spikes(g,x,y,VH*0.2*(1-d/0.3)+VH*0.05,'255,250,220',1-d/0.3,i*13,14); A.star4(g,x,y,VH*0.28*(1-d/0.3),'255,240,180',1-d/0.3); } }
+    } else {   // ③ xích lẻn từ sau lưng → impact đỏ
+      const k=Math.min(1,(s-2.15)/0.7);
+      if(k>=0.88){ A.duo(g,VW,VH,(fr%2)?'#000000':'#ff2a18'); A.fighter(F,'DB',DX,DY,DH,{sil:(fr%2)?'#ff2a18':'#000000'}); A.spikes(g,VW*0.62,VH*0.38,VH*0.4,(fr%2)?'255,42,24':'0,0,0',1,77,18); g.restore(); return; }
+      A.cam(g,VW,VH,{z:1.1+0.1*k,x:-VW*0.04*k}); A.duo(g,VW,VH,'#060203','#2a0606',{cx:0.62,cy:0.35,r:0.3});
+      A.fighter(F,'DB',DX,DY,DH,{shade:'#06030a',shadeA:0.72,rim:'255,60,40'});
+      chain(F,chainPts([VW*1.08,-VH*0.1],[lerp(VW*1.08,VW*0.62,eout(k)),lerp(-VH*0.1,VH*0.38,eout(k))],-30*(1-k),25*(1-k),t),12,{hot:1});
+      A.star4(g,lerp(VW*1.08,VW*0.62,eout(k)),lerp(-VH*0.1,VH*0.38,eout(k)),VH*0.12,'255,90,60',0.8);
+    }
+    g.restore(); }
   // ═════════ KHAI BÁO PHIM ═════════
   const S=(t0,t1)=>({t0,t1,a:{tx:0,ty:100,tz:0,dist:600,yaw:0,pitch:0,fov:50},ease:'lin'});
   const shots=SHOTS.map(s=>S(s[0],s[1]));
@@ -289,13 +323,14 @@
   // ⏱️ (anh 16/11: "không biết lúc nào nên nhanh nên chậm") NHỊP NHANH – CHẬM ĐAN XEN — [giây gốc a, b, hệ số]: >1 = chậm lại (tích tụ / căng / thở sau cú lớn), <1 = nhanh (bùng nổ)
   const RETIME=[[0,1.8,0.85],[1.8,2.2,0.6],[2.2,2.7,1],[2.7,3.6,0.7],[3.6,5.4,0.9],[5.4,6.8,0.85],[6.8,8.0,1],[8.0,8.3,0.6],[8.3,9.2,1],[9.2,9.75,0.8],[9.75,11.4,1.1],
     [11.4,13.6,1.0],[13.6,15.2,0.9],[15.2,16.4,1],[16.4,18.2,1.1],[18.2,19.6,1],[19.6,20.9,0.9],[20.9,21.65,0.8],[21.65,22.6,0.75],[22.6,23.3,0.6],[23.3,24.1,1],
-    [24.1,24.45,0.7],[24.45,25.3,1.2],[25.3,28.4,1],[28.4,30.4,0.7],[30.4,35.8,0.85],[35.8,36.8,1.2],[36.8,37.45,1.1],[37.45,38.2,0.9],[38.2,39.0,0.75],[39.0,39.6,1.0],[39.6,40.45,0.8],[40.45,40.8,1.75],
+    [24.1,24.45,0.7],[24.45,25.3,1.2],[25.3,28.4,1],[28.4,30.4,0.7],[30.4,35.8,0.85],[35.8,36.8,1.2],[36.8,37.45,1.1],[37.45,38.2,0.9],[38.2,38.95,0.75],[38.95,38.951,3000],[38.951,39.0,0.75],   /* 🎌 (08/12) đoạn anime 3s kiểu One Punch trước cú roi thứ ba (AX=38.95) */[39.0,39.6,1.0],[39.6,40.45,0.8],[40.45,40.8,1.75],
     [40.8,42.4,0.75],[42.4,43.7,1.3],[43.7,44.3,1.3],[44.3,45.5,1],[45.5,46.2,1.1],[46.2,46.9,0.9],[46.9,47.5,1.2],[47.5,48.2,0.6],[48.2,48.6,1.2],[48.6,49.35,1.3],[49.35,50.5,0.8]];
   const film=def=>CineKit.film(window.Fin1Fight&&Fin1Fight.retime?Fin1Fight.retime(RETIME,def):def);
   film({ id:'fin1f1', title:'Final 1 · Fight · Chud + Mlem vs Doge + Clapping Cat', DUR:T.DUR, VW, VH, fadeIn:false, fadeOut:false,
     imgs:IMG, cast:['dc','mlem','clap'],
     sfxOk:{ clap_cat:'Clapping cười vỗ tay liên tục: mỗi lần vỗ 1 tiếng (game)', dc_chain:'mỗi nhát xích quất trúng 1 tiếng (game)', bc_zap:'tiếng sét điện chung (không phải tiếng riêng của meme nào) — sét vàng quanh Doge', thunder_big:'tiếng sấm chung — sét vàng giáng' },
-    sfx:[[T.strikeD,'cine_impact_jr1',0.8,1.13,'cột Bifrost vàng giáng thẳng từ trời xuống công viên'],
+    sfx:[[AX+AZ*0.0067,'dc_chain',0.7,0.5,'🎌 anime: 6 xích nung đỏ vây Doge từ mọi phía'],[AX+AZ*0.1833,'kn_punch_heavy',0.9,0.4,'🎌 anime: Doge tung TRÀNG ĐẤM đánh văng từng sợi xích'],[AX+AZ*0.3833,'hit_mid',0.6,0.3,'+ đấm văng xích (lớp của tràng đấm)'],[AX+AZ*0.5833,'hit_heavy',0.7,0.4,'+ đấm văng xích cuối (lớp của tràng đấm)'],[AX+AZ*0.7333,'se_whoosh_fast',0.6,0.5,'+ xích lẻn từ sau lưng vút tới (lớp mở cú roi thứ ba)'],
+      [T.strikeD,'cine_impact_jr1',0.8,1.13,'cột Bifrost vàng giáng thẳng từ trời xuống công viên'],
       [T.strikeK,'cine_impact_jr1',0.65,0.78,'+ cột Bifrost trắng giáng xuống ngay sau, cạnh cột vàng'],
       [T.landD-0.65,'l2p_riser',0.45,1.86,'Doge từ từ hạ xuống trong cột sáng'],
       [T.landD,'se_quake',0.65,1.35,'Doge đáp đất, bụi toé, vòng ký tự cháy trên sân'],
@@ -331,19 +366,19 @@
       [T.far+0.25,'l2p_explode',0.7,0.65,'chân trời loé tím: vụ nổ xa (trận Gojo vs Pain)'],],
     mus:[{src:'assets/audio/cine_heart.mp3',ra:T.shake,rb:T.imp1,off:0,vol:0.55,fi:0.1,fo:0.15}],   // 🔇 (anh 23/11) BỎ HẾT nhạc nền — anh tự lồng nhạc khi dựng; phim chỉ giữ tiếng hiệu ứng + đòn đánh (bỏ Kusari, Overtaken) — còn tim đập
     shots,
-    impact:t=>{ const E=K.edit; return E.first(E.impacts(t,T.stomp,6,[['#000000','#ffd84a'],['#ffffff','#000000']],3),E.impacts(t,T.ram,3,[['#000000','#ffd84a']],3),E.impacts(t,T.punch,3,[['#000000','#ffd84a']],3),E.impacts(t,T.snap,6,[['#000000','#ff3a2a'],['#ff3a2a','#000000']],3),E.impacts(t,T.clash,6,[['#000000','#ff3a2a'],['#ffffff','#000000']],3)); },
-    grade:t=>{ const E=K.edit; return E.mix(E.burn(t,T.zImp+0.2,T.burst,0.05),E.rgb(t,T.burst+0.05,0.5,7),E.duotone(t,T.burst+0.05,T.stomp,'#14100a','#fff1c8',0.08,0.35),E.rgb(t,T.stomp+0.2,0.3,4),E.rgb(t,T.wideD,0.25,8),E.rgb(t,T.ram+0.27,0.8,12),E.duotone(t,T.hakiOn,T.pull,'#200000','#ff4a3a',0.15,0.6),E.rgb(t,T.snap+0.2,0.7,12),E.zoom(t,T.clash-0.3,0.2,0.4),E.rgb(t,T.clash+0.2,0.6,14)); },
-    shake:t=>{ let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
+    impact:t=>{ if(inAn(t)) return 0; const E=K.edit; return E.first(E.impacts(t,T.stomp,6,[['#000000','#ffd84a'],['#ffffff','#000000']],3),E.impacts(t,T.ram,3,[['#000000','#ffd84a']],3),E.impacts(t,T.punch,3,[['#000000','#ffd84a']],3),E.impacts(t,T.snap,6,[['#000000','#ff3a2a'],['#ff3a2a','#000000']],3),E.impacts(t,T.clash,6,[['#000000','#ff3a2a'],['#ffffff','#000000']],3)); },
+    grade:t=>{ if(inAn(t)) return null; const E=K.edit; return E.mix(E.burn(t,T.zImp+0.2,T.burst,0.05),E.rgb(t,T.burst+0.05,0.5,7),E.duotone(t,T.burst+0.05,T.stomp,'#14100a','#fff1c8',0.08,0.35),E.rgb(t,T.stomp+0.2,0.3,4),E.rgb(t,T.wideD,0.25,8),E.rgb(t,T.ram+0.27,0.8,12),E.duotone(t,T.hakiOn,T.pull,'#200000','#ff4a3a',0.15,0.6),E.rgb(t,T.snap+0.2,0.7,12),E.zoom(t,T.clash-0.3,0.2,0.4),E.rgb(t,T.clash+0.2,0.6,14)); },
+    shake:t=>{ if(inAn(t)) return 0; let s=0; const h=(a,amp,d)=>{ if(t>=a&&t<a+d) s=Math.max(s,amp*(1-(t-a)/d)); };
       if(t>=T.shake&&t<T.burst) s=Math.max(s,1.5+2.5*seg(t,T.shake,T.quiet)); if(t>=T.wideD&&t<T.blk) s=Math.max(s,2+3*seg(t,T.wideD,T.blk));
       h(T.strikeD,8,0.5); h(T.strikeK,6,0.4); h(T.landD,6,0.4); h(T.landK,4,0.3); h(T.bind,4,0.3); h(T.frz,4,0.4); h(T.imp1,10,0.3); h(T.burst,16,0.8); h(T.ram,18,0.8); h(T.h1,8,0.6); h(T.h2,8,0.6); h(T.h3,8,0.6);
       h(T.release+0.3,6,0.4); h(T.l1,6,0.3); h(T.l3,10,0.4); h(T.punch,20,0.9); for(const x of STORM) h(x,6,0.25); h(T.hakiOn,5,1.0); h(T.snap,12,0.5); h(T.clash,14,0.5); h(T.far+0.25,5,0.8); return s; },
     world:(F,t)=>{ F.tone=K.TONE.nightRed; plates(F,t); },   // mọi meme / vật nướng hoà ánh trăng đỏ (K.toned)
     // 🌊 sóng chấn BÓP MÉO không gian (shader VfxGL.post, toạ độ màn hình) + tách màu ở mọi cú lớn
-    post(F,t){ const fx={shocks:[]}, sh=(a,sx,sy,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({sx,sy,r:20+rm*eout(u),w:34,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,0.25*(1-u)); } };
+    post(F,t){ if(inAn(t)) return {shocks:[]}; const fx={shocks:[]}, sh=(a,sx,sy,rm,d,str)=>{ if(t>=a&&t<a+d){ const u=(t-a)/d; fx.shocks.push({sx,sy,r:20+rm*eout(u),w:34,str:str*(1-u)}); fx.chroma=Math.max(fx.chroma||0,0.25*(1-u)); } };
       sh(T.burst,VW*0.5,GY-VH*0.3,VW*0.6,0.7,24); sh(T.stomp,VW*0.5,GY,VW*0.9,0.8,34); sh(T.ram,VW*0.6,VH*0.56,VW*0.7,0.6,30);
       for(let i=0;i<3;i++) sh([T.h1,T.h2,T.h3][i],VW*TWX[i],TWY,VW*0.4,0.6,20);
       sh(T.punch,VW*0.74,GY,VW*0.6,0.7,26); sh(T.snap,VW*0.3,GY-VH*0.3,VW*0.9,0.9,30); sh(T.clash,VW*0.55,VH*0.6,VW*0.8,0.7,34); return fx; },
-    screen(F,t){
+    screen(F,t){ if(inAn(t)){ animeOPM(F,t); return; }
       if(t>=T.charge&&t<T.glare) K.speedLines(F,{k:0.6,n:70,r0:0.25});
       if(t>=T.clash-0.3&&t<T.clash) K.speedLines(F,{k:0.5,n:60,r0:0.4});
       if(t>=T.strikeD&&t<T.strikeD+0.06) K.flash(F,0.4,'#fff4c8'); if(t>=T.strikeK&&t<T.strikeK+0.06) K.flash(F,0.3,'#ffffff');

@@ -14,8 +14,8 @@ Anh: "t muốn các cảnh căng ở mỗi fight m nâng cấp hết đồ hoạ
 ## Đoạn ANIME chèn vào (mỗi trận 1 kiểu riêng, meme = ảnh gốc / bóng ảnh gốc tô 2 màu, không vẽ lại)
 | Trận | Chèn ở | Đoạn anime | Trạng thái |
 |---|---|---|---|
-| Gojo vs Pain `fin1c4` | 10.95 (va nhau mạnh) | 3.5s kiểu JJK: nắm đấm Pain khựng trước Vô hạn (vòng sóng đứng yên), đổi đòn máy xoay vòng, nét nhoè, 2 màu xanh / cam-tím, impact frame đen trắng → bật tách | ĐÃ VIẾT CODE (`animeJJK`, AX=10.45 gốc → giây mới 10.95–14.45; module chung `js/fin1-anime.js`) — CHƯA CHỤP SOÁT (RAM) |
-| Doge vs Chud `fin1f1` | 35.1 (roi xích vs đấm) | 3s kiểu One Punch: tràng đấm hàng chục bóng nắm đấm, xích đỏ quất xuyên, sét vàng-đen, cú cuối impact frame xích đứt | chưa |
+| Gojo vs Pain `fin1c4` | 10.95 (va nhau mạnh) | 3.5s kiểu JJK: nắm đấm Pain khựng trước Vô hạn (vòng sóng đứng yên), đổi đòn máy xoay vòng, nét nhoè, 2 màu xanh / cam-tím, impact frame đen trắng → bật tách | ✅ Ver 920 (`animeJJK`, AX=10.56 gốc → giây mới 11.59–15.09; module chung `js/fin1-anime.js`) |
+| Doge vs Chud `fin1f1` | 35.1 (roi xích vs đấm) | 3s kiểu One Punch: tràng đấm hàng chục bóng nắm đấm, xích đỏ quất xuyên, sét vàng-đen, cú cuối impact frame xích đứt | ✅ Ver 921 (`animeOPM`, AX=38.95 gốc → giây mới 35.68–38.68; vệt đấm = smear từ vai, bỏ bóng DZ vì trông như chó nhỏ bay) |
 | Bat vs Pop + Huh `fin1f2` | 21 (chữ HUH đuổi) | 3s kiểu truyện tranh: khung chia ô manga, Bat lộn né giữa chữ HUH chậm, phi tiêu xẻ đôi chữ H, ô vỡ thành vụ nổ | chưa |
 | Ninja vs Berserk `fin1f3` | 37.35 (nhát chém cuối) | 2s iaido: nền trắng phẳng, 2 bóng đen lao qua nhau, 1 vạch đỏ, khựng, rồi mới đứt | chưa |
 | Chill Guy vs Pain `fin1c6` | 13.2 (né 4 món đồ) | 2.5s chậm kiểu Matrix: lướt né giữa cột đèn / mảng tường bay chậm, vệt mực, đồ lướt sượt mặt | chưa |

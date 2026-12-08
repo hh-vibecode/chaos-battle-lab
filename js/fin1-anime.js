@@ -41,7 +41,7 @@
   function impactBW(F,VW,VH,list,cx,cy,inv,sd){ const g=F.g, bg=inv?'#f4f1ec':'#050506', fg=inv?'#050506':'#f4f1ec'; g.save(); g.fillStyle=bg; g.fillRect(-VW,-VH,VW*3,VH*3);
     focus(g,VW,VH,cx,cy,{n:70,r0:0.16,col:fg,seed:sd||5}); for(const f of list) fighter(F,f.key,f.x,f.y,f.h,{flip:f.flip,rot:f.rot,sil:fg}); spikes(g,cx,cy,Math.min(VW,VH)*0.3,inv?'5,5,6':'244,241,236',1,sd||9,16); g.restore(); }
   // vệt nhoè (smear) theo hướng đòn: dải thon nhiều lớp
-  function smear(g,x0,y0,x1,y1,w,col,a){ if(a<=0.01) return; const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy); if(L<2) return; const nx=-dy/L, ny=dx/L; g.save(); g.globalCompositeOperation='lighter';
+  function smear(g,x0,y0,x1,y1,w,col,a,comp){ if(a<=0.01) return; const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy); if(L<2) return; const nx=-dy/L, ny=dx/L; g.save(); g.globalCompositeOperation=comp||'lighter';
     for(const [k,al] of [[1,0.35],[0.55,0.6],[0.2,1]]){ g.fillStyle='rgba('+col+','+(al*a)+')'; g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo(lerp(x0,x1,0.7)+nx*w*k,lerp(y0,y1,0.7)+ny*w*k,x1,y1); g.quadraticCurveTo(lerp(x0,x1,0.7)-nx*w*k,lerp(y0,y1,0.7)-ny*w*k,x0,y0); g.fill(); } g.restore(); }
   const lerp=(a,b,k)=>a+(b-a)*k;
   window.Fin1Anime={ hash, on2, cam, duo, focus, speed, fighter, star4, ring, spikes, impactBW, smear };
