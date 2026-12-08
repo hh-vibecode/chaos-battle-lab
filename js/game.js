@@ -15243,7 +15243,7 @@ function _gkPhase(f,G){ G.t++; f.vx*=0.5; f.vy*=0.5;
       e.takeDamage(GK_GRAB_DMG,f); e.stun=Math.max(e.stun||0,GK_STUCK_T);   // bị nện xuống sàn: choáng suốt lúc cắm đầu
       playSample('hit_heavy',0.7,0.4); playSample('se_rock_break',0.6,0.4); playSample('gk_bell',0.75,1.4); addShake(16,20);   // 🔔 ding ding ding kiểu WWE
       { const sd=(tick*3)%997; e._gkStuck={x:G.sx1,y:G.sy1,dir:G.dir||1,out:-1,seed:sd,ly:G.sy1+e.size/3};   // (anh 29/11) CẮM NGƯỢC ĐẦU: 1/3 thân phía đầu lún xuống sàn, hết choáng mới bật lên
-        gkPits.push({x:G.sx1,y:G.sy1+e.size/3,s:Math.max(20,e.size*0.62),seed:sd,t0:tick,fd:'pit'}); if(gkPits.length>12) gkPits.shift(); }   // hố VỠ MẶT SÀN (nông, như chỗ nhổ sàn) — bỏ vết nứt (anh chê xấu)
+        gkPits.push({x:G.sx1,y:G.sy1+e.size/3-e.size*0.2,s:Math.max(20,e.size*1.05),seed:sd,t0:tick,fd:'pit'}); /* (anh 08/12 "cắm không chuẩn, không có cảm giác lún") hố RỘNG hơn thân, tâm lùi ra sau → thân chui vào lòng hố, mép trước hố che */ if(gkPits.length>12) gkPits.shift(); }   // hố VỠ MẶT SÀN (nông, như chỗ nhổ sàn) — bỏ vết nứt (anh chê xấu)
       gkFx.push({k:'smash',x:G.sx1,y:G.sy1+e.size*0.4,s:e.size*0.8,seed:tick%97,t:0,T:Math.round(0.5*GK_TPS)});
       G.ph=null; G.cdG=GK_CD; G.cdS=Math.max(G.cdS,GK_SLAB_AFTER_GRAB); G.tgt=null; G.back=22; }
     return; }
@@ -15570,7 +15570,12 @@ function _gkDrawSlab(x,y,s,seed,rot,sx0,sy0){ const F=_floorCache; if(!F) return
   ctx.lineWidth=1.2*u; ctx.strokeStyle=_AT().ledgeHi; _gkPath(P.map(p=>[p[0]*0.94,p[1]*0.94-0.8*u]),0,0); ctx.stroke();   // mép mặt sàn vát sáng → đọc ra là 1 TẤM sàn
   ctx.restore(); }
 function _gkDrawOver(){ const u=W/480;
-  for(const e of fighters){ const S=e._gkStuck; if(!S || e.dead || S.out>=GK_POP_T*0.5 || !S.s) continue; const AT=_AT(), w=S.s*0.75;   // 🪨 đá vụn phủ mép chỗ thân lún vào sàn
+  for(const e of fighters){ const S=e._gkStuck; if(!S || e.dead || S.out>=GK_POP_T*0.5 || !S.s || !_fdOk('floor_chunks')) continue;   // 🪨 (anh 08/12) đá Blender màu sàn phủ dọc MÉP TRƯỚC chỗ thân lún
+    { const y0=S.ly-S.s*0.5, y1=S.ly+S.s*0.12; ctx.save(); ctx.beginPath(); ctx.ellipse(S.x,S.ly-S.s*0.05,S.s*1.05,S.s*0.5,0,0,Math.PI*2); ctx.clip();   // bóng tối trong lòng hố đổ lên phần thân sát miệng hố → thân CHÌM dần xuống
+      const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,'rgba(6,4,14,0)'); g.addColorStop(0.65,'rgba(6,4,14,0.38)'); g.addColorStop(1,'rgba(6,4,14,0.7)'); ctx.fillStyle=g; ctx.fillRect(S.x-S.s*1.1,y0,S.s*2.2,y1-y0); ctx.restore(); }
+    for(let i=0;i<8;i++){ const q=(i/7)*2-1, j=_gkH(S.seed+i*3.1), x=S.x+q*S.s*1.0+(j-0.5)*S.s*0.12, lip=Math.sqrt(Math.max(0,1-q*q))*S.s*0.16, y=S.ly-S.s*0.03+lip+S.s*(0.02+0.06*_gkH(S.seed+i*5.3));
+      _fdChunk('floor',S.seed+i*3,x,y,S.s*(0.34+0.22*_gkH(S.seed+i*7.7))*(1-Math.abs(q)*0.25),(_gkH(S.seed+i*9.1)-0.5)*1.0,1); } }
+  for(const e of fighters){ const S=e._gkStuck; if(!S || e.dead || S.out>=GK_POP_T*0.5 || !S.s || _fdOk('floor_chunks')) continue; const AT=_AT(), w=S.s*0.75;   // 🪨 đá vụn phủ mép chỗ thân lún vào sàn (dự phòng khi ảnh chưa tải)
     for(let i=0;i<9;i++){ const x=S.x+(i/8-0.5)*w*2, y=S.ly+(_gkH(S.seed+i*3)-0.3)*S.s*0.1, r=(2+3.2*_gkH(S.seed+i*11))*u;
       ctx.fillStyle=i%2?AT.rockD:AT.rockL; ctx.beginPath(); ctx.moveTo(x-r,y+r*0.4); ctx.lineTo(x-r*0.3,y-r*0.7); ctx.lineTo(x+r*0.8,y-r*0.3); ctx.lineTo(x+r*0.6,y+r*0.6); ctx.closePath(); ctx.fill(); } }
   for(const q of gkFx){ const k=q.t/q.T;
@@ -28638,7 +28643,8 @@ class Fighter {
       if(!this._lbSun && !(this._lbMeme>0)){ scaleX*=1.25; scaleY*=1.25; } }   // ảnh nửa người rộng (chừa tay + bóng) → vẽ to thêm cho thân bằng cỡ meme khác   // 👁️ lao người tới va địch (chỉ dịch hình)
     if(this._snHeld && snDream && snDream.kind==='hell' && snDream.t>=SN_HELL.dunk-10){ const _sv=snDream.vic.find(v=>v.u===this); if(_sv){ ctx.beginPath(); ctx.rect(-W,-H*2,W*3,_sv.oilY+H*2); ctx.clip(); } }   // 😈 đang bị dìm: phần dưới mặt dầu nằm TRONG vạc → cắt hẳn (anh 20/11: ảnh bè ngang như Beluga thò ra 2 bên vạc)
     if(this._gkStuck && (this._gkStuck.out<0 || this._gkStuck.out<GK_POP_T*0.5)){ const S=this._gkStuck, Ly=S.y+s/3; S.ly=Ly; S.s=s;   // 😼 1/3 phía đầu lún dưới mặt sàn
-      ctx.beginPath(); ctx.moveTo(this.x-s*3,Ly); for(let i=0;i<=8;i++) ctx.lineTo(this.x-s*1.2+i*s*0.3,Ly+(_gkH(S.seed+i)-0.5)*s*0.1); ctx.lineTo(this.x+s*3,Ly); ctx.lineTo(this.x+s*3,Ly-H*3); ctx.lineTo(this.x-s*3,Ly-H*3); ctx.closePath(); ctx.clip(); }
+      ctx.beginPath(); ctx.moveTo(this.x-s*3,Ly-s*0.05); for(let i=0;i<=16;i++){ const q=i/16*2-1, X=this.x+q*s*1.3, lip=Math.sqrt(Math.max(0,1-q*q))*s*0.16;   // mép TRƯỚC của miệng hố: cong xuống phía máy (bầu dục), răng cưa đá
+        ctx.lineTo(X,Ly-s*0.05+lip+(_gkH(S.seed+i*1.7)-0.5)*s*0.07); } ctx.lineTo(this.x+s*3,Ly-s*0.05); ctx.lineTo(this.x+s*3,Ly-H*3); ctx.lineTo(this.x-s*3,Ly-H*3); ctx.closePath(); ctx.clip(); }
     ctx.translate(this.x+offX,this.y+offY-_bounce);
     if(this.type==='susdog' && this._sdHide) ctx.globalAlpha*=1-_sdHideK(this);   // 🌑 lẩn vào bóng tối: tan dần rồi biến mất hẳn
     if(this._soulT>0 && this._soulFrom){   // 👻 bị Giám Ngục hút hồn: GIỮ NGUYÊN tư thế (không xoay/méo), chỉ tái nhợt mờ đi — phần nhoè kéo về phía ma vẽ riêng
