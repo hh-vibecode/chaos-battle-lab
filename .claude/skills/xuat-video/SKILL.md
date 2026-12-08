@@ -63,6 +63,7 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 - Chỉ xem kết quả, không quay: `--sim 10`.
 - Trận phải có DIỄN BIẾN riêng (vd Bread Cat bị huỷ đúng 2 lần mới thắng, Mewing xoá địch bằng Hollow Purple): `--inject f.js` định nghĩa `window.__director=()=>'breaks='+N` (móc vào hàm game qua `window._bcBreak=...`) + `--dirok 'breaks=2$'` → chỉ nhận trận có dòng đạo diễn khớp mẫu.
   ⛔ `--inject` CHỈ để ĐỌC/đếm diễn biến — KHÔNG được sửa hàm game để ép kết quả (anh cấm 10/11). Không ra trận đúng ý → báo anh.
+  ✅ NGOẠI LỆ (anh 08/12): meme SKILL NGẪU NHIÊN (Skyrim Guard gọi sự kiện, Maxwell xoay món…) ĐƯỢC ép chọn skill / sự kiện (`tools/x/lab/steer-*.js`); kịch bản mở đầu / cutscene anh giao (vd `larry-portal.js`) cũng được. Phần đánh còn lại vẫn tự nhiên.
 - Ví dụ: `node tools/render-match.js out/marmot-vs-ninja.mp4 --a saiyanmarmot --b ninjacat --hw`
 ### 📂 (anh 29/11) Trận quay xong → `~/Desktop/Meme Battles/Lô DD-MM/` (thư mục theo NGÀY QUAY của lô), không để lẫn ngoài thư mục chính.
 

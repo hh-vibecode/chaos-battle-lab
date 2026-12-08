@@ -18,6 +18,11 @@ App giờ chỉ chạy ngầm để QUAY → được đẩy đồ hoạ tối �
 - Windows: chưa cài editor (runtime trong repo chạy mọi máy). Cần đổi file mới → tải `Effekseer1.80.8Win.zip` vào `D:\tools\effekseer`, `Effekseer.exe -cui -in … -e …`.
 - Xem thử mẫu: `node tools/efk/shoot.js <ra> 4,10,18,28,45 contrib/tktk01/tktk01/Sword8.efk …` (đường dẫn tính từ `~/tools/effekseer`, ghép bảng bằng PIL).
 
+## ⛔ Dùng ở đâu (anh 08/12 nghĩ lại)
+CHỈ chiêu lớn / cutscene / đòn kết (khoảnh khắc 1 lần, điểm nhấn trận). KHÔNG thêm vào chiêu thường / chiêu lặp (rối trận, trái luật VFX gọn).
+Đã thử rồi gỡ: Bibilabu chiêu Kon (vòng vàng Blow3 lúc KON · nổ cam Blow5 lúc chân giáng · nổ chéo Blow13 lúc húc) — Kon lặp mỗi 5s → bỏ.
+Chép hiệu ứng + texture vào repo: `python3 tools/efk/pack.py <nguồn.efk> <meme>/<tên>`.
+
 ## 3. Đánh giá kho mẫu (08/12, đã chụp ~75 mẫu)
 - Hợp nhất: **tktk01** (21 Sword* + Blow*/Light*/Dark*: tia chém, sao toả, vòng sáng — nét anime gọn, có màu đỏ / hồng / trắng / xanh). tktk02 tương tự. ToonHit (Sample/02_Tktk03) nét toon.
 - Ít hợp: Pierre01/02 (loé sáng 3D to, chói), NextSoft01 (nhỏ, cũ), MAGICALxSPIRAL (rất nhỏ, đá 3D), đá vỡ / khói (Soil1, Gohlem*, Rock*) = khối đá 3D xám → lệch sân pastel tô phẳng.

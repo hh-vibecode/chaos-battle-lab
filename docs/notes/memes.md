@@ -451,6 +451,7 @@
 - ✅ 07/12: đã chạy thử (ép roll, Pop Cat 3000 máu: trúng đúng 1000; hạ gục giữa chừng vẫn chạy hết chuỗi) — Ver phát hành 07/12. Chưa: nghe tiếng trong video, đo cân bằng, roll tự nhiên.
 
 ## ♾️ Mewing Cat — KẾT 2: INFINITE VOID (anh 07/12) — khối `IV_*` / `_iv*` trong js/game.js (ngay trước `_mwPurpleDraw`)
+- (anh 08/12) Mewing ĐỨNG YÊN tại chỗ mở lãnh địa (bỏ bay vào tâm hố + bỏ nhún / lắc; hố + nền vẫn giữa màn để phủ kín khung). Tiếng mở = `mw_iv_braam` (BRAAM điện ảnh, myinstants) — BỎ giọng "Ryōiki Tenkai" (anh: không lấy sound có voice) và bỏ boom chồng lúc mực bọc màn.
 - Đầu trận 50/50 (`_mewEnd`, Math.random CHỈ khi có Mewing → seed cũ của trận có Mewing đổi diễn biến): 'purple' = thanh màu cũ → đủ bộ 4 tư thế lần 2 = HOLLOW PURPLE ·
   'void' = THANH MỚI (ô đen, sáng trắng → xanh lam; cảnh báo "⚠ INFINITE VOID n/4" trắng xanh) → đủ bộ lần 2 = INFINITE VOID. Cách đầy thanh GIỮ NGUYÊN như cũ (Claude tự đặt, báo anh).
 - Chiêu (~3s, trận đứng hình, mọi tiếng meme khác dừng): giọng "Ryōiki Tenkai" (`mw_ryoiki_tenkai`, có sẵn chưa dùng) + hoá Gojo → mực đen TRÒN văng ra từ Mewing, mực = cửa sổ nhìn vào lãnh địa, bọc kín cả màn (che cả tên trận, ẩn chữ HTML) →
@@ -461,3 +462,9 @@
   Chuyển động (anh: "chỉ cần zoom vs cái ở giữa chuyển động, đừng làm phức tạp"): khung kéo rộng + ĐĨA XOÁY quanh lỗ quay (`MEW_VOID_RING.webp` = cung xoáy sạch bên trái ảnh lặp 3 lần, mép mờ) + đốm sáng chạy vành + chớp mở hố. Đã bỏ lớp vệt sáng code chồng lên.
   Dựng lại ảnh: `_source/mewingcat/ivlayers.py` (nền) + `ivdisc.py` (đĩa) (gitignore, chỉ trên PC) — ảnh sạch gốc ở `_source/mewingcat/void_clean.png` (gitignore).
 - ✅ 07/12: ép chiêu chụp soát (Pop Cat) + 6 trận tự nhiên vs Huh Cat không lỗi. Chưa: nghe tiếng trong video, xem 2vs2.
+
+## 🎬 Kịch bản video riêng (anh 08/12) — `tools/x/lab/`
+- `larry-portal.js`: Normal Larry vs Wet Cat — quay `--a evillarry --b wetcat`. 0–5s Evil Larry đánh → giây 5 đứng hình, VẾT NỨT KHÔNG GIAN (răng cưa, lòng tối có sao, viền tím trắng, nứt nhánh) mở cạnh Evil Larry,
+  TAY MÈO ĐEN ÚP (`larry-paw.webp`, GPT phông xanh — anh: đệm phải úp xuống) chui ra từ lòng vết nứt (gốc chìm trong bóng tối, không viền nào đè lên tay), chụp đầu Evil Larry kéo vào → nhiễu TV (`ltv_static`) → giây 7.12 `startGame` lại với Normal Larry (trận thật chạy tự nhiên). Seed 8 sân noel: Larry thắng.
+- `steer-wg-tornado.js`: Skyrim Guard — trước giây 16 bốc trúng lốc thì thành rồng, từ giây 16 lần gọi sự kiện đầu = LỐC (anh cho can thiệp meme skill ngẫu nhiên). Seed 2 noel: Skyrim thắng 20.20s.
+- `log-wg.js` / `log-iv.js`: chỉ ghi (rồng / lốc · kết Mewing).
