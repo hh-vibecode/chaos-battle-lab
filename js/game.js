@@ -11769,8 +11769,11 @@ function _feBombTick(f,foes){ const B=f._feBomb; if(B.ph==='chg'){ if(B._tk===ti
   if(B.ph==='chg'){ if(B.tg && !B.tg.dead){ B.tx=B.tg.x; B.ty=B.tg.y; }
     f.x=B.ax; f.y=B.ay; f.size=B.S0*(1+(FE_CHG_HIT-1)*Math.min(1,B.t/40));   // 🧍 (anh 09/12) tụ = ĐỨNG CHẾT 1 chỗ (không bị đẩy dịch) · VÙNG TRÚNG ĐÒN phình ×1.7 theo đuôi mọc (thân + đuôi đều ăn đòn, dễ bị đánh nhất) — hình vẽ bù lại giữ cỡ cũ
     { const M=_feBallPos(f); B.x=M.x; B.y=M.y; }   // cầu bám TRÊN ĐẦU
-    { const Rw=_feBallR(f,B)*1.08; for(const v of [...fighters, ..._summonFoes(f.team)]){ if(v===f || v.dead) continue; const dx=v.x-B.x, dy=v.y-B.y, d=Math.hypot(dx,dy)||1, m=Rw+(v.size||20)*0.5;   // 🧱 (anh 09/12) vùng cầu = TƯỜNG: meme khác không đi xuyên vào
-        if(d<m){ v.x=B.x+dx/d*m; v.y=B.y+dy/d*m; const vn=(v.vx||0)*dx/d+(v.vy||0)*dy/d; if(vn<0){ v.vx-=vn*dx/d; v.vy-=vn*dy/d; } } } }
+    { const Cs=[[B.x,B.y,_feBallR(f,B)*1.08]], G=_feHandsGeo(f,B), ww=HM_HAND_META.closing.ww;   // 🧱 (anh 09/12) vùng cầu = TƯỜNG: meme khác không đi xuyên vào
+      if(G) for(const h of G){ const mir=h.sd>0?-1:1, ca=Math.cos(h.ang), sa=Math.sin(h.ang); Cs.push([h.wx+ca*166*h.k-sa*mir*50*h.k, h.wy+sa*166*h.k+ca*mir*50*h.k, 140*h.k]);   // + 2 BÀN TAY (anh 09/12 "sao tay xuyên qua meme")
+        for(const q of [0.3,0.55,0.8,1]){ const a=(1-q)*(1-q), b=2*q*(1-q), c=q*q; Cs.push([a*h.rx+b*h.mx+c*h.wx, a*h.ry+b*h.my+c*h.wy, ww*h.k*0.55]); } }   // + dọc CÁNH TAY
+      for(const v of [...fighters, ..._summonFoes(f.team)]){ if(v===f || v.dead) continue; for(const [cx,cy,cr] of Cs){ const dx=v.x-cx, dy=v.y-cy, d=Math.hypot(dx,dy)||1, m=cr+(v.size||20)*0.5;
+        if(d<m){ v.x=cx+dx/d*m; v.y=cy+dy/d*m; const vn=(v.vx||0)*dx/d+(v.vy||0)*dy/d; if(vn<0){ v.vx-=vn*dx/d; v.vy-=vn*dy/d; } } } } }
     if(B.t%60===0 && B.t<FE_BOMB_CHG) playSample('kn_boom_low',0.5,0.6);   // 🔊 (anh 09/12) mỗi giây tụ 1 tiếng nện trầm (nhịp dồn)
     if(B.t===FE_BOMB_CHG-180) playSample('gf_charge',1.0);   // 🔊 tiếng tích tụ 3s → đỉnh đúng lúc phóng   // điểm tụ CỐ ĐỊNH (đặt 1 lần lúc bắt đầu), chỉ ngắm theo địch để lúc bắn
     if(B.t%4===0) addShake(Math.min(5,2+Math.floor(B.t/40)),5);
