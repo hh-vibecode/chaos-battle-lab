@@ -11801,7 +11801,7 @@ function _blGlareDraw(){ return; const b=fighters.find(x=>x.type==='beluga' && x
 //    ĐUÔI = bộ phận RIÊNG mọc ra từ sau lưng (ảnh 1 cái đuôi GPT vẽ đúng nét form 3 → uốn theo đường cong, mọc dần, đung đưa, chóp chụm vào cầu), ảnh form 3 giữ NGUYÊN.
 //    CẦU tụ TRÊN ĐẦU (5s, không hiện số — anh bỏ 09/12): lõi plasma 3D Blender (tools/blender/gf_bijuu.py) đổi dần TÍM → TÍM CAM khi gần nổ (anh: "tăng tiến"), luồng chakra xoáy hút vào (Blender),
 //    quầng sáng cộng + viền rực (nổi trên nền đỏ, KHÔNG làm tối màn), sét lách tách dày dần , 0.3s cuối nén lại loé trắng.
-const FE_BJ={coreV:{n:24,cols:6,src:'FE_BJ_CORE_violet'}, coreF:{n:24,cols:6,src:'FE_BJ_CORE_fire'}, swV:{n:24,cols:6,src:'FE_BJ_SWIRL_violet'}, swF:{n:24,cols:6,src:'FE_BJ_SWIRL_fire'}, roar:{n:16,cols:4,src:'FE_ROAR3D'}, tail:{src:'FE_TAIL'}};
+const FE_BJ={coreV:{n:24,cols:6,src:'FE_BJ_CORE_violet'}, coreF:{n:24,cols:6,src:'FE_BJ_CORE_fire'}, swV:{n:24,cols:6,src:'FE_BJ_SWIRL_violet'}, swF:{n:24,cols:6,src:'FE_BJ_SWIRL_fire'}, roar:{n:16,cols:4,src:'FE_ROAR3D'}};
 function _feBJLoad(){ for(const k in FE_BJ){ const H=FE_BJ[k]; if(!H.im){ H.im=new Image(); H.im._noMask=true; H.im.src='assets/img/friendeldritch/'+H.src+'.webp'; } } }
 function _feBJok(k){ const im=FE_BJ[k].im; return !!(im && im.complete && im.naturalWidth); }
 function _feSheet(k,i,x,y,D,al){ const H=FE_BJ[k], im=H.im; if(!_feBJok(k) || al<=0.004) return; const px=im.naturalWidth/H.cols; i=((i%H.n)+H.n)%H.n;
@@ -11816,31 +11816,25 @@ const _feMix=(a,b,c)=>a.map((v,i)=>Math.round(v+(b[i]-v)*c)).join(',');
 function _feHeat(B){ if(B.ph==='fly') return 1; const k=Math.min(1,B.t/FE_BOMB_CHG); return k<0.3?0:k>0.9?1:(x=>x*x*(3-2*x))((k-0.3)/0.6); }   // 0 tím → 1 tím cam
 // 🐾 ĐUÔI: 8 cái (4 mỗi bên), gốc sau lưng → vòng cung ra ngoài → chóp chạm mép cầu. Mọc lần lượt (so le 4 tick), mỗi cái ~0.5s; bắn xong quất theo rồi thu vào.
 function _feTailK(B){ if(B.ph==='chg') return 1; if(B.ph==='fly') return B.t<8?1:Math.max(0,1-(B.t-8)/16); return 0; }
-// 🐾 (anh 09/12 "đuôi mọc ra từ người nó, thay vì ghép · vươn ra tụ rồi đứng yên") gốc đuôi nằm TRÊN đường vai; lượt 2 (vẽ ngay sau thân) phủ khúc gốc bằng LÕI ĐEN không viền
-//    → viền trắng của thân đứt đúng chỗ đuôi chui ra, khối đen thân + đuôi liền 1 mảng. Chóp đuôi CỐ ĐỊNH (không bám mép cầu đang nở, không đung đưa).
-function _feTailCore(){ const H=FE_BJ.tail; if(H.core!==undefined) return H.core; H.core=null;
-  try{ const im=H.im, w=im.naturalWidth, h=im.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.drawImage(im,0,0);
-    const d=x.getImageData(0,0,w,h), p=d.data, m=new Uint8Array(w*h), t=new Uint8Array(w*h), r=Math.max(3,Math.round(w*0.03));
-    for(let i=0;i<w*h;i++) m[i]=(p[i*4+3]>128 && p[i*4]+p[i*4+1]+p[i*4+2]<240)?1:0;   // chỉ phần lông ĐEN (bỏ viền trắng)
-    for(let y=0;y<h;y++) for(let X=0;X<w;X++){ let ok=1; for(let k=-r;k<=r&&ok;k++){ const xx=X+k; if(xx<0||xx>=w||!m[y*w+xx]) ok=0; } t[y*w+X]=ok; }   // co vào r px để không đè viền của chính đuôi
-    for(let y=0;y<h;y++) for(let X=0;X<w;X++){ let ok=t[y*w+X]; for(let k=-r;k<=r&&ok;k++){ const yy=y+k; if(yy>=0 && yy<h && !t[yy*w+X]) ok=0; } const o=(y*w+X)*4; p[o]=p[o+1]=p[o+2]=0; p[o+3]=ok?255:0; }
-    x.putImageData(d,0,0); H.core=c; }catch(e){}
-  return H.core; }
-function _feTailsDraw(f,B,rootPass){ if(!_feBJok('tail') || (B.ph!=='chg' && B.ph!=='fly')) return; const S=_feS(f), t=B.ph==='chg'?B.t:FE_BOMB_CHG+B.t, kOut=_feTailK(B); if(kOut<=0) return;
-  const im=rootPass?_feTailCore():FE_BJ.tail.im; if(!im) return; const asp=FE_BJ.tail.im.naturalWidth/FE_BJ.tail.im.naturalHeight, iw=im.width||im.naturalWidth, ih=im.height||im.naturalHeight;
-  const fx=B.ax!=null?B.ax:f.x, fy=B.ay!=null?B.ay:f.y, top=f._hpTopY!=null?f._hpTopY:fy-S*1.6, Rm=S*0.62, gx=fx, gy=top-S*0.1-Rm;   // vòng "tay ôm" cố định = cỡ cầu lúc ~nửa thời gian tụ (cầu nở to dần nuốt chóp đuôi)
-  for(const j of [3,2,1,0]) for(const sd of [-1,1]){ const id=j*2+(sd>0?1:0), g=Math.max(0,Math.min(1,(t-id*4)/30))*kOut; if(g<=0) continue;
-    const ge=1-Math.pow(1-g,3);
-    const ex=fx+sd*S*(0.55+0.13*j), ey=fy-S*(0.42-0.06*j), x0=ex-sd*S*0.12, y0=ey+S*0.2;   // mép vai (đo lưới 09/12) → gốc lùi vào trong thân
-    const ta=-Math.PI/2+sd*(0.45+0.3*j), x2=gx+Math.cos(ta)*Rm, y2=gy+Math.sin(ta)*Rm;   // chóp cố định quanh chỗ tụ
-    const cx=fx+sd*S*(0.9+0.45*j), cy=fy-S*(1.6+0.35*j);   // cung phình ra ngoài rồi CUỘN vào ôm chỗ tụ
-    const M=18, pts=[]; for(let i=0;i<=M;i++){ const u=i/M*ge, a=(1-u)*(1-u), b2=2*u*(1-u), c=u*u; pts.push([a*x0+b2*cx+c*x2, a*y0+b2*cy+c*y2]); }
-    let L=0; for(let i=0;i<M;i++) L+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); if(L<2) continue;
-    const Wd=Math.min(S*0.62, L/ge*asp)*(0.55+0.45*ge), Mr=rootPass?Math.min(M,Math.ceil(M*Math.min(1,S*0.42/L))):M;   // lượt gốc: chỉ ~0.42S đầu (từ gốc qua khỏi mép vai)
-    for(let i=0;i<Mr;i++){ const P=pts[i], Q=pts[i+1], sl=Math.hypot(Q[0]-P[0],Q[1]-P[1]); if(sl<0.01) continue; const an=Math.atan2(Q[1]-P[1],Q[0]-P[0]);
-      const sy0=ih*(1-(i+1)/M), sh=ih/M;   // khúc thứ i tính từ GỐC = dải ảnh tương ứng từ đáy ảnh đuôi
-      ctx.save(); ctx.translate(P[0],P[1]); ctx.rotate(an+Math.PI/2); ctx.drawImage(im,0,sy0,iw,sh+0.5,-Wd/2,-sl-0.8,Wd,sl+1.6); ctx.restore(); } } }
-function _feTailRoots(f){ const B=f._feBomb; if(!B || !B._xf || f.dead || (B.ph!=='chg' && B.ph!=='fly')) return; ctx.save(); ctx.setTransform(B._xf); _feTailsDraw(f,B,true); ctx.restore(); }
+// 🖐️ (anh 09/12 tối "form Giant Friend xấu, cho nó mọc ra 2 SHADOW HAND, 2 tay úp lòng vào nhau và bom tụ ở đó · k xài đuôi") — bỏ đuôi.
+//    2 cánh tay bóng tối mọc từ VAI (vẽ ĐÈ lên thân → viền trắng thân đứt chỗ tay chui ra, giơ tay ra phía trước), bàn tay 'closing' (tay bóng tối có sẵn, cùng bộ vuốt 4 góc
+//    của Giant Friend) dựng đứng 2 bên cầu, lòng bàn tay QUAY VÀO NHAU (tay phải lật gương), ngón cong ôm lấy cầu. Đầu chiêu cầu bé → 2 lòng tay gần chạm nhau; cầu nở to đẩy 2 tay giãn ra.
+//    Bàn tay vẽ ĐÈ lên cầu (đang nắm giữ). Phóng bom: tay rút về vai.
+// bàn tay: ảnh closing dài 333px, cổ tay ở mép trái, hõm tay cách cổ tay ~190px
+function _feHandsGeo(f,B){ if(B.ph!=='chg' && B.ph!=='fly') return null; const kOut=_feTailK(B); if(kOut<=0) return null;
+  const S=_feS(f), t=B.ph==='chg'?B.t:FE_BOMB_CHG+B.t, g=Math.min(1,t/28)*kOut, ge=1-Math.pow(1-g,3);
+  const fx=B.ax!=null?B.ax:f.x, fy=B.ay!=null?B.ay:f.y, bp=B.ph==='chg'?{x:B.x,y:B.y}:_feBallPos(f), R=B.ph==='chg'?_feBallR(f,B):S*0.62, k=Math.max(S*1.2,R*1.4)/333, out=[];   // bàn tay to theo cầu (≥1.2 thân, ~1.4 bán kính cầu)
+  for(const sd of [-1,1]){ const rx=fx+sd*S*0.7, ry=fy-S*0.28;   // gốc tay = vai (đo lưới 09/12)
+    const ax=bp.x+sd*(Math.max(R,S*0.28)+25*k), ay=bp.y+190*k, ang=-Math.PI/2-sd*0.22;   // trục bàn tay dựng đứng sát mép cầu, hõm tay (cách cổ tay ~190px ảnh) ngang tâm cầu
+    const wx=rx+(ax-rx)*ge, wy=ry+(ay-ry)*ge;
+    out.push({sd,rx,ry,wx,wy,ang,k,al:Math.min(1,g*2.5),mx:(rx+wx)/2+sd*S*0.32,my:(ry+wy)/2+S*0.05}); }
+  return out; }
+function _feHandsArm(f){ const B=f._feBomb; if(!B || !B._xf || f.dead) return; const G=_feHandsGeo(f,B); if(!G) return; const m=HM_HAND_META.closing;
+  ctx.save(); ctx.setTransform(B._xf);
+  for(const h of G){ const W0={x:h.wx,y:h.wy,a:h.ang}; _hmArmSprite({ax:h.rx,ay:h.ry,trail:[{x:h.rx,y:h.ry},{x:h.mx,y:h.my}],cph:tick*0.05+(h.sd>0?3:0)},W0,m.ww*h.k*0.97,h.al,h.sd>0?7.1:2.3);
+    if(B.ph==='fly') _hmBlit(HM_HAND_IMG.closing,m,h.wx,h.wy,h.ang,h.k,h.al,h.sd>0?-1:1); }   // phóng rồi: cầu đã bay đi → tay vẽ luôn ở đây
+  ctx.restore(); }
+function _feHandsGrip(f,B){ const G=_feHandsGeo(f,B); if(!G) return; const m=HM_HAND_META.closing; for(const h of G) _hmBlit(HM_HAND_IMG.closing,m,h.wx,h.wy,h.ang,h.k,h.al,h.sd>0?-1:1); }   // bàn tay ĐÈ lên cầu
 function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, y=B.y, S=_feS(f), u=W/480, cmp=t>T-18?(t-(T-18))/18:0, R=_feBallR(f,B), c=_feHeat(B);
   const hot=_feMix([170,70,255],[255,120,30],c), hot2=_feMix([235,170,255],[255,230,150],c), fr=Math.floor(t/2);
   ctx.save(); ctx.globalCompositeOperation='lighter';
@@ -11856,6 +11850,7 @@ function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, 
   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(${hot2},${0.75+0.25*cmp})`; ctx.lineWidth=(2.2+3*cmp)*u; ctx.beginPath(); ctx.arc(x,y,R*1.01,0,6.283); ctx.stroke();   // viền rực
   if(cmp>0){ const g2=ctx.createRadialGradient(x,y,0,x,y,R*1.4); g2.addColorStop(0,`rgba(255,255,255,${0.7*cmp})`); g2.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(x,y,R*1.4,0,6.283); ctx.fill(); }   // nén lại loé trắng
   ctx.restore();
+  _feHandsGrip(f,B);   // 🖐️ 2 lòng bàn tay ôm cầu (đè lên cầu)
   /* (anh 09/12) BỎ số đếm ngược trên cầu */ }
 function _feBombDraw(){ _blGlareDraw(); for(const f of fighters) if(f.type==='friendeldritch' && !f.dead) _feFormDraw(f); for(const f of fighters){ const B=f._feBomb; if(!B || f.dead && B.ph!=='boom') continue; const u=W/480;
   if(B.ph==='pre') continue;
@@ -12030,7 +12025,7 @@ function _feDrawUnder(){ for(const f of fighters){ const B=f.type==='friendeldri
     if(B.ph==='chg'){ const k=Math.min(1,B.t/FE_BOMB_CHG), S=_feS(f), c=_feHeat(B), hot=_feMix([170,70,255],[255,120,30],c);   // 🔆 quầng sáng dội xuống sàn quanh chân (cộng sáng, không tối)
       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(f.x,f.y+S*0.55); ctx.scale(1,0.38); const g=ctx.createRadialGradient(0,0,0,0,0,S*2.6); g.addColorStop(0,`rgba(${hot},${0.45*k})`); g.addColorStop(1,`rgba(${hot},0)`);
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,S*2.6,0,6.283); ctx.fill(); ctx.restore(); }
-    B._xf=ctx.getTransform(); _feTailsDraw(f,B); }   // 🐾 đuôi mọc sau lưng (dưới thân) · _xf = toạ độ sân, để lượt gốc đuôi vẽ ngay sau thân
+    B._xf=ctx.getTransform(); }   // _xf = toạ độ sân, để cánh tay bóng tối vẽ ngay sau thân (_feHandsArm)
   if(!feWaves.length) return; const u=W/480, Rmax=Math.hypot(W,H);
   ctx.save(); ctx.globalCompositeOperation='lighter';
   for(let i=feWaves.length-1;i>=0;i--){ const w=feWaves[i]; w.t++; if(w.t>=w.T){ feWaves.splice(i,1); continue; }
@@ -13356,7 +13351,7 @@ function _kfCCCheck(f){
 function _kfStrike(f,fin){ const e=_kfTarget(f); if(!e) return;
   const a=Math.atan2(e.y-f.y,e.x-f.x), d=Math.hypot(e.x-f.x,e.y-f.y), reach=f.size+(e.size||20)+MELEE_REACH;
   f._lastFacingLeft=e.x<f.x; f._kfLg=8; f._kfLa=a; f._kfSeed=(tick*7)%997; f._kfAtk=KF_ATK_T; f._kfSw=(f._kfSw||0)+1;   // 🎮 mở cửa sổ đòn
-  kfFx.push({k:'sl',f,a,dir:(f._kfSw%2?1:-1)*(Math.cos(a)<0?-1:1),fin,t:0,T:fin?16:12});   // ⚡ (anh 09/12) vệt đòn sáng quét về phía địch (trúng lẫn hụt)
+  if(KF_STREAK_ON) kfFx.push({k:'sl',f,a,dir:(f._kfSw%2?1:-1)*(Math.cos(a)<0?-1:1),fin,t:0,T:fin?16:12});   // ⚡ (anh 09/12) vệt đòn sáng quét về phía địch (trúng lẫn hụt)
   if(d>=reach*KF_REACH){ playSample('se_whoosh_fast',0.35,0.3); return; }
   f._kfPend={e,fin,t:KF_PEND}; }
 function _kfPendTick(f){ const P=f._kfPend, e=P.e; if(!e || e.dead || e.hp<=0){ f._kfPend=null; return; }
@@ -13460,7 +13455,7 @@ function _kfCombo(x,y,n,fin,u){ const pop=u<0.14?1.7-0.7*(u/0.14):1, al=u<0.72?1
 //    Màu THUỶ MẶC = 3 lớp mực chồng (vẽ vào lớp mực mềm _kfInkG → mép loang): quầng nước mực XÁM NHẠT rộng nhất phủ cả vệt → thân mực xám đậm 80% đầu → lõi ĐEN đặc 55% đầu
 //    ⇒ đầu vệt (nắm đấm) đen đặc, đuôi nhạt dần thành nước mực xám như nét quét bút lông. Thêm xơ bút khô sắc + đầu nét đọng mực.
 //    Trúng đòn: TIA MỰC kiểu hit spark game đối kháng (nét bút lông toả hình nón theo hướng đấm + vết mực loang + giọt bắn), to dần theo combo.
-const KF_ATK_T=20, KF_TRAIL_N=12;
+const KF_ATK_T=20, KF_TRAIL_N=12, KF_STREAK_ON=false;   // (anh 09/12 tối "xấu quá") TẮT cung vệt sáng Ver 945 — chờ anh chọn đề xuất
 function _kfRibbon(g,P,hw,from,col,al){ const n=P.length, i0=Math.max(0,Math.floor(from*(n-1))); if(n-i0<2) return; const Lp=[], Rp=[];
   for(let i=i0;i<n;i++){ const q=P[Math.min(n-1,i+1)], o=P[Math.max(0,i-1)], dx=q[0]-o[0], dy=q[1]-o[1], dl=Math.hypot(dx,dy)||1, nx=-dy/dl, ny=dx/dl, k=(i-i0)/(n-1-i0||1);
     const w=hw[i]*(i===n-1?0.85:1)*Math.min(1,0.25+k*1.4); Lp.push([P[i][0]+nx*w,P[i][1]+ny*w]); Rp.push([P[i][0]-nx*w*0.82,P[i][1]-ny*w*0.82]); }
@@ -29244,7 +29239,7 @@ class Fighter {
         }
       }
       if(img && !_lcRibbon && !_fanBall) this._lastSprite={img,sx:_sx,sy:_sy,sw:_sw,sh:_sh,dw,dh,flip:!!this._lastFacingLeft};   // cho hiệu ứng nhoè dịch chuyển
-      if(this.type==='friendeldritch' && this._feBomb && !_lcRibbon && !_fanBall) _feTailRoots(this);   // 🐾 gốc đuôi liền thân (đè đứt viền trắng chỗ đuôi chui ra)
+      if(this.type==='friendeldritch' && this._feBomb && !_lcRibbon && !_fanBall) _feHandsArm(this);   // 🖐️ 2 cánh tay bóng tối mọc từ vai (đè đứt viền trắng chỗ tay chui ra)
       // 🔪 KNIFE CAT: avatar chính KHÔNG có dao → vẽ con dao phay (đúng con dao đang ném) vào tay; dao đang bay thì tay trống
       if(this.type==='alottadameguy' && !this.dead && !_lcRibbon && !_fanBall && LD_FR.includes(img)) _ldDrawProps(this,img,dw,dh);   // 🪚 cưa máy + dây giật + khói, tay vẽ đè lên tay cầm
       if(this.type==='knifecat' && !this.dead && !_lcRibbon && !_fanBall && img===avatarImgs[i] && !knifeBoomerangs.some(b=>b.owner===this)) _kcDrawHeldKnife(img,_sx,_sy,_sw,_sh,dw,dh);

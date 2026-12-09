@@ -500,7 +500,6 @@ window.ASSET_GROUP={
 "assets/img/friendeldritch/FE_FORM_1.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_FORM_2.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_FORM_3.webp": "friendeldritch",
-"assets/img/friendeldritch/FE_TAIL.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_BJ_CORE_violet.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_BJ_CORE_fire.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_BJ_SWIRL_violet.webp": "friendeldritch",

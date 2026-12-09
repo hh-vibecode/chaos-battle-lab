@@ -14,7 +14,7 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
   // ⚡ CHẾ ĐỘ NHẸ (?lean=1, chỉ ở máy — anh 03/12: dò seed nhanh, không ngốn RAM): chỉ tải phần THIẾT YẾU, nhân vật nào vào trận mới tải.
   //    tools/x/sim.js dùng. Ảnh của nhóm CHƯA tải mà trận đòi → ghi tên nhóm vào window.__leanMiss (sim.js thấy thì chạy lại seed đó với đủ nhóm).
   const LEAN = !window.PLAY_ONLY && /[?&]lean=1/.test(location.search);
-  const DEPS = { arabiccat:['windguy'], steve:['windguy'], ninjacat:['samuraicheems','uiacat','alottadameguy'], poordog:['bananacat','windguy','uiacat'] };          // nhân vật mượn đồ của nhân vật khác (Arabic Cat hoá gà bằng gà của Wind Guy · Ninja Cat mượn tiếng chém ninja_slash của Samurai Cheems, tiếng dịch chuyển DBZ của UIA, tiếng đâm của A Lotta Dame Guy · Poor Dog mượn Banana Cat + vỏ chuối, xe tải Wind Guy, tiếng portal UIA)
+  const DEPS = { arabiccat:['windguy'], steve:['windguy'], ninjacat:['samuraicheems','uiacat','alottadameguy'], poordog:['bananacat','windguy','uiacat'], friendeldritch:['scaredhamster'] };          // nhân vật mượn đồ của nhân vật khác (Arabic Cat hoá gà bằng gà của Wind Guy · Ninja Cat mượn tiếng chém ninja_slash của Samurai Cheems, tiếng dịch chuyển DBZ của UIA, tiếng đâm của A Lotta Dame Guy · Poor Dog mượn Banana Cat + vỏ chuối, xe tải Wind Guy, tiếng portal UIA)
   const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
   const active = new Set(['critical']), pending = {}, queue = [];
   const P = g => pending[g] || (pending[g] = { imgs:[], auds:[] });
