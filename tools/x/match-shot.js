@@ -9,7 +9,8 @@ const TEAM = opt('--team', null) ? opt('--team').split(':').map(t => t.split(','
 const PAIRS = TEAM ? [[TEAM[0][0], TEAM[1][0]]] : opt('--p', 'cheems:huhcat').split(',').map(x => x.split(':')), AT = opt('--at', '4,8').split(',').map(Number), SEED = +opt('--seed', 2), CW = +opt('--w', 720), ARENA = opt('--arena', 'space'), QS = opt('--qs', ''), DO = (opt('--do', '') || '').split('||').filter(Boolean).map(x => { const i = x.indexOf(':'); return [+x.slice(0, i), x.slice(i + 1)]; });   // --qs 'hpstyle=pixel': thêm tham số URL
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const srv = await core.serveRoot(ROOT), DURS = core.audioDurations(ROOT), files = [];
-  const br = await chromium.launch({ args: ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'] });
+  const WIN = process.platform === 'win32', EXE = WIN ? ['C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', 'C:\Program Files\Microsoft\Edge\Application\msedge.exe'].find(f => fs.existsSync(f)) : undefined;   // 🪟 Windows (09/12): Edge của máy
+  const br = await chromium.launch({ executablePath: EXE, args: ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', WIN ? '--use-angle=d3d11' : '--use-angle=metal', '--ignore-gpu-blocklist'] });
   require('./ram-guard.js')({ name: 'match-shot', onLow: () => { try { br.close(); } catch (e) {} } });
   try { for (const [A, B] of PAIRS) {
     const pg = await br.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: core.VIEW(CW).deviceScaleFactor }); pg.on('pageerror', e => console.log('⚠️', A, B, e.message.slice(0, 160))); if (process.env.SHOT_LOG) { pg.on('console', m => console.log('🖥️', m.text().slice(0, 200))); pg.on('response', r => { if (r.status() >= 400) console.log('🚫', r.status(), r.url().slice(0, 160)); }); }   // SHOT_LOG=1: in log trang (gỡ lỗi)
@@ -20,7 +21,7 @@ const PAIRS = TEAM ? [[TEAM[0][0], TEAM[1][0]]] : opt('--p', 'cheems:huhcat').sp
     const cdp = await pg.context().newCDPSession(pg), rc = await pg.evaluate(() => { const r = document.getElementById('arena').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }); let t = 0;
     const PLAN = [...new Set([...AT, ...DO.map(d => d[0])])].sort((a, b) => a - b);
     for (const at of PLAN) { for (let g = 0; g < 2000; g++) { const vt = await pg.evaluate(() => __vt), n = Math.round((at - vt) * 60); if (n <= 0) break; const r = await pg.evaluate(core.STEP, { n, FPS: 60, stopAt: 600 }); if (r === true) break; if (r === null) await new Promise(q => setTimeout(q, 20)); } t = at;   // 👥 null = Team Battle đang nạp quân mới
-      for (const [dt, js] of DO) if (dt === at) await pg.evaluate(js);
+      for (const [dt, js] of DO) if (dt === at) { const _r = await pg.evaluate(js); if (_r !== undefined && _r !== null) console.log('do', at, typeof _r === 'string' ? _r : JSON.stringify(_r)); }   // js trả giá trị → in ra (soát trạng thái)
       if (!AT.includes(at)) continue;
       const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90, clip: { ...rc, scale: core.VIEW(CW).deviceScaleFactor } }), f = path.join(OUT, `${A}-${B}-${at}${QS ? '-' + QS.replace(/\W+/g, '') : ''}.jpg`); fs.writeFileSync(f, Buffer.from(data, 'base64')); files.push(f); }
     await pg.close(); console.log('📸', A, 'vs', B); }
