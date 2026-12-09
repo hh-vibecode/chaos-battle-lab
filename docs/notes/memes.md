@@ -341,6 +341,7 @@
 - 🎮 (anh 01/12 tối) BỎ HẾT hiệu ứng mực đen ("khó nhìn", "không cho vết đen bám trên Bruce Lee"): vệt mực bám nắm đấm, vệt quét, tia mực, vòng ensō cú cuối, khói mực lúc gồng.
   Thay bằng HIT SPARK kiểu TEKKEN chỉ khi TRÚNG, ở chỗ va chạm (`_kfTekkenHit`, kfFx k:'tk'): loé tâm trắng→xanh + tia nhọn + vòng sóng + tia lửa theo hướng đấm, ~0.2s; cú cuối vàng cam to hơn.
   Code mực cũ (`_kfTrailDraw/_kfSwooshDraw/_kfSparkDraw`) để lại để học. Video Bruce Lee vs Electric Guitar Cat seed 12 (`--song electricguitarcat=guitar_yousayrun`) quay lại 01/12 tối: Bruce thắng còn 34. Ảnh: out/review/bruceleecat-tekken/.
+- 🧊 (anh 09/12 "nâng cấp bruce lee effect cho đẹp với blender") HIT SPARK giờ là SHEET BLENDER: `tools/blender/hit_spark.py` (gai nhọn 3D toả theo phối cảnh + vòng sóng elip vuông góc hướng đấm + tia lửa motion blur, EEVEE nền đen) → `tools/blender/fx_sheet.py` (glow + ghép sheet) → `assets/img/bruceleecat/KF_HIT3D.webp` (xanh trắng 10 khung) / `KF_FIN3D.webp` (WATAAA vàng cam 13 khung); vẽ cộng sáng, xoay theo góc đấm (`KF_HS`, `_kfTekkenHit`; bản code cũ = `_kfTekkenHitCode` dự phòng). Dựng lại: `blender.js hit_spark -- --out <thư mục> --name kf_hit --pal blue` · `--name kf_fin --pal gold --frames 13 --px 384`.
 - 💥 (anh 01/12 tối, MỌI meme) trúng đòn = NHẤP NHÁY ĐỎ nhanh (`_hitFl`, `_hitRedDraw` — 1 canvas nháp dùng chung) + nảy JELLY nhẹ ~5% (thay rung mạnh cũ). Bỏ qua DOT / dame < 8; khống chế cứng không nảy.
 
 ## 🦉 Meowl (Ver 787, anh 29/11)

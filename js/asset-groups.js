@@ -336,6 +336,8 @@ window.ASSET_GROUP={
 "assets/img/bruceleecat/KF_V_114.webp": "bruceleecat",
 "assets/img/bruceleecat/KF_V_115.webp": "bruceleecat",
 "assets/img/bruceleecat/KF_V_116.webp": "bruceleecat",
+"assets/img/bruceleecat/KF_HIT3D.webp": "bruceleecat",
+"assets/img/bruceleecat/KF_FIN3D.webp": "bruceleecat",
 "assets/audio/kf_clip.mp3": "bruceleecat",
 "assets/avatars/summonercat/avatarUrl.webp": "summonercat",
 "assets/avatars/summonercat/thumb.webp": "critical",

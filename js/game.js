@@ -13450,7 +13450,16 @@ function _kfSwooshDraw(q,u){ const f=q.f; if(!f || f.dead) return; const sz=f.si
   ctx.restore(); }
 // 💥 (anh 01/12 tối "VFX đơn giản của Tekken khi hit, chỉ hit vào đối thủ mới hiện, làm chỗ vùng va chạm") HIT SPARK kiểu Tekken:
 //    loé sáng tâm (trắng → xanh nhạt) + tia nhọn toả ra + vòng sóng mỏng nở + vài tia lửa nhỏ theo hướng đấm. Cú cuối: vàng cam, to hơn. ~0.2s, không shadowBlur.
-function _kfTekkenHit(q,u){ const x=q.x, y=q.y, s=q.s, fin=!!q.fin, K=(fin?1.6:1)*(1+Math.min(0.4,q.n*0.05)), e=1-Math.pow(1-Math.min(1,q.t/3),2), al=Math.pow(1-u,1.3);
+// 💥 (anh 09/12 "nâng cấp bruce lee effect cho đẹp với blender") HIT SPARK 3D dựng bằng Blender (tools/blender/hit_spark.py → fx_sheet.py):
+//    gai nhọn 3D toả theo phối cảnh + VÒNG SÓNG elip vuông góc hướng đấm (sonic boom) + tia lửa văng có motion blur thật + glow. Nền đen → vẽ cộng sáng, XOAY theo góc đấm.
+//    Cú thường xanh trắng 10 khung · cú cuối WATAAA vàng cam 13 khung. Ảnh chưa tải xong → vẽ bản code cũ (_kfTekkenHitCode).
+const KF_HS={hit:{n:10,cols:5,src:'assets/img/bruceleecat/KF_HIT3D.webp'}, fin:{n:13,cols:5,src:'assets/img/bruceleecat/KF_FIN3D.webp'}};
+for(const k in KF_HS){ const im=new Image(); im._noMask=true; im.src=KF_HS[k].src; KF_HS[k].im=im; }
+function _kfTekkenHit(q,u){ const H=KF_HS[q.fin?'fin':'hit'], im=H.im; if(!(im && im.complete && im.naturalWidth)) return _kfTekkenHitCode(q,u);
+  const px=im.naturalWidth/H.cols, i=Math.min(H.n-1,Math.floor(q.t*H.n/q.T)), K=(q.fin?1.15:1)*(1+Math.min(0.4,q.n*0.05)), D=q.s*2.4*K;   // ô ±1.25 đv ↔ ±1.25 × 0.8 × cỡ meme
+  ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(q.x,q.y); ctx.rotate(q.a); if(Math.cos(q.a)<0) ctx.scale(1,-1);   // đấm sang trái: lật dọc cho tia lửa không chúi ngược
+  ctx.drawImage(im,(i%H.cols)*px,Math.floor(i/H.cols)*px,px,px,-D/2,-D/2,D,D); ctx.restore(); }
+function _kfTekkenHitCode(q,u){ const x=q.x, y=q.y, s=q.s, fin=!!q.fin, K=(fin?1.6:1)*(1+Math.min(0.4,q.n*0.05)), e=1-Math.pow(1-Math.min(1,q.t/3),2), al=Math.pow(1-u,1.3);
   const C=fin?['255,250,220','255,190,60','255,120,20']:['255,255,255','190,225,255','90,160,255'];
   ctx.save(); ctx.globalCompositeOperation='lighter';
   const R=s*0.42*K*(0.5+0.7*e), g=ctx.createRadialGradient(x,y,0,x,y,R); g.addColorStop(0,`rgba(${C[0]},${al})`); g.addColorStop(0.35,`rgba(${C[1]},${0.8*al})`); g.addColorStop(1,`rgba(${C[2]},0)`);
