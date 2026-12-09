@@ -11837,10 +11837,7 @@ function _feHandsArm(f){ const B=f._feBomb; if(!B || !B._xf || f.dead) return; c
 function _feHandsGrip(f,B){ const G=_feHandsGeo(f,B); if(!G) return; const m=HM_HAND_META.closing; for(const h of G) _hmBlit(HM_HAND_IMG.closing,m,h.wx,h.wy,h.ang,h.k,h.al,h.sd>0?-1:1); }   // bàn tay ĐÈ lên cầu
 function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, y=B.y, S=_feS(f), u=W/480, cmp=t>T-18?(t-(T-18))/18:0, R=_feBallR(f,B), c=_feHeat(B);
   const hot=_feMix([170,70,255],[255,120,30],c), hot2=_feMix([235,170,255],[255,230,150],c), fr=Math.floor(t/2);
-  ctx.save(); ctx.globalCompositeOperation='lighter';
-  const hR=R*(1.9+0.3*k), g=ctx.createRadialGradient(x,y,R*0.6,x,y,hR); g.addColorStop(0,`rgba(${hot},${0.55+0.25*k})`); g.addColorStop(0.45,`rgba(${hot},${0.22+0.12*k})`); g.addColorStop(1,`rgba(${hot},0)`);
-  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,hR,0,6.283); ctx.fill();   // quầng sáng CỘNG (không tối màn) — chỗ làm bom NỔI trên nền đỏ
-  const sA=Math.min(1,t/40)*(1-0.6*cmp), sD=R*2*2.25; _feSheet('swV',fr,x,y,sD,sA*(1-c)); _feSheet('swF',fr,x,y,sD,sA*c);   // 🌀 chakra xoáy hút vào
+  ctx.save(); ctx.globalCompositeOperation='lighter';   // (quầng sáng + chakra xoáy đã chuyển xuống DƯỚI meme: _feChgGlow)
   if(k>0.08){ const nb=1+Math.floor(k*4), w=Math.floor(t/4); if(t%4<3) for(let b=0;b<nb;b++){ const sd=w*13+b*7.7, an=_skH(sd)*6.283, L=R*(0.9+1.3*_skH(sd+1)), x0=x+Math.cos(an)*R*0.95, y0=y+Math.sin(an)*R*0.95;   // ⚡ sét lách tách quanh cầu
       ctx.beginPath(); ctx.moveTo(x0,y0); for(let s2=1;s2<=6;s2++){ const q=s2/6, off=(_skH(sd+s2*3.1)-0.5)*R*0.5*(1-q*0.3); ctx.lineTo(x0+Math.cos(an)*L*q-Math.sin(an)*off, y0+Math.sin(an)*L*q+Math.cos(an)*off); }
       ctx.strokeStyle=`rgba(${hot},0.9)`; ctx.lineWidth=3.2*u; ctx.stroke(); ctx.strokeStyle=`rgba(${hot2},1)`; ctx.lineWidth=1.3*u; ctx.stroke(); } }
@@ -11848,10 +11845,18 @@ function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, 
   const cD=R*2/0.76; _feSheet('coreV',fr,x,y,cD,1); _feSheet('coreF',fr,x,y,cD,c);   // 🔴 lõi plasma 3D (cầu chiếm 0.76 ô)
   if(!_feBJok('coreV')){ ctx.fillStyle='#2a0838'; ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.fill(); }
   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(${hot2},${0.75+0.25*cmp})`; ctx.lineWidth=(2.2+3*cmp)*u; ctx.beginPath(); ctx.arc(x,y,R*1.01,0,6.283); ctx.stroke();   // viền rực
-  if(cmp>0){ const g2=ctx.createRadialGradient(x,y,0,x,y,R*1.4); g2.addColorStop(0,`rgba(255,255,255,${0.7*cmp})`); g2.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(x,y,R*1.4,0,6.283); ctx.fill(); }   // nén lại loé trắng
+  if(cmp>0){ const g2=ctx.createRadialGradient(x,y,0,x,y,R); g2.addColorStop(0,`rgba(255,255,255,${0.75*cmp})`); g2.addColorStop(0.7,`rgba(255,255,255,${0.45*cmp})`); g2.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.fill(); }   // nén lại loé trắng — CHỈ trong lòng cầu (anh 09/12: loé rộng làm sáng cánh tay → lộ chỗ nối bàn tay)
   ctx.restore();
   _feHandsGrip(f,B);   // 🖐️ 2 lòng bàn tay ôm cầu (đè lên cầu)
   /* (anh 09/12) BỎ số đếm ngược trên cầu */ }
+// 🔆 quầng sáng cộng + chakra xoáy của cầu — vẽ DƯỚI meme (anh 09/12 "lúc bom sáng quá lộ đoạn nối tay với cánh tay"): ánh cộng chỉ thắp NỀN quanh cầu
+//    (cầu vẫn nổi trên nền đỏ), không phủ lên cánh tay / bàn tay đen → cánh tay + bàn tay cùng 1 độ đen, không lộ mối nối.
+function _feChgGlow(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, y=B.y, cmp=t>T-18?(t-(T-18))/18:0, R=_feBallR(f,B), c=_feHeat(B), hot=_feMix([170,70,255],[255,120,30],c), fr=Math.floor(t/2);
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  const hR=R*(1.9+0.3*k), g=ctx.createRadialGradient(x,y,R*0.6,x,y,hR); g.addColorStop(0,`rgba(${hot},${0.55+0.25*k})`); g.addColorStop(0.45,`rgba(${hot},${0.22+0.12*k})`); g.addColorStop(1,`rgba(${hot},0)`);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,hR,0,6.283); ctx.fill();   // quầng sáng CỘNG (không tối màn) — chỗ làm bom NỔI trên nền đỏ
+  const sA=Math.min(1,t/40)*(1-0.6*cmp), sD=R*2*2.25; _feSheet('swV',fr,x,y,sD,sA*(1-c)); _feSheet('swF',fr,x,y,sD,sA*c);   // 🌀 chakra xoáy hút vào
+  ctx.restore(); }
 function _feBombDraw(){ _blGlareDraw(); for(const f of fighters) if(f.type==='friendeldritch' && !f.dead) _feFormDraw(f); for(const f of fighters){ const B=f._feBomb; if(!B || f.dead && B.ph!=='boom') continue; const u=W/480;
   if(B.ph==='pre') continue;
   if(B.ph==='chg'){ _feChgDraw(f,B); continue; }
@@ -12025,7 +12030,7 @@ function _feDrawUnder(){ for(const f of fighters){ const B=f.type==='friendeldri
     if(B.ph==='chg'){ const k=Math.min(1,B.t/FE_BOMB_CHG), S=_feS(f), c=_feHeat(B), hot=_feMix([170,70,255],[255,120,30],c);   // 🔆 quầng sáng dội xuống sàn quanh chân (cộng sáng, không tối)
       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(f.x,f.y+S*0.55); ctx.scale(1,0.38); const g=ctx.createRadialGradient(0,0,0,0,0,S*2.6); g.addColorStop(0,`rgba(${hot},${0.45*k})`); g.addColorStop(1,`rgba(${hot},0)`);
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,S*2.6,0,6.283); ctx.fill(); ctx.restore(); }
-    B._xf=ctx.getTransform(); }   // _xf = toạ độ sân, để cánh tay bóng tối vẽ ngay sau thân (_feHandsArm)
+    B._xf=ctx.getTransform(); if(B.ph==='chg') _feChgGlow(f,B); }   // _xf = toạ độ sân, để cánh tay bóng tối vẽ ngay sau thân (_feHandsArm)
   if(!feWaves.length) return; const u=W/480, Rmax=Math.hypot(W,H);
   ctx.save(); ctx.globalCompositeOperation='lighter';
   for(let i=feWaves.length-1;i>=0;i--){ const w=feWaves[i]; w.t++; if(w.t>=w.T){ feWaves.splice(i,1); continue; }
