@@ -11744,7 +11744,7 @@ const _feCornerR=()=>62*W/480;
 //    Pinterest 745486544602906327 giây 2.6–4.7, assets/img/friendeldritch/FE_BOOM_00..63) → KẾT LIỄU MỌI ĐỊCH → sàn vỡ hết, chỉ còn mảng giữa nham nhở ~3/4.
 //    Gặp Beluga: bom DỪNG ngay trước khi chạm → zoom Beluga, câu cuối → nổ → Beluga tan bụi trong gió nổ.
 const FE_BALL_K=3;   // (anh 01/12) quả cầu bom vĩ thú to ×3
-const FE_WAVE_UP=20, FE_BOMB_AT=3, FE_BOMB_CHG=180, FE_BOMB_FLY=26, FE_BOOM_N=64, FE_BOOM_TPF=2, FE_BOOM_KILL=30;
+const FE_WAVE_UP=20, FE_BOMB_AT=3, FE_BOMB_CHG=300, FE_BOMB_FLY=26, FE_BOOM_N=64, FE_BOOM_TPF=2, FE_BOOM_KILL=30;
 // 🧬 (anh 01/12) MỖI LẦN GẦM BIẾN FORM MỚI: gầm 1 → FE_FORM_1 · gầm 2 → FE_FORM_2 · tung bom → FE_FORM_3 (assets/img/friendeldritch/, ảnh anh gửi, đã tách nền)
 const FE_FORM=[1,2,3].map(i=>{ const im=new Image(); im._noMask=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im._src='assets/img/friendeldritch/FE_FORM_'+i+'.webp'; return im; });
 const FE_FORM_T=26;
@@ -11760,10 +11760,17 @@ function _feBoomLoad(){ const L=_feBoomVert()?FE_BOOMV:FE_BOOM, P=_feBoomVert()?
 function _feMouth(f,tg){ const a=tg?Math.atan2(tg.y-f.y,tg.x-f.x):0; return {x:f.x+Math.cos(a)*f.size*(1+0.32*FE_BALL_K), y:f.y-f.size*0.1+Math.sin(a)*f.size*(0.5+0.2*FE_BALL_K), a}; }   // trước mặt, không che mặt
 function _feBombStart(f,foes){ let tg=f.enemy&&!f.enemy.dead?f.enemy:null; if(!tg){ let bd=1e9; for(const u of foes){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d<bd){ bd=d; tg=u; } } }
   if(!tg) return false; _feBoomLoad(); f._feBomb={ph:'pre',t:0,tg,x:0,y:0,tx:tg.x,ty:tg.y}; playSample('fr_titan_roar',0.7,1.2); return true; }   // 🔊 gầm ngắn lúc biến form 3 (tiếng tích tụ phát lúc BẮT ĐẦU tụ — anh 01/12 tối: trước kia phát sớm, chìm dưới màn vỡ kính)
-function _feBombTick(f,foes){ const B=f._feBomb; B.t++; f.vx=0; f.vy=0; f._frCD=Math.max(f._frCD||0,30);
+function _feBombTick(f,foes){ const B=f._feBomb; if(B.ph==='chg'){ if(B._tk===tick) return; B._tk=tick; }   // ⏱️ (09/12) pha tụ đếm ĐÚNG 1 nhịp / tick (hàm bị gọi thêm ở vài nhịp → trước kia nhanh ×1.2, 5s chỉ còn 4.2s)
+  B.t++; f.vx=0; f.vy=0; f._frCD=Math.max(f._frCD||0,30);
   if(B.ph==='pre'){ if(B.t>=FE_FORM_T){ if(ARENA_THEME==='hell'){ B.ph='shat'; B.t=FE_SHAT_T; } else { B.ph='shat'; B.t=0; feShat={st:'snap',f}; } } return; }   // (anh 01/12) biến hình xong → CẢ KHUNG VỠ TAN → sân Huyết Nguyệt
-  if(B.ph==='shat'){ if(B.t>=FE_SHAT_T+FE_HELL_WAIT){ B.ph='chg'; B.t=0; const M=_feMouth(f,{x:B.tx,y:B.ty}); B.x=M.x; B.y=M.y; playSample('gf_charge',1.0); } return; }   // (anh 01/12 tối) lộ sân mới → đứng 2s → mới tụ + tiếng tích tụ
-  if(B.ph==='chg'){ if(B.tg && !B.tg.dead){ B.tx=B.tg.x; B.ty=B.tg.y; }   // điểm tụ CỐ ĐỊNH (đặt 1 lần lúc bắt đầu), chỉ ngắm theo địch để lúc bắn
+  if(B.ph==='shat'){ if(B.t>=FE_SHAT_T+FE_HELL_WAIT){ const S=f.size; if(f.y<H*0.56){ B.ph='go'; B.t=0; B.gx=Math.max(S*1.4,Math.min(W-S*1.4,f.x)); B.gy=H*0.7; } else _feChgStart(f,B); } return; }   // (anh 09/12) cầu tụ TRÊN ĐẦU, đuôi mọc ra chụm vào
+  if(B.ph==='go'){ const dx=B.gx-f.x, dy=B.gy-f.y, d=Math.hypot(dx,dy), sp=3.2*W/480; if(d<=sp || B.t>150){ if(d<=sp){ f.x=B.gx; f.y=B.gy; } _feChgStart(f,B); } else { f.x+=dx/d*sp; f.y+=dy/d*sp; } return; }   // 🚶 (anh 09/12) chỉ tụ khi ở NỬA DƯỚI sân → đang ở nửa trên thì đi xuống trước   // (anh 01/12 tối) lộ sân mới → đứng 2s → mới tụ + tiếng tích tụ
+  if(B.ph==='chg'){ if(B.tg && !B.tg.dead){ B.tx=B.tg.x; B.ty=B.tg.y; }
+    { const M=_feBallPos(f); B.x=M.x; B.y=M.y; }   // cầu bám TRÊN ĐẦU (thân có thể bị đẩy dịch)
+    { const Rw=_feBallR(f,B)*1.08; for(const v of [...fighters, ..._summonFoes(f.team)]){ if(v===f || v.dead) continue; const dx=v.x-B.x, dy=v.y-B.y, d=Math.hypot(dx,dy)||1, m=Rw+(v.size||20)*0.5;   // 🧱 (anh 09/12) vùng cầu = TƯỜNG: meme khác không đi xuyên vào
+        if(d<m){ v.x=B.x+dx/d*m; v.y=B.y+dy/d*m; const vn=(v.vx||0)*dx/d+(v.vy||0)*dy/d; if(vn<0){ v.vx-=vn*dx/d; v.vy-=vn*dy/d; } } } }
+    if(B.t%60===0 && B.t<FE_BOMB_CHG) playSample('kn_boom_low',0.5,0.6);   // 🔊 (anh 09/12) mỗi giây tụ 1 tiếng nện trầm (nhịp dồn)
+    if(B.t===FE_BOMB_CHG-180) playSample('gf_charge',1.0);   // 🔊 tiếng tích tụ 3s → đỉnh đúng lúc phóng   // điểm tụ CỐ ĐỊNH (đặt 1 lần lúc bắt đầu), chỉ ngắm theo địch để lúc bắn
     if(B.t%4===0) addShake(Math.min(5,2+Math.floor(B.t/40)),5);
     if(B.t>=FE_BOMB_CHG){ B.ph='fly'; B.t=0; B.x0=B.x; B.y0=B.y; const _bl=foes.some(u=>u.type==='beluga' && !u._blLWDone) && _camActive(); playSample('gf_fire',1.0,_bl?0.3:null); addShake(5,10); } return; }   // 🔊 phóng (dừng chờ Beluga → ngắt tiếng)
   if(B.ph==='fly'){ if(B.paused){ B.t--; return; }   // ⏸️ đang chờ Beluga nói câu cuối (đồng hồ bay đứng yên)
@@ -11788,45 +11795,62 @@ function _blGlareDraw(){ return; const b=fighters.find(x=>x.type==='beluga' && x
   for(let i=0;i<34;i++){ const hy=y+(_skH(i*3.7+Math.floor(tick/2)*0.37)-0.5)*s0*3.2, L=s0*(2+5*_skH(i*1.9+tick*0.21)), hx=x-L*(0.3+0.5*_skH(i+tick*0.13)), th=(1+3*_skH(i*5.1))*s0*0.02*(0.5+k);
     ctx.fillStyle=`rgba(${i%3?225:255},${i%3?200:255},255,${(0.25+0.5*_skH(i*2.3+tick))*k})`; ctx.fillRect(hx,hy,L,th); }   // vệt sáng NGANG rung giật (luồng sáng thổi qua)
   ctx.restore(); }
-// 🟣 (anh 01/12, ảnh mẫu bom vĩ thú) TÍCH TỤ: hàng chục quả cầu chakra ĐỎ (đặc, vân tối) + XANH (vòng sáng) xoáy hút vào KHỐI TÍM giữa,
-//    vệt CAM nhọn toả quanh, càng về cuối càng dày; 0.3s cuối nén lại thành cầu đen
-function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, y=B.y, S=f.size, u=W/480, cmp=t>T-18?(t-(T-18))/18:0;
+// 💣 (anh 09/12) BOM VĨ THÚ NÂNG CẤP — "visual ảo hơn, bom không chìm vào nền, lực + nguy hiểm hơn, tụ 5s có đếm ngược, tụ bằng ĐUÔI, không phủ tối kiểu Maxwell"
+//    ĐUÔI = bộ phận RIÊNG mọc ra từ sau lưng (ảnh 1 cái đuôi GPT vẽ đúng nét form 3 → uốn theo đường cong, mọc dần, đung đưa, chóp chụm vào cầu), ảnh form 3 giữ NGUYÊN.
+//    CẦU tụ TRÊN ĐẦU (5s, không hiện số — anh bỏ 09/12): lõi plasma 3D Blender (tools/blender/gf_bijuu.py) đổi dần TÍM → TÍM CAM khi gần nổ (anh: "tăng tiến"), luồng chakra xoáy hút vào (Blender),
+//    quầng sáng cộng + viền rực (nổi trên nền đỏ, KHÔNG làm tối màn), sét lách tách dày dần , 0.3s cuối nén lại loé trắng.
+const FE_BJ={coreV:{n:24,cols:6,src:'FE_BJ_CORE_violet'}, coreF:{n:24,cols:6,src:'FE_BJ_CORE_fire'}, swV:{n:24,cols:6,src:'FE_BJ_SWIRL_violet'}, swF:{n:24,cols:6,src:'FE_BJ_SWIRL_fire'}, roar:{n:16,cols:4,src:'FE_ROAR3D'}, tail:{src:'FE_TAIL'}};
+function _feBJLoad(){ for(const k in FE_BJ){ const H=FE_BJ[k]; if(!H.im){ H.im=new Image(); H.im._noMask=true; H.im.src='assets/img/friendeldritch/'+H.src+'.webp'; } } }
+function _feBJok(k){ const im=FE_BJ[k].im; return !!(im && im.complete && im.naturalWidth); }
+function _feSheet(k,i,x,y,D,al){ const H=FE_BJ[k], im=H.im; if(!_feBJok(k) || al<=0.004) return; const px=im.naturalWidth/H.cols; i=((i%H.n)+H.n)%H.n;
+  const ga=ctx.globalAlpha; ctx.globalAlpha=ga*Math.min(1,al); ctx.drawImage(im,(i%H.cols)*px,Math.floor(i/H.cols)*px,px,px,x-D/2,y-D/2,D,D); ctx.globalAlpha=ga; }
+function _feChgStart(f,B){ B.ph='chg'; B.t=0; const M=_feBallPos(f); B.x=M.x; B.y=M.y; }
+function _feBallPos(f){ const S=f.size, B=f._feBomb, R=B&&B.ph==='chg'?_feBallR(f,B):S*0.4, top=f._hpTopY!=null?f._hpTopY:f.y-S*1.6; return {x:f.x, y:top-S*0.1-R}; }   // (anh 09/12) cầu ngay TRÊN thanh máu 1 đoạn ngắn: đáy cầu cách mép trên khối thanh máu 0.1 cỡ, cầu to dần thì tâm đẩy lên   // trên đầu, CAO hơn thanh máu (form 3 vẽ to 1.2×) · sát mép trên vẫn để cầu ló lên vùng trên sân (không kéo xuống che thanh máu)
+function _feBallR(f,B){ const S=f.size; if(B.ph==='fly') return S*0.62; const k=Math.min(1,B.t/FE_BOMB_CHG), T=FE_BOMB_CHG, cmp=B.t>T-18?(B.t-(T-18))/18:0;
+  return S*(0.1+1.05*Math.pow(k,1.15))*(1-0.12*cmp)*(1+0.03*Math.sin(B.t*0.5)); }   // (anh 09/12) TO DẦN, sắp nổ đường kính ≈ cả thân Giant Friend
+const _feMix=(a,b,c)=>a.map((v,i)=>Math.round(v+(b[i]-v)*c)).join(',');
+function _feHeat(B){ if(B.ph==='fly') return 1; const k=Math.min(1,B.t/FE_BOMB_CHG); return k<0.3?0:k>0.9?1:(x=>x*x*(3-2*x))((k-0.3)/0.6); }   // 0 tím → 1 tím cam
+// 🐾 ĐUÔI: 8 cái (4 mỗi bên), gốc sau lưng → vòng cung ra ngoài → chóp chạm mép cầu. Mọc lần lượt (so le 4 tick), mỗi cái ~0.5s; bắn xong quất theo rồi thu vào.
+function _feTailK(B){ if(B.ph==='chg') return 1; if(B.ph==='fly') return B.t<8?1:Math.max(0,1-(B.t-8)/16); return 0; }
+function _feTailsDraw(f,B){ if(!_feBJok('tail') || (B.ph!=='chg' && B.ph!=='fly')) return; const im=FE_BJ.tail.im, S=f.size, t=B.ph==='chg'?B.t:FE_BOMB_CHG+B.t, kOut=_feTailK(B); if(kOut<=0) return;
+  const bp=B.ph==='chg'?{x:B.x,y:B.y}:_feBallPos(f), R=B.ph==='chg'?_feBallR(f,B):S*0.85, asp=im.naturalWidth/im.naturalHeight;
+  for(const j of [3,2,1,0]) for(const sd of [-1,1]){ const id=j*2+(sd>0?1:0), g=Math.max(0,Math.min(1,(t-id*4)/30))*kOut; if(g<=0) continue;
+    const ge=1-Math.pow(1-g,3), sw=Math.sin(t*0.07+id*1.7)*S*0.09, sw2=Math.cos(t*0.05+id*2.3)*S*0.06;
+    const x0=f.x+sd*S*(0.12+0.1*j), y0=f.y-S*(0.15+0.05*j);   // gốc sau lưng
+    const ta=-Math.PI/2+sd*(0.35+0.28*j), x2=bp.x+Math.cos(ta)*R*0.92, y2=bp.y+Math.sin(ta)*R*0.92+R*0.1;   // chóp chạm mép cầu (toả quanh nửa dưới cầu)
+    const cx=f.x+sd*S*(0.9+0.55*j)+sw, cy=f.y-S*(0.9+0.32*j)+sw2;   // cung phình ra ngoài
+    const M=18, pts=[]; for(let i=0;i<=M;i++){ const u=i/M*ge, a=(1-u)*(1-u), b2=2*u*(1-u), c=u*u; pts.push([a*x0+b2*cx+c*x2, a*y0+b2*cy+c*y2]); }
+    let L=0; for(let i=0;i<M;i++) L+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); if(L<2) continue;
+    const Wd=Math.min(S*0.62, L/ge*asp)*(0.55+0.45*ge), iw=im.naturalWidth, ih=im.naturalHeight;
+    for(let i=0;i<M;i++){ const P=pts[i], Q=pts[i+1], sl=Math.hypot(Q[0]-P[0],Q[1]-P[1]); if(sl<0.01) continue; const an=Math.atan2(Q[1]-P[1],Q[0]-P[0]);
+      const sy0=ih*(1-(i+1)/M), sh=ih/M;   // khúc thứ i tính từ GỐC = dải ảnh tương ứng từ đáy ảnh đuôi
+      ctx.save(); ctx.translate(P[0],P[1]); ctx.rotate(an+Math.PI/2); ctx.drawImage(im,0,sy0,iw,sh+0.5,-Wd/2,-sl-0.8,Wd,sl+1.6); ctx.restore(); } } }
+function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, y=B.y, S=f.size, u=W/480, cmp=t>T-18?(t-(T-18))/18:0, R=_feBallR(f,B), c=_feHeat(B);
+  const hot=_feMix([170,70,255],[255,120,30],c), hot2=_feMix([235,170,255],[255,230,150],c), fr=Math.floor(t/2);
   ctx.save(); ctx.globalCompositeOperation='lighter';
-  for(let i=0;i<0;i++){ /* (anh 01/12) bỏ vệt cam toả — trông như mặt trời */ const a=i/9*6.283+t*0.004+_skH(i*3.1), r1=S*(0.55+0.15*_skH(i)), r2=S*(1.7+0.6*_skH(i*7)), w=S*(0.12+0.06*_skH(i*5)), al=Math.min(1,k*1.8)*(1-cmp);   // vệt cam nhọn (mũi chĩa vào tâm)
-    const ca=Math.cos(a), sa=Math.sin(a), pa=-sa, pb=ca; ctx.fillStyle=`rgba(255,140,30,${0.55*al})`; ctx.beginPath(); ctx.moveTo(x+ca*r1,y+sa*r1); ctx.lineTo(x+ca*r2+pa*w,y+sa*r2+pb*w); ctx.lineTo(x+ca*r2-pa*w,y+sa*r2-pb*w); ctx.closePath(); ctx.fill(); }
-  ctx.globalCompositeOperation='source-over';
-  const Rm=S*(0.08+0.22*k)*(1-0.35*cmp)*FE_BALL_K;   // khối tím giữa (nhiều vòng trong mờ chồng lệch → khối mây chakra)
-  for(let j=0;j<6;j++){ const ox=Math.cos(j*1.7+t*0.05)*Rm*0.25, oy=Math.sin(j*2.3+t*0.04)*Rm*0.25, g=ctx.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,Rm*(0.8+0.25*_skH(j)));
-    g.addColorStop(0,'rgba(150,80,200,0.5)'); g.addColorStop(1,'rgba(90,30,140,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x+ox,y+oy,Rm*(0.8+0.25*_skH(j)),0,6.283); ctx.fill(); }
-  const NB=Math.round(70*(1-cmp));
-  for(let i=0;i<NB;i++){ const ph=(t*(0.006+0.004*_skH(i*1.3))+_skH(i*7.7))%1, d=S*(0.25*FE_BALL_K+2.4*(1-ph)), a=_skH(i*3.9)*6.283+ph*2.2+t*0.01, px=x+Math.cos(a)*d, py=y+Math.sin(a)*d*0.85;   // cầu chakra xoáy hút vào
-    const r=S*(0.035+0.07*_skH(i*5.3))*1.5*(0.45+0.55*(1-ph))*(0.6+0.4*Math.min(1,k*2)), al=Math.min(1,ph*4)*Math.min(1,(1-ph)*6);
-    if(i%2){ const g=ctx.createRadialGradient(px-r*0.3,py-r*0.3,r*0.1,px,py,r); g.addColorStop(0,`rgba(230,40,40,${al})`); g.addColorStop(0.7,`rgba(140,0,0,${al})`); g.addColorStop(1,`rgba(60,0,0,${al})`);
-      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,r,0,6.283); ctx.fill(); ctx.fillStyle=`rgba(40,0,0,${0.45*al})`; ctx.beginPath(); ctx.arc(px+r*0.25,py+r*0.1,r*0.3,0,6.283); ctx.fill(); }   // đỏ đặc, vân tối
-    else { ctx.globalCompositeOperation='lighter'; ctx.fillStyle=`rgba(40,120,255,${0.25*al})`; ctx.beginPath(); ctx.arc(px,py,r,0,6.283); ctx.fill();
-      ctx.strokeStyle=`rgba(120,210,255,${0.9*al})`; ctx.lineWidth=Math.max(1,r*0.22); ctx.beginPath(); ctx.arc(px,py,r*0.85,0,6.283); ctx.stroke(); ctx.globalCompositeOperation='source-over'; } }   // xanh: vòng sáng
-  if(cmp>0){ const R=S*0.3*FE_BALL_K*(1-0.2*cmp), c=ctx.createRadialGradient(x-R*0.3,y-R*0.3,R*0.1,x,y,R); c.addColorStop(0,'#3a0a4e'); c.addColorStop(0.7,'#0d0016'); c.addColorStop(1,'#000');   // nén thành cầu đen
-    ctx.fillStyle=c; ctx.globalAlpha=Math.min(1,cmp*2); ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.fill(); ctx.globalAlpha=1; ctx.strokeStyle=`rgba(255,40,80,${cmp})`; ctx.lineWidth=2*u; ctx.stroke(); }
-  ctx.restore(); }
+  const hR=R*(1.9+0.3*k), g=ctx.createRadialGradient(x,y,R*0.6,x,y,hR); g.addColorStop(0,`rgba(${hot},${0.55+0.25*k})`); g.addColorStop(0.45,`rgba(${hot},${0.22+0.12*k})`); g.addColorStop(1,`rgba(${hot},0)`);
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,hR,0,6.283); ctx.fill();   // quầng sáng CỘNG (không tối màn) — chỗ làm bom NỔI trên nền đỏ
+  const sA=Math.min(1,t/40)*(1-0.6*cmp), sD=R*2*2.25; _feSheet('swV',fr,x,y,sD,sA*(1-c)); _feSheet('swF',fr,x,y,sD,sA*c);   // 🌀 chakra xoáy hút vào
+  if(k>0.08){ const nb=1+Math.floor(k*4), w=Math.floor(t/4); if(t%4<3) for(let b=0;b<nb;b++){ const sd=w*13+b*7.7, an=_skH(sd)*6.283, L=R*(0.9+1.3*_skH(sd+1)), x0=x+Math.cos(an)*R*0.95, y0=y+Math.sin(an)*R*0.95;   // ⚡ sét lách tách quanh cầu
+      ctx.beginPath(); ctx.moveTo(x0,y0); for(let s2=1;s2<=6;s2++){ const q=s2/6, off=(_skH(sd+s2*3.1)-0.5)*R*0.5*(1-q*0.3); ctx.lineTo(x0+Math.cos(an)*L*q-Math.sin(an)*off, y0+Math.sin(an)*L*q+Math.cos(an)*off); }
+      ctx.strokeStyle=`rgba(${hot},0.9)`; ctx.lineWidth=3.2*u; ctx.stroke(); ctx.strokeStyle=`rgba(${hot2},1)`; ctx.lineWidth=1.3*u; ctx.stroke(); } }
+  ctx.restore();
+  const cD=R*2/0.76; _feSheet('coreV',fr,x,y,cD,1); _feSheet('coreF',fr,x,y,cD,c);   // 🔴 lõi plasma 3D (cầu chiếm 0.76 ô)
+  if(!_feBJok('coreV')){ ctx.fillStyle='#2a0838'; ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.fill(); }
+  ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(${hot2},${0.75+0.25*cmp})`; ctx.lineWidth=(2.2+3*cmp)*u; ctx.beginPath(); ctx.arc(x,y,R*1.01,0,6.283); ctx.stroke();   // viền rực
+  if(cmp>0){ const g2=ctx.createRadialGradient(x,y,0,x,y,R*1.4); g2.addColorStop(0,`rgba(255,255,255,${0.7*cmp})`); g2.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(x,y,R*1.4,0,6.283); ctx.fill(); }   // nén lại loé trắng
+  ctx.restore();
+  /* (anh 09/12) BỎ số đếm ngược trên cầu */ }
 function _feBombDraw(){ _blGlareDraw(); for(const f of fighters) if(f.type==='friendeldritch' && !f.dead) _feFormDraw(f); for(const f of fighters){ const B=f._feBomb; if(!B || f.dead && B.ph!=='boom') continue; const u=W/480;
   if(B.ph==='pre') continue;
   if(B.ph==='chg'){ _feChgDraw(f,B); continue; }
-  if(B.ph==='chg' || B.ph==='fly'){ const t=B.t, k=B.ph==='chg'?Math.min(1,t/90):1, cmp=B.ph==='chg'&&t>100?1-(t-100)/20*0.45:1;
-    const R=f.size*(0.06+0.24*k)*cmp*FE_BALL_K*0.8*(1+0.05*Math.sin(t*0.6)), x=B.x, y=B.y;   // (anh 01/12) từ bé lên tới ~0.3 cỡ thân thôi   // bay: thu nhỏ (nén) cho thấy rõ mục tiêu
-    ctx.save();
-    if(B.ph==='fly'){ for(let j=8;j>=1;j--){ const q=Math.max(0,Math.min(1,B.t/FE_BOMB_FLY)-j*0.03), tx=B.x0+(B.tx-B.x0)*q*q, ty=B.y0+(B.ty-B.y0)*q*q;   // vệt bay
-        ctx.fillStyle=`rgba(120,20,160,${0.07*(9-j)})`; ctx.beginPath(); ctx.arc(tx,ty,R*(1-j*0.07),0,6.283); ctx.fill(); } }
-    const g=ctx.createRadialGradient(x,y,R*0.2,x,y,R*2.4); g.addColorStop(0,'rgba(60,0,80,0.55)'); g.addColorStop(0.5,'rgba(120,20,170,0.22)'); g.addColorStop(1,'rgba(120,20,170,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,R*2.4,0,6.283); ctx.fill();   // quầng tối tím
-    ctx.globalCompositeOperation='lighter';
-    if(B.ph==='chg'){ for(let i=0;i<46;i++){ const ph=(t*0.022+_skH(i*3.3))%1, an=_skH(i*7.1)*6.283+t*0.01, d=f.size*(0.6+2.6*(1-ph)), px=x+Math.cos(an)*d, py=y+Math.sin(an)*d*0.8, d2=d*0.82;   // hạt bị HÚT vào tâm
-        ctx.strokeStyle=i%3?`rgba(190,90,255,${0.8*ph})`:`rgba(255,50,90,${0.85*ph})`; ctx.lineWidth=(1.2+1.6*ph)*u; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(x+Math.cos(an)*d2,y+Math.sin(an)*d2*0.8); ctx.stroke(); }
-      for(let j=0;j<3;j++){ const a0=t*0.12+j*2.09; ctx.strokeStyle=`rgba(220,120,255,${0.35+0.25*k})`; ctx.lineWidth=2.2*u; ctx.beginPath(); ctx.arc(x,y,R*(1.45+0.2*j),a0,a0+1.6); ctx.stroke(); } }   // vòng xoáy quanh cầu
-    ctx.strokeStyle='rgba(255,40,80,0.9)'; ctx.lineWidth=(2+2*k)*u; ctx.beginPath(); ctx.arc(x,y,R*1.04,0,6.283); ctx.stroke();   // viền đỏ
-    ctx.strokeStyle='rgba(235,190,255,0.75)'; ctx.lineWidth=1.4*u; ctx.beginPath(); ctx.arc(x,y,R*0.92,0,6.283); ctx.stroke();
-    ctx.globalCompositeOperation='source-over'; const c=ctx.createRadialGradient(x-R*0.3,y-R*0.3,R*0.1,x,y,R); c.addColorStop(0,'#3a0a4e'); c.addColorStop(0.7,'#0d0016'); c.addColorStop(1,'#000');
-    ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.fill();   // lõi đen
-    ctx.restore(); continue; }
+  if(B.ph==='fly'){ const R=_feBallR(f,B), x=B.x, y=B.y, fr=Math.floor((FE_BOMB_CHG+B.t)/2), hot='255,120,30';
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    for(let j=8;j>=1;j--){ const q=Math.max(0,Math.min(1,B.t/FE_BOMB_FLY)-j*0.03), tx=B.x0+(B.tx-B.x0)*q*q, ty=B.y0+(B.ty-B.y0)*q*q;   // vệt bay cam
+      ctx.fillStyle=`rgba(${hot},${0.06*(9-j)})`; ctx.beginPath(); ctx.arc(tx,ty,R*(1-j*0.06),0,6.283); ctx.fill(); }
+    const g=ctx.createRadialGradient(x,y,R*0.6,x,y,R*2.4); g.addColorStop(0,`rgba(${hot},0.7)`); g.addColorStop(1,`rgba(${hot},0)`); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,R*2.4,0,6.283); ctx.fill();
+    ctx.restore(); _feSheet('coreF',fr,x,y,R*2/0.76,1); if(!_feBJok('coreF')){ ctx.fillStyle='#ff6a20'; ctx.beginPath(); ctx.arc(x,y,R,0,6.283); ctx.fill(); }
+    continue; }
   } }   // 💥 pha nổ = CUTSCENE phủ kín màn (_feBoomScreen), không vẽ trên sân
 // 🎬 (anh 01/12 "bắn xong chạm meme là chuyển cảnh, bê nguyên khung cutscene vào") bom chạm meme → cắt sang NGUYÊN KHUNG video mẫu (vòm nổ → cháy trắng), phủ kín khung sàn
 function _feBoomScreen(){ const f=fighters.find(x=>x._feBomb && x._feBomb.ph==='boom'); if(!f) return; const B=f._feBomb;
@@ -11941,7 +11965,7 @@ function _hellFloorAnim(){ const u=W/480, t=tick, beat=Math.pow(Math.max(0,Math.
   ctx.restore(); }
 function _feTick(f){
   if(f.dead) return;
-  if(f._feRoarCD===undefined){ f._feRoarCD=180; f._feCornerCD=[0,0,0,0]; f._feRoar=0; for(const im of FE_FORM) if(!im.src) im.src=im._src; _feBoomLoad(); if(fighters.some(x=>x.type==='beluga')) _blCryImg(); }   // nạp sẵn form / cutscene nổ / mèo khóc ngay đầu trận
+  if(f._feRoarCD===undefined){ f._feRoarCD=180; f._feCornerCD=[0,0,0,0]; f._feRoar=0; for(const im of FE_FORM) if(!im.src) im.src=im._src; _feBoomLoad(); _feBJLoad(); if(fighters.some(x=>x.type==='beluga')) _blCryImg(); }   // nạp sẵn form / cutscene nổ / mèo khóc ngay đầu trận
   if(f._introLock>0) return;
   const foes=()=>[...fighters.filter(o=>o.team!==f.team && !o.dead), ..._summonFoes(f.team)];
   if(f._feFormT>0) f._feFormT--;
@@ -11952,6 +11976,7 @@ function _feTick(f){
   // 🔊 GẦM
   if(f._feRoar>0){ const el=FE_WAVES*FE_WAVE_GAP-f._feRoar; f._feRoar--; f.vx*=0.3; f.vy*=0.3; f._frCD=Math.max(f._frCD||0,20);   // đứng gầm, không lướt
     if(el%FE_WAVE_GAP===0){ const _tr=f._feN||1; feWaves.push({x:f.x,y:f.y,t:0,T:_tr>=2?28:46,R0:f.size*0.9,tier:_tr,sd:tick}); addShake(_tr>=2?5:4,8);
+      if(el%(FE_WAVE_GAP*3)===0) feWaves.push({burst:true,f,t:0,T:32,tier:_tr});   // 💥 (anh 09/12 "visual ảo hơn") cú BÙNG sóng âm 3D quanh thân (Blender, FE_ROAR3D)
       if(_tr>=2 && el===0){ f._feQuake={t:0}; playSample('se_shockwave',0.9,1.0); }   // 🔊💥 bậc 2 (anh 01/12 "nổ các cạnh sàn"): sóng chấn lan ra PHÁ VIỀN SÂN (như Boxing Cat ≥500), không nứt giữa sân
       if(f.hp<f.maxHp){ const _h=Math.min(50,f.maxHp-f.hp); f.hp+=_h; floatTexts.push(_ftFollow({x:f.x,y:f.y-f.size,text:'+'+_h,color:'#69f0ae',life:40,isDmg:true},f)); }   // 💚 (anh 01/12) mỗi luồng gầm hồi 50 máu
       for(const u of foes()){ u.takeDamage(FE_WAVE_DMG+FE_WAVE_UP*(_tr-1),f);   // +20 dame / luồng mỗi lần gầm
@@ -11985,9 +12010,15 @@ function _feTenTick(f,foes){ if(f._feTenCD>0) f._feTenCD--;
 function _feLungeOff(f){ const T=f._feTen; if(!T) return [0,0]; const k=T.t<=FE_TEN_OUT?Math.sin(T.t/FE_TEN_OUT*Math.PI/2):1-((T.t-FE_TEN_OUT)/(FE_TEN_T-FE_TEN_OUT))**1.5, d=f.size*0.4*k;   // lao nhanh tới, lùi chậm về
   return [Math.cos(T.a)*d, Math.sin(T.a)*d]; }
 // DƯỚI meme: sóng âm lan trên sàn
-function _feDrawUnder(){ if(!feWaves.length) return; const u=W/480, Rmax=Math.hypot(W,H);
+function _feDrawUnder(){ for(const f of fighters){ const B=f.type==='friendeldritch' && !f.dead && f._feBomb; if(!B || (B.ph!=='chg' && B.ph!=='fly')) continue;
+    if(B.ph==='chg'){ const k=Math.min(1,B.t/FE_BOMB_CHG), S=f.size, c=_feHeat(B), hot=_feMix([170,70,255],[255,120,30],c);   // 🔆 quầng sáng dội xuống sàn quanh chân (cộng sáng, không tối)
+      ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(f.x,f.y+S*0.55); ctx.scale(1,0.38); const g=ctx.createRadialGradient(0,0,0,0,0,S*2.6); g.addColorStop(0,`rgba(${hot},${0.45*k})`); g.addColorStop(1,`rgba(${hot},0)`);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,S*2.6,0,6.283); ctx.fill(); ctx.restore(); }
+    _feTailsDraw(f,B); }   // 🐾 đuôi mọc sau lưng (dưới thân)
+  if(!feWaves.length) return; const u=W/480, Rmax=Math.hypot(W,H);
   ctx.save(); ctx.globalCompositeOperation='lighter';
-  for(let i=feWaves.length-1;i>=0;i--){ const w=feWaves[i]; w.t++; if(w.t>=w.T){ feWaves.splice(i,1); continue; } const k=w.t/w.T, e=1-Math.pow(1-k,2), r=w.R0+(Rmax-w.R0)*e, a=(1-k);
+  for(let i=feWaves.length-1;i>=0;i--){ const w=feWaves[i]; w.t++; if(w.t>=w.T){ feWaves.splice(i,1); continue; }
+    if(w.burst){ const S=w.f.size; _feSheet('roar',Math.floor(w.t/2),w.f.x,w.f.y-S*0.2,S*(w.tier>=2?5.2:4.2),1); continue; } const k=w.t/w.T, e=1-Math.pow(1-k,2), r=w.R0+(Rmax-w.R0)*e, a=(1-k);
     if((w.tier||1)>=2){ ctx.beginPath(); for(let j=0;j<=48;j++){ const an=j/48*6.283, rr=r*(1+0.05*(_skH(w.sd+j*1.3)-0.5)); j?ctx.lineTo(w.x+Math.cos(an)*rr,w.y+Math.sin(an)*rr):ctx.moveTo(w.x+Math.cos(an)*rr,w.y+Math.sin(an)*rr); }   // ⚡ bậc 2: vòng chấn RĂNG CƯA, dày, lõi trắng
       ctx.strokeStyle=`rgba(190,90,255,${0.7*a})`; ctx.lineWidth=(18*(1-k)+3)*u; ctx.stroke(); ctx.strokeStyle=`rgba(255,255,255,${0.85*a})`; ctx.lineWidth=(5*(1-k)+1.5)*u; ctx.stroke(); continue; }
     ctx.strokeStyle=`rgba(150,70,255,${0.5*a})`; ctx.lineWidth=(10*(1-k)+2)*u; ctx.beginPath(); ctx.arc(w.x,w.y,r,0,Math.PI*2); ctx.stroke();
@@ -28636,8 +28667,7 @@ class Fighter {
     if(this.type==='friendeldritch' && this._feTen){ const _o=_feLungeOff(this); offX+=_o[0]; offY+=_o[1]; }
     if(this.type==='friendeldritch' && this._feForm===3){ scaleX*=1.2; scaleY*=1.2; }
     if(this.type==='friendeldritch' && this._feBomb && (this._feBomb.ph==='chg' || this._feBomb.ph==='fly')){ const B=this._feBomb, _a=Math.atan2(B.y-this.y,B.x-this.x), _s=this.size;   // 💪 (anh 01/12) chuyển động theo chiêu
-      if(B.ph==='chg'){ const _k=Math.min(1,B.t/FE_BOMB_CHG); offX+=Math.cos(_a)*_s*0.1*_k+(_skH(tick*2.9)-0.5)*_s*0.05*_k; offY+=_s*0.06*_k+(_skH(tick*3.3)-0.5)*_s*0.03*_k;   // ngả về phía cầu, hạ thấp dồn lực, run gồng mạnh dần
-        rotation+=Math.sign(Math.cos(_a)||1)*0.09*_k; scaleX*=1+0.06*_k; scaleY*=1-0.07*_k; }
+      if(B.ph==='chg'){ /* (anh 09/12) cầu trên đầu: thân ĐỨNG VỮNG (luật meme liền mạch: không rung, không phình co) — đuôi mọc ra lo chuyển động */ }
       else if(B.t<12 && !B.paused){ const _r=1-B.t/12; offX-=Math.cos(_a)*_s*0.18*_r; rotation-=Math.sign(Math.cos(_a)||1)*0.12*_r; scaleY*=1+0.05*_r; } }   // phóng: giật ngược ra sau
    // 🧬 form cuối to nhất (chỉ hình, vùng va chạm giữ nguyên)
     if(this.type==='friendeldritch' && (this._feFormT||0)>0){ const _q=1-this._feFormT/FE_FORM_T, _p=Math.sin(_q*Math.PI)*(1-_q*0.4); scaleX*=1+0.22*_p; scaleY*=1+0.16*_p; }   // 🧬 phình bật lên rồi co lại khi biến form
@@ -30449,7 +30479,7 @@ class Fighter {
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : s;
     const _mH=2*barSize*_visK(), _px=!duoCtx && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=!!duoCtx || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
-    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(6,Math.min(_hpBarY(this)-3, this.y-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(6,Math.min(_hpBarY(this)-3, this.y-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
