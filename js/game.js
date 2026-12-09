@@ -13355,7 +13355,8 @@ function _kfCCCheck(f){
 // 💨 mỗi cú: cả thân LAO tới địch (tối đa KF_PEND tick) — chạm tới tầm thì đấm trúng, hết giờ chưa tới = đấm hụt
 function _kfStrike(f,fin){ const e=_kfTarget(f); if(!e) return;
   const a=Math.atan2(e.y-f.y,e.x-f.x), d=Math.hypot(e.x-f.x,e.y-f.y), reach=f.size+(e.size||20)+MELEE_REACH;
-  f._lastFacingLeft=e.x<f.x; f._kfLg=8; f._kfLa=a; f._kfSeed=(tick*7)%997; f._kfAtk=KF_ATK_T;   // 🎮 mở cửa sổ đòn → hiện vệt
+  f._lastFacingLeft=e.x<f.x; f._kfLg=8; f._kfLa=a; f._kfSeed=(tick*7)%997; f._kfAtk=KF_ATK_T; f._kfSw=(f._kfSw||0)+1;   // 🎮 mở cửa sổ đòn
+  kfFx.push({k:'sl',f,a,dir:(f._kfSw%2?1:-1)*(Math.cos(a)<0?-1:1),fin,t:0,T:fin?16:12});   // ⚡ (anh 09/12) vệt đòn sáng quét về phía địch (trúng lẫn hụt)
   if(d>=reach*KF_REACH){ playSample('se_whoosh_fast',0.35,0.3); return; }
   f._kfPend={e,fin,t:KF_PEND}; }
 function _kfPendTick(f){ const P=f._kfPend, e=P.e; if(!e || e.dead || e.hp<=0){ f._kfPend=null; return; }
@@ -13480,6 +13481,19 @@ function _kfTrailDraw(f,T){ const n=T.length; if(n<3) return; const sz=f.size, c
     if(run) ctx.stroke(); }
   ctx.restore(); }
 // 🎮 VỆT QUÉT kiểu game đối kháng (thuỷ mặc): cung bút lông quét quanh thân về phía địch — đầu vệt (hướng đấm) đen đặc, đuôi nhạt thành nước mực xám
+// ⚡ (anh 09/12 "effect bám vào đòn tấn công của nó, kiểu đánh ra vệt") VỆT ĐÒN SÁNG kiểu anime / game đối kháng: mỗi cú (trúng lẫn hụt) 1 CUNG SÁNG quét quanh thân
+//    về phía địch (bám theo thân khi lao người), đầu vệt dày + trắng ở phía địch → nối thẳng vào hit spark; jab / móc đổi bên trái phải theo combo.
+//    3 lớp cộng sáng (quầng xanh rộng → thân xanh nhạt → lõi trắng); cú cuối WATAAA vàng cam, dày + rộng hơn. Không shadowBlur, không mực đen (anh 01/12 bỏ mực).
+function _kfStreakDraw(q,u){ const f=q.f; if(!f || f.dead) return; const sz=f.size, fin=!!q.fin, R=sz*(fin?1.3:1.08), span=fin?2.5:1.75, a=q.a, d=q.dir;
+  const sweep=1-Math.pow(1-Math.min(1,q.t/3),2), tail=Math.max(0,(q.t-4)/(q.T-4)), al=Math.pow(1-u,0.5), N=24, P=[];
+  const a0=a-d*span, cx=f.x+Math.cos(a)*sz*0.25, cy=f.y-sz*0.1+Math.sin(a)*sz*0.18;   // tâm cung lệch về phía địch → vệt quét RA NGOÀI thân
+  for(let i=0;i<=N;i++){ const t=i/N; if(t<tail*0.95 || t>sweep) continue; const an=a0+d*span*t, r=R*(0.72+0.28*t); P.push([cx+Math.cos(an)*r,cy+Math.sin(an)*r*0.82]); }
+  if(P.length<3) return; const n=P.length, W0=sz*(fin?0.34:0.22), hw=P.map((_,i)=>W0*Math.pow((i+1)/n,0.85)), C=fin?['255,140,30','255,210,110','255,252,235']:['60,140,255','160,210,255','255,255,255'];
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  _kfRibbon(ctx,P,hw.map(w=>w*2.0),0,`rgb(${C[0]})`,0.3*al);    // quầng rộng (glow giả)
+  _kfRibbon(ctx,P,hw.map(w=>w*1.2),0.12,`rgb(${C[1]})`,0.62*al); // thân vệt
+  _kfRibbon(ctx,P,hw.map(w=>w*0.5),0.35,`rgb(${C[2]})`,0.95*al); // lõi trắng
+  ctx.restore(); }
 function _kfSwooshDraw(q,u){ const f=q.f; if(!f || f.dead) return; const sz=f.size, R=sz*(q.fin?1.55:1.3), span=q.fin?2.6:1.9, a=q.a, d=q.dir;
   const sweep=1-Math.pow(1-Math.min(1,q.t/3),2), tail=Math.max(0,(q.t-6)/(q.T-6)), al=Math.pow(1-u,0.4), N=22, P=[];
   const a0=a-d*span, cx=f.x+Math.cos(a)*sz*0.3, cy=f.y-sz*0.12+Math.sin(a)*sz*0.2;   // tâm cung lệch về phía địch → vệt quét RA NGOÀI thân, không chìm vào ảnh
@@ -13560,6 +13574,7 @@ function _kfDrawOver(){
             if(run) g.stroke(); } }
         g.globalAlpha=1; }
       continue; }
+    if(q.k==='sl'){ _kfStreakDraw(q,u); continue; }   // ⚡ vệt đòn sáng
     if(q.k==='tk'){ _kfTekkenHit(q,u); continue; }
     if(q.k==='combo'){ _kfCombo(q.x,q.y,q.n,q.fin,u); continue; }
     if(q.k==='chi'){ continue; const f=q.f; if(f.dead) continue; const s=f.size, al=u<0.7?1:1-(u-0.7)/0.3, g=_kfInkG();   // 🐉 khói mực xoáy bay lên quanh thân
