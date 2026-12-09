@@ -1,6 +1,7 @@
 {
  "id": "fin1full",
- "ghi": "Final Part 1 bản FULL liền mạch (anh 08/12: gọt khoảng chết, chuyển cảnh mượt, tự lồng nhạc nền anime vừa đủ đúng chỗ). Giây in/out = giây gốc từng phần. Chạy: tools/x/edit-phim.js tools/x/edit/fin1full.json",
+ "ghi": "Final Part 1 bản FULL liền mạch (anh 08/12: gọt khoảng chết, chuyển cảnh mượt). Giây in/out/skip = giây gốc từng phần. Chạy: tools/x/edit-phim.js tools/x/edit/fin1full.json",
+ "ghi2": "(anh 09/12) BỎ HẾT nhạc nền (anh tự lồng) · fin1f1 bỏ shot C2 = giây VIDEO 12.467–13.883 (code T 13.6–15.2; video đã retime nên đo trên khung) — Clapping vỗ tay cận, trùng vỗ tay của C1 ngay trước",
  "w": 1280, "h": 720, "fps": 30,
  "parts": [
   { "id": "fin1",   "in": 0,   "out": 66.4 },
@@ -8,17 +9,9 @@
   { "id": "fin1c6", "in": 0,   "out": 30.0, "tr": { "type": "fadewhite", "d": 0.4 } },
   { "id": "fin1f2", "in": 0,   "out": 37.9, "tr": { "type": "fadeblack", "d": 0.6 } },
   { "id": "fin1f3", "in": 0,   "out": 50.0, "tr": { "type": "fadeblack", "d": 0.6 } },
-  { "id": "fin1f1", "in": 0.9, "out": 47.4, "tr": { "type": "fade",      "d": 0.8 } },
+  { "id": "fin1f1", "in": 0.9, "out": 47.4, "skip": [[12.467, 13.883]], "tr": { "type": "fade", "d": 0.8 } },
   { "id": "fin1c4", "in": 1.6, "out": 55.6, "tr": { "type": "fadewhite", "d": 0.4 } },
   { "id": "fin1c7", "in": 0.8, "out": 64.5, "tr": { "type": "fade",      "d": 0.6 } }
  ],
- "music": [
-  { "ghi": "nóc nhà Meowkatsuki → cảnh nối cột sáng (u ám, nhịp chậm chắc)", "src": "mus_saika.m4a",    "from": 0,  "a": ["fin1", 33.6],   "b": ["fin1c5", 20.0], "vol": 0.42, "fi": 2.0, "fo": 1.2 },
-  { "ghi": "Chill Guy né đòn Pain",                                      "src": "mus_senya.m4a",    "from": 30, "a": ["fin1c6", 0.2],  "b": ["fin1c6", 30.0], "vol": 0.34, "fi": 0.8, "fo": 0.8 },
-  { "ghi": "Bat Cat trên cầu",                                           "src": "mus_batman.m4a",   "from": 0,  "a": ["fin1f2", 0.0],  "b": ["fin1f2", 37.9], "vol": 0.34, "fi": 1.0, "fo": 0.8 },
-  { "ghi": "Ninja vs Berserk",                                           "src": "mus_kokuten.m4a",  "from": 60, "a": ["fin1f3", 0.0],  "b": ["fin1f3", 50.0], "vol": 0.34, "fi": 0.8, "fo": 1.0 },
-  { "ghi": "Doge + Clapping vs Chud + Mlem",                             "src": "mus_overtaken.m4a","from": 66, "a": ["fin1f1", 1.0],  "b": ["fin1f1", 47.4], "vol": 0.34, "fi": 1.0, "fo": 0.6 },
-  { "ghi": "Gojo vs Pain",                                               "src": "mus_jjk_toji.m4a", "from": 35, "a": ["fin1c4", 1.6],  "b": ["fin1c4", 55.6], "vol": 0.34, "fi": 0.6, "fo": 1.2 },
-  { "ghi": "phản bội → Friend → Chill Guy hoá đen",                      "src": "mus_kusari.m4a",   "from": 25, "a": ["fin1c7", 0.8],  "b": ["fin1c7", 64.5], "vol": 0.36, "fi": 1.2, "fo": 2.5 }
- ]
+ "music": []
 }

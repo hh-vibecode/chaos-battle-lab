@@ -173,13 +173,20 @@
   }
  },
  "fin1full": {
-  "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/fin1full-e5663b9bab.mp4",
-  "h": "e5663b9bab",
-  "bytes": 119912873,
-  "at": "2026-12-08 17:26 (giờ VN)",
+  "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/fin1full-fb4dd0a88c.mp4",
+  "h": "fb4dd0a88c",
+  "bytes": 116793799,
+  "at": "2026-12-09 14:29 (giờ VN)",
   "w": 1280,
   "hgt": 720,
-  "dur": 364.4,
-  "fps": 30
+  "dur": 363,
+  "fps": 30,
+  "prev": {
+   "file": "https://github.com/hh-vibecode/chaos-battle-lab/releases/download/films/fin1full-e5663b9bab.mp4",
+   "h": "e5663b9bab",
+   "bytes": 119912873,
+   "at": "2026-12-08 17:26 (giờ VN)",
+   "dur": 364.4
+  }
  }
 }

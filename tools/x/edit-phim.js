@@ -5,7 +5,7 @@
 //   Mac: node tools/x/edit-phim.js tools/x/edit/fin1full.json
 //   Phần nguồn lấy theo video/films.json (bản đang phát trên release), tải về bộ đệm 1 lần (theo mã băm). Nhạc: thư mục MUS (Windows D:/tools/fin-mus, Mac ~/tools/fin-mus).
 //   Xong: đẩy lên release "films" đúng id kịch bản (film-release.js, giữ 2 bản) + ghi w/hgt/dur/fps vào films.json. ⚠️ Xuất lại 1 phần bằng film-video.js → chạy lại lệnh này.
-// Kịch bản: { id, w, h, fps, parts:[{id, in, out, tr:{type:'fade'|'fadeblack'|'fadewhite'|…, d}}], music:[{src, from, a:[part,t], b:[part,t], vol, fi, fo}] }
+// Kịch bản: { id, w, h, fps, parts:[{id, in, out, skip:[[a,b],…], tr:{type:'fade'|'fadeblack'|'fadewhite'|…, d}}]   (skip = bỏ hẳn đoạn giữa phần, giây gốc — vd bỏ 1 shot thừa), music:[{src, from, a:[part,t], b:[part,t], vol, fi, fo}] }
 //   t trong a/b = giây GỐC của phần đó (trước khi gọt). tr = chuyển cảnh VÀO phần đó từ phần trước.
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), args = process.argv.slice(2), has = k => args.includes(k);
@@ -22,14 +22,21 @@ const films = JSON.parse(fs.readFileSync(path.join(ROOT, 'video', 'films.json'),
     if (!fs.existsSync(f)) { process.stdout.write(`⬇️  ${p.id}… `); const r = await fetch(v.file); if (!r.ok) throw new Error(p.id + ' tải lỗi ' + r.status); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); console.log('xong'); }
     src.push(f); }
   // 2) thời gian trên dòng phim: phần k bắt đầu ở S[k] (đã trừ chồng chuyển cảnh)
-  const L = TL.parts.map(p => p.out - p.in), D = TL.parts.map((p, k) => k ? (p.tr ? p.tr.d : 0) : 0), S = [];
+  const RG = TL.parts.map(p => { const r = []; let c = p.in; for (const [a, b] of (p.skip || []).slice().sort((x, y) => x[0] - y[0])) { if (a > c) r.push([c, Math.min(a, p.out)]); c = Math.max(c, b); } if (p.out > c) r.push([c, p.out]); return r; });   // đoạn GIỮ của từng phần
+  const L = RG.map(r => r.reduce((s, [a, b]) => s + b - a, 0)), D = TL.parts.map((p, k) => k ? (p.tr ? p.tr.d : 0) : 0), S = [];
   let acc = 0; for (let k = 0; k < L.length; k++) { acc -= D[k]; S.push(acc); acc += L[k]; } const TOTAL = acc;
-  const at = ([pid, t]) => { const k = TL.parts.findIndex(p => p.id === pid); if (k < 0) throw new Error('nhạc trỏ phần lạ ' + pid); return S[k] + (t - TL.parts[k].in); };
+  const at = ([pid, t]) => { const k = TL.parts.findIndex(p => p.id === pid); if (k < 0) throw new Error('nhạc trỏ phần lạ ' + pid); return S[k] + RG[k].reduce((s, [x, y]) => s + Math.max(0, Math.min(t, y) - x), 0); };
   // 3) đồ thị lọc
   const W = TL.w || 1280, H = TL.h || 720, FPS = TL.fps || 30, g = [], N = src.length;
   TL.parts.forEach((p, k) => {
-    g.push(`[${k}:v]trim=${p.in}:${p.out},setpts=PTS-STARTPTS,fps=${FPS},scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p[v${k}]`);
-    g.push(`[${k}:a]atrim=${p.in}:${p.out},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-2:LRA=15[a${k}]`); });   // cân từng phần trước (lệch tới 4 dB)
+    const r = RG[k], n = r.length, vf = `fps=${FPS},scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p`;
+    if (n === 1) { g.push(`[${k}:v]trim=${r[0][0]}:${r[0][1]},setpts=PTS-STARTPTS,${vf}[v${k}]`); g.push(`[${k}:a]atrim=${r[0][0]}:${r[0][1]},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo[ar${k}]`); }
+    else {   // có skip: cắt từng đoạn giữ rồi nối cứng (vệt tiếng 20 ms 2 mép cắt cho khỏi lụp bụp)
+      g.push(`[${k}:v]split=${n}${r.map((_, i) => `[vs${k}_${i}]`).join('')}`); g.push(`[${k}:a]asplit=${n}${r.map((_, i) => `[as${k}_${i}]`).join('')}`);
+      r.forEach(([a, b], i) => { g.push(`[vs${k}_${i}]trim=${a}:${b},setpts=PTS-STARTPTS,${vf}[vc${k}_${i}]`);
+        g.push(`[as${k}_${i}]atrim=${a}:${b},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo${i ? ',afade=t=in:d=0.02' : ''}${i < n - 1 ? `,afade=t=out:st=${(b - a - 0.02).toFixed(3)}:d=0.02` : ''}[ac${k}_${i}]`); });
+      g.push(`${r.map((_, i) => `[vc${k}_${i}]`).join('')}concat=n=${n}:v=1:a=0,settb=1/${FPS},setpts=N/${FPS}/TB[v${k}]`); g.push(`${r.map((_, i) => `[ac${k}_${i}]`).join('')}concat=n=${n}:v=0:a=1[ar${k}]`); }
+    g.push(`[ar${k}]loudnorm=I=-16:TP=-2:LRA=15[a${k}]`); });   // cân từng phần trước (lệch tới 4 dB)
   let vl = 'v0', al = 'a0', len = L[0];
   for (let k = 1; k < N; k++) { const d = D[k], ty = (TL.parts[k].tr && TL.parts[k].tr.type) || 'fade';
     if (d > 0) { g.push(`[${vl}][v${k}]xfade=transition=${ty}:duration=${d}:offset=${(len - d).toFixed(3)}[vx${k}]`); g.push(`[${al}][a${k}]acrossfade=d=${d}:c1=tri:c2=tri[ax${k}]`); }
