@@ -11816,19 +11816,31 @@ const _feMix=(a,b,c)=>a.map((v,i)=>Math.round(v+(b[i]-v)*c)).join(',');
 function _feHeat(B){ if(B.ph==='fly') return 1; const k=Math.min(1,B.t/FE_BOMB_CHG); return k<0.3?0:k>0.9?1:(x=>x*x*(3-2*x))((k-0.3)/0.6); }   // 0 tím → 1 tím cam
 // 🐾 ĐUÔI: 8 cái (4 mỗi bên), gốc sau lưng → vòng cung ra ngoài → chóp chạm mép cầu. Mọc lần lượt (so le 4 tick), mỗi cái ~0.5s; bắn xong quất theo rồi thu vào.
 function _feTailK(B){ if(B.ph==='chg') return 1; if(B.ph==='fly') return B.t<8?1:Math.max(0,1-(B.t-8)/16); return 0; }
-function _feTailsDraw(f,B){ if(!_feBJok('tail') || (B.ph!=='chg' && B.ph!=='fly')) return; const im=FE_BJ.tail.im, S=_feS(f), t=B.ph==='chg'?B.t:FE_BOMB_CHG+B.t, kOut=_feTailK(B); if(kOut<=0) return;
-  const bp=B.ph==='chg'?{x:B.x,y:B.y}:_feBallPos(f), R=B.ph==='chg'?_feBallR(f,B):S*0.85, asp=im.naturalWidth/im.naturalHeight;
+// 🐾 (anh 09/12 "đuôi mọc ra từ người nó, thay vì ghép · vươn ra tụ rồi đứng yên") gốc đuôi nằm TRÊN đường vai; lượt 2 (vẽ ngay sau thân) phủ khúc gốc bằng LÕI ĐEN không viền
+//    → viền trắng của thân đứt đúng chỗ đuôi chui ra, khối đen thân + đuôi liền 1 mảng. Chóp đuôi CỐ ĐỊNH (không bám mép cầu đang nở, không đung đưa).
+function _feTailCore(){ const H=FE_BJ.tail; if(H.core!==undefined) return H.core; H.core=null;
+  try{ const im=H.im, w=im.naturalWidth, h=im.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.drawImage(im,0,0);
+    const d=x.getImageData(0,0,w,h), p=d.data, m=new Uint8Array(w*h), t=new Uint8Array(w*h), r=Math.max(3,Math.round(w*0.03));
+    for(let i=0;i<w*h;i++) m[i]=(p[i*4+3]>128 && p[i*4]+p[i*4+1]+p[i*4+2]<240)?1:0;   // chỉ phần lông ĐEN (bỏ viền trắng)
+    for(let y=0;y<h;y++) for(let X=0;X<w;X++){ let ok=1; for(let k=-r;k<=r&&ok;k++){ const xx=X+k; if(xx<0||xx>=w||!m[y*w+xx]) ok=0; } t[y*w+X]=ok; }   // co vào r px để không đè viền của chính đuôi
+    for(let y=0;y<h;y++) for(let X=0;X<w;X++){ let ok=t[y*w+X]; for(let k=-r;k<=r&&ok;k++){ const yy=y+k; if(yy>=0 && yy<h && !t[yy*w+X]) ok=0; } const o=(y*w+X)*4; p[o]=p[o+1]=p[o+2]=0; p[o+3]=ok?255:0; }
+    x.putImageData(d,0,0); H.core=c; }catch(e){}
+  return H.core; }
+function _feTailsDraw(f,B,rootPass){ if(!_feBJok('tail') || (B.ph!=='chg' && B.ph!=='fly')) return; const S=_feS(f), t=B.ph==='chg'?B.t:FE_BOMB_CHG+B.t, kOut=_feTailK(B); if(kOut<=0) return;
+  const im=rootPass?_feTailCore():FE_BJ.tail.im; if(!im) return; const asp=FE_BJ.tail.im.naturalWidth/FE_BJ.tail.im.naturalHeight, iw=im.width||im.naturalWidth, ih=im.height||im.naturalHeight;
+  const fx=B.ax!=null?B.ax:f.x, fy=B.ay!=null?B.ay:f.y, top=f._hpTopY!=null?f._hpTopY:fy-S*1.6, Rm=S*0.62, gx=fx, gy=top-S*0.1-Rm;   // vòng "tay ôm" cố định = cỡ cầu lúc ~nửa thời gian tụ (cầu nở to dần nuốt chóp đuôi)
   for(const j of [3,2,1,0]) for(const sd of [-1,1]){ const id=j*2+(sd>0?1:0), g=Math.max(0,Math.min(1,(t-id*4)/30))*kOut; if(g<=0) continue;
-    const ge=1-Math.pow(1-g,3), sw=Math.sin(t*0.07+id*1.7)*S*0.09, sw2=Math.cos(t*0.05+id*2.3)*S*0.06;
-    const fx=B.ax!=null?B.ax:f.x, fy=B.ay!=null?B.ay:f.y, x0=fx+sd*S*(0.12+0.1*j), y0=fy-S*(0.15+0.05*j);   // gốc sau lưng
-    const ta=-Math.PI/2+sd*(0.35+0.28*j), x2=bp.x+Math.cos(ta)*R*0.92, y2=bp.y+Math.sin(ta)*R*0.92+R*0.1;   // chóp chạm mép cầu (toả quanh nửa dưới cầu)
-    const cx=fx+sd*S*(0.9+0.55*j)+sw, cy=fy-S*(0.9+0.32*j)+sw2;   // cung phình ra ngoài
+    const ge=1-Math.pow(1-g,3);
+    const ex=fx+sd*S*(0.55+0.13*j), ey=fy-S*(0.42-0.06*j), x0=ex-sd*S*0.12, y0=ey+S*0.2;   // mép vai (đo lưới 09/12) → gốc lùi vào trong thân
+    const ta=-Math.PI/2+sd*(0.45+0.3*j), x2=gx+Math.cos(ta)*Rm, y2=gy+Math.sin(ta)*Rm;   // chóp cố định quanh chỗ tụ
+    const cx=fx+sd*S*(0.9+0.45*j), cy=fy-S*(1.6+0.35*j);   // cung phình ra ngoài rồi CUỘN vào ôm chỗ tụ
     const M=18, pts=[]; for(let i=0;i<=M;i++){ const u=i/M*ge, a=(1-u)*(1-u), b2=2*u*(1-u), c=u*u; pts.push([a*x0+b2*cx+c*x2, a*y0+b2*cy+c*y2]); }
     let L=0; for(let i=0;i<M;i++) L+=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]); if(L<2) continue;
-    const Wd=Math.min(S*0.62, L/ge*asp)*(0.55+0.45*ge), iw=im.naturalWidth, ih=im.naturalHeight;
-    for(let i=0;i<M;i++){ const P=pts[i], Q=pts[i+1], sl=Math.hypot(Q[0]-P[0],Q[1]-P[1]); if(sl<0.01) continue; const an=Math.atan2(Q[1]-P[1],Q[0]-P[0]);
+    const Wd=Math.min(S*0.62, L/ge*asp)*(0.55+0.45*ge), Mr=rootPass?Math.min(M,Math.ceil(M*Math.min(1,S*0.42/L))):M;   // lượt gốc: chỉ ~0.42S đầu (từ gốc qua khỏi mép vai)
+    for(let i=0;i<Mr;i++){ const P=pts[i], Q=pts[i+1], sl=Math.hypot(Q[0]-P[0],Q[1]-P[1]); if(sl<0.01) continue; const an=Math.atan2(Q[1]-P[1],Q[0]-P[0]);
       const sy0=ih*(1-(i+1)/M), sh=ih/M;   // khúc thứ i tính từ GỐC = dải ảnh tương ứng từ đáy ảnh đuôi
       ctx.save(); ctx.translate(P[0],P[1]); ctx.rotate(an+Math.PI/2); ctx.drawImage(im,0,sy0,iw,sh+0.5,-Wd/2,-sl-0.8,Wd,sl+1.6); ctx.restore(); } } }
+function _feTailRoots(f){ const B=f._feBomb; if(!B || !B._xf || f.dead || (B.ph!=='chg' && B.ph!=='fly')) return; ctx.save(); ctx.setTransform(B._xf); _feTailsDraw(f,B,true); ctx.restore(); }
 function _feChgDraw(f,B){ const t=B.t, T=FE_BOMB_CHG, k=Math.min(1,t/T), x=B.x, y=B.y, S=_feS(f), u=W/480, cmp=t>T-18?(t-(T-18))/18:0, R=_feBallR(f,B), c=_feHeat(B);
   const hot=_feMix([170,70,255],[255,120,30],c), hot2=_feMix([235,170,255],[255,230,150],c), fr=Math.floor(t/2);
   ctx.save(); ctx.globalCompositeOperation='lighter';
@@ -12018,7 +12030,7 @@ function _feDrawUnder(){ for(const f of fighters){ const B=f.type==='friendeldri
     if(B.ph==='chg'){ const k=Math.min(1,B.t/FE_BOMB_CHG), S=_feS(f), c=_feHeat(B), hot=_feMix([170,70,255],[255,120,30],c);   // 🔆 quầng sáng dội xuống sàn quanh chân (cộng sáng, không tối)
       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(f.x,f.y+S*0.55); ctx.scale(1,0.38); const g=ctx.createRadialGradient(0,0,0,0,0,S*2.6); g.addColorStop(0,`rgba(${hot},${0.45*k})`); g.addColorStop(1,`rgba(${hot},0)`);
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,S*2.6,0,6.283); ctx.fill(); ctx.restore(); }
-    _feTailsDraw(f,B); }   // 🐾 đuôi mọc sau lưng (dưới thân)
+    B._xf=ctx.getTransform(); _feTailsDraw(f,B); }   // 🐾 đuôi mọc sau lưng (dưới thân) · _xf = toạ độ sân, để lượt gốc đuôi vẽ ngay sau thân
   if(!feWaves.length) return; const u=W/480, Rmax=Math.hypot(W,H);
   ctx.save(); ctx.globalCompositeOperation='lighter';
   for(let i=feWaves.length-1;i>=0;i--){ const w=feWaves[i]; w.t++; if(w.t>=w.T){ feWaves.splice(i,1); continue; }
@@ -29217,6 +29229,7 @@ class Fighter {
         }
       }
       if(img && !_lcRibbon && !_fanBall) this._lastSprite={img,sx:_sx,sy:_sy,sw:_sw,sh:_sh,dw,dh,flip:!!this._lastFacingLeft};   // cho hiệu ứng nhoè dịch chuyển
+      if(this.type==='friendeldritch' && this._feBomb && !_lcRibbon && !_fanBall) _feTailRoots(this);   // 🐾 gốc đuôi liền thân (đè đứt viền trắng chỗ đuôi chui ra)
       // 🔪 KNIFE CAT: avatar chính KHÔNG có dao → vẽ con dao phay (đúng con dao đang ném) vào tay; dao đang bay thì tay trống
       if(this.type==='alottadameguy' && !this.dead && !_lcRibbon && !_fanBall && LD_FR.includes(img)) _ldDrawProps(this,img,dw,dh);   // 🪚 cưa máy + dây giật + khói, tay vẽ đè lên tay cầm
       if(this.type==='knifecat' && !this.dead && !_lcRibbon && !_fanBall && img===avatarImgs[i] && !knifeBoomerangs.some(b=>b.owner===this)) _kcDrawHeldKnife(img,_sx,_sy,_sw,_sh,dw,dh);
