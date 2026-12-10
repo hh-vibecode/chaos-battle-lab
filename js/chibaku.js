@@ -173,27 +173,23 @@ function _cbDraw() { const q = cbCine, A = cbAfter; if (!q && !A) return; const 
   }
   if (typeof _wzHpTop === 'function' && !(q && ms < T.eye)) _wzHpTop(); }   // 🩸 thanh máu luôn nổi trên cùng (dùng chung hàm của wizardcat.js)
 
-// 👁️ CUTSCENE cắt nhanh ~0.5s (anh 10/12: "lấy mắt trong phim", cutscene KHÔNG có gì của trận): phủ KÍN màn (toạ độ màn hình, gọi SAU CÙNG
-//    trong game.js — sau thanh máu, chữ, CTA), nền tối, cặp mắt RINNEGAN vẽ đúng kiểu phim Final 1 (rinnegan() trong js/film-fin1.js:
-//    tròng tím nhạt viền tím đậm, 3 vòng đồng tâm, đồng tử, điểm sáng, quầng tím) — mí mở dần hình hạnh nhân, mắt sụp buồn kiểu Pain
+// 👁️ CUTSCENE cắt nhanh ~0.5s (anh 10/12): phủ KÍN màn (toạ độ màn hình, gọi SAU CÙNG trong game.js — không thanh máu / chữ / thứ gì của trận),
+//    nền đen, cặp mắt RINNEGAN theo FORM MẪU anh gửi 10/12 (anime cel phẳng): hạnh nhân xếch — góc trong thấp, đuôi nhọn vút lên · tô tím nhạt phẳng ·
+//    dải bóng tím đậm dưới mí trên · nhiều vòng đen dày đồng tâm cắt theo mép mắt · đĩa giữa tím đậm hơn + đồng tử đen · KHÔNG viền, KHÔNG quầng sáng.
+//    Toạ độ đo trên ảnh mẫu 738×369 (con ngươi ở 368,183); mắt bên trái màn = lật gương.
+const CB_EYE = { L: [75, 315], R: [672, 72], up: [[180, 140], [420, 20]], lo: [[650, 300], [330, 320]], c: [368, 183], rings: [78, 118, 160, 205, 252, 300, 350, 400, 450], disc: 38, pup: 9, w: 597 };
 function _cbEyeScreen() { const q = cbCine; if (!q) return; const ms = performance.now() - q.t0; if (ms >= CB_T.eye) return;
-  const cw = ctx.canvas.width, ch = ctx.canvas.height, o = _cbE((ms - CB_T.open0) / (CB_T.open1 - CB_T.open0)), z = 1 + 0.06 * ms / CB_T.eye, r = cw * 0.105 * z, TAU = Math.PI * 2;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#040208'; ctx.fillRect(0, 0, cw, ch);
-  if (o > 0.001) for (const [sx, tilt] of [[-1, -0.13], [1, 0.13]]) { const x = cw / 2 + sx * cw * 0.235 * z, y = ch * 0.47, a = r * 1.55, h = r * 1.05 * o, fl = 0.92 + 0.08 * Math.sin(ms * 0.05);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const bg = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2); bg.addColorStop(0, `rgba(150,90,255,${0.45 * o * fl})`); bg.addColorStop(1, 'rgba(150,90,255,0)');
-    ctx.fillStyle = bg; ctx.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); ctx.restore();   // quầng tím mờ quanh mắt (sáng giữa bóng tối)
-    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
-    const lid = () => { ctx.beginPath(); ctx.moveTo(-a, 0); ctx.quadraticCurveTo(0, -h * 2, a, 0); ctx.quadraticCurveTo(0, h * 1.6, -a, 0); ctx.closePath(); };   // mí trên cong hơn mí dưới
-    ctx.save(); lid(); ctx.clip();
-    const sg = ctx.createLinearGradient(0, -h, 0, h); sg.addColorStop(0, '#7a62c4'); sg.addColorStop(1, '#bba8f0'); ctx.fillStyle = sg; ctx.fillRect(-a, -h * 1.1, a * 2, h * 2.2);   // lòng trắng tím nhạt
-    const ix = sx * r * 0.06, iy = r * 0.05, gr = ctx.createRadialGradient(ix - r * 0.2, iy - r * 0.25, r * 0.1, ix, iy, r); gr.addColorStop(0, '#efe6ff'); gr.addColorStop(0.55, '#c7b0ff'); gr.addColorStop(1, '#8a63e6');
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ix, iy, r, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#2a1450'; ctx.lineWidth = r * 0.12; ctx.beginPath(); ctx.arc(ix, iy, r, 0, TAU); ctx.stroke();   // viền tròng
-    ctx.strokeStyle = '#1a0a33'; ctx.lineWidth = r * 0.085; for (const k of [0.74, 0.5, 0.28]) { ctx.beginPath(); ctx.arc(ix, iy, r * k, 0, TAU); ctx.stroke(); }   // 3 vòng đồng tâm
-    ctx.fillStyle = '#120624'; ctx.beginPath(); ctx.arc(ix, iy, r * 0.11, 0, TAU); ctx.fill();   // đồng tử
-    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(ix - r * 0.38, iy - r * 0.42, r * 0.13, 0, TAU); ctx.fill();   // điểm sáng phản chiếu
-    const sh = ctx.createLinearGradient(0, -h, 0, 0); sh.addColorStop(0, 'rgba(10,4,20,0.65)'); sh.addColorStop(1, 'rgba(10,4,20,0)'); ctx.fillStyle = sh; ctx.fillRect(-a, -h * 1.1, a * 2, h * 1.1);   // bóng mí trên đổ xuống (mắt sụp buồn)
-    ctx.restore();
-    ctx.strokeStyle = '#05020a'; ctx.lineJoin = 'round'; ctx.lineWidth = r * 0.14; lid(); ctx.stroke();   // viền mí
-    ctx.restore(); }
+  const cw = ctx.canvas.width, ch = ctx.canvas.height, E = CB_EYE, o = _cbE((ms - CB_T.open0) / (CB_T.open1 - CB_T.open0)), z = 1 + 0.05 * ms / CB_T.eye, TAU = Math.PI * 2;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch);
+  if (o > 0.001) { const k = cw * 0.36 / E.w * z, my = (E.L[1] + E.R[1]) / 2 + 10;
+    const shape = (dy1, dy2) => { ctx.beginPath(); ctx.moveTo(E.L[0], E.L[1]); ctx.bezierCurveTo(E.up[0][0], E.up[0][1] + dy1, E.up[1][0], E.up[1][1] + dy2, E.R[0], E.R[1]);
+      ctx.bezierCurveTo(E.lo[0][0], E.lo[0][1], E.lo[1][0], E.lo[1][1], E.L[0], E.L[1]); ctx.closePath(); };
+    for (const sx of [-1, 1]) { ctx.save(); ctx.translate(cw / 2 + sx * cw * 0.23 * z, ch * 0.47); ctx.scale(sx * k, k); ctx.translate(-E.c[0], -E.c[1]);
+      ctx.save(); ctx.translate(0, my); ctx.scale(1, o); ctx.translate(0, -my); shape(0, 0); ctx.restore(); ctx.clip();   // mí mở: hình mắt giãn dọc từ đường nối 2 khoé
+      ctx.fillStyle = '#8e7a9f'; ctx.fillRect(0, -40, 740, 420);   // dải bóng mí trên
+      ctx.fillStyle = '#c3b6d3'; shape(14, 46); ctx.fill();         // lòng mắt tím nhạt (chừa dải bóng)
+      ctx.fillStyle = '#a899c0'; ctx.beginPath(); ctx.arc(E.c[0], E.c[1], E.disc, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 4.5; for (const r of [E.disc, ...E.rings]) { ctx.beginPath(); ctx.arc(E.c[0], E.c[1], r, 0, TAU); ctx.stroke(); }
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(E.c[0], E.c[1], E.pup, 0, TAU); ctx.fill();
+      ctx.restore(); } }
   ctx.restore(); }
