@@ -33,3 +33,7 @@ description: TEST NHANH / DÒ SEED 1vs1 — giả lập hàng chục trận bằ
 ## RAM
 - Ngân sách 5 GB (anh 03/12): ram-guard dừng khi RAM trống tụt quá (lúc bắt đầu − 5 GB), sàn cứng 800 MB; bộ nhớ ảo trống < 3 GB cũng dừng.
 - Chỉ 1vs1. 2vs2 / Last One Standing vẫn dò bằng render-match / render-duo. Cần chụp hình thì dùng skill `chay-thu`.
+
+## ⚠️ Lệch sim ↔ quay (10/12)
+- Trận có **Depressed Cat** (mưa / bão, Shinra / Chibaku) ra KHÁC lúc quay: seed 17 vs Boxing dò ra Chibaku còn 130 máu, quay ra Shinra còn 380; seed 1 vs Giant Friend dò 100 máu, quay 300. Nghi phần VẼ có `Math.random` (sim tắt vẽ).
+  Các trận khác cùng lô (Larry, Wizard, Mlem, Nyan) khớp từng số. → Cần đúng chiêu kết của Depressed thì quay kèm `--inject tools/x/lab/steer-dp-chibaku.js` (chiêu bốc ngẫu nhiên, luật 08/12 cho ép), và soát khung sau khi quay.
