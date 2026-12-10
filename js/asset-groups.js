@@ -1561,6 +1561,7 @@ window.ASSET_GROUP={
 "assets/audio/hm_stalker.mp3": "scaredhamster",
 "assets/img/depressedcat/DEPRESSED_CRY_IMG.webp": "depressedcat",
 "assets/audio/ps_shinra.mp3": "depressedcat",
+"assets/audio/cb_chibaku.mp3": "depressedcat",
 "assets/audio/dp_rain.mp3": "depressedcat",
 "assets/img/depressedcat/DP_CLOUD_A.webp": "depressedcat",
 "assets/img/depressedcat/DP_CLOUD_B.webp": "depressedcat",

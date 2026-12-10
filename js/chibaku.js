@@ -25,7 +25,7 @@ function _cbStart(f) { if (cbCine || psCine) return false;
   playPrioritySample('cb_chibaku', 1.25, 1, 1.4);
   return true; }
 
-function _cbTick() { const q = cbCine; if (!q) { if (cbAfter) cbAfter.t++; return; }
+function _cbTick() { const q = cbCine; if (!q) { if (cbAfter) { cbAfter.t++; const F = cbAfter.f; if (F && !F.dead) { F.x = cbAfter.x0; F.y = cbAfter.y0; F.vx = F.vy = 0; } } return; }   // 🏝️ thắng xong vẫn đứng trên mảnh sàn sót lại (không đi lạc vào dưới khối thiên thạch)
   const ms = performance.now() - q.t0, f = q.f, e = q.e;
   if (!f || f.dead) { if (e) e._cbHeld = false; cbCine = null; battleFreezeTimer = 0; return; }
   battleFreezeTimer = Math.max(battleFreezeTimer, 3); f.x = q.x0; f.y = q.y0; f.vx = f.vy = 0;
@@ -39,7 +39,7 @@ function _cbTick() { const q = cbCine; if (!q) { if (cbAfter) cbAfter.t++; retur
   if (!q.killed && ms >= CB_T.kill) { q.killed = true;
     if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { e.hp = 0; e.dead = true; e._deathTick = tick; } }
     for (const arr of _hpSummonArrays()) for (const s2 of arr) if (s2 && !s2.dead && s2.team !== f.team) { s2.hp = 0; s2.dead = true; } }
-  if (ms >= CB_T.end) { if (e) e._cbHeld = false; cbAfter = { f, cs: q.cs, Rf: q.Rf, cells: q.cells, t: 0 }; cbCine = null; battleFreezeTimer = 0; } }
+  if (ms >= CB_T.end) { if (e) e._cbHeld = false; cbAfter = { f, cs: q.cs, Rf: q.Rf, cells: q.cells, t: 0, x0: q.x0, y0: q.y0 }; cbCine = null; battleFreezeTimer = 0; } }
 
 // 📸 lần vẽ đầu: chụp sàn đang hiện (đúng mọi thứ trên mặt sàn) → chia mảng Voronoi → mỗi mảng 1 canvas riêng (chỉ giữ điểm ảnh SÀN: lọc bằng ảnh sàn gốc _floorCache)
 function _cbSnap(q) { const u = W / 480, x0 = -16 * u, y0 = -16 * u, rw = W + 32 * u, rh = H + 64 * u;
@@ -113,9 +113,10 @@ function _cbDraw() { const q = cbCine, A = cbAfter; if (!q && !A) return; const 
     const rx = c.cx, ry = c.cy - 26 * u * kr, tx = cs.x + c.sx, ty = cs.y + c.sy, sc = (1 + 0.1 * kr) * (1 - kf) + c.ss * kf;
     _cbPlate(c, rx + (tx - rx) * kf, ry + (ty - ry) * kf, sc, c.r0 * kr + (c.rF - c.r0) * kf, 9 * u * sc * (1 - kf * 0.6)); }
   _cbSphere(S, ms);
-  if (q) { if (!_cbInkCv) _cbInkCv = _psInk(['Chibaku Tensei'], [200], true);   // 🖌️ chữ mực cùng kiểu Shinra, ở nửa khung không có khối cầu
+  if (q) { if (!_cbInkCv) _cbInkCv = _psInk(['Chibaku Tensei'], [160], true);   // 🖌️ chữ mực cùng kiểu Shinra, ở nửa khung không có khối cầu
     const V = _fxCoverRect(1.0), cy = cs.y > V[1] + V[3] / 2 ? V[1] + V[3] * 0.17 : V[1] + V[3] * 0.83, al = 1 - _cbE((ms - CB_T.kill) / 400);
-    if (al > 0.01) { ctx.save(); ctx.globalAlpha = al; const pop = 1 + 0.3 * Math.max(0, 1 - (ms - 120) / 200); _psDrawInkBlock(_cbInkCv, V[0] + V[2] / 2, cy, V[3] * 0.11 * pop, [120], ms); ctx.restore(); } } }
+    if (al > 0.01) { ctx.save(); ctx.globalAlpha = al; const pop = 1 + 0.3 * Math.max(0, 1 - (ms - 120) / 200); _psDrawInkBlock(_cbInkCv, V[0] + V[2] / 2, cy, V[3] * 0.1 * pop, [120], ms); ctx.restore(); }
+    if (typeof _wzHpTop === "function") _wzHpTop(); } }   // 🩸 mảng sàn bay che thanh máu → vẽ lại nổi trên (dùng chung hàm của wizardcat.js)
 function _cbSphere(S, ms) { const u = W / 480, cs = S.cs, Rf = S.Rf, st = S.cells.filter(c => !c.keep && ms >= c.ta).sort((a, b) => a.j - b.j); if (!st.length) return;
   const ps = ms - CB_T.seal, sp = ps < 0 ? 1 : ps < 160 ? 1 + 0.08 * Math.sin(ps / 160 * Math.PI / 2) : 1.08 - 0.08 * _cbE((ps - 160) / 260), bob = S.t ? Math.sin(S.t * 0.04) * 2 * u : 0;   // nhịp ÉP: phình 8% rồi nén về
   ctx.save(); ctx.translate(cs.x, cs.y + bob); ctx.scale(sp, sp); ctx.translate(-cs.x, -cs.y);

@@ -22,6 +22,9 @@
 
 ## Hình ảnh
 - Vòng phép: texture vòng phép trong kho Effekseer (NextSoft01 MagicCircle, tktk02 circle, NitoriBox — CC-0 / free) nướng 3 lớp màu theo nguyên tố bằng `tools/x/wz-circles.py` → `WZ_C_<el>_<o|m|i>.webp`, code xoay ngược chiều + mở dần.
-- Effekseer (chỉ phép TO): `assets/efk/wizardcat/Explosion.efk` (tktk01 Fire3), `MeteorBurst.efk` (tktk01 Fire7). Effekseer Windows: `D:\tools\effekseer`; chụp thử `tools/efk/shoot.js` (`EFK_CAM` đổi góc máy).
+- (anh 10/12 "skill to chưa đủ đẹp và lực" → "effect không cần căng, cần VFX lúc TUNG phép là chủ yếu, hạn chế nổ mẫu, nó xấu") BỎ nổ Effekseer + bản thử nổ mô phỏng Blender. Phép to giờ vẽ PHẲNG kiểu cel bằng code:
+  - TUNG PHÉP (`_wzRelease`): đầu gậy loé sao 4 cánh màu phép + chùm vạch toả ngắn + vòng sóng dưới chân + thân dồn đẩy gậy tới (`_wzPose`). Explosion / thiên thạch / YSNP: sàn tối dần lúc hô (chỉ trong sàn).
+  - Explosion: 3 vòng phép to, lõi lửa tụ, cột sáng giáng → vòm lửa phẳng mép lưỡi lửa (`fdome`) + vòng sóng sàn. Thiên thạch: đá to rơi chéo từ ngoài màn, đuôi lửa 4 lớp viền mực, bóng đổ to dần → vòm lửa đất. Sóng thần: 3 dải xanh bám mép sóng + bờm bọt răng cưa viền mực. Cột hơi: vũng sôi → cột mây cel trắng-hồng (không vượt mép trên sàn). Bùn: mép trào viền mực, tô phẳng 2 tông + vệt bóng ướt + bãi bùn văng. Vụ nổ / cột hơi che đầu → vẽ lại thanh máu (`_wzHpTop`).
+  - File Effekseer cũ `assets/efk/wizardcat/` không còn dùng. Soát: `out/review/wizardcat-v2/`.
 - Tiếng: `assets/audio/wz_*.mp3` (YSNP, EXPLOSION, I cast Fireball, nước, xì xèo, đá, sụt, động đất, bùn, sóng, tụ phép).
 - Soát nhanh: ép từng phép bằng `tools/x/match-shot.js … --do "<giây>:<js>"` (đặt `maxHp` cao trước để Wizard không chết giữa chừng).
