@@ -154,7 +154,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     if (m.vo) VOI.push(n);
     filters.push(f + `,adelay=${Math.round((a - T0) * 1000)}|${Math.round((a - T0) * 1000)},aformat=channel_layouts=stereo[a${n}]`); n++; }
   // 🎙️ có lồng tiếng (mus.vo): nhạc + tiếng hiệu ứng tự NÉN XUỐNG theo giọng đọc (sidechain), đọc xong tự to lại — anh dặn 3/11: giọng không được bị lấn
-  const BG = [...Array(n).keys()].filter(i => !VOI.includes(i)), lab = L => L.map(i => `[a${i}]`).join(''), TR = `atrim=0:${(T1 - T0).toFixed(3)}`;
+  const BG = [...Array(n).keys()].filter(i => !VOI.includes(i)), lab = L => L.map(i => `[a${i}]`).join(''), TR = `apad=whole_dur=${(T1 - T0).toFixed(3)},atrim=0:${(T1 - T0).toFixed(3)}`;   // (10/12) đệm lặng cho tiếng ĐỦ dài phim — trước đây tiếng hết sớm thì -shortest cắt cụt luôn hình (fin1c4 mất 4s)
   const mix = filters.join(';') + ';' + (VOI.length && BG.length
     ? `${lab(BG)}amix=inputs=${BG.length}:normalize=0:dropout_transition=0[bg];${lab(VOI)}amix=inputs=${VOI.length}:normalize=0:dropout_transition=0,asplit=2[vo1][vo2];`
       + `[bg][vo1]sidechaincompress=threshold=0.012:ratio=8:attack=60:release=650:knee=4[bgd];[bgd][vo2]amix=inputs=2:normalize=0:dropout_transition=0,alimiter=limit=0.95,${TR}[out]`

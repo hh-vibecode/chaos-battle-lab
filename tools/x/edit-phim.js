@@ -3,13 +3,14 @@
 //   (xfade + trộn tiếng chồng) · lồng NHẠC NỀN theo đoạn (tự lùi khi có tiếng đánh) · cân âm lượng chuẩn YouTube (-14 LUFS).
 //   Windows: ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" tools/x/edit-phim.js tools/x/edit/fin1full.json [--no-upload] [--keep]
 //   Mac: node tools/x/edit-phim.js tools/x/edit/fin1full.json
+//   Bản 4K (anh 10/12): xuất từng phần 4K bằng render-cine vào 1 thư mục rồi: node tools/x/edit-phim.js tools/x/edit/fin1full4k.json --src <thư mục> --no-upload
 //   Phần nguồn lấy theo video/films.json (bản đang phát trên release), tải về bộ đệm 1 lần (theo mã băm). Nhạc: thư mục MUS (Windows D:/tools/fin-mus, Mac ~/tools/fin-mus).
 //   Xong: đẩy lên release "films" đúng id kịch bản (film-release.js, giữ 2 bản) + ghi w/hgt/dur/fps vào films.json. ⚠️ Xuất lại 1 phần bằng film-video.js → chạy lại lệnh này.
 // Kịch bản: { id, w, h, fps, parts:[{id, in, out, skip:[[a,b],…], tr:{type:'fade'|'fadeblack'|'fadewhite'|…, d}}]   (skip = bỏ hẳn đoạn giữa phần, giây gốc — vd bỏ 1 shot thừa), music:[{src, from, a:[part,t], b:[part,t], vol, fi, fo}] }
 //   t trong a/b = giây GỐC của phần đó (trước khi gọt). tr = chuyển cảnh VÀO phần đó từ phần trước.
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), args = process.argv.slice(2), has = k => args.includes(k);
-const TL = JSON.parse(fs.readFileSync(path.resolve(args.find(a => !a.startsWith('--'))), 'utf8'));
+const TL = JSON.parse(fs.readFileSync(path.resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--src')), 'utf8'));
 const WIN = process.platform === 'win32', FF = WIN && fs.existsSync('D:/tools/ffmpeg/ffmpeg.exe') ? 'D:/tools/ffmpeg/ffmpeg.exe' : 'ffmpeg';
 const CACHE = WIN ? 'D:/tools/tmp/edit-cache' : path.join(os.homedir(), 'tmp', 'edit-cache'), MUS = process.env.MUS || (WIN ? 'D:/tools/fin-mus' : path.join(os.homedir(), 'tools', 'fin-mus'));
 fs.mkdirSync(CACHE, { recursive: true });
@@ -17,7 +18,9 @@ const films = JSON.parse(fs.readFileSync(path.join(ROOT, 'video', 'films.json'),
 (async () => {
   // 1) nguồn
   const src = [];
-  for (const p of TL.parts) { const v = films[p.id]; if (!v || !v.file) throw new Error('films.json không có ' + p.id);
+  const SRC = args.includes('--src') ? path.resolve(args[args.indexOf('--src') + 1]) : null;   // --src <thư mục>: lấy <id>.mp4 xuất sẵn ở máy (vd bản 4K render-cine) thay vì bản 720p trên release
+  for (const p of TL.parts) { if (SRC && fs.existsSync(path.join(SRC, p.id + '.mp4'))) { src.push(path.join(SRC, p.id + '.mp4')); console.log('📁', p.id, '←', SRC); continue; }
+    const v = films[p.id]; if (!v || !v.file) throw new Error('films.json không có ' + p.id);
     const f = path.join(CACHE, `${p.id}-${v.h}.mp4`);
     if (!fs.existsSync(f)) { process.stdout.write(`⬇️  ${p.id}… `); const r = await fetch(v.file); if (!r.ok) throw new Error(p.id + ' tải lỗi ' + r.status); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); console.log('xong'); }
     src.push(f); }

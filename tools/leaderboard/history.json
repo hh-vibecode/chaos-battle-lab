@@ -2439,6 +2439,28 @@
    "t": 24.1,
    "src": "render",
    "at": "2026-12-10T13:21:34.488Z"
+  },
+  {
+   "title": "Depressed Cat vs Giant Friend",
+   "k": "depressed cat vs giant friend",
+   "win": [
+    "depressedcat"
+   ],
+   "seed": 1,
+   "t": 31.9,
+   "src": "render",
+   "at": "2026-12-10T13:34:15.344Z"
+  },
+  {
+   "title": "Depressed Cat vs Boxing Cat",
+   "k": "depressed cat vs boxing cat",
+   "win": [
+    "depressedcat"
+   ],
+   "seed": 17,
+   "t": 26.7,
+   "src": "render",
+   "at": "2026-12-10T13:37:49.017Z"
   }
  ]
 }

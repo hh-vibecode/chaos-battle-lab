@@ -1,0 +1,85 @@
+{
+ "id": "fin1full4k",
+ "ghi": "Bản 4K 16:9 50fps của fin1full (anh 10/12) — cùng timeline; nguồn = các phần xuất 4K bằng render-cine (--src). Final Part 1 bản FULL liền mạch (anh 08/12: gọt khoảng chết, chuyển cảnh mượt). Giây in/out/skip = giây gốc từng phần. Chạy: tools/x/edit-phim.js tools/x/edit/fin1full.json · (10/12) fin1f1 bản code hiện tại dài 50.39s (thêm ~3s quãng 35–39s so với bản release 03/12) → out 50.37; đoạn bỏ C2 (12.467–13.883) nằm trong 22s đầu khớp từng khung nên giữ nguyên.",
+ "ghi2": "(anh 09/12) BỎ HẾT nhạc nền (anh tự lồng) · fin1f1 bỏ shot C2 = giây VIDEO 12.467–13.883 (code T 13.6–15.2; video đã retime nên đo trên khung) — Clapping vỗ tay cận, trùng vỗ tay của C1 ngay trước",
+ "w": 3840,
+ "h": 2160,
+ "fps": 50,
+ "parts": [
+  {
+   "id": "fin1",
+   "in": 0,
+   "out": 66.4
+  },
+  {
+   "id": "fin1c5",
+   "in": 0.4,
+   "out": 20.2,
+   "tr": {
+    "type": "fade",
+    "d": 0.5
+   }
+  },
+  {
+   "id": "fin1c6",
+   "in": 0,
+   "out": 30.0,
+   "tr": {
+    "type": "fadewhite",
+    "d": 0.4
+   }
+  },
+  {
+   "id": "fin1f2",
+   "in": 0,
+   "out": 37.9,
+   "tr": {
+    "type": "fadeblack",
+    "d": 0.6
+   }
+  },
+  {
+   "id": "fin1f3",
+   "in": 0,
+   "out": 50.0,
+   "tr": {
+    "type": "fadeblack",
+    "d": 0.6
+   }
+  },
+  {
+   "id": "fin1f1",
+   "in": 0.9,
+   "out": 50.37,
+   "skip": [
+    [
+     12.467,
+     13.883
+    ]
+   ],
+   "tr": {
+    "type": "fade",
+    "d": 0.8
+   }
+  },
+  {
+   "id": "fin1c4",
+   "in": 1.6,
+   "out": 55.6,
+   "tr": {
+    "type": "fadewhite",
+    "d": 0.4
+   }
+  },
+  {
+   "id": "fin1c7",
+   "in": 0.8,
+   "out": 64.5,
+   "tr": {
+    "type": "fade",
+    "d": 0.6
+   }
+  }
+ ],
+ "music": []
+}
