@@ -544,6 +544,7 @@ window.ASSET_GROUP={
 "assets/img/friendeldritch/FE_BJ_CORE_fire.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_BJ_SWIRL_violet.webp": "friendeldritch",
 "assets/img/friendeldritch/FE_BJ_SWIRL_fire.webp": "friendeldritch",
+"assets/audio/fe_roar.mp3": "friendeldritch",
 "assets/img/beluga/BL_CRY.webp": "beluga",
 "assets/audio/bl_ahh1.mp3": "beluga",
 "assets/audio/bl_fahhh.mp3": "beluga",
