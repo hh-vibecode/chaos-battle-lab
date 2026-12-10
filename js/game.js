@@ -11819,7 +11819,7 @@ function _blGlareDraw(){ return; const b=fighters.find(x=>x.type==='beluga' && x
 //    ĐUÔI = bộ phận RIÊNG mọc ra từ sau lưng (ảnh 1 cái đuôi GPT vẽ đúng nét form 3 → uốn theo đường cong, mọc dần, đung đưa, chóp chụm vào cầu), ảnh form 3 giữ NGUYÊN.
 //    CẦU tụ TRÊN ĐẦU (5s, không hiện số — anh bỏ 09/12): lõi plasma 3D Blender (tools/blender/gf_bijuu.py) đổi dần TÍM → TÍM CAM khi gần nổ (anh: "tăng tiến"), luồng chakra xoáy hút vào (Blender),
 //    quầng sáng cộng + viền rực (nổi trên nền đỏ, KHÔNG làm tối màn), sét lách tách dày dần , 0.3s cuối nén lại loé trắng.
-const FE_BJ={coreV:{n:24,cols:6,src:'FE_BJ_CORE_violet'}, coreF:{n:24,cols:6,src:'FE_BJ_CORE_fire'}, swV:{n:24,cols:6,src:'FE_BJ_SWIRL_violet'}, swF:{n:24,cols:6,src:'FE_BJ_SWIRL_fire'}, roar:{n:16,cols:4,src:'FE_ROAR3D'}};
+const FE_BJ={coreV:{n:24,cols:6,src:'FE_BJ_CORE_violet'}, coreF:{n:24,cols:6,src:'FE_BJ_CORE_fire'}, swV:{n:24,cols:6,src:'FE_BJ_SWIRL_violet'}, swF:{n:24,cols:6,src:'FE_BJ_SWIRL_fire'}};
 function _feBJLoad(){ for(const k in FE_BJ){ const H=FE_BJ[k]; if(!H.im){ H.im=new Image(); H.im._noMask=true; H.im.src='assets/img/friendeldritch/'+H.src+'.webp'; } } }
 function _feBJok(k){ const im=FE_BJ[k].im; return !!(im && im.complete && im.naturalWidth); }
 function _feSheet(k,i,x,y,D,al){ const H=FE_BJ[k], im=H.im; if(!_feBJok(k) || al<=0.004) return; const px=im.naturalWidth/H.cols; i=((i%H.n)+H.n)%H.n;
@@ -12010,7 +12010,6 @@ function _feTick(f){
   // 🔊 GẦM
   if(f._feRoar>0){ const el=FE_WAVES*FE_WAVE_GAP-f._feRoar; f._feRoar--; f.vx*=0.3; f.vy*=0.3; f._frCD=Math.max(f._frCD||0,20);   // đứng gầm, không lướt
     if(el%FE_WAVE_GAP===0){ const _tr=f._feN||1; feWaves.push({x:f.x,y:f.y,t:0,T:_tr>=2?28:46,R0:f.size*0.9,tier:_tr,sd:tick}); addShake(_tr>=2?5:4,8);
-      if(el%(FE_WAVE_GAP*3)===0) feWaves.push({burst:true,f,t:0,T:32,tier:_tr});   // 💥 (anh 09/12 "visual ảo hơn") cú BÙNG sóng âm 3D quanh thân (Blender, FE_ROAR3D)
       if(_tr>=2 && el===0){ f._feQuake={t:0}; playSample('se_shockwave',0.9,1.0); }   // 🔊💥 bậc 2 (anh 01/12 "nổ các cạnh sàn"): sóng chấn lan ra PHÁ VIỀN SÂN (như Boxing Cat ≥500), không nứt giữa sân
       if(f.hp<f.maxHp){ const _h=Math.min(50,f.maxHp-f.hp); f.hp+=_h; floatTexts.push(_ftFollow({x:f.x,y:f.y-f.size,text:'+'+_h,color:'#69f0ae',life:40,isDmg:true},f)); }   // 💚 (anh 01/12) mỗi luồng gầm hồi 50 máu
       for(const u of foes()){ u.takeDamage(FE_WAVE_DMG+FE_WAVE_UP*(_tr-1),f);   // +20 dame / luồng mỗi lần gầm
@@ -12052,12 +12051,17 @@ function _feDrawUnder(){ for(const f of fighters){ const B=f.type==='friendeldri
   if(!feWaves.length) return; const u=W/480, Rmax=Math.hypot(W,H);
   ctx.save(); ctx.globalCompositeOperation='lighter';
   for(let i=feWaves.length-1;i>=0;i--){ const w=feWaves[i]; w.t++; if(w.t>=w.T){ feWaves.splice(i,1); continue; }
-    if(w.burst){ const S=w.f.size; _feSheet('roar',Math.floor(w.t/2),w.f.x,w.f.y-S*0.2,S*(w.tier>=2?5.2:4.2),1); continue; } const k=w.t/w.T, e=1-Math.pow(1-k,2), r=w.R0+(Rmax-w.R0)*e, a=(1-k);
-    if((w.tier||1)>=2){ ctx.beginPath(); for(let j=0;j<=48;j++){ const an=j/48*6.283, rr=r*(1+0.05*(_skH(w.sd+j*1.3)-0.5)); j?ctx.lineTo(w.x+Math.cos(an)*rr,w.y+Math.sin(an)*rr):ctx.moveTo(w.x+Math.cos(an)*rr,w.y+Math.sin(an)*rr); }   // ⚡ bậc 2: vòng chấn RĂNG CƯA, dày, lõi trắng
-      ctx.strokeStyle=`rgba(190,90,255,${0.7*a})`; ctx.lineWidth=(18*(1-k)+3)*u; ctx.stroke(); ctx.strokeStyle=`rgba(255,255,255,${0.85*a})`; ctx.lineWidth=(5*(1-k)+1.5)*u; ctx.stroke(); continue; }
-    ctx.strokeStyle=`rgba(150,70,255,${0.5*a})`; ctx.lineWidth=(10*(1-k)+2)*u; ctx.beginPath(); ctx.arc(w.x,w.y,r,0,Math.PI*2); ctx.stroke();
-    ctx.strokeStyle=`rgba(230,200,255,${0.6*a})`; ctx.lineWidth=2*u; ctx.beginPath(); ctx.arc(w.x,w.y,r*0.97,0,Math.PI*2); ctx.stroke(); }
+    const k=w.t/w.T, e=1-Math.pow(1-k,2), r=w.R0+(Rmax-w.R0)*e, a=(1-k)*(w.str||1), bw=(34*(1-k)+12)*u*((w.tier||1)>=2?1.3:1);   // 🔊 (anh 10/12) sóng âm ĐỎ: chỉ 1 dải đỏ mềm (KHÔNG nét vòng) — phần "gợn nước" là bóp méo khung ở _feRoarPost
+    const g=ctx.createRadialGradient(w.x,w.y,Math.max(0,r-bw),w.x,w.y,r+bw*0.6); g.addColorStop(0,'rgba(255,20,10,0)'); g.addColorStop(0.72,`rgba(255,38,22,${0.3*a})`); g.addColorStop(1,'rgba(255,20,10,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(w.x,w.y,r+bw*0.6,0,6.283); ctx.fill(); }
   ctx.restore(); }
+// 🌊 (anh 10/12 "sóng âm đỏ, lan toả kiểu GỢN NƯỚC BÓP MÉO, không phải vòng tròn") — bóp méo CẢ khung theo từng đợt gầm (VfxGL.post):
+//    mỗi đợt = 1 vành đẩy ra + 1 vành kéo vào ngay sau → gợn như mặt nước; lấy 2 đợt mới nhất (shader nhận tối đa 4 vành). Gọi cuối lớp thế giới.
+function _feRoarPost(){ if(!feWaves.length || !window.VfxGL || !VfxGL.post) return; const T=ctx.getTransform(), sc=Math.hypot(T.a,T.b)||1, u=W/480, Rmax=Math.hypot(W,H), sh=[];
+  for(const w of feWaves.slice(-2)){ const k=w.t/w.T, e=1-Math.pow(1-k,2), r=w.R0+(Rmax-w.R0)*e, a=(1-k)*(w.str||1), p=T.transformPoint(new DOMPoint(w.x,w.y));
+    sh.push({x:p.x,y:p.y,r:r*sc,w:24*u*sc,str:15*u*sc*a}); sh.push({x:p.x,y:p.y,r:Math.max(1,r-46*u)*sc,w:16*u*sc,str:-8*u*sc*a}); }
+  const cv=ctx.canvas, o=VfxGL.post(cv,{shocks:sh}); if(!o) return;
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0,cv.width,cv.height); ctx.restore(); }
 // TRÊN meme: tay bóng tối thò ra từ góc + vết cào
 function _feDrawTop(){ _feBombDraw(); if(!feClaws.length) return; const u=W/480;
   for(const c of feClaws){ const C=_feCorner(c.i), cx=(c.i&1)?1:-1, cy=(c.i&2)?1:-1, rx=C.x+cx*34*u, ry=C.y+cy*34*u;
@@ -21197,7 +21201,7 @@ function _camUpdate(){
   // 📮🟣 cảnh TOÀN SÂN (Sus Cat họp khẩn/vote, Mewing Cat bắn Hollow Purple): kéo khung về GIỮA SÀN, zoom 1.0 để thấy
   //    trọn cả cảnh — bám theo người là cảnh bị lệch, khuyết mất 1 bên
   if(psCine){ const P=_psCam(); _camZ+=(P.z-_camZ)*P.k; _camX+=(P.x-_camX)*P.k; _camY+=(P.y-_camY)*P.k; return; }   // 🌀 Shinra Tensei: cận mặt → toàn cảnh
-  if((typeof cbCine!=='undefined' && cbCine) || (typeof cbAfter!=='undefined' && cbAfter)){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H*0.45-_camY)*0.12; return; }   // 🌑 Chibaku Tensei: máy đứng TOÀN SÂN (thấy trọn khối cầu + Depressed Cat lơ lửng), cả lúc kết trận
+  if((typeof cbCine!=='undefined' && cbCine) || (typeof cbAfter!=='undefined' && cbAfter)){ const _gf=(cbCine||cbAfter).gf, _z=_gf?0.84:1, _y=_gf?H*0.6:H*0.45; _camZ+=(_z-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(_y-_camY)*0.12; return; }   // (kèo Giant Friend: phong ấn to gấp đôi → máy lùi nhẹ cho vừa khung)   // 🌑 Chibaku Tensei: máy đứng TOÀN SÂN (thấy trọn khối cầu + Depressed Cat lơ lửng), cả lúc kết trận
   if(snDream && snDream.t>=0){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 😴💭 giấc mơ: máy quay giữ TOÀN SÂN (thấy cả Snooze, quỷ, vạc)
   if(bcStarT!=null){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 🍞 Big Bang Bread Cat: khung TOÀN SÂN đứng yên, không zoom vào mèo (trống trải)
   if(susVoteT>0 || mwPurple){
@@ -25005,7 +25009,7 @@ class Fighter {
             _eStack._emotionalStacks = (_eStack._emotionalStacks||0) + 1; if(_eStack._emotionalStacks>=5) _full=true; }
           if(_full){ for(const _o of fighters) if(_o.team!==this.team) _o._emotionalStacks=0;
             {
-              this._dpFin=_dpPickFin(); if(frSeq) this._psPending=true; else _dpFinGo(this);   // 🌀 kết liễu "Shinra Tensei" (đang trong bóng đêm Friend thì chờ đêm tan mới tung)
+              this._dpFin=_dpPickFin(this); if(frSeq) this._psPending=true; else _dpFinGo(this);   // 🌀 kết liễu "Shinra Tensei" (đang trong bóng đêm Friend thì chờ đêm tan mới tung)
             }
           }
         }
@@ -28274,7 +28278,7 @@ class Fighter {
     try{ this._drawBody(); } finally { ctx.restore(); }
   }
   _drawBody(){
-    if(this._mwErased || this._dpGone || this._bcGone) return;
+    if(this._mwErased || this._dpGone || this._bcGone || this._cbHide) return;   // 🌑 _cbHide: Giant Friend đã bị nhốt kín trong phong ấn Chibaku
     if(this._blGone) return; if(this._blLW && this._blLW.dust!=null){ _blDustDraw(this); return; }   // 😱 Beluga tan thành bụi   // 🍞 _bcGone: đã bị cuốn vào tâm xoáy Bread Cat · 🌀 _dpGone: Depressed Cat đã bị Kamui xoáy đi
     if(this.type==='infinitydoge' && this._idMito) return;   // 🟠 đang tách kiểu slime: vẽ bằng _idMitoDraw   // 🟣 đã bị Hollow Purple xoá sổ — không còn gì để vẽ
     _arPin(this);   // 🗿 đang là tượng: luôn vẽ đúng chỗ bị hoá
@@ -36758,7 +36762,8 @@ function loop(){
   }
 
   // white hit flash overlay — brief on big hits
-  if(!bxIsle && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🏝️ sân đã vỡ mất thì KHÔNG loé theo khung sân (03/12: lộ mảng trắng vuông mép thẳng) — loé cả màn ở _bxQuakeDraw
+  if(!bxIsle && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn
+    // 🏝️ sân đã vỡ mất thì KHÔNG loé theo khung sân (03/12: lộ mảng trắng vuông mép thẳng) — loé cả màn ở _bxQuakeDraw
     ctx.fillStyle=`rgba(255,255,255,${(screenShake.str-5)/30})`;
     ctx.fillRect(0,0,W,H);
   }
@@ -36803,6 +36808,7 @@ function loop(){
   _mwPurpleDraw();  // 🟣 Hollow Purple + RÃNH HƯ VÔ — vẽ sau cùng trong world: khoét xuyên sân, chữ, mọi thứ
   _saWinDraw();     // ⚡ Arbiter thắng: tối om + sét, chỉ mặt nó sáng
   _hmWinDraw();     // 👁️ Hamster thắng: bóng tối + mắt
+  _feRoarPost();    // 🌊 gầm Giant Friend: gợn nước bóp méo cả khung
   window._camLastT=ctx.getTransform();   // 😼💥 phép biến đổi thế giới → màn hình của khung này (cho _saShatterDraw)
   _saPressBlur();   // 😼 meme bị trọng lực Supreme đè: nhoè chuyển động rõ dần theo mức chậm + cả môi trường nhoè dọc
   if(_camOn) ctx.restore(); // 🎥

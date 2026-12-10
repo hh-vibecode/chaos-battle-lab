@@ -523,7 +523,7 @@ function _wzFlame(x, y, dx, dy, L, Wd, t) { const tt = t - t % 2, nx = -dy, ny =
   ctx.save(); layer(1, '#c4281a', 'rgba(40,8,4,0.9)'); layer(0.74, '#ff7a1c'); layer(0.48, '#ffd760'); layer(0.24, '#fffbe6'); ctx.restore(); }
 // 🩸 vụ nổ / cột hơi phủ lên đầu meme → vẽ lại thanh máu + hồi chiêu NỔI trên (luật thanh máu không biến mất)
 function _wzHpTop() { if (typeof duoCtx !== 'undefined' && duoCtx) return;
-  for (const o of fighters) { const hb = o._hbLast; if (!hb || o.dead) continue;
+  for (const o of fighters) { const hb = o._hbLast; if (!hb || o.dead || o._dpGone || o._mwErased) continue;   // (đã bị Kamui hút đi / xoá khỏi trận: không vẽ thanh máu treo lơ lửng)
     _hpBarPaint(hb.x, hb.hy, hb.bw, hb.h, { hp: Math.max(0, o.hp), max: o.maxHp, trail: Math.max(o.hp, o._hpTrail || o.hp), num: hb.n, ncol: '#ffffff', col: (typeof ffa3Ctx !== 'undefined' && ffa3Ctx) ? _teamColor(o.team) : _hpCol(Math.max(0, o.hp) / o.maxHp) });
     if (typeof _cdPaint === 'function') _cdPaint(o, hb.x - hb.bw / 2, hb.hy + hb.h + hb.h * 0.45, hb.bw); } }
 

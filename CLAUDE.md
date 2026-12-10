@@ -7,6 +7,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 🎧 (03/12, anh: "sound tự làm đi") Tiếng Final 1 Claude ĐÃ TỰ CHỌN + THAY, anh không phải nghe chọn nữa. Nhạc có nhịp: danh sách gợi ý, anh tự lồng CapCut → `docs/notes/viec-do-02-12-clap-fin1.md`.
 📉 (26/11) Kênh sụt view: phân tích vidIQ + chuẩn "ở lại xem ≥72%" khi chọn trận đăng → `docs/notes/phan-tich-kenh-sut-view.md`.
 ✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
+⚔️ (anh 10/12) KÈO ĐỊNH MỆNH = cảnh đối đầu RIÊNG khi 2 meme cụ thể gặp nhau (vd Depressed × Giant Friend: Chibaku → Giant Friend phá phong ấn → Kamui hút đi) → `docs/notes/keo-dinh-menh.md` (luật + danh sách + cách thêm).
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).
 📌 (01/12 tối) Giant Friend Huyết Nguyệt + One-Winged Angel + quay lại Beluga vs Giant Friend: Mac ĐÃ LÀM. CLAP chấm tiếng đã cài Mac (`tools/x/clap-score.py`). Còn mở (làm sau): VFX Sound cho lab → `docs/notes/viec-do-01-12-win.md`.
 📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.

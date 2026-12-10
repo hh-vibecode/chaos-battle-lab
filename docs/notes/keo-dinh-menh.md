@@ -1,0 +1,23 @@
+# ⚔️ KÈO ĐỊNH MỆNH (anh 10/12)
+
+**Thuật ngữ:** "kèo định mệnh" = cảnh đối đầu RIÊNG chỉ xảy ra khi 2 meme cụ thể gặp nhau
+(vd Depressed Cat × Giant Friend). Anh nói "thêm kèo định mệnh A × B" là hiểu ngay việc này.
+
+## Luật chung
+- Chỉ bật khi ĐÚNG cặp đó gặp nhau (1vs1). Gặp meme khác thì skill / kết liễu chạy như thường.
+- Thường thay cái KẾT bình thường bằng 1 đoạn riêng: đối thủ phản kháng, có tương tác đặc biệt, rồi mới hết trận.
+- Bám luật chung của game: cutscene phủ kín màn không có gì của trận; cảnh trên sân giữ thanh máu; hard CC đứng hình;
+  VFX gọn, hiệu ứng lớn làm bằng công cụ (Blender) chứ không vẽ code; không tràn màn.
+- Kịch bản `--inject` của máy quay KHÔNG cần ép: cặp đó gặp nhau là tự chạy (chỉ lọc seed như thường).
+- Làm xong: thêm 1 dòng vào bảng dưới + chụp khung soát (`tools/x/match-shot.js`).
+
+## Danh sách
+| Cặp | Ai thắng | Diễn biến | Code |
+|---|---|---|---|
+| Depressed Cat × Giant Friend | Depressed | Đủ 5 stack thì LUÔN dùng Chibaku Tensei (không bốc 50/50 với Shinra). Phong ấn to hơn thường (~75% bề ngang màn). Nhốt xong KHÔNG kết trận: Giant Friend gầm trong phong ấn (sóng đỏ gợn nước) → phong ấn nứt rực đỏ → đuôi xúc tu đâm xuyên vươn ra → mảng trước vỡ lộ nửa mặt (mắt vàng + răng) → Kamui hút cả Depressed lẫn phong ấn đi → hết trận. | `js/chibaku.js`: `_dpPickFin(f)`, `CB_GFT`, `_cbGfTick`; khung Blender `tools/blender/cb_sphere.py --mode gf` → `assets/img/depressedcat/CB_GF.webp` |
+
+## Cách thêm 1 kèo mới
+1. Chỗ meme chọn chiêu / kết liễu: kiểm tra đối thủ (`fighters.some(o => o.type === '<key>' && o.team !== f.team && !o.dead)`) để ép đúng chiêu.
+2. Đánh dấu cảnh (`q.gf`-kiểu cờ riêng) và tách 1 hàm tick riêng (mẫu `_cbGfTick`) với bảng nhịp ms (mẫu `CB_GFT`).
+3. Hiệu ứng lớn: dựng chuỗi khung bằng Blender (mẫu thêm `--mode` vào script sẵn có), đo vùng phủ để không tràn màn dọc 9:16.
+4. Soát: chụp dày cả cảnh, nhìn kỹ khung lúc rung mạnh (chớp trắng theo khung sân đã chặn khi sân Chibaku vỡ).

@@ -2,6 +2,9 @@
 #    mẫu YouTube rKPZFRAOfIo — Sasuke). Ảnh RGBA nền trong suốt (vẽ thường, KHÔNG cộng sáng), ánh sáng thật: nắng xiên trên trái + viền sáng sau lưng (tách khỏi nền tối).
 #   --mode build : NB khung — ~110 mảng đá (Voronoi trên mặt cầu, có bề dày + khe nứt) lần lượt BAY VÀO ghép thành cầu, vành bụi nở ra nửa sau
 #   --mode loop  : NL khung LẶP — cầu hoàn chỉnh, vành bụi xoay chậm, đá vụn rơi lả tả dưới đáy
+#   --mode gf    : NG khung — KÈO ĐỊNH MỆNH Depressed × Giant Friend (anh 10/12): phong ấn rung, tách mảng, lõi trong rực ĐỎ qua khe nứt →
+#                  7 đuôi xúc tu đen viền đỏ phá mảng đâm xuyên ra, vươn quanh, quằn quại → 3 mảng phía trước vỡ văng lộ NỬA MẶT Giant Friend dạng 3
+#                  (con mắt vàng + hàm răng, ảnh --face). 10 khung cuối LẶP được (đuôi quằn). Khung rộng hơn (ortho 6) cho đuôi vươn ra: cỡ ô = 6 × bán kính cầu.
 # Máy ORTHO nhìn hơi chếch xuống 15°, ortho_scale 4 → cầu bán kính 1 chiếm 50% bề ngang ô (game: cỡ ô = 4 × bán kính cầu).
 # Chạy: ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" tools/blender/blender.js cb_sphere -- --mode build --out D:/tools/tmp/cbl-work/cbs --name cb_build
 import bpy, bmesh, sys, os, math, random
@@ -11,8 +14,8 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 def opt(k, d):
     return type(d)(argv[argv.index(k) + 1]) if k in argv else d
 OUT = os.path.abspath(opt('--out', os.path.join(os.getcwd(), '_cbs'))); MODE = opt('--mode', 'build'); NAME = opt('--name', 'cb_' + MODE)
-PX = opt('--px', 448); NB = opt('--nb', 24); NL = opt('--nl', 24); NCELL = opt('--cells', 110)
-N = NB if MODE == 'build' else NL
+PX = opt('--px', 448); NB = opt('--nb', 24); NL = opt('--nl', 24); NG = opt('--ng', 24); NCELL = opt('--cells', 110); FACE = opt('--face', '')
+N = NB if MODE == 'build' else NG if MODE == 'gf' else NL
 os.makedirs(OUT, exist_ok=True); rnd = random.Random(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,7 +34,7 @@ world.node_tree.nodes['Background'].inputs[0].default_value = (0.05, 0.035, 0.04
 
 ELEV = math.radians(15)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
-cam.data.type = 'ORTHO'; cam.data.ortho_scale = 4.0
+cam.data.type = 'ORTHO'; cam.data.ortho_scale = 6.0 if MODE == 'gf' else 4.0
 cam.location = (0, -10 * math.cos(ELEV), 10 * math.sin(ELEV)); cam.rotation_euler = (math.pi / 2 - ELEV, 0, 0)
 def light(kind, rot, energy, col):
     L = bpy.data.lights.new(kind, kind); L.energy = energy; L.color = col; o = bpy.data.objects.new(kind, L); sc.collection.objects.link(o); o.rotation_euler = rot; return o
@@ -141,10 +144,73 @@ if MODE == 'build':   # mảng bay vào lần lượt (ngẫu nhiên), xoay lộ
     for f in range(N):
         g = max(0.0, min(1.0, (f - NB * 0.5) / (NB * 0.45))); place_dust(f, g); place_rocks(f, f / N * 0.5, max(0, (f - NB * 0.75) / (NB * 0.25)))
     key(core, 0, scale=(0.4, 0.4, 0.4)); key(core, NB // 2, scale=(1, 1, 1))
-else:   # vòng lặp: cầu hoàn chỉnh, bụi xoay đúng 1 chu kỳ mẫu, đá rơi lặp
+elif MODE == 'loop':   # vòng lặp: cầu hoàn chỉnh, bụi xoay đúng 1 chu kỳ mẫu, đá rơi lặp
     for f in range(N):
         place_dust(f, 1.0, 0.02 * math.sin(2 * math.pi * f / N)); place_rocks(f, f / N, 1.0)
 
+GF_FRAME = None
+if MODE == 'gf':
+    G_CR, G_T0, G_EYE, G_LOOP = 5, 5, 11, 14; LP = N - G_LOOP   # nứt 0–5 · đuôi đâm ra 5–13 · vỡ lộ mặt 11–14 · lặp 14..N-1
+    for f in range(N):
+        k = ((f - G_LOOP) / LP) % 1; place_dust(f, 1.0, 0.02 * math.sin(2 * math.pi * k)); place_rocks(f, k, 1.0)
+    Pc = CORE.node_tree.nodes['Principled BSDF']; Pc.inputs['Emission Color'].default_value = (1.0, 0.025, 0.012, 1)
+    TO = Vector((0, -math.cos(ELEV), math.sin(ELEV))); UP = Vector((0, math.sin(ELEV), math.cos(ELEV))); RT = Vector((1, 0, 0))
+    def vdir(a, kt): return (RT * math.cos(math.radians(a)) + UP * math.sin(math.radians(a)) + TO * kt).normalized()
+    # đuôi xúc tu: đen, viền đỏ (fresnel phát sáng) — đúng chất Giant Friend (thân đen viền đỏ)
+    TEN = bpy.data.materials.new('ten'); TEN.use_nodes = True; nt2 = TEN.node_tree; P2 = nt2.nodes['Principled BSDF']
+    P2.inputs['Base Color'].default_value = (0.008, 0.004, 0.006, 1); P2.inputs['Roughness'].default_value = 0.6
+    lw = nt2.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.25; cr2 = nt2.nodes.new('ShaderNodeMath'); cr2.operation = 'POWER'; cr2.inputs[1].default_value = 4.0
+    nt2.links.new(lw.outputs['Facing'], cr2.inputs[0]); mm = nt2.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = 4.0; nt2.links.new(cr2.outputs[0], mm.inputs[0])
+    P2.inputs['Emission Color'].default_value = (1.0, 0.06, 0.04, 1); nt2.links.new(mm.outputs[0], P2.inputs['Emission Strength'])
+    TD = [(205, 0.35, 1.95, 0.17), (150, 0.6, 1.25, 0.13), (112, 0.25, 1.8, 0.16), (66, 0.5, 1.45, 0.14), (12, 0.25, 1.9, 0.18), (-35, 0.6, 1.2, 0.12), (-80, 0.3, 1.7, 0.16), (-142, 0.45, 1.5, 0.15)]   # góc · ló về phía máy · dài · dày
+    tents = []
+    for j, (a, kt, L, bd) in enumerate(TD):
+        d = vdir(a, kt); n1 = d.cross(TO).normalized() if abs(d.dot(TO)) < 0.95 else RT.copy(); n2 = d.cross(n1).normalized()
+        cu = bpy.data.curves.new('ten%d' % j, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = bd; cu.bevel_resolution = 4; cu.resolution_u = 10
+        cu.bevel_factor_mapping_end = 'SPLINE'; sp = cu.splines.new('NURBS'); NP = 9; sp.points.add(NP - 1); sp.use_endpoint_u = True; sp.order_u = 4
+        for i, pt in enumerate(sp.points): pt.radius = 1.0 - 0.93 * (i / (NP - 1)) ** 0.8
+        ob = bpy.data.objects.new('ten%d' % j, cu); sc.collection.objects.link(ob); cu.materials.append(TEN)
+        st = G_T0 + (j * 5 % 8) * 0.75   # đâm ra so le
+        tents.append(dict(d=d, n1=n1, n2=n2, L=L, cu=cu, sp=sp, st=st, ph=rnd.uniform(0, 6.28), cell=max(range(len(cells)), key=lambda i: cells[i][1].normalized().dot(d))))
+    E = vdir(30, 2.4); hole = [i for i in range(len(cells)) if cells[i][1].normalized().dot(E) > 0.86]
+    hole = sorted(hole, key=lambda i: -cells[i][1].normalized().dot(E))[:6] or [max(range(len(cells)), key=lambda i: cells[i][1].normalized().dot(E))]
+    face = None
+    if FACE and os.path.exists(FACE):   # nửa mặt Giant Friend dạng 3 sau lỗ vỡ (phẳng, tự phát sáng nhẹ, nền trong suốt → thấy lõi đỏ)
+        img = bpy.data.images.load(FACE); asp = img.size[0] / max(1, img.size[1]); FS = 1.0
+        bpy.ops.mesh.primitive_plane_add(size=1.0); face = bpy.context.object; face.scale = (FS * asp, FS, 1)
+        face.location = E * 0.9 - E.cross(UP).normalized() * 0.08; face.rotation_euler = E.to_track_quat('Z', 'Y').to_euler()
+        fm = bpy.data.materials.new('face'); fm.use_nodes = True; ntf = fm.node_tree; ntf.nodes.clear()
+        for a_, v_ in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND')):
+            try: setattr(fm, a_, v_)
+            except Exception: pass
+        o3 = ntf.nodes.new('ShaderNodeOutputMaterial'); tx = ntf.nodes.new('ShaderNodeTexImage'); tx.image = img; tx.interpolation = 'Closest'
+        em = ntf.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.4; tr = ntf.nodes.new('ShaderNodeBsdfTransparent'); mx2 = ntf.nodes.new('ShaderNodeMixShader')
+        ntf.links.new(tx.outputs['Color'], em.inputs['Color']); ntf.links.new(tx.outputs['Alpha'], mx2.inputs[0]); ntf.links.new(tr.outputs[0], mx2.inputs[1]); ntf.links.new(em.outputs[0], mx2.inputs[2]); ntf.links.new(mx2.outputs[0], o3.inputs['Surface'])
+        face.data.materials.append(fm)
+    gone = {t['cell'] for t in tents} | set(hole); jit = random.Random(3); pf = [0.6 + 0.8 * rnd.random() for _ in cells]
+    def GF_FRAME(f):
+        cr = min(1, f / G_CR); flick = 0.85 + 0.15 * math.sin(f * 2.7)
+        Pc.inputs['Emission Strength'].default_value = (0.3 + 4.5 * cr) * flick   # lõi đỏ rực dần, chập chờn
+        push = 0.045 * cr; shake = 0.018 * (1 - max(0, (f - G_T0) / 6)) if f < G_T0 + 6 else 0.0
+        for i, (ob, cen) in enumerate(cells):
+            if i in gone:
+                t0 = next((t['st'] for t in tents if t['cell'] == i), G_EYE) if i not in hole else G_EYE + hole.index(i) * 0.5
+                if f >= t0:   # mảng bị phá: văng ra, lộn, nhỏ dần rồi mất
+                    k = (f - t0) / 4; dv = cen.normalized(); ob.location = cen * (1 + push) + dv * (0.25 + 1.4 * k) + Vector((0, 0, -0.5 * k * k)) + TO * 0.3 * k
+                    ob.rotation_euler = (k * 4, k * 2.6, k * 3.1); ob.scale = (max(0.001, 1 - k),) * 3; continue
+            ob.location = cen * (1 + push * pf[i]) + Vector((jit.uniform(-1, 1), jit.uniform(-1, 1), jit.uniform(-1, 1))) * shake
+            ob.rotation_euler = (0, 0, 0); ob.scale = (1, 1, 1)
+        if face: face.hide_render = f < G_EYE   # nửa mặt chỉ lộ khi mảng phía trước đã vỡ (không ló răng qua khe nứt)
+        for t in tents:   # đuôi: mọc ra theo hướng lỗ, uốn sóng chạy dọc thân, quằn theo chu kỳ lặp
+            g = max(0.0, min(1.0, (f - t['st']) / 3.5)); w = t['ph'] + 2 * math.pi * ((f - G_LOOP) / LP); NP = len(t['sp'].points)
+            for i, pt in enumerate(t['sp'].points):
+                s = i / (NP - 1); r = 0.7 + s * t['L'] * (0.35 + 0.65 * g); amp = 0.62 * s ** 1.4
+                p = t['d'] * r + t['n1'] * (amp * (math.sin(s * 3.6 + w) + 0.6)) + t['n2'] * (amp * 0.8 * math.cos(s * 2.6 + w * 1.3))   # +0.6: cong hẳn về 1 phía như móc câu, không thẳng như tia
+                pt.co = (p.x, p.y, p.z, 1)
+            t['cu'].bevel_factor_end = max(0.001, g)
+
 for f in range(N):
-    sc.frame_set(f); sc.render.filepath = os.path.join(OUT, '%s_%03d.png' % (NAME, f)); bpy.ops.render.render(write_still=True)
+    sc.frame_set(f)
+    if GF_FRAME: GF_FRAME(f)
+    sc.render.filepath = os.path.join(OUT, '%s_%03d.png' % (NAME, f)); bpy.ops.render.render(write_still=True)
 print('✅ cb_sphere', MODE, NAME, N, 'khung →', OUT)
