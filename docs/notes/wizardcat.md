@@ -26,5 +26,12 @@
   - TUNG PHÉP (`_wzRelease`): đầu gậy loé sao 4 cánh màu phép + chùm vạch toả ngắn + vòng sóng dưới chân + thân dồn đẩy gậy tới (`_wzPose`). Explosion / thiên thạch / YSNP: sàn tối dần lúc hô (chỉ trong sàn).
   - Explosion: 3 vòng phép to, lõi lửa tụ, cột sáng giáng → vòm lửa phẳng mép lưỡi lửa (`fdome`) + vòng sóng sàn. Thiên thạch: đá to rơi chéo từ ngoài màn, đuôi lửa 4 lớp viền mực, bóng đổ to dần → vòm lửa đất. Sóng thần: 3 dải xanh bám mép sóng + bờm bọt răng cưa viền mực. Cột hơi: vũng sôi → cột mây cel trắng-hồng (không vượt mép trên sàn). Bùn: mép trào viền mực, tô phẳng 2 tông + vệt bóng ướt + bãi bùn văng. Vụ nổ / cột hơi che đầu → vẽ lại thanh máu (`_wzHpTop`).
   - File Effekseer cũ `assets/efk/wizardcat/` không còn dùng. Soát: `out/review/wizardcat-v2/`.
+- (anh 10/12 tiếp: "làm lại VFX lúc va chạm, không xài nổ mẫu, mấy cái code m làm t không ưng, làm nó khác biệt, đừng xài lại vfx") VFX TUNG PHÉP + VA CHẠM giờ là
+  KHỐI 3D PHÁT SÁNG dựng bằng Blender riêng cho Wizard Cat: `tools/blender/wz_impact.py --kind <loại>` → `tools/blender/fx_sheet.py --cols 7 --glow 0.6` → `assets/img/wizardcat/WZ_FX_<tên>.webp`
+  (nền đen, game vẽ cộng sáng; máy ORTHO chéo 25° như góc sân; gốc va chạm ở 75% ô, ô = 3 đơn vị; `_wzSh(tên, x, y, U)` với U = px / đơn vị).
+  - Tung phép (`cast_<fire|earth|water|steam|mud|gold>`, theo cặp `WZ_CAST_PAL`): ấn phép đứng bung ở đầu gậy + sao 4 cánh + ô chữ phép xoay. Thay sao / vạch tập trung / vòng chân vẽ code.
+  - EXPLOSION `exp`: ấn phép trên sàn → 18 lưỡi lửa xoắn bung thành cột, ngả ra, bứt lên tan + tàn lửa. Thiên thạch `met`: loé trắng → vương miện mảnh dung nham + vết nứt sáng toả.
+    Sóng thần trúng `spl`: vương miện tia nước. Cột hơi `stm`: 3 dải hơi xoắn hồng trắng (khung 3 nhịp). YSNP `ysnp`: lưỡi sáng chém xuống + ấn phép + tia nứt quạt theo hướng chưởng (lật theo hướng).
+  - Đã BỎ code: vòm lửa `fdome`, sao `star`, vạch `focus`, cột mây `jet`, giọt `drop`. Còn vẽ code: sóng thần (dải sóng), bùn, đá / đuôi lửa thiên thạch, cột sáng Megumin.
 - Tiếng: `assets/audio/wz_*.mp3` (YSNP, EXPLOSION, I cast Fireball, nước, xì xèo, đá, sụt, động đất, bùn, sóng, tụ phép).
 - Soát nhanh: ép từng phép bằng `tools/x/match-shot.js … --do "<giây>:<js>"` (đặt `maxHp` cao trước để Wizard không chết giữa chừng).

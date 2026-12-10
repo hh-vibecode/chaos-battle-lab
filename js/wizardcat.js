@@ -28,7 +28,14 @@ for (const [k, s] of [['idle', 'WZ_IDLE'], ['cast', 'WZ_CAST'], ['rock', 'WZ_ROC
   ...['fire', 'water', 'earth'].flatMap(e => ['o', 'm', 'i'].map(l => ['c_' + e + '_' + l, 'WZ_C_' + e + '_' + l]))]) {
   const im = new Image(); im._noMask = true; im.onload = () => { im._crop = { sx: 0, sy: 0, sw: im.naturalWidth, sh: im.naturalHeight }; }; im.src = 'assets/img/wizardcat/' + s + '.webp'; WZ_IMG[k] = im; }
 const WZ_CAST_MUL = 757 / 640;   // khung niệm phép cao hơn (gậy giơ cao) → vẽ to hơn để THÂN bằng khung đứng
-const WZ_EFK = [];   // (anh 10/12) bỏ nổ Effekseer mẫu — phép to giờ vẽ phẳng bằng code
+const WZ_EFK = [];   // (anh 10/12) bỏ nổ Effekseer mẫu
+// ✨ (anh 10/12 "đừng xài lại vfx, làm nó khá đi") VFX TUNG PHÉP + VA CHẠM phép to = KHỐI 3D PHÁT SÁNG dựng bằng Blender
+//   (tools/blender/wz_impact.py → fx_sheet.py, 7 cột, nền đen → vẽ cộng sáng). Ô = 3 đơn vị; gốc va chạm (mặt sàn) ở 75% chiều cao ô,
+//   sheet tung phép (cast_*) tâm ở 52% ô (đầu gậy). 30 khung/giây → 2 nhịp game / khung. U = số px của 1 đơn vị Blender (× u).
+const WZ_SH = { exp: { n: 26 }, met: { n: 22 }, spl: { n: 16 }, stm: { n: 22 }, ysnp: { n: 22 },
+  cast_fire: { n: 14 }, cast_water: { n: 14 }, cast_earth: { n: 14 }, cast_steam: { n: 14 }, cast_mud: { n: 14 }, cast_gold: { n: 14 } };
+for (const k in WZ_SH) { const im = new Image(); im._noMask = true; im.src = 'assets/img/wizardcat/WZ_FX_' + k + '.webp'; WZ_SH[k].im = im; }
+const WZ_CAST_PAL = { 'fire+fire': 'fire', 'earth+fire': 'earth', 'water+water': 'water', 'fire+water': 'steam', 'earth+water': 'mud', 'earth+earth': 'gold' };
 let wzShots = [], wzFx = [], wzMud = null, wzChasms = [], wzCraters = [];
 function _wzReset() { wzShots = []; wzFx = []; wzMud = null; wzChasms = []; wzCraters = []; }
 const _wzOk = im => !!(im && im.complete && im.naturalWidth > 0);
@@ -129,25 +136,23 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
       if (t === WZ.EXP_HIT - 9) _wzRelease(f, G, [255, 150, 60]);
       if (t === WZ.EXP_HIT - 9) wzFx.push({ k: 'beam', x: G.tx, y0: Math.min(G.ty - 30 * u, Math.max(46 * u, G.ty - H * 0.32) + 84 * u), y1: G.ty + 10 * u, t: 0, T: 16 });   // cột sáng giáng từ vòng phép xuống ngay trước khi nổ
       if (t === WZ.EXP_HIT) { _wzArea(f, G.tx, G.ty, WZ.EXP_R * u, WZ.EXP_DMG, 13);
-        wzFx.push({ k: 'fdome', x: G.tx, y: G.ty + 22 * u, t: 0, T: 34, R: 95 * u }, { k: 'ring', x: G.tx, y: G.ty + 18 * u, t: 0, T: 24, R: 200 * u, c: [255, 150, 60] });
+        _wzSh('exp', G.tx, G.ty + 22 * u, 118 * u, { top: true });   // 💥 cột lưỡi lửa xoắn + ấn phép trên sàn (Blender)
         playSample('se_big_explode', 1.0, 1.6); addShake(22, 22); hitStopFrames = Math.max(hitStopFrames, 6); wzFx.push({ k: 'flash', t: 0, T: 8, c: [255, 220, 170], a: 0.3 });
         wzCraters.push({ x: G.tx, y: G.ty, r: WZ.EXP_R * u * 0.8, t: 0, T: 300, sd: tick, k: 'scorch' }); }
       if (t >= WZ.EXP_END) _wzBigEnd(f, B); break; }
     case 'fire+water': {   // ♨️ CỘT HƠI SÔI phụt lên từ sàn (vẽ code — bản Effekseer ToonWater ra khối chữ nhật xanh, bỏ) + bỏng hơi
       if (live && t < WZ.STM_HIT - 8) { G.tx = G.e.x; G.ty = G.e.y; }
       if (t === WZ.STM_HIT - 22) _wzRelease(f, G, [255, 200, 220]);
-      if (t === WZ.STM_HIT - 22) wzFx.push({ k: 'jet', x: G.tx, y: G.ty + 18 * u, t: 0, T: 84, pre: 18 });   // vũng sôi sùng sục 18 nhịp → CỘT HƠI phụt
+      if (t === WZ.STM_HIT - 22) _wzSh('stm', G.tx, G.ty + 18 * u, 72 * u, { fr: 3, top: true });   // ♨️ vòng sôi → 3 dải hơi XOẮN hồng trắng phụt lên (Blender)
       if (t === WZ.STM_HIT) { const hit = _wzArea(f, G.tx, G.ty, 58 * u, WZ.STM_DMG, 8); playSample('wz_sizzle', 0.8, 1.2); addShake(12, 11); hitStopFrames = Math.max(hitStopFrames, 4);
-        wzFx.push({ k: 'ring', x: G.tx, y: G.ty + 18 * u, t: 0, T: 20, R: 120 * u, c: [255, 220, 235] });
         for (const o of hit) o._wzScald = { t: WZ.SCALD_T, f }; }
       if (t >= WZ.STM_END) _wzBigEnd(f, B); break; }
     case 'earth+fire': {   // ☄️ thiên thạch: vòng phép mở trên trời → khoá → khối đá rực rơi chéo → nổ hình sao + hố cháy
       if (live && t < WZ.MET_LOCK) { G.tx = G.e.x; G.ty = G.e.y; }
       if (t === WZ.MET_LOCK) { G.side = G.tx < W / 2 ? 1 : -1; _wzRelease(f, G, [255, 160, 60]); playSample('se_whoosh_fast', 0.8, 0.6); }   // rơi chéo từ phía sân rộng hơn
       if (t === WZ.MET_HIT) { _wzArea(f, G.tx, G.ty, WZ.MET_R * u, WZ.MET_DMG, 14);
-        wzFx.push({ k: 'fdome', x: G.tx, y: G.ty + 16 * u, t: 0, T: 30, R: 72 * u, pal: 'earth' });
+        _wzSh('met', G.tx, G.ty + 16 * u, 96 * u, { top: true });   // ☄️ loé trắng → vương miện mảnh dung nham + vết nứt sáng (Blender)
         playSample('wz_collapse', 0.9, 1.0); playSample('se_big_explode', 0.7, 1.0); addShake(22, 21); hitStopFrames = Math.max(hitStopFrames, 6);
-        wzFx.push({ k: 'ring', x: G.tx, y: G.ty + 14 * u, t: 0, T: 24, R: 200 * u, c: [255, 160, 70] });
         wzCraters.push({ x: G.tx, y: G.ty + 10 * u, r: WZ.MET_R * u * 0.95, t: 0, T: 360, sd: tick, k: 'lava' }); _wzChunkBurst(G.tx, G.ty, 16, 8 * u); }
       if (t >= WZ.MET_END) _wzBigEnd(f, B); break; }
     case 'water+water': {   // 🌊 sóng thần: bức sóng chạy ngang từ phía Wizard sang mép kia, cuốn địch theo
@@ -157,7 +162,7 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
         G.front = x0 + (xe - x0) * _wzEase(k);
         for (const o of _wzFoes(f)) { const ahead = (o.x - G.front) * G.dir;
           if (ahead < (o.size || 20) * 0.6 && ahead > -40 * u * 3) { if (!G.hit.has(o)) { G.hit.add(o); _wzHit(f, o, WZ.WAVE_DMG); playSample('wz_wave', 0.5, 0.6); addShake(12, 11); hitStopFrames = Math.max(hitStopFrames, 4);
-              for (let i = 0; i < 8; i++) wzFx.push({ k: 'drop', x: o.x, y: o.y, vx: G.dir * (3 + 5 * _wzH(i, tick)) * u, vy: -(3 + 6 * _wzH(tick, i)) * u, t: 0, T: 30, r: (3 + 4 * _wzH(i, 9)) * u }); }
+              _wzSh('spl', o.x, o.y + (o.size || 20) * 0.85, 52 * u); }
             const nx = G.front + G.dir * (o.size || 20) * 0.7; if ((nx - o.x) * G.dir > 0) { o.x = Math.max(o.size || 20, Math.min(W - (o.size || 20), nx)); o.vx = G.dir * 4 * u; } } } }
       if (t === WZ.WAVE_GO + WZ.WAVE_T) addShake(10, 10);
       if (t >= WZ.WAVE_END) _wzBigEnd(f, B); break; }
@@ -176,7 +181,7 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
         const [x1, y1] = _wzRayEdge(G.x0, G.y0, G.dx, G.dy), L = Math.hypot(x1 - G.x0, y1 - G.y0);
         const C = { x0: G.x0, y0: G.y0, x1, y1, L, dx: G.dx, dy: G.dy, sz: WZ.YS_SZ * u, hw: WZ.YS_SZ * u * 0.36, t: 0, f, sd: tick, hit: new Set() }; wzChasms.push(C);
         playSample('wz_collapse', 1.0, 1.4); playSample('se_quake', 0.7, 1.2); addShake(20, 21); hitStopFrames = Math.max(hitStopFrames, 6);
-        wzFx.push({ k: 'dust', x: G.x0, y: G.y0, t: 0, T: 30 }, { k: 'ring', x: G.x0, y: G.y0, t: 0, T: 22, R: 150 * u, c: [255, 215, 140] });
+        _wzSh('ysnp', G.x0, G.y0, 84 * u, { flip: G.dx < 0, rot: Math.max(-0.5, Math.min(0.5, Math.atan2(G.dy, Math.abs(G.dx)))) * (G.dx < 0 ? -1 : 1) });   // tia nứt quạt theo hướng chưởng (nghiêng tối đa ~30°)
         _wzRelease(f, G, [255, 250, 225]);   // ✦ đầu gậy loé trắng (Gandalf)
         _wzChunkBurst(G.x0, G.y0, 12, 6 * u); }
       if (t >= WZ.YS_END) _wzBigEnd(f, B); break; }
@@ -207,7 +212,6 @@ function _wzWorldTick() { const u = _wzU();
     if (out) wzShots.splice(i, 1); }
   for (let i = wzFx.length - 1; i >= 0; i--) { const q = wzFx[i]; q.t++;
     if (q.k === 'chunk') { q.x += q.vx; q.y += q.vy; q.z += q.vz; q.vz -= 0.55 * u; q.rot += q.vr; if (q.z < 0) { q.z = 0; q.vz *= -0.35; q.vx *= 0.6; q.vy *= 0.6; } }
-    if (q.k === 'drop') { q.x += q.vx; q.y += q.vy; q.vy += 0.45 * u; }
     if (q.k === 'glob' && !q.land) { q.x += q.vx; q.y += q.vy; q.z += q.vz; q.vz -= 0.5 * u; if (q.z <= 0) { q.z = 0; q.land = q.t; } }   // bãi bùn rơi xuống → bẹt ra thành vũng
     if (q.t >= q.T) wzFx.splice(i, 1); }
   for (const o of fighters) if (o._wzScald) { const S = o._wzScald; S.t--;
@@ -362,7 +366,7 @@ function _wzDrawOver() { const u = _wzU();
   for (const o of fighters) if (o._wzScald && !o.dead) _wzScaldDraw(o);
   if (wzMud) for (const o of fighters) if (o.team !== wzMud.f.team && !o.dead && o._wzMudLy) _wzMudRim(o);
   for (const q of wzFx) if (q.k !== 'ring') _wzFxDraw(q);
-  if (wzFx.some(q => q.k === 'fdome' || q.k === 'jet')) _wzHpTop(); }
+  if (wzFx.some(q => q.k === 'sh' && q.top)) _wzHpTop(); }
 function _wzOrbsDraw(f, B) { const u = _wzU(), y = _footY(f) + 4 * u, n = B.orbs.length; if (!n) return;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   B.orbs.forEach((o, i) => { const x = f.x + (i - (n - 1) / 2) * 16 * u, pop = _wzEase(o.t / 10), bob = Math.sin(tick * 0.12 + i * 2) * 1.5 * u; _wzOrb(x, y + bob, 4.2 * u * (0.4 + 0.6 * pop), WZ_COL[o.el], 0.95); });
@@ -467,52 +471,28 @@ function _wzFxDraw(q) { const u = _wzU(), k = q.t / q.T;
   if (q.k === 'pop') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; _wzOrb(q.x, q.y, (8 + 16 * _wzEase(k)) * u, [255, 130, 40], 1 - k, 0.25);
     for (let i = 0; i < 8; i++) { const an = i * 0.785 + _wzH(i, q.x), d = (6 + 30 * _wzEase(k)) * u; _wzOrb(q.x + Math.cos(an) * d, q.y + Math.sin(an) * d * 0.8 - k * 10 * u, 2.2 * u, [255, 180, 80], 1 - k, 0.3); } ctx.restore(); }
   if (q.k === 'dust') { ctx.save(); for (let i = 0; i < 7; i++) { const an = i * 0.9 + _wzH(i, q.y), d = (6 + 34 * _wzEase(k)) * u, r = (8 + 10 * k) * u; ctx.fillStyle = 'rgba(150,125,100,' + (0.45 * (1 - k)) + ')'; ctx.beginPath(); ctx.arc(q.x + Math.cos(an) * d, q.y + Math.sin(an) * d * 0.6, r, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
-  if (q.k === 'jet') _wzJetDraw(q);
+  if (q.k === 'sh') _wzShDraw(q);
   if (q.k === 'chunk') _wzShardDraw(q.i % WZ_SHARD_N, q.x, q.y - q.z, q.sz, q.rot, Math.min(1, (q.T - q.t) / 12));
   if (q.k === 'flash') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = _wzRgb(q.c, (q.a || 0.55) * (1 - k) * (1 - k)); ctx.fillRect(-W, -H, W * 3, H * 3); ctx.restore(); }
   if (q.k === 'beam') { const k1 = Math.min(1, q.t / 8), k2 = q.t > 9 ? (q.t - 9) / (q.T - 9) : 0, w = (3 + 20 * _wzEase(k1)) * u * (1 + 1.4 * k2), a = 1 - k2;   // ⚡ cột sáng Megumin: hẹp → phình, cel 2 tông
     if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#ff7a2a'; ctx.fillRect(q.x - w, q.y0, w * 2, q.y1 - q.y0); ctx.fillStyle = '#fff6dc'; ctx.fillRect(q.x - w * 0.45, q.y0, w * 0.9, q.y1 - q.y0); ctx.restore(); } }
-  if (q.k === 'focus') _wzFocus(q);
-  if (q.k === 'fdome') { const e = _wzEase(Math.min(1, q.t / 6)), a = q.t < 10 ? 1 : Math.max(0, 1 - (q.t - 10) / (q.T - 10)), R = q.R * (0.3 + 0.7 * e) * (1 + 0.08 * q.t / q.T), tt = q.t - q.t % 2;   // 🔥 vòm lửa PHẲNG cel (thay vụ nổ Blender), khung đầu trắng tinh
-    const cols = q.t < 4 ? [['#fffbe6', 1]] : q.pal === 'earth' ? [['rgba(40,15,5,0.9)', 1.06], ['#8a3a16', 1], ['#e0641c', 0.74], ['#ffb347', 0.5], ['#fff0c0', 0.28]] : [['rgba(60,15,5,0.9)', 1.06], ['#e8441c', 1], ['#ff9a2a', 0.78], ['#ffe27a', 0.55], ['#fffbe6', 0.32]];
-    ctx.save(); ctx.globalAlpha = a; for (const [c, sc] of cols) { ctx.fillStyle = c; ctx.beginPath();
-      for (let i = 0; i <= 24; i++) { const an = Math.PI + i / 24 * Math.PI, j = (i === 0 || i === 24) ? 1 : 1 + (i % 2 ? 0.17 : -0.05) + 0.12 * (_wzH(i, Math.floor(tt / 2) + sc * 10) - 0.5), x = q.x + Math.cos(an) * R * sc * j, y = q.y + Math.sin(an) * R * sc * 1.3 * j; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.closePath(); ctx.fill(); } ctx.restore(); }
-  if (q.k === 'star') { const e = _wzEase(Math.min(1, q.t / 3)), a = 1 - Math.max(0, (q.t - 5) / (q.T - 5)), L = (34 + 62 * e) * u * (1 + 0.15 * k), w = 8 * u * (1 - 0.5 * k);   // ✦ sao 4 cánh ở đầu gậy lúc tung phép
-    const star = (sc, fill) => { ctx.fillStyle = fill; ctx.beginPath(); for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4 - Math.PI / 2, r = (i % 2 ? w : (i % 4 === 0 ? L * 1.25 : L * 0.8)) * sc; i ? ctx.lineTo(q.x + Math.cos(an) * r, q.y + Math.sin(an) * r) : ctx.moveTo(q.x + Math.cos(an) * r, q.y + Math.sin(an) * r); } ctx.closePath(); ctx.fill(); };
-    ctx.save(); ctx.globalAlpha = a; star(1, q.c ? _wzRgb(q.c, 1) : '#ffd27a'); star(0.55, '#ffffff'); ctx.restore(); }
-  if (q.k === 'drop') { ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#e8f8ff'; ctx.strokeStyle = 'rgba(10,30,70,0.85)'; ctx.lineWidth = 1.3 * u; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
   if (q.k === 'glob') { const a = q.land ? Math.max(0, 1 - (q.t - q.land) / 14) : 1, sq = q.land ? 1 + (q.t - q.land) * 0.08 : 1; if (a <= 0) return;   // bãi bùn văng: bay (viền mực) → bẹt ra
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#6e4a32'; ctx.strokeStyle = '#2e1c10'; ctx.lineWidth = 1.8 * u; ctx.beginPath(); ctx.ellipse(q.x, q.y - q.z, q.r * sq, q.r * (q.land ? 0.4 : 0.8) , 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(255,230,200,0.75)'; ctx.beginPath(); ctx.ellipse(q.x - q.r * 0.3, q.y - q.z - q.r * 0.25, q.r * 0.3, q.r * 0.15, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); } }
-// ✦ TUNG PHÉP TO: đầu gậy loé sao 4 cánh màu phép + chùm vạch toả ngắn quanh đầu gậy + vòng phép dưới chân bùng 1 nhịp; thân đẩy gậy tới (_wzPose)
+// ✦ TUNG PHÉP TO: ấn phép ĐỨNG (sheet Blender cast_<nguyên tố>) bung ở đầu gậy; thân đẩy gậy tới (_wzPose)
 function _wzTip(f) { const P = _wzPaw(f); return { x: P.x, y: P.y - f.size * 0.95 }; }
-function _wzRelease(f, G, c) { const u = _wzU(), P = _wzTip(f), hex = '#' + c.map(v => Math.min(255, v + 60).toString(16).padStart(2, '0')).join('');
+function _wzRelease(f, G, c) { const P = _wzTip(f);
   G.rel = G.t; addShake(7, 6);
-  wzFx.push({ k: 'star', x: P.x, y: P.y, t: 0, T: 16, c }, { k: 'focus', x: P.x, y: P.y, t: 0, T: 10, r0: 14 * u, r1: 70 * u, c: hex, sd: tick },
-    { k: 'ring', x: f.x, y: f.y + f.size * 0.95, t: 0, T: 18, R: f.size * 2.6, c }); }
-// 🎯 vạch TẬP TRUNG (cel, vẽ trên 2) quanh điểm va chạm của phép to — nhọn trong, loe ngoài
-function _wzFocus(q) { const tt = q.t - q.t % 2, k = tt / q.T; if (k >= 1) return; ctx.save(); ctx.fillStyle = q.c;
-  for (let i = 0; i < 30; i++) { const h = _wzH(i, q.sd + Math.floor(tt / 2) * 7), an = i / 30 * Math.PI * 2 + (h - 0.5) * 0.16, w = (0.01 + 0.016 * _wzH(q.sd, i)) * Math.PI, ra = q.r0 * (1 + 0.35 * h) * (1 + 0.5 * k), rb = q.r1 * (1.1 + 0.3 * _wzH(i * 3, q.sd));
-    ctx.globalAlpha = (1 - k) * (0.5 + 0.5 * _wzH(i, 7)); ctx.beginPath(); ctx.moveTo(q.x + Math.cos(an) * ra, q.y + Math.sin(an) * ra); ctx.lineTo(q.x + Math.cos(an - w) * rb, q.y + Math.sin(an - w) * rb); ctx.lineTo(q.x + Math.cos(an + w) * rb, q.y + Math.sin(an + w) * rb); ctx.closePath(); ctx.fill(); }
-  ctx.restore(); }
+  _wzSh('cast_' + (WZ_CAST_PAL[G.combo] || 'gold'), P.x, P.y, f.size * 1.3, { cast: true }); }
+function _wzSh(s, x, y, U, o) { const fr = (o && o.fr) || 2; wzFx.push(Object.assign({ k: 'sh', s, x, y, U, t: 0, T: WZ_SH[s].n * fr, fr }, o || {})); }
+function _wzShDraw(q) { const S = WZ_SH[q.s], im = S && S.im; if (!_wzOk(im)) return; const i = Math.floor(q.t / q.fr); if (i >= S.n) return;
+  const px = im.naturalWidth / 7, D = 3 * q.U, ay = q.cast ? 0.523 : 0.75;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(q.x, q.y); if (q.rot) ctx.rotate(q.rot); if (q.flip) ctx.scale(-1, 1);
+  ctx.drawImage(im, (i % 7) * px, Math.floor(i / 7) * px, px, px, -D / 2, -D * ay, D, D); ctx.restore(); }
 // 🔘 vòng sóng chấn trên MẶT SÀN (lớp sàn): phóng nhanh rồi chậm, dải màu nguyên tố + chỉ trắng
 function _wzRingDraw(q) { const u = _wzU(), k = q.t / q.T, e = 1 - Math.pow(1 - k, 3), r = q.R * (0.15 + 0.85 * e), a = 1 - k;
   ctx.save(); ctx.lineWidth = q.R * 0.08 * (1 - k * 0.7); ctx.strokeStyle = _wzRgb(q.c, 0.8 * a); ctx.beginPath(); ctx.ellipse(q.x, q.y, r, r * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.lineWidth = 2 * u; ctx.strokeStyle = 'rgba(255,255,255,' + a + ')'; ctx.beginPath(); ctx.ellipse(q.x, q.y, r * 0.96, r * 0.96 * 0.42, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
-// ☁️ cụm mây CEL: viền mực → tông bóng → tông sáng lệch lên trái (mỗi lớp 1 lần tô hợp nhất, không chồng alpha)
-function _wzPuffs(P, ink, shade, base, lw) { const pass = (col, f) => { ctx.fillStyle = col; ctx.beginPath(); for (const [x, y, r] of P) { const [dx, dy, rr] = f(r); ctx.moveTo(x + dx + rr, y + dy); ctx.arc(x + dx, y + dy, rr, 0, Math.PI * 2); } ctx.fill(); };
-  pass(ink, r => [0, 0, r + lw]); pass(shade, r => [0, 0, r]); pass(base, r => [-r * 0.16, -r * 0.2, r * 0.8]); }
-// ♨️ CỘT HƠI SÔI (làm lại 10/12 — bản cũ thành khối chữ nhật trắng): vũng nước sôi sùng sục → cột mây cel trắng-hồng phụt lên, đỉnh nở nấm, chân bung hơi
-function _wzJetDraw(q) { const u = _wzU(), pre = q.pre || 0, tt = q.t - q.t % 2;
-  if (q.t < pre) { const k = q.t / pre, r = (20 + 26 * _wzEase(k)) * u; ctx.save(); ctx.lineWidth = 2 * u; ctx.strokeStyle = 'rgba(70,40,60,0.85)'; ctx.fillStyle = '#d9f1ff'; ctx.beginPath(); ctx.ellipse(q.x, q.y, r, r * 0.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    for (let i = 0; i < 6; i++) { const cyc = Math.floor(tt * 0.09 + _wzH(i, 3)), ph = (tt * 0.09 + _wzH(i, 3)) % 1, bx = q.x + (_wzH(i, cyc) - 0.5) * r * 1.4, by = q.y - ph * 10 * u, br = (2 + 3 * ph) * u; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-    ctx.restore(); return; }
-  const t = q.t - pre, T = q.T - pre, up = _wzEase(t / 7), fade = t < 26 ? 1 : Math.max(0, 1 - (t - 26) / (T - 26)), Hh = Math.max(60 * u, Math.min(165 * u, q.y - 40 * u)) * up, gr = 1 + 0.4 * t / T, P = [];
-  for (let i = 0; i < 12; i++) { const s = i / 11; P.push([q.x + Math.sin(s * 7 + tt * 0.3 + i) * 5 * u * (0.3 + s), q.y - Hh * s - t * 0.6 * u * s, (15 + 20 * s) * u * gr]); }
-  for (let i = 0; i < 6; i++) { const an = i / 6 * Math.PI * 2 + tt * 0.02; P.push([q.x + Math.cos(an) * 34 * u * up, q.y - Hh - t * 0.6 * u + Math.sin(an) * 14 * u, (22 + 12 * _wzH(i, 4)) * u * gr]); }   // nấm hơi trên đỉnh
-  for (let i = 0; i < 5; i++) { const an = Math.PI + i / 4 * Math.PI; P.push([q.x + Math.cos(an) * 42 * u * up, q.y + 4 * u, (11 + 6 * _wzH(i, 7)) * u * gr]); }   // hơi bung ở chân cột
-  ctx.save(); ctx.globalAlpha = fade; _wzPuffs(P, 'rgba(110,60,80,0.9)', '#f4cfdc', '#fffafc', 2.2 * u); ctx.restore(); }
 // 🔥 lõi lửa tụ (cel 4 tông phẳng, nhấp nháy trên 2)
 function _wzCore(x, y, r, t) { const fl = 1 + 0.08 * Math.sin((t - t % 2) * 1.3); ctx.save();
   for (const [c, s] of [['rgba(60,15,5,0.9)', 1.18], ['#ff6a1a', 1], ['#ffc23a', 0.72], ['#fffbe6', 0.45]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r * s * fl, 0, Math.PI * 2); ctx.fill(); }
