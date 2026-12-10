@@ -14105,6 +14105,8 @@ const _slotCharOverride={};
 let smnFx=[], smnCasts=[];   // smnCasts: vòng đang mở / meme đang trồi lên
 const _smH=a=>{ const s=Math.sin(a*12.9898+78.233)*43758.5453; return s-Math.floor(s); };
 // 📦 nạp ảnh của các meme có thể bị gọi ra NGAY TỪ LÚC VÀO TRẬN (gọi trong loadAvatars) → trồi lên là có ảnh, trận thử = trận quay
+// 📖 (anh 10/12) Summoner KHÔNG gọi con GIỐNG con đang có trên sân (bản thường / bản quỷ của cùng 1 nhân vật Lore)
+const SMN_LIKE={ friendeldritch:['friend'], friend:['friendeldritch'], evilgary:['gary'], gary:['evilgary'], evillarry:['normallarry','larryrise'], normallarry:['evillarry'] };
 function _smnPoolSlots(){ const out=[]; if(!(picks||[]).some((p,i)=>{ const c=roster[p]; return c && c.charKey==='summonercat'; })) return out;
   SMN_POOL.forEach((k,j)=>{ const r=roster.find(x=>x.charKey===k); if(!r) return; _slotCharOverride[SMN_SLOT0+j]=r; out.push(SMN_SLOT0+j); if(window.ASSETS) ASSETS.loadChar(k); }); return out; }
 function _smnSlotOf(k){ const j=SMN_POOL.indexOf(k); return j<0?-1:SMN_SLOT0+j; }
@@ -14115,7 +14117,7 @@ function _smnTick(f){ const S=_smnS(f); if(f.dead) return; if(S.glow>0) S.glow--
   if(S.cd>0){ S.cd--; return; } if((f.stun||0)>0 || f._isHardCC && f._isHardCC()) return;
   S.cd=SMN_CD; if(_smnMine(f)>=SMN_MAX) return;
   let key=null;
-  { const have=new Set(fighters.filter(o=>!o.dead).map(o=>o.type)); const opts=SMN_POOL.filter(k=>!have.has(k) && _smnSlotOf(k)>=0 && _slotCharOverride[_smnSlotOf(k)]); if(!opts.length) return; key=opts[Math.floor(Math.random()*opts.length)]; }
+  { const have=new Set(fighters.filter(o=>!o.dead).map(o=>o.type)); for(const t of [...have]) for(const k2 of (SMN_LIKE[t]||[])) have.add(k2); const opts=SMN_POOL.filter(k=>!have.has(k) && _smnSlotOf(k)>=0 && _slotCharOverride[_smnSlotOf(k)]); if(!opts.length) return; key=opts[Math.floor(Math.random()*opts.length)]; }
   const def=CHAR_DEFS[key], msz=def?def.size*1.2*_memeScale():f.size;
   const e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI), d=f.size*1.6+msz;
   const x=Math.max(msz,Math.min(W-msz,f.x+Math.cos(a)*d)), y=Math.max(msz,Math.min(H-msz,f.y+Math.sin(a)*d));
@@ -20760,19 +20762,19 @@ function _floorFxRipple(){ if(!window.VfxGL || !VfxGL.fx) return; const cv=ctx.c
 const HUD_L={ av:0.125, bw:0.30, gap:0.022, mep:0.045, rows:[-0.295,-0.145], ns:0.040, bh:0.030 };
 // 2vs2 xếp theo ĐỘI: nguyên CỘT TRÁI là đội 1 (slot 0,1), cột phải là đội 2 (slot 2,3) — nhìn phát ra ngay
 // ai cùng phe. LAST ONE STANDING đánh loạn, không có phe, nên cứ xếp tuần tự 2 người/hàng.
-function _hudSlotOrder(){ return duoCtx ? [0,2,1,3] : [0,1,2,3]; }
+function _hudSlotOrder(){ if(!duoCtx) return [0,1,2,3]; const n=(picks||[]).length||DUO_N, L=[], R=[], o=[]; for(let i=0;i<n;i++) (_duoTeamOfSlot(i)===0?L:R).push(i); for(let r=0;r<2;r++){ o.push(L[r]==null?-1:L[r], R[r]==null?-1:R[r]); } return o; }   // 👥 cột trái = đội trái, cột phải = đội phải (đội lệch: ô trống = -1)
 // Đội của 1 slot — PHẢI lấy theo team THẬT chứ không phải theo chỉ số slot: 2vs2 có 2 người chung 1 màu
 // (team 0,0,1,1), lấy nhầm theo slot là 4 người ra 4 màu khác nhau. Màn chờ chưa có fighters nên suy ra sẵn.
 function _hudTeamOf(i){
   const f=fighters.find(x=>x.slotIdx===i);
   if(f) return f.team;
-  return duoCtx ? (i<2?0:1) : i;
+  return duoCtx ? _duoTeamOfSlot(i) : i;
 }
 function _hudSlots(){
   const AV=W*HUD_L.av, BW=W*HUD_L.bw, GAP=W*HUD_L.gap, MEP=W*HUD_L.mep;
   const _ord=_hudSlotOrder(), out=[];
   for(let _k=0;_k<4;_k++){
-    const i=_ord[_k], left=(_k%2)===0, cy=W*HUD_L.rows[_k>>1];
+    const i=_ord[_k], left=(_k%2)===0, cy=W*HUD_L.rows[_k>>1]; if(i<0) continue;   // 👥 đội lệch: bỏ ô trống
     // khối [tên + thanh máu] nằm phía TRONG (sát kiếm), avatar đẩy ra phía NGOÀI — 2 bên soi gương nhau
     const bx = left ? (W/2-MEP-BW) : (W/2+MEP);
     const ax = left ? (bx-GAP-AV) : (bx+BW+GAP);
@@ -21127,7 +21129,7 @@ function _camDrawWorldUI(){
       }
       // 🔢 SỐ máu — chỉ hiện ở 4 thanh HUD trên đầu màn (KHÔNG hiện trong sân, xem đoạn vẽ thanh máu nổi trên đầu meme).
       // LAST ONE STANDING / 2vs2 đều đồng loạt 2000 máu — chưa vào trận thì hiện đầy 2000 cho đúng cảnh trước trận.
-      const _hpShow=_f ? Math.max(0,Math.round(_f.hp)) : 2000;
+      const _hpShow=_f ? Math.max(0,Math.round(_f.hp)) : (_duoTeamA*2===((picks||[]).length||DUO_N) ? 2000 : ((CHAR_DEFS[(getSlotChar(_s.i)||{}).charKey]||{}).hp||1000));   // ⚖️ đội lệch: máu gốc
       ctx.save();
       ctx.font=`bold ${Math.round(_s.barH*0.62)}px "Press Start 2P",monospace`;
       ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -37845,6 +37847,10 @@ function tbLaunchNextFighter(losingTeam){
 const FFA3_N = 4; // 🏆 LAST ONE STANDING: 4 người đấu tự do, ai sống cuối cùng thì thắng
 let _ffa3PickedIdxs = [];
 const DUO_N = 4; // 2vs2: slot 0-1 = team xanh (team 0), slot 2-3 = team đỏ (team 1)
+// ⚖️ (anh 10/12) ĐỘI LỆCH 1vs2 / 2vs1: _duoTeamA = số người đội trái (slot 0.._duoTeamA-1), còn lại là đội phải. Mặc định 2 (2vs2).
+//   Mọi con giữ MÁU GỐC như 1vs1 (anh 10/12: Giant Friend 1 đấu 2 cũng chỉ 1000). Quay: render-match --a k1,k2 --b k3.
+let _duoTeamA = 2;
+function _duoTeamOfSlot(i){ return i<_duoTeamA?0:1; }
 let _duoPickedIdxs = [];
 let _ffa3Powerup = null; // {x,y,type:'heal'|'dmg',spawnT} — hộp ĐANG thật sự rơi, có thể nhặt được, tối đa 1 cái
 let _ffa3Telegraph = null; // {x,y,type} — chốt trước vị trí+loại hộp SẮP rơi, hiện dấu hiệu cảnh báo 3s trước khi thành _ffa3Powerup thật
@@ -38927,7 +38933,7 @@ function closeFfa3(){
 // Tái dùng tối đa hạ tầng đã có từ 3-Way Battle: _setArenaSize (đổi kích thước sàn runtime), loadAvatars đã tổng quát theo picks.length,
 // get enemy() đã quét ĐÚNG người gần nhất khác team (an toàn khi 1 team có >1 người), _teamDown() đã tự đúng cho nhiều người/team.
 function openDuoPicker(){
-  _duoPickedIdxs=new Array(DUO_N).fill(null);
+  _duoTeamA=2; _duoPickedIdxs=new Array(DUO_N).fill(null);
   document.getElementById('duoPickerOverlay').classList.add('open');
   _duoRenderGrid();
 }
@@ -39006,7 +39012,7 @@ function _duoRenderSidePanels(){
 // không còn được kích hoạt/ghi vào nữa. Hết trận KHÔNG có bảng kết quả: đi chung nhánh kết trận của Solo
 // 1vs1 (camera zoom dần vào đội thắng rồi dừng hẳn).
 function duoStart(){
-  if(_duoPickedIdxs.some(x=>x==null) || _duoPickedIdxs.length!==DUO_N) return;
+  if(_duoPickedIdxs.some(x=>x==null) || _duoPickedIdxs.length<2 || _duoTeamA<1 || _duoTeamA>=_duoPickedIdxs.length) return;   // 👥 2vs2 hoặc đội lệch (1vs2 / 2vs1)
   const idxs=_duoPickedIdxs.slice();
 
   document.getElementById('duoPickerOverlay').classList.remove('open');
@@ -39051,19 +39057,17 @@ function duoActuallyStart(){
   _ffa3ClearArrays();
   loop._duoDone=false;
   // team xanh bên trái (slot 0,1), team đỏ bên phải (slot 2,3) — mỗi team dàn 2 người lệch trên/dưới, giống 1vs1 nhân đôi
-  const _duoPos=[
-    {x:W*0.16, y:H*0.28}, {x:W*0.16, y:H*0.72},
-    {x:W*0.84, y:H*0.28}, {x:W*0.84, y:H*0.72},
-  ];
-  for(let i=0;i<DUO_N;i++){
-    const team = i<2?0:1;
-    const f=new Fighter(i,team,_duoPos[i].x,_duoPos[i].y);
+  const _dN=idxs.length, _nT=[_duoTeamA, _dN-_duoTeamA], _rk=[0,0];
+  for(let i=0;i<_dN;i++){
+    const team = _duoTeamOfSlot(i), k=_rk[team]++, nT=_nT[team];
+    const _py = nT===1 ? 0.5 : 0.28+0.44*k/(nT-1);   // 1 người/đội → giữa sân; 2 người → lệch trên/dưới như 2vs2
+    const f=new Fighter(i,team,W*(team===0?0.16:0.84),H*_py);
     f._entryTimer=0;
     // 👥 2vs2: nhân vật + VFX liên quan (đều lấy theo this.size, tự co theo) — sân vừa thu về đúng cỡ Solo
     // 1vs1 (480×460, từ 741×710) mà vẫn đông gấp đôi (4 người), nên giảm thêm 20% cho vừa chỗ theo yêu cầu.
     // → sau đó TĂNG LẠI 15% theo yêu cầu (0.8 × 1.15 = 0.92). → sân to 20% thì meme +5% (anh dặn 12/11)
     f.size*=0.92*CROWD_SIZE_K;
-    f.hp=2000; f.maxHp=2000; // 👥 2vs2: đồng loạt 2000 máu (như 3-Way Battle), không đụng tới máu gốc CHAR_DEFS dùng ở Solo/Tournament/Team Battle
+    if(_nT[0]===_nT[1]){ f.hp=2000; f.maxHp=2000; } // ⚖️ (anh 10/12) đội lệch 1vs2 / 2vs1: mọi con giữ MÁU GỐC (Giant Friend cũng 1000), không nhân máu · 👥 2vs2: đồng loạt 2000 máu (như 3-Way Battle), không đụng tới máu gốc CHAR_DEFS dùng ở Solo/Tournament/Team Battle
     f._duoDealt=0; f._duoTaken=0; // 📊 thống kê riêng từng người, Commenter Battle đọc lại ở fanShowResult()
     fighters.push(f);
   }

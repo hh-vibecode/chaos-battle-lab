@@ -29,7 +29,7 @@ const PAGE_PICK = ({ A, B, cw, DUO, TA, TB, FFA, TEAM }) => { const n = k => ros
     if (FFA) { const idx = FFA.map(n); if (idx.some(i => i < 0)) throw new Error('không thấy nhân vật: ' + FFA.join(','));
       window.__ffaIdx = idx; _ffa3PickedIdxs = idx.slice(); ffa3Start(); return; }   // 🏆 LAST ONE STANDING: màn PRESS TO START
     if (DUO) { const idx = [...TA, ...TB].map(n); if (idx.some(i => i < 0)) throw new Error('không thấy nhân vật: ' + [...TA, ...TB].join(','));
-      window.__duoIdx = idx; _duoPickedIdxs = idx.slice(); duoStart(); return; }   // 👥 2vs2: màn PRESS TO START của duo
+      window.__duoIdx = idx; _duoTeamA = TA.length; _duoPickedIdxs = idx.slice(); duoStart(); /* ⚖️ đội lệch 1vs2 / 2vs1: _duoTeamA = số người đội trái */ return; }   // 👥 2vs2: màn PRESS TO START của duo
     if (n(A) < 0 || n(B) < 0) throw new Error('không thấy nhân vật ' + A + ' / ' + B);
     picks = [n(A), n(B)];
     document.querySelectorAll('.screen').forEach(el => el.classList.remove('active')); document.getElementById('selectScreen').classList.add('active');
