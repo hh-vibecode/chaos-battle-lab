@@ -2428,6 +2428,17 @@
    "t": 26.7,
    "src": "render",
    "at": "2026-12-10T12:16:08.319Z"
+  },
+  {
+   "title": "Troll Face vs Yelling Woman",
+   "k": "troll face vs yelling woman",
+   "win": [
+    "trollface"
+   ],
+   "seed": 5,
+   "t": 24.1,
+   "src": "render",
+   "at": "2026-12-10T13:21:34.488Z"
   }
  ]
 }

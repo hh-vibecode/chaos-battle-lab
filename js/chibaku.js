@@ -18,10 +18,14 @@ const CB_LOOP = new Image(); CB_LOOP.src = 'assets/img/depressedcat/CB_LOOP.webp
 //   nhốt xong KHÔNG kết trận ngay: Giant Friend GẦM trong phong ấn (sóng đỏ gợn nước bóp méo) → phong ấn nứt rực đỏ → 8 đuôi xúc tu đâm xuyên vươn ra → mảng trước vỡ
 //   lộ NỬA MẶT dạng 3 (mắt vàng + hàm răng) → KAMUI hút cả Depressed Cat lẫn phong ấn đi → hết trận (Depressed thắng). Khung Blender: cb_sphere.py --mode gf → CB_GF.webp (6 cột, ô = 6 × bán kính).
 const CB_GFI = new Image(); CB_GFI.src = 'assets/img/depressedcat/CB_GF.webp';
-const CB_GFT = { roar: 4300, fr: 100, loop0: 14, loopN: 10, eye: 5400, kamui: 6500, kT: 1330, gone: 7900, end: 8100 };   // ms · fr = ms/khung sheet · 14 khung đầu chạy 1 lần, 10 khung sau lặp
+const CB_GFT = { roar: 4850, trem: 1300, fr: 100, loop0: 14, loopN: 10, kamui: 7850, kT: 1330, gone: 9250, end: 9450 };   // (anh 10/12) nhốt xong YÊN ~1s → chấn động 1.3s (gầm, sóng đỏ, khối cầu rung) → XONG chấn mới đâm đuôi (+ Pain theme)   // ms · fr = ms/khung sheet · 14 khung đầu chạy 1 lần, 10 khung sau lặp
 const CB_R_GF = 0.45;   // (anh 10/12 "đừng to quá vượt màn") phong ấn ~75% bề ngang màn (máy lùi 0.84); chóp đuôi xúc tu được thò ra mép
 let cbCine = null, cbAfter = null, _cbInkCv = null, _cbRockCv = null;
-function _cbReset() { if (cbCine && cbCine.e) { cbCine.e._cbHeld = false; cbCine.e._cbLay = null; cbCine.e._cbHide = false; } cbCine = null; cbAfter = null; }
+// 🔇 (anh 10/12) từ lúc CHẤN (aura toả) cả trận câm, CHỈ còn tiếng của chiêu này: playSample chặn mọi tiếng không phát qua _cbSnd
+var cbHush = false, cbSndOn = false;
+function _cbSnd(k, v, d, r) { cbSndOn = true; try { return playSample(k, v, d, r); } finally { cbSndOn = false; } }
+function _cbDo(fn) { cbSndOn = true; try { return fn(); } finally { cbSndOn = false; } }
+function _cbReset() { if (cbCine && cbCine.e) { cbCine.e._cbHeld = false; cbCine.e._cbLay = null; cbCine.e._cbHide = false; } cbCine = null; cbAfter = null; cbHush = false; cbSndOn = false; }
 const _cbH = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 const _cbE = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
 const _cbC = k => Math.max(0, Math.min(1, k));
@@ -37,6 +41,7 @@ function _cbStart(f) { if (cbCine || psCine) return false;
   const cs = gf ? { x: W / 2, y: H * 0.62 } : { x: W / 2 - side * W * 0.1, y: H * 0.52 }, fl = gf ? { x: W / 2 + side * W * 0.36, y: H * 0.2 } : { x: W / 2 + side * W * 0.36, y: H * 0.2 };   // kèo Giant Friend: cầu giữa, Depressed lên góc trên (ngoài vòng cầu)   // khối cầu lệch về phía địch · Depressed Cat bay lên góc trên phía mình (không bị khối cầu che)
   cbCine = { f, e, gf, t0: performance.now(), x0: f.x, y0: f.y, fl, ex0: e.x, ey0: e.y, cs, R, cells: null, snd: {}, sd: (tick * 7 + 3) % 97, nLift: 0, nArr: 0,
     tHitE: CB_T.burst + Math.hypot(e.x - fl.x, e.y - fl.y) / CB_T.ringV };
+  if (gf && e._feBomb) { if (e._feBomb.S0) e.size = e._feBomb.S0; e._feBomb = null; }   // (anh 10/12) Giant Friend đang tụ bom → huỷ ngay (không còn tay thò ra ngoài phong ấn)
   battleFreezeTimer = Math.max(battleFreezeTimer, 3);
   return true; }
 function _cbClearWx() { try { dpWx.cloud = 0; dpWx.rain = 0; dpWx.storm = 0; dpWx.bolt = null; dpWx.flash = null; dpRainK = 0; dpRipples.length = 0; } catch (err) {} }   // ☁️ aura thổi tan sạch mây mưa (giữ tan tới hết trận)
@@ -47,33 +52,34 @@ function _cbTick() { const q = cbCine, T = CB_T;
   if (!f || f.dead) { if (e) { e._cbHeld = false; e._cbLay = null; } cbCine = null; battleFreezeTimer = 0; return; }
   battleFreezeTimer = Math.max(battleFreezeTimer, 3);
   const kr = _cbE((ms - T.rise0) / (T.rise1 - T.rise0)); f.x = q.x0 + (q.fl.x - q.x0) * kr; f.y = q.y0 + (q.fl.y - q.y0) * kr; f.vx = f.vy = 0;   // 🕊️ bay lên lơ lửng
-  if (!q.snd.eye && ms >= T.open0) { q.snd.eye = 1; playSample('dp_rinnegan', 0.9, 1.1); }
-  if (!q.snd.rise && ms >= T.rise0) { q.snd.rise = 1; playSample('se_aura', 0.7, 0.6); }
-  if (!q.burst && ms >= T.burst) { q.burst = true; playSample('se_shockwave', 1.0, 1.2); playSample('l2p_crack', 0.9, 0.9); playSample('se_quake', 0.55, 1.6); addShake(8, 18); }
+  if (!q.snd.eye && ms >= T.open0) { q.snd.eye = 1; _cbSnd('dp_rinnegan', 0.9, 1.1); }
+  if (!q.snd.rise && ms >= T.rise0) { q.snd.rise = 1; _cbSnd('se_aura', 0.7, 0.6); }
+  if (!q.burst && ms >= T.burst) { q.burst = true; cbHush = true; for (const o of fighters) if (o !== f) _stopFighterSfx(o); _cbSnd('se_shockwave', 1.0, 1.2); _cbSnd('l2p_crack', 0.9, 0.9); _cbSnd('se_quake', 0.55, 1.6); addShake(8, 18); }   // 🔇 chấn: tắt hết tiếng khác
   if (q.burst) _cbClearWx();
   if (e && !e.dead) { e.vx = e.vy = 0;
-    if (!e._cbLay && q.burst && ms >= q.tHitE) { e._cbLay = { t0: ms, dir: e.x >= q.fl.x ? 1 : -1 }; e._cbHeld = true; playSample('hit_heavy', 0.7, 0.4); addShake(5, 8); }   // 💥 bị chấn nằm ngang xuống đất
-    const kg = _cbE((ms - T.grab0) / (T.grab1 - T.grab0)); e.x = q.ex0 + (q.cs.x - q.ex0) * kg; e.y = q.ey0 + (q.cs.y - e.size * 0.25 - q.ey0) * kg; }   // bị hút vào lõi (vẫn nằm ngang, 1 khung)
-  if (!q.snd.text && ms >= T.text) { q.snd.text = 1; playPrioritySample('cb_chibaku', 1.25, 1, 1.4); }
-  if (!q.snd.core && ms >= T.core0) { q.snd.core = 1; playSample('se_charge', 0.5, 0.6); }
+    if (!e._cbHeld && q.burst && ms >= q.tHitE) { e._cbHeld = true; _cbSnd('hit_heavy', 0.7, 0.4); addShake(5, 8); }   // 💥 bị chấn: đứng hình 1 khung (anh 10/12: KHÔNG xoay nằm ngang nữa)
+    const kg = _cbE((ms - T.grab0) / (T.grab1 - T.grab0)); e.x = q.ex0 + (q.cs.x - q.ex0) * kg; e.y = q.ey0 + (q.cs.y - e.size * 0.25 - q.ey0) * kg; }   // bị hút vào lõi (đứng 1 khung)
+  if (!q.snd.text && ms >= T.text) { q.snd.text = 1; _cbDo(() => playPrioritySample('cb_chibaku', 1.25, 1, 1.4)); }
+  if (!q.snd.core && ms >= T.core0) { q.snd.core = 1; _cbSnd('se_charge', 0.5, 0.6); }
   if (q.cells) { let nl = 0, na = 0; for (const c of q.cells) if (c.plate) { if (ms >= c.tl) nl++; if (ms >= c.ta) na++; }
-    if (nl > q.nLift) { if (Math.floor(nl / 3) > Math.floor(q.nLift / 3)) playSample('ep3_rock', 0.4, 0.35); q.nLift = nl; }   // mảng bị kéo lên: tiếng đá dồn như trống
-    if (na > q.nArr) { if (Math.floor(na / 3) > Math.floor(q.nArr / 3)) playSample('se_rock_break', 0.45, 0.3); q.nArr = na; } }   // mảng đập vào khối cầu
-  if (!q.snd.seal && ms >= T.seal) { q.snd.seal = 1; playSample('cine_deep_impact', 1.0); playSample('se_collapse', 0.7, 1.2); addShake(12, 12); if (q.gf && e) e._cbHide = true; }
+    if (nl > q.nLift) { if (Math.floor(nl / 3) > Math.floor(q.nLift / 3)) _cbSnd('ep3_rock', 0.4, 0.35); q.nLift = nl; }   // mảng bị kéo lên: tiếng đá dồn như trống
+    if (na > q.nArr) { for (let k = q.nArr + 1; k <= na; k++) { if (k % 2 === 0) _cbSnd(k % 4 === 0 ? 'cb_clack2' : 'cb_clack1', 1.5, 0.35); if (k % 6 === 0) { _cbSnd('se_rock_break', 0.35, 0.3); addShake(3, 5); } } q.nArr = na; } }   // 🪨 mảng đá đập vào khối cầu: tiếng ĐÁ VA ĐÁ dồn dập (anh 10/12)
+  if (!q.snd.seal && ms >= T.seal) { q.snd.seal = 1; _cbSnd('cine_deep_impact', 1.0); _cbSnd('se_collapse', 0.7, 1.2); addShake(12, 12); if (q.gf && e) e._cbHide = true; }
   if (q.gf) { _cbGfTick(q, ms); return; }
   if (!q.killed && ms >= T.kill) { q.killed = true;
     if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { e.hp = 0; e.dead = true; e._deathTick = tick; } }
     for (const arr of _hpSummonArrays()) for (const s2 of arr) if (s2 && !s2.dead && s2.team !== f.team) { s2.hp = 0; s2.dead = true; } }
   if (ms >= T.end) { if (e) e._cbHeld = false; cbAfter = { f, fl: q.fl, cs: q.cs, R: q.R, cells: q.cells, rect: q.rect, tbMax: q.tbMax, t0: q.t0 }; cbCine = null; battleFreezeTimer = 0; } }
 // ⚔️ kèo Giant Friend: gầm trong phong ấn → nứt → đuôi đâm ra → lộ nửa mặt → Kamui hút cả 2 đi → hết trận
-function _cbRoarSnd(v) { playSample(AUDIO_SAMPLES.fe_roar ? 'fe_roar' : 'fr_titan_roar', v); }
+function _cbRoarSnd(v) { _cbSnd(AUDIO_SAMPLES.fe_roar ? 'fe_roar' : 'fr_titan_roar', v); }
 function _cbGfTick(q, ms) { const G = CB_GFT, f = q.f, e = q.e, at = (k, t) => { if (!q.snd[k] && ms >= t) { q.snd[k] = 1; return true; } return false; };
-  if (at('roar', G.roar)) { _cbRoarSnd(1.0); addShake(14, 40); }
-  for (let i = 0; i < 4; i++) if (at('wv' + i, G.roar + i * 130)) feWaves.push({ x: q.cs.x, y: q.cs.y, t: 0, T: 50, R0: q.R * 0.9, tier: 2, sd: tick, str: 1.4 });   // sóng âm ĐỎ gợn nước từ trong phong ấn
-  if (at('ten', G.roar + 5 * G.fr)) { playSample('se_rock_break', 0.9, 0.6); playSample('se_wall_break', 0.7, 0.6); addShake(9, 14); }   // đuôi đâm xuyên
-  if (at('ten2', G.roar + 8 * G.fr)) { playSample('se_collapse', 0.6, 1.0); addShake(6, 10); }
-  if (at('eye', G.roar + 11 * G.fr)) { playSample('se_rock_break', 0.8, 0.5); playSample('cine_deep_impact', 0.7); addShake(8, 10); }   // mảng trước vỡ: lộ nửa mặt
-  if (at('kam', G.kamui)) { _njKamuiAt(f.x, f.y, f.size * 1.5, 80, 1); _njKamuiAt(q.cs.x, q.cs.y, q.R * 0.8, 80, -1); playSample('ep3_kamui', 1.0); }   // 🌀 Kamui hút cả Depressed lẫn phong ấn
+  const T5 = G.roar + G.trem, fe = n => T5 + (n - 5) * G.fr;   // khung 5 của sheet = đuôi đâm xuyên (sau khi chấn động xong)
+  if (at('roar', G.roar)) { _cbRoarSnd(1.0); addShake(10, 30); }   // ① chấn động: gầm trong phong ấn
+  for (let i = 0; i < 7; i++) if (at('wv' + i, G.roar + i * 190)) { feWaves.push({ x: q.cs.x, y: q.cs.y, t: 0, T: 50, R0: q.R * 0.9, tier: 2, sd: tick, str: 1.4 }); if (i % 2) { _cbSnd('se_quake', 0.35, 0.5); addShake(7, 10); } }   // sóng âm ĐỎ gợn nước liên hồi + rung
+  if (at('ten', T5)) { _cbSnd('cb_tentacle', 1.0); _cbSnd('se_rock_break', 0.8, 0.6); _cbSnd('cb_pain_theme', 0.85); addShake(12, 14); }   // ② đuôi đâm xuyên + Pain theme
+  if (at('ten2', fe(8))) { _cbSnd('cb_tentacle', 0.75); _cbSnd('se_collapse', 0.5, 1.0); addShake(6, 10); }
+  if (at('eye', fe(11))) { _cbSnd('se_rock_break', 0.8, 0.5); _cbSnd('cine_deep_impact', 0.7); addShake(8, 10); }   // ③ mảng trước vỡ: lộ nửa mặt
+  if (at('kam', G.kamui)) { _cbDo(() => { _njKamuiAt(f.x, f.y, f.size * 1.5, 80, 1); _njKamuiAt(q.cs.x, q.cs.y, q.R * 0.8, 80, -1); }); _cbSnd('ep3_kamui', 1.0); }   // 🌀 Kamui hút cả Depressed lẫn phong ấn
   if (ms > G.kamui) { const u = (ms - G.kamui) / G.kT, p = _cbC((u - 0.12) / 0.5); f._dpSuck = p; q.sk = p; if (p >= 1) f._dpGone = true; }
   if (!q.killed && ms >= G.gone) { q.killed = true;
     if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { e.hp = 0; e.dead = true; e._deathTick = tick; } }
@@ -136,7 +142,7 @@ function _cbPoly(P, dx, dy) { _cbPolyG(ctx, P, dx, dy); }
 function _cbHover(c, ms) { const d = Math.max(0, ms - c.tb), e1 = 1 - Math.exp(-d / 300);
   return { x: c.cx + c.ux * (c.V * e1 + d * 0.004), y: c.cy + c.uy * (c.V * e1 + d * 0.004) - c.lift * e1, rot: c.r0 * e1 + c.rs * d, phi: c.ph * e1 + c.ps * d, s: 1, a: 1 }; }
 function _cbState(c, ms) { if (ms < c.tb || ms >= c.ta) return null; if (ms < c.tl) return _cbHover(c, ms);
-  const H0 = _cbHover(c, c.tl), k = (ms - c.tl) / (c.ta - c.tl), kf = Math.pow(k, 1.8), nx = -(c.ty - H0.y), ny = c.tx - H0.x, nl = Math.hypot(nx, ny) || 1, ar = Math.sin(k * Math.PI) * c.arc;
+  const H0 = _cbHover(c, c.tl), k = (ms - c.tl) / (c.ta - c.tl), kf = 1 - Math.pow(1 - k, 2.4), nx = -(c.ty - H0.y), ny = c.tx - H0.x, nl = Math.hypot(nx, ny) || 1, ar = Math.sin(k * Math.PI) * c.arc;   // (anh 10/12) bay vào NHANH → CHẬM dần
   return { x: H0.x + (c.tx - H0.x) * kf + nx / nl * ar, y: H0.y + (c.ty - H0.y) * kf + ny / nl * ar, rot: H0.rot + kf * 1.2 * Math.sign(c.r0 || 1), phi: H0.phi + kf * 2.4, s: 1 - 0.6 * kf, a: k > 0.85 ? 1 - (k - 0.85) / 0.15 : 1 }; }
 function _cbPlate(c, S) { const u = W / 480, cp = Math.cos(S.phi), sp = Math.sin(S.phi), th = 11 * u * S.s;   // 1 mảng: bề dày đá (lộ theo độ lật) + mặt trên (sàn) / mặt dưới (đất đá)
   ctx.save(); if (S.a < 1) ctx.globalAlpha *= S.a; ctx.translate(S.x, S.y); ctx.rotate(S.rot);
@@ -172,8 +178,8 @@ function _cbCore(x, y, r, a) { if (a <= 0.01) return;
 // 🪨 khối cầu Blender: khung dựng theo số mảng đã tới → ép (phình 6%) → khung lặp (bụi + đá rơi). a0 = độ đậm (lớp trên dùng để phủ dần lên địch)
 function _cbSheet(img, i, x, y, D, cols) { cols = cols || CB_SH.cols; const px = img.naturalWidth / cols, c = i % cols, r = (i / cols) | 0; ctx.drawImage(img, c * px, r * px, px, px, x - D / 2, y - D / 2, D, D); }
 function _cbSphere(S, ms, a0) { const T = CB_T; if (S.gone || ms < T.core1 || !CB_BUILD.naturalWidth || !CB_LOOP.naturalWidth || a0 <= 0.01) return;
-  if (S.gf && ms >= CB_GFT.roar && CB_GFI.naturalWidth) { const G = CB_GFT, d = ms - G.roar, n = d / G.fr, gi = n < G.loop0 ? Math.floor(n) : G.loop0 + Math.floor(n - G.loop0) % G.loopN, sk = S.sk || 0;   // ⚔️ phong ấn vỡ (khung Blender gf)
-    if (sk >= 1) return; ctx.save(); ctx.translate(S.cs.x, S.cs.y); ctx.rotate(-sk * sk * 7); ctx.scale(1 - sk, 1 - sk); ctx.globalAlpha *= a0;   // bị Kamui hút: nhỏ dần + xoáy vào tâm
+  if (S.gf && ms >= CB_GFT.roar && CB_GFI.naturalWidth) { const G = CB_GFT, d = ms - G.roar, n = d < G.trem ? Math.min(4.99, d / G.trem * 5) : 5 + (d - G.trem) / G.fr, gi = n < G.loop0 ? Math.floor(n) : G.loop0 + Math.floor(n - G.loop0) % G.loopN, sk = S.sk || 0;   // chấn động: khung 0–4 (nứt rực) chạy chậm suốt 1.3s   // ⚔️ phong ấn vỡ (khung Blender gf)
+    if (sk >= 1) return; ctx.save(); const jt = d < G.trem ? S.R * 0.035 * (0.4 + 0.6 * d / G.trem) : 0; ctx.translate(S.cs.x + (_cbH(Math.floor(ms / 33), 1) - 0.5) * 2 * jt, S.cs.y + (_cbH(Math.floor(ms / 33), 2) - 0.5) * 2 * jt);   // khối cầu RUNG bần bật lúc chấn động ctx.rotate(-sk * sk * 7); ctx.scale(1 - sk, 1 - sk); ctx.globalAlpha *= a0;   // bị Kamui hút: nhỏ dần + xoáy vào tâm
     _cbSheet(CB_GFI, gi, 0, 0, S.R * 6, 6); ctx.restore(); if (d > 120) return; }
   const ps = ms - T.seal, sp = ps < 0 ? 1 : ps < 140 ? 1 + 0.06 * Math.sin(ps / 140 * Math.PI / 2) : 1.06 - 0.06 * _cbE((ps - 140) / 260), D = S.R * 4 * sp, x = S.cs.x, y = S.cs.y;
   ctx.save(); const base = ctx.globalAlpha * a0, ain = _cbC((ms - T.core1) / 160);
