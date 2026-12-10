@@ -36807,6 +36807,7 @@ function loop(){
   _saPressBlur();   // 😼 meme bị trọng lực Supreme đè: nhoè chuyển động rõ dần theo mức chậm + cả môi trường nhoè dọc
   if(_camOn) ctx.restore(); // 🎥
   _saWinText();     // "Pathetic."
+  if(typeof _cbEyeScreen==='function') _cbEyeScreen();   // 👁️ Chibaku Tensei: cutscene mắt Rinnegan 0.5s phủ kín màn (không thanh máu / chữ trận)
   _bxDeathScreen();   // 💀 Boxing Cat DEATH PUNCH: khung ghép phủ kín màn (toạ độ màn hình)
   _btcGodScreen();   // ☝️🎨 Cat God: cutscene bích hoạ Sáng tạo Adam phủ kín màn (toạ độ màn hình)
   _feBoomScreen();   // 💣 Giant Friend bom vĩ thú chạm meme: cutscene vòm nổ phủ kín màn
