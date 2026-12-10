@@ -123,9 +123,10 @@ function _cbPlate(c, S) { const u = W / 480, cp = Math.cos(S.phi), sp = Math.sin
 
 // 🌌 chỗ sàn đã vỡ: vẽ lại TRỜI + lớp tối y như ngoài sân (không sáng hơn), rồi vẽ lại tiêu đề + CTA
 function _cbVoid(pathFn) { ctx.save(); ctx.beginPath(); pathFn(); ctx.clip(); ctx.setTransform(_ARENA_SS, 0, 0, _ARENA_SS, 0, 0); const vw = _viewW || W, vh = _viewH || H; _skyDraw(vw, vh); _skyLeanDim(vw, vh); ctx.restore(); }
-function _cbBands() { if (!_uiCache || !_uiBands || !(typeof _camActive === 'function' && _camActive())) return; const S = _ARENA_SS;
-  _uiBands.forEach((b, i) => { if (i === 1 || (i === 0 && gcTitleBrk)) return; ctx.drawImage(_uiCache, (b.x + _uiOX) * S, (b.y + _uiOY) * S, b.w * S, b.h * S, b.x, b.y, b.w, b.h); }); }
-function _cbDark(S, ms) { const T = CB_T; return cbCine ? 0.3 * _cbE((ms - T.burst) / 250) : 0.3 * (1 - _cbE((ms - T.end) / 600)); }
+function _cbBands(al) { if (al <= 0.01 || !_uiCache || !_uiBands || !(typeof _camActive === 'function' && _camActive())) return; const S = _ARENA_SS; ctx.save(); ctx.globalAlpha = al;
+  _uiBands.forEach((b, i) => { if (i === 1 || (i === 0 && gcTitleBrk)) return; ctx.drawImage(_uiCache, (b.x + _uiOX) * S, (b.y + _uiOY) * S, b.w * S, b.h * S, b.x, b.y, b.w, b.h); }); ctx.restore(); }
+const _cbTextK = ms => _cbE((ms - CB_T.text + 60) / 200) * (1 - _cbE((ms - CB_T.textOut) / 300));   // lúc chữ hiện: cả khung tối thêm như Shinra, tiêu đề + CTA chìm theo
+function _cbDark(S, ms) { const T = CB_T; return cbCine ? 0.3 * _cbE((ms - T.burst) / 250) + 0.3 * _cbTextK(ms) : 0.3 * (1 - _cbE((ms - T.end) / 600)); }
 
 // LỚP DƯỚI (trước nhân vật): nền tối chỗ sàn mất · mảng trôi lơ lửng · lõi đen · khối cầu
 function _cbDrawUnder() { const q = cbCine, A = cbAfter; if (!q && !A) return; const S = q || A;
@@ -134,7 +135,7 @@ function _cbDrawUnder() { const q = cbCine, A = cbAfter; if (!q && !A) return; c
   if (ms >= CB_T.burst) {
     if (ms > S.tbMax) _cbVoid(() => ctx.rect(R0[0], R0[1], R0[2], R0[3])); else _cbVoid(() => { for (const c of S.cells) if (ms >= c.tb) _cbPoly(c.poly); });
     const dk = _cbDark(S, ms); if (dk > 0.01) _psFillScreen(`rgba(5,4,12,${dk})`);
-    _cbBands();
+    _cbBands(q ? 1 - _cbTextK(ms) : 1);
     for (const c of S.cells) if (c.plate && ms < c.tl) { const st = _cbState(c, ms); if (st) _cbPlate(c, st); } }
   if (q) { const f = q.f, fl = f._lastFacingLeft ? -1 : 1, hx = f.x + fl * f.size * 0.5, hy = f.y - f.size * 0.4, kf = _cbE((ms - CB_T.core0) / (CB_T.core1 - CB_T.core0)), u = W / 480;   // 🌑 lõi đen bay từ tay tới tâm
     if (ms >= CB_T.core0 && ms < CB_T.core1 + 160) { const x = hx + (S.cs.x - hx) * kf, y = hy + (S.cs.y - hy) * kf - Math.sin(kf * Math.PI) * 30 * u;
@@ -167,9 +168,9 @@ function _cbDraw() { const q = cbCine, A = cbAfter; if (!q && !A) return; const 
       ctx.save(); const g = ctx.createRadialGradient(o.x, o.y, Math.max(0, r - 70 * u), o.x, o.y, r + 16 * u); g.addColorStop(0, 'rgba(200,185,255,0)'); g.addColorStop(0.75, `rgba(225,215,255,${0.55 * a})`); g.addColorStop(0.9, `rgba(255,255,255,${0.8 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, r + 16 * u, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       if (d < 180) _psFillScreen(`rgba(235,228,255,${0.42 * (1 - d / 180)})`); }
-    if (!_cbInkCv) _cbInkCv = _psInk(['Chibaku Tensei'], [160], true);   // 🖌️ chữ mực (sau khi sàn vỡ + địch nằm xuống), ở nửa khung không có khối cầu
-    const V = _fxCoverRect(1.0), cy = S.cs.y > V[1] + V[3] / 2 ? V[1] + V[3] * 0.17 : V[1] + V[3] * 0.83, dt = ms - T.text, al = 1 - _cbE((ms - T.textOut) / 300);
-    if (dt > 0 && al > 0.01) { ctx.save(); ctx.globalAlpha = al; const pop = 1 + 0.3 * Math.max(0, 1 - (dt - 120) / 200); _psDrawInkBlock(_cbInkCv, V[0] + V[2] / 2, cy, V[3] * 0.1 * pop, [0], dt); ctx.restore(); }
+    if (!_cbInkCv) _cbInkCv = _psInk(['Chibaku Tensei'], [170], true);   // 🖌️ chữ mực (sau khi sàn vỡ + địch nằm xuống) — GIỐNG Shinra: to, ở phần dưới khung, nền + tiêu đề + CTA tối đi cho chữ nổi, không bị đè
+    const V = _fxCoverRect(1.0), cy = q.fl.y > V[1] + V[3] / 2 ? V[1] + V[3] * 0.2 : V[1] + V[3] * 0.8, dt = ms - T.text, al = 1 - _cbE((ms - T.textOut) / 300);
+    if (dt > 0 && al > 0.01) { ctx.save(); ctx.globalAlpha = al; const pop = 1 + 0.3 * Math.max(0, 1 - (dt - 120) / 200); _psDrawInkBlock(_cbInkCv, V[0] + V[2] / 2, cy, V[3] * 0.11 * pop, [0], dt); ctx.restore(); }
   }
   if (typeof _wzHpTop === 'function' && !(q && ms < T.eye)) _wzHpTop(); }   // 🩸 thanh máu luôn nổi trên cùng (dùng chung hàm của wizardcat.js)
 
