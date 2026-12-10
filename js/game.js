@@ -27770,6 +27770,7 @@ class Fighter {
     }
     if(bossCtx && attacker && attacker.team===1 && dmg>0 && !isTrue) dmg=Math.round(dmg*BOSS_DMG_MUL);   // 👹 Boss Raid: Evil Gary +50% dame
     if(dmg>0 && !isTrue) dmg=_egNerf(attacker,dmg);   // 🪦 Evil Gary: mọi sát thương gây ra −30%
+    if(dmg>0 && typeof _wzMudSink==='function' && _wzMudSink(this)>0.5) dmg=Math.round(dmg*WZ.MUD_VULN);   // 🟤 (anh 10/12) đang lún bùn Wizard Cat: ăn thêm 20% MỌI dame
     // 🤖 Gundam đỡ trọn MỌI dame, kể cả sát thương chuẩn (anh báo 11/11: đòn chuẩn lọt thẳng vào mèo → chết thường, vỡ mảnh) · đòn giết ngay (_forceKill) → Gundam nổ luôn
     if(this.type==='mechaniccat' && this._gd && this._gd.on && dmg>0){ if(_killSilent) _gdExplode(this,attacker); else _gdArmorHit(this,dmg,attacker); return; }
     // 📊 cột TAKEN — ghi TRƯỚC mọi block/hấp thu/redirect để tính cả dame bị chặn, NHƯNG chỉ tính dame
@@ -28786,6 +28787,8 @@ class Fighter {
     if(this._gkStuck && (this._gkStuck.out<0 || this._gkStuck.out<GK_POP_T*0.5)){ const S=this._gkStuck, Ly=S.y+s/3; S.ly=Ly; S.s=s;   // 😼 1/3 phía đầu lún dưới mặt sàn
       ctx.beginPath(); ctx.moveTo(this.x-s*3,Ly-s*0.05); for(let i=0;i<=16;i++){ const q=i/16*2-1, X=this.x+q*s*1.3, lip=Math.sqrt(Math.max(0,1-q*q))*s*0.16;   // mép TRƯỚC của miệng hố: cong xuống phía máy (bầu dục), răng cưa đá
         ctx.lineTo(X,Ly-s*0.05+lip+(_gkH(S.seed+i*1.7)-0.5)*s*0.07); } ctx.lineTo(this.x+s*3,Ly-s*0.05); ctx.lineTo(this.x+s*3,Ly-H*3); ctx.lineTo(this.x-s*3,Ly-H*3); ctx.closePath(); ctx.clip(); }
+    { const _mk=typeof _wzMudSink==='function'?_wzMudSink(this):0; if(_mk>0.001){ const Ly=this.y+s*0.95; this._wzMudLy=Ly; this._wzMudS=s; offY+=s*0.55*_mk; offX+=Math.sin(tick*0.22)*s*0.025*_mk;   // 🟤 (anh 10/12) dính bùn Wizard Cat: LÚN NỬA NGƯỜI — thân tụt xuống, phần dưới mặt bùn cắt hẳn (vành bùn _wzMudRim phủ mép cắt)
+      ctx.beginPath(); ctx.rect(this.x-s*4,Ly-H*3,s*8,H*3); ctx.clip(); } else this._wzMudLy=null; }
     ctx.translate(this.x+offX,this.y+offY-_bounce);
     if(this.type==='susdog' && this._sdHide) ctx.globalAlpha*=1-_sdHideK(this);   // 🌑 lẩn vào bóng tối: tan dần rồi biến mất hẳn
     if(this._soulT>0 && this._soulFrom){   // 👻 bị Giám Ngục hút hồn: GIỮ NGUYÊN tư thế (không xoay/méo), chỉ tái nhợt mờ đi — phần nhoè kéo về phía ma vẽ riêng

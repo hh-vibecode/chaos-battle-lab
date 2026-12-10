@@ -18,7 +18,7 @@ const WZ = { FIRST: 60, EVERY: 108, BIG_REST: 50,
   STM_HIT: 44, STM_END: 110, STM_DMG: 120, SCALD_T: 180, SCALD_EVERY: 30, SCALD_DMG: 20,
   MET_LOCK: 46, MET_HIT: 80, MET_END: 120, MET_DMG: 270, MET_R: 95,
   WAVE_GO: 30, WAVE_T: 56, WAVE_END: 100, WAVE_DMG: 190,
-  MUD_GO: 30, MUD_GROW: 40, MUD_T: 360, MUD_END: 80,
+  MUD_GO: 30, MUD_GROW: 40, MUD_T: 360, MUD_END: 80, MUD_VULN: 1.2,
   YS_SLAM: 198, YS_WAVE: 22, YS_LAG: 5, YS_OPEN: 40, YS_END: 250, YS_DMG: 220, YS_SZ: 120, YS_WHW: 58,
   BOULDERS_DMG: 95 };
 const WZ_COL = { fire: [255, 110, 40], water: [60, 180, 255], earth: [175, 220, 70] };
@@ -360,7 +360,7 @@ function _wzDrawOver() { const u = _wzU();
     if (B.big) _wzBigDraw(f, B.big); }
   for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, 9 * u, S.trail, 1); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
   for (const o of fighters) if (o._wzScald && !o.dead) _wzScaldDraw(o);
-  if (wzMud && wzMud.t > WZ.MUD_GROW) for (const o of fighters) if (o.team !== wzMud.f.team && !o.dead) _wzMudFeet(o);
+  if (wzMud) for (const o of fighters) if (o.team !== wzMud.f.team && !o.dead && o._wzMudLy) _wzMudRim(o);
   for (const q of wzFx) if (q.k !== 'ring') _wzFxDraw(q);
   if (wzFx.some(q => q.k === 'fdome' || q.k === 'jet')) _wzHpTop(); }
 function _wzOrbsDraw(f, B) { const u = _wzU(), y = _footY(f) + 4 * u, n = B.orbs.length; if (!n) return;
@@ -451,7 +451,16 @@ function _wzScaldDraw(o) { const u = _wzU(), S = o._wzScald, p = 0.5 + 0.5 * Mat
   ctx.save(); for (let i = 0; i < 6; i++) { const ph = ((tick * 0.018 + _wzH(i, o.size)) % 1), x = o.x + (_wzH(i, 7) - 0.5) * o.size * 1.4 + Math.sin(ph * 6 + i) * 5 * u, y = o.y - o.size * 0.2 - ph * o.size * 2.2, r = (5 + 10 * ph) * u;
     const g2 = ctx.createRadialGradient(x, y, 0, x, y, r); g2.addColorStop(0, `rgba(255,255,255,${0.45 * (1 - ph) * a})`); g2.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore(); }
-function _wzMudFeet(o) { const u = _wzU(), y = o.y + o.size * 0.95, a = Math.min(1, (wzMud.T - wzMud.t) / 40);
+function _wzMudSink(o) { const M = wzMud; if (!M || o.dead || o.team === M.f.team || !fighters.includes(o)) return 0; return Math.max(0, Math.min(1, (M.t - WZ.MUD_GROW * 0.6) / 18)) * Math.min(1, (M.T - M.t) / 40); }   // 0..1 độ lún (lún dần khi bùn tới, ngoi lên khi bùn tan)
+// 🟤 vành bùn ôm quanh chỗ thân lún: elip bùn viền mực + gờ sáng ướt + gợn bùn lan (phủ đúng mép cắt thân)
+function _wzMudRim(o) { const u = _wzU(), k = _wzMudSink(o); if (k <= 0.001) return; const s = o._wzMudS || o.size, y = o._wzMudLy, x = o.x, rx = s * 1.05, ry = s * 0.3, tt = tick - tick % 2;
+  ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.lineWidth = 2 * u; ctx.strokeStyle = '#2e1c10';
+  ctx.fillStyle = '#5e3f2a'; ctx.beginPath(); for (let i = 0; i <= 20; i++) { const an = i / 20 * Math.PI * 2, w = 1 + 0.08 * Math.sin(an * 4 + tt * 0.15), px = x + Math.cos(an) * rx * w, py = y + Math.sin(an) * ry * w; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#7d5638'; ctx.beginPath(); ctx.ellipse(x, y + ry * 0.15, rx * 0.72, ry * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(245,215,180,0.75)'; ctx.lineWidth = 2.2 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(x, y, rx * 0.86, ry * 0.7, 0, Math.PI * 1.1, Math.PI * 1.6); ctx.stroke();
+  const ph = (tt * 0.02) % 1, r2 = rx * (1.1 + 0.25 * ph); ctx.strokeStyle = 'rgba(46,28,16,' + (0.5 * (1 - ph)) + ')'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); ctx.ellipse(x, y, r2, r2 * 0.29, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore(); }
+function _wzMudFeetOld(o) { const u = _wzU(), y = o.y + o.size * 0.95, a = Math.min(1, (wzMud.T - wzMud.t) / 40);
   ctx.save(); ctx.globalAlpha = 0.85 * a; ctx.fillStyle = '#4a3324'; ctx.beginPath(); ctx.ellipse(o.x, y, o.size * 0.95, o.size * 0.32, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = 'rgba(160,125,95,0.6)'; ctx.beginPath(); ctx.ellipse(o.x - o.size * 0.3, y - o.size * 0.08, o.size * 0.25, o.size * 0.07, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
 function _wzFxDraw(q) { const u = _wzU(), k = q.t / q.T;
