@@ -10,7 +10,7 @@
 // Đồng hồ theo tick (60/s) → sim.js / render-match ra cùng trận. Logic (bước chân, ghim địch) chạy trong tick; phần VẼ không dùng Math.random.
 const TG_PARTS = new Image(); TG_PARTS.src = 'assets/img/trollface/TG_PARTS.webp';
 const TG_RIG = {"parts":{"head":{"r":[629,2,304,319],"piv":[171.5,290.0]},"torso":{"r":[451,2,176,389],"shL":[13.0,11.0],"shR":[162.0,11.0],"neck":[87.5,7.0],"hipL":[26.0,379.0],"hipR":[149.0,379.0],"piv":[87.5,379.0]},"uaL":{"r":[935,2,37,311],"piv":[18.0,6.0],"end":[18.0,304.0]},"uaR":{"r":[974,2,37,311],"piv":[18.0,6.0],"end":[18.0,304.0]},"faL":{"r":[2,2,224,530],"piv":[115.0,6.0],"wrist":[109.5,275.0]},"faR":{"r":[228,2,221,522],"piv":[108.0,6.0],"wrist":[113.5,267.0]},"thL":{"r":[1013,2,37,228],"piv":[18.0,6.0],"end":[18.0,221.0]},"thR":{"r":[1052,2,37,228],"piv":[17.5,6.0],"end":[18.0,221.0]},"shL":{"r":[1182,2,89,210],"piv":[69.0,6.0],"wrist":[56.5,193.0]},"shR":{"r":[1091,2,89,211],"piv":[19.0,6.0],"wrist":[30.5,192.0]}},"len":{"ua":298.0,"th":215.0,"fa":265.1,"sh":186.9},"lw":1.45,"tw":1.3,"keys":{"morph":[{"hip":[0.0,-12.0],"T":0,"H":8,"tsy":0.35,"armL":[28,22,0,0],"armR":[-140,-5,0,0],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-12.0],"T":0,"H":-8,"tsy":0.35,"armL":[28,22,0,0],"armR":[-140,-5,0,0],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-14.0],"T":0,"H":-60,"tsy":0.6,"armL":[28,22,0,0],"armR":[-140,-5,0,0],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-14.0],"T":4,"H":-62,"tsy":0.6,"armL":[28,22,0,0],"armR":[-140,-5,0,0],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-14.0],"T":4,"H":-60,"tsy":0.62,"armL":[28,22,0,0],"armR":[-170,0,0.45,0],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-15.0],"T":6,"H":-55,"tsy":0.65,"armL":[28,22,0,0],"armR":[-150,150,1,0.5],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-15.0],"T":-4,"H":40,"tsy":0.66,"armL":[28,22,0,0],"armR":[-150,-20,1,1],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-16.0],"T":-4,"H":42,"tsy":0.68,"armL":[160,0,0.5,0],"armR":[-145,-22,1,1],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-16.0],"T":0,"H":35,"tsy":0.7,"armL":[130,-150,1,0.6],"armR":[-140,-25,1,1],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-18.0],"T":0,"H":30,"tsy":0.8,"armL":[130,30,1,1],"armR":[-140,-25,1,1],"legL":[22,-8,0,0],"legR":[-22,4,0,0]},{"hip":[0.0,-120.0],"T":-8,"H":25,"tsy":0.85,"armL":[110,30,1,1],"armR":[-120,-20,1,1],"legL":[60,0,0.5,0],"legR":[-60,0,0.5,0]},{"hip":[0.0,-230.0],"T":-8,"H":20,"tsy":0.92,"armL":[100,25,1,1],"armR":[-110,-15,1,1],"legL":[40,140,1,0.6],"legR":[-40,-140,1,0.6]},{"hip":[0.0,-385.0],"T":-8,"H":10,"tsy":1,"armL":[60,25,1,1],"armR":[-120,-10,1,1],"legL":[25,-15,1,1],"legR":[-25,10,1,1]},{"hip":[0.0,-388.0],"T":-4,"H":-90,"tsy":1,"armL":[50,20,1,1],"armR":[-125,-15,1,1],"legL":[25,-15,1,1],"legR":[-25,10,1,1]},{"hip":[0.0,-388.0],"T":-4,"H":-92,"tsy":1,"armL":[50,20,1,1],"armR":[-125,-70,1,1],"legL":[25,-15,1,1],"legR":[-25,10,1,1]},{"hip":[5.0,-390.0],"T":15,"H":22,"tsy":1,"armL":[40,10,1,1],"armR":[-125,-5,1,1],"legL":[25,-15,1,1],"legR":[-25,10,1,1]},{"hip":[-5.0,-395.0],"T":-20,"H":-20,"tsy":1,"armL":[160,40,1,1],"armR":[-160,-40,1,1],"legL":[28,-12,1,1],"legR":[-28,12,1,1]},{"hip":[-11.0,-395.0],"T":-22,"H":-15,"tsy":1,"armL":[158,45,1,1],"armR":[-162,-35,1,1],"legL":[28,-12,1,1],"legR":[-28,12,1,1]},{"hip":[1.0,-393.0],"T":-21,"H":-18,"tsy":1,"armL":[162,38,1,1],"armR":[-158,-42,1,1],"legL":[28,-12,1,1],"legR":[-28,12,1,1]},{"hip":[0.0,-400.0],"T":-8,"H":-14,"tsy":1,"armL":[28,22,1,1],"armR":[-140,-5,1,1],"legL":[22,-8,1,1],"legR":[-22,4,1,1]},{"hip":[0.0,-400.0],"T":-8,"H":-14,"tsy":1,"armL":[30,28,1,1],"armR":[-140,-12,1,1],"legL":[22,-8,1,1],"legR":[-22,4,1,1]},{"hip":[0.0,-400.0],"T":-8,"H":-18,"tsy":1,"armL":[28,22,1,1],"armR":[-140,-5,1,1],"legL":[22,-8,1,1],"legR":[-22,4,1,1]}],"atk":[{"hip":[0.0,-300.0],"T":60,"H":-30,"tsy":1,"armL":[140,150,1,1],"armR":[-150,-150,1,1],"legL":[43.2,9.4,1,1],"legR":[67.2,-72.0,1,1]},{"hip":[0.0,-300.0],"T":35,"H":-20,"tsy":1,"armL":[170,175,1,1],"armR":[-175,-170,1,1],"legL":[52.2,-5.5,1,1],"legR":[72.2,-58.1,1,1]},{"hip":[0.0,-315.0],"T":20,"H":-10,"tsy":1,"armL":[-170,-160,1,1],"armR":[-200,-190,1,1],"legL":[52.9,-9.0,1,1],"legR":[68.4,-50.5,1,1]},{"hip":[0.0,-315.0],"T":30,"H":5,"tsy":1,"armL":[-120,-90,1,1],"armR":[-100,-60,1,1],"legL":[49.1,-4.4,1,1],"legR":[69.3,-54.1,1,1]},{"hip":[0.0,-300.0],"T":45,"H":0,"tsy":1,"armL":[-95,-60,1,1],"armR":[-75,-35,1,1],"legL":[48.8,-0.3,1,1],"legR":[71.3,-63.0,1,1]},{"hip":[0.0,-300.0],"T":62,"H":-20,"tsy":1,"armL":[-60,-40,1,1],"armR":[-85,-50,1,1],"legL":[42.3,10.9,1,1],"legR":[66.4,-73.3,1,1]}],"grab":[{"hip":[0.0,-300.0],"T":50,"H":-30,"tsy":1,"armL":[150,160,1,1],"armR":[-160,-150,1,1],"legL":[47.0,2.7,1,1],"legR":[70.3,-65.8,1,1]},{"hip":[0.0,-310.0],"T":30,"H":-20,"tsy":1,"armL":[178,172,1,1],"armR":[-185,-175,1,1],"legL":[50.8,-5.6,1,1],"legR":[70.3,-54.7,1,1]},{"hip":[0.0,-315.0],"T":25,"H":-5,"tsy":1,"armL":[-92.4,-97.1,1,1],"armR":[-79.6,-144.6,1,1],"legL":[51.0,-6.8,1,1],"legR":[69.0,-52.2,1,1]},{"hip":[0.0,-315.0],"T":22,"H":0,"tsy":1,"armL":[-88.7,-93.0,1,1],"armR":[-82.8,-125.2,1,1],"legL":[52.1,-8.1,1,1],"legR":[68.6,-51.2,1,1]},{"hip":[0.0,-320.0],"T":15,"H":-15,"tsy":1,"armL":[-88.1,-135.6,1,1],"armR":[-89.1,-175.0,1,1],"legL":[53.3,-9.9,1,1],"legR":[66.6,-48.3,1,1]},{"hip":[0.0,-325.0],"T":5,"H":-35,"tsy":1,"armL":[-103.9,-166.9,1,1],"armR":[-115.2,160.6,1,1],"legL":[55.6,-12.3,1,1],"legR":[63.4,-45.0,1,1]},{"hip":[0.0,-325.0],"T":0,"H":-45,"tsy":1,"armL":[-110.3,-159.6,1,1],"armR":[-114.9,165.3,1,1],"legL":[57.6,-13.6,1,1],"legR":[62.1,-43.9,1,1]},{"hip":[0.0,-322.0],"T":10,"H":20,"tsy":1,"armL":[-102.7,-173.3,1,1],"armR":[-119.8,157.2,1,1],"legL":[54.6,-11.3,1,1],"legR":[65.2,-46.6,1,1]},{"hip":[0.0,-305.0],"T":45,"H":5,"tsy":1,"armL":[-40.1,-108.5,1,1],"armR":[-44.6,-152.6,1,1],"legL":[47.0,1.1,1,1],"legR":[70.4,-62.3,1,1]},{"hip":[0.0,-290.0],"T":70,"H":-10,"tsy":1,"armL":[-38.1,-43.0,1,1],"armR":[-15.2,-97.1,1,1],"legL":[44.0,12.6,1,1],"legR":[63.5,-80.9,1,1]},{"hip":[0.0,-270.0],"T":72,"H":-25,"tsy":1,"armL":[-39.7,-44.7,1,1],"armR":[-16.8,-102.1,1,1],"legL":[51.9,7.2,1,1],"legR":[63.2,-87.7,1,1]},{"hip":[0.0,-285.0],"T":68,"H":-40,"tsy":1,"armL":[-9.5,-47.6,1,1],"armR":[-3.4,-93.1,1,1],"legL":[47.0,9.3,1,1],"legR":[65.0,-80.6,1,1]},{"hip":[0.0,-300.0],"T":68,"H":-30.0,"tsy":1,"armL":[-13.1,-37.8,1,1],"armR":[-54.6,-59.5,1,1],"legL":[39.3,16.0,1,1],"legR":[63.7,-77.3,1,1]}]}};
-const TG_HP = 0.5;          // mốc biến hình (anh 10/12: 30% → 50%)
+const TG_HP = 0.3;          // mốc hoá Trollge — dạng CUỐI (anh 10/12: thường → nhện 60% → Trollge 30%)
 const TG_MORPH = 90;        // 1.5s biến hình (tick) — cả trận đứng hình
 const TG_ATK = 24, TG_ATK_HIT = 12, TG_CD = 30, TG_DMG = 90;   // vả vuốt
 const TG_GRAB_DUR = [5, 4, 4, 3, 4, 4, 4, 3, 3, 3, 5, 4, 6];  // tóm & quật: thời lượng từng tư thế khoá (tick) = 52 tick ≈ 0.87s
@@ -24,7 +24,9 @@ const TG_FEET = { armR: { x: 770, st: 200, lift: 95, g: 0 }, legL: { x: -230, st
 const TG_BLANK = (() => { const im = new Image(); im._noMask = true; im.onload = () => { im._crop = { sx: 0, sy: 0, sw: 1, sh: 1 }; }; im.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='; return im; })();   // thân thường vẽ "trong suốt" → pipeline vẫn vẽ thanh máu
 const TG_LIGHT = 60, TG_DARK0 = 42, TG_DARK1 = 56, TG_JUMP = 47;   // 💡 (anh 10/12) đèn chập chờn mỗi 1s: sáng → nháy → TẮT phụt (đổi chỗ trong bóng tối) → bật lại
 const TG_EYE = [[102, 81], [192, 78]];   // 2 mắt trên ảnh đầu (toạ độ ô bộ phận) → loé trắng trong bóng tối
-let tgFx = [];
+let tgFx = [], tgSplat = [];
+const TG_KB = 13;   // lực văng khi vả trúng
+function _tgH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }   // băm 0..1 (không đụng Math.random của trận)
 
 // ---------- toán khung xương (độ, quy ước: góc 0 = chi chỉ thẳng XUỐNG, dương = quay chiều kim đồng hồ trên màn hình) ----------
 const _tgR2 = Math.PI / 180;
@@ -108,9 +110,9 @@ function _tgToL(F, x, y) { const dx = x - F.cx, dy = y - F.cy; return [(F.c * dx
 function _tgOn(f) { return !!(f && f._tg); }
 function _tgStart(f) {
   if (f._tg) return;
-  f._tfNightmare = true;            // giữ luật cũ của dạng biến hình (−25% sát thương nhận, thôi nuốt/nhổ)
+  f._tfNightmare = true;            // thôi nuốt/nhổ (−25% sát thương nhận giờ CHỈ dạng Trollge — xem takeDamage)
   _tfShedShell(f);                  // 🥚 vỏ Troll Face nứt 3 mảnh bong ra — gọi TRƯỚC khi đổi size
-  f.size *= TG_SIZE_K;
+  f.size = (f._tfBaseSize || f.size) * TG_SIZE_K;   // từ dạng nhện (to ×1.794) về cỡ Trollge
   f._tg = { ph: 'morph', t: 0, s: 0, atk: 0, cd: 0, gcd: 60, gr: null, far: 0, mv: 0, spd: 0, th: 0, fl: false, leapT: 0, snd: {}, feet: null };
   f.vx = 0; f.vy = 0;
   battleFreezeTimer = Math.max(battleFreezeTimer || 0, TG_MORPH);
@@ -144,11 +146,16 @@ function _tgFeetStep(f) {
     }
   }
 }
-function _tgHit(f, e, dmg) {
+function _tgHit(f, e, dmg, slam) {
   if (!e || e.dead) return;
   e.takeDamage(dmg, f);
-  tgFx.push({ x: e.x, y: e.y, a: Math.atan2(e.y - f.y, e.x - f.x), s: e.size || 30, b: tick });
-  playSample('se_slash', 0.6, 0.35); addShake(5, 8);
+  const a = Math.atan2(e.y - f.y, e.x - f.x), sd = ((tick * 2654435761) ^ (f.slotIdx * 97)) >>> 0;
+  if (!slam && fighters.includes(e) && !_hardCC(e)) { e.vx += Math.cos(a) * TG_KB; e.vy += Math.sin(a) * TG_KB; }   // 💥 vả trúng là VĂNG đi
+  hitStopFrames = Math.max(hitStopFrames || 0, slam ? 5 : 3);   // khựng hình 1 nhịp cho có lực
+  tgFx.push({ e, x: e.x, y: e.y, a, s: e.size || 30, b: tick, sd });
+  for (let i = 0; i < 3; i++) { const h = _tgH(sd + i * 13), d = (e.size || 30) * (0.6 + 0.9 * h); tgSplat.push({ x: e.x + Math.cos(a + (h - 0.5)) * d, y: e.y + Math.sin(a + (h - 0.5)) * d, r: (e.size || 30) * (0.18 + 0.2 * _tgH(sd + i * 7 + 1)), b: tick, sd: sd + i }); }
+  if (tgSplat.length > 24) tgSplat.splice(0, tgSplat.length - 24);
+  playSample('tg_claw', 0.8); addShake(slam ? 14 : 8, slam ? 16 : 10);
 }
 function _tgRelease(f) { const g = f._tg && f._tg.gr; if (g && g.e) { g.e._tgHeld = false; } if (f._tg) f._tg.gr = null; }
 function _tgGrabPose(f) { const g = f._tg.gr; return _tgKeyAt(TG_RIG.keys.grab, TG_GRAB_DUR, g.t); }
@@ -210,8 +217,8 @@ function _tgMove(f) {
       g.e.x = Math.max(r, Math.min(W - r, h[0])); g.e.y = Math.max(r, Math.min(H - r, h[1])); g.e.vx = 0; g.e.vy = 0;
       if (g.t === acc(TG_GRAB_SLAM)) {
         g.e._tgHeld = false; g.held = false;
-        _tgHit(f, g.e, TG_GRAB_DMG); g.e.stun = Math.max(g.e.stun || 0, 20);
-        addShake(14, 16); playSample('se_wall_break', 0.7, 0.6);
+        _tgHit(f, g.e, TG_GRAB_DMG, true); g.e.stun = Math.max(g.e.stun || 0, 20);
+        playSample('se_wall_break', 0.7, 0.6);
         if (typeof _fdAdd === 'function') _fdAdd('pit', g.e.x, g.e.y, (g.e.size || 30) * 1.1, tick * 7 + 3);
       }
     }
@@ -319,18 +326,55 @@ function _tgDraw(f) {
   for (const q of pts) top = Math.min(top, _tgToW(F, q)[1]);
   f._tgHalf = Math.max(f.size * 0.6, (f.y - top) / 0.94);
 }
-// 🩸 vệt cào 3 vuốt (vẽ sau meme) — nét phẳng đen + lõi đỏ, rạch nhanh rồi mờ
+// 🩸 VẾT CÀO GORE (anh 10/12: "lực hơn, gore hơn"): 3 nhát rạch cong toạc ra nhanh (mép trắng nóng → thịt đỏ → viền máu thâm), máu phun theo hướng vả, bám theo địch đang văng
+function _tgGash(x0, y0, x1, y1, bend, w, u, col, sd) {   // dải lưỡi liềm thon 2 đầu, MÉP RĂNG CƯA, toạc tới u (0..1)
+  const N = 12, mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend, L = [], R = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N * u, a = 1 - t, px = a * a * x0 + 2 * a * t * mx + t * t * x1, py = a * a * y0 + 2 * a * t * my + t * t * y1;
+    const tx = 2 * a * (mx - x0) + 2 * t * (x1 - mx), ty = 2 * a * (my - y0) + 2 * t * (y1 - my), tl = Math.hypot(tx, ty) || 1, hw = w * Math.sin(Math.PI * Math.min(1, t / Math.max(0.35, u) * 0.999 + 0.001)) * 0.5, jl = 0.6 + 0.8 * _tgH(sd * 31 + i), jr = 0.6 + 0.8 * _tgH(sd * 37 + i + 99);
+    L.push([px - ty / tl * hw * jl, py + tx / tl * hw * jl]); R.push([px + ty / tl * hw * jr, py - tx / tl * hw * jr]);
+  }
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]); for (const q of L) ctx.lineTo(q[0], q[1]); for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]); ctx.closePath(); ctx.fill();
+}
 function _tgDrawFx() {
   if (!tgFx.length) return;
-  tgFx = tgFx.filter(o => tick >= o.b && tick - o.b < 16);
+  tgFx = tgFx.filter(o => tick >= o.b && tick - o.b < 42);
   for (const o of tgFx) {
-    const t = tick - o.b, u = Math.min(1, t / 4), fade = t < 8 ? 1 : 1 - (t - 8) / 8, L = o.s * 1.9;
-    ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a + Math.PI / 2 + 0.5); ctx.globalAlpha = Math.max(0, fade); ctx.lineCap = 'round';
+    const t = tick - o.b, u = Math.min(1, (t + 1) / 3), fade = t < 24 ? 1 : 1 - (t - 24) / 18, S = o.s;
+    if (o.e && !o.e.dead && t < 30) { o.x = o.e.x; o.y = o.e.y; }
+    ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a + Math.PI / 2 + 0.55); ctx.globalAlpha = Math.max(0, fade);
     for (let k = -1; k <= 1; k++) {
-      const ox = k * o.s * 0.32, y0 = -L / 2, y1 = y0 + L * u;
-      ctx.strokeStyle = '#0b0610'; ctx.lineWidth = Math.max(2, o.s * 0.16); ctx.beginPath(); ctx.moveTo(ox, y0); ctx.lineTo(ox + k * o.s * 0.08, y1); ctx.stroke();
-      ctx.strokeStyle = '#d0213a'; ctx.lineWidth = Math.max(1, o.s * 0.06); ctx.beginPath(); ctx.moveTo(ox, y0); ctx.lineTo(ox + k * o.s * 0.08, y1); ctx.stroke();
+      const ox = k * S * 0.34, L = S * (1.2 - 0.15 * Math.abs(k)), y0 = -L, y1 = L, b = 0.1 + 0.035 * k, W = S * (0.2 - 0.03 * Math.abs(k)), gs = o.sd + k * 5;
+      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W * 1.7, u, 'rgba(120,0,14,0.55)', gs);   // quầng máu loang quanh vết
+      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W, u, '#d1001c', gs + 1);                  // mép thịt đỏ tươi, răng cưa
+      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W * 0.5, u, t < 2 ? '#fff4ea' : '#240004', gs + 2);   // lòng vết sâu thâm đen (lúc toạc: trắng nóng)
     }
+    ctx.restore();
+    { // 🩸 máu nhỏ giọt từ vết rạch xuống (theo trục dọc màn hình)
+      ctx.save(); ctx.globalAlpha = Math.max(0, fade); ctx.strokeStyle = '#8c0013'; ctx.lineCap = 'round';
+      const ca = Math.cos(o.a + Math.PI / 2 + 0.55), sa = Math.sin(o.a + Math.PI / 2 + 0.55);
+      for (let i = 0; i < 5; i++) { const h = _tgH(o.sd + i * 41), k = (i % 3) - 1, ly = (h - 0.5) * S * 1.6, lx = k * S * 0.34, px = o.x + ca * lx - sa * ly, py = o.y + sa * lx + ca * ly, len = S * (0.15 + 0.5 * h) * Math.min(1, t / 20);
+        ctx.lineWidth = S * (0.05 + 0.04 * h); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + len); ctx.stroke(); ctx.fillStyle = '#8c0013'; ctx.beginPath(); ctx.arc(px, py + len, S * (0.04 + 0.03 * h), 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore(); }
+    if (t < 26) {   // 💦 máu phun theo hướng vả
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t / 26); ctx.lineCap = 'round';
+      for (let i = 0; i < 22; i++) {
+        const h1 = _tgH(o.sd + i * 31), h2 = _tgH(o.sd + i * 17 + 5), an = o.a + (h1 - 0.5) * 1.5, v = S * (0.09 + 0.2 * h2), tt = Math.min(t, 18);
+        const px = o.x + Math.cos(an) * v * tt, py = o.y + Math.sin(an) * v * tt + 0.012 * S * tt * tt, r = S * (0.05 + 0.06 * _tgH(o.sd + i * 3));
+        ctx.strokeStyle = i % 3 ? '#8a0012' : '#c4001c'; ctx.lineWidth = r * 2; ctx.beginPath(); ctx.moveTo(px - Math.cos(an) * v * 1.2, py - Math.sin(an) * v * 1.2); ctx.lineTo(px, py); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+}
+// 🩸 vũng máu bắn xuống SÀN (lớp mặt sàn — dưới meme), mờ dần trong 2.5s
+function _tgDrawFloor() {
+  if (!tgSplat.length) return;
+  tgSplat = tgSplat.filter(o => tick >= o.b && tick - o.b < 150);
+  for (const o of tgSplat) {
+    const t = tick - o.b, k = Math.min(1, t / 6), a = t < 100 ? 0.78 : 0.78 * (1 - (t - 100) / 50);
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#5c000c';
+    for (let i = 0; i < 4; i++) { const h = _tgH(o.sd * 7 + i), ang = h * Math.PI * 2, d = o.r * 0.7 * _tgH(o.sd + i * 5); ctx.beginPath(); ctx.ellipse(o.x + Math.cos(ang) * d, o.y + Math.sin(ang) * d * 0.6, o.r * k * (0.55 + 0.5 * h), o.r * k * (0.4 + 0.35 * h), ang, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
 }

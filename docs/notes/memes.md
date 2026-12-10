@@ -476,10 +476,10 @@
 - `log-wg.js` / `log-iv.js`: chỉ ghi (rồng / lốc · kết Mewing).
 
 ## 😏👹 Troll Face — dạng TROLLGE (anh 10/12/2026) — `js/trollge.js`
-- Thay dạng ác mộng cũ. Mốc 50% máu (cũ 30%). Ảnh gốc anh gửi (Trollge tay chân que, vuốt dài) → GPT vẽ lại nét + bảng 10 bộ phận tách rời (`_source/trollge/`, không commit) → `assets/img/trollface/TG_PARTS.webp`.
+- 3 DẠNG (anh 10/12 tối): thường → DẠNG NHỆN (ác mộng cũ, ảnh skill1-3/rageAttack/mouth) ở 60% máu — KHÔNG còn giảm 25% sát thương → TROLLGE ở 30% (dạng cuối, dồn hết buff: −25% sát thương nhận). Cú nhổ đập tường (nuốt-nhổ) 200 → 140. Ảnh gốc anh gửi (Trollge tay chân que, vuốt dài) → GPT vẽ lại nét + bảng 10 bộ phận tách rời (`_source/trollge/`, không commit) → `assets/img/trollface/TG_PARTS.webp`.
 - KHUNG XƯƠNG CHẠY TRONG GAME (anh: "kiểu khớp model 3D", "di chuyển thật chứ không phải ghép"): IK 2 khúc cho 4 chi mỗi khung, chân tay CẮM CỐ ĐỊNH trên tường rồi mới bước (nhóm chéo) → không trượt chân;
   đường bò bo tròn ở góc (thân xoay liền), gần góc thì chồm thẳng người cho đầu không thò ra ngoài; đầu nhìn theo + thỉnh thoảng bẻ cổ giật. Tư thế khoá (biến hình 22 · vả 6 · tóm 13) sinh từ rig Python (scratchpad: rig.py / eng.py / anim.py / export.py — muốn sửa tư thế thì dựng lại script theo mô tả này).
 - Biến hình 1.5s, battleFreezeTimer (cả trận đứng hình): vỏ cũ nứt (`_tfShedShell`) → đầu + thân trồi lên → tay phải / tay trái / 2 chân mọc ra từng khúc, bẻ ngược khớp rồi rắc về, cổ gãy nghiêng 90°, giơ vuốt. Tiếng: chuông Trollge `tg_bell` → rắc xương `tg_crack`/`tg_snap` → gầm `tf_nightmare`.
 - 💡 Đèn chập chờn (anh 10/12, jumpscare): mỗi 1s đèn nháy rồi TẮT ~0.23s (tối om, chỉ còn 2 mắt trắng, thanh máu vẽ lại nổi trên), giữa lúc tối nó đổi chỗ trên tường (2/3 lần hiện sát địch).
-- Đòn: vả vuốt 90 (hồi 0.5s, vệt 3 móng đỏ) · TÓM & QUẬT 160 mỗi 5s (0.87s, địch hard CC `_tgHeld` ghim đúng lòng vuốt, quật làm hố sàn Blender + tiếng hét jumpscare `tg_scare`) · địch đứng xa >3s thì lao qua sàn vồ.
-- Cân: 10 trận vs Huh Cat lúc vuốt 75 → Troll Face thắng 2/10; đã tăng vuốt 90 + thêm tóm-quật, CHƯA đo lại.
+- Đòn: vả vuốt 90 (hồi 0.5s, VĂNG địch lực 13 + khựng hình 3 nhịp; vết cào GORE: 3 nhát rách mép răng cưa, lòng thâm, máu phun + nhỏ giọt + vũng máu trên sàn; tiếng `tg_claw` = myinstants 'wolverine claws') · TÓM & QUẬT 160 mỗi 5s (0.87s, địch hard CC `_tgHeld` ghim đúng lòng vuốt, quật làm hố sàn Blender + tiếng hét jumpscare `tg_scare`) · địch đứng xa >3s thì lao qua sàn vồ.
+- Cân (10/12 tối, bản 3 dạng): 10/10 thắng Huh Cat, trận nào cũng LẬT KÈO, thắng sát còn 8–212 máu → mạnh; chờ anh quyết có giảm không.

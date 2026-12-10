@@ -1586,6 +1586,7 @@ window.ASSET_GROUP={
 "assets/audio/tg_crack.mp3": "trollface",
 "assets/audio/tg_snap.mp3": "trollface",
 "assets/audio/tg_bell.mp3": "trollface",
+"assets/audio/tg_claw.mp3": "trollface",
 "assets/audio/tg_scare.mp3": "trollface",
 "assets/audio/thunder_big.mp3": "critical",
 "assets/audio/sa_phase1.mp3": "supremearbiter",
