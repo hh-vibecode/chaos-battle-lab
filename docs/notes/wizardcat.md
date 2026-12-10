@@ -13,7 +13,7 @@
   | Đất + Đất | YOU SHALL NOT PASS (anh 09/12): hô ~3,3s → "PASS!" CHƯỞNG mạnh xuống sàn (thân dồn xuống chúi tới) → SÓNG XUNG KÍCH hình cung lao về phía địch (ngắm lại đúng lúc chưởng), quét trúng 220 dame + bật lùi → VẾT NỨT bám sau sóng, sụt rộng dần thành vực không đáy tới mép sàn, ở lại hết trận, không ai đi qua. Hình vết nứt = kiểu vết xẻ Excalibur của Maxwell (anh 09/12 "cho to ra"): mép răng cưa thon 2 đầu, lộ thành vực phía xa, nứt nhánh; tông ĐÁ ĐẤT + đáy đen (không dung nham). 1 lần / trận, lần 2 = 3 khối đá (ROCK BARRAGE). |
   | Lửa + Lửa | "EXPLOSION!" (giọng Megumin): 3 vòng lửa xếp tầng trên đầu địch → cầu lửa rơi → nổ Effekseer (300 dame) + hố cháy |
   | Nước + Nước | Sóng thần chạy ngang sân, cuốn địch về mép (190) |
-  | Lửa + Nước | CỘT HƠI SÔI vẽ code phụt từ sàn (120) + BỎNG HƠI 20 / 0,5s trong 3s: ửng hồng + hơi trắng bốc, KHÔNG lửa (anh 09/12). Bản Effekseer ToonWater đã bỏ (ra khối chữ nhật xanh). |
+  | Lửa + Nước | BONG BÓNG SÔI (anh 10/12, thay cột hơi): quả cầu NƯỚC bọc địch (to theo cỡ ảnh meme), nhấc lên TRÔI lơ lửng, khống chế cứng (`_wzBub` trong `_hardCC`, đứng hình, không ra chiêu), nước sôi ùng ục + bốc hơi mạnh dần ~1,6s rồi VỠ toé nước 210 (hiện ~155). |
   | Lửa + Đất | Thiên thạch từ vòng phép trên trời (270) + hố dung nham |
   | Nước + Đất | Bùn phủ TOÀN BỘ sàn 6s: địch đi + ra chiêu chậm 25% (`_slowTimer` chung của game), không cộng dồn |
 - Dame đo 09/12: `sim.js wizardcat --vs popcat --immortal` ≈ 1140 / 25s (chuẩn 1000–1200).
@@ -31,7 +31,8 @@
   (nền đen, game vẽ cộng sáng; máy ORTHO chéo 25° như góc sân; gốc va chạm ở 75% ô, ô = 3 đơn vị; `_wzSh(tên, x, y, U)` với U = px / đơn vị).
   - Tung phép (`cast_<fire|earth|water|steam|mud|gold>`, theo cặp `WZ_CAST_PAL`): ấn phép đứng bung ở đầu gậy + sao 4 cánh + ô chữ phép xoay. Thay sao / vạch tập trung / vòng chân vẽ code.
   - EXPLOSION `exp`: ấn phép trên sàn → 18 lưỡi lửa xoắn bung thành cột, ngả ra, bứt lên tan + tàn lửa. Thiên thạch `met`: loé trắng → vương miện mảnh dung nham + vết nứt sáng toả.
-    Sóng thần trúng `spl`: vương miện tia nước. Cột hơi `stm`: 3 dải hơi xoắn hồng trắng (khung 3 nhịp). YSNP `ysnp`: lưỡi sáng chém xuống + ấn phép + tia nứt quạt theo hướng chưởng (lật theo hướng).
+    Sóng thần trúng `spl`: vương miện tia nước. Bong bóng sôi: `bub_c` / `bub_h` = quả cầu nước LẶP (metaball, mặt phập phồng, bọt khí, hơi bốc; nguội → sôi đổi dần),
+    nhuộm xanh meme bên trong bằng lớp multiply; vỡ `bpop` = khối nước metaball bung, rơi xuống sàn toé vòng + phụt hơi. (Cột hơi `stm` đã bỏ.) YSNP `ysnp`: lưỡi sáng chém xuống + ấn phép + tia nứt quạt theo hướng chưởng (lật theo hướng).
   - Đã BỎ code: vòm lửa `fdome`, sao `star`, vạch `focus`, cột mây `jet`, giọt `drop`. Còn vẽ code: sóng thần (dải sóng), bùn, đá / đuôi lửa thiên thạch, cột sáng Megumin.
 - Tiếng: `assets/audio/wz_*.mp3` (YSNP, EXPLOSION, I cast Fireball, nước, xì xèo, đá, sụt, động đất, bùn, sóng, tụ phép).
 - Soát nhanh: ép từng phép bằng `tools/x/match-shot.js … --do "<giây>:<js>"` (đặt `maxHp` cao trước để Wizard không chết giữa chừng).

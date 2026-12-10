@@ -13,7 +13,7 @@ def opt(k, d):
     return type(d)(argv[argv.index(k) + 1]) if k in argv else d
 OUT = os.path.abspath(opt('--out', os.path.join(os.getcwd(), '_wzi'))); KIND = opt('--kind', 'explosion'); NAME = opt('--name', 'wz_' + KIND)
 PX = opt('--px', 384); SEED = opt('--seed', 11); PAL = opt('--pal', 'fire')
-N = {'explosion': 26, 'meteor': 22, 'splash': 16, 'steam': 22, 'ysnp': 22, 'cast': 14}[KIND]
+N = {'explosion': 26, 'meteor': 22, 'splash': 16, 'steam': 22, 'ysnp': 22, 'cast': 14, 'bubble': 16, 'bpop': 18}[KIND]
 os.makedirs(OUT, exist_ok=True); rnd = random.Random(SEED)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -38,7 +38,19 @@ cam.location = (0, -10 * math.cos(ELEV), 10 * math.sin(ELEV)); cam.rotation_eule
 
 PALS = {'fire': [(1, .86, .45), (1, .42, .06), (.85, .1, .02)], 'water': [(.9, 1, 1), (.35, .8, 1), (.08, .35, 1)], 'earth': [(1, 1, .8), (.75, 1, .3), (.35, .7, .08)],
         'steam': [(1, .9, .95), (.95, .55, .75), (.8, .3, .55)], 'mud': [(1, .92, .75), (.95, .65, .3), (.6, .32, .1)], 'gold': [(1, 1, .92), (1, .85, .45), (1, .55, .12)],
-        'magma': [(1, .95, .7), (1, .45, .08), (.7, .08, .02)]}
+        'magma': [(1, .95, .7), (1, .45, .08), (.7, .08, .02)], 'hot': [(1, .9, .85), (1, .45, .4), (.95, .2, .25)]}
+def mat_rim(col, base, rim):   # vỏ bong bóng: giữa gần trong suốt, MÉP sáng (fresnel) → nhìn như kính / màng nước
+    m = bpy.data.materials.new('r'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
+    pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.2; nt.links.new(lw.outputs['Facing'], pw.inputs[0])
+    mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY_ADD'; mu.inputs[1].default_value = rim; mu.inputs[2].default_value = base; nt.links.new(pw.outputs[0], mu.inputs[0])
+    e = nt.nodes.new('ShaderNodeEmission'); e.inputs['Color'].default_value = (*col, 1); nt.links.new(mu.outputs[0], e.inputs['Strength'])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); ad = nt.nodes.new('ShaderNodeAddShader'); nt.links.new(e.outputs[0], ad.inputs[0]); nt.links.new(tr.outputs[0], ad.inputs[1])   # TRONG SUỐT: thấy bọt / nền phía sau
+    o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(ad.outputs[0], o.inputs[0])
+    for k, v in (('surface_render_method', 'DITHERED'), ('blend_method', 'BLEND')):
+        try: setattr(m, k, v)
+        except Exception: pass
+    return m
 def mat(col, strength):
     m = bpy.data.materials.new('m'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     e = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0])
@@ -183,6 +195,76 @@ elif KIND == 'cast':   # ✦ TUNG PHÉP: ấn phép ĐỨNG (đối máy) bung r
         hide(s, 8)
     core = new(lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=10, radius=1), C); core.location = (0, 0, Z0); core.scale = (0.0005,) * 3
     for f, r in ((0, 0.12), (1, 0.2), (4, 0.08), (7, 0.0005)): key(core, f, scale=(r,) * 3)
+
+elif KIND == 'bubble':   # 🫧 QUẢ CẦU NƯỚC SÔI nhốt địch (VÒNG LẶP N khung): khối nước (metaball) mặt phập phồng như sôi ùng ục + bọt khí nổi lên + hơi bốc trên đỉnh
+    sc.render.use_motion_blur = False   # vòng lặp: không nhoè qua chỗ nối
+    hot = PAL == 'hot'; Pw = PALS['water']; Z0 = 0.75; TAU = 2 * math.pi
+    mb = bpy.data.metaballs.new('water'); mb.resolution = 0.05; mb.render_resolution = 0.035; mb.threshold = 0.6
+    ob = bpy.data.objects.new('water', mb); sc.collection.objects.link(ob); ob.location = (0, 0, Z0)
+    ob.data.materials.append(mat_rim(Pw[2], 0.16, 1.5))
+    core = mb.elements.new(); core.co = (0, 0, 0); core.radius = 1.75
+    NBo = 16 if hot else 10; AMP = 0.09 if hot else 0.045; CY = 3 if hot else 1
+    boils = []
+    for j in range(NBo):   # chỗ mặt nước GỒ lên rồi xẹp (sôi), mỗi chỗ 1 pha riêng, lặp tròn N khung
+        zz = 1 - 2 * (j + 0.5) / NBo; rr = math.sqrt(1 - zz * zz); th = j * 2.39996; d = Vector((rr * math.cos(th), rr * math.sin(th), zz * 0.9 + 0.1))
+        e = mb.elements.new(); e.radius = 0.32; boils.append((e, d.normalized(), rnd.random()))
+    for f in range(N):
+        for i, (e, d, ph) in enumerate(boils):
+            k = 0.5 + 0.5 * math.sin(TAU * (CY * f / N + ph)); e.co = tuple(d * (0.62 + AMP * k)); e.radius = 0.42 + 0.12 * k
+            mb.keyframe_insert(data_path='elements[%d].co' % (i + 1), frame=f); mb.keyframe_insert(data_path='elements[%d].radius' % (i + 1), frame=f)
+    gl = new(lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1), mat((1, 1, 1), 2.2)); gl.location = (-0.33, -0.8, Z0 + 0.38); gl.rotation_euler = (0, 0.6, 0)
+    for f in range(N): key(gl, f, scale=(0.13, 0.04, 0.06))
+    NB = 22 if hot else 8; BM = mat_rim((.9, 1, 1), 0.2, 1.8)
+    for j in range(NB):   # bọt khí trong nước nổi lên (sôi: nhiều + nhanh), nhỏ ở 2 đầu để chỗ lặp không lộ
+        ph = rnd.random(); x0 = rnd.uniform(-0.45, 0.45); y0 = rnd.uniform(-0.3, 0.3); R = rnd.uniform(0.035, 0.08) * (1.25 if hot else 1); cyc = 2 if hot else 1
+        b = new(lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=1), BM)
+        for f in range(N):
+            fr = (ph + cyc * f / N) % 1; z = Z0 - 0.6 + 1.25 * fr; xx = x0 * math.sqrt(max(0, 1 - ((z - Z0) / 0.85) ** 2)) + 0.04 * math.sin(fr * 9 + j)
+            k = math.sin(math.pi * fr); key(b, f, location=(xx, y0, z), scale=(R * k + 0.0005,) * 3)
+    NS = 9 if hot else 4; SM = mat((1, .97, .97), 0.16 if hot else 0.11)
+    for j in range(NS):   # HƠI bốc từ đỉnh: cục hơi mềm nở to, bay lên, lệch ngang, mờ dần (lặp)
+        ph = j / NS; x0 = rnd.uniform(-0.45, 0.45); dr = rnd.uniform(-0.3, 0.3)
+        s = new(lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1), SM)
+        for f in range(N):
+            fr = (ph + f / N) % 1; r = (0.16 + 0.3 * fr) * math.sin(math.pi * fr) * (1.2 if hot else 1) + 0.0005
+            key(s, f, location=(x0 * (1 - 0.3 * fr) + dr * fr, 0.1, Z0 + 0.7 + 0.8 * fr), scale=(r, r * 0.8, r))
+
+elif KIND == 'bpop':   # 💦 VỠ QUẢ CẦU NƯỚC SÔI: khối nước (metaball) bung ra thành dòng + giọt, rơi xuống sàn TOÉ thành vũng + phụt hơi trắng
+    Z0 = 1.2; Pw = PALS['water']
+    mb = bpy.data.metaballs.new('burst'); mb.resolution = 0.05; mb.render_resolution = 0.03; mb.threshold = 0.6
+    ob = bpy.data.objects.new('burst', mb); sc.collection.objects.link(ob); ob.location = (0, 0, 0)
+    ob.data.materials.append(mat_rim(Pw[2], 0.2, 1.6))
+    core = mb.elements.new(); core.radius = 1.0
+    for f, (r, z) in ((0, (1.75, Z0)), (1, (1.2, Z0 - 0.05)), (3, (0.0001, Z0 - 0.15))):
+        core.co = (0, 0, z); core.radius = r; mb.keyframe_insert(data_path='elements[0].co', frame=f); mb.keyframe_insert(data_path='elements[0].radius', frame=f)
+    NW = 40; DR = []
+    for j in range(NW):   # nước bung: phần tử xếp đều mặt cầu → bay ra + trọng lực; gần nhau thì dính thành dòng nước, xa thì tách giọt
+        zz = 1 - 2 * (j + 0.5) / NW; rr = math.sqrt(1 - zz * zz); th = j * 2.39996; d = Vector((rr * math.cos(th), rr * math.sin(th), zz))
+        e = mb.elements.new(); DR.append((e, d, rnd.uniform(2.3, 3.4), rnd.uniform(0.36, 0.52)))
+    for f in range(N):
+        t = f / 30.0
+        for i, (e, d, v, r0) in enumerate(DR):
+            p = Vector((0, 0, Z0)) + Vector((d.x * 0.8, d.y * 0.8, d.z)) * (0.55 + v * t) + Vector((0, 0, -6.5 * t * t)); u = f / (N - 1)
+            if p.z < 0.02:   # chạm sàn: bẹt ra, nhỏ dần (thành vũng)
+                p.z = 0.02; r = r0 * max(0.0001, 0.6 - 1.2 * u)
+            else: r = r0 * max(0.0001, 1 - 0.8 * u)
+            e.co = tuple(p); e.radius = r
+            mb.keyframe_insert(data_path='elements[%d].co' % (i + 1), frame=f); mb.keyframe_insert(data_path='elements[%d].radius' % (i + 1), frame=f)
+    Cw, Mw, Ew = mats('water')
+    for j in range(26):   # bụi nước nhỏ bắn nhanh (có motion blur)
+        zz = rnd.uniform(-0.6, 1); rr = math.sqrt(1 - zz * zz); th = rnd.uniform(0, 2 * math.pi); d = Vector((rr * math.cos(th), rr * math.sin(th), zz)); v = rnd.uniform(2.2, 3.2)
+        s = new(lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=8, ring_count=4, radius=1), Cw if j % 2 else Mw); hide(s, 0)
+        for f in range(1, N):
+            t = (f - 1) / 30.0; p = Vector((0, 0, Z0)) + d * (0.85 + v * t) + Vector((0, 0, -4 * t * t)); k = max(0, 1 - (f - 1) / 10)
+            key(s, f, location=tuple(p), scale=((0.03 * k + 0.0005),) * 3)
+    for j in range(2):   # vòng toé trên sàn khi nước đổ xuống
+        t0 = 6 + j * 3; ring_floor(Ew if j else Mw, 0.4, 1.3 - 0.3 * j, t0, min(N - 1, t0 + 9), 0.012)
+    SM = mat((1, .97, .97), 0.15)
+    for j in range(12):   # PHỤT HƠI: cục hơi trắng nở nhanh từ tâm, bay lên, tan
+        a = j / 12 * 2 * math.pi + rnd.uniform(-0.2, 0.2); up = rnd.uniform(0.3, 0.9); s = new(lambda: bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1), SM); hide(s, 0)
+        for f in range(1, N):
+            u = (f - 1) / (N - 2); r = (0.18 + 0.2 * u) * (1 - u) ** 0.7 + 0.0005
+            key(s, f, location=(math.cos(a) * (0.35 + 0.55 * eo(u)), math.sin(a) * 0.3 * eo(u), Z0 + 0.2 + up * eo(u)), scale=(r, r * 0.8, r))
 
 for f in range(N):
     sc.frame_set(f); sc.render.filepath = os.path.join(OUT, '%s_%03d.png' % (NAME, f)); bpy.ops.render.render(write_still=True)
