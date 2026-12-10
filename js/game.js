@@ -32974,7 +32974,6 @@ function loop(){
   _sdDrawSky();   // 🌙 lớp tối ban đêm + trăng/mặt trời của Sus Dog — vẽ TRƯỚC meme nên meme vẫn rõ
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
   _mwlDrawUnder(); // 🦉 bóng đổ lúc bay · dấu chân cú
-  _tgDrawFloor();  // 🩸 Trollge: vũng máu trên mặt sàn (dưới meme)
   _fdDraw();       // 🪨 vết vỡ sàn đá (Blender) — viền gãy, sóng chấn…
   _gkDrawUnder();  // 😼🕳️ hố lõi đá sau khi bị nhổ lớp mặt sàn
   _stvDrawUnder(); // ⛏️ lỗ đào trên sàn · vũng dung nham · chân đèn hiệu

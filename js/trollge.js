@@ -16,7 +16,7 @@ const TG_ATK = 24, TG_ATK_HIT = 12, TG_CD = 30, TG_DMG = 90;   // vả vuốt
 const TG_GRAB_DUR = [5, 4, 4, 3, 4, 4, 4, 3, 3, 3, 5, 4, 6];  // tóm & quật: thời lượng từng tư thế khoá (tick) = 52 tick ≈ 0.87s
 const TG_GRAB_LATCH = 3, TG_GRAB_SLAM = 9, TG_GRAB_DMG = 160, TG_GRAB_CD = 300;
 const TG_SPD = 4.4, TG_LEAP_SPD = 9.5, TG_LEAP_AFTER = 180, TG_LEAP_MAX = 80;
-const TG_K = 0.0052;        // 1 đơn vị rig = size × hệ số (đứng thẳng ≈ 6 × size, bò ≈ 3.6 × size — anh: "to tí mới đáng sợ")
+const TG_K = 0.0039;        // 1 đơn vị rig = size × hệ số (đứng thẳng ≈ 6 × size, bò ≈ 3.6 × size — anh: "to tí mới đáng sợ")
 const TG_SIZE_K = 1.3;      // hitbox to hơn dạng thường 30%
 const TG_RC = 120;           // bán kính bo góc đường bò (thân vòng qua góc sân mượt)
 const TG_SNAPS = { 4: 'tg_crack', 7: 'tg_crack', 10: 'tg_crack', 13: 'tg_snap', 15: 'tg_snap', 16: 'tf_nightmare' };   // 16: giơ vuốt → tiếng gầm rình mồi cũ   // khung biến hình → tiếng rắc xương
@@ -24,7 +24,7 @@ const TG_FEET = { armR: { x: 770, st: 200, lift: 95, g: 0 }, legL: { x: -230, st
 const TG_BLANK = (() => { const im = new Image(); im._noMask = true; im.onload = () => { im._crop = { sx: 0, sy: 0, sw: 1, sh: 1 }; }; im.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='; return im; })();   // thân thường vẽ "trong suốt" → pipeline vẫn vẽ thanh máu
 const TG_LIGHT = 60, TG_DARK0 = 42, TG_DARK1 = 56, TG_JUMP = 47;   // 💡 (anh 10/12) đèn chập chờn mỗi 1s: sáng → nháy → TẮT phụt (đổi chỗ trong bóng tối) → bật lại
 const TG_EYE = [[102, 81], [192, 78]];   // 2 mắt trên ảnh đầu (toạ độ ô bộ phận) → loé trắng trong bóng tối
-let tgFx = [], tgSplat = [];
+let tgFx = [];
 const TG_KB = 13;   // lực văng khi vả trúng
 function _tgH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }   // băm 0..1 (không đụng Math.random của trận)
 
@@ -153,8 +153,6 @@ function _tgHit(f, e, dmg, slam) {
   if (!slam && fighters.includes(e) && !_hardCC(e)) { e.vx += Math.cos(a) * TG_KB; e.vy += Math.sin(a) * TG_KB; }   // 💥 vả trúng là VĂNG đi
   hitStopFrames = Math.max(hitStopFrames || 0, slam ? 5 : 3);   // khựng hình 1 nhịp cho có lực
   tgFx.push({ e, x: e.x, y: e.y, a, s: e.size || 30, b: tick, sd });
-  for (let i = 0; i < 3; i++) { const h = _tgH(sd + i * 13), d = (e.size || 30) * (0.6 + 0.9 * h); tgSplat.push({ x: e.x + Math.cos(a + (h - 0.5)) * d, y: e.y + Math.sin(a + (h - 0.5)) * d, r: (e.size || 30) * (0.18 + 0.2 * _tgH(sd + i * 7 + 1)), b: tick, sd: sd + i }); }
-  if (tgSplat.length > 24) tgSplat.splice(0, tgSplat.length - 24);
   playSample('tg_claw', 0.8); addShake(slam ? 14 : 8, slam ? 16 : 10);
 }
 function _tgRelease(f) { const g = f._tg && f._tg.gr; if (g && g.e) { g.e._tgHeld = false; } if (f._tg) f._tg.gr = null; }
@@ -326,7 +324,7 @@ function _tgDraw(f) {
   for (const q of pts) top = Math.min(top, _tgToW(F, q)[1]);
   f._tgHalf = Math.max(f.size * 0.6, (f.y - top) / 0.94);
 }
-// 🩸 VẾT CÀO GORE (anh 10/12: "lực hơn, gore hơn"): 3 nhát rạch cong toạc ra nhanh (mép trắng nóng → thịt đỏ → viền máu thâm), máu phun theo hướng vả, bám theo địch đang văng
+// 🐾 VẾT CÀO: 3 nhát rạch cong toạc ra nhanh (loé trắng → vệt sáng lòng tối), bám theo địch đang văng. (anh 10/12: bỏ máu me — không máu phun / nhỏ giọt / vũng máu)
 function _tgGash(x0, y0, x1, y1, bend, w, u, col, sd) {   // dải lưỡi liềm thon 2 đầu, MÉP RĂNG CƯA, toạc tới u (0..1)
   const N = 12, mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend, L = [], R = [];
   for (let i = 0; i <= N; i++) {
@@ -345,36 +343,9 @@ function _tgDrawFx() {
     ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a + Math.PI / 2 + 0.55); ctx.globalAlpha = Math.max(0, fade);
     for (let k = -1; k <= 1; k++) {
       const ox = k * S * 0.34, L = S * (1.2 - 0.15 * Math.abs(k)), y0 = -L, y1 = L, b = 0.1 + 0.035 * k, W = S * (0.2 - 0.03 * Math.abs(k)), gs = o.sd + k * 5;
-      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W * 1.7, u, 'rgba(120,0,14,0.55)', gs);   // quầng máu loang quanh vết
-      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W, u, '#d1001c', gs + 1);                  // mép thịt đỏ tươi, răng cưa
-      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W * 0.5, u, t < 2 ? '#fff4ea' : '#240004', gs + 2);   // lòng vết sâu thâm đen (lúc toạc: trắng nóng)
+      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W, u, t < 3 ? '#ffffff' : '#e9e4f2', gs + 1);   // vệt rạch sáng, mép răng cưa (anh 10/12: bỏ máu me, chỉ vết cào)
+      _tgGash(ox - S * 0.1, y0, ox + S * 0.1, y1, b, W * 0.45, u, t < 3 ? '#d9ccff' : '#120818', gs + 2);   // lòng vết tối
     }
-    ctx.restore();
-    { // 🩸 máu nhỏ giọt từ vết rạch xuống (theo trục dọc màn hình)
-      ctx.save(); ctx.globalAlpha = Math.max(0, fade); ctx.strokeStyle = '#8c0013'; ctx.lineCap = 'round';
-      const ca = Math.cos(o.a + Math.PI / 2 + 0.55), sa = Math.sin(o.a + Math.PI / 2 + 0.55);
-      for (let i = 0; i < 5; i++) { const h = _tgH(o.sd + i * 41), k = (i % 3) - 1, ly = (h - 0.5) * S * 1.6, lx = k * S * 0.34, px = o.x + ca * lx - sa * ly, py = o.y + sa * lx + ca * ly, len = S * (0.15 + 0.5 * h) * Math.min(1, t / 20);
-        ctx.lineWidth = S * (0.05 + 0.04 * h); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + len); ctx.stroke(); ctx.fillStyle = '#8c0013'; ctx.beginPath(); ctx.arc(px, py + len, S * (0.04 + 0.03 * h), 0, Math.PI * 2); ctx.fill(); }
-      ctx.restore(); }
-    if (t < 26) {   // 💦 máu phun theo hướng vả
-      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - t / 26); ctx.lineCap = 'round';
-      for (let i = 0; i < 22; i++) {
-        const h1 = _tgH(o.sd + i * 31), h2 = _tgH(o.sd + i * 17 + 5), an = o.a + (h1 - 0.5) * 1.5, v = S * (0.09 + 0.2 * h2), tt = Math.min(t, 18);
-        const px = o.x + Math.cos(an) * v * tt, py = o.y + Math.sin(an) * v * tt + 0.012 * S * tt * tt, r = S * (0.05 + 0.06 * _tgH(o.sd + i * 3));
-        ctx.strokeStyle = i % 3 ? '#8a0012' : '#c4001c'; ctx.lineWidth = r * 2; ctx.beginPath(); ctx.moveTo(px - Math.cos(an) * v * 1.2, py - Math.sin(an) * v * 1.2); ctx.lineTo(px, py); ctx.stroke();
-      }
-      ctx.restore();
-    }
-  }
-}
-// 🩸 vũng máu bắn xuống SÀN (lớp mặt sàn — dưới meme), mờ dần trong 2.5s
-function _tgDrawFloor() {
-  if (!tgSplat.length) return;
-  tgSplat = tgSplat.filter(o => tick >= o.b && tick - o.b < 150);
-  for (const o of tgSplat) {
-    const t = tick - o.b, k = Math.min(1, t / 6), a = t < 100 ? 0.78 : 0.78 * (1 - (t - 100) / 50);
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#5c000c';
-    for (let i = 0; i < 4; i++) { const h = _tgH(o.sd * 7 + i), ang = h * Math.PI * 2, d = o.r * 0.7 * _tgH(o.sd + i * 5); ctx.beginPath(); ctx.ellipse(o.x + Math.cos(ang) * d, o.y + Math.sin(ang) * d * 0.6, o.r * k * (0.55 + 0.5 * h), o.r * k * (0.4 + 0.35 * h), ang, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
 }
