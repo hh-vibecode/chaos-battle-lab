@@ -21197,6 +21197,7 @@ function _camUpdate(){
   // 📮🟣 cảnh TOÀN SÂN (Sus Cat họp khẩn/vote, Mewing Cat bắn Hollow Purple): kéo khung về GIỮA SÀN, zoom 1.0 để thấy
   //    trọn cả cảnh — bám theo người là cảnh bị lệch, khuyết mất 1 bên
   if(psCine){ const P=_psCam(); _camZ+=(P.z-_camZ)*P.k; _camX+=(P.x-_camX)*P.k; _camY+=(P.y-_camY)*P.k; return; }   // 🌀 Shinra Tensei: cận mặt → toàn cảnh
+  if((typeof cbCine!=='undefined' && cbCine) || (typeof cbAfter!=='undefined' && cbAfter)){ _camZ+=(1-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(H*0.45-_camY)*0.12; return; }   // 🌑 Chibaku Tensei: máy đứng TOÀN SÂN (thấy trọn khối cầu + Depressed Cat lơ lửng), cả lúc kết trận
   if(snDream && snDream.t>=0){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 😴💭 giấc mơ: máy quay giữ TOÀN SÂN (thấy cả Snooze, quỷ, vạc)
   if(bcStarT!=null){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 🍞 Big Bang Bread Cat: khung TOÀN SÂN đứng yên, không zoom vào mèo (trống trải)
   if(susVoteT>0 || mwPurple){
@@ -28788,6 +28789,7 @@ class Fighter {
       ctx.beginPath(); ctx.moveTo(this.x-s*3,Ly-s*0.05); for(let i=0;i<=16;i++){ const q=i/16*2-1, X=this.x+q*s*1.3, lip=Math.sqrt(Math.max(0,1-q*q))*s*0.16;   // mép TRƯỚC của miệng hố: cong xuống phía máy (bầu dục), răng cưa đá
         ctx.lineTo(X,Ly-s*0.05+lip+(_gkH(S.seed+i*1.7)-0.5)*s*0.07); } ctx.lineTo(this.x+s*3,Ly-s*0.05); ctx.lineTo(this.x+s*3,Ly-H*3); ctx.lineTo(this.x-s*3,Ly-H*3); ctx.closePath(); ctx.clip(); }
     if(this._wzBub && typeof _wzBubLift==='function') offY-=_wzBubLift(this);   // 🫧 bị nhốt trong bong bóng sôi Wizard Cat: thân nhấc lên lơ lửng
+    if(this._cbLay && typeof _cbLayPose==='function'){ const _L=_cbLayPose(this); if(_L){ rotation+=_L[0]; offY+=_L[1]; } }   // 🌑 Chibaku Tensei: bị aura chấn NẰM NGANG (đứng 1 khung — _cbHeld)
     { const _mk=typeof _wzMudSink==='function'?_wzMudSink(this):0; if(_mk>0.001){ const Ly=this.y+s*0.95; this._wzMudLy=Ly; this._wzMudS=s; offY+=s*0.55*_mk; offX+=Math.sin(tick*0.22)*s*0.025*_mk;   // 🟤 (anh 10/12) dính bùn Wizard Cat: LÚN NỬA NGƯỜI — thân tụt xuống, phần dưới mặt bùn cắt hẳn (vành bùn _wzMudRim phủ mép cắt)
       ctx.beginPath(); ctx.rect(this.x-s*4,Ly-H*3,s*8,H*3); ctx.clip(); } else this._wzMudLy=null; }
     ctx.translate(this.x+offX,this.y+offY-_bounce);

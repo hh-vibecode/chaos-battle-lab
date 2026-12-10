@@ -1579,6 +1579,8 @@ window.ASSET_GROUP={
 "assets/img/depressedcat/DP_CLOUD_A.webp": "depressedcat",
 "assets/img/depressedcat/DP_CLOUD_B.webp": "depressedcat",
 "assets/img/depressedcat/DP_PAIN_IMG.webp": "depressedcat",
+"assets/img/depressedcat/CB_BUILD.webp": "depressedcat",
+"assets/img/depressedcat/CB_LOOP.webp": "depressedcat",
 "assets/audio/thunder_big.mp3": "critical",
 "assets/audio/sa_phase1.mp3": "supremearbiter",
 "assets/img/supremearbiter/SA_DEMON_INK.webp": "supremearbiter",
