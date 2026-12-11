@@ -48,6 +48,8 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   (Câu `CHAR_BLURB_SHORT` vẫn giữ trong code: 1 câu ĐÙA ≤8 từ có MIẾNG CHỐT, bám nguồn gốc meme — chỉ hiện lại nếu anh bật `INFO_OFF=false`.)
 - Hiệu ứng động của nền / sân không dùng `Math.random` (băm theo tick) để không xáo seed trận. Sàn có hoạ tiết → không tô `PAPER_BG` để xoá, dùng `_bgRepaint` / `_skyRepaint` / `_floorShatter`.
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
+- 🗣️ (anh 11/12) KHÔNG tự lồng GIỌNG (câu hô / voice tên chiêu) cho skill — CHỈ tiếng hiệu ứng (SFX) của skill. Ngoại lệ anh duyệt: Wizard Cat YOU SHALL NOT PASS. (Tiếng meme viral đặc trưng của chính meme vẫn theo luật 🔊 bên dưới.)
+- 🔍 (anh 11/12 "Fireball quá bé, m k kiểm tra à — thấy cái gì bất hợp lý phải xử lý chứ") Làm xong skill → TỰ soát ảnh: cỡ VFX so với meme, có che thanh máu / meme không, số dame có khớp mô tả… thấy bất hợp lý là sửa luôn, không đợi anh bắt.
 - Sound KHÔNG quá đà (anh 17/11): tiếng va chạm / đập tường hết cú va là NGẮT (`playSample(key,vol,giây)`), không để vang đuôi dài; đòn lặp liên tục thì nhỏ lại.
 - 🔊 (anh 02/12, gu người xem) THÊM MEME + QUAY TRẬN: mỗi meme có tiếng meme VIRAL đúng điểm chạm, trận có tiếng meme / va chạm dồn như trống ~1–2s một lần, không im > 2s,
   không lặng dài lấy đà trước skill, nhạc meme phải CÓ NHỊP. Ngắn + dày, không dài + vang (vẫn giữ luật lean). Chi tiết: skill `them-meme` mục 4, `xuat-video`, `docs/notes/nhip-don-dap-kenh.md`.

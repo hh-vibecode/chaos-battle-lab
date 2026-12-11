@@ -4,15 +4,16 @@
 ## Cơ chế
 - Pháp sư đánh xa, giữ khoảng cách. Thân có động tác khi niệm (ngả người, dồn tới khi phép bay ra).
 - Phép nhỏ mỗi ~1,8s (`WZ.EVERY` 108 nhịp), nguyên tố NGẪU NHIÊN Lửa / Nước / Đất, mỗi nguyên tố 1 VÒNG PHÉP riêng dưới chân:
-  - Lửa: bắn 1 QUẢ CẦU LỬA đơn giản (95 dame, bám mục tiêu nhẹ) — tiếng "I cast Fireball".
-  - Nước: HỒI 70 máu — vòng xanh dưới chân, nước xoắn dâng quanh người.
+  - Lửa: bắn 1 QUẢ CẦU LỬA (95 dame, bám mục tiêu nhẹ). (anh 11/12 "Fireball quá bé") giờ là khối lửa cel TO (`WZ.FIRE_R` 17 đv ≈ nửa thân meme): lõi `_wzCore` + đuôi lửa 4 lớp viền mực `_wzFlame` theo hướng bay; tụ trong tay to dần + lửa bốc lên; trúng = nổ to theo cỡ mới.
+  - Nước: (anh 11/12, THAY hồi máu) bắn 3 TIA BĂNG hình QUẠT (giữa ngắm thẳng địch, 2 bên lệch ±0.34 rad), bay thẳng không bám, mỗi tia 20 dame + CHẬM 25% đi + ra chiêu 2s (`_slowTimer` chung → game tự ửng xanh + bông tuyết, không vẽ thêm). Mũi băng cel 3 mặt viền mực (`_wzIce`), vỡ thành mảnh băng nhỏ (`icebit`). Lúc niệm 3 mũi mọc dần ở tay, xoè sẵn hình quạt.
+    Dame mỗi tia: thử 45 → sim 1595/25s, 30 → 1393; bản cũ (trước 11/12) đo lại = 1244 → chốt 20 cho bằng mức cũ (CHƯA chạy sim lại sau khi hạ 20 vì đã dùng 12 trận, quá trần 10).
   - Đất: 1s TỤ khối đá từ ~13 mảnh (ô Voronoi của ảnh `WZ_ROCK`) bay từ sàn về ráp lại, đường nối loé vàng lục → bắn (115 dame + đẩy lùi + khựng 6 nhịp). Mảnh vỡ văng = mảnh của chính ảnh đá.
 - Mỗi phép nhỏ → 1 viên NGỌC nguyên tố dưới chân. Đủ 2 viên → xoáy HOÀ thành 1 viên to → phép to theo cặp:
   | Ngọc | Phép to |
   |---|---|
   | Đất + Đất | YOU SHALL NOT PASS (anh 09/12): hô ~3,3s → "PASS!" CHƯỞNG mạnh xuống sàn (thân dồn xuống chúi tới) → SÓNG XUNG KÍCH hình cung lao về phía địch (ngắm lại đúng lúc chưởng), quét trúng 220 dame + bật lùi → VẾT NỨT bám sau sóng, sụt rộng dần thành vực không đáy tới mép sàn, ở lại hết trận, không ai đi qua. Hình vết nứt = kiểu vết xẻ Excalibur của Maxwell (anh 09/12 "cho to ra"): mép răng cưa thon 2 đầu, lộ thành vực phía xa, nứt nhánh; tông ĐÁ ĐẤT + đáy đen (không dung nham). 1 lần / trận, lần 2 = 3 khối đá (ROCK BARRAGE). |
-  | Lửa + Lửa | "EXPLOSION!" (giọng Megumin): 3 vòng lửa xếp tầng trên đầu địch → cầu lửa rơi → nổ Effekseer (300 dame) + hố cháy |
-  | Nước + Nước | Sóng thần chạy ngang sân, cuốn địch về mép (190) |
+  | Lửa + Lửa | EXPLOSION: 3 vòng lửa xếp tầng trên đầu địch → cột sáng → cột lửa Blender (300 dame) + hố cháy. (anh 11/12) BỎ giọng Megumin → tiếng tụ phép `wz_charge` + lửa bùng `burn_loop` + vút; câu hô cũ kéo 2,3s nên rút lấy đà còn 1,6s (`EXP_HIT` 138→96) cho đúng nhịp dồn dập |
+  | Nước + Nước | Sóng thần chạy ngang sân, cuốn địch về mép (200, anh 11/12); sóng lướt qua phe mình (cả Wizard) HỒI 100 (anh 11/12) |
   | Lửa + Nước | BONG BÓNG SÔI (anh 10/12, thay cột hơi): quả cầu NƯỚC bọc địch (to theo cỡ ảnh meme), nhấc lên TRÔI lơ lửng, khống chế cứng (`_wzBub` trong `_hardCC`, đứng hình, không ra chiêu), nước sôi ùng ục + bốc hơi mạnh dần ~1,6s rồi VỠ toé nước 210 (hiện ~155). |
   | Lửa + Đất | Thiên thạch từ vòng phép trên trời (270) + hố dung nham |
   | Nước + Đất | Bùn phủ TOÀN BỘ sàn 6s: địch đi + ra chiêu chậm 25% (`_slowTimer` chung của game), không cộng dồn |
@@ -34,5 +35,7 @@
     Sóng thần trúng `spl`: vương miện tia nước. Bong bóng sôi: `bub_c` / `bub_h` = quả cầu nước LẶP (metaball, mặt phập phồng, bọt khí, hơi bốc; nguội → sôi đổi dần),
     nhuộm xanh meme bên trong bằng lớp multiply; vỡ `bpop` = khối nước metaball bung, rơi xuống sàn toé vòng + phụt hơi. (Cột hơi `stm` đã bỏ.) YSNP `ysnp`: lưỡi sáng chém xuống + ấn phép + tia nứt quạt theo hướng chưởng (lật theo hướng).
   - Đã BỎ code: vòm lửa `fdome`, sao `star`, vạch `focus`, cột mây `jet`, giọt `drop`. Còn vẽ code: sóng thần (dải sóng), bùn, đá / đuôi lửa thiên thạch, cột sáng Megumin.
-- Tiếng: `assets/audio/wz_*.mp3` (YSNP, EXPLOSION, I cast Fireball, nước, xì xèo, đá, sụt, động đất, bùn, sóng, tụ phép).
+- Tiếng: `assets/audio/wz_*.mp3` (YSNP, nước, xì xèo, đá, sụt, động đất, bùn, sóng, tụ phép, `wz_ice` băng vỡ = cắt se_glass 0.33s nâng giọng ×1.35).
+  ⛔ (anh 11/12) KHÔNG lồng GIỌNG cho skill, chỉ tiếng hiệu ứng — RIÊNG YOU SHALL NOT PASS giữ giọng. `wz_icast` / `wz_explosion` (giọng) còn file + khai báo nhưng KHÔNG phát nữa.
+- (11/12) Phép to phủ lên đầu địch (vòng phép Explosion, sóng thần) → `_wzHpTop` vẽ lại thanh máu nổi trên suốt lúc phép to chạy (trước đó sóng thần làm thanh máu chìm mờ, lõi lửa Explosion đè thanh máu).
 - Soát nhanh: ép từng phép bằng `tools/x/match-shot.js … --do "<giây>:<js>"` (đặt `maxHp` cao trước để Wizard không chết giữa chừng).
