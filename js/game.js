@@ -12074,7 +12074,9 @@ function _feRoarPost(){ if(!feWaves.length || !window.VfxGL || !VfxGL.post) retu
   const cv=ctx.canvas, o=VfxGL.post(cv,{shocks:sh}); if(!o) return;
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0,cv.width,cv.height); ctx.restore(); }
 // TRÊN meme: tay bóng tối thò ra từ góc + vết cào
-function _feDrawTop(){ _feBombDraw(); if(!feClaws.length) return; const u=W/480;
+function _feDrawTop(){ _feBombDraw(); if(typeof _wzHpTop==='function' && fighters.some(o=>o._feBomb && !o.dead)) _wzHpTop();   // 🩸 (anh 11/12) tụ bom: 2 cánh tay + bàn tay ôm cầu nằm SAU thanh máu (không đâm xuyên lên trên thanh)
+  if(!feClaws.length) return; const u=W/480;
+  for(let k=feClaws.length-1;k>=0;k--){ const o=feClaws[k].owner; if(!o || o.dead || o._cbHide) feClaws.splice(k,1); }   // 🖐️ (11/12) chủ đã chết / bị phong ấn → tay góc sân không còn treo lại
   for(const c of feClaws){ const C=_feCorner(c.i), cx=(c.i&1)?1:-1, cy=(c.i&2)?1:-1, rx=C.x+cx*34*u, ry=C.y+cy*34*u;
     const reach=c.t<FE_CLAW_HIT?Math.pow(c.t/FE_CLAW_HIT,0.7):1-Math.max(0,(c.t-FE_CLAW_HIT-3)/(FE_CLAW_T-FE_CLAW_HIT-3)), hx=rx+(c.tx-rx)*reach, hy=ry+(c.ty-ry)*reach, ang=Math.atan2(hy-ry,hx-rx);
     const pose=c.t<FE_CLAW_HIT-2?'lunge':c.t<FE_CLAW_HIT+3?'slap':'retreat', al=Math.min(1,c.t/3)*Math.min(1,(FE_CLAW_T-c.t)/4);

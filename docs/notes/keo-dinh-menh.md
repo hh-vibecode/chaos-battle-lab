@@ -14,7 +14,7 @@
 ## Danh sách
 | Cặp | Ai thắng | Diễn biến | Code |
 |---|---|---|---|
-| Depressed Cat × Giant Friend | Depressed | Đủ 5 stack thì LUÔN dùng Chibaku Tensei (không bốc 50/50 với Shinra). Phong ấn to hơn thường (~75% bề ngang màn). Nhốt xong KHÔNG kết trận: Giant Friend gầm trong phong ấn (sóng đỏ gợn nước) → phong ấn nứt rực đỏ → đuôi xúc tu đâm xuyên vươn ra → mảng trước vỡ lộ nửa mặt (mắt vàng + răng) → Kamui hút cả Depressed lẫn phong ấn đi → hết trận. | `js/chibaku.js`: `_dpPickFin(f)`, `CB_GFT`, `_cbGfTick`; khung Blender `tools/blender/cb_sphere.py --mode gf` → `assets/img/depressedcat/CB_GF.webp` |
+| Depressed Cat × Giant Friend | Depressed | Đủ 5 stack thì LUÔN dùng Chibaku Tensei (không bốc 50/50 với Shinra). Phong ấn to hơn thường (~75% bề ngang màn). Nhốt xong KHÔNG kết trận: Giant Friend gầm trong phong ấn (sóng đỏ gợn nước) → phong ấn nứt rực đỏ → đuôi xúc tu đâm xuyên vươn ra → mảng trước vỡ lộ nửa mặt (mắt vàng + răng) → Kamui hút cả Depressed lẫn phong ấn đi → hết trận. | `js/chibaku.js`: `_dpPickFin(f)`, `CB_GFT`, `_cbGfTick`; khung Blender `tools/blender/cb_sphere.py --mode gf --face <đầu FE_FORM_3 cắt 85,0,355,215>` → `assets/img/depressedcat/CB_GF.webp`. (anh 11/12) ruột phong ấn = ĐÁ tối (bỏ lõi đỏ), mặt dán trên chỏm cầu NẰM TRONG vỏ, lỗ vỡ = đúng các mảng phủ nửa mặt (`HX/HY/HRX/HRY`); tay góc sân của GF bị xoá khi Chibaku bắt đầu |
 
 ## Cách thêm 1 kèo mới
 1. Chỗ meme chọn chiêu / kết liễu: kiểm tra đối thủ (`fighters.some(o => o.type === '<key>' && o.team !== f.team && !o.dead)`) để ép đúng chiêu.

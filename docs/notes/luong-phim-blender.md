@@ -73,3 +73,4 @@ Mọi thứ làm phim đều NẰM TRONG REPO: Mac chỉ cần `git pull` là c�
 - 18/11/2026 · PC Windows · Blender 5.2.4 LTS (zip không cài, ổ D) · i5-14400F, 16GB, RX 560.
 
 - 21/11/2026 · MacBook này chip **Intel (x86_64)** → Blender 5.2.x chỉ có bản `macos-arm64` (download.blender.org/release/Blender5.2/) → KHÔNG cài được cùng bản với PC. Mô phỏng Blender làm trên PC; Mac dựng VFX nổ bằng code (js/vfx-boom.js) + dùng sheet mô phỏng đã commit (VFX_BOOM_SIM_FIRE). Playwright: repo không có node_modules → chạy kèm `NODE_PATH=<thư mục node_modules của playwright trong ~/.npm/_npx>`.
+- 11/12/2026 · MacBook Intel · ĐÃ CÀI **Blender 4.5.9 LTS macos-x64** (`/Applications/Blender.app`, `tools/blender/blender.js` tự tìm). Bản 4.5 là bản LTS cuối còn chạy Mac Intel. Đã dựng lại khối cầu Chibaku (`cb_sphere.py` build / build --part front / loop / gf) bằng bản này — dựng lại 1 sheet thì dựng lại CẢ BỘ trên cùng máy cho cùng ánh sáng.

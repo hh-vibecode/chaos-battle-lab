@@ -1580,6 +1580,7 @@ window.ASSET_GROUP={
 "assets/img/depressedcat/DP_CLOUD_B.webp": "depressedcat",
 "assets/img/depressedcat/DP_PAIN_IMG.webp": "depressedcat",
 "assets/img/depressedcat/CB_BUILD.webp": "depressedcat",
+"assets/img/depressedcat/CB_BUILDF.webp": "depressedcat",
 "assets/img/depressedcat/CB_LOOP.webp": "depressedcat",
 "assets/img/depressedcat/CB_GF.webp": "depressedcat",
 "assets/audio/cb_pain_theme.mp3": "depressedcat",
