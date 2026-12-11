@@ -35,7 +35,10 @@ const WZ_EFK = [];   // (anh 10/12) bỏ nổ Effekseer mẫu
 //   sheet tung phép (cast_*) tâm ở 52% ô (đầu gậy). 30 khung/giây → 2 nhịp game / khung. U = số px của 1 đơn vị Blender (× u).
 const WZ_SH = { exp: { n: 26 }, met: { n: 22 }, spl: { n: 16 }, ysnp: { n: 22 },
   bub_c: { n: 16 }, bub_h: { n: 16 }, bpop: { n: 18 },
-  cast_fire: { n: 14 }, cast_water: { n: 14 }, cast_earth: { n: 14 }, cast_steam: { n: 14 }, cast_mud: { n: 14 }, cast_gold: { n: 14 } };
+  cast_fire: { n: 14 }, cast_water: { n: 14 }, cast_earth: { n: 14 }, cast_steam: { n: 14 }, cast_mud: { n: 14 }, cast_gold: { n: 14 },
+  // 🔥🧊 (anh 11/12 "skill mèo wizard vừa sửa xấu quá, làm lại hết bằng blender") PHÉP NHỎ = khối 3D tô cel dựng bằng tools/blender/wz_spell.py
+  //   fb_fly / fb_hold / ice_fly LẶP 14 khung. Cả 5 sheet nền TRONG SUỐT (a: vẽ THƯỜNG — lửa ghép bằng fx_sheet.py --solid: cộng sáng làm đỏ/cam pha nền tím thành hồng bệch). Neo + cỡ: đầu wz_spell.py.
+  fb_fly: { n: 14, a: 1 }, fb_hold: { n: 14, a: 1 }, fb_hit: { n: 16, a: 1 }, ice_fly: { n: 14, a: 1 }, ice_hit: { n: 14, a: 1 } };
 for (const k in WZ_SH) { const im = new Image(); im._noMask = true; im.src = 'assets/img/wizardcat/WZ_FX_' + k + '.webp'; WZ_SH[k].im = im; }
 const WZ_CAST_PAL = { 'fire+fire': 'fire', 'earth+fire': 'earth', 'water+water': 'water', 'fire+water': 'steam', 'earth+water': 'mud', 'earth+earth': 'gold' };
 let wzShots = [], wzFx = [], wzMud = null, wzChasms = [], wzCraters = [], wzBubs = [];
@@ -86,7 +89,7 @@ function _wzCastStep(f, B) { const C = B.cast; C.t++; f.vx = 0; f.vy = 0;
   if (C.el === 'fire' && C.e) { const a = Math.atan2(C.e.y - P.y, C.e.x - P.x), s = WZ.FIRE_SPD * _wzU();
     wzShots.push({ k: 'fire', f, x: P.x, y: P.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: C.e, t: 0, trail: [], r: WZ.FIRE_R * _wzU() }); playSample('se_whoosh_fast', 0.55, 0.4); }
   if (C.el === 'water' && C.e) { const a0 = Math.atan2(C.e.y - P.y, C.e.x - P.x), s = WZ.ICE_SPD * _wzU();   // 🧊 3 tia băng hình QUẠT (giữa ngắm thẳng địch)
-    for (const da of [-WZ.ICE_FAN, 0, WZ.ICE_FAN]) { const a = a0 + da; wzShots.push({ k: 'ice', f, x: P.x, y: P.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: null, t: 0, trail: [] }); }
+    for (const da of [-WZ.ICE_FAN, 0, WZ.ICE_FAN]) { const a = a0 + da; wzShots.push({ k: 'ice', f, x: P.x, y: P.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: null, t: 0, trail: [], ph: da < 0 ? 5 : da > 0 ? 10 : 0 }); }
     playSample('se_whoosh_fast', 0.6, 0.4); playSample('wz_ice', 0.55, 0.35); }
   if (C.el === 'earth' && C.e) { const R = _wzRockAt(f), a = Math.atan2(C.e.y - R.y, C.e.x - R.x), s = WZ.EARTH_SPD * _wzU();
     wzShots.push({ k: 'rock', f, x: R.x, y: R.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: C.e, t: 0, r: R.r, rot: 0, trail: [], dmg: WZ.EARTH_DMG }); playSample('se_whoosh_fast', 0.6, 0.45);
@@ -215,17 +218,15 @@ function _wzWorldTick() { const u = _wzU();
     S.x += S.vx; S.y += S.vy; S.trail.push([S.x, S.y]); if (S.trail.length > 14) S.trail.shift(); if (S.k === 'rock') S.rot += 0.18 * Math.sign(S.vx || 1);
     let hit = null; for (const o of _wzFoes(S.f)) if (Math.hypot(o.x - S.x, o.y - S.y) < (o.size || 20) * 0.8 + (S.k === 'rock' ? S.r * 0.6 : S.k === 'fire' ? S.r * 0.7 : 8 * u)) { hit = o; break; }
     const out = S.x < -40 * u || S.x > W + 40 * u || S.y < -40 * u || S.y > H + 40 * u || S.t > 240;
-    if (hit) { if (S.k === 'fire') { _wzHit(S.f, hit, WZ.FIRE_DMG); playSample('hit_mid', 0.7, 0.35); playSample('wz_sizzle', 0.35, 0.3); wzFx.push({ k: 'pop', x: S.x, y: S.y, t: 0, T: 22 }); addShake(6, 6); }
+    if (hit) { if (S.k === 'fire') { _wzHit(S.f, hit, WZ.FIRE_DMG); playSample('hit_mid', 0.7, 0.35); playSample('wz_sizzle', 0.35, 0.3); _wzSh('fb_hit', S.x, S.y, S.r * 1.8, { ay: 0.5 }); addShake(6, 6); }
       else if (S.k === 'ice') { _wzHit(S.f, hit, WZ.ICE_DMG); hit._slowTimer = Math.max(hit._slowTimer || 0, WZ.ICE_SLOW);   // 🧊 chậm 25% đi + ra chiêu (cơ chế chậm chung)
-        playSample('wz_ice', 0.8, 0.35); addShake(4, 4); const a = Math.atan2(S.vy, S.vx);
-        for (let j = 0; j < 7; j++) { const an = a + Math.PI + (_wzH(j, tick) - 0.5) * 2.4, v = (2 + 3 * _wzH(tick, j)) * u; wzFx.push({ k: 'icebit', x: S.x, y: S.y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, rot: an, t: 0, T: 18 + (j % 3) * 4, sz: (4 + 4 * _wzH(j, 9)) * u }); } }
+        playSample('wz_ice', 0.8, 0.35); addShake(4, 4); _wzSh('ice_hit', S.x, S.y, WZ_ICE_U * u, { ay: 0.5, rot: Math.atan2(S.vy, S.vx) }); }   // băng vỡ (Blender): mảnh văng ngược hướng bay
       else { _wzHit(S.f, hit, S.dmg); const a = Math.atan2(S.vy, S.vx); hit.vx = Math.cos(a) * WZ.EARTH_KB * u * 0.6; hit.vy = Math.sin(a) * WZ.EARTH_KB * u * 0.6; if (fighters.includes(hit)) hit.stun = Math.max(hit.stun || 0, 6);
         playSample('wz_rock', 0.9, 0.5); addShake(9, 9); hitStopFrames = Math.max(hitStopFrames, 3); _wzChunkBurst(S.x, S.y, 7, 4 * u); wzFx.push({ k: 'dust', x: S.x, y: S.y, t: 0, T: 26 }); }
       wzShots.splice(i, 1); continue; }
     if (out) wzShots.splice(i, 1); }
   for (let i = wzFx.length - 1; i >= 0; i--) { const q = wzFx[i]; q.t++;
     if (q.k === 'chunk') { q.x += q.vx; q.y += q.vy; q.z += q.vz; q.vz -= 0.55 * u; q.rot += q.vr; if (q.z < 0) { q.z = 0; q.vz *= -0.35; q.vx *= 0.6; q.vy *= 0.6; } }
-    if (q.k === 'icebit') { q.x += q.vx; q.y += q.vy; q.vx *= 0.9; q.vy = q.vy * 0.9 + 0.25 * u; q.rot += 0.3; }
     if (q.k === 'glob' && !q.land) { q.x += q.vx; q.y += q.vy; q.z += q.vz; q.vz -= 0.5 * u; if (q.z <= 0) { q.z = 0; q.land = q.t; } }   // bãi bùn rơi xuống → bẹt ra thành vũng
     if (q.t >= q.T) wzFx.splice(i, 1); }
   for (let i = wzBubs.length - 1; i >= 0; i--) { const b = wzBubs[i], o = b.o; b.t++;   // 🫧 bong bóng sôi: giữ chặt địch (đứng hình, không ra chiêu), sôi dần, tới giờ thì NỔ
@@ -382,7 +383,7 @@ function _wzDrawOver() { const u = _wzU();
     if (B.cast) _wzCastDraw(f, B.cast);
     if (B.fuse) _wzFuseDraw(f, B.fuse);
     if (B.big) _wzBigDraw(f, B.big); }
-  for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, S.r, S.vx, S.vy); else if (S.k === 'ice') _wzIce(S.x, S.y, Math.atan2(S.vy, S.vx), 40 * u, 1, S.trail); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
+  for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, S.r, S.vx, S.vy, 0); else if (S.k === 'ice') _wzIce(S.x, S.y, Math.atan2(S.vy, S.vx), 1, 1, S.ph || 0, false); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
   for (const b of wzBubs) _wzBubDraw(b);
   if (wzMud) for (const o of fighters) if (o.team !== wzMud.f.team && !o.dead && o._wzMudLy) _wzMudRim(o);
   for (const q of wzFx) if (q.k !== 'ring') _wzFxDraw(q);
@@ -396,7 +397,7 @@ function _wzCastDraw(f, C) { const u = _wzU(), k = C.t / C.T, P = _wzPaw(f);
   ctx.restore();
   if (C.el === 'fire') _wzFireball(P.x, P.y, (4 + (WZ.FIRE_R - 4) * _wzEase(k)) * u, 0, 0);   // cầu lửa lớn dần trong tay
   if (C.el === 'water' && C.e) { const a0 = Math.atan2(C.e.y - P.y, C.e.x - P.x), g = _wzEase(Math.min(1, k * 1.3));   // 3 mũi băng mọc dần ở tay, xoè sẵn hình quạt
-    for (const da of [-WZ.ICE_FAN, 0, WZ.ICE_FAN]) { const a = a0 + da; _wzIce(P.x + Math.cos(a) * 16 * u * g, P.y + Math.sin(a) * 16 * u * g, a, 40 * u * (0.3 + 0.7 * g), Math.min(1, k * 3), null); } }
+    [-WZ.ICE_FAN, 0, WZ.ICE_FAN].forEach((da, j) => { const a = a0 + da; _wzIce(P.x + Math.cos(a) * 16 * u * g, P.y + Math.sin(a) * 16 * u * g, a, 0.3 + 0.7 * g, Math.min(1, k * 3), j * 5, true); }); }
   if (C.el === 'earth') _wzRockForm(f, C.shards, k); }
 // 🪨 ráp đá: mỗi mảnh (ô Voronoi của ảnh khối đá) bay từ sàn về đúng chỗ của nó, xoay dần về 0; ráp xong đường nối loé rune
 function _wzRockForm(f, shards, k) { const cells = _wzCellsBuild(), im = WZ_IMG.rock; if (!cells || !_wzOk(im) || !shards) return;
@@ -415,23 +416,19 @@ function _wzRockForm(f, shards, k) { const cells = _wzCellsBuild(), im = WZ_IMG.
 function _wzShardDraw(i, x, y, sz, rot, a) { const cells = _wzCellsBuild(), im = WZ_IMG.rock; if (!cells || !_wzOk(im)) return; const c = cells[i]; if (!c || !c.poly) return; const R = sz * 1.6;
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); ctx.translate(-c.c[0] * R, -c.c[1] * R);
   ctx.beginPath(); c.poly.forEach((p, j) => j ? ctx.lineTo(p[0] * R, p[1] * R) : ctx.moveTo(p[0] * R, p[1] * R)); ctx.closePath(); ctx.clip(); ctx.drawImage(im, -R, -R, R * 2, R * 2); ctx.restore(); }
-// 🔥 cầu lửa (anh 11/12 "quá bé"): khối lửa cel TO cỡ ~nửa thân meme — đuôi lửa 4 lớp viền mực theo hướng bay + lõi cel + quầng nóng mỏng
-function _wzFireball(x, y, r, vx, vy) { if (r < 1) return; const sp = Math.hypot(vx, vy);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; _wzOrb(x, y, r * 0.9, [255, 110, 30], 0.45, 0.2); ctx.restore();
-  if (sp > 0.1) _wzFlame(x, y, vx / sp, vy / sp, r * 3.4, r * 1.05, tick);
-  else { const tt = tick - tick % 2; _wzFlame(x, y + r * 0.3, 0, 1, r * 2.8, r * 1.0, tt); }   // đang tụ trong tay: lửa bốc lên
-  _wzCore(x, y, r, tick); }
-// 🧊 mũi băng: tinh thể dài cel 3 mặt (sáng / giữa / tối) viền mực + vệt sương mảnh phía sau
-function _wzIce(x, y, a, L, al, trail) { const u = _wzU(), w = L * 0.2;
-  ctx.save(); ctx.globalAlpha = al;
-  if (trail && trail.length > 2) { ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; for (let i = 1; i < trail.length; i++) { const s = i / trail.length; ctx.strokeStyle = `rgba(150,225,255,${0.35 * s})`; ctx.lineWidth = w * 1.1 * s; ctx.beginPath(); ctx.moveTo(trail[i - 1][0], trail[i - 1][1]); ctx.lineTo(trail[i][0], trail[i][1]); ctx.stroke(); } ctx.globalCompositeOperation = 'source-over'; }
-  ctx.translate(x, y); ctx.rotate(a);
-  const T = [L * 0.62, 0], Bk = [-L * 0.38, 0], U = [L * 0.05, -w], D = [L * 0.05, w], Bu = [-L * 0.3, -w * 0.55], Bd = [-L * 0.3, w * 0.55];
-  const poly = (P, c) => { ctx.fillStyle = c; ctx.beginPath(); P.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.fill(); };
-  poly([T, U, Bu, Bk, Bd, D], '#7fd0f5');
-  poly([T, U, Bu, Bk], '#e8fbff'); poly([T, [L * 0.05, 0], Bk, Bd, D], '#4fa6dc');
-  ctx.strokeStyle = 'rgba(12,40,72,0.95)'; ctx.lineWidth = 1.8 * u; ctx.lineJoin = 'round'; ctx.beginPath(); [T, U, Bu, Bk, Bd, D].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.stroke();
-  ctx.restore(); }
+// 🔥 cầu lửa (anh 11/12: bản vẽ code "xấu quá" → sheet Blender wz_spell.py): khối lửa cel 4 lớp (nhân trắng → vàng → cam → đỏ) + lưỡi lửa xoè quạt + tàn lửa.
+//   Ô 3 đv, cầu bán kính ~0.5 đv → U = 2.5 × r (r = WZ.FIRE_R·u lúc bay ≈ nửa thân meme). Bay: tâm cầu ở (73%, 50%) ô, xoay theo hướng bay. Tụ: (50%, 70%), lửa bốc lên.
+const WZ_FB_U = 2.5, WZ_ICE_U = 27;   // WZ_ICE_U × u = 1 đv Blender của mũi băng (mũi dài 1.6 đv ≈ 43u)
+function _wzShF(s, i, x, y, U, ax, ay, rot, al, clipL) { const S = WZ_SH[s], im = S && S.im; if (!_wzOk(im) || al <= 0) return; const px = im.naturalWidth / 7, D = 3 * U;
+  ctx.save(); if (!S.a) ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= Math.min(1, al); ctx.translate(x, y); if (rot) ctx.rotate(rot);
+  if (clipL != null) { ctx.beginPath(); ctx.rect(clipL * U, -D, D * 2, D * 2); ctx.clip(); }   // chỉ lấy phần phía trước clipL đv (vd mũi băng còn trong tay: bỏ vệt gió)
+  ctx.drawImage(im, (i % 7) * px, Math.floor(i / 7) * px, px, px, -D * ax, -D * ay, D, D); ctx.restore(); }
+function _wzFireball(x, y, r, vx, vy, ph) { if (r < 1) return; const sp = Math.hypot(vx, vy), i = Math.floor(((ph || 0) + tick) / 2) % 14;
+  if (sp > 0.1) _wzShF('fb_fly', i, x, y, r * WZ_FB_U, 0.733, 0.5, Math.atan2(vy, vx), 1);
+  else _wzShF('fb_hold', i, x, y, r * WZ_FB_U, 0.5, 0.7, 0, 1); }   // đang tụ trong tay: lửa bốc lên
+// 🧊 mũi băng (sheet Blender): tinh thể 6 mặt tô cel viền mực, xoay quanh trục + sương lấp lánh + vạch gió phía sau. inHand = chưa bắn (cắt bỏ phần đuôi gió)
+function _wzIce(x, y, a, sc, al, ph, inHand) { const i = Math.floor(((ph || 0) + tick) / 2) % 14;
+  _wzShF('ice_fly', i, x, y, WZ_ICE_U * _wzU() * sc, 0.5, 0.5, a, al, inHand ? -0.62 : null); }
 function _wzRock(x, y, r, rot, a, trail) { const im = WZ_IMG.rock, u = _wzU(); if (!_wzOk(im)) return;
   if (trail) { ctx.save(); ctx.globalAlpha = 0.25 * a; for (let i = 0; i < trail.length; i += 3) { const s = i / trail.length; ctx.fillStyle = 'rgba(150,120,90,0.6)'; ctx.beginPath(); ctx.arc(trail[i][0], trail[i][1], r * 0.5 * s, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot); ctx.drawImage(im, -r, -r, r * 2, r * 2); ctx.restore(); }
@@ -507,11 +504,6 @@ function _wzMudFeetOld(o) { const u = _wzU(), y = o.y + o.size * 0.95, a = Math.
   ctx.save(); ctx.globalAlpha = 0.85 * a; ctx.fillStyle = '#4a3324'; ctx.beginPath(); ctx.ellipse(o.x, y, o.size * 0.95, o.size * 0.32, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = 'rgba(160,125,95,0.6)'; ctx.beginPath(); ctx.ellipse(o.x - o.size * 0.3, y - o.size * 0.08, o.size * 0.25, o.size * 0.07, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
 function _wzFxDraw(q) { const u = _wzU(), k = q.t / q.T;
-  if (q.k === 'pop') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; _wzOrb(q.x, q.y, (14 + 26 * _wzEase(k)) * u, [255, 130, 40], 1 - k, 0.25);   // nổ cầu lửa (to theo cầu lửa mới)
-    for (let i = 0; i < 10; i++) { const an = i * 0.628 + _wzH(i, q.x), d = (10 + 44 * _wzEase(k)) * u; _wzOrb(q.x + Math.cos(an) * d, q.y + Math.sin(an) * d * 0.8 - k * 14 * u, 3.2 * u, [255, 180, 80], 1 - k, 0.3); } ctx.restore();
-    if (k < 0.5) _wzCore(q.x, q.y, WZ.FIRE_R * u * (1 + 0.6 * k) * (1 - k * 1.6), q.t); }
-  if (q.k === 'icebit') { const a = 1 - k, s = q.sz; ctx.save(); ctx.globalAlpha = a; ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillStyle = '#e8fbff'; ctx.strokeStyle = 'rgba(12,40,72,0.9)'; ctx.lineWidth = 1.2 * u;
-    ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * 0.5, -s * 0.45); ctx.lineTo(-s * 0.3, s * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
   if (q.k === 'dust') { ctx.save(); for (let i = 0; i < 7; i++) { const an = i * 0.9 + _wzH(i, q.y), d = (6 + 34 * _wzEase(k)) * u, r = (8 + 10 * k) * u; ctx.fillStyle = 'rgba(150,125,100,' + (0.45 * (1 - k)) + ')'; ctx.beginPath(); ctx.arc(q.x + Math.cos(an) * d, q.y + Math.sin(an) * d * 0.6, r, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
   if (q.k === 'sh') _wzShDraw(q);
   if (q.k === 'chunk') _wzShardDraw(q.i % WZ_SHARD_N, q.x, q.y - q.z, q.sz, q.rot, Math.min(1, (q.T - q.t) / 12));
@@ -529,7 +521,7 @@ function _wzRelease(f, G, c) { const P = _wzTip(f);
 function _wzSh(s, x, y, U, o) { const fr = (o && o.fr) || 2; wzFx.push(Object.assign({ k: 'sh', s, x, y, U, t: 0, T: WZ_SH[s].n * fr, fr }, o || {})); }
 function _wzShDraw(q) { const S = WZ_SH[q.s], im = S && S.im; if (!_wzOk(im)) return; const i = Math.floor(q.t / q.fr); if (i >= S.n) return;
   const px = im.naturalWidth / 7, D = 3 * q.U, ay = q.ay || (q.cast ? 0.523 : 0.75);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(q.x, q.y); if (q.rot) ctx.rotate(q.rot); if (q.flip) ctx.scale(-1, 1);
+  ctx.save(); if (!S.a) ctx.globalCompositeOperation = 'lighter'; ctx.translate(q.x, q.y); if (q.rot) ctx.rotate(q.rot); if (q.flip) ctx.scale(-1, 1);   // S.a = sheet nền trong suốt → vẽ thường
   ctx.drawImage(im, (i % 7) * px, Math.floor(i / 7) * px, px, px, -D / 2, -D * ay, D, D); ctx.restore(); }
 // 🔘 vòng sóng chấn trên MẶT SÀN (lớp sàn): phóng nhanh rồi chậm, dải màu nguyên tố + chỉ trắng
 function _wzRingDraw(q) { const u = _wzU(), k = q.t / q.T, e = 1 - Math.pow(1 - k, 3), r = q.R * (0.15 + 0.85 * e), a = 1 - k;
