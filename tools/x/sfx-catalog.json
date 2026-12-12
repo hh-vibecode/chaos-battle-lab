@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-11-11",
+ "ngay": "2026-12-12",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -35,6 +35,256 @@
     "Slap, smack 4%",
     "Smash, crash 4%"
    ]
+  },
+  "stv_steve": {
+   "file": "assets/audio/stv_steve.mp3",
+   "dai": 1.85,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "shc_scream_long": {
+   "file": "assets/audio/shc_scream_long.mp3",
+   "dai": 2.17,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "shc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "shc_scream_med": {
+   "file": "assets/audio/shc_scream_med.mp3",
+   "dai": 1.18,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "shc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "shc_scream_short": {
+   "file": "assets/audio/shc_scream_short.mp3",
+   "dai": 0.63,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "shc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_craft": {
+   "file": "assets/audio/stv_craft.mp3",
+   "dai": 2.51,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_flint": {
+   "file": "assets/audio/stv_flint.mp3",
+   "dai": 1.38,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_armor": {
+   "file": "assets/audio/stv_armor.mp3",
+   "dai": 1.93,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_jockey": {
+   "file": "assets/audio/stv_jockey.mp3",
+   "dai": 1.25,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_pearl": {
+   "file": "assets/audio/stv_pearl.mp3",
+   "dai": 1.07,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_tp": {
+   "file": "assets/audio/stv_tp.mp3",
+   "dai": 0.65,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_oof": {
+   "file": "assets/audio/stv_oof.mp3",
+   "dai": 0.42,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_dig": {
+   "file": "assets/audio/stv_dig.mp3",
+   "dai": 0.44,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_pop": {
+   "file": "assets/audio/stv_pop.mp3",
+   "dai": 0.37,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_lvl": {
+   "file": "assets/audio/stv_lvl.mp3",
+   "dai": 1.36,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_orb": {
+   "file": "assets/audio/stv_orb.mp3",
+   "dai": 0.47,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_eat": {
+   "file": "assets/audio/stv_eat.mp3",
+   "dai": 0.91,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_bow": {
+   "file": "assets/audio/stv_bow.mp3",
+   "dai": 0.47,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_anvil": {
+   "file": "assets/audio/stv_anvil.mp3",
+   "dai": 0.65,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_lava": {
+   "file": "assets/audio/stv_lava.mp3",
+   "dai": 1.18,
+   "moTa": "",
+   "loai": "nền",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_swing": {
+   "file": "assets/audio/stv_swing.mp3",
+   "dai": 0.42,
+   "moTa": "",
+   "loai": "vút",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_break": {
+   "file": "assets/audio/stv_break.mp3",
+   "dai": 0.42,
+   "moTa": "",
+   "loai": "vỡ",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_crit": {
+   "file": "assets/audio/stv_crit.mp3",
+   "dai": 0.6,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_hit": {
+   "file": "assets/audio/stv_hit.mp3",
+   "dai": 0.39,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_shield": {
+   "file": "assets/audio/stv_shield.mp3",
+   "dai": 0.52,
+   "moTa": "",
+   "loai": "?",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "stv_equip": {
+   "file": "assets/audio/stv_equip.mp3",
+   "dai": 0.47,
+   "moTa": "⛏️ Steve: tiếng gốc Minecraft + câu phim A Minecraft Movie (I am Steve / This is a crafting table / Flint and steel / Chicken jockey / An ender pearl / Diamond armour full set)",
+   "loai": "máy móc",
+   "chu": "stv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "wg_chicken": {
    "file": "assets/audio/wg_chicken.mp3",
@@ -128,10 +378,7 @@
    "loai": "vút",
    "chu": "wg",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Whoosh, swoosh, swish 56%",
     "Sound effect 13%",
@@ -165,9 +412,7 @@
    "loai": "va chạm",
    "chu": "wg",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Explosion 49%",
     "Whoosh, swoosh, swish 22%",
@@ -235,9 +480,7 @@
    "loai": "giọng",
    "chu": "fd",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Rain on surface 36%",
     "Rain 26%",
@@ -254,10 +497,7 @@
    "loai": "máy móc",
    "chu": "uia",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Drill 14%",
     "Music 13%",
@@ -291,11 +531,7 @@
    "loai": "năng lượng",
    "chu": "holy",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-war",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Explosion 51%",
     "Artillery fire 19%",
@@ -313,7 +549,6 @@
    "chu": "ninja",
    "nhac": false,
    "dung": [
-    "cine-war",
     "film-fin1f3"
    ],
    "tai": [
@@ -368,9 +603,7 @@
    "loai": "máy móc",
    "chu": "uiacat",
    "nhac": false,
-   "dung": [
-    "cine-endgame"
-   ],
+   "dung": [],
    "tai": [
     "Sound effect 18%",
     "Yodeling 7%",
@@ -422,7 +655,9 @@
    "chu": "cry",
    "nhac": false,
    "dung": [
-    "film-fin1"
+    "film-fin1",
+    "film-fin1c6",
+    "film-fin1c7"
    ],
    "tai": [
     "Baby cry, infant cry 67%",
@@ -441,10 +676,6 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-dpwindow",
-    "cine-endgame",
-    "cine-lore2ep0",
-    "cine-war",
     "film-fin1"
    ],
    "tai": [
@@ -463,9 +694,7 @@
    "loai": "giọng",
    "chu": "sad",
    "nhac": false,
-   "dung": [
-    "cine-dpwindow"
-   ],
+   "dung": [],
    "tai": [
     "Cat 32%",
     "Animal 29%",
@@ -586,10 +815,7 @@
    "loai": "nhạc",
    "chu": "ricardo",
    "nhac": true,
-   "dung": [
-    "cine-endgame",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 32%",
     "Speech 8%",
@@ -742,9 +968,7 @@
    "loai": "?",
    "chu": "beluga",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Ringtone 26%",
     "Sound effect 20%",
@@ -753,6 +977,76 @@
     "Ding 5%",
     "Clang 4%"
    ]
+  },
+  "rv_oof": {
+   "file": "assets/audio/rv_oof.mp3",
+   "dai": 0.63,
+   "moTa": "💀 \"oof\" Roblox (myinstants \"og roblox death sound\", 0.55s) — bản sao RoxzagVax bị hạ / Last Breath",
+   "loai": "giọng",
+   "chu": "rv",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bl_fahhh": {
+   "file": "assets/audio/bl_fahhh.mp3",
+   "dai": 2.22,
+   "moTa": "😱 myinstants \"actually good fahhhh sfx\" (cắt 2.15s) — Beluga bị ánh bom vĩ thú phủ mặt",
+   "loai": "?",
+   "chu": "bl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gf_charge": {
+   "file": "assets/audio/gf_charge.mp3",
+   "dai": 5.04,
+   "moTa": "💣 tích tụ bom vĩ thú 5s = TRỌN pha tụ (anh 09/12 \"kiếm sound rõ tí, tích tụ kiểu charge\"): myinstants \"magic charge up\" 0.05–4.65s giãn ×1.08 (giữ cao độ) — dải năng lượng cao dần, không giọng người · to dần 0.35→1 · đỉnh đúng lúc phóng · KHÔNG khai SND_LUFS (cố ý: phát nguyên -12.9 LUFS cho rõ, không bị kéo về -14 / giảm khi có nhạc)",
+   "loai": "nhạc",
+   "chu": "gf",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gf_fire": {
+   "file": "assets/audio/gf_fire.mp3",
+   "dai": 1.25,
+   "moTa": "💣 phóng bom (効果音ラボ beamgun2)",
+   "loai": "năng lượng",
+   "chu": "gf",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gf_boom": {
+   "file": "assets/audio/gf_boom.mp3",
+   "dai": 4.86,
+   "moTa": "💣 nổ (anh 01/12 tối, chấm lại bằng CLAP tools/x/clap-score.py: cũ hạng 8/30) = myinstants \"Nuke Bomb!\" 0–4.8s (hạng 1) + \"Big Explosion\" chồng ở 0.95s (cú cháy trắng của cutscene), mờ cuối 1.4s",
+   "loai": "nổ",
+   "chu": "gf",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bl_ahh1": {
+   "file": "assets/audio/bl_ahh1.mp3",
+   "dai": 1.1,
+   "moTa": "😱 myinstants \"k9kuro tom scream\" (tiếng hét Tom & Jerry, cắt 1.0s) — Beluga gặp Giant Friend, câu ngắn",
+   "loai": "giọng",
+   "chu": "bl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bl_ahh2": {
+   "file": "assets/audio/bl_ahh2.mp3",
+   "dai": 1.91,
+   "moTa": "😱 myinstants \"cat ahhh screaming\" (cắt 1 tiếng hét 1.85s) — câu dài",
+   "loai": "giọng",
+   "chu": "bl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "blackhole": {
    "file": "assets/audio/blackhole.mp3",
@@ -778,9 +1072,7 @@
    "loai": "?",
    "chu": "kermit",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Explosion 26%",
     "Burst, pop 22%",
@@ -797,9 +1089,7 @@
    "loai": "nhạc",
    "chu": "maxwell",
    "nhac": true,
-   "dung": [
-    "cine-endgame"
-   ],
+   "dung": [],
    "tai": [
     "Music 89%",
     "Funny music 3%",
@@ -808,6 +1098,46 @@
     "Background music 1%",
     "Theme music 1%"
    ]
+  },
+  "mw_iv_braam": {
+   "file": "assets/audio/mw_iv_braam.mp3",
+   "dai": 2.48,
+   "moTa": "♾️ Infinite Void mở lãnh địa: BRAAM điện ảnh (myinstants \"BRAAM\", cắt 0.08→2.5s) — anh 08/12 bỏ giọng Ryōiki Tenkai",
+   "loai": "giọng",
+   "chu": "mw",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "mx_xc_draw": {
+   "file": "assets/audio/mx_xc_draw.mp3",
+   "dai": 1.31,
+   "moTa": "⚔️ Excalibur rút khỏi đá: \"shiing\" ngân dài (myinstants \"Katana samurai\", cắt 0.3→1.54s) — anh 08/12 chê tiếng rút cũ chưa cool",
+   "loai": "vỡ",
+   "chu": "mx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "mx_xc_dark": {
+   "file": "assets/audio/mx_xc_dark.mp3",
+   "dai": 1.85,
+   "moTa": "🌑 màn tối om ập xuống lúc gồng (myinstants \"Deep Impact\", lọc <45Hz, cắt 0.4→2.2s)",
+   "loai": "va chạm",
+   "chu": "mx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "mx_xc_gather": {
+   "file": "assets/audio/mx_xc_gather.mp3",
+   "dai": 2.87,
+   "moTa": "✨ năng lượng cả màn hình dồn về kiếm, dâng tới nhát chém (myinstants \"CINEMATIC SUSPENSE RISER\", cắt 3.6→6.42s, đỉnh ngay nhát chém)",
+   "loai": "vút",
+   "chu": "mx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "king_laser": {
    "file": "assets/audio/king_laser.mp3",
@@ -1003,9 +1333,7 @@
    "loai": "?",
    "chu": "cdg",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 48%",
     "Sound effect 9%",
@@ -1022,7 +1350,9 @@
    "loai": "?",
    "chu": "mlem",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f1"
+   ],
    "tai": [
     "Crumpling, crinkling 25%",
     "Tearing 12%",
@@ -1048,6 +1378,16 @@
     "Musical instrument 2%",
     "Plucked string instrument 2%"
    ]
+  },
+  "guitar_yousayrun": {
+   "file": "assets/audio/guitar_yousayrun.mp3",
+   "dai": 47.05,
+   "moTa": "🎸 (anh 01/12) You Say Run (My Hero Academia) — metal guitar cover anh gửi (0. meme)",
+   "loai": "nhạc",
+   "chu": "guitar",
+   "nhac": true,
+   "dung": [],
+   "tai": null
   },
   "cn_ready": {
    "file": "assets/audio/cn_ready.mp3",
@@ -1090,9 +1430,7 @@
    "loai": "?",
    "chu": "cn",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Water 26%",
     "Slosh 8%",
@@ -1143,9 +1481,7 @@
    "loai": "?",
    "chu": "gas",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Spray 23%",
     "Static 22%",
@@ -1196,9 +1532,7 @@
    "loai": "?",
    "chu": "flower",
    "nhac": false,
-   "dung": [
-    "film-l2pro"
-   ],
+   "dung": [],
    "tai": [
     "Music 41%",
     "Cacophony 11%",
@@ -1215,9 +1549,7 @@
    "loai": "?",
    "chu": "loading",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Ringtone 38%",
     "Telephone dialing, DTMF 13%",
@@ -1234,9 +1566,7 @@
    "loai": "?",
    "chu": "loading",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Sound effect 39%",
     "Mosquito 5%",
@@ -1270,10 +1600,7 @@
    "loai": "nhạc",
    "chu": "violin",
    "nhac": true,
-   "dung": [
-    "cine-dpwindow",
-    "cine-lore2ep0"
-   ],
+   "dung": [],
    "tai": [
     "Music 78%",
     "Violin, fiddle 9%",
@@ -1325,10 +1652,6 @@
    "chu": "death",
    "nhac": false,
    "dung": [
-    "cine-endgame",
-    "cine-lore2ep0",
-    "cine-lore2ep3",
-    "cine-war",
     "raid-friend"
    ],
    "tai": [
@@ -1339,6 +1662,16 @@
     "Coin (dropping) 5%",
     "Chime 5%"
    ]
+  },
+  "wall_bump": {
+   "file": "assets/audio/wall_bump.mp3",
+   "dai": 0.39,
+   "moTa": "🧱 (anh 04/12) tiếng va tường kiểu @CatMemeArena",
+   "loai": "?",
+   "chu": "wall",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "violin_3": {
    "file": "assets/audio/violin_3.mp3",
@@ -1493,6 +1826,26 @@
     "Vehicle 1%"
    ]
   },
+  "xm_santa": {
+   "file": "assets/audio/xm_santa.mp3",
+   "dai": 3.55,
+   "moTa": "🎅 \"ho ho ho\" + chuông khi xe Noel bay qua (Commenter Battle, myinstants)",
+   "loai": "?",
+   "chu": "xm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "xm_bells": {
+   "file": "assets/audio/xm_bells.mp3",
+   "dai": 5.93,
+   "moTa": "🔔 hồi chuông xe tuần lộc leng keng thỉnh thoảng (myinstants \"sleigh bells 1\")",
+   "loai": "?",
+   "chu": "xm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "fan_slot": {
    "file": "assets/audio/fan_slot.mp3",
    "dai": 15.18,
@@ -1517,9 +1870,7 @@
    "loai": "va chạm",
    "chu": "larry",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Sound effect 14%",
     "Scrape 13%",
@@ -1536,9 +1887,7 @@
    "loai": "?",
    "chu": "larry",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Gong 56%",
     "Music 21%",
@@ -1572,9 +1921,7 @@
    "loai": "?",
    "chu": "soul",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Sigh 36%",
     "Sound effect 15%",
@@ -1625,9 +1972,7 @@
    "loai": "nhạc",
    "chu": "mosquito",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Mosquito 39%",
     "Insect 38%",
@@ -1644,9 +1989,7 @@
    "loai": "?",
    "chu": "infdoge",
    "nhac": false,
-   "dung": [
-    "cine-endgame"
-   ],
+   "dung": [],
    "tai": [
     "Music 24%",
     "Drum 22%",
@@ -1697,10 +2040,7 @@
    "loai": "vỡ",
    "chu": "mewing",
    "nhac": false,
-   "dung": [
-    "cine-war",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Crack 15%",
     "Sound effect 12%",
@@ -1735,8 +2075,7 @@
    "chu": "mw",
    "nhac": false,
    "dung": [
-    "film-fin1c4",
-    "film-mvd"
+    "film-fin1c4"
    ],
    "tai": [
     "Speech 29%",
@@ -1773,9 +2112,7 @@
    "loai": "giọng",
    "chu": "mw",
    "nhac": false,
-   "dung": [
-    "film-fin1c4"
-   ],
+   "dung": [],
    "tai": [
     "Speech 86%",
     "Speech synthesizer 3%",
@@ -1792,9 +2129,7 @@
    "loai": "giọng",
    "chu": "mw",
    "nhac": false,
-   "dung": [
-    "film-fin1c4"
-   ],
+   "dung": [],
    "tai": [
     "Speech 86%",
     "Speech synthesizer 3%",
@@ -1811,9 +2146,7 @@
    "loai": "giọng",
    "chu": "mw",
    "nhac": false,
-   "dung": [
-    "film-fin1c4"
-   ],
+   "dung": [],
    "tai": [
     "Speech 75%",
     "Speech synthesizer 15%",
@@ -1864,9 +2197,7 @@
    "loai": "vỡ",
    "chu": "ar",
    "nhac": false,
-   "dung": [
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Slam 26%",
     "Explosion 19%",
@@ -1884,7 +2215,7 @@
    "chu": "ar",
    "nhac": false,
    "dung": [
-    "film-mvd"
+    "wizardcat"
    ],
    "tai": [
     "Explosion 23%",
@@ -1902,9 +2233,7 @@
    "loai": "nhạc",
    "chu": "mewing",
    "nhac": true,
-   "dung": [
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Music 44%",
     "Marimba, xylophone 14%",
@@ -2025,9 +2354,7 @@
    "loai": "nhạc",
    "chu": "flyingcat",
    "nhac": true,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Music 78%",
     "Theme music 15%",
@@ -2062,7 +2389,8 @@
    "chu": "burn",
    "nhac": false,
    "dung": [
-    "cine-war"
+    "film-fin1c7",
+    "wizardcat"
    ],
    "tai": [
     "Whip 11%",
@@ -2075,14 +2403,12 @@
   },
   "hit_light": {
    "file": "assets/audio/hit_light.mp3",
-   "dai": 1.12,
+   "dai": 0.37,
    "moTa": "",
    "loai": "va chạm",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "film-fin1f2"
-   ],
+   "dung": [],
    "tai": [
     "Sound effect 19%",
     "Breaking 17%",
@@ -2094,15 +2420,16 @@
   },
   "hit_mid": {
    "file": "assets/audio/hit_mid.mp3",
-   "dai": 0.91,
+   "dai": 0.47,
    "moTa": "",
    "loai": "va chạm",
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war",
-    "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1c4",
+    "film-fin1c7",
+    "film-fin1f1",
+    "wizardcat"
    ],
    "tai": [
     "Whack, thwack 51%",
@@ -2115,16 +2442,14 @@
   },
   "hit_heavy": {
    "file": "assets/audio/hit_heavy.mp3",
-   "dai": 1.58,
+   "dai": 0.57,
    "moTa": "",
    "loai": "va chạm",
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep0",
-    "cine-lore2ep3",
-    "cine-war",
-    "film-fin1f2"
+    "chibaku",
+    "film-fin1f1"
    ],
    "tai": [
     "Explosion 37%",
@@ -2244,9 +2569,7 @@
    "loai": "nhạc",
    "chu": "piano",
    "nhac": true,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 40%",
     "Piano 28%",
@@ -2348,13 +2671,7 @@
    "loai": "năng lượng",
    "chu": "ultimate",
    "nhac": false,
-   "dung": [
-    "cine-dpwindow",
-    "cine-endgame",
-    "cine-lore2ep2",
-    "cine-lore2ep3",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Sine wave 14%",
     "Music 12%",
@@ -2372,7 +2689,7 @@
    "chu": "lightsaber",
    "nhac": false,
    "dung": [
-    "cine-war"
+    "film-fin1c7"
    ],
    "tai": [
     "Music 46%",
@@ -2390,11 +2707,7 @@
    "loai": "va chạm",
    "chu": "lightsaber",
    "nhac": false,
-   "dung": [
-    "cine-war",
-    "film-dvc",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Sound effect 15%",
     "Single-lens reflex camera 11%",
@@ -2412,7 +2725,7 @@
    "chu": "lightsaber",
    "nhac": false,
    "dung": [
-    "cine-war"
+    "film-fin1c7"
    ],
    "tai": [
     "Sound effect 20%",
@@ -2430,7 +2743,9 @@
    "loai": "giọng",
    "chu": "catvader",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c7"
+   ],
    "tai": [
     "Snort 51%",
     "Gasp 9%",
@@ -2508,6 +2823,126 @@
     "Animal 4%"
    ]
   },
+  "cx_error": {
+   "file": "assets/audio/cx_error.mp3",
+   "dai": 1.04,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cx_crit": {
+   "file": "assets/audio/cx_crit.mp3",
+   "dai": 0.97,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cx_shutdown": {
+   "file": "assets/audio/cx_shutdown.mp3",
+   "dai": 3.4,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_why": {
+   "file": "assets/audio/cm_why.mp3",
+   "dai": 7.6,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_ring": {
+   "file": "assets/audio/cm_ring.mp3",
+   "dai": 8.18,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_heart": {
+   "file": "assets/audio/cm_heart.mp3",
+   "dai": 10.03,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_siren": {
+   "file": "assets/audio/cm_siren.mp3",
+   "dai": 12.98,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_jet": {
+   "file": "assets/audio/cm_jet.mp3",
+   "dai": 4.1,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_minigun": {
+   "file": "assets/audio/cm_minigun.mp3",
+   "dai": 16.04,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_mortar": {
+   "file": "assets/audio/cm_mortar.mp3",
+   "dai": 1.96,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_boom": {
+   "file": "assets/audio/cm_boom.mp3",
+   "dai": 3.12,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cm_grenade": {
+   "file": "assets/audio/cm_grenade.mp3",
+   "dai": 5.56,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cm",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "bibilabu_sound": {
    "file": "assets/audio/bibilabu_sound.mp3",
    "dai": 1.06,
@@ -2515,9 +2950,7 @@
    "loai": "?",
    "chu": "bibilabu",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Speech 79%",
     "Speech synthesizer 7%",
@@ -2526,6 +2959,176 @@
     "Sound effect 1%",
     "Inside, small room 1%"
    ]
+  },
+  "wz_ysnp": {
+   "file": "assets/audio/wz_ysnp.mp3",
+   "dai": 4.26,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_explosion": {
+   "file": "assets/audio/wz_explosion.mp3",
+   "dai": 2.93,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "wz_icast": {
+   "file": "assets/audio/wz_icast.mp3",
+   "dai": 1.02,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "wz_heal": {
+   "file": "assets/audio/wz_heal.mp3",
+   "dai": 1.41,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_sizzle": {
+   "file": "assets/audio/wz_sizzle.mp3",
+   "dai": 1.85,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_rock": {
+   "file": "assets/audio/wz_rock.mp3",
+   "dai": 0.57,
+   "moTa": "",
+   "loai": "vỡ",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_collapse": {
+   "file": "assets/audio/wz_collapse.mp3",
+   "dai": 1.62,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_quake": {
+   "file": "assets/audio/wz_quake.mp3",
+   "dai": 2.22,
+   "moTa": "",
+   "loai": "rung",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_mud": {
+   "file": "assets/audio/wz_mud.mp3",
+   "dai": 1.67,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_wave": {
+   "file": "assets/audio/wz_wave.mp3",
+   "dai": 1.41,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_charge": {
+   "file": "assets/audio/wz_charge.mp3",
+   "dai": 1.96,
+   "moTa": "",
+   "loai": "năng lượng",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "wz_ice": {
+   "file": "assets/audio/wz_ice.mp3",
+   "dai": 0.39,
+   "moTa": "🧊 (11/12) mũi băng vỡ: cắt se_glass 0.33s, nâng giọng ×1.35",
+   "loai": "giọng",
+   "chu": "wz",
+   "nhac": false,
+   "dung": [
+    "wizardcat"
+   ],
+   "tai": null
+  },
+  "kf_clip": {
+   "file": "assets/audio/kf_clip.mp3",
+   "dai": 7.84,
+   "moTa": "🥋 tiếng gốc clip TikTok @igreenscreenthings (mèo kung fu hô Bruce Lee, 7.78s) — phát khớp khung KF_V",
+   "loai": "nhạc",
+   "chu": "kf",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "bb_kon": {
+   "file": "assets/audio/bb_kon.mp3",
+   "dai": 0.84,
+   "moTa": "🦊 myinstants \"aki kon\" — giọng Aki hô KON! (cắt 0.28→1.05s) — Bibilabu gọi Quỷ Cáo Doge",
+   "loai": "giọng",
+   "chu": "bb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bb_keng": {
+   "file": "assets/audio/bb_keng.mp3",
+   "dai": 0.52,
+   "moTa": "🛡️ myinstants \"Sword Clash\" — keng kim loại, ngắt ở 0.45s — Bibilabu giơ khiên chặn",
+   "loai": "va chạm",
+   "chu": "bb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "countdown_321": {
    "file": "assets/audio/countdown_321.wav",
@@ -2619,9 +3222,7 @@
    "loai": "?",
    "chu": "cheems",
    "nhac": false,
-   "dung": [
-    "cine-endgame"
-   ],
+   "dung": [],
    "tai": [
     "Grunt 35%",
     "Sound effect 27%",
@@ -2655,9 +3256,7 @@
    "loai": "nổ",
    "chu": "creeper",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Explosion 30%",
     "Burst, pop 28%",
@@ -2786,6 +3385,236 @@
     "Music 6%"
    ]
   },
+  "gk_meow": {
+   "file": "assets/audio/gk_meow.mp3",
+   "dai": 1.33,
+   "moTa": "😼 Gigachad Cat — myinstants \"DEEP MEOW!!!!!!!\" (1.3s): sóng âm dạng mèo",
+   "loai": "giọng",
+   "chu": "gk",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gk_meow_big": {
+   "file": "assets/audio/gk_meow_big.mp3",
+   "dai": 1.7,
+   "moTa": "😼 myinstants \"Deep meow 2\" (1.7s): meow to trước mỗi chiêu dạng Gigachad",
+   "loai": "giọng",
+   "chu": "gk",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gk_meow_long": {
+   "file": "assets/audio/gk_meow_long.mp3",
+   "dai": 2.4,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "gk",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "owl_newsoul": {
+   "file": "assets/audio/owl_newsoul.mp3",
+   "dai": 4.26,
+   "moTa": "🦉 myinstants \"meowl\" (bài New Soul tăng tốc, đoạn 0.7–4.9s) — Meowl hát",
+   "loai": "nhạc",
+   "chu": "owl",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "owl_hoot": {
+   "file": "assets/audio/owl_hoot.mp3",
+   "dai": 2.04,
+   "moTa": "🦉 myinstants \"owl hooting\" — kết bài",
+   "loai": "?",
+   "chu": "owl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "owl_flap": {
+   "file": "assets/audio/owl_flap.mp3",
+   "dai": 0.78,
+   "moTa": "🦉 myinstants \"Wing flap\" — cất cánh",
+   "loai": "?",
+   "chu": "owl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gf_bigshot": {
+   "file": "assets/audio/gf_bigshot.mp3",
+   "dai": 12.96,
+   "moTa": "🩸 (anh 01/12 tối: bỏ One-Winged Angel \"không thích theme FF\" → nhạc Deltarune nhận diện cao, bản GUITAR ĐIỆN cover, đoạn cao trào) BIG SHOT (Spamton NEO) — Metal Cover by RichaadEB (YouTube uAT3KUykOtA, 3.9tr view), 275.4–288.3s = cao trào cuối bài + hợp âm kết, chấm CLAP 'epic metal boss battle' 44 (OWA 14) — Giant Friend form 3 / sân Huyết Nguyệt",
+   "loai": "nhạc",
+   "chu": "gf",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gk_theme": {
+   "file": "assets/audio/gk_theme.mp3",
+   "dai": 5.28,
+   "moTa": "😼 myinstants \"gigachad theme music\" (Can You Feel My Heart, bản Gigachad) — (anh 02/12) TRẢ VỀ bản cũ Ver 761 (cắt 0–5.2s): lúc vừa hoá Gigachad khổng lồ xong, phát 1 lần không lặp",
+   "loai": "nhạc",
+   "chu": "gk",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gk_bell": {
+   "file": "assets/audio/gk_bell.mp3",
+   "dai": 1.46,
+   "moTa": "😼 myinstants \"Wrestling Bell\" (ding ding ding WWE), cắt 0–1.4s: suplex cắm đầu xuống sàn   // 😼 myinstants \"cat has a crazy deep meow\" (2.3s, phát chậm 0.82 → dài + trầm hơn): lúc hoá Gigachad",
+   "loai": "giọng",
+   "chu": "gk",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_meow": {
+   "file": "assets/audio/btc_meow.mp3",
+   "dai": 1.57,
+   "moTa": "🐱 Battle Cat — myinstants \"The battle cats meow\" (trọn file 1.5s): tiếng kêu mỗi 10s, thần kêu trầm (rate 0.7)",
+   "loai": "giọng",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_coin": {
+   "file": "assets/audio/btc_coin.mp3",
+   "dai": 0.34,
+   "moTa": "🐱 myinstants \"Subway Surfers coin collect\" — xu tăng mỗi giây / lên bậc giá",
+   "loai": "rung",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_buy": {
+   "file": "assets/audio/btc_buy.mp3",
+   "dai": 0.91,
+   "moTa": "🐱 myinstants \"cash register meme\" (cha-ching) — mua được mèo",
+   "loai": "?",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_drop": {
+   "file": "assets/audio/btc_drop.mp3",
+   "dai": 0.82,
+   "moTa": "🐱 myinstants \"coins drop\" — dính đòn văng xu",
+   "loai": "rơi",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_bite": {
+   "file": "assets/audio/btc_bite.mp3",
+   "dai": 1.08,
+   "moTa": "🐱 myinstants \"Battle Cats Bite\" (lặng 0.34s đầu → phát từ 0.3s, xem _btcBiteSnd)",
+   "loai": "?",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_crit": {
+   "file": "assets/audio/btc_crit.mp3",
+   "dai": 1.78,
+   "moTa": "🐱 myinstants \"Critical Hit battle cats sfx\" — đòn của Cat God",
+   "loai": "va chạm",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_savage": {
+   "file": "assets/audio/btc_savage.mp3",
+   "dai": 0.99,
+   "moTa": "🐱 myinstants \"Savage Blow sfx battle cats\" — sóng xung kích + đòn Cat God",
+   "loai": "?",
+   "chu": "btc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "btc_god_bgm": {
+   "file": "assets/audio/btc_god_bgm.mp3",
+   "dai": 59.09,
+   "moTa": "🐱 myinstants \"Battle cats UL final boss theme\" (59s) — nhạc lúc Cat God hạ xuống, tắt dần khi thần đi",
+   "loai": "nhạc",
+   "chu": "btc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "lb_swish": {
+   "file": "assets/audio/lb_swish.mp3",
+   "dai": 0.81,
+   "moTa": "🏀 myinstants \"Basketball Swish\", cắt 0.3–1.05s: bóng úp lọt lưới lúc SLAM DUNK (anh 26/11)",
+   "loai": "va chạm",
+   "chu": "lb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "lb_huss": {
+   "file": "assets/audio/lb_huss.mp3",
+   "dai": 0.84,
+   "moTa": "🏀 \"huss huss huss\" (myinstants huss-huss-huss_7osWTrd, cụm 3 nhịp thở đầu 0.33→1.1s) — meme Roblox 11/2026, signature của LeSunshine",
+   "loai": "giọng",
+   "chu": "lb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "lb_dribble": {
+   "file": "assets/audio/lb_dribble.mp3",
+   "dai": 0.37,
+   "moTa": "🏀 bóng rổ nảy sàn (myinstants basket-ball-bounce, 0→0.3s)",
+   "loai": "?",
+   "chu": "lb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "lb_song": {
+   "file": "assets/audio/lb_song.mp3",
+   "dai": 29.1,
+   "moTa": "☀️ cả bài You Are My Sunshine (myinstants, 0.72→29.75s) — CHỈ khi hoá mặt trời, phát lặp",
+   "loai": "nhạc",
+   "chu": "lb",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "lb_sing": {
+   "file": "assets/audio/lb_sing.mp3",
+   "dai": 2.85,
+   "moTa": "☀️ myinstants 'You Are My Sunshine Lebron James' 0.72→3.5s: \"You are my sunshine\"",
+   "loai": "năng lượng",
+   "chu": "lb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "lb_ult": {
+   "file": "assets/audio/lb_ult.mp3",
+   "dai": 7.11,
+   "moTa": "☀️ cùng file 22.7→29.75s: câu cuối (chờ anh nghe lại cho đúng câu \"please don't take my sunshine away\")",
+   "loai": "năng lượng",
+   "chu": "lb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "mc_gd_lock": {
    "file": "assets/audio/mc_gd_lock.mp3",
    "dai": 0.84,
@@ -2830,7 +3659,9 @@
    "loai": "giọng",
    "chu": "gary",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c7"
+   ],
    "tai": [
     "Music 30%",
     "Vehicle 13%",
@@ -2847,9 +3678,7 @@
    "loai": "nhạc",
    "chu": "guitar",
    "nhac": true,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 44%",
     "Guitar 9%",
@@ -2900,10 +3729,7 @@
    "loai": "nhạc",
    "chu": "guitar",
    "nhac": true,
-   "dung": [
-    "cine-endgame",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 48%",
     "Plucked string instrument 8%",
@@ -2971,7 +3797,9 @@
    "loai": "?",
    "chu": "mlem",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f1"
+   ],
    "tai": [
     "Speech 55%",
     "Quack 7%",
@@ -2988,9 +3816,7 @@
    "loai": "nền",
    "chu": "sc",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 79%",
     "Scary music 11%",
@@ -3024,10 +3850,7 @@
    "loai": "?",
    "chu": "sc",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Grunt 16%",
     "Sound effect 12%",
@@ -3061,9 +3884,7 @@
    "loai": "vút",
    "chu": "sm",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Speech 31%",
     "Sound effect 12%",
@@ -3114,9 +3935,7 @@
    "loai": "vút",
    "chu": "sm",
    "nhac": false,
-   "dung": [
-    "film-dvc"
-   ],
+   "dung": [],
    "tai": [
     "Music 29%",
     "Bang 12%",
@@ -3150,9 +3969,7 @@
    "loai": "nhạc",
    "chu": "sa",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Music 49%",
     "Scary music 30%",
@@ -3169,10 +3986,7 @@
    "loai": "nền",
    "chu": "dp",
    "nhac": false,
-   "dung": [
-    "cine-dpwindow",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Rain 37%",
     "Thunderstorm 37%",
@@ -3182,6 +3996,18 @@
     "Music 0%"
    ]
   },
+  "cb_chibaku": {
+   "file": "assets/audio/cb_chibaku.mp3",
+   "dai": 1.41,
+   "moTa": "🌑 giọng Pain \"Chibaku Tensei\" (myinstants, 0–1.35s)",
+   "loai": "giọng",
+   "chu": "cb",
+   "nhac": false,
+   "dung": [
+    "chibaku"
+   ],
+   "tai": null
+  },
   "ps_shinra": {
    "file": "assets/audio/ps_shinra.mp3",
    "dai": 4.99,
@@ -3190,8 +4016,7 @@
    "chu": "ps",
    "nhac": false,
    "dung": [
-    "film-fin1c4",
-    "film-mvd"
+    "film-fin1c4"
    ],
    "tai": [
     "Speech 60%",
@@ -3209,9 +4034,7 @@
    "loai": "?",
    "chu": "dp",
    "nhac": false,
-   "dung": [
-    "cine-dpwindow"
-   ],
+   "dung": [],
    "tai": [
     "Music 67%",
     "Ukulele 3%",
@@ -3228,9 +4051,7 @@
    "loai": "giọng",
    "chu": "hm",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 53%",
     "Sound effect 22%",
@@ -3247,10 +4068,7 @@
    "loai": "?",
    "chu": "hm",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep0",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 25%",
     "Rain on surface 4%",
@@ -3267,9 +4085,7 @@
    "loai": "?",
    "chu": "hm",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep0"
-   ],
+   "dung": [],
    "tai": [
     "Squawk 21%",
     "Rodents, rats, mice 11%",
@@ -3286,9 +4102,7 @@
    "loai": "va chạm",
    "chu": "hm",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep0"
-   ],
+   "dung": [],
    "tai": [
     "Sigh 32%",
     "Gasp 15%",
@@ -3305,10 +4119,7 @@
    "loai": "va chạm",
    "chu": "hm",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep0",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Sigh 53%",
     "Gasp 26%",
@@ -3325,9 +4136,7 @@
    "loai": "nhạc",
    "chu": "hm",
    "nhac": true,
-   "dung": [
-    "cine-lore2ep0"
-   ],
+   "dung": [],
    "tai": [
     "Glockenspiel 23%",
     "Music 21%",
@@ -3344,11 +4153,7 @@
    "loai": "?",
    "chu": "eg",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-lore2ep3",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 65%",
     "Sound effect 5%",
@@ -3385,7 +4190,6 @@
    "chu": "br",
    "nhac": false,
    "dung": [
-    "cine-war",
     "film-fin1f2"
    ],
    "tai": [
@@ -3404,9 +4208,7 @@
    "loai": "?",
    "chu": "hl",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 67%",
     "Choir 7%",
@@ -3423,9 +4225,7 @@
    "loai": "năng lượng",
    "chu": "hl",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 55%",
     "Electronic music 6%",
@@ -3612,11 +4412,7 @@
    "loai": "vút",
    "chu": "sm",
    "nhac": false,
-   "dung": [
-    "cine-war",
-    "film-dvc",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Ding 55%",
     "Clang 41%",
@@ -3735,7 +4531,9 @@
    "loai": "máy móc",
    "chu": "dc",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f1"
+   ],
    "tai": [
     "Breaking 24%",
     "Chink, clink 16%",
@@ -3786,10 +4584,7 @@
    "loai": "?",
    "chu": "clap",
    "nhac": false,
-   "dung": [
-    "cine-dpwindow",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Drill 14%",
     "Music 13%",
@@ -3807,11 +4602,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
-    "cine-war",
     "film-fin1c4",
-    "film-fin1f3",
-    "film-mvd"
+    "film-fin1c7"
    ],
    "tai": [
     "Music 48%",
@@ -3830,7 +4622,7 @@
    "chu": "demon",
    "nhac": false,
    "dung": [
-    "cine-war"
+    "film-fin1c7"
    ],
    "tai": [
     "Roar 82%",
@@ -3848,9 +4640,7 @@
    "loai": "giọng",
    "chu": "demon",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Roar 80%",
     "Sound effect 9%",
@@ -3867,9 +4657,7 @@
    "loai": "giọng",
    "chu": "demon",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Roar 67%",
     "Sound effect 14%",
@@ -3887,12 +4675,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war",
     "film-fin1",
-    "film-fin1c4",
-    "film-fin1f2",
-    "film-fin1f3",
-    "film-mvd"
+    "film-fin1c5"
    ],
    "tai": [
     "Explosion 64%",
@@ -3910,9 +4694,7 @@
    "loai": "vút",
    "chu": "zoro",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Clang 32%",
     "Ding 24%",
@@ -3930,8 +4712,12 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war",
-    "film-dvc"
+    "film-fin1c4",
+    "film-fin1c5",
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f2"
    ],
    "tai": [
     "Explosion 76%",
@@ -3950,7 +4736,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war"
+    "film-fin1f3"
    ],
    "tai": [
     "Burst, pop 16%",
@@ -3969,11 +4755,13 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war",
+    "chibaku",
     "film-fin1",
     "film-fin1c4",
+    "film-fin1c5",
+    "film-fin1c7",
+    "film-fin1f1",
     "film-fin1f3",
-    "film-mvd",
     "raid-friend"
    ],
    "tai": [
@@ -3993,11 +4781,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war",
-    "film-dvc",
     "film-fin1c4",
-    "film-fin1f2",
-    "film-mvd"
+    "film-fin1c6"
    ],
    "tai": [
     "Smash, crash 22%",
@@ -4016,9 +4801,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-war",
-    "film-dvc",
-    "film-fin1f3"
+    "film-fin1f1"
    ],
    "tai": [
     "Music 48%",
@@ -4036,9 +4819,7 @@
    "loai": "năng lượng",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 48%",
     "Sound effect 9%",
@@ -4055,9 +4836,7 @@
    "loai": "?",
    "chu": "cv",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Speech 86%",
     "Male speech, man speaking 4%",
@@ -4075,8 +4854,6 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
-    "cine-war",
     "film-fin1c4",
     "film-fin1f3"
    ],
@@ -4097,11 +4874,9 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
-    "cine-war",
-    "film-dvc",
     "film-fin1c4",
-    "film-mvd"
+    "film-fin1c7",
+    "film-fin1f1"
    ],
    "tai": [
     "Whoosh, swoosh, swish 33%",
@@ -4120,7 +4895,7 @@
    "chu": "clap",
    "nhac": false,
    "dung": [
-    "cine-war"
+    "film-fin1f1"
    ],
    "tai": [
     "Whip 35%",
@@ -4155,7 +4930,9 @@
    "loai": "nhạc",
    "chu": "pd",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c6"
+   ],
    "tai": [
     "Tire squeal 23%",
     "Skidding 20%",
@@ -4164,6 +4941,90 @@
     "Car 10%",
     "Whir 3%"
    ]
+  },
+  "fe_roar": {
+   "file": "assets/audio/fe_roar.mp3",
+   "dai": 1.62,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "fe",
+   "nhac": false,
+   "dung": [
+    "chibaku"
+   ],
+   "tai": null
+  },
+  "cy_hello": {
+   "file": "assets/audio/cy_hello.mp3",
+   "dai": 2.74,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_howareyou": {
+   "file": "assets/audio/cy_howareyou.mp3",
+   "dai": 1.41,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_omg": {
+   "file": "assets/audio/cy_omg.mp3",
+   "dai": 1.36,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_bird": {
+   "file": "assets/audio/cy_bird.mp3",
+   "dai": 3.79,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_skyfall": {
+   "file": "assets/audio/cy_skyfall.mp3",
+   "dai": 0.89,
+   "moTa": "",
+   "loai": "rơi",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_skyslam": {
+   "file": "assets/audio/cy_skyslam.mp3",
+   "dai": 0.97,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
   },
   "pd_slip": {
    "file": "assets/audio/pd_slip.mp3",
@@ -4189,9 +5050,7 @@
    "loai": "rơi",
    "chu": "pd",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep2"
-   ],
+   "dung": [],
    "tai": [
     "Sound effect 27%",
     "Music 18%",
@@ -4260,7 +5119,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
+    "film-fin1f2",
     "raid-friend"
    ],
    "tai": [
@@ -4280,9 +5139,10 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
     "film-fin1c4",
-    "film-fin1f2",
+    "film-fin1c5",
+    "film-fin1c7",
+    "film-fin1f1",
     "film-fin1f3"
    ],
    "tai": [
@@ -4302,7 +5162,6 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
     "film-fin1"
    ],
    "tai": [
@@ -4322,9 +5181,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
     "film-fin1c4",
-    "film-mvd"
+    "film-fin1c7"
    ],
    "tai": [
     "Explosion 48%",
@@ -4343,9 +5201,9 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
     "film-fin1c4",
-    "film-mvd"
+    "film-fin1c5",
+    "film-fin1c7"
    ],
    "tai": [
     "Explosion 72%",
@@ -4363,9 +5221,7 @@
    "loai": "?",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Explosion 71%",
     "Burst, pop 20%",
@@ -4383,9 +5239,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
     "film-fin1c4",
-    "film-mvd"
+    "film-fin1c7"
    ],
    "tai": [
     "Explosion 76%",
@@ -4420,9 +5275,7 @@
    "loai": "nhạc",
    "chu": null,
    "nhac": true,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Music 55%",
     "Choir 24%",
@@ -4440,7 +5293,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
+    "chibaku",
     "film-fin1c4",
     "film-fin1f3"
    ],
@@ -4461,7 +5314,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3"
+    "film-fin1c4"
    ],
    "tai": [
     "Explosion 20%",
@@ -4480,9 +5333,8 @@
    "chu": "fr",
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
+    "chibaku",
     "film-fin1",
-    "film-l2pro",
     "raid-friend"
    ],
    "tai": [
@@ -4501,7 +5353,9 @@
    "loai": "?",
    "chu": "bc",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c5"
+   ],
    "tai": [
     "Jet engine 46%",
     "Aircraft 14%",
@@ -4511,6 +5365,36 @@
     "Car 2%"
    ]
   },
+  "bc_suck": {
+   "file": "assets/audio/bc_suck.mp3",
+   "dai": 2.66,
+   "moTa": "",
+   "loai": "?",
+   "chu": "bc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bc_interstellar": {
+   "file": "assets/audio/bc_interstellar.mp3",
+   "dai": 18.99,
+   "moTa": "",
+   "loai": "?",
+   "chu": "bc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bc_bang": {
+   "file": "assets/audio/bc_bang.mp3",
+   "dai": 2.46,
+   "moTa": "🍞 hút = tiếng nổ siêu tân tinh phát NGƯỢC (myinstants \"Supernova Explosion\" 0–2.6s, đỉnh ở 2.3s) · nổ = cùng tiếng đó phát xuôi 0–2.4s",
+   "loai": "nổ",
+   "chu": "bc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "bc_zap": {
    "file": "assets/audio/bc_zap.mp3",
    "dai": 1.15,
@@ -4518,7 +5402,10 @@
    "loai": "năng lượng",
    "chu": "bc",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c5",
+    "film-fin1f1"
+   ],
    "tai": [
     "Scrape 18%",
     "Breaking 8%",
@@ -4649,9 +5536,7 @@
    "loai": "nền",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Slap, smack 14%",
     "Sound effect 11%",
@@ -4669,8 +5554,9 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
-    "film-fin1c4"
+    "chibaku",
+    "film-fin1c4",
+    "film-fin1c6"
    ],
    "tai": [
     "Clip-clop 44%",
@@ -4689,9 +5575,9 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
     "film-fin1",
     "film-fin1c4",
+    "film-fin1c6",
     "film-fin1f2",
     "film-fin1f3"
    ],
@@ -4711,10 +5597,7 @@
    "loai": "?",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep0",
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Whoosh, swoosh, swish 35%",
     "Snort 10%",
@@ -4731,9 +5614,7 @@
    "loai": "máy móc",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Scrape 16%",
     "Wood 14%",
@@ -4751,7 +5632,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
+    "film-fin1f1",
     "film-fin1f2",
     "film-fin1f3"
    ],
@@ -4822,9 +5703,7 @@
    "loai": "?",
    "chu": "ep4",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Creak 21%",
     "Sound effect 11%",
@@ -4844,9 +5723,8 @@
    "dung": [
     "film-fin1",
     "film-fin1c4",
-    "film-fin1f2",
-    "film-fin1f3",
-    "film-mvd"
+    "film-fin1c5",
+    "film-fin1c7"
    ],
    "tai": [
     "Whoosh, swoosh, swish 48%",
@@ -4866,7 +5744,8 @@
    "nhac": false,
    "dung": [
     "film-fin1c4",
-    "film-fin1f2",
+    "film-fin1c5",
+    "film-fin1f1",
     "film-fin1f3"
    ],
    "tai": [
@@ -4885,10 +5764,7 @@
    "loai": "năng lượng",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "film-fin1c4",
-    "film-l2pro"
-   ],
+   "dung": [],
    "tai": [
     "Ding 18%",
     "Chime 16%",
@@ -4907,9 +5783,9 @@
    "nhac": false,
    "dung": [
     "film-fin1c4",
-    "film-fin1f2",
-    "film-fin1f3",
-    "film-mvd",
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
     "raid-friend"
    ],
    "tai": [
@@ -4930,9 +5806,9 @@
    "nhac": false,
    "dung": [
     "film-fin1c4",
+    "film-fin1c7",
     "film-fin1f2",
     "film-fin1f3",
-    "film-mvd",
     "raid-friend"
    ],
    "tai": [
@@ -4952,8 +5828,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1",
-    "film-l2pro",
+    "chibaku",
     "raid-friend"
    ],
    "tai": [
@@ -4974,7 +5849,9 @@
    "nhac": false,
    "dung": [
     "film-fin1",
-    "film-l2pro"
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f3"
    ],
    "tai": [
     "Ding 53%",
@@ -4995,9 +5872,9 @@
    "dung": [
     "film-fin1",
     "film-fin1c4",
-    "film-fin1f2",
-    "film-l2pro",
-    "film-mvd"
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f2"
    ],
    "tai": [
     "Explosion 77%",
@@ -5033,7 +5910,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-l2pro"
+    "film-fin1f1"
    ],
    "tai": [
     "Chink, clink 24%",
@@ -5051,10 +5928,7 @@
    "loai": "năng lượng",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "film-fin1c4",
-    "film-l2pro"
-   ],
+   "dung": [],
    "tai": [
     "Ding 87%",
     "Clang 5%",
@@ -5088,9 +5962,7 @@
    "loai": "máy móc",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Printer 39%",
     "Vehicle 3%",
@@ -5107,9 +5979,7 @@
    "loai": "giọng",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Snort 35%",
     "Gasp 27%",
@@ -5127,8 +5997,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
-    "film-fin1c4"
+    "film-fin1c4",
+    "film-fin1c7"
    ],
    "tai": [
     "Grunt 59%",
@@ -5146,9 +6016,7 @@
    "loai": "giọng",
    "chu": null,
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Throat clearing 79%",
     "Cough 7%",
@@ -5216,9 +6084,7 @@
    "loai": "?",
    "chu": "sa",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3"
-   ],
+   "dung": [],
    "tai": [
     "Ding 31%",
     "Clang 24%",
@@ -5270,7 +6136,7 @@
    "chu": "nj",
    "nhac": false,
    "dung": [
-    "cine-lore2ep3",
+    "film-fin1c7",
     "film-fin1f3"
    ],
    "tai": [
@@ -5425,7 +6291,9 @@
    "loai": "vỡ",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f1"
+   ],
    "tai": [
     "Explosion 36%",
     "Burst, pop 19%",
@@ -5699,9 +6567,7 @@
    "loai": "nhạc",
    "chu": "pain",
    "nhac": true,
-   "dung": [
-    "cine-lore2ep2"
-   ],
+   "dung": [],
    "tai": [
     "Music 77%",
     "Choir 5%",
@@ -5718,10 +6584,7 @@
    "loai": "nhạc",
    "chu": "dp",
    "nhac": false,
-   "dung": [
-    "cine-dpwindow",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Chant 32%",
     "Mantra 27%",
@@ -5739,9 +6602,7 @@
    "chu": "dp",
    "nhac": false,
    "dung": [
-    "cine-dpwindow",
-    "film-fin1c4",
-    "film-mvd"
+    "film-fin1c4"
    ],
    "tai": [
     "Machine gun 14%",
@@ -5776,9 +6637,7 @@
    "loai": "?",
    "chu": "gp",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 15%",
     "Sound effect 12%",
@@ -5795,9 +6654,7 @@
    "loai": "giọng",
    "chu": "gp",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep2"
-   ],
+   "dung": [],
    "tai": [
     "Animal 40%",
     "Domestic animals, pets 31%",
@@ -5814,9 +6671,7 @@
    "loai": "giọng",
    "chu": "gp",
    "nhac": false,
-   "dung": [
-    "cine-endgame"
-   ],
+   "dung": [],
    "tai": [
     "Speech 86%",
     "Oink 8%",
@@ -5850,11 +6705,7 @@
    "loai": "vút",
    "chu": "fr",
    "nhac": false,
-   "dung": [
-    "cine-lore2ep3",
-    "film-dvc",
-    "film-mvd"
-   ],
+   "dung": [],
    "tai": [
     "Grunt 44%",
     "Speech 13%",
@@ -5872,8 +6723,6 @@
    "chu": "fr",
    "nhac": true,
    "dung": [
-    "cine-lore2ep0",
-    "cine-lore2ep3",
     "raid-friend"
    ],
    "tai": [
@@ -5893,7 +6742,6 @@
    "chu": "fr",
    "nhac": false,
    "dung": [
-    "cine-war",
     "raid-friend"
    ],
    "tai": [
@@ -5932,11 +6780,7 @@
    "chu": "thunder",
    "nhac": false,
    "dung": [
-    "cine-dpwindow",
-    "cine-lore2ep2",
-    "cine-lore2ep3",
-    "cine-war",
-    "film-mvd"
+    "film-fin1f1"
    ],
    "tai": [
     "Thunder 42%",
@@ -5954,9 +6798,7 @@
    "loai": "năng lượng",
    "chu": "fr",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Thunder 38%",
     "Thunderstorm 21%",
@@ -5974,7 +6816,6 @@
    "chu": "bk",
    "nhac": false,
    "dung": [
-    "cine-endgame",
     "film-fin1f3"
    ],
    "tai": [
@@ -5993,7 +6834,47 @@
    "loai": "giọng",
    "chu": "bk",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "fin_meteor": {
+   "file": "assets/audio/fin_meteor.mp3",
+   "dai": 1.7,
+   "moTa": "",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c7"
+   ],
+   "tai": null
+  },
+  "fin_brake_boom": {
+   "file": "assets/audio/fin_brake_boom.mp3",
+   "dai": 3.06,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c7"
+   ],
+   "tai": null
+  },
+  "dp_rinnegan": {
+   "file": "assets/audio/dp_rinnegan.mp3",
+   "dai": 2.43,
+   "moTa": "👁️ Rinnegan của Pain (Depressed) loé — myinstants rinnegan-sound-mix, cắt 0–2.4s",
+   "loai": "?",
+   "chu": "dp",
+   "nhac": false,
+   "dung": [
+    "chibaku",
+    "film-fin1c6",
+    "film-fin1c7"
+   ],
    "tai": null
   },
   "fin_crow_caw": {
@@ -6003,7 +6884,9 @@
    "loai": "?",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f3"
+   ],
    "tai": null
   },
   "fin_crow_fly": {
@@ -6013,7 +6896,9 @@
    "loai": "?",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f3"
+   ],
    "tai": null
   },
   "sd_howl": {
@@ -6067,6 +6952,114 @@
     "Grunt 3%"
    ]
   },
+  "cb_pain_theme": {
+   "file": "assets/audio/cb_pain_theme.mp3",
+   "dai": 4.08,
+   "moTa": "🌑 Chibaku × Giant Friend: Pain theme (myinstants 'pain theme naruto' 0.7–4.7s) — từ lúc đuôi đâm ra",
+   "loai": "nhạc",
+   "chu": "cb",
+   "nhac": true,
+   "dung": [
+    "chibaku"
+   ],
+   "tai": null
+  },
+  "cb_tentacle": {
+   "file": "assets/audio/cb_tentacle.mp3",
+   "dai": 0.81,
+   "moTa": "🌑 đuôi xúc tu đâm xuyên phong ấn (myinstants 'Tentacle Attack 1' 0–0.75s)",
+   "loai": "?",
+   "chu": "cb",
+   "nhac": false,
+   "dung": [
+    "chibaku"
+   ],
+   "tai": null
+  },
+  "cb_clack1": {
+   "file": "assets/audio/cb_clack1.mp3",
+   "dai": 0.42,
+   "moTa": "🪨 đá va đá lúc mảng sàn tụ vào khối cầu (myinstants 'Falling Rocks' 0.11–0.45s)",
+   "loai": "rơi",
+   "chu": "cb",
+   "nhac": false,
+   "dung": [
+    "chibaku"
+   ],
+   "tai": null
+  },
+  "cb_clack2": {
+   "file": "assets/audio/cb_clack2.mp3",
+   "dai": 0.39,
+   "moTa": "🪨 (cùng file, 1.27–1.6s)",
+   "loai": "?",
+   "chu": "cb",
+   "nhac": false,
+   "dung": [
+    "chibaku"
+   ],
+   "tai": null
+  },
+  "tg_claw": {
+   "file": "assets/audio/tg_claw.mp3",
+   "dai": 0.52,
+   "moTa": "👹 Trollge vả vuốt: tiếng vuốt rạch (myinstants 'wolverine claws' 0.05–0.5s)",
+   "loai": "?",
+   "chu": "tg",
+   "nhac": false,
+   "dung": [
+    "trollge"
+   ],
+   "tai": null
+  },
+  "tg_bell": {
+   "file": "assets/audio/tg_bell.mp3",
+   "dai": 2.01,
+   "moTa": "👹 Trollge trồi lên: chuông Trollge (myinstants 'Trollge bell (majora\\'s mask)' 0.36–2.3s)",
+   "loai": "?",
+   "chu": "tg",
+   "nhac": false,
+   "dung": [
+    "trollge"
+   ],
+   "tai": null
+  },
+  "tg_scare": {
+   "file": "assets/audio/tg_scare.mp3",
+   "dai": 0.65,
+   "moTa": "👹 Trollge chộp tóm: tiếng hét jumpscare (myinstants 'Scary Maze Game Scream' 0.02–0.62s)",
+   "loai": "giọng",
+   "chu": "tg",
+   "nhac": false,
+   "dung": [
+    "trollge"
+   ],
+   "tai": null
+  },
+  "tg_crack": {
+   "file": "assets/audio/tg_crack.mp3",
+   "dai": 0.65,
+   "moTa": "👹 Trollge mọc tay chân: tràng rắc xương (myinstants 'Bone crack meme' 0.12–0.72s)",
+   "loai": "vỡ",
+   "chu": "tg",
+   "nhac": false,
+   "dung": [
+    "trollge"
+   ],
+   "tai": null
+  },
+  "tg_snap": {
+   "file": "assets/audio/tg_snap.mp3",
+   "dai": 0.29,
+   "moTa": "👹 Trollge bẻ cổ: 1 tiếng rắc (cùng file, 0.13–0.36s)",
+   "loai": "?",
+   "chu": "tg",
+   "nhac": false,
+   "dung": [
+    "trollge"
+   ],
+   "tai": null
+  },
   "tf_nightmare": {
    "file": "assets/audio/tf_nightmare.mp3",
    "dai": 4.56,
@@ -6074,7 +7067,9 @@
    "loai": "?",
    "chu": "tf",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "trollge"
+   ],
    "tai": [
     "Rumble 48%",
     "Car 9%",
@@ -6083,6 +7078,346 @@
     "Sound effect 6%",
     "Accelerating, revving, vroom 3%"
    ]
+  },
+  "ny_boing": {
+   "file": "assets/audio/ny_boing.mp3",
+   "dai": 0.97,
+   "moTa": "🌈🍮 Nyan Cat: địch nảy khỏi dải cầu vồng thạch — myinstants \"BOING . MP3\"",
+   "loai": "?",
+   "chu": "ny",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "ag_getoverhere": {
+   "file": "assets/audio/ag_getoverhere.mp3",
+   "dai": 1.07,
+   "moTa": "😾⛓️ Angry Cat phóng móc — myinstants \"GET OVER HERE Scorpion\" — nâng tông ×2.0 (asetrate) rồi chậm lại 10% (atempo 0.9), lọc trầm 500Hz — giọng non như mèo con, anh chọn 17/11 cho giọng mảnh như mèo (anh 17/11) (giọng Mortal Kombat, CÓ bản quyền → video dễ dính Content ID)",
+   "loai": "giọng",
+   "chu": "ag",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cc_gulp": {
+   "file": "assets/audio/cc_gulp.mp3",
+   "dai": 0.55,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cc_nom": {
+   "file": "assets/audio/cc_nom.mp3",
+   "dai": 1.85,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "cc_bite": {
+   "file": "assets/audio/cc_bite.mp3",
+   "dai": 0.81,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sx_megalovania": {
+   "file": "assets/audio/sx_megalovania.mp3",
+   "dai": 59.98,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "sx",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "sx_blaster": {
+   "file": "assets/audio/sx_blaster.mp3",
+   "dai": 2.04,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": "sx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sx_dust": {
+   "file": "assets/audio/sx_dust.mp3",
+   "dai": 1.78,
+   "moTa": "",
+   "loai": "?",
+   "chu": "sx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sn_dream": {
+   "file": "assets/audio/sn_dream.mp3",
+   "dai": 2.51,
+   "moTa": "",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sn_heaven": {
+   "file": "assets/audio/sn_heaven.mp3",
+   "dai": 3.55,
+   "moTa": "",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sn_laugh": {
+   "file": "assets/audio/sn_laugh.mp3",
+   "dai": 3.19,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sn_fire": {
+   "file": "assets/audio/sn_fire.mp3",
+   "dai": 1.91,
+   "moTa": "",
+   "loai": "nền",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sn_sizzle": {
+   "file": "assets/audio/sn_sizzle.mp3",
+   "dai": 2.27,
+   "moTa": "",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c7"
+   ],
+   "tai": null
+  },
+  "sn_splash": {
+   "file": "assets/audio/sn_splash.mp3",
+   "dai": 1.18,
+   "moTa": "",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "sn_pop": {
+   "file": "assets/audio/sn_pop.mp3",
+   "dai": 0.24,
+   "moTa": "",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_bell": {
+   "file": "assets/audio/bx_bell.mp3",
+   "dai": 1.85,
+   "moTa": "",
+   "loai": "?",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_nostalgia": {
+   "file": "assets/audio/bx_nostalgia.mp3",
+   "dai": 79.26,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "bx",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "bx_ysr": {
+   "file": "assets/audio/bx_ysr.mp3",
+   "dai": 18.55,
+   "moTa": "",
+   "loai": "?",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_ysr_drop": {
+   "file": "assets/audio/bx_ysr_drop.mp3",
+   "dai": 19.1,
+   "moTa": "",
+   "loai": "rơi",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_boom": {
+   "file": "assets/audio/bx_boom.mp3",
+   "dai": 2.66,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_pu_smash": {
+   "file": "assets/audio/bx_pu_smash.mp3",
+   "dai": 0.94,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_pu_boom": {
+   "file": "assets/audio/bx_pu_boom.mp3",
+   "dai": 4.02,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_pu_charge": {
+   "file": "assets/audio/bx_pu_charge.mp3",
+   "dai": 7.65,
+   "moTa": "",
+   "loai": "năng lượng",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "ltv_static": {
+   "file": "assets/audio/ltv_static.mp3",
+   "dai": 1.1,
+   "moTa": "",
+   "loai": "?",
+   "chu": "ltv",
+   "nhac": false,
+   "dung": [
+    "film-larrytv"
+   ],
+   "tai": null
+  },
+  "ltv_sigh": {
+   "file": "assets/audio/ltv_sigh.mp3",
+   "dai": 1.32,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "ltv",
+   "nhac": false,
+   "dung": [
+    "film-larrytv"
+   ],
+   "tai": null
+  },
+  "ltv_click": {
+   "file": "assets/audio/ltv_click.mp3",
+   "dai": 0.18,
+   "moTa": "",
+   "loai": "máy móc",
+   "chu": "ltv",
+   "nhac": false,
+   "dung": [
+    "film-larrytv"
+   ],
+   "tai": null
+  },
+  "ltv_beep": {
+   "file": "assets/audio/ltv_beep.mp3",
+   "dai": 2.33,
+   "moTa": "",
+   "loai": "máy móc",
+   "chu": "ltv",
+   "nhac": false,
+   "dung": [
+    "film-larrytv"
+   ],
+   "tai": null
+  },
+  "nl_vol": {
+   "file": "assets/audio/nl_vol.mp3",
+   "dai": 0.17,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "nl_rew_tape": {
+   "file": "assets/audio/nl_rew_tape.mp3",
+   "dai": 2.85,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "nl_off": {
+   "file": "assets/audio/nl_off.mp3",
+   "dai": 0.34,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "nl_max": {
+   "file": "assets/audio/nl_max.mp3",
+   "dai": 0.74,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "lc_link": {
+   "file": "assets/audio/lc_link.mp3",
+   "dai": 0.47,
+   "moTa": "🐱📟 Loooong Cat nối đuôi vào cổng góc — myinstants \"8 bit sound\" (cắt 0.09–0.5s)",
+   "loai": "?",
+   "chu": "lc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "lc_chomp": {
+   "file": "assets/audio/lc_chomp.mp3",
+   "dai": 0.37,
+   "moTa": "🐱 Loooong Cat cắn — myinstants \"9. Cartoon Chomp\" (cắt 0–0.3s)",
+   "loai": "?",
+   "chu": "lc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "vamp_bite1": {
    "file": "assets/audio/vamp_bite1.mp3",
@@ -6261,9 +7596,7 @@
    "loai": "nhạc",
    "chu": "tribe",
    "nhac": true,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 60%",
     "Wood block 20%",
@@ -6348,9 +7681,7 @@
    "loai": "va chạm",
    "chu": "stalin",
    "nhac": false,
-   "dung": [
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Clang 89%",
     "Ding 8%",
@@ -6401,11 +7732,7 @@
    "loai": "va chạm",
    "chu": "chillguy",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-lore2ep0",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Groan 23%",
     "Sigh 19%",
@@ -6422,10 +7749,7 @@
    "loai": "giọng",
    "chu": "gigachad",
    "nhac": false,
-   "dung": [
-    "cine-endgame",
-    "cine-war"
-   ],
+   "dung": [],
    "tai": [
     "Music 30%",
     "Vehicle 13%",
@@ -6442,7 +7766,9 @@
    "loai": "?",
    "chu": "chillguy",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c6"
+   ],
    "tai": [
     "Speech 71%",
     "Male speech, man speaking 5%",
@@ -6459,7 +7785,9 @@
    "loai": "va chạm",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f1"
+   ],
    "tai": [
     "Knock 39%",
     "Sound effect 15%",
@@ -6476,7 +7804,13 @@
    "loai": "nổ",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f2",
+    "film-fin1f3"
+   ],
    "tai": [
     "Whoosh, swoosh, swish 26%",
     "Heart murmur 23%",
@@ -6544,7 +7878,12 @@
    "loai": "va chạm",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1c4",
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f3"
+   ],
    "tai": [
     "Explosion 43%",
     "Burst, pop 36%",
@@ -6562,7 +7901,10 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1f2",
+    "film-fin1c4",
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
     "film-fin1f3"
    ],
    "tai": [
@@ -6582,8 +7924,14 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "chiyochichi",
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
     "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1f3",
+    "robbierotten",
+    "wizardcat"
    ],
    "tai": [
     "Zipper (clothing) 26%",
@@ -6602,6 +7950,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "film-fin1f2",
     "film-fin1f3"
    ],
    "tai": [
@@ -6620,7 +7969,12 @@
    "loai": "năng lượng",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "chibaku",
+    "film-fin1c5",
+    "film-fin1c7",
+    "film-fin1f2"
+   ],
    "tai": [
     "Music 24%",
     "Sound effect 19%",
@@ -6637,7 +7991,9 @@
    "loai": "nổ",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "wizardcat"
+   ],
    "tai": [
     "Explosion 61%",
     "Eruption 21%",
@@ -6655,6 +8011,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "chibaku",
+    "film-fin1c4",
     "film-fin1f3"
    ],
    "tai": [
@@ -6673,7 +8031,11 @@
    "loai": "vỡ",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "chibaku",
+    "film-fin1f1",
+    "wizardcat"
+   ],
    "tai": [
     "Explosion 49%",
     "Eruption 35%",
@@ -6690,7 +8052,10 @@
    "loai": "rơi",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "chibaku",
+    "film-fin1f1"
+   ],
    "tai": [
     "Sound effect 16%",
     "Rain on surface 13%",
@@ -6709,7 +8074,10 @@
    "nhac": false,
    "dung": [
     "film-fin1",
-    "film-fin1c4"
+    "film-fin1c4",
+    "film-fin1c7",
+    "film-fin1f2",
+    "film-fin1f3"
    ],
    "tai": [
     "Breaking 63%",
@@ -6727,7 +8095,9 @@
    "loai": "?",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "wizardcat"
+   ],
    "tai": [
     "Bang 26%",
     "Sound effect 19%",
@@ -6744,7 +8114,10 @@
    "loai": "năng lượng",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f2",
+    "film-fin1f3"
+   ],
    "tai": [
     "Sound effect 50%",
     "Bang 12%",
@@ -6753,6 +8126,380 @@
     "Screaming 2%",
     "Scrape 2%"
    ]
+  },
+  "se_sword_clash": {
+   "file": "assets/audio/se_sword_clash.mp3",
+   "dai": 2.01,
+   "moTa": "⚔️ KIẾM VA KIẾM \"キィン\" ngân dài 1.95s, đỉnh ngay đầu (剣で打ち合う3 sword-clash3) — tiếng va chính của mọi pha đỡ kiếm",
+   "loai": "va chạm",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_katana_a": {
+   "file": "assets/audio/se_katana_a.mp3",
+   "dai": 0.63,
+   "moTa": "🗡️ chém katana gọn 0.56s, đỉnh 0.14s (刀で斬る2 katana-slash2) — nhát chém nhẹ / nhanh",
+   "loai": "vút",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_katana_b": {
+   "file": "assets/audio/se_katana_b.mp3",
+   "dai": 0.89,
+   "moTa": "🗡️ chém katana xé thịt 0.82s, đỉnh 0.27s (刀で斬る5 katana-slash5) — nhát chém trúng",
+   "loai": "vút",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_big_slash": {
+   "file": "assets/audio/se_big_slash.mp3",
+   "dai": 1.75,
+   "moTa": "🪓 ĐẠI KIẾM vung nặng \"ブォン\" 1.7s, đỉnh 0.6s (大きな剣で斬る1 large-sword-slash1) — kiếm to lấy đà / quét",
+   "loai": "vút",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_kick": {
+   "file": "assets/audio/se_kick.mp3",
+   "dai": 1.28,
+   "moTa": "🦵 đá trúng mạnh 1.2s, đỉnh 0.32s (キック（高） kick-high1)",
+   "loai": "vỡ",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "robbierotten"
+   ],
+   "tai": null
+  },
+  "se_swing_kick": {
+   "file": "assets/audio/se_swing_kick.mp3",
+   "dai": 1.08,
+   "moTa": "💨 vung chân / tay hụt gió 1s, đỉnh 0.22s (キックの素振り2 kick-real-swing2)",
+   "loai": "va chạm",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f1",
+    "film-fin1f2",
+    "robbierotten"
+   ],
+   "tai": null
+  },
+  "se_punch_heavy": {
+   "file": "assets/audio/se_punch_heavy.mp3",
+   "dai": 1.08,
+   "moTa": "👊 đấm nặng trúng thân 1s, đỉnh 0.25s (パンチ（強） punch-heavy1)",
+   "loai": "va chạm",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "chiyochichi",
+    "film-fin1f1",
+    "robbierotten"
+   ],
+   "tai": null
+  },
+  "se_punch_high": {
+   "file": "assets/audio/se_punch_high.mp3",
+   "dai": 1.33,
+   "moTa": "👊 đấm trúng mặt bốp gắt 1.26s, đỉnh 0.2s (パンチ（高） punch-high2)",
+   "loai": "va chạm",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c4"
+   ],
+   "tai": null
+  },
+  "se_machdash": {
+   "file": "assets/audio/se_machdash.mp3",
+   "dai": 1.7,
+   "moTa": "💨 LAO tốc độ cao xé gió 1.6s, đỉnh 0.37s (マッハダッシュ machdash1)",
+   "loai": "vút",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1",
+    "film-fin1c5",
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f2",
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_step_in": {
+   "file": "assets/audio/se_step_in.mp3",
+   "dai": 1.32,
+   "moTa": "🦶 DẬM CHÂN lao vào (đạp đất lấy đà) 1.25s, đỉnh 0.09s (最高の踏み込み1 best-step-into1)",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f2",
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_pushback": {
+   "file": "assets/audio/se_pushback.mp3",
+   "dai": 3.76,
+   "moTa": "🧱 bị đẩy lùi, chân trượt trên đất 3.7s, đỉnh 1.0s (押し戻される1 pushed-back1)",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f1"
+   ],
+   "tai": null
+  },
+  "se_rock_break": {
+   "file": "assets/audio/se_rock_break.mp3",
+   "dai": 5.62,
+   "moTa": "🪨 đá / bê tông vỡ vụn rơi 5.5s, đỉnh 0.3s (岩が砕ける1 rock-break1)",
+   "loai": "rơi",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "chibaku",
+    "chiyochichi",
+    "film-fin1",
+    "film-fin1c6",
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f2",
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_wall_break": {
+   "file": "assets/audio/se_wall_break.mp3",
+   "dai": 4.99,
+   "moTa": "🧱 xuyên / phá tường 4.9s, đỉnh 0.19s (壁を破壊1 wall-destruction1)",
+   "loai": "vỡ",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1",
+    "film-fin1c6",
+    "film-fin1f1",
+    "film-fin1f2",
+    "film-fin1f3",
+    "trollge"
+   ],
+   "tai": null
+  },
+  "se_collapse_b": {
+   "file": "assets/audio/se_collapse_b.mp3",
+   "dai": 11.23,
+   "moTa": "🏚️ nhà đổ rền dài 11s, đỉnh 8.2s, mở nhỏ (建物崩壊1 building-collapse1) — nền cho cảnh sập lâu",
+   "loai": "nền",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1f1"
+   ],
+   "tai": null
+  },
+  "se_slowmo_end": {
+   "file": "assets/audio/se_slowmo_end.mp3",
+   "dai": 1.93,
+   "moTa": "⏱️ hút ngược vào rồi bật lại tốc độ thường 1.9s, đỉnh 1.83s (スローモーション終わり slow-motion-end1) — đặt sao cho đỉnh rơi đúng lúc va",
+   "loai": "rơi",
+   "chu": null,
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "ed_hit1": {
+   "file": "assets/audio/ed_hit1.wav",
+   "dai": 0.62,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): tụ lực → bùng ở cuối (đỉnh 1.29s), chuyển sang màn đỏ",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1c4"
+   ],
+   "tai": null
+  },
+  "ed_hit2": {
+   "file": "assets/audio/ed_hit2.wav",
+   "dai": 0.76,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): impact trầm giữa tràng impact frame (đỉnh 0.6s)",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "ed_hit3": {
+   "file": "assets/audio/ed_hit3.wav",
+   "dai": 0.84,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): tụ lực → nổ (đỉnh 1.3s), mắt loé",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1f1",
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "ed_hit4": {
+   "file": "assets/audio/ed_hit4.wav",
+   "dai": 0.51,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): cú đập trầm ngay đầu (đỉnh 0.09s), chuyển cảnh trắng → mặt",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "ed_hit5": {
+   "file": "assets/audio/ed_hit5.wav",
+   "dai": 0.95,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): impact bùng tràng màu (đỉnh 0.24s)",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1f1"
+   ],
+   "tai": null
+  },
+  "ed_hit6": {
+   "file": "assets/audio/ed_hit6.wav",
+   "dai": 0.96,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): bùng sáng cháy trắng (đỉnh 0.36s)",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1c4"
+   ],
+   "tai": null
+  },
+  "ed_hit7": {
+   "file": "assets/audio/ed_hit7.wav",
+   "dai": 1.19,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): cú đập nặng (đỉnh 0.24s)",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1c4",
+    "film-fin1c7"
+   ],
+   "tai": null
+  },
+  "ed_hit8": {
+   "file": "assets/audio/ed_hit8.wav",
+   "dai": 0.91,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): cú va trầm (đỉnh 0.27s)",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "ed_hit9": {
+   "file": "assets/audio/ed_hit9.wav",
+   "dai": 0.84,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): tụ lực rồi nổ (đỉnh 1.0s), slow-mo → bùng",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [
+    "film-fin1c4"
+   ],
+   "tai": null
+  },
+  "ed_hit10": {
+   "file": "assets/audio/ed_hit10.wav",
+   "dai": 0.56,
+   "moTa": "🎬 tiếng edit ra chiêu (cắt từ short \"When you win in UNO\", không giọng người, có lẫn nhạc nền của edit): nổ trầm to (đỉnh 0.35s)",
+   "loai": "nhạc",
+   "chu": "ed",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "se_tremor": {
+   "file": "assets/audio/se_tremor.mp3",
+   "dai": 10.85,
+   "moTa": "🌋 đất rung âm ỉ 10.8s (地鳴り1 earth-tremor1) — nền căng thẳng / sức ép",
+   "loai": "rung",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c6",
+    "film-fin1f1",
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_aura": {
+   "file": "assets/audio/se_aura.mp3",
+   "dai": 9.51,
+   "moTa": "🔥 hào quang bùng / khí toả 9.4s, dâng tới đỉnh 5.6s (オーラ1 aura1)",
+   "loai": "năng lượng",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "chibaku",
+    "film-fin1c7"
+   ],
+   "tai": null
+  },
+  "se_gogogo": {
+   "file": "assets/audio/se_gogogo.mp3",
+   "dai": 11.62,
+   "moTa": "「ゴゴゴ」 sức ép đe doạ kiểu manga 11.5s (ゴゴゴゴ1 gogogogo1) — đối mặt, khí thế áp đảo",
+   "loai": "?",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c7",
+    "film-fin1f1",
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "se_bomb": {
+   "file": "assets/audio/se_bomb.mp3",
+   "dai": 4.73,
+   "moTa": "💣 bom nổ gọn 4.7s, đỉnh 0.15s (爆弾3 bomb3)",
+   "loai": "nổ",
+   "chu": null,
+   "nhac": false,
+   "dung": [
+    "film-fin1c4",
+    "film-fin1c7",
+    "film-fin1f3"
+   ],
+   "tai": null
   }
  }
 }

@@ -47,6 +47,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - 📢 (anh 03/12, thay luật 02/12) DƯỚI SÀN = ĐÚNG 1 câu CTA đứng yên suốt trận kiểu kênh Spenn: "Like and Subscribe, meme bro!" (`CTA_TEXT`, js/game.js). Có Battle Cat thì thêm bảng giá mèo phía trên câu đó. Info 2 meme (`INFO_OFF`) + CTA lúc kết trận (`CTA_OFF`) vẫn tắt.
   (Câu `CHAR_BLURB_SHORT` vẫn giữ trong code: 1 câu ĐÙA ≤8 từ có MIẾNG CHỐT, bám nguồn gốc meme — chỉ hiện lại nếu anh bật `INFO_OFF=false`.)
 - Hiệu ứng động của nền / sân không dùng `Math.random` (băm theo tick) để không xáo seed trận. Sàn có hoạ tiết → không tô `PAPER_BG` để xoá, dùng `_bgRepaint` / `_skyRepaint` / `_floorShatter`.
+- 🔊 (anh 12/12) KHO SOUND trên Lab (tab Kho Sound): thêm / đổi / xoá tiếng xong → `node tools/x/sfx-catalog.js && node tools/x/kho-sound.js` rồi phát hành (ra `assets/audio/kho-sound.json`: riêng từng meme · dùng chung theo nhóm hiệu ứng, có tên).
 - Sound: không mượn tiếng SIGNATURE của meme khác (gầm, theme, giọng). Tiếng chung (hit, nổ, vỡ) dùng chung được. Tìm tiếng: skill `tim-sound`.
 - 🗣️ (anh 11/12) KHÔNG tự lồng GIỌNG (câu hô / voice tên chiêu) cho skill — CHỈ tiếng hiệu ứng (SFX) của skill. Ngoại lệ anh duyệt: Wizard Cat YOU SHALL NOT PASS. (Tiếng meme viral đặc trưng của chính meme vẫn theo luật 🔊 bên dưới.)
 - 🔍 (anh 11/12 "Fireball quá bé, m k kiểm tra à — thấy cái gì bất hợp lý phải xử lý chứ") Làm xong skill → TỰ soát ảnh: cỡ VFX so với meme, có che thanh máu / meme không, số dame có khớp mô tả… thấy bất hợp lý là sửa luôn, không đợi anh bắt.
