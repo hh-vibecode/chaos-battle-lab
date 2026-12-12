@@ -486,3 +486,17 @@
 - 💡 Đèn chập chờn (anh 10/12, jumpscare): mỗi 1s đèn nháy rồi TẮT ~0.23s (tối om, chỉ còn 2 mắt trắng, thanh máu vẽ lại nổi trên), giữa lúc tối nó đổi chỗ trên tường (2/3 lần hiện sát địch).
 - Đòn: vả vuốt 90 (hồi 0.5s, VĂNG địch lực 13 + khựng hình 3 nhịp; vết cào GORE: 3 nhát rách mép răng cưa, lòng thâm, máu phun + nhỏ giọt + vũng máu trên sàn; tiếng `tg_claw` = myinstants 'wolverine claws') · TÓM & QUẬT 160 mỗi 5s (0.87s, địch hard CC `_tgHeld` ghim đúng lòng vuốt, quật làm hố sàn Blender + tiếng hét jumpscare `tg_scare`) · địch đứng xa >3s thì lao qua sàn vồ.
 - Cân (10/12 tối, bản 3 dạng): 10/10 thắng Huh Cat, trận nào cũng LẬT KÈO, thắng sát còn 8–212 máu → mạnh; chờ anh quyết có giảm không.
+
+## 🟡 Chiyo-chichi (`chiyochichi`, anh 12/12/2026) — `js/chiyochichi.js` (khối `CY_*` / `_cy*`)
+- Nguồn: Short anh gửi `KJJJplS8A6s` (cảnh mơ Azumanga Daioh). Ảnh = khung cắt từ chính clip 1080p (nền trắng phẳng, tách theo nét viền, chung 1 khung neo đáy thân):
+  `CY_0` đứng tay buông · `CY_1…CY_6` vung tay ra trước rồi giơ lên vẫy · `CY_CLOSE` cận mặt "I wish I were a bird" (đã cắt bỏ phụ đề).
+- Tiếng (myinstants, cắt bằng mốc chữ Whisper): `cy_hello` (hello everynyan) · `cy_howareyou` · `cy_fine` · `cy_omg` · `cy_bird`.
+- Bộ chiêu anh duyệt bản GỌN ("đừng làm phức tạp"): tát vẫy tay 30 · HELLO EVERYONE! 5s (vọt lên khỏi khung → hạ cạnh địch 90, lên/xuống NHANH) ·
+  HOW ARE YOU? 6s (anh: Chiyo-chichi HỎI — bong bóng trên đầu NÓ; ĐỐI THỦ đáp trên đầu mình: ≥50% máu "Fine, thank you." 60 · <50% "OH MY GOD!" 150 + văng).
+- Chiêu cuối I WISH I WERE A BIRD (còn <200 máu, 1 lần — anh chốt): cận mặt 1.2s (lớp màn hình sau cùng) → ngồi lấy đà → vút lên 0.5s xuyên viền trên (`_gcEdgeBreak` 3 đoạn)
+  — máy quay theo (`_cyCam`), sân tụt khỏi khung, vạch tốc độ trên nền trời (`_cySkyStreaks`) — mẫu anh gửi `fMtGm2bKO90` (Clap Cat vs Giga Cat giây 19–27) →
+  lật đầu, lao xuống 0.5s như THIÊN THẠCH (vỏ lửa Blender `tools/blender/cy_meteor.py` → `CY_FX_meteor.webp`, vẽ trong lượt vẽ của chính meme để không trễ nhịp) →
+  300 dame + vết pit Blender to (vỡ 1 mảng lớn) + mảnh sàn văng → Chiyo-chichi CÒN ĐÚNG 1 MÁU (anh đổi qua lại: hoà → địch 1 máu → chốt "nó còn 1 máu"); cú đâm đủ giết địch thì Chiyo thắng.
+  Cú đâm rơi đúng chữ "BIRD!" của câu thoại (impact ở tick 154 ≈ 2.57s). Lúc trên trời / cận mặt: cờ `_cyAir` → `_sdGone` = không bị nhắm, không ăn đòn.
+- Cân (12/12, 10 trận): vs Popcat bất tử ~900 dame/25s (trước khi tát 26→30) · vs Huh Cat thua 6/6 nhưng rất sát (Huh Cat còn 18–108 máu).
+- Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh: Duolingo đáp sai tiếng → cả sân "OH MY GOD!") · × Meowl ("I wish I were a bird" → thấy chim thật, bổ nhào đè Meowl).
