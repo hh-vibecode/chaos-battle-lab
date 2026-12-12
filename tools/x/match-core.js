@@ -69,6 +69,8 @@ const PAGE_START = seed => {
     const _ps = playSample; playSample = function (key, volume = 1) { nextLoud = volume > 1 ? volume : ((typeof _LOUD !== 'undefined' && _LOUD[key]) || 1); try { return _ps.apply(this, arguments); } finally { nextLoud = 1; } };
     // 🔊 (11/12) giọng ưu tiên (playPrioritySample: hô tên chiêu…) cũng mang hệ số >1 — trước đây máy quay bỏ mất (clone.volume kẹp 1) → giọng hô trong video bé hơn trong game
     if (typeof playPrioritySample === 'function') { const _pp = playPrioritySample; playPrioritySample = function (key, volume = 1) { nextLoud = volume > 1 ? volume : 1; try { return _pp.apply(this, arguments); } finally { nextLoud = 1; } }; }
+    // 🔉 (12/12) tiếng ưu tiên DÌM các tiếng khác (_duckMix trong game) → ghi mốc dìm để máy trộn tiếng làm y vậy
+    if (typeof _duckMix === 'function') { const _dm = _duckMix; _duckMix = function (sec) { __aud.push({ ev: 'duck', t: __vt, dur: +sec || 0 }); return _dm.apply(this, arguments); }; }
     P.play = function () { try { if (!this.__id) this.__id = ++aid; const p = pathOf(this), k = rev[p] || null;
       const p0 = this.__v ? (this.__v.end ? 0 : __vpos(this)) : (CT.get.call(this) || 0);
       this.__v = { on: true, p0, t0: __vt, end: false }; __vplay.add(this);

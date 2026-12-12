@@ -150,10 +150,12 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   console.log(`  kết quả: ${fmt(_fin)}`); if ((WIN || CLOSE != null || DUR) && !ok(_fin)) console.log('⚠️ trận quay ra KHÁC lúc chạy thử!');
   // 🔊 trộn tiếng
   const END = i / FPS, ev = new Map();
-  for (const a of info.aud) { if (a.ev === 'play') ev.set(a.id + ':' + a.t, { ...a, end: END }); else for (const [, v] of ev) if (v.id === a.id && v.end === END && a.t >= v.t) v.end = a.t; }
+  const DUCKS = info.aud.filter(a => a.ev === 'duck');   // 🔉 tiếng ưu tiên (gầm Giant Friend, hô tên chiêu…) dìm tiếng khác: tiếng nào BẮT ĐẦU trong lúc dìm thì nhỏ còn 0.3 (game hạ cả bus xuống 0.22)
+  for (const a of info.aud) { if (a.ev === 'duck') continue; if (a.ev === 'play') ev.set(a.id + ':' + a.t, { ...a, end: END }); else for (const [, v] of ev) if (v.id === a.id && v.end === END && a.t >= v.t) v.end = a.t; }
   const music = new Set(info.music), plan = [];
   for (const a of ev.values()) { const m = a.key && info.lufs[a.key]; let g = m ? Math.max(0.05, Math.min(8, Math.pow(10, (-14 - m[0]) / 20))) : 1;
     g *= music.has(a.key) ? 1 : a.vol * a.loud * a.duck;
+    if (!music.has(a.key) && DUCKS.some(d => a.t > d.t + 1e-6 && a.t < d.t + d.dur)) g *= 0.3;
     const f = path.join(ROOT, a.path); if (!fs.existsSync(f) || a.end - a.t <= 0.02) continue;
     plan.push({ f, t: a.t, end: a.end, ct: a.ct, loop: a.loop, rate: a.rate, keep: music.has(a.key), duck: BG_DUCK.has(a.key), g: g * 0.8 * (BG_LEVEL[a.key] || 1) }); }   // nhạc: theo ĐÚNG tốc thật (hình bám nhạc theo tốc này, vd Azel ×1.15) + giữ cao độ như Chrome
   const planF = OUT + '.plan.json', wav = OUT + '.mix.wav'; fs.writeFileSync(planF, JSON.stringify({ dur: END, plan }));
