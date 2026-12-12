@@ -201,7 +201,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - ⚠️ (25/11) KHÔNG chạy 2 phiên Claude cùng lúc trên cùng thư mục repo (2 nick đã đè nhau: phiên này tắt nhầm trình duyệt ngầm của phiên kia — cùng profile `cbl-browser-profile` + cổng 9455). Đổi nick thì phiên cũ phải dừng hẳn.
 - 🖥️ (anh 01/12) STUDIO CŨ ĐÃ XOÁ (tab Trận đấu, Commenter vs 3 meme, leaderboard) → thay bằng LAB riêng ở repo `meme-anime-lab` (xem đầu file). Công cụ xuất phim chạy lâu vẫn gắn
   `require('./x/job-status.js')('film', OUT)` → Lab tab Phim hiện tiến độ. ☁️ R2: `tools/x/r2.js ls|du|put|url|rm` — khoá Windows `D:\tools\kho-vfx-r2.txt`, Mac `~/.config/chaos-battle-lab/kho-vfx-r2.txt`
-  (dòng acc= / id= / secret=; KHÔNG in, KHÔNG commit). Mac chưa có file khoá → chép từ PC (anh làm), chưa có thì Lab vẫn chạy, chỉ không xem được kho qua R2.
+  (dòng acc= / id= / secret=; KHÔNG in, KHÔNG commit). (12/12) Mac ĐÃ CÓ khoá R2 (anh tạo token mới, chỉ khoá S3 — đủ cho `lab/day-len.js` đẩy trang; `--worker` cần thêm cf-api-token.txt).
 - 🪟 (01/12) WINDOWS QUAY TRẬN bằng `render-match` như Mac (đã quay Gigacat vs Ricardo, Bruce vs Guitar): bash, đặt
   `NODE_PATH='D:\tools\pw\node_modules' PATH="/d/tools/rea-video/.venv/Scripts:/d/tools/ffmpeg:$PATH" ELECTRON_RUN_AS_NODE=1 PYTHONUTF8=1` rồi
   `"/d/Microsoft VS Code/Code.exe" tools/render-match.js "out/A vs B.mp4" --a a --b b --seed N --arena xmas --w 1620 --ofps 50 --cpu --inject tools/x/tl-inject.js` (~2–3 phút)
