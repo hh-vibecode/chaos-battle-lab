@@ -10,20 +10,20 @@
 //      Đất+Đất = YOU SHALL NOT PASS (vực không đáy từ chỗ Wizard ra tới mép sàn, chắn đường hết trận — 1 lần / trận)
 //      Lửa+Lửa = EXPLOSION (Megumin)   Nước+Nước = sóng thần cuốn về mép, sóng lướt qua phe mình HỒI 100 (anh 11/12)   Lửa+Nước = BONG BÓNG SÔI (anh 10/12: nhốt địch, nhấc lên, sôi dần rồi nổ)
 //      Lửa+Đất = thiên thạch            Nước+Đất = BÙN phủ cả sàn: địch đi + ra chiêu chậm 25%
-// 💪 (anh 12/12 "tăng thêm ít dame cho phép nhỏ, 5% thôi") lửa 95→100 · băng 20→21 · đá 115→121
+// 💪 (anh 12/12) phép nhỏ +5% (lửa 95→100 · băng 20→21 · đá 115→121), rồi +5% TOÀN BỘ phép: nhỏ 105/22/127 · Explosion 300→315 · bong bóng 210→220 · thiên thạch 270→284 · sóng thần 200→210 · YSNP 220→231 · mưa đá 95→100
 const WZ = { FIRST: 60, EVERY: 108, BIG_REST: 50,
-  FIRE_WIND: 40, FIRE_DMG: 100, FIRE_SPD: 8, FIRE_R: 17,
-  ICE_WIND: 36, ICE_DMG: 21, ICE_SPD: 10, ICE_FAN: 0.34, ICE_SLOW: 120,
-  EARTH_WIND: 60, EARTH_DMG: 121, EARTH_SPD: 8.5, EARTH_KB: 11,
+  FIRE_WIND: 40, FIRE_DMG: 105, FIRE_SPD: 8, FIRE_R: 17,
+  ICE_WIND: 36, ICE_DMG: 22, ICE_SPD: 10, ICE_FAN: 0.34, ICE_SLOW: 120,
+  EARTH_WIND: 60, EARTH_DMG: 127, EARTH_SPD: 8.5, EARTH_KB: 11,
   FUSE_T: 42,
-  EXP_LOCK: 70, EXP_HIT: 96, EXP_END: 135, EXP_DMG: 300, EXP_R: 115,
-  BUB_GO: 22, BUB_FORM: 12, BUB_LIFT: 22, BUB_HOLD: 96, BUB_DMG: 210, BUB_END: 60,
-  MET_LOCK: 46, MET_HIT: 80, MET_END: 120, MET_DMG: 270, MET_R: 95,
-  WAVE_GO: 30, WAVE_T: 56, WAVE_END: 100, WAVE_DMG: 200, WAVE_HEAL: 100,
+  EXP_LOCK: 70, EXP_HIT: 96, EXP_END: 135, EXP_DMG: 315, EXP_R: 115,
+  BUB_GO: 22, BUB_FORM: 12, BUB_LIFT: 22, BUB_HOLD: 96, BUB_DMG: 220, BUB_END: 60,
+  MET_LOCK: 46, MET_HIT: 80, MET_END: 120, MET_DMG: 284, MET_R: 95,
+  WAVE_GO: 30, WAVE_T: 56, WAVE_END: 100, WAVE_DMG: 210, WAVE_HEAL: 100,
   MUD_GO: 30, MUD_GROW: 40, MUD_T: 360, MUD_END: 80, MUD_VULN: 1.2,
   YS_SHIELD: 300,   // 🛡️ (anh 12/12) khiên lúc hô YSNP
-  YS_SLAM: 198, YS_WAVE: 22, YS_LAG: 5, YS_OPEN: 40, YS_END: 250, YS_DMG: 220, YS_SZ: 120, YS_WHW: 58,
-  BOULDERS_DMG: 95 };
+  YS_SLAM: 198, YS_WAVE: 22, YS_LAG: 5, YS_OPEN: 40, YS_END: 250, YS_DMG: 231, YS_SZ: 120, YS_WHW: 58,
+  BOULDERS_DMG: 100 };
 const WZ_COL = { fire: [255, 110, 40], water: [60, 180, 255], earth: [175, 220, 70] };
 const WZ_MIX = { 'fire+fire': [255, 70, 20], 'water+water': [40, 150, 255], 'earth+earth': [200, 170, 70], 'fire+water': [255, 225, 235], 'earth+fire': [255, 140, 40], 'earth+water': [150, 120, 70] };
 const WZ_IMG = {};
