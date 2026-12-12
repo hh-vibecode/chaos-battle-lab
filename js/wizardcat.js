@@ -252,14 +252,14 @@ function _wzWorldTick() { const u = _wzU();
 // 🌊➡️🕳️ YSNP: SÓNG XUNG KÍCH chạy từ chỗ chưởng ra mép (YS_WAVE tick) — ai bị mặt sóng quét ăn dame + bật lùi theo hướng sóng;
 //   VẾT NỨT bám sau sóng (trễ YS_LAG), mỗi đoạn sụt dần rộng ra (YS_OPEN) → vực không đáy, không đi qua được nữa (TƯỜNG)
 function _wzWaveS(C) { return C.L * _wzEase(C.t / WZ.YS_WAVE); }
-// 🧱 (anh 12/12 "phải xuyên qua cả vỡ cạnh chuẩn với vết luôn") vết nứt lan TỚI MÉP SÂN → phá luôn đoạn viền ngay chỗ đó (đá Blender của game, _gcEdgeBreak),
-//    rộng theo bề ngang vết nứt (1–2 đoạn) · 1 lần / vết nứt
-function _wzChasmEdge(C) { if (C.edged || typeof _gcEdgeBreak !== 'function' || _wzChasmLen(C) < C.L - 2) return; C.edged = true;
+// 🧱 (anh 12/12 "phải xuyên qua cả vỡ cạnh chuẩn với vết luôn") vết nứt lan TỚI MÉP SÂN → khoét KHE HỞ xuyên qua viền (_gcEdgeGap), rộng đúng bề ngang vết nứt,
+//    mảnh đá viền văng ra · 1 lần / vết nứt
+function _wzChasmEdge(C) { if (C.edged || typeof _gcEdgeGap !== 'function' || _wzChasmLen(C) < C.L - 2) return; C.edged = true;
   const N = typeof GC_EDGE_N !== 'undefined' ? GC_EDGE_N : 10, x = C.x1, y = C.y1, e = 2;
   const side = y <= e ? 't' : y >= H - e ? 'b' : x <= e ? 'l' : 'r', hz = side === 't' || side === 'b', Ls = hz ? W : H, a = hz ? x : y, seg = Ls / N;
-  const sp = C.hw * 1.6 / Math.max(0.35, Math.abs(hz ? C.dy : C.dx));   // nửa bề rộng vết nứt đo DỌC theo mép (cắt chéo thì vết trên mép dài ra)
-  const i0 = Math.max(0, Math.floor((a - sp) / seg)), i1 = Math.min(N - 1, Math.floor((a + sp) / seg));
-  for (let i = i0; i <= i1; i++) _gcEdgeBreak(side, i, C.f, true);
+  const cs = Math.max(0.35, Math.abs(hz ? C.dy : C.dx)), sp = C.hw * 0.75 / cs;   // khe viền HẸP hơn vết nứt (vết nứt vẽ tràn qua viền phủ lên) — đo dọc theo mép, cắt chéo thì dài ra
+  C.ex = { side, a, sp: C.sz * 0.5 / cs, E: 17 * _wzU() };   // vùng cho vết nứt vẽ TRÀN qua dải viền (_wzDrawFloor)
+  _gcEdgeGap(side, a - sp, a + sp, C.sd);   // khoét KHE HỞ xuyên viền đúng bề ngang vết nứt
   playSample('ar_stone_break', 0.9); addShake(10, 12); }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
@@ -295,7 +295,10 @@ function _wzFloorClip() { const u = _wzU(), fr = (typeof FLOOR_R !== 'undefined'
 function _wzDrawFloor() { const u = _wzU();
   if (wzMud) _wzMudDraw(wzMud);
   for (const c of wzCraters) _wzCraterDraw(c);
-  if (wzChasms.length) { ctx.save(); ctx.beginPath(); const fr = (typeof FLOOR_R !== 'undefined' ? FLOOR_R : 0) * u; if (ctx.roundRect) ctx.roundRect(0, 0, W, H, fr); else ctx.rect(0, 0, W, H); ctx.clip();
+  if (wzChasms.length) { ctx.save(); ctx.beginPath(); const fr = (typeof FLOOR_R !== 'undefined' ? FLOOR_R : 0) * u; if (ctx.roundRect) ctx.roundRect(0, 0, W, H, fr); else ctx.rect(0, 0, W, H);
+    for (const C of wzChasms) { const X = C.ex; if (!X) continue; const a0 = X.a - X.sp, L2 = X.sp * 2, E = X.E;   // 🧱 vết nứt đã chạm mép: cho vẽ TRÀN qua dải viền ngay chỗ thoát ra (xuyên viền)
+      if (X.side === 't') ctx.rect(a0, -E, L2, E + 1); else if (X.side === 'b') ctx.rect(a0, H - 1, L2, E + 1); else if (X.side === 'l') ctx.rect(-E, a0, E + 1, L2); else ctx.rect(W - 1, a0, E + 1, L2); }
+    ctx.clip();
     for (const C of wzChasms) { _wzChasmDraw(C); _wzShockDraw(C); } ctx.restore(); }
   let dim = 0;   // 🌘 lấy đà: phép to cần hô (Explosion / thiên thạch / YSNP) → SÀN tối dần (meme + vòng phép vẫn sáng nổi), nổ xong sáng lại nhanh
   for (const f of fighters) { const G = f._wz && f._wz.big; if (!G || f.dead) continue;
