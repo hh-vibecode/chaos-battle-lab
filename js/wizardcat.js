@@ -22,7 +22,8 @@ const WZ = { FIRST: 60, EVERY: 108, BIG_REST: 50,
   WAVE_GO: 30, WAVE_T: 56, WAVE_END: 100, WAVE_DMG: 210, WAVE_HEAL: 100,
   MUD_GO: 30, MUD_GROW: 40, MUD_T: 360, MUD_END: 80, MUD_VULN: 1.2,
   YS_SHIELD: 300,   // 🛡️ (anh 12/12) khiên lúc hô YSNP
-  YS_SLAM: 198, YS_WAVE: 22, YS_LAG: 5, YS_OPEN: 40, YS_END: 250, YS_DMG: 231, YS_SZ: 120, YS_WHW: 58,
+  YS_SLAM: 198, YS_WAVE: 5, YS_LAG: 0,   // 💥 (anh 12/12 "nổ effect và sụp CÙNG LÚC") cả đường nứt sụp ~0.08s ngay lúc chưởng (trước: sóng chạy 22 tick, vết nứt trễ 5)
+  YS_OPEN: 40, YS_END: 250, YS_DMG: 231, YS_SZ: 120, YS_WHW: 58,
   BOULDERS_DMG: 100 };
 const WZ_COL = { fire: [255, 110, 40], water: [60, 180, 255], earth: [175, 220, 70] };
 const WZ_MIX = { 'fire+fire': [255, 70, 20], 'water+water': [40, 150, 255], 'earth+earth': [200, 170, 70], 'fire+water': [255, 225, 235], 'earth+fire': [255, 140, 40], 'earth+water': [150, 120, 70] };
@@ -382,7 +383,7 @@ function _wzChasmDraw(C) { const u = _wzU(), open = _wzChasmLen(C); if (open < 2
   const g = _wzCrackGeo(C), sz = g.sz, nx = g.nx, ny = g.ny, dx = C.dx, dy = C.dy, edge = open >= C.L - 1;
   for (const p of g.P) if (p.o < 0 && (p.d <= open || edge)) p.o = C.t;   // điểm nào sóng đi qua thì bắt đầu SỤT
   const V = g.P.filter(p => p.o >= 0); if (V.length < 2) return;
-  const wf = p => { const k = Math.min(1, (C.t - p.o) / 16); return 0.08 + 0.92 * k * k * (3 - 2 * k); };   // mới nứt = khe mảnh → sụt rộng dần
+  const wf = p => { const k = Math.min(1, (C.t - p.o) / 8); return 0.08 + 0.92 * k * k * (3 - 2 * k); };   // mới nứt = khe mảnh → sụt rộng dần
   const A = V.map(p => [p.x + nx * p.ja * wf(p), p.y + ny * p.ja * wf(p)]), Bq = V.map(p => [p.x - nx * p.jb * wf(p), p.y - ny * p.jb * wf(p)]), Cc = V.map(p => [p.x, p.y]);
   C.hole = [...A, ...Bq.slice().reverse()];   // 🕳️ đa giác LỖ SÀN (khung sau lớp sàn chừa ra)
   const farA = ny < 0, U = farA ? A : Bq, UW = V.map(p => (farA ? p.ja : p.jb) * wf(p)), LO = farA ? Bq : A;
