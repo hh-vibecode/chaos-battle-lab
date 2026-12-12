@@ -258,8 +258,8 @@ function _wzChasmEdge(C) { if (C.edged || typeof _gcEdgeGap !== 'function' || _w
   const N = typeof GC_EDGE_N !== 'undefined' ? GC_EDGE_N : 10, x = C.x1, y = C.y1, e = 2;
   const side = y <= e ? 't' : y >= H - e ? 'b' : x <= e ? 'l' : 'r', hz = side === 't' || side === 'b', Ls = hz ? W : H, a = hz ? x : y, seg = Ls / N;
   const cs = Math.max(0.35, Math.abs(hz ? C.dy : C.dx)), sp = C.hw * 0.75 / cs;   // khe viền HẸP hơn vết nứt (vết nứt vẽ tràn qua viền phủ lên) — đo dọc theo mép, cắt chéo thì dài ra
-  C.ex = { side, a, sp: C.sz * 0.5 / cs, E: 17 * _wzU() };   // vùng cho vết nứt vẽ TRÀN qua dải viền (_wzDrawFloor)
-  _gcEdgeGap(side, a - sp, a + sp, C.sd);   // khoét KHE HỞ xuyên viền đúng bề ngang vết nứt
+  C.ex = { side, a, sp: C.sz * 0.5 / cs, E: (side === 'b' ? 28 : 17) * _wzU() };   // cạnh dưới: phủ qua cả hàng dây đèn Noel dưới gờ   // vùng cho vết nứt vẽ TRÀN qua dải viền (_wzDrawFloor)
+  _gcEdgeGap(side, a - sp, a + sp, C.sd, a - C.ex.sp * 0.8, a + C.ex.sp * 0.8);   // khoét KHE HỞ xuyên viền đúng bề ngang vết nứt
   playSample('ar_stone_break', 0.9); addShake(10, 12); }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
@@ -358,6 +358,7 @@ function _wzChasmDraw(C) { const u = _wzU(), open = _wzChasmLen(C); if (open < 2
   const V = g.P.filter(p => p.o >= 0); if (V.length < 2) return;
   const wf = p => { const k = Math.min(1, (C.t - p.o) / 16); return 0.08 + 0.92 * k * k * (3 - 2 * k); };   // mới nứt = khe mảnh → sụt rộng dần
   const A = V.map(p => [p.x + nx * p.ja * wf(p), p.y + ny * p.ja * wf(p)]), Bq = V.map(p => [p.x - nx * p.jb * wf(p), p.y - ny * p.jb * wf(p)]), Cc = V.map(p => [p.x, p.y]);
+  C.hole = [...A, ...Bq.slice().reverse()];   // 🕳️ đa giác LỖ SÀN (khung sau lớp sàn chừa ra)
   const farA = ny < 0, U = farA ? A : Bq, UW = V.map(p => (farA ? p.ja : p.jb) * wf(p)), LO = farA ? Bq : A;
   const poly = () => { ctx.beginPath(); A.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); for (let i = Bq.length - 1; i >= 0; i--) ctx.lineTo(Bq[i][0], Bq[i][1]); ctx.closePath(); };
   const pl = (Q, lw, col) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); Q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
@@ -365,7 +366,7 @@ function _wzChasmDraw(C) { const u = _wzU(), open = _wzChasmLen(C); if (open < 2
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (hot > 0) { ctx.globalCompositeOperation = 'lighter'; pl(Cc, sz * 0.55, `rgba(255,150,40,${0.2 * hot * hot})`); ctx.globalCompositeOperation = 'source-over'; }
   ctx.strokeStyle = 'rgba(18,10,6,0.25)'; ctx.lineWidth = sz * 0.14; poly(); ctx.stroke();   // bóng tối ôm mép
-  ctx.fillStyle = '#040205'; poly(); ctx.fill();   // lòng vực
+  // lòng vực: KHÔNG tô gì — đây là LỖ SÀN (đăng ký ở _floorHoleFns bên dưới), sàn không vẽ ở đó nên canvas nền thật tự lộ ra (anh 12/12)
   ctx.save(); poly(); ctx.clip();
   const wall = (f, col) => { ctx.fillStyle = col; ctx.beginPath(); U.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); for (let i = U.length - 1; i >= 0; i--) ctx.lineTo(U[i][0], U[i][1] + UW[i] * f); ctx.closePath(); ctx.fill(); };
   wall(1.35, '#21170f'); wall(0.7, '#3d2d1f'); wall(0.32, '#5e4733'); wall(0.1, '#86694c');   // THÀNH VỰC phía xa: đá đất tối dần xuống sâu
@@ -573,3 +574,7 @@ function _wzPose(f) { const B = f._wz; if (!B) return null; const fc = _wzFace(f
     if (t < WZ.YS_SLAM) { const k = (t - (WZ.YS_SLAM - 6)) / 6; return [1, 1.03 + 0.03 * k, 0, -2 * k * _wzU(), (-0.07 - 0.04 * k) * fc]; }
     const d = t - WZ.YS_SLAM, k = d < 4 ? d / 4 : Math.max(0, 1 - (d - 10) / 18); return [1 + 0.07 * k, 1 - 0.12 * k, 0, 5 * k * _wzU(), (0.16 * k) * fc]; }
   return null; }
+
+// 🕳️ (anh 12/12) vực YSNP = LỖ SÀN thật: lớp sàn + viền chừa đúng đa giác vực → canvas nền phía sau tự lộ ra (không tô nền giả)
+function _wzFloorHoles() { let any = false; for (const C of wzChasms) { const P = C.hole; if (!P || P.length < 3) continue;   // gọi từ _floorHoleClip (js/game.js)
+  ctx.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0], P[i][1]); ctx.closePath(); any = true; } return any; }

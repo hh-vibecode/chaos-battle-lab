@@ -20393,7 +20393,8 @@ function _buildArenaEdge(){
     const gr=g.createLinearGradient(-r,-r,r,r); gr.addColorStop(0,AT.crys[0]); gr.addColorStop(0.5,AT.crys[1]); gr.addColorStop(1,AT.crys[2]); g.fillStyle=gr;
     g.beginPath(); g.moveTo(0,-r); g.lineTo(r,0); g.lineTo(0,r); g.lineTo(-r,0); g.closePath(); g.fill(); g.shadowBlur=0; g.strokeStyle='#1a1436'; g.lineWidth=1*u; g.stroke(); g.restore(); });
 }
-function _camDrawArenaEdge(){
+function _camDrawArenaEdge(){ ctx.save(); _floorHoleClip(); try{ _camDrawArenaEdge0(); } finally { ctx.restore(); } }   // 🕳️ viền cũng là sàn: lỗ sàn xuyên qua viền
+function _camDrawArenaEdge0(){
   if(bxIsle) return;   // 🏝️ rào viền đã biến mất cùng sân
   if(_sxUt()) return;   // 💀 Undertale: viền đá ẩn, khung trắng vẽ trong _floorDraw
   if(_rfOn()) return;   // 👁️ Friend Raid: sân tròn, viền vẽ trong _rfFloor
@@ -20540,8 +20541,9 @@ function _atFloorExtra(g){ const u=W/480;   // (anh 26/11: sân TRƠN, ít chi t
 // trang trí động quanh sân (mỗi khung) — toạ độ WORLD
 function _atFloorAnim(){ if(ARENA_THEME==='hell'){ _hellFloorAnim(); return; } if(!_isXmas()) return; const u=W/480, y=H+14*u;   // 🎄 dây đèn Noel nhấp nháy dọc gờ trước của sân
   ctx.save(); const C=['#ff4d4d','#3ddc84','#ffd54f','#4fc3f7'];
-  ctx.strokeStyle='rgba(20,40,30,0.8)'; ctx.lineWidth=1*u; ctx.beginPath(); for(let i=0;i<=24;i++){ const x=-13*u+(W+26*u)*i/24; ctx.lineTo(x,y+Math.sin(i*Math.PI)*0+(i%2?3*u:0)); } ctx.stroke();
-  for(let i=0;i<24;i++){ const x=-13*u+(W+26*u)*(i+0.5)/24, on=((Math.floor(tick/20)+i)%3)!==0, c=C[i%4]; ctx.globalAlpha=on?1:0.35; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y+2*u,2.4*u,0,Math.PI*2); ctx.fill();
+  const _gap=x=>_gcEdgeGaps.some(G=>G.side==='b' && x>G.v0-4*u && x<G.v1+4*u);   // 🕳️ (anh 12/12) viền dưới bị vết nứt xuyên qua → dây đèn ĐỨT, mất bóng ở đúng khoảng đó
+  ctx.strokeStyle='rgba(20,40,30,0.8)'; ctx.lineWidth=1*u; ctx.beginPath(); let _pen=false; for(let i=0;i<=24;i++){ const x=-13*u+(W+26*u)*i/24, yy=y+(i%2?3*u:0); if(_gap(x)){ _pen=false; continue; } if(_pen) ctx.lineTo(x,yy); else { ctx.moveTo(x,yy); _pen=true; } } ctx.stroke();
+  for(let i=0;i<24;i++){ const x=-13*u+(W+26*u)*(i+0.5)/24, on=((Math.floor(tick/20)+i)%3)!==0, c=C[i%4]; if(_gap(x)) continue; ctx.globalAlpha=on?1:0.35; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y+2*u,2.4*u,0,Math.PI*2); ctx.fill();
     if(on){ ctx.globalAlpha=0.35; ctx.beginPath(); ctx.arc(x,y+2*u,6*u,0,Math.PI*2); ctx.fill(); } }
   ctx.restore(); }
 function _skyBuild(vw,vh){
@@ -20668,7 +20670,13 @@ function _floorBuild(){ const u=W/480, ML=60*u, MT=30*u, MB=210*u;
   _paintFloorTop(g);
   return {c,ML,MT,MB,th:ARENA_THEME};
 }
-function _floorDraw(){   // toạ độ WORLD (sau camera)
+// 🕳️ (anh 12/12, LUẬT) SÀN LÀ 1 LỚP NẰM TRÊN CANVAS NỀN: chỗ sàn MẤT thì KHÔNG VẼ SÀN ở đó → canvas nền thật bên dưới tự lộ ra.
+//    KHÔNG tô nền giả (màu đen / _skyRepaint / ảnh chụp nền) vào lỗ. Module nào làm thủng sàn → đăng ký hàm vào _floorHoleFns:
+//    fn() thêm các subpath lỗ (toạ độ WORLD) vào path đang mở, trả true nếu có lỗ. Sàn + viền (+ dây đèn) vẽ trong clip 'evenodd' chừa các lỗ.
+const _floorHoleFns=[()=>typeof _wzFloorHoles==='function' && _wzFloorHoles()];   // 🧙 vực YOU SHALL NOT PASS (js/wizardcat.js nạp trước game.js nên khai ở đây)
+function _floorHoleClip(){ if(!_floorHoleFns.length) return false; ctx.beginPath(); ctx.rect(-W*4,-H*4,W*9,H*9); let any=false; for(const fn of _floorHoleFns){ try{ if(fn()) any=true; }catch(e){} } if(any) ctx.clip('evenodd'); return any; }
+function _floorDraw(){ ctx.save(); _floorHoleClip(); try{ _floorDraw0(); } finally { ctx.restore(); } }
+function _floorDraw0(){   // toạ độ WORLD (sau camera)
   if(bxIsle){ _bxIsleDraw(); return; }   // 🏝️ sau DEATH PUNCH: chỉ còn mảnh sân lơ lửng
   if(_sxFloorUT()) return;   // 💀 thế giới Undertale: đen tuyền + khung trắng
   if(_rfOn()){ _rfFloor(); return; }   // 👁️ Friend Raid: tảng đá xám tròn lơ lửng
@@ -21071,7 +21079,7 @@ function _gcGapPoly(G){ const u=W/480, O=_edgeM+2, din=5*u, n=6, P=[];
   return P; }
 function _gcGapCut(g,G){ const S=_ARENA_SS, M=_edgeM, P=_gcGapPoly(G);
   g.save(); g.globalCompositeOperation='destination-out'; g.setTransform(S,0,0,S,M*S,M*S); g.fillStyle='#000'; g.beginPath(); P.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.restore(); }
-function _gcEdgeGap(side,a0,a1,sd){ if(!_edgeCache) _buildArenaEdge(); const G={side,a0,a1,sd}; _gcEdgeGaps.push(G);
+function _gcEdgeGap(side,a0,a1,sd,v0,v1){ if(!_edgeCache) _buildArenaEdge(); const G={side,a0,a1,sd,v0:v0??a0,v1:v1??a1};   // v0..v1 = bề ngang vết nứt thật trên mép (dây đèn đứt theo khoảng này) _gcEdgeGaps.push(G);
   if(_gcEdgeBroken && _gcEdgeBroken.src===_edgeCache) _gcGapCut(_gcEdgeBroken.c.getContext('2d',{willReadFrequently:true}),G); else _gcEdgeRebake();
   const u=W/480, hz=side==='t'||side==='b', sh=[];   // 🪨 mảnh viền đá văng ra ngoài rồi rơi (ảnh Blender)
   if(_fdOk('floor_chunks')) for(let j=0;j<7;j++){ const h=k=>_skH(sd*0.37+j*5.3+k*11.1), al=a0+(a1-a0)*h(1), cx=hz?al:side==='l'?-6*u:W+6*u, cy=side==='t'?-6*u:side==='b'?H+6*u:al;
