@@ -157,7 +157,8 @@ function _wzBigStart(f, B, combo) { const e = _wzTarget(f);
   if (combo === 'boulders') { playSample('wz_charge', 0.7); _wzName(f, 'ROCK BARRAGE', '#c5e1a5'); }
   if (combo === 'earth+earth') { B.ysnp = true; f._wzYsImm = true; f._wzShield = WZ.YS_SHIELD; f._wzArmN = WZ_ARM_N; f._wzArmT = 0; G.px = f.x; G.py = f.y; f.stun = 0;   // 🛡️ (anh 12/12) lúc HÔ: miễn khống chế + đẩy lùi, khiên 300 máu — mất khi chưởng xuống
     playSample('wz_ysnp', 1.0); playSample('wz_quake', 0.5, 2.0);
-    const dx = G.tx - f.x, dy = G.ty - f.y, L = Math.hypot(dx, dy) || 1; G.dx = dx / L; G.dy = dy / L; G.x0 = f.x + G.dx * f.size * 1.15; G.y0 = f.y + f.size * 0.6 + G.dy * f.size * 0.6; } }
+    const dx = G.tx - f.x, dy = G.ty - f.y, L = Math.hypot(dx, dy) || 1; G.dx = dx / L; G.dy = dy / L; G.x0 = f.x + G.dx * f.size * 1.15; G.y0 = f.y + f.size * 0.6 + G.dy * f.size * 0.6;
+    const [x1, y1] = _wzRayEdge(G.x0, G.y0, G.dx, G.dy); G.x1 = x1; G.y1 = y1; G.L = Math.hypot(x1 - G.x0, y1 - G.y0); G.sd = tick; } }   // 📏 (anh 12/12) đường nứt CHỐT lúc bắt đầu hô — vết nứt sáng lan dần theo đường này
 function _wzName(f, txt, col) { floatTexts.push(_ftFollow({ x: f.x, y: f.y - f.size - 30, text: txt, color: col, life: 70, big: true }, f)); }
 function _wzBigEnd(f, B) { B.big = null; B.cd = WZ.BIG_REST; _wzYsGuardOff(f); }
 function _wzYsGuardOff(f) { f._wzYsImm = false; f._wzShield = 0; }
@@ -218,10 +219,10 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
     case 'earth+earth': {   // 🧙‍♂️ YOU SHALL NOT PASS (anh 09/12): hô → "PASS!" CHƯỞNG mạnh xuống sàn → sóng xung kích lao về phía địch (gây dame) → vết nứt lớn lan theo đúng đường sóng
       if (t < WZ.YS_SLAM && G.px != null) { f.x = G.px; f.y = G.py; f.stun = 0; }   // 🛡️ đang hô: đứng vững (không bị đẩy lùi / choáng)
       if (t === WZ.YS_SLAM) _wzYsGuardOff(f);
-      if (t === WZ.YS_SLAM) { if (live) { const ddx = G.e.x - f.x, ddy = G.e.y - f.y, LL = Math.hypot(ddx, ddy) || 1; G.dx = ddx / LL; G.dy = ddy / LL; f._lastFacingLeft = G.e.x < f.x;   // ngắm lại ĐÚNG lúc chưởng (địch đã đi trong lúc hô)
-          G.x0 = f.x + G.dx * f.size * 1.15; G.y0 = f.y + f.size * 0.6 + G.dy * f.size * 0.6; }
-        const [x1, y1] = _wzRayEdge(G.x0, G.y0, G.dx, G.dy), L = Math.hypot(x1 - G.x0, y1 - G.y0);
+      if (t === WZ.YS_SLAM) { f._lastFacingLeft = G.dx < 0;   // (anh 12/12) KHÔNG ngắm lại: nứt đúng đường đã lan lúc hô
+        const x1 = G.x1, y1 = G.y1, L = G.L;
         const C = { x0: G.x0, y0: G.y0, x1, y1, L, dx: G.dx, dy: G.dy, sz: WZ.YS_SZ * u, hw: WZ.YS_SZ * u * 0.36, t: 0, f, sd: tick, hit: new Set() }; wzChasms.push(C);
+        if (live) { C.hit.add(G.e); _wzHit(f, G.e, WZ.YS_DMG); G.e.vx = G.dx * 9 * u * 0.6; G.e.vy = G.dy * 9 * u * 0.6; }   // 🎯 (anh 12/12 "phạm vi nhận dame thì chắc chắn nhận") mục tiêu LUÔN ăn dame dù đã chạy khỏi đường nứt — đường nứt chỉ là hiệu ứng
         playSample('wz_collapse', 1.0, 1.4); playSample('se_quake', 0.7, 1.2); addShake(20, 21); hitStopFrames = Math.max(hitStopFrames, 6);
         _wzSh('ysnp', G.x0, G.y0, 84 * u, { flip: G.dx < 0, rot: Math.max(-0.5, Math.min(0.5, Math.atan2(G.dy, Math.abs(G.dx)))) * (G.dx < 0 ? -1 : 1) });   // tia nứt quạt theo hướng chưởng (nghiêng tối đa ~30°)
         _wzRelease(f, G, [255, 250, 225]);   // ✦ đầu gậy loé trắng (Gandalf)
@@ -288,6 +289,27 @@ function _wzChasmEdge(C) { if (C.edged || typeof _gcEdgeGap !== 'function' || _w
   C.ex = { side, a, sp: C.sz * 0.5 / cs, E: (side === 'b' ? 28 : 17) * _wzU() };   // cạnh dưới: phủ qua cả hàng dây đèn Noel dưới gờ   // vùng cho vết nứt vẽ TRÀN qua dải viền (_wzDrawFloor)
   _gcEdgeGap(side, a - sp, a + sp, C.sd, a - C.ex.sp * 0.8, a + C.ex.sp * 0.8);   // khoét KHE HỞ xuyên viền đúng bề ngang vết nứt
   playSample('ar_stone_break', 0.9); addShake(10, 12); }
+// ⚡ (anh 12/12, mẫu: khe nứt năng lượng toả nhánh) LÚC HÔ: vết nứt PHÁT SÁNG lan dần theo đường đã chốt (tới mép ~0.3s trước nhịp chưởng),
+//    nhánh nứt toả 2 bên, đốm sáng bốc lên, chập chờn · NHỊP CUỐI (chưởng): loé sáng cả đường rồi tắt nhanh — cùng lúc vực sụp (_wzChasmDraw). Màu phép Đất (vàng-xanh, lõi trắng). Không Math.random.
+function _wzYsCrackDraw(f, G) { const u = _wzU(), t = G.t, T = WZ.YS_SLAM, sd = G.sd || 0, dx = G.dx, dy = G.dy, nx = -dy, ny = dx;
+  const burst = t >= T ? Math.max(0, 1 - (t - T) / 14) : 0; if (t >= T && burst <= 0) return;
+  const p = t >= T ? 1 : _wzEase(Math.min(1, t / (T - 20))), len = G.L * p, ramp = Math.min(1, t / (T * 0.9)), fl = 0.75 + 0.25 * _wzH(Math.floor(tick / 2), sd);
+  const N = Math.max(4, Math.round(G.L / (16 * u))), P = [];
+  for (let i = 0; i <= N; i++) { const d = G.L * i / N; if (d > len + 1e-6) { const d0 = G.L * (i - 1) / N; if (len > d0) P.push([G.x0 + dx * len, G.y0 + dy * len]); break; } const j = (i === 0 ? 0 : (_wzH(i, sd) - 0.5) * 9 * u); P.push([G.x0 + dx * d + nx * j, G.y0 + dy * d + ny * j]); }
+  if (P.length < 2) return;
+  const line = (Q, w, c) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); Q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const A = (0.5 + 0.5 * ramp) * fl + burst * 1.2, W0 = (3.2 + 4.5 * ramp + burst * 7) * u;
+  ctx.globalCompositeOperation = 'source-over'; line(P, W0 * 1.25, `rgba(20,40,8,${Math.min(0.6, 0.45 * A)})`);   // rãnh tối dưới vệt sáng (để màu không bệt trắng trên nền tím)
+  ctx.globalCompositeOperation = 'lighter';
+  line(P, W0 * 3.6, `rgba(70,200,10,${Math.min(0.45, 0.22 * A)})`); line(P, W0 * 1.5, `rgba(140,255,40,${Math.min(0.95, 0.75 * A)})`); line(P, W0 * 0.45, `rgba(235,255,190,${Math.min(1, 0.9 * A)})`);
+  for (let i = 1; i < P.length - 1; i++) { if (_wzH(i * 3, sd) < 0.35) continue; const sg = _wzH(i, sd + 7) < 0.5 ? 1 : -1, bl = (12 + 26 * _wzH(i * 5, sd)) * u * (0.5 + 0.5 * ramp + burst);   // nhánh nứt toả 2 bên
+    let [x, y] = P[i]; const Q = [[x, y]]; for (let q = 1; q <= 3; q++) { const a = Math.atan2(ny * sg, nx * sg) + (_wzH(i * 7 + q, sd) - 0.5) * 1.1 + (dx * sg * 0.35); x += Math.cos(a) * bl / 3; y += Math.sin(a) * bl / 3; Q.push([x, y]); }
+    line(Q, W0 * 1.2, `rgba(110,240,30,${Math.min(0.7, 0.45 * A)})`); line(Q, W0 * 0.35, `rgba(230,255,180,${Math.min(1, 0.8 * A)})`); }
+  for (let i = 0; i < 16; i++) { const ph = ((tick + i * 13) % 40) / 40, d = _wzH(i, sd + Math.floor((tick + i * 13) / 40)) * len, side = (_wzH(i + 3, sd) - 0.5) * 18 * u;   // đốm sáng bốc lên
+    const x = G.x0 + dx * d + nx * side, y = G.y0 + dy * d + ny * side - ph * 26 * u, r = (1.4 + 1.2 * _wzH(i, 5)) * u * (1 - ph);
+    ctx.fillStyle = `rgba(160,255,70,${(1 - ph) * 0.9 * Math.min(1, A)})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore(); }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
   for (const o of _wzFoes(C.f)) { if (C.hit.has(o)) continue; const px = o.x - C.x0, py = o.y - C.y0, al = px * dx + py * dy, pp = Math.abs(px * -dy + py * dx), r = (o.size || 20) * 0.6;
@@ -327,6 +349,7 @@ function _wzDrawFloor() { const u = _wzU();
       if (X.side === 't') ctx.rect(a0, -E, L2, E + 1); else if (X.side === 'b') ctx.rect(a0, H - 1, L2, E + 1); else if (X.side === 'l') ctx.rect(-E, a0, E + 1, L2); else ctx.rect(W - 1, a0, E + 1, L2); }
     ctx.clip();
     for (const C of wzChasms) { _wzChasmDraw(C); _wzShockDraw(C); } ctx.restore(); }
+  for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.L && !f.dead) _wzYsCrackDraw(f, G); }   // ⚡ vết nứt SÁNG lan dần lúc hô
   let dim = 0;   // 🌘 lấy đà: phép to cần hô (Explosion / thiên thạch / YSNP) → SÀN tối dần (meme + vòng phép vẫn sáng nổi), nổ xong sáng lại nhanh
   for (const f of fighters) { const G = f._wz && f._wz.big; if (!G || f.dead) continue;
     const H0 = G.combo === 'fire+fire' ? WZ.EXP_HIT : G.combo === 'earth+fire' ? WZ.MET_HIT : G.combo === 'earth+earth' ? WZ.YS_SLAM : 0; if (!H0) continue;
