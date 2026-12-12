@@ -10702,7 +10702,7 @@ function _ivScreen(){ const q=ivV; if(!q) return; const ms=performance.now()-q.t
   for(const [o,sn] of q.snap){ const hb=sn.hb; if(!hb || (o.dead && !q.foes.includes(o))) continue; const fi=q.foes.indexOf(o); let hp=o.hp;
     if(fi>=0){ const D=q.dis.get(o); const pr=D&&D.cells?D.i/Math.max(1,D.cells.length):(ms>=IV_T.dis0+fi*IV_T.disStep?1:0); if(pr>=1 && (!D||!D.cells||ms>D.cells[D.cells.length-1].rt+80)) continue; hp=(q.killed?0:o.hp)*(1-pr); }
     const Mb=(o===f?new DOMMatrix().multiplySelf(Z).translateSelf(dX,dY-bob):new DOMMatrix().multiplySelf(Z)).multiplySelf(sn.cam); ctx.setTransform(Mb);
-    _hpBarPaint(hb.x,hb.hy,hb.bw,hb.h,{hp:Math.max(0,hp), max:o.maxHp, trail:Math.max(hp,o._hpTrail||hp), num:hb.n, ncol:'#ffffff', col:_hpCol(Math.max(0,hp)/o.maxHp)}); }
+    _hpBarPaint(hb.x,hb.hy,hb.bw,hb.h,{hp:Math.max(0,hp), max:o.maxHp, trail:Math.max(hp,o._hpTrail||hp), num:hb.n, sh:o._wzShield||0, ncol:(o._wzShield||0)>0?'#bbdefb':'#ffffff', col:_hpCol(Math.max(0,hp)/o.maxHp)}); }
   ctx.restore(); }
 function _mwPurpleDraw(){
   const q=mwPurple;
@@ -14813,7 +14813,7 @@ function _xcDark(u){ for(const f of fighters){ const X=f._xc; if(!X || f.dead ||
       ctx.fillStyle=g2; ctx.beginPath(); ctx.ellipse(cx,f.y+sz*0.6,r1*1.3,r1*0.5,0,0,Math.PI*2); ctx.fill(); }
     ctx.restore();
     if(!duoCtx) for(const o of fighters){ const hb=o._hbLast; if(!hb || o.dead) continue;
-      _hpBarPaint(hb.x,hb.hy,hb.bw,hb.h,{hp:Math.max(0,o.hp), max:o.maxHp, trail:Math.max(o.hp,o._hpTrail||o.hp), num:hb.n, ncol:'#ffffff', col:ffa3Ctx?_teamColor(o.team):_hpCol(Math.max(0,o.hp)/o.maxHp)});
+      _hpBarPaint(hb.x,hb.hy,hb.bw,hb.h,{hp:Math.max(0,o.hp), max:o.maxHp, trail:Math.max(o.hp,o._hpTrail||o.hp), num:hb.n, sh:o._wzShield||0, ncol:(o._wzShield||0)>0?'#bbdefb':'#ffffff', col:ffa3Ctx?_teamColor(o.team):_hpCol(Math.max(0,o.hp)/o.maxHp)});
       _cdPaint(o,hb.x-hb.bw/2,hb.hy+hb.h+hb.h*0.45,hb.bw); }
     break; } }
 // ✨ DỒN TỤ LỰC (anh 08/12, mẫu Saber): dải sáng tím-hồng + hạt vàng sinh ra KHẮP MÀN HÌNH (ngoài mép vào), xoáy cong rồi tăng tốc hút vào lưỡi kiếm.
