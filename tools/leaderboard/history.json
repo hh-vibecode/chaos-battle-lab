@@ -2494,6 +2494,17 @@
    "t": 26.7,
    "src": "render",
    "at": "2026-12-11T03:31:59.296Z"
+  },
+  {
+   "title": "Wizard Cat vs Duolingo - Meme Battle",
+   "k": "wizard cat vs duolingo meme battle",
+   "win": [
+    "wizardcat"
+   ],
+   "seed": 12,
+   "t": 22.5,
+   "src": "render",
+   "at": "2026-12-12T01:49:59.139Z"
   }
  ]
 }

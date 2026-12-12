@@ -12009,6 +12009,15 @@ function _hellFloorAnim(){ const u=W/480, t=tick, beat=Math.pow(Math.max(0,Math.
     ctx.fillStyle='#8a0606'; const hang=Math.min(1,ph*3); ctx.beginPath(); ctx.ellipse(x,y0+2*u*hang,1.6*u,(2+3*hang)*u,0,0,6.283); ctx.fill();   // giọt đọng lớn dần dưới gờ
     if(ph>0.33){ const e=(ph-0.33)/0.67; ctx.globalAlpha=1-e; ctx.beginPath(); ctx.ellipse(x,y0+6*u+e*e*120*u,1.5*u,2.6*u,0,0,6.283); ctx.fill(); ctx.globalAlpha=1; } }   // rơi xuống vực
   ctx.restore(); }
+function _feRoarStep(f,foes){
+  { const el=FE_WAVES*FE_WAVE_GAP-f._feRoar; f._feRoar--; f.vx*=0.3; f.vy*=0.3; f._frCD=Math.max(f._frCD||0,20);   // đứng gầm, không lướt
+    if(el%FE_WAVE_GAP===0){ const _tr=f._feN||1; feWaves.push({x:f.x,y:f.y,t:0,T:_tr>=2?28:46,R0:f.size*0.9,tier:_tr,sd:tick}); addShake(_tr>=2?5:4,8);
+      if(_tr>=2 && el===0){ f._feQuake={t:0}; playSample('se_shockwave',0.9,1.0); }   // 🔊💥 bậc 2 (anh 01/12 "nổ các cạnh sàn"): sóng chấn lan ra PHÁ VIỀN SÂN (như Boxing Cat ≥500), không nứt giữa sân
+      if(f.hp<f.maxHp){ const _h=Math.min(50,f.maxHp-f.hp); f.hp+=_h; floatTexts.push(_ftFollow({x:f.x,y:f.y-f.size,text:'+'+_h,color:'#69f0ae',life:40,isDmg:true},f)); }   // 💚 (anh 01/12) mỗi luồng gầm hồi 50 máu
+      for(const u of foes()){ u.takeDamage(FE_WAVE_DMG+FE_WAVE_UP*(_tr-1),f);   // +20 dame / luồng mỗi lần gầm
+        const dx=u.x-f.x, dy=u.y-f.y, d=Math.hypot(dx,dy)||1;
+        if(fighters.includes(u)){ u.vx=(u.vx||0)+dx/d*FE_PUSH; u.vy=(u.vy||0)+dy/d*FE_PUSH; } else { u.x+=dx/d*FE_PUSH*3; u.y+=dy/d*FE_PUSH*3; } } } }
+}
 function _feTick(f){
   if(f.dead){ if(f._feBomb && f._feBomb.S0) f.size=f._feBomb.S0; return; }
   if(f._feRoarCD===undefined){ f._feRoarCD=180; f._feCornerCD=[0,0,0,0]; f._feRoar=0; for(const im of FE_FORM) if(!im.src) im.src=im._src; _feBoomLoad(); _feBJLoad(); if(fighters.some(x=>x.type==='beluga')) _blCryImg(); }   // nạp sẵn form / cutscene nổ / mèo khóc ngay đầu trận
@@ -12018,15 +12027,16 @@ function _feTick(f){
   if(f._feQuake){ const Q=f._feQuake, R=++Q.t*Math.hypot(W,H)/40, N=GC_EDGE_N;   // vòng chấn lan tới đâu, đoạn viền (trên / trái / phải) ở đó vỡ
     for(let j=0;j<N;j++){ const a=(j+0.5)*W/N, b=(j+0.5)*H/N; if(Math.hypot(a-f.x,0-f.y)<R) _gcEdgeBreak('t',j,f); if(Math.hypot(0-f.x,b-f.y)<R) _gcEdgeBreak('l',j,f); if(Math.hypot(W-f.x,b-f.y)<R) _gcEdgeBreak('r',j,f); }
     if(R>Math.hypot(W,H)*1.1) f._feQuake=null; }
-  if(f._feBomb){ _feBombTick(f,foes()); return; }   // 💣 đang tích tụ / bay / nổ: không làm gì khác
+  if(f._feBomb){ _feBombTick(f,foes()); const _B=f._feBomb;   // 💣 đang tích tụ / bay / nổ: không làm gì khác — TRỪ GẦM:
+    if(_B && _B.ph!=='boom'){   // 🔊 (anh 12/12 "nó có gầm aoe mà… kể cả khi tích tụ nó vẫn gầm được") hồi gầm VẪN CHẠY suốt chuỗi bom (biến form → vỡ sân → đi → tụ);
+      //    tới lượt thì gầm ngay khi đã sang sân mới (chờ 2s ở Huyết Nguyệt / đi xuống / đang tụ), không đổi form; gầm dở lúc phóng thì gầm nốt
+      const _ok=_B.ph==='chg' || _B.ph==='go' || (_B.ph==='shat' && _B.t>=FE_SHAT_T);
+      if(f._feRoar>0){ if(_ok || _B.ph==='fly') _feRoarStep(f,foes); }
+      else if(f._feRoarCD>0) f._feRoarCD--;
+      else if(_ok){ f._feRoarCD=FE_ROAR_CD; f._feRoar=FE_WAVES*FE_WAVE_GAP; playSample('fe_roar',0.85,1.8); } }
+    return; }
   // 🔊 GẦM
-  if(f._feRoar>0){ const el=FE_WAVES*FE_WAVE_GAP-f._feRoar; f._feRoar--; f.vx*=0.3; f.vy*=0.3; f._frCD=Math.max(f._frCD||0,20);   // đứng gầm, không lướt
-    if(el%FE_WAVE_GAP===0){ const _tr=f._feN||1; feWaves.push({x:f.x,y:f.y,t:0,T:_tr>=2?28:46,R0:f.size*0.9,tier:_tr,sd:tick}); addShake(_tr>=2?5:4,8);
-      if(_tr>=2 && el===0){ f._feQuake={t:0}; playSample('se_shockwave',0.9,1.0); }   // 🔊💥 bậc 2 (anh 01/12 "nổ các cạnh sàn"): sóng chấn lan ra PHÁ VIỀN SÂN (như Boxing Cat ≥500), không nứt giữa sân
-      if(f.hp<f.maxHp){ const _h=Math.min(50,f.maxHp-f.hp); f.hp+=_h; floatTexts.push(_ftFollow({x:f.x,y:f.y-f.size,text:'+'+_h,color:'#69f0ae',life:40,isDmg:true},f)); }   // 💚 (anh 01/12) mỗi luồng gầm hồi 50 máu
-      for(const u of foes()){ u.takeDamage(FE_WAVE_DMG+FE_WAVE_UP*(_tr-1),f);   // +20 dame / luồng mỗi lần gầm
-        const dx=u.x-f.x, dy=u.y-f.y, d=Math.hypot(dx,dy)||1;
-        if(fighters.includes(u)){ u.vx=(u.vx||0)+dx/d*FE_PUSH; u.vy=(u.vy||0)+dy/d*FE_PUSH; } else { u.x+=dx/d*FE_PUSH*3; u.y+=dy/d*FE_PUSH*3; } } } }
+  if(f._feRoar>0) _feRoarStep(f,foes);
   else if(--f._feRoarCD<=0 && !((f._frDashT||0)>0)){ f._feRoarCD=FE_ROAR_CD; const _n=(f._feN||0)+1;
     if(_n>=FE_BOMB_AT && !f._feBombDone && _feBombStart(f,foes())){ f._feN=_n; _feFormSet(f,3); return; }   // 💣 lần gầm thứ 3: BOM VĨ THÚ (form 3)
     f._feN=Math.min(_n,FE_BOMB_AT-1+ (f._feBombDone?1:0)); if(f._feN<=2 && (f._feForm||0)<f._feN) _feFormSet(f,f._feN); f._feRoar=FE_WAVES*FE_WAVE_GAP; playSample('fe_roar',0.85,1.8); addShake(5,FE_WAVES*FE_WAVE_GAP); }   // rung ≤5: >5 bật chớp trắng hình vuông cỡ sàn (trên nền đen thành tấm xám)
