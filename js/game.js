@@ -29226,7 +29226,8 @@ class Fighter {
       { const _hh=dh*Math.abs(scaleY||1)/2; this._visHalf=this._visHalf ? this._visHalf+(_hh-this._visHalf)*0.15 : _hh; }   // 🩸 nửa chiều cao HÌNH thật (mượt) → thanh máu nằm trên đỉnh hình, không đè người (anh 04/12)
       if(this.type==='shieldcat') this._shcXf={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 🛡️ khung vừa vẽ → miệng (chữ A) + mặt khiên (tia keng)
       if(this.type==='normallarry') this._nlVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 📺 đầu điều khiển (đèn hồng ngoại)
-      if(this.type==='wizardcat') this._wzVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 🧙 khung vừa vẽ → bàn chân phép ra
+      if(this.type==='wizardcat') this._wzVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};
+      this._bodyVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY};   // 🖼️ (12/12) khung thân THẬT vừa vẽ của MỌI meme — CHỈ dùng để VẼ (vd vòng dây leo trói chân), logic không được đọc   // 🧙 khung vừa vẽ → bàn chân phép ra
       if(this.type==='bruceleecat') this._kfVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 🥋 khung clip vừa vẽ → dải mực bám nắm đấm
       if(this.type==='gigachad') this._gcVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft, punch:img===GC_PUNCH};   // 🗿 khung hình THẬT vừa vẽ → máy quay / chân chạm sàn / VFX nắm đấm dùng
       // 👁️ MR. FOLK: chốt TOẠ ĐỘ THẾ GIỚI của 2 con mắt để tia laze bắn ra ĐÚNG từ mắt. Tỉ lệ (u,v) đo THẲNG

@@ -336,26 +336,21 @@ function _wzYsCrackDraw(f, G) { const u = _wzU(), t = G.t, T = WZ.YS_SLAM, sd = 
     const x = G.x0 + G.dx * d - G.dy * side + Math.sin(ph * 6 + i) * 4 * u, y = G.y0 + G.dy * d + G.dx * side - ph * 34 * u, tw = 0.5 + 0.5 * Math.sin(tick * 0.4 + i * 2.3), r = (1.1 + 1.3 * _wzH(i, 7)) * u;
     ctx.fillStyle = `rgba(170,255,90,${Math.min(1, Math.sin(ph * Math.PI) * (0.4 + 0.6 * tw) * Math.min(1, A))})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore(); }
-// 🌿 (anh 12/12 "cây dây leo mọc ra quấn người meme địch, không cho di chuyển, vẫn tấn công được") 4 sợi dây leo xanh viền mực + lá, mọc từ chân xoắn lên quanh thân;
-//    nhịp chưởng → dây đứt, rụng mờ trong ~0.3s. Chỉ là hình (khoá di chuyển ở _wzWorldTick). Không Math.random.
+// 🌿 (anh 12/12 "dây leo quấn địch, khoá di chuyển, vẫn đánh được" · "không đè / lấn vào ảnh meme, đơn giản") kiểu TRÓI CHÂN quen thuộc:
+//    VÒNG DÂY LEO nằm bẹt trên sàn ngay dưới chân (lớp sàn, dưới ảnh meme) + 6 chồi ngắn cuộn lên quanh mép vòng (thấp, ngoài viền ảnh) · nhịp chưởng → đứt, mờ ~0.3s. Không Math.random.
 function _wzVineDraw(G) { const e = G.re, u = _wzU(); if (!e || (e.dead && G.rEnd == null)) return; const t = G.t;
-  const grow = _wzEase(Math.min(1, (t - G.rt) / 22)), cut = G.rEnd != null ? Math.min(1, (t - G.rEnd) / 18) : 0; if (cut >= 1) return;
-  const sz = e.size, cx = e.x, foot = e.y + sz * 0.9, Hh = sz * 1.55, rw = sz * 0.62;
-  ctx.save(); ctx.globalAlpha *= 1 - cut; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const grow = _wzEase(Math.min(1, (t - G.rt) / 18)), cut = G.rEnd != null ? Math.min(1, (t - G.rEnd) / 18) : 0; if (cut >= 1 || grow <= 0) return;
+  const BV = e._bodyVis, sz = e.size, cx = BV ? BV.x : e.x, cy = BV ? BV.y + Math.abs(BV.h) / 2 - sz * 0.05 : e.y + sz, rx = (BV ? Math.abs(BV.w) * 0.55 : sz) * (0.6 + 0.4 * grow), ry = rx * 0.3;   // đặt theo ĐÁY khung ảnh thật
   const smooth = Q => { ctx.beginPath(); ctx.moveTo(Q[0][0], Q[0][1]); for (let q = 1; q < Q.length - 1; q++) ctx.quadraticCurveTo(Q[q][0], Q[q][1], (Q[q][0] + Q[q + 1][0]) / 2, (Q[q][1] + Q[q + 1][1]) / 2); ctx.lineTo(Q[Q.length - 1][0], Q[Q.length - 1][1]); };
-  const stroke3 = (Q, k) => { smooth(Q); ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = 7.5 * u * k; ctx.stroke(); ctx.strokeStyle = '#2f8a2a'; ctx.lineWidth = 5 * u * k; ctx.stroke(); ctx.strokeStyle = '#86dd5e'; ctx.lineWidth = 1.6 * u * k; ctx.stroke(); };
-  const leaf = (x, y, a, Lf) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#3fa535'; ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = 1.5 * u;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Lf * 0.5, -Lf * 0.42, Lf * 1.15, 0); ctx.quadraticCurveTo(Lf * 0.5, Lf * 0.42, 0, 0); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#86dd5e'; ctx.lineWidth = 0.9 * u; ctx.beginPath(); ctx.moveTo(Lf * 0.1, 0); ctx.lineTo(Lf * 0.95, 0); ctx.stroke(); ctx.restore(); };
-  for (let v = 0; v < 2; v++) { const sg = v ? 1 : -1, ph = (v ? 0.15 : 0.85) * Math.PI, top = 0.88 * grow, P = [];   // 2 dây quấn CHÉO nhau (chữ X trói người)
-    for (let q = 0; q <= 16; q++) { const s2 = q / 16 * top, a = ph + sg * s2 * Math.PI * 1.5, drop = cut * (1 - s2) * sz * 0.6; P.push([cx + Math.cos(a) * rw * (1.02 - 0.3 * s2), foot - s2 * Hh + drop, Math.sin(a)]); }
-    const runs = []; let cur = null; for (const pt of P) { const fr = pt[2] > -0.15; if (!cur || cur.fr !== fr) { cur = { fr, Q: cur ? [cur.Q[cur.Q.length - 1]] : [] }; runs.push(cur); } cur.Q.push(pt); }
-    for (const r of runs) if (!r.fr && r.Q.length > 1) { ctx.globalAlpha = (1 - cut) * 0.45; stroke3(r.Q, 0.75); ctx.globalAlpha = 1 - cut; }   // đoạn sau lưng: mờ, mảnh
-    for (const r of runs) if (r.fr && r.Q.length > 1) stroke3(r.Q, 1);
-    for (const s3 of [0.4, 0.72]) { const q = Math.round(s3 * 16); if (q >= P.length - 1 || P[q][2] <= -0.15 || grow < s3) continue; const a = Math.atan2(P[q + 1][1] - P[q][1], P[q + 1][0] - P[q][0]); leaf(P[q][0], P[q][1], a + sg * 1.25, 9 * u); }   // 2 lá
-    if (grow > 0.85) { const [x, y] = P[P.length - 1], a0 = Math.atan2(P[P.length - 1][1] - P[P.length - 2][1], P[P.length - 1][0] - P[P.length - 2][0]), Cq = [[x, y]];   // ngọn cuộn xoắn
-      for (let q = 1; q <= 6; q++) { const a = a0 + sg * q * 0.75, r2 = 7 * u * (1 - q / 8); Cq.push([Cq[q - 1][0] + Math.cos(a) * r2 * 0.6, Cq[q - 1][1] + Math.sin(a) * r2 * 0.6]); }
-      smooth(Cq); ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = 4.2 * u; ctx.stroke(); ctx.strokeStyle = '#2f8a2a'; ctx.lineWidth = 2.4 * u; ctx.stroke(); } }
+  const vine = (Q, w) => { smooth(Q); ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = w * 1.6; ctx.stroke(); ctx.strokeStyle = '#2f8a2a'; ctx.lineWidth = w; ctx.stroke(); ctx.strokeStyle = '#86dd5e'; ctx.lineWidth = w * 0.3; ctx.stroke(); };
+  ctx.save(); ctx.globalAlpha *= 1 - cut; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(20,50,12,0.35)'; ctx.beginPath(); ctx.ellipse(cx, cy, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2); ctx.fill();   // bóng đất dưới vòng
+  for (let v = 0; v < 2; v++) { const P = []; for (let q = 0; q <= 24; q++) { const a = v * Math.PI + q / 24 * Math.PI * 2 * grow, r = 1 + 0.07 * Math.sin(a * 5 + v * 2); P.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); } vine(P, 3.4 * u); }   // 2 sợi xoắn thành vòng
+  for (let k = 0; k < 6; k++) { const a = (k + 0.5) / 6 * Math.PI * 2, bx = cx + Math.cos(a) * rx, by = cy + Math.sin(a) * ry, sg = Math.cos(a) >= 0 ? 1 : -1, h = sz * (0.32 + 0.12 * _wzH(k, G.rt)) * grow, Q = [[bx, by]];   // chồi ngắn cuộn lên
+    for (let q = 1; q <= 6; q++) { const kk = q / 6, ang = -Math.PI / 2 + sg * (0.25 + kk * kk * 2.4); Q.push([Q[q - 1][0] + Math.cos(ang) * h / 5, Q[q - 1][1] + Math.sin(ang) * h / 5]); }
+    vine(Q, 2.6 * u);
+    if (grow > 0.6) { const [x, y] = Q[2], la = -Math.PI / 2 + sg * 1.3, Lf = 7 * u; ctx.save(); ctx.translate(x, y); ctx.rotate(la); ctx.fillStyle = '#3fa535'; ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = 1.3 * u;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Lf * 0.5, -Lf * 0.42, Lf * 1.15, 0); ctx.quadraticCurveTo(Lf * 0.5, Lf * 0.42, 0, 0); ctx.fill(); ctx.stroke(); ctx.restore(); } }
   ctx.restore(); }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
@@ -396,7 +391,8 @@ function _wzDrawFloor() { const u = _wzU();
       if (X.side === 't') ctx.rect(a0, -E, L2, E + 1); else if (X.side === 'b') ctx.rect(a0, H - 1, L2, E + 1); else if (X.side === 'l') ctx.rect(-E, a0, E + 1, L2); else ctx.rect(W - 1, a0, E + 1, L2); }
     ctx.clip();
     for (const C of wzChasms) { _wzChasmDraw(C); _wzShockDraw(C); } ctx.restore(); }
-  for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.L && !f.dead) _wzYsCrackDraw(f, G); }   // ⚡ vết nứt SÁNG lan dần lúc hô
+  for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.L && !f.dead) _wzYsCrackDraw(f, G); }
+  for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.re) _wzVineDraw(G); }   // 🌿 dây leo ở lớp SÀN — DƯỚI ảnh meme (anh 12/12: không đè vào ảnh meme)   // ⚡ vết nứt SÁNG lan dần lúc hô
   let dim = 0;   // 🌘 lấy đà: phép to cần hô (Explosion / thiên thạch / YSNP) → SÀN tối dần (meme + vòng phép vẫn sáng nổi), nổ xong sáng lại nhanh
   for (const f of fighters) { const G = f._wz && f._wz.big; if (!G || f.dead) continue;
     const H0 = G.combo === 'fire+fire' ? WZ.EXP_HIT : G.combo === 'earth+fire' ? WZ.MET_HIT : G.combo === 'earth+earth' ? WZ.YS_SLAM : 0; if (!H0) continue;
@@ -499,7 +495,7 @@ function _wzDrawOver() { const u = _wzU();
     if (B.fuse) _wzFuseDraw(f, B.fuse);
     if (B.big) _wzBigDraw(f, B.big);
     if (f._wzArmN > 0) _wzArmorDraw(f);
-    if (B.big && B.big.combo === 'earth+earth' && B.big.re) _wzVineDraw(B.big); }
+  }
   for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, S.r, S.vx, S.vy, 0); else if (S.k === 'ice') _wzIce(S.x, S.y, Math.atan2(S.vy, S.vx), 1, 1, S.ph || 0, false); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
   for (const b of wzBubs) _wzBubDraw(b);
   if (wzMud) for (const o of fighters) if (o.team !== wzMud.f.team && !o.dead && o._wzMudLy) _wzMudRim(o);
