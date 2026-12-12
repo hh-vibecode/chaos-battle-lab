@@ -294,7 +294,7 @@ function _wzWorldTick() { const u = _wzU();
 function _wzWaveS(C) { return C.L * _wzEase(C.t / WZ.YS_WAVE); }
 // 🧱 (anh 12/12 "phải xuyên qua cả vỡ cạnh chuẩn với vết luôn") vết nứt lan TỚI MÉP SÂN → khoét KHE HỞ xuyên qua viền (_gcEdgeGap), rộng đúng bề ngang vết nứt,
 //    mảnh đá viền văng ra · 1 lần / vết nứt
-function _wzChasmEdge(C) { if (C.t === WZ.YS_BREAK) { playSample('ar_stone_break', 1.0, 0.9); addShake(14, 12); }   // tiếng sàn VỠ sau tiếng nổ
+function _wzChasmEdge(C) {   // (tiếng đá vỡ phát ở cuối hàm = đúng lúc sàn vỡ; KHÔNG thêm playSample / addShake: chúng gọi Math.random → xáo seed)
   if (C.edged || typeof _gcEdgeGap !== 'function' || _wzChasmLen(C) < C.L - 2 || C.t < WZ.YS_BREAK) return; C.edged = true;
   const N = typeof GC_EDGE_N !== 'undefined' ? GC_EDGE_N : 10, x = C.x1, y = C.y1, e = 2;
   const side = y <= e ? 't' : y >= H - e ? 'b' : x <= e ? 'l' : 'r', hz = side === 't' || side === 'b', Ls = hz ? W : H, a = hz ? x : y, seg = Ls / N;
