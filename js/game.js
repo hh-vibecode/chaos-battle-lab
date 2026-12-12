@@ -20301,8 +20301,9 @@ function _hpBarPixel(cx,hy,bw,h,o){
   if(t>f) R(0,0,t,5,'#fff1a8');
   if(f>0){ if(seg){ for(let i=0;i<f;i+=3){ const w=Math.min(2,f-i); R(i,0,w,5,P[1]); R(i,0,w,1,P[2]); R(i,4,w,1,P[0]); } }
     else { R(0,0,f,5,o.col?o.col:P[1]); R(0,0,f,1,o.col?'rgba(255,255,255,0.45)':P[2]); R(0,4,f,1,o.col?'rgba(0,0,0,0.3)':P[0]); } }
+  { const s=Math.round(n*Math.max(0,Math.min(1,(o.sh||0)/o.max))); if(s>0){ const st=Math.min(f,n-s); R(st,0,s,5,'#42a5f5'); R(st,0,s,1,'#bbdefb'); R(st,4,s,1,'#1565c0'); } }   // 🛡️ (anh 12/12) KHIÊN = đoạn XANH nối ngay sau máu (đầy máu thì phủ phần cuối thanh), co lại khi bị đánh
   if(!o.num) return;
-  const fd=Math.max(8,Math.round(o.num*0.62*K/8)*8), fs=fd/K, u=(fd/8)/K, t2=String(Math.ceil(o.hp));   // Press Start 2P vẽ trên lưới 8 ô → cỡ chữ = bội số 8 điểm ảnh, 1 ô chữ = fd/8 điểm ảnh
+  const fd=Math.max(8,Math.round(o.num*0.62*K/8)*8), fs=fd/K, u=(fd/8)/K, t2=String(Math.ceil(o.hp+(o.sh||0)));   // số = máu + khiên   // Press Start 2P vẽ trên lưới 8 ô → cỡ chữ = bội số 8 điểm ảnh, 1 ô chữ = fd/8 điểm ảnh
   ctx.font=`${fs}px "Press Start 2P",monospace`; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
   const w2=Math.round(ctx.measureText(t2).width*K/(fd/8))*(fd/8)/K, tx=sx(cx-w2/2), ty=sy(y0-q*1.6);
   ctx.fillStyle='#0b0b12'; for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[1,2],[2,2]]) ctx.fillText(t2,tx+dx*u,ty+dy*u);   // viền đúng 1 ô chữ quanh mọi phía + bóng 1 ô
@@ -20315,7 +20316,7 @@ function _hpBarPaint(cx,hy,bw,h,o){ if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelse
   ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fillRect(bx+rr*0.5,hy+h*0.64,Math.max(0,fw-rr),h*0.36);   // nửa dưới đậm hơn 1 tông
   if(!o.num) return;
   ctx.font=`900 ${o.num}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
-  ctx.strokeStyle='#0a0c14'; ctx.lineWidth=o.num*0.32; const ty=hy-e-o.num*0.45, t=String(Math.ceil(o.hp)); ctx.strokeText(t,cx,ty); ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t,cx,ty); }
+  ctx.strokeStyle='#0a0c14'; ctx.lineWidth=o.num*0.32; const ty=hy-e-o.num*0.45, t=String(Math.ceil(o.hp+(o.sh||0))); ctx.strokeText(t,cx,ty); ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t,cx,ty); }
 // 👣 (anh 03/12: "trên chỉ có thanh máu thôi, thanh nộ các thứ cho hết xuống dưới chân") MỌI thanh nộ / số đếm / icon trạng thái vẽ từ _footY(f) trở xuống; dấu do ĐỊCH gắn lên (karma, chảo, mắt Friend…) dùng _footY2 để không đè lên thanh riêng của con đó.
 // ⏱️ (anh 03/12) THANH HỒI CHIÊU ngay DƯỚI thanh máu, không chữ: đầy (vàng) = dùng được chiêu. Con nhiều chiêu → chia đoạn (Gigacat hoá Giga: 2 nửa = 2 chiêu). Trên đầu CHỈ có thanh máu + thanh này.
 //    CD_OF: meme → các đồng hồ ĐẾM LÙI hồi chiêu của nó ('_gk.cdG' = f._gk.cdG). Meme mới có chiêu hồi → thêm vào đây. Độ dài mỗi lượt tự nhớ (lúc đồng hồ nhảy lên), đoạn nào chưa từng chạy thì chưa hiện.
@@ -27780,7 +27781,6 @@ class Fighter {
   }
   _takeDamageCore(dmg,attacker,isHuh=false,isBurn=false,dotIcon='',hitFx=null,isDot=false,isTrue=false){
     if(this.dead) return;
-    if((this._wzShield||0)>0 && dmg>0 && !isTrue){ const _a=Math.min(this._wzShield,dmg); this._wzShield-=_a; dmg-=_a; if(dmg<=0){ this.flash=Math.max(this.flash||0,4); floatTexts.push({x:this.x,y:this.y-this.size-12,text:'-'+Math.round(_a),color:'#90caf9',life:30,isDmg:true}); return; } }   // 🛡️ (anh 12/12) khiên Wizard lúc hô YSNP ăn đòn trước
     if(this.type==='lebronsunshine' && _lbDamage(this,dmg,isBurn,isDot)) return;   // ☀️ 0 máu → mặt trời 3 vạch
     if(this._blLW) return;   // 😱 Beluga đang nói lời cuối: không ăn thêm đòn
     if(this._nlOff) return;   // 📺 Larry đang tắt TV
@@ -28155,7 +28155,7 @@ class Fighter {
       _healFloat(this.x,this.y,this.size,this.maxHp,this); _healSfx(this.maxHp);   // hồi sinh: chỉ tiếng hồi máu (bỏ tiếng sét)
       return;
     }
-    { const _h0=this.hp; this.hp=Math.max(0,this.hp-dmg); if(this.type==='battlecat' && dmg>0 && !isBurn && !isDot) _btcOnHit(this); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
+    { const _h0=this.hp, _sa=(!isTrue && dmg>0 && (this._wzShield||0)>0) ? Math.min(this._wzShield,dmg) : 0; if(_sa) this._wzShield-=_sa; this.hp=Math.max(0,this.hp-(dmg-_sa));   // 🛡️ (anh 12/12) khiên (Wizard hô YSNP) ăn đòn TRƯỚC máu — đòn vẫn hiện số / nháy / văng như thường if(this.type==='battlecat' && dmg>0 && !isBurn && !isDot) _btcOnHit(this); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
       if(this.type==='gigachadcat') _gkOnHurt(this,_h0-this.hp,attacker,isBurn||isDot);   // 😼 dame thật vừa nhận → sóng âm
       if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-this.hp); }   // 🐈‍⬛ đếm dame THỰC Friend gây ra   // 🪚 đếm máu THỰC mất → đủ 250 thì rút cưa
     // 💘 SUS DOG — THẦN TÌNH YÊU: đang nối dây thì địch bị nối ăn Y HỆT số dame Sus Dog vừa thực nhận
@@ -30837,7 +30837,7 @@ class Fighter {
     if(this._hpTrail>this.hp) this._hpTrail-=Math.max(1.5,(this._hpTrail-this.hp)*0.10);
     if(this._hpTrail<this.hp) this._hpTrail=this.hp;
     this._hbLast={x:this.x, hy:_hy, bw, h:hbH, n:hbN};   // ♾️ nhớ vị trí thanh máu (Infinite Void vẽ lại thanh máu trên lãnh địa)
-    _hpBarPaint(this.x,_hy,bw,hbH,{hp:this.hp, max:this.maxHp, trail:this._hpTrail, num:hbN, ncol:this.hp>this.maxHp?'#bbdefb':'#ffffff',   // vượt máu tối đa (khiên, vd Maxwell ăn steak): số xanh nhạt + đoạn xanh nối thêm
+    _hpBarPaint(this.x,_hy,bw,hbH,{hp:this.hp, max:this.maxHp, trail:this._hpTrail, num:hbN, sh:this._wzShield||0, ncol:(this.hp>this.maxHp || (this._wzShield||0)>0)?'#bbdefb':'#ffffff',   // vượt máu tối đa (khiên, vd Maxwell ăn steak): số xanh nhạt + đoạn xanh nối thêm
       shield:Math.min(1,Math.max(0,this.hp-this.maxHp)/this.maxHp+((this._wzShield||0)>0?this._wzShield/this.maxHp:0)),   // + khiên Wizard lúc hô YSNP
       col:(this.type==='catexe' && _cxNR(this)) ? '#1e5bff' : ffa3Ctx ? _teamColor(this.team) : _hpCol(this.hp/this.maxHp)});
     if(!_gcBigBar) _cdPaint(this,bx,_hy+hbH+hbH*0.45,bw);   // ⏱️ thanh hồi chiêu

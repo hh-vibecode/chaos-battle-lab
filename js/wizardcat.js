@@ -44,7 +44,7 @@ const WZ_SH = { exp: { n: 26 }, met: { n: 22 }, spl: { n: 16 }, ysnp: { n: 22 },
 for (const k in WZ_SH) { const im = new Image(); im._noMask = true; im.src = 'assets/img/wizardcat/WZ_FX_' + k + '.webp'; WZ_SH[k].im = im; }
 const WZ_CAST_PAL = { 'fire+fire': 'fire', 'earth+fire': 'earth', 'water+water': 'water', 'fire+water': 'steam', 'earth+water': 'mud', 'earth+earth': 'gold' };
 let wzShots = [], wzFx = [], wzMud = null, wzChasms = [], wzCraters = [], wzBubs = [];
-function _wzReset() { for (const o of (typeof fighters !== 'undefined' ? fighters : [])) { if (o) { o._wzYsImm = false; o._wzShield = 0; } } for (const b of wzBubs) if (b.o) b.o._wzBub = null; wzShots = []; wzFx = []; wzMud = null; wzChasms = []; wzCraters = []; wzBubs = []; }
+function _wzReset() { for (const o of (typeof fighters !== 'undefined' ? fighters : [])) { if (o) { o._wzYsImm = false; o._wzShield = 0; o._wzArmN = 0; } } for (const b of wzBubs) if (b.o) b.o._wzBub = null; wzShots = []; wzFx = []; wzMud = null; wzChasms = []; wzCraters = []; wzBubs = []; }
 const _wzOk = im => !!(im && im.complete && im.naturalWidth > 0);
 const _wzH = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };   // băm (không đụng Math.random của trận)
 const _wzU = () => W / 480;
@@ -64,7 +64,8 @@ function _wzPaw(f, lg) { if (lg) return { x: f.x + _wzFace(f) * f.size * 0.8, y:
 function _wzBusy(f) { const B = f._wz; return !!(B && (B.cast || B.fuse || B.big)); }
 
 // ───────── TICK từng con (gọi trong _updateCore) ─────────
-function _wzTick(f) { const B = _wzS(f); if (f.dead) return;
+function _wzTick(f) { const B = _wzS(f); if (f.dead) { f._wzArmN = 0; return; }
+  if (f._wzArmN > 0) _wzArmTick(f);   // 🪨 giáp đất YSNP: khiên mất bao nhiêu → rụng bấy nhiêu mảnh
   if (!B.efk && typeof EFK !== 'undefined') { B.efk = true; for (const n of WZ_EFK) EFK.want(n); }
   if (B.orbs.length) for (const o of B.orbs) o.t++;
   if (typeof _hardCC === 'function' && _hardCC(f)) return;   // bị khống chế cứng: mọi thứ đứng yên
@@ -113,6 +114,28 @@ function _wzShards(f) { const out = [];
     out.push({ i, x0: f.x + Math.cos(a) * d, y0: f.y + f.size * 0.9 + Math.sin(a) * d * 0.45, r0: (_wzH(i * 3, tick) - 0.5) * 6, delay: Math.floor(_wzH(i, 7) * 14) }); }
   return out; }
 
+// 🪨 (anh 12/12 "shield NHỎ thôi, bị đánh NỨT DẦN rồi VỠ" — không làm vòng phép / giáp quanh người) KHIÊN ĐÁ NHỎ trước mặt lúc hô YSNP:
+//    1 tấm đá tròn (ảnh đá Blender của phép Đất) chắn phía đối thủ · khiên mất bao nhiêu → vết nứt lan bấy nhiêu · hết khiên / chưởng xuống → VỠ thành 9 mảnh rơi xuống đất.
+//    Lúc vỡ + chỗ vỡ tính ở TICK theo vị trí + cỡ (không đọc khung vẽ → không xáo seed); phần VẼ bám khung thật (_wzVis).
+const WZ_ARM_N = 1;
+function _wzArmTick(f) { const u = _wzU(); f._wzArmT = (f._wzArmT || 0) + 1; if ((f._wzShield || 0) > 0) return;
+  f._wzArmN = 0; const fc = _wzFace(f), x = f.x + fc * f.size * 0.75, gy = f.y + f.size * 0.9, z = gy - (f.y + f.size * 0.1);   // 💥 VỠ
+  for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2 + _wzH(k, f._wzArmT) * 0.5, sp = (1.4 + 1.8 * _wzH(k + 5, f._wzArmT)) * u;
+    wzFx.push({ k: 'chunk', x: x + Math.cos(a) * f.size * 0.15, y: gy, z: Math.max(0, z + Math.sin(a) * f.size * 0.15), vx: Math.cos(a) * sp + fc * 0.8 * u, vy: (0.2 + 0.5 * _wzH(f._wzArmT, k)) * u, vz: (1.5 + 2 * _wzH(k, 9)) * u, i: k + 2, rot: a, vr: (_wzH(k, 7) - 0.5) * 0.5, t: 0, T: 46, sz: f.size * 0.22 }); }
+  playSample('ar_stone_break', 0.7, 0.6); }
+function _wzArmorDraw(f) { const V = f._wzVis, u = _wzU(), fc = _wzFace(f), cx = V ? V.x : f.x, cy = V ? V.y : f.y, hw = V ? Math.abs(V.w) / 2 : f.size, hh = V ? Math.abs(V.h) / 2 : f.size * 1.1;
+  const im = WZ_IMG.rock; if (!_wzOk(im)) return; const kin = _wzEase(Math.min(1, (f._wzArmT || 0) / 12)), r = Math.min(hw, hh) * 0.42 * (0.4 + 0.6 * kin);
+  const x = cx + fc * hw * 0.62, y = cy + hh * 0.12 + (1 - kin) * hh * 0.5, c = 1 - Math.max(0, f._wzShield || 0) / WZ.YS_SHIELD;   // c = mức nứt 0 → 1
+  ctx.save(); ctx.translate(x, y); ctx.scale(0.62, 1);   // tấm khiên tròn nhìn nghiêng (dẹt ngang)
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.save(); ctx.clip(); ctx.drawImage(im, -r * 1.25, -r * 1.25, r * 2.5, r * 2.5);
+  ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(-r, r * 0.25, r * 2, r);   // nửa dưới tối hơn 1 tông
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const sd = 17;   // 🪨 vết NỨT: 6 đường toả từ gần tâm, đường thứ j hiện khi nứt > j/7, dài dần theo mức nứt
+  for (let j = 0; j < 6; j++) { const th = j / 7; if (c <= th) continue; const kk = Math.min(1, (c - th) * 3), a0 = j / 6 * Math.PI * 2 + _wzH(j, sd) * 0.8;
+    let px = (_wzH(j + 9, sd) - 0.5) * r * 0.3, py = (_wzH(j + 4, sd) - 0.5) * r * 0.3; ctx.beginPath(); ctx.moveTo(px, py);
+    for (let q = 1; q <= 4; q++) { if (q / 4 > kk) break; const a = a0 + (_wzH(j * 5 + q, sd) - 0.5) * 0.9; px += Math.cos(a) * r * 0.3; py += Math.sin(a) * r * 0.3; ctx.lineTo(px, py); }
+    ctx.strokeStyle = 'rgba(20,12,6,0.9)'; ctx.lineWidth = 2.6 * u / 0.62 * 0.62; ctx.stroke(); ctx.strokeStyle = 'rgba(255,235,205,0.35)'; ctx.lineWidth = 1 * u; ctx.stroke(); }
+  ctx.restore(); ctx.strokeStyle = 'rgba(30,20,10,0.85)'; ctx.lineWidth = 2.2 * u; ctx.stroke(); ctx.restore(); }   // viền mực quanh khiên
+
 // ───────── HOÀ NGỌC → PHÉP TO ─────────
 function _wzCombo(a, b) { return [a, b].sort().join('+'); }
 function _wzFuseStep(f, B) { const F = B.fuse; F.t++; f.vx = 0; f.vy = 0;
@@ -131,7 +154,7 @@ function _wzBigStart(f, B, combo) { const e = _wzTarget(f);
   if (combo === 'water+water') { playSample('wz_wave', 0.7, 1.0); _wzName(f, 'TSUNAMI', '#4fc3f7'); }
   if (combo === 'earth+water') { playSample('wz_mud', 0.8, 1.2); _wzName(f, 'MUD SWAMP', '#bcaaa4'); }
   if (combo === 'boulders') { playSample('wz_charge', 0.7); _wzName(f, 'ROCK BARRAGE', '#c5e1a5'); }
-  if (combo === 'earth+earth') { B.ysnp = true; f._wzYsImm = true; f._wzShield = WZ.YS_SHIELD; G.px = f.x; G.py = f.y; f.stun = 0;   // 🛡️ (anh 12/12) lúc HÔ: miễn khống chế + đẩy lùi, khiên 300 máu — mất khi chưởng xuống
+  if (combo === 'earth+earth') { B.ysnp = true; f._wzYsImm = true; f._wzShield = WZ.YS_SHIELD; f._wzArmN = WZ_ARM_N; f._wzArmT = 0; G.px = f.x; G.py = f.y; f.stun = 0;   // 🛡️ (anh 12/12) lúc HÔ: miễn khống chế + đẩy lùi, khiên 300 máu — mất khi chưởng xuống
     playSample('wz_ysnp', 1.0); playSample('wz_quake', 0.5, 2.0);
     const dx = G.tx - f.x, dy = G.ty - f.y, L = Math.hypot(dx, dy) || 1; G.dx = dx / L; G.dy = dy / L; G.x0 = f.x + G.dx * f.size * 1.15; G.y0 = f.y + f.size * 0.6 + G.dy * f.size * 0.6; } }
 function _wzName(f, txt, col) { floatTexts.push(_ftFollow({ x: f.x, y: f.y - f.size - 30, text: txt, color: col, life: 70, big: true }, f)); }
@@ -403,7 +426,8 @@ function _wzDrawOver() { const u = _wzU();
     _wzOrbsDraw(f, B);
     if (B.cast) _wzCastDraw(f, B.cast);
     if (B.fuse) _wzFuseDraw(f, B.fuse);
-    if (B.big) _wzBigDraw(f, B.big); }
+    if (B.big) _wzBigDraw(f, B.big);
+    if (f._wzArmN > 0) _wzArmorDraw(f); }
   for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, S.r, S.vx, S.vy, 0); else if (S.k === 'ice') _wzIce(S.x, S.y, Math.atan2(S.vy, S.vx), 1, 1, S.ph || 0, false); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
   for (const b of wzBubs) _wzBubDraw(b);
   if (wzMud) for (const o of fighters) if (o.team !== wzMud.f.team && !o.dead && o._wzMudLy) _wzMudRim(o);
