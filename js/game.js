@@ -12027,14 +12027,7 @@ function _feTick(f){
   if(f._feQuake){ const Q=f._feQuake, R=++Q.t*Math.hypot(W,H)/40, N=GC_EDGE_N;   // vòng chấn lan tới đâu, đoạn viền (trên / trái / phải) ở đó vỡ
     for(let j=0;j<N;j++){ const a=(j+0.5)*W/N, b=(j+0.5)*H/N; if(Math.hypot(a-f.x,0-f.y)<R) _gcEdgeBreak('t',j,f); if(Math.hypot(0-f.x,b-f.y)<R) _gcEdgeBreak('l',j,f); if(Math.hypot(W-f.x,b-f.y)<R) _gcEdgeBreak('r',j,f); }
     if(R>Math.hypot(W,H)*1.1) f._feQuake=null; }
-  if(f._feBomb){ _feBombTick(f,foes()); const _B=f._feBomb;   // 💣 đang tích tụ / bay / nổ: không làm gì khác — TRỪ GẦM:
-    if(_B && _B.ph!=='boom'){   // 🔊 (anh 12/12 "nó có gầm aoe mà… kể cả khi tích tụ nó vẫn gầm được") hồi gầm VẪN CHẠY suốt chuỗi bom (biến form → vỡ sân → đi → tụ);
-      //    tới lượt thì gầm ngay khi đã sang sân mới (chờ 2s ở Huyết Nguyệt / đi xuống / đang tụ), không đổi form; gầm dở lúc phóng thì gầm nốt
-      const _ok=_B.ph==='chg' || _B.ph==='go' || (_B.ph==='shat' && _B.t>=FE_SHAT_T);
-      if(f._feRoar>0){ if(_ok || _B.ph==='fly') _feRoarStep(f,foes); }
-      else if(f._feRoarCD>0) f._feRoarCD--;
-      else if(_ok){ f._feRoarCD=FE_ROAR_CD; f._feRoar=FE_WAVES*FE_WAVE_GAP; playSample('fe_roar',0.85,1.8); } }
-    return; }
+  if(f._feBomb){ _feBombTick(f,foes()); return; }   // 💣 đang tích tụ / bay / nổ: không làm gì khác (anh 12/12: thử cho gầm lúc tụ → gầm giết hết trước khi bom nổ → anh bỏ)
   // 🔊 GẦM
   if(f._feRoar>0) _feRoarStep(f,foes);
   else if(--f._feRoarCD<=0 && !((f._frDashT||0)>0)){ f._feRoarCD=FE_ROAR_CD; const _n=(f._feN||0)+1;
