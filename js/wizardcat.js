@@ -10,10 +10,11 @@
 //      Đất+Đất = YOU SHALL NOT PASS (vực không đáy từ chỗ Wizard ra tới mép sàn, chắn đường hết trận — 1 lần / trận)
 //      Lửa+Lửa = EXPLOSION (Megumin)   Nước+Nước = sóng thần cuốn về mép, sóng lướt qua phe mình HỒI 100 (anh 11/12)   Lửa+Nước = BONG BÓNG SÔI (anh 10/12: nhốt địch, nhấc lên, sôi dần rồi nổ)
 //      Lửa+Đất = thiên thạch            Nước+Đất = BÙN phủ cả sàn: địch đi + ra chiêu chậm 25%
+// 💪 (anh 12/12 "tăng thêm ít dame cho phép nhỏ, 5% thôi") lửa 95→100 · băng 20→21 · đá 115→121
 const WZ = { FIRST: 60, EVERY: 108, BIG_REST: 50,
-  FIRE_WIND: 40, FIRE_DMG: 95, FIRE_SPD: 8, FIRE_R: 17,
-  ICE_WIND: 36, ICE_DMG: 20, ICE_SPD: 10, ICE_FAN: 0.34, ICE_SLOW: 120,
-  EARTH_WIND: 60, EARTH_DMG: 115, EARTH_SPD: 8.5, EARTH_KB: 11,
+  FIRE_WIND: 40, FIRE_DMG: 100, FIRE_SPD: 8, FIRE_R: 17,
+  ICE_WIND: 36, ICE_DMG: 21, ICE_SPD: 10, ICE_FAN: 0.34, ICE_SLOW: 120,
+  EARTH_WIND: 60, EARTH_DMG: 121, EARTH_SPD: 8.5, EARTH_KB: 11,
   FUSE_T: 42,
   EXP_LOCK: 70, EXP_HIT: 96, EXP_END: 135, EXP_DMG: 300, EXP_R: 115,
   BUB_GO: 22, BUB_FORM: 12, BUB_LIFT: 22, BUB_HOLD: 96, BUB_DMG: 210, BUB_END: 60,
