@@ -761,12 +761,96 @@
  },
  {
   "t0": 54.299,
-  "t1": 58.299,
+  "t1": 55.969,
   "co": "toàn",
   "goc": "ngang",
   "hanhDong": "quãng lặng: hạt tím rơi, trời quang",
   "loai": "thở",
   "anh": [],
+  "sfx": [],
+  "ghiChu": ""
+ },
+ {
+  "t0": 55.969,
+  "t1": 57.349,
+  "co": "toàn",
+  "goc": "giun",
+  "hanhDong": "2 con đối diện giữa hố, gió bụi",
+  "loai": "đối mặt",
+  "anh": [
+   "G9",
+   "P9"
+  ],
+  "sfx": [],
+  "ghiChu": ""
+ },
+ {
+  "t0": 57.349,
+  "t1": 58.729,
+  "co": "trung",
+  "goc": "qua vai",
+  "hanhDong": "trung two-shot: sau vai Gojo nhìn sang Pain",
+  "loai": "đối mặt",
+  "anh": [
+   "G9",
+   "P9"
+  ],
+  "sfx": [],
+  "ghiChu": ""
+ },
+ {
+  "t0": 58.729,
+  "t1": 59.969,
+  "co": "cận",
+  "goc": "giun",
+  "hanhDong": "cận Gojo nhếch",
+  "loai": "đối mặt",
+  "anh": [
+   "G9"
+  ],
+  "sfx": [],
+  "ghiChu": ""
+ },
+ {
+  "t0": 59.969,
+  "t1": 61.159,
+  "co": "cận",
+  "goc": "giun",
+  "hanhDong": "cận Pain (gương)",
+  "loai": "đối mặt",
+  "anh": [
+   "P9"
+  ],
+  "sfx": [],
+  "ghiChu": ""
+ },
+ {
+  "t0": 61.159,
+  "t1": 63.239,
+  "co": "cận",
+  "goc": "ngang",
+  "hanhDong": "MẶT CHIA ĐÔI xanh | đỏ",
+  "loai": "đối mặt",
+  "anh": [
+   "G9",
+   "P9"
+  ],
+  "sfx": [
+   "ep3_shine"
+  ],
+  "ghiChu": "splitFace"
+ },
+ {
+  "t0": 63.239,
+  "t1": 65.46,
+  "co": "toàn",
+  "goc": "ngang",
+  "hanhDong": "toàn cảnh kết, tối dần",
+  "loai": "thở",
+  "anh": [
+   "G9",
+   "P9"
+  ],
   "sfx": [],
   "ghiChu": ""
  }

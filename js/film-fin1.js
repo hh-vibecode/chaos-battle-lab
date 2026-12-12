@@ -13,7 +13,7 @@
   // 🎬 (9/11 nâng cấp theo meme-anime-lab/playbook — kaiju-a, kaiju-b, fight-1): glimpse = ngước lên thấy trời tối + mép bóng khổng lồ (báo trước) ·
   //    reveal = BỘ BA lộ diện quái: cực cận lướt mặt Friend (mắt bật sáng) → roar: góc giun ĐỨNG YÊN đọc tỉ lệ → react: cận Banana Cat ngước khóc → title ·
   //    d2a = dân chạy TIỀN CẢNH 0.5s · d5b = nổ góc chim → GÓC GIUN · d6 = TĨNH TRƯỚC PHÁ 0.4s · d7 = HẬU QUẢ đứng yên
-  const T={ street:0, stand:7, shadow:11, glimpse:12.9, cry:14, splat:15.7, reveal:16.5, roar:18.4, react:20.6, title:21.0, glass:21.0, d1:22.5, d2a:24.5, d2:25.0, d3:26.3, d4:28, d5:30, d5b:31.0, d6:32, d7:34, roof:37, line:46.6, booms:61.8, group:65.0, akaT:65.4, DUR:66.4 };   // 12/11 anh dặn: từ lúc hiện ảnh cả nhóm tới lúc nhìn lên trời (cảnh nối) chỉ ~2s → ảnh nhóm + logo giữ 1.4s (trước 10.4s)   // 10/11: nóc nhà dài thêm 6.2s cho thoại đúng tốc độ nói
+  const T={ street:0, stand:7, shadow:11, glimpse:12.9, cry:14, splat:15.7, reveal:16.5, roar:18.4, react:20.6, title:21.0, glass:21.0, d1:22.5, d2a:24.5, d2:25.0, d3:26.3, d4:28, d5:30, d5b:31.0, d6:32, d7:34, roof:37, line:46.6, booms:61.8, group:65.0, akaT:65.4, DUR:75.4 };   // 12/12 anh đòi LẠI đoạn cuối dài như cũ: ảnh cả nhóm + logo MEOWKATSUKI giữ 10.4s (12/11 từng rút còn 1.4s)   // 10/11: nóc nhà dài thêm 6.2s cho thoại đúng tốc độ nói
   const FXr=()=>window.CineKitFx;   // hiệu ứng manga (js/vfx-manga.js) — gọi trong cảnh sau cam(): toạ độ thế giới của cảnh
   const DUR=T.DUR;
   let IM={}, SCv=1, TT=0;

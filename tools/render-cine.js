@@ -160,7 +160,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       + `[bg][vo1]sidechaincompress=threshold=0.012:ratio=8:attack=60:release=650:knee=4[bgd];[bgd][vo2]amix=inputs=2:normalize=0:dropout_transition=0,alimiter=limit=0.95,${TR}[out]`
     : `${lab([...Array(n).keys()])}amix=inputs=${n}:normalize=0:dropout_transition=0,alimiter=limit=0.95,${TR}[out]`);
   const tmpF = OUT + '.filter.txt'; fs.writeFileSync(tmpF, mix);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmpV, ...inputs, '-filter_complex_script', tmpF, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], { stdio: 'inherit' });
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmpV, ...inputs, '-filter_complex_script', tmpF, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', (T1 - T0).toFixed(3), OUT], { stdio: 'inherit' });   // (12/12) cắt ĐÚNG độ dài phim — '-shortest' chập chờn: fin1c3 tiếng hết ở 29.4s → cả hình bị cụt theo (mất 9s đuôi) dù đã apad
   fs.unlinkSync(tmpV); fs.unlinkSync(tmpF);
   if (INTRO && fs.existsSync(INTRO)) {   // 🎬 ghép đoạn mở đầu (đã tự tối dần ở cuối) + phim (tự hiện dần từ đen) — đưa về cùng cỡ khung/khung hình/tần số
     const tmpO = OUT + '.film.mp4'; fs.renameSync(OUT, tmpO);

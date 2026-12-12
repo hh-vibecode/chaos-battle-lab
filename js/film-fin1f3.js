@@ -81,7 +81,8 @@
   const S=(t0,t1,a,b,ease)=>{ b=b||a; const ok=TIGHT(a)!==a&&TIGHT(b)!==b;   // chỉ kéo gần khi CẢ đầu lẫn cuối shot đều là khung toàn (tránh máy giật cỡ giữa shot)
     return {t0,t1,a:ok?TIGHT(a):a,b:ok?TIGHT(b):b,ease:ease||'eio'}; };
   const shots=W.cutify(C.seq([
-    S(0,T.gather,{tx:-200,ty:100,tz:0,dist:360,yaw:12,pitch:-5,fov:48},{tx:-200,ty:100,tz:0,dist:342,yaw:12,pitch:-5,fov:48},'lin'),   // (16/11) trung cảnh: Berserk đứng yên trong cột sáng đỏ, vác đại kiếm
+    S(0,T.crow,{tx:-200,ty:100,tz:0,dist:360,yaw:12,pitch:-5,fov:48},{tx:-200,ty:100,tz:0,dist:342,yaw:12,pitch:-5,fov:48},'lin'),
+    S(T.crow,T.gather,{tx:LAMP[0],ty:300,tz:LAMP[1],dist:300,yaw:-14,pitch:-8,fov:46},{tx:LAMP[0],ty:300,tz:LAMP[1],dist:280,yaw:-14,pitch:-8,fov:46},'lin'),   // (anh 12/12 gắn lại) cận quạ đậu cột đèn kêu   // (16/11) trung cảnh: Berserk đứng yên trong cột sáng đỏ, vác đại kiếm
     S(T.gather,T.formed,{tx:25,ty:110,tz:0,dist:620,yaw:-4,pitch:-2,fov:50},{tx:25,ty:110,tz:0,dist:595,yaw:-4,pitch:-2,fov:50},'lin'),   // toàn: bầy quạ sà xuống tụ lại SAU LƯNG Berserk thành Ninja
     ...C.pushIn(T.formed,{d:T.draw-T.formed,tx:-200,ty:96,tz:0,dist:260,dist1:235,yaw:24,pitch:-5,fov:42,ox:-0.12}),                                                  // 4 đối mặt: Berserk vác đại kiếm lên vai
     ...C.pushIn(T.draw,{d:T.kun-T.draw,tx:250,ty:100,tz:0,dist:260,dist1:235,yaw:-24,pitch:-5,fov:42,ox:0.12}),                                                       // 5 đối mặt: Ninja rút Kusanagi
@@ -226,7 +227,7 @@
     if(pts.some(p=>!p)) return; F.list.push({d:Math.min(...pts.map(p=>p.d))+40, fn:()=>{ const g=F.g; g.save(); g.fillStyle='rgba(12,8,10,0.75)'; g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)); g.closePath(); g.fill(); g.restore(); }}); }
   function trench(F,t){ if(t<T.fr1) return; const x1=W.track(NK,Math.min(t,T.fr3+0.35)).x; for(const dz of [-16,16]) W.line(F,[[-380,1,dz],[x1,1,dz]],5,'rgba(14,10,12,0.8)'); }   // 2 rãnh chân Ninja cày trên mặt đường
   function crowsGather(F,t){ if(t<T.crow-0.6||t>=T.formed+0.1) return;
-    if(false){ const P=K.proj(F.B,LAMP[0],300,LAMP[1]); if(P) F.list.push({d:P.d-1, fn:()=>{ const g=F.g, S=64*P.s; g.save(); g.translate(P.x,P.y-S*0.2); g.scale(-1,1); g.shadowColor='rgba(255,90,60,0.9)'; g.shadowBlur=S*0.25; g.fillStyle='#07060a'; crowShape(g,S,0.15+0.1*Math.sin(t*3)); g.restore(); }}); }
+    if(t<T.gather){ const P=K.proj(F.B,LAMP[0],300,LAMP[1]); if(P) F.list.push({d:P.d-1, fn:()=>{ const g=F.g, S=64*P.s; g.save(); g.translate(P.x,P.y-S*0.2); g.scale(-1,1); g.shadowColor='rgba(255,90,60,0.9)'; g.shadowBlur=S*0.25; g.fillStyle='#07060a'; crowShape(g,S,0.15+0.1*Math.sin(t*3)); g.restore(); }}); }
     else for(let i=0;i<26;i++){ const u=seg(t,T.gather+0.03*i%0.5,T.formed-0.1), a=hash(i*3.1)*TAU, r0=500+300*hash(i*5.2), x=250+Math.cos(a)*r0*(1-eio(u)), y=90+(200+200*hash(i*7.7))*(1-eio(u)), z=Math.sin(a)*r0*0.6*(1-eio(u)), P=K.proj(F.B,x,y,z); if(!P||u>=1) continue;
       F.list.push({d:P.d, fn:()=>{ const g=F.g, S=30*P.s*(1-0.5*u); g.save(); g.translate(P.x,P.y); if(Math.cos(a)>0) g.scale(-1,1); g.fillStyle='#07060a'; crowShape(g,S,Math.abs(Math.sin(t*22+i))); g.restore(); }}); } }
   // ═════════ ⚡ ĐỐI KHÁNG SIÊU TỐC (anh 23/11 — tái hiện đoạn 4.7–8.7s của short XIu0l8dQZvs, Tengen vs Gyutaro) ═════════
@@ -424,10 +425,10 @@
     g.restore(); }
   const RETIME=[[0,T.fr3+0.45,1],[T.fr3+0.45,(T.fr3+0.85),3.0],[(T.fr3+0.85),T.cut-0.28,2.0],[T.cut-0.28,AX,1],[AX,AX+AZ,AD/AZ],[AX+AZ,T.DUR,1]];   // 🎌 (08/12) chèn đoạn iaido 2s ở AX   // zoom chậm ×3 · vận lực ×2   // (16/11) GỒNG SLOW-MO rồi lao cực nhanh
   CineKit.film(W.retime(RETIME,{ id:'fin1f3', title:'Final 1 · Fight · Ninja Cat vs Berserk Cat', DUR:T.DUR, VW:960, VH:540, fadeIn:false, fadeOut:false,
-    imgs:IMG, cast:['ninja','nj','bk'],
+    imgs:IMG, cast:['ninja','nj','bk'], sfxOk:{zoro_blade:'anh 12/12: chém đôi Ninja dùng đúng tiếng chém đôi bom vĩ thú ở Lore 1 final'},
     sfx:[[0.5,'l2p_rumble',0.45,null,'+ đại lộ đổ nát, gió bụi rền (lớp đuôi của cột sáng)'],[0.05,'se_beam',0.8,null,'cột sáng đỏ giáng xuống giữa đại lộ'],
       [0.9,'se_gogogo',0.3,2.0,'Berserk đứng trong cột sáng đỏ, vác đại kiếm, sức ép dâng'],
-      [T.gather-0.45,'fin_crow_caw',0.8,null,'+ quạ kêu từ xa sau lưng Berserk (lớp đầu của bầy quạ)'],
+      [T.crow,'fin_crow_caw',0.8,null,'quạ đậu cột đèn kêu (cận, anh 12/12 gắn lại)'],
       [T.gather,'fin_crow_fly',0.9,1.4,'cả đàn quạ sà xuống tụ thành Ninja sau lưng'],
       [T.draw,'ep3_shine',0.5,null,'Ninja rút Kusanagi, lưỡi kiếm loé'],
       [T.kun,'ninja_kunai',0.8,null,'Ninja ném 3 kunai'],[T.kun+0.25,'ep3_klunk',0.6,null,'+ 3 kunai cắm vào bản đại kiếm dựng làm khiên, bật ra (lớp của cú ném)'],
@@ -464,7 +465,7 @@
       [T.cut-0.6,'se_big_slash',1,0.4,'Berserk vung đại kiếm chém'],
       [T.cut-0.28,'se_machdash',0.8,0.6,'+ 2 con hoá vệt lao vượt qua nhau (lớp đầu của nhát chém)'],[T.cut-0.12,'se_super_hit',1,0.44,'2 lưỡi kiếm va nhau ở điểm giao (chém), loé'],[T.cut-0.12-1.3,'ed_hit3',0.55,null,'+ lớp edit: tụ lực trong lúc vận lực rồi nổ đúng nhát lướt qua nhau'],
       [AX+AZ*0.0100,'se_whoosh_fast',0.6,0.4,'🎌 anime iaido: 2 bóng đen vút qua nhau trên nền giấy trắng'],[AX+AZ*0.3000,'se_slash',0.85,null,'🎌 anime: vạch đỏ hiện trong không trung — tiếng rút kiếm iai'],[AX+AZ*0.8250,'cine_deep_impact',0.8,0.5,'🎌 anime: 2 khung impact đỏ / đen — vạch đỏ cắt ngang Ninja'],
-      [T.cut+TB,'l2p_shatter',0.9,0.9,'+ kiếm Ninja gãy đôi, mũi kiếm văng xoay tít (lớp của nhát chém)'],[T.cut+TSPLIT,'cine_flesh',0.7,null,'+ Ninja đứt ngang người, nửa trên trượt đổ (lớp của nhát chém)'],
+      [T.cut+TB,'l2p_shatter',0.9,0.9,'+ kiếm Ninja gãy đôi, mũi kiếm văng xoay tít (lớp của nhát chém)'],[T.cut+TSPLIT,'zoro_blade',1.0,null,'+ Ninja đứt ngang người, nửa trên trượt đổ — tiếng chém đôi bom vĩ thú ở Lore 1 final (anh 12/12)'],
       [T.cut+TBLD,'cine_heavy_slow',0.8,0.8,'+ cả dãy nhà hai bên đường bị xẻ ngang đổ sập (lớp đuôi của nhát chém)'],
       [T.crows,'fin_crow_fly',1,1.2,'2 nửa người hoá bầy quạ vỗ cánh bay tán loạn'],[T.crows+0.4,'fin_crow_caw',0.8,null,'+ quạ kêu giữa bầy quạ bay'],
       [T.eye2,'l2p_sub',0.8,2.2,'mắt Sharingan khổng lồ hiện phủ kín bầu trời (ảo thuật)'],
