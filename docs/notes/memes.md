@@ -488,15 +488,15 @@
 - Cân (10/12 tối, bản 3 dạng): 10/10 thắng Huh Cat, trận nào cũng LẬT KÈO, thắng sát còn 8–212 máu → mạnh; chờ anh quyết có giảm không.
 
 ## 🟡 Chiyo-chichi (`chiyochichi`, anh 12/12/2026) — `js/chiyochichi.js` (khối `CY_*` / `_cy*`)
-- Nguồn: Short anh gửi `KJJJplS8A6s` (cảnh mơ Azumanga Daioh). Ảnh = khung cắt từ chính clip 1080p (nền trắng phẳng, tách theo nét viền, chung 1 khung neo đáy thân):
-  `CY_0` đứng tay buông · `CY_1…CY_6` vung tay ra trước rồi giơ lên vẫy · `CY_CLOSE` cận mặt "I wish I were a bird" (đã cắt bỏ phụ đề).
-- Tiếng (myinstants, cắt bằng mốc chữ Whisper): `cy_hello` (hello everynyan) · `cy_howareyou` · `cy_fine` · `cy_omg` · `cy_bird`.
-- Bộ chiêu anh duyệt bản GỌN ("đừng làm phức tạp"): tát vẫy tay 30 · HELLO EVERYONE! 5s (vọt lên khỏi khung → hạ cạnh địch 90, lên/xuống NHANH) ·
-  HOW ARE YOU? 6s (anh: Chiyo-chichi HỎI — bong bóng trên đầu NÓ; ĐỐI THỦ đáp trên đầu mình: ≥50% máu "Fine, thank you." 60 · <50% "OH MY GOD!" 150 + văng).
-- Chiêu cuối I WISH I WERE A BIRD (còn <200 máu, 1 lần — anh chốt): cận mặt 1.2s (lớp màn hình sau cùng) → ngồi lấy đà → vút lên 0.5s xuyên viền trên (`_gcEdgeBreak` 3 đoạn)
-  — máy quay theo (`_cyCam`), sân tụt khỏi khung, vạch tốc độ trên nền trời (`_cySkyStreaks`) — mẫu anh gửi `fMtGm2bKO90` (Clap Cat vs Giga Cat giây 19–27) →
-  lật đầu, lao xuống 0.5s như THIÊN THẠCH (vỏ lửa Blender `tools/blender/cy_meteor.py` → `CY_FX_meteor.webp`, vẽ trong lượt vẽ của chính meme để không trễ nhịp) →
-  300 dame + vết pit Blender to (vỡ 1 mảng lớn) + mảnh sàn văng → Chiyo-chichi CÒN ĐÚNG 1 MÁU (anh đổi qua lại: hoà → địch 1 máu → chốt "nó còn 1 máu"); cú đâm đủ giết địch thì Chiyo thắng.
-  Cú đâm rơi đúng chữ "BIRD!" của câu thoại (impact ở tick 154 ≈ 2.57s). Lúc trên trời / cận mặt: cờ `_cyAir` → `_sdGone` = không bị nhắm, không ăn đòn.
-- Cân (12/12, 10 trận): vs Popcat bất tử ~900 dame/25s (trước khi tát 26→30) · vs Huh Cat thua 6/6 nhưng rất sát (Huh Cat còn 18–108 máu).
-- Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh: Duolingo đáp sai tiếng → cả sân "OH MY GOD!") · × Meowl ("I wish I were a bird" → thấy chim thật, bổ nhào đè Meowl).
+- Nguồn: Short anh gửi `KJJJplS8A6s` (cảnh mơ Azumanga Daioh). ẢNH (anh 12/12 tối: "mờ thế, upscale toàn bộ"): vẽ lại TRUNG THÀNH bằng GPT (`ve-anh-gpt`, ref = khung clip đã upscale Real-ESRGAN anime)
+  → `CY_BODY` + `CY_ARM_L/R` (tách tay theo mép thân nội suy qua vai; vai = `CY_RIG` trong js) · `CY_CLOSE` cận mặt (GPT + Real-ESRGAN ×2) · `CY_OMG` mặt hét "Oh my god" (GPT, xoá phông).
+  Tay xoay quanh vai dựng 1 canvas tư thế mỗi khi góc tay đổi (`_cyFrame`, xoá cache viền / tô màu theo ảnh). Bản đầu dùng khung cắt thẳng từ clip → anh chê mờ.
+- Tiếng: `cy_hello` · `cy_howareyou` · `cy_omg` · `cy_bird` (myinstants, cắt theo mốc chữ Whisper) · `cy_skyfall` + `cy_skyslam` = file anh gửi "Kaido jumps from the sky"
+  tách đôi tại 2.09s (rơi / va chạm), đã lọc tạp âm (highpass 35 + afftdn + nén); SND_LUFS khai thấp 4 dB để to hơn tiếng thường (anh: "tăng sound"). Bỏ "Fine, thank you" (anh).
+- Bộ chiêu (anh chốt 12/12 tối, thay bản bong bóng hỏi-đáp): BƠI trong sân (2 tay phẩy, đẩy người theo nhịp quạt, KHÔNG BAO GIỜ chạm cạnh — `_cyBox`/`_cyClamp`) ·
+  đánh thường DUY NHẤT vẫy tay tát 36 · mỗi 6s lướt cực nhanh ra SAU LƯNG địch (bóng mờ) → đứng thẳng vả 100 đẩy văng + "Hellooo everynyan… how are you?".
+- Chiêu cuối I WISH I WERE A BIRD (dưới 20% máu, 1 lần, ~5.4s): cận mặt 1.1s + 7 gương mặt OMG bật quanh + tiếng "Oh my god" → vừa phóng lên RẤT CAO (2.2s, xuyên viền trên) vừa nói
+  "I wish I were a bird", dừng trên đỉnh tới khi nói xong (1.25s, gần hết câu mới lật đầu) → lao xuống như THIÊN THẠCH 0.83s gia tốc chậm → nhanh (vỏ lửa Blender `CY_FX_meteor`,
+  tiếng rơi Kaido dài đúng cú lao) → 300 dame + pit Blender to + mảnh sàn → còn đúng 1 MÁU (đủ giết địch thì Chiyo thắng). Lúc trên trời: `_cyAir` → `_sdGone` (không bị nhắm / không ăn đòn).
+- Cân (12/12 tối): Popcat bất tử 1112 dame/25s · vs Huh Cat thua sát (Huh còn 40 / 184).
+- Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh) · × Meowl (thấy chim thật).
