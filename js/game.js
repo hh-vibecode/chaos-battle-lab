@@ -787,7 +787,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     battlecat: { key:'battlecat', defaultName:'Battle Cat', emoji:'🐱', color:'#f5f5f5', hp:1000, speed:5, size:44, facing:'left', skill:'Con mèo của game The Battle Cats, sống bằng TIỀN. Miễn không dính đòn, xu trên đầu tăng theo cấp số nhân (50 xu, cứ 3s gấp đôi). DÍNH ĐÒN là văng sạch xu, xu tụ lại thành con mèo đắt nhất mua nổi: Wall Cat 100 (húc đẩy, không dame, địch ưu tiên đánh) · Leg Cat 150 (đá quét xa) · 2 Crazed Macho Cat 250 (huých đôi) · Can Can Cat 450 (đá cao liên tục) · (Titan Cat 800 không mua nữa: gọi hết con nhỏ thì dính đòn vẫn GIỮ xu, tích thẳng lên Bahamut) · Bahamut Cat 2000 (lao + combo 10 cú; đủ 2000 xu là TỰ GỌI luôn) · đủ 5000 xu = CAT GOD chạm 1 ngón tay XOÁ SỔ đối thủ. Mỗi con chỉ gọi được 1 lần / trận, mỗi con đã gọi làm xu tăng nhanh thêm 10%. Không đánh thường, chạm địch là cắn 50 dame / 0.7s.' },
     sans: { key:'sans', defaultName:'Sans - The Unknown', emoji:'💀', color:'#5b8fd6', hp:1, speed:5, size:46, skill:'Không có đòn đánh thường. CHỈ CÓ 1 MÁU nhưng có 25 LẦN NÉ (MISS): mọi dạng dame — cận chiến, đạn thường, đạn dò đường, tia, nổ, AOE, aura, cháy, độc — đều MISS và trừ 1 lần né (dame liên tục cùng 1 nguồn tính tối đa 1 lần / 0.5s); hết 25 lần né thì dính 1 đòn là gục. Vào trận cả sân là THẾ GIỚI UNDERTALE (nền đen, khung trắng, thanh máu vàng/đỏ) và Sans ở dạng pixel. Mỗi 4s gọi đầu rồng Gaster Blaster ngoài mép sàn, mỗi lần thêm 1 đầu (4s: 1 đầu, 8s: 2 đầu, 12s: 3 đầu…); mỗi đầu chốt vị trí địch lúc hiện, tích tụ 1s rồi bắn tia plasma trắng khổng lồ 100 dmg (chạy khỏi chỗ đã chốt là né được); trúng tia thì bị LỬA XANH thiêu như cháy của Adolf (10 dame mỗi 0.5s trong 4s). Vào trận 8s: màn hình Undertale vỡ tan, sàn thường hiện lại, Sans thoát ra thế giới thật và thổi kèn Megalovania — Electric Guitar Cat và Bongo Cat hiện ra chơi cùng; Địch thua Sans cháy thành tro.' },
     fanchar: { key:'fanchar', defaultName:'Fan', emoji:'🧑', color:'#8ab4ff', hp:1000, speed:5, size:48, skill:'Nhân vật của người bình luận — skill riêng do chính họ nghĩ ra (xem FAN_SKILLS).' },
-    yuki: { key:'yuki', defaultName:'Yuki - The Round One', emoji:'🦭', color:'#90caf9', hp:1000, speed:5, size:48, skill:'Hải cẩu tròn béo, KHÔNG có đòn đánh nào. Có đúng 2 chiêu. (1) VA ĐẬP: chạm vào ai là gây 50 sát thương, lúc nào cũng vậy. (2) PHẢN ĐÒN: mọi đòn đánh trúng nó gom thành 40% sát thương PHẢN, nhưng dame đó không nổ ngay mà bay theo nó — húc trúng ai mới giao tận nơi, bay hết đà không chạm được ai thì mất trắng. Trong lúc đang bay nó cứng người hơn, chịu ít hơn 25% sát thương. Cú đánh đồng thời hất chính nó bay VĂNG RA XA kẻ vừa đánh như quả bóng bi-a — đòn càng nặng bay càng nhanh và càng lâu — rồi nó cứ thế nảy tưng tưng dội hết tường này sang tường khác, đường bay hoàn toàn tuỳ vào góc dội chứ nó KHÔNG tự lái về phía ai. Ai xui nằm đúng đường nảy thì ăn trọn. Cú va đập SAU KHI đã dội tường mới hất văng được đối thủ, và mỗi lần hất văng thì từ chính con địch đó BẮN RA 1 con cá bay vòng cung rồi nằm lại — Yuki nhặt cá thì hồi 50 máu. Đòn càng nặng thì nó bay càng xa và rung như thạch càng dữ.' },
+    yuki: { key:'yuki', defaultName:'Yuki - The Round One', emoji:'🦭', color:'#90caf9', hp:1000, speed:5, size:48, skill:'Hải cẩu tròn béo, KHÔNG có đòn đánh nào. Có đúng 2 chiêu. (1) VA ĐẬP: chạm vào ai là gây sát thương, gốc 50 — đang bay càng nhanh húc càng đau (tới ~100). (2) PHẢN ĐÒN: mọi đòn đánh trúng nó gom thành 40% sát thương PHẢN, nhưng dame đó không nổ ngay mà bay theo nó — húc trúng ai mới giao tận nơi, bay hết đà không chạm được ai thì mất trắng. Trong lúc đang bay nó cứng người hơn, chịu ít hơn 25% sát thương. Cú đánh đồng thời hất chính nó bay VĂNG RA XA kẻ vừa đánh như quả bóng bi-a, tăng tốc DẦN lên; đà CỘNG DỒN — đang bay chưa hết đà mà ăn thêm đòn là càng lúc càng nhanh, đòn càng nặng cộng càng nhiều; không bị đánh nữa thì chậm lại dần rồi mới hết bay — rồi nó cứ thế nảy tưng tưng dội hết tường này sang tường khác, đường bay hoàn toàn tuỳ vào góc dội chứ nó KHÔNG tự lái về phía ai. Ai xui nằm đúng đường nảy thì ăn trọn. Cú va đập SAU KHI đã dội tường mới hất văng được đối thủ, và mỗi lần hất văng thì từ chính con địch đó BẮN RA 1 con cá bay vòng cung rồi nằm lại — Yuki nhặt cá thì hồi 50 máu. Đòn càng nặng thì nó bay càng xa và rung như thạch càng dữ.' },
     finedog: { key:'finedog', defaultName:'This Is Fine Dog', emoji:'🐶', color:'#ff8a3d', hp:1000, speed:5, size:45, skill:'Vào trận là ngồi YÊN MỘT CHỖ, không đánh ai, không di chuyển. Vào trận 2s đầu sàn còn sạch, sau đó con chó thắp 4 ĐỐM LỬA (tránh chỗ meme đứng), rồi cứ 5s lại bén thêm 2 đốm mới ở chỗ ngẫu nhiên; đốm nào cũng tự lớn dần theo thời gian nó đã cháy, nên đốm vào sau luôn nhỏ hơn đốm vào trước. Mọi meme VÀ mọi quân triệu hồi trên sàn mất 10 máu mỗi 0.5s, NHÂN ĐÔI mỗi nấc (10 → 20 → 40 → 80...). Chính Fine Dog cũng bị cháy nhưng chỉ chịu 1/3. Mỗi lần lửa lớn thêm, nó nhấp 2 hớp nước và lẩm bẩm THIS IS FINE.' },
     gigachad: { key:'gigachad', defaultName:'Gigachad', emoji:'🗿', color:'#8899aa', hp:1000, speed:5, size:51.75, skill:'Húc cận chiến 75 dmg. Mỗi lần bị đánh trúng bởi đối thủ (không tính nhịp cháy/độc): Gigachad +2% size VÀ +2% dame (cộng dồn không giới hạn), đối thủ vừa đánh -2% size. Khi size vượt quá 150% size gốc: -35% sát thương nhận từ MỌI nguồn, miễn nhiễm mọi hiệu ứng đẩy lùi, và chuyển sang ảnh Gigachad To (kèm hiệu ứng chuyển dạng nhẹ). Di chuyển chậm hơn 25% so với các meme khác. Cú đấm có hiệu ứng + tiếng y hệt Boxing Cat theo bậc dame (≥250 = đấm max); ở dạng to, mỗi cú đấm gây dame cả vùng quanh điểm đấm.' },
     rickroll: { key:'rickroll', defaultName:'Rick Roll', emoji:'🕺', color:'#e8452a', hp:1000, speed:5, size:49.5, skill:'Cứ 4s thả 1 hộp quà ngẫu nhiên trên sàn (tối đa 5 hộp cùng lúc, Rick KHÔNG tự nhặt được hộp của nó). 25% là hộp buff thật (máu/dame/tốc như hộp 2vs2), 75% là hộp lừa: ai nhặt hiện \'YOU GOT RICK ROLLED\' rồi bị khoá tại chỗ nhảy theo nhạc 6.3s (đèn disco chiếu trên đầu, lắc qua lại, 50 sát thương mỗi giây). Rick cũng đứng nhảy theo suốt lúc đó nhưng KHÔNG mất máu.' },
@@ -17558,6 +17558,9 @@ function _forceKill(u, src){
   try{ for(let i=0;i<14 && !u.dead && u._fanLives===_l0;i++) u.takeDamage(Math.max(1, (u.hp||1)), src||null, false, false, '', null, false, true); }   // 🐕 đòn chết thẳng: lặp tới khi chết thật (Poor Dog nằm chỉ nhận 80%, Troll ác mộng 75%, Gigachad to 65% → 1 lần là sống sót rồi bị tường kéo về sân)
   finally{ _killSilent=false; }
 }
+const YK_SPD_START=6, YK_SPD_MAX=30, YK_SPD_END=3;   // 🦭 đà bay của Yuki (px/tick): bắt đầu · trần · dưới mức này là hết bay
+// 🦭 dame va đập: GỐC 50 (đang trườn / bay chậm), bay càng nhanh càng đau — ở trần tốc ~100
+function _ykImpactDmg(y){ const sp=(y._ykBounce>0)?(y._ykSpd||0):0; return Math.round(50*(1+Math.max(0,sp-YK_SPD_START)/24)); }
 let _ykReflecting=false;   // 🦭 đang trong lúc Yuki phản đòn → không cho phản tiếp, tránh 2 bên phản qua lại vô tận
 let speedLines=[]; // vạch tốc độ khi đòn mạnh
 let arenaShock=0, arenaShockX=0, arenaShockY=0;  // nền chớp/sóng khi đòn mạnh
@@ -17742,7 +17745,7 @@ const CHAR_BLURB = {
   finedog: "Never moves and never attacks. The whole arena catches fire instead, burning everyone harder every few seconds.",
   gigachad: "Grows every time it gets hit, and hits harder as it grows. Past a point it barely feels damage, cannot be pushed, and every punch smashes the whole area around it.",
   rickroll: "Litters the floor with gift boxes. Most are a trap that locks whoever opens it into a dance it cannot walk out of.",
-  yuki: "Bumping into it costs 50. Hitting it sends 40% straight back and launches it off the walls like a pinball.",
+  yuki: "Bumping into it costs 50+. Every hit speeds it up more and sends 40% back — a pinball that only gets faster.",
   slapcat: "Charges while it walks, then every 2s opens a portal behind you and slaps through it. The farther away you stand, the harder it hits.",
   clappingcat: "Spike walls and a rolling spike ball. Claps to swap places with you right before it hits them.",
   evilgary: "Sucks in five souls to complete the demon star over its head, then opens the soul realm: ghosts sweep the floor and ever-bigger swarms crawl out to poison you forever.",
@@ -23460,10 +23463,10 @@ class Fighter {
     // ── Mewing Cat ──
     this._mewCD          = 60;      // 1s/lần đổi giữa dáng thường và mewing
     if(this.type==='mewingcat') this._mewEnd = Math.random()<0.5 ? 'purple' : 'void';   // ♾️ (anh 07/12) 50/50 mỗi trận: thanh cũ → Hollow Purple · THANH MỚI → Infinite Void
-    // 🦭 YUKI: _ykBounce = số tick còn đang bay như quả bóng sau khi ăn đòn; _ykWallHit = đã nảy tường lần nào
+    // 🦭 YUKI: _ykBounce >0 = đang bay như quả bóng có đà (_ykSpd tốc độ thật, _ykTgt tốc độ đích, cộng dồn khi bị đánh); _ykWallHit = đã nảy tường lần nào
     // trong cú bay này chưa (chỉ khi ĐÃ nảy tường thì cú húc mới hất văng được đối thủ);
     // _ykJelly/_ykJellyMag = rung như thạch, biên độ theo độ nặng của đòn vừa ăn.
-    this._ykBounce=0; this._ykWallHit=false; this._ykVx=0; this._ykVy=0;
+    this._ykBounce=0; this._ykWallHit=false; this._ykVx=0; this._ykVy=0; this._ykSpd=0; this._ykTgt=0; this._ykSinceHit=0;
     this._ykPending=0;   // 🎯 cục dame phản đang mang theo trong cú bay; húc trúng mới giao, trượt là mất
     this._ykJelly=0; this._ykJellyMag=0; this._ykHitCD=0;
     this._mewPhase       = 'normal'; // 'normal' | 'mewing'
@@ -24498,7 +24501,7 @@ class Fighter {
       // 🦭 YUKI: dính choáng là NGƯNG BAY luôn, không bay nốt quãng còn lại. Cú bay bị huỷ hẳn:
       // xoá cả quỹ bay lẫn cờ đã-dội-tường, nên hết choáng cũng không tự bay tiếp.
       if(this.type==='yuki' && (this._ykBounce||0)>0){
-        this._ykBounce=0; this._ykWallHit=false; this._ykVx=0; this._ykVy=0; this._ykPending=0;
+        this._ykBounce=0; this._ykWallHit=false; this._ykVx=0; this._ykVy=0; this._ykSpd=0; this._ykTgt=0; this._ykPending=0;
       }
       if(this._slipTimer>0){
         // đang trượt chuối (hoặc hiệu ứng đẩy tương tự) — vẫn trượt bình thường + vẫn dùng skill được, không vì đang choáng/cast mà đứng khựng lại
@@ -24741,23 +24744,29 @@ class Fighter {
       this.vx=0; this.vy=0;
       return;
     }
-    // 🦭 YUKI đang bay sau khi ăn đòn: đi theo vận tốc đã khoá, tự dội tường như quả bóng.
+    // 🦭 YUKI đang bay sau khi ăn đòn (anh 12/12): như QUẢ BÓNG CÓ ĐÀ — bị đánh thì tốc độ đích (_ykTgt) cộng dồn,
+    // tốc độ thật (_ykSpd) đuổi theo từ từ (tăng tốc dần, không giật vọt); không bị đánh thì đích tụt dần → chậm lại dần,
+    // tụt dưới ngưỡng trườn thì hết bay. Bị đánh tiếp khi CHƯA HẾT ĐÀ → càng lúc càng nhanh (trần YK_SPD_MAX).
     // Tự xử lý va tường ngay tại đây (không nhờ bounceWalls) để BIẾT ĐƯỢC nó đã nảy tường hay chưa —
     // đó là điều kiện quyết định cú húc có hất văng đối thủ hay không.
     if(this.type==='yuki' && this._ykBounce>0){
-      // (xem _ykWall bên dưới) — chạm tường là mở khoá cho cú húc hất văng được đối thủ
-      this._ykBounce--;
+      if(this._ykWallSndCD>0) this._ykWallSndCD--;
+      if((this._ykSinceHit=(this._ykSinceHit||0)+1)>12) this._ykTgt*=0.988;   // hết bị đánh → hao đà dần
+      const _k=this._ykTgt>this._ykSpd ? 0.12 : 0.25;                         // tăng tốc từ từ, giảm theo đích
+      this._ykSpd+=(this._ykTgt-this._ykSpd)*_k;
+      const _vd=Math.hypot(this._ykVx,this._ykVy)||1;
+      this._ykVx=this._ykVx/_vd*this._ykSpd; this._ykVy=this._ykVy/_vd*this._ykSpd;
       this.x+=this._ykVx; this.y+=this._ykVy;
       const _r=this.size;
       if(this.x<_r){ this.x=_r; this._ykVx=Math.abs(this._ykVx); this._ykWall(); }
       if(this.x>W-_r){ this.x=W-_r; this._ykVx=-Math.abs(this._ykVx); this._ykWall(); }
       if(this.y<_r){ this.y=_r; this._ykVy=Math.abs(this._ykVy); this._ykWall(); }
       if(this.y>H-_r){ this.y=H-_r; this._ykVy=-Math.abs(this._ykVy); this._ykWall(); }
-      this._ykVx*=0.995; this._ykVy*=0.995;   // hao rất ít, để nó còn dội được vài nhịp
       this.vx=0; this.vy=0;
       this._ykContact();
+      if(this._ykTgt<YK_SPD_END && this._ykSpd<YK_SPD_END+0.3) this._ykBounce=0;   // hết đà → về trườn
       if(this._ykBounce<=0){
-        this._ykWallHit=false;
+        this._ykWallHit=false; this._ykSpd=0; this._ykTgt=0;
         if(this._ykPending>0){                  // 💨 húc trượt: cục dame phản tan mất
           _hitParticles(this.x,this.y,'#90a4ae',6,false,true);
           this._ykPending=0;
@@ -25107,7 +25116,7 @@ class Fighter {
       const _dx=_f.x-this.x, _dy=_f.y-this.y, _d=Math.hypot(_dx,_dy);
       if(_d >= this.size+(_f.size||20)+MELEE_REACH) continue;
       this._ykHitCD=24;
-      _f.takeDamage(50, this);
+      _f.takeDamage(_ykImpactDmg(this), this);   // dame GỐC 50, bay càng nhanh húc càng đau
       // 🎯 giao cục dame phản đang mang theo — chỉ khi ĐANG BAY, tức đúng cú nảy sinh ra nó
       if(this._ykBounce>0 && (this._ykPending||0)>0){
         _ykReflecting=true;
@@ -25137,8 +25146,11 @@ class Fighter {
     { const _sp=Math.hypot(this._ykVx||0, this._ykVy||0);
       this._ykJelly=Math.max(this._ykJelly||0, 18);
       this._ykJellyMag=Math.max(this._ykJellyMag||0, Math.min(0.30, 0.08+_sp*0.014)); }
-    if(this._ykWallHit) return;
-    this._ykWallHit=true;
+    if(this._ykWallHit){   // các lần dội sau (bay lâu hơn từ 12/12): tiếng nảy nhỏ, cách nhau ≥0.4s cho khỏi dày
+      if(!(this._ykWallSndCD>0)){ this._ykWallSndCD=24; playSample('yuki_bounce',0.3,0.35); }
+      return;
+    }
+    this._ykWallHit=true; this._ykWallSndCD=24;
     addShake(5,8);
     _hitParticles(this.x,this.y,'#90caf9',8,false,true);
     playSample('yuki_bounce',0.6);   // giam 30% so voi 0.85
@@ -28263,11 +28275,14 @@ class Fighter {
       const _ax=(_atk&&_atk.x!==undefined)?_atk.x:this.x, _ay=(_atk&&_atk.y!==undefined)?_atk.y:this.y;
       let _nx=this.x-_ax, _ny=this.y-_ay;
       const _nd=Math.hypot(_nx,_ny)||1; _nx/=_nd; _ny/=_nd;
-      // bị hất bay: đòn càng nặng bay càng nhanh và càng lâu
-      const _sp=Math.min(19, 7+dmg*0.05);
-      this._ykVx=_nx*_sp; this._ykVy=_ny*_sp;
-      this._ykBounce=Math.round(70+Math.min(90, dmg*0.35));
-      this._ykWallHit=false; this._ykWalk=0;
+      // bị hất bay (anh 12/12): đà CỘNG DỒN — đang bay chưa hết đà mà ăn thêm đòn thì càng lúc càng nhanh.
+      // Đòn càng nặng cộng càng nhiều. Tốc độ thật tăng DẦN lên đích (xem nhánh bay trong move).
+      const _fly=(this._ykBounce||0)>0;
+      const _base=_fly ? Math.max(this._ykTgt||0, this._ykSpd||0) : YK_SPD_START;
+      this._ykTgt=Math.min(YK_SPD_MAX, _base + 2.5 + Math.min(10, dmg*0.035));
+      if(!_fly){ this._ykSpd=YK_SPD_END+0.5; this._ykWallHit=false; }   // bật đi ngay, rồi tăng tốc dần
+      this._ykVx=_nx; this._ykVy=_ny;                 // hướng: văng ra xa kẻ vừa đánh (bi-a), độ lớn đặt trong move
+      this._ykBounce=1; this._ykSinceHit=0; this._ykWalk=0;
       _hitParticles(this.x,this.y,'#90caf9',9,false,true);
       // 🎯 PHẢN 40% — KHÔNG nổ ngay tại chỗ. Nó được GOM vào "kho phản đòn" rồi bay theo Yuki: chỉ khi nó
       // húc trúng ai thì cục dame đó mới giao tận nơi. Bay hết đà mà không chạm được ai → MẤT TRẮNG.
