@@ -11789,12 +11789,9 @@ function _feBombStart(f,foes){ if(typeof cbCine!=='undefined' && cbCine) return 
   let tg=f.enemy&&!f.enemy.dead?f.enemy:null; if(!tg){ let bd=1e9; for(const u of foes){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d<bd){ bd=d; tg=u; } } }
   if(!tg) return false; _feBoomLoad(); f._feBomb={ph:'pre',t:0,tg,x:0,y:0,tx:tg.x,ty:tg.y}; playPrioritySample('fe_roar',1.6,1,1.2); return true; }   // 🔊 gầm ngắn lúc biến form 3 (tiếng tích tụ phát lúc BẮT ĐẦU tụ — anh 01/12 tối: trước kia phát sớm, chìm dưới màn vỡ kính)
 function _feBombTick(f,foes){ const B=f._feBomb; if(B.ph==='chg'){ if(B._tk===tick) return; B._tk=tick; }   // ⏱️ (09/12) pha tụ đếm ĐÚNG 1 nhịp / tick (hàm bị gọi thêm ở vài nhịp → trước kia nhanh ×1.2, 5s chỉ còn 4.2s)
-  B.t++; f.vx=0; f.vy=0; f._frCD=Math.max(f._frCD||0,30);
-  if(B.ph==='pre' || B.ph==='shat'){ if(B.lx==null){ B.lx=f.x; B.ly=f.y; } else { f.x=B.lx; f.y=B.ly; } }   // 🧱 (anh 12/12 "sang dạng 3 toàn bị mắc ở góc trên") biến form + vỡ sân + chờ 2s (~4.6s đứng im): ĐỨNG VỮNG tại chỗ, đòn / va chạm của địch không đẩy dồn vào góc được
+  B.t++; if(B.ph!=='shat'){ f.vx=0; f.vy=0; } f._frCD=Math.max(f._frCD||0,30);   // 🚶 (anh 12/12) lúc VỠ SANG SÂN MỚI vẫn đi lại bình thường (không đứng im chờ)
   if(B.ph==='pre'){ if(B.t>=FE_FORM_T){ if(ARENA_THEME==='hell'){ B.ph='shat'; B.t=FE_SHAT_T; } else { B.ph='shat'; B.t=0; feShat={st:'snap',f}; } } return; }   // (anh 01/12) biến hình xong → CẢ KHUNG VỠ TAN → sân Huyết Nguyệt
-  if(B.ph==='shat'){ if(B.t>=FE_SHAT_T+FE_HELL_WAIT){ const S=f.size, m=S*FE_CHG_HIT+3; B.gx=Math.max(m,Math.min(W-m,f.x)); B.gy=Math.max(H*0.56,Math.min(H-m,f.y));   // chỗ đứng tụ: NỬA DƯỚI sân + cách mép đủ cho vùng trúng đòn phình (không bị mép đẩy dịch giữa chừng)
-      if(Math.hypot(B.gx-f.x,B.gy-f.y)>2){ B.ph='go'; B.t=0; } else _feChgStart(f,B); } return; }   // (anh 09/12) cầu tụ TRÊN ĐẦU, đuôi mọc ra chụm vào
-  if(B.ph==='go'){ const dx=B.gx-f.x, dy=B.gy-f.y, d=Math.hypot(dx,dy), sp=3.2*W/480; if(d<=sp || B.t>150){ if(d<=sp){ f.x=B.gx; f.y=B.gy; } _feChgStart(f,B); } else { f.x+=dx/d*sp; f.y+=dy/d*sp; } return; }   // 🚶 (anh 09/12) chỉ tụ khi ở NỬA DƯỚI sân → đang ở nửa trên thì đi xuống trước   // (anh 01/12 tối) lộ sân mới → đứng 2s → mới tụ + tiếng tích tụ
+  if(B.ph==='shat'){ if(B.t>=FE_SHAT_T+FE_HELL_WAIT){ f.vx=0; f.vy=0; _feChgStart(f,B); } return; }   // ⏱️ (anh 12/12) sang sân mới 1s là TỤ LUÔN, đứng đâu tụ đó (bỏ pha 'go' đi xuống nửa dưới sân) · cầu tụ TRÊN ĐẦU
   if(B.ph==='chg'){ if(B.tg && !B.tg.dead){ B.tx=B.tg.x; B.ty=B.tg.y; }
     f.x=B.ax; f.y=B.ay; f.size=B.S0*(1+(FE_CHG_HIT-1)*Math.min(1,B.t/40));   // 🧍 (anh 09/12) tụ = ĐỨNG CHẾT 1 chỗ (không bị đẩy dịch) · VÙNG TRÚNG ĐÒN phình ×1.7 theo đuôi mọc (thân + đuôi đều ăn đòn, dễ bị đánh nhất) — hình vẽ bù lại giữ cỡ cũ
     { const M=_feBallPos(f); B.x=M.x; B.y=M.y; }   // cầu bám TRÊN ĐẦU
@@ -11806,6 +11803,7 @@ function _feBombTick(f,foes){ const B=f._feBomb; if(B.ph==='chg'){ if(B._tk===ti
     if(B.t%60===0 && B.t<FE_BOMB_CHG) playSample('kn_boom_low',0.5,0.6);   // 🔊 (anh 09/12) mỗi giây tụ 1 tiếng nện trầm (nhịp dồn)
     if(B.t===1) playSample('gf_charge',1.0);   // 🔊 (anh 09/12) tiếng charge 5s phát từ nhịp tụ đầu tiên → dâng đều, đỉnh đúng lúc phóng (B.t 300)   // điểm tụ CỐ ĐỊNH (đặt 1 lần lúc bắt đầu), chỉ ngắm theo địch để lúc bắn
     if(B.t%4===0) addShake(Math.min(5,2+Math.floor(B.t/40)),5);
+    if(B.t>=FE_BOMB_CHG && !(foes.some(u=>u.type==='beluga' && !u._blLWDone) && _camActive())){ f.size=B.S0; B.ph='boom'; B.t=0; B.tx=B.x; B.ty=B.y; _gfBoomPlay(); addShake(5,120); return; }   // 💥 (anh 12/12 "tụ đủ thì phát nổ luôn, không cần ném") nổ NGAY tại cầu trên đầu · có Beluga (cảnh câu cuối) thì vẫn phóng như cũ
     if(B.t>=FE_BOMB_CHG){ f.size=B.S0; B.ph='fly'; B.t=0; B.x0=B.x; B.y0=B.y; const _bl=foes.some(u=>u.type==='beluga' && !u._blLWDone) && _camActive(); playSample('gf_fire',1.0,_bl?0.3:null); addShake(5,10); } return; }   // 🔊 phóng (dừng chờ Beluga → ngắt tiếng)
   if(B.ph==='fly'){ if(B.paused){ B.t--; return; }   // ⏸️ đang chờ Beluga nói câu cuối (đồng hồ bay đứng yên)
     if(B.skip){ B.skip=false; B.t=FE_BOMB_FLY; }   // ánh loá đã phủ mặt Beluga → cắt thẳng sang nổ
@@ -11909,7 +11907,7 @@ function _feBoomScreen(){ const f=fighters.find(x=>x._feBomb && x._feBomb.ph==='
 // 🩸 (anh 01/12) FORM 3 = ĐỔI SÂN HUYẾT NGUYỆT: biến form 3 xong → CẢ KHUNG VỠ TAN như kính (kiểu Sans: chụp màn hình → nứt từ chỗ Giant Friend → mảnh rơi)
 //    → lộ ra sân HUYẾT NGUYỆT (ARENA_THEMES.hell: trăng máu khổng lồ rỉ máu, xích treo, hồ máu sôi + gai địa ngục, mưa máu, sàn đá đỏ thẫm vết máu + khe nứt rực) → nhạc BIG SHOT metal → đứng 2s → mới tụ bom.
 //    Sân mới là 1 LỚP SÀN riêng (cùng khối sân, đổi bộ màu + nền) → vỡ sàn / mảnh đảo sau cú nổ tự ăn theo. Hết trận trả lại sân cũ (_feHellReset).
-const FE_SHAT_CRACK=10, FE_SHAT_T=72, FE_HELL_WAIT=120;   // vào sân mới 2s sau mới tung chiêu cuối (anh 01/12 tối)
+const FE_SHAT_CRACK=10, FE_SHAT_T=72, FE_HELL_WAIT=60;   // vào sân mới 1s sau là tụ bom (anh 12/12; trước 2s)
 let feShat=null, _feHellPrev=null, _gfMusSfx=null, _gfBoomSfx=null;
 // 💥 (anh 01/12 tối "tiếng vụ nổ không nghe thấy gì") tiếng nổ 4.8s phát RIÊNG: playSample đưa tiếng >3s vào _longSfx → hết trận (đòn nổ kết liễu ở giây 1.0) stopAllLongSfx cắt mất.
 //    Giờ hết trận vẫn kêu tới hết file; chỉ ra menu / trận mới mới tắt (stopAllBattleMusic không keepFr / _feHellReset).
@@ -14138,8 +14136,14 @@ function _smnTick(f){ const S=_smnS(f); if(f.dead) return; if(S.glow>0) S.glow--
   let key=null;
   { const have=new Set(fighters.filter(o=>!o.dead).map(o=>o.type)); for(const t of [...have]) for(const k2 of (SMN_LIKE[t]||[])) have.add(k2); const opts=SMN_POOL.filter(k=>!have.has(k) && _smnSlotOf(k)>=0 && _slotCharOverride[_smnSlotOf(k)]); if(!opts.length) return; key=opts[Math.floor(Math.random()*opts.length)]; }
   const def=CHAR_DEFS[key], msz=def?def.size*1.2*_memeScale():f.size;
-  const e=_findClosestEnemy(f.team,f.x,f.y), a=e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI), d=f.size*1.6+msz;
-  const x=Math.max(msz,Math.min(W-msz,f.x+Math.cos(a)*d)), y=Math.max(msz,Math.min(H-msz,f.y+Math.sin(a)*d));
+  // 📖 (anh 12/12 "gọi xa đối thủ ra") gọi quân về phía XA đối thủ: thử hướng NGƯỢC địch gần nhất trước, rồi xoay dần ±30°…±180°;
+  //    lấy chỗ đầu tiên không đè lên địch nào (trước kia gọi VỀ PHÍA địch → Giant Friend to, quân mọc ngay trong thân nó, đẩy nó kẹt góc)
+  const e=_findClosestEnemy(f.team,f.x,f.y), a0=(e?Math.atan2(e.y-f.y,e.x-f.x):(f.team===0?0:Math.PI))+Math.PI, d=f.size*1.6+msz;
+  const _foes=[...fighters.filter(o=>o.team!==f.team && !o.dead), ..._summonFoes(f.team)];
+  const _at=a=>{ const x=Math.max(msz,Math.min(W-msz,f.x+Math.cos(a)*d)), y=Math.max(msz,Math.min(H-msz,f.y+Math.sin(a)*d));
+    let c=1e9; for(const o of _foes) c=Math.min(c, Math.hypot(o.x-x,o.y-y)-((o.size||20)+msz)); return {x,y,c}; };
+  let best=null; for(const da of [0,0.52,-0.52,1.05,-1.05,1.57,-1.57,2.09,-2.09,2.62,-2.62,3.14]){ const q=_at(a0+da); if(q.c>=0){ best=q; break; } if(!best || q.c>best.c) best=q; }
+  const x=best.x, y=best.y;
   S.glow=SMN_GLOW_T; playSample('se_charge',0.45,0.5);
   for(let i=0;i<8;i++) smnFx.push({k:'rune',f,i,t:0,T:Math.round(0.9*SMN_TPS),seed:tick+i*7});
   smnCasts.push({f,key,x,y,r:msz*1.25,sz:msz,t:0,ph:'glow'}); }
