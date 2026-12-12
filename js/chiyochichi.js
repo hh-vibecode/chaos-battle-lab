@@ -43,7 +43,7 @@ function _cyClamp(f) { const b = _cyBox(f); if (f.x < b.x0) { f.x = b.x0; f.vx =
 // ───────── TICK từng con (gọi trong _updateCore — chạy cả lúc choáng). Trả true = đang tự lo vị trí → game bỏ qua đi lại / kẹp tường / đánh thường
 function _cyTick(f) { const B = _cyS(f);
   if (f.dead) { f._cyAir = false; return false; }
-  if (B.ult) return _cyUltStep(f, B);
+  if (B.ult) { if (f.flash > 0) f.flash--; if (f._hitFl > 0) f._hitFl--; return _cyUltStep(f, B); }   // (game bỏ qua phần còn lại của update → tự giảm loé đỏ trúng đòn, không thì bị tô đỏ suốt cảnh bay)
   _cyClamp(f);
   if ((f._introLock || 0) > 0) return false;
   const cc = (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0);
