@@ -806,7 +806,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     ninjacat: { key:'ninjacat', defaultName:'Ninja Cat', emoji:'🥷', color:'#546e7a', hp:1000, speed:5, size:45, skill:'' },
     saiyanmarmot: { key:'saiyanmarmot', defaultName:'Scream Marmot - The Last Saiyan', emoji:'🦫', color:'#ffca28', hp:1000, speed:5, size:40.5, skill:'Cận chiến ĐẨY: chạm địch là xô văng ra như mấy con marmot xô nhau (45 dame). Cứ đi 2s lại đứng gồng 1.5s; lần gồng thứ 3 hét AAAH dài 3s rồi hoá SUPER SAIYAN tới hết trận. Super Saiyan: mỗi lần chạm để đẩy thì khựng 0.5s rồi bắn địch thẳng vào tường cực nhanh, ghim vào tường (160 dame), tường chỗ đó nứt vỡ, rơi mảnh còn lại mép lởm chởm. Lỗ tường vỡ đủ to mà địch bị bắn trúng đúng chỗ đó → văng ra khỏi sàn, thua luôn.' },
     breadcat: { key:'breadcat', defaultName:'Bread Cat - The Infinity Cosmic Power', emoji:'🍞', color:'#e0a96d', hp:1000, speed:5, size:44, skill:'KHÔNG có đòn đánh thường. Mỗi 3s 1 lát bánh mì bơ từ thiên đường rơi xuống 1 điểm bất kì trên sàn. Mèo đi tới nhặt: +100 máu rồi bắt đầu BREAD PARADOX: xoay 3D ngày càng khủng bố trong 5s (dính 3 đòn là gãy, phải đi nhặt lát khác). Xoay đủ 5s → sét xé sân thành 5 tảng lớn, vỡ vụn, mảnh vụn và mọi địch bị cuốn vào tâm xoáy → BIG BANG xoá sổ mọi địch (cả quân triệu hồi), cả màn trắng tinh, chỉ còn mèo ổ bánh mì với máu vô hạn.' },
-    wizardcat:  { key:'wizardcat',  defaultName:'Wizard Cat', emoji:'🧙', color:'#ffb74d', hp:1000, speed:4, size:48, skill:'Mèo béo đội mũ phù thuỷ (meme AI). Mỗi ~1,8s niệm 1 phép nhỏ NGẪU NHIÊN, mỗi nguyên tố 1 vòng phép riêng: LỬA = bắn 1 quả cầu lửa to 95 · NƯỚC = 3 tia băng bắn hình quạt, mỗi tia 20 + chậm 25% trong 2s · ĐẤT = tụ 1s các mảnh đá thành 1 khối đá to rồi bắn, 115 + đẩy lùi. Mỗi phép nhỏ để lại 1 viên ngọc dưới chân, đủ 2 viên hoà thành phép TO theo cặp: Đất+Đất YOU SHALL NOT PASS (vực không đáy từ chỗ nó ra tới mép sàn, chắn đường hết trận, 1 lần/trận) · Lửa+Lửa EXPLOSION 300 · Nước+Nước sóng thần 200 cuốn về mép, lướt qua phe mình hồi 100 · Lửa+Nước BONG BÓNG SÔI nhốt địch nhấc lên 1,6s rồi nổ 210 · Lửa+Đất thiên thạch 270 · Nước+Đất bùn phủ cả sàn 6s: địch chậm 25%, lún nửa người, ăn thêm 20% dame.' },
+    wizardcat:  { key:'wizardcat',  defaultName:'Wizard Cat', emoji:'🧙', color:'#ffb74d', hp:1000, speed:4, size:50.4, skill:'Mèo béo đội mũ phù thuỷ (meme AI). Mỗi ~1,8s niệm 1 phép nhỏ NGẪU NHIÊN, mỗi nguyên tố 1 vòng phép riêng: LỬA = bắn 1 quả cầu lửa to 95 · NƯỚC = 3 tia băng bắn hình quạt, mỗi tia 20 + chậm 25% trong 2s · ĐẤT = tụ 1s các mảnh đá thành 1 khối đá to rồi bắn, 115 + đẩy lùi. Mỗi phép nhỏ để lại 1 viên ngọc dưới chân, đủ 2 viên hoà thành phép TO theo cặp: Đất+Đất YOU SHALL NOT PASS (vực không đáy từ chỗ nó ra tới mép sàn, chắn đường hết trận, 1 lần/trận) · Lửa+Lửa EXPLOSION 300 · Nước+Nước sóng thần 200 cuốn về mép, lướt qua phe mình hồi 100 · Lửa+Nước BONG BÓNG SÔI nhốt địch nhấc lên 1,6s rồi nổ 210 · Lửa+Đất thiên thạch 270 · Nước+Đất bùn phủ cả sàn 6s: địch chậm 25%, lún nửa người, ăn thêm 20% dame.' },
     bruceleecat: { key:'bruceleecat', defaultName:'Bruce Lee Cat', emoji:'🥋', color:'#ffd600', hp:1000, speed:5, size:46, skill:'Mèo kung fu (clip TikTok). Phát NGUYÊN clip (hình + tiếng hô), lặp vòng. Không đánh thường: mỗi cú đấm trong clip (7 cú / vòng) = cả thân LAO tới đấm địch gần nhất. COMBO: trong 1 vòng clip, cú đầu trúng gây 10, mỗi cú trúng sau +30 (10 · 40 · 70 · … · 190), vòng clip mới đếm lại từ 10; hiện số combo x1 x2… kiểu game đối kháng; DẢI MỰC thuỷ mặc bám theo nắm đấm (uốn theo đường tay như ngự khí), cú cuối vẽ vòng ensō quanh mình; cú cuối vòng WATAAA! hất văng mạnh. Đoạn cuối clip mèo GỒNG NGƯỜI há mồm: đứng yên hồi 3×60 máu.' },
     azel: { key:'azel', defaultName:'Azel', emoji:'🎧', color:'#26c6da', hp:1000, speed:4, size:46, skill:'Không đánh thường. Phát NGUYÊN clip beatbox dubstep của Azel (hình + tiếng, khớp nhịp, tốc ×1.15). Mỗi nhịp của bài = 1 đòn: đoạn build-up lưỡi sóng neon chém (14), đoạn đếm ngón tay: giơ ngón nào thì số đó (1→5) bật ra từ bàn tay bay tới địch (14), đoạn vung tay sóng WUB xuyên địch (14); nhịp bass mạnh = sóng chấn động quanh người 32 + hất văng. Trúng cả quân triệu hồi.' },
     duolingo: { key:'duolingo', defaultName:'Duolingo', emoji:'🦉', color:'#58cc02', hp:1000, speed:5, size:44, skill:'Bắn câu chào nhiều thứ tiếng, mỗi tiếng 1 kiểu bay (¡Hola! thẳng 35 · Bonjour~ lượn sóng 35 · こんにちは tách 3 chữ 15/chữ · HALLO! to chậm 50 + đẩy lùi · Привет nảy tường 30). Đồng hồ học muộn 23s: 23→12s dạng thường, 12→0s khoanh tay (bắn nhanh ×1.5, 2 tiếng/lần), mỗi lần trúng đồng hồ tụt 0.3s, hết giờ mà chưa thắng → dạng tối thượng LAST CHANCE tới hết trận: laser mắt quét 120/s, 3s/lần laser lớn 200, bắn 5 tiếng cùng lúc. Mỗi 4s rơi 1 Streak Freeze (tối đa 1 khối trên sàn, Duo không phá được): địch nhặt được thì đồng hồ dừng + Duo bị nhốt trong khối băng 2s.' },
@@ -15613,7 +15613,9 @@ function _shcDrawOver(){ const u=W/480;
       ctx.strokeStyle='#ff2d2d'; ctx.lineWidth=Math.max(1.2,2*u); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+8*u); ctx.stroke(); ctx.strokeStyle='#e8c88a'; ctx.beginPath(); ctx.moveTo(x-2.5*u,y+8*u); ctx.lineTo(x+2.5*u,y+8*u); ctx.stroke(); }
     ctx.restore(); } }
 
-function _hardCC(f){ return !!f && (!!f._xcPin || !!f._tgHeld || ((f._nlPauseT||0)>0) || ((f._nlRewT||0)>0) || !!f._nlOff || ((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0) || !!f._stvFly || !!f._cbHeld || !!f._wzBub); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
+// 🛡️ (anh 12/12) MIỄN KHỐNG CHẾ chung (vd Wizard Cat lúc hô YOU SHALL NOT PASS): khống chế cứng không giữ được, chiêu tóm / nuốt bỏ qua
+function _ccImmune(f){ return !!(f && f._wzYsImm); }
+function _hardCC(f){ return !!f && !_ccImmune(f) && (!!f._xcPin || !!f._tgHeld || ((f._nlPauseT||0)>0) || ((f._nlRewT||0)>0) || !!f._nlOff || ((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0) || !!f._stvFly || !!f._cbHeld || !!f._wzBub); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
 const GK_POP_T=Math.round(0.35*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
 function _gkWorldTick(){
   for(const e of fighters){ const S=e._gkStuck; if(!S) continue; if(e.dead){ e._gkStuck=null; continue; }
@@ -15673,6 +15675,7 @@ function _fdMix(D,B,rock,voidOut){ const d=D.data, b=B.data, o=new ImageData(D.w
     if(voidOut){ q[i]=b[i]+(cr-b[i])*a; q[i+1]=b[i+1]+(cg-b[i+1])*a; q[i+2]=b[i+2]+(cb-b[i+2])*a; q[i+3]=b[i+3]; }   // viền: thay thẳng điểm ảnh (putImageData)
     else { q[i]=cr; q[i+1]=cg; q[i+2]=cb; q[i+3]=Math.round(a*b[i+3]); } }   // sàn: chỉ phần vỡ có độ phủ, chỗ nguyên vẹn trong suốt
   return o; }
+function _fdFlipV(D){ const w=D.width, h=D.height, F=new ImageData(w,h); for(let y=0;y<h;y++) F.data.set(D.data.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4); return F; }
 function _fdFlip(D){ const w=D.width, h=D.height, F=new ImageData(w,h); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const s=(y*w+x)*4, t=(y*w+(w-1-x))*4; F.data[t]=D.data[s]; F.data[t+1]=D.data[s+1]; F.data[t+2]=D.data[s+2]; F.data[t+3]=D.data[s+3]; } return F; }   // lật gương
 // 🕳️ 1 vết vỡ sàn → canvas đã phủ đúng mặt sân chỗ đó (nướng 1 lần / vết, sân đổi thì nướng lại)
 function _fdBake(p){ const F=_floorCache; if(!F) return null; const L=p.k==='hole'?FD_HOLE:FD_PIT, key=L[(p.sd>>>0)%L.length];
@@ -15697,13 +15700,13 @@ function _fdChunks(kind){ if(!_fdOk('floor_chunks')) return null; const AT=_AT()
 function _fdChunk(kind,i,x,y,sz,rot,alpha){ const S=_fdChunks(kind); if(!S) return false; const j=((i%10)+10)%10, cx=(j%5)*S.cell, cy=(j/5|0)*S.cell;
   ctx.save(); ctx.globalAlpha*=alpha; ctx.translate(x,y); ctx.rotate(rot); ctx.drawImage(S.c,cx,cy,S.cell,S.cell,-sz/2,-sz/2,sz,sz); ctx.restore(); return true; }
 // 🧱 VIỀN ĐÁ GÃY: đóng dấu 1 đoạn gãy lên bản viền (g = ngữ cảnh canvas viền đã bake, toạ độ điểm ảnh). Trả false nếu ảnh chưa tải.
-function _fdRailStamp(g,side,i){ const L0=side==='t'?FD_RAIL_H:FD_RAIL_V, key=L0[Math.floor(_skH(i*7.7+(side==='t'?1:side==='l'?2:3)*31)*L0.length)%L0.length]; if(!_fdOk(key)) return false;
-  const u=W/480, M=_edgeM, S=_ARENA_SS, N=GC_EDGE_N, Ls=side==='t'?W:H, a0=i*Ls/N, a1=(i+1)*Ls/N, m=(a0+a1)/2, band=14.5*u, bc=-7*u;   // dải viền: ~14.5u ngoài mép sân
+function _fdRailStamp(g,side,i){ const _hz=side==='t'||side==='b', L0=_hz?FD_RAIL_H:FD_RAIL_V, key=L0[Math.floor(_skH(i*7.7+(side==='t'?1:side==='l'?2:side==='b'?4:3)*31)*L0.length)%L0.length]; if(!_fdOk(key)) return false;
+  const u=W/480, M=_edgeM, S=_ARENA_SS, N=GC_EDGE_N, Ls=_hz?W:H, a0=i*Ls/N, a1=(i+1)*Ls/N, m=(a0+a1)/2, band=14.5*u, bc=-7*u;   // dải viền: ~14.5u ngoài mép sân
   const along=(a1-a0)/FD_GL, across=band/FD_WB;   // ảnh dài 2 đơn vị ↔ along, rộng 0.5 ↔ across
-  let x0,y0,w,h, flip=false; if(side==='t'){ w=along; h=across; x0=m-w/2; y0=bc-h/2; } else { w=across; h=along; y0=m-h/2; x0=(side==='l'?bc:W-bc)-w/2; flip=side==='r'; }
+  let x0,y0,w,h, flip=false; if(_hz){ w=along; h=across; x0=m-w/2; y0=(side==='b'?H-bc:bc)-h/2; } else { w=across; h=along; y0=m-h/2; x0=(side==='l'?bc:W-bc)-w/2; flip=side==='r'; }
   const px=Math.round((x0+M)*S), py=Math.round((y0+M)*S), pw=Math.max(4,Math.round(w*S)), ph=Math.max(4,Math.round(h*S));
   const cx=Math.max(0,px), cy=Math.max(0,py), cw=Math.min(g.canvas.width,px+pw)-cx, ch=Math.min(g.canvas.height,py+ph)-cy; if(cw<2||ch<2) return true;
-  let D=_fdData(key,pw,ph); if(flip !== (_skH(i*3.3+17)<0.5)) D=_fdFlip(D);   // viền phải: lật gương (+ lật ngẫu nhiên theo đoạn cho đa dạng)
+  let D=_fdData(key,pw,ph); if(flip !== (_skH(i*3.3+17)<0.5)) D=_fdFlip(D); if(side==='b') D=_fdFlipV(D);   // cạnh dưới: lật dọc (mặt ngoài quay ra ngoài sân)   // viền phải: lật gương (+ lật ngẫu nhiên theo đoạn cho đa dạng)
   if(cx!==px||cy!==py||cw!==pw||ch!==ph){ const C=new ImageData(cw,ch); for(let y=0;y<ch;y++){ const s=((y+cy-py)*pw+(cx-px))*4; C.data.set(D.data.subarray(s,s+cw*4),y*cw*4); } D=C; }
   g.putImageData(_fdMix(D,g.getImageData(cx,cy,cw,ch),_fdRgb(_AT().rockL),true),cx,cy); return true; }
 // ── VẼ ──
@@ -21051,8 +21054,8 @@ function _buildCamUI(key, ctaOn){
 //     khoét khe răng cưa tới HẾT TRẬN, mảnh viền văng ra rơi xuống, sàn sát chỗ đó nứt rơi xuống vũ trụ (_floorShatter, sàn tự liền)
 //   • viền trên đã thủng mà thân còn lên tới dòng tên dưới → tiêu đề vỡ thành mảnh, mất hẳn tới hết trận
 const GC_EDGE_N=10;
-function _gcEdgePoly(side,i){ const M=_edgeM, u=W/480, N=GC_EDGE_N, O=M+2, dep=k=>(10+12*_skH(k*13.7+(side==='t'?1:side==='l'?2:3)*101))*u, P=[];   // độ ăn vào trong tại mốc k (2 đoạn kề nhau dùng chung mốc → khớp mép)
-  const L=side==='t'?W:H, a0=i*L/N, a1=(i+1)*L/N, e0=i===0?-O:a0, e1=i===N-1?L+O:a1, pt=(along,d)=>side==='t'?[along,d]:side==='l'?[d,along]:[W-d,along];
+function _gcEdgePoly(side,i){ const M=_edgeM, u=W/480, N=GC_EDGE_N, O=M+2, dep=k=>(10+12*_skH(k*13.7+(side==='t'?1:side==='l'?2:side==='b'?4:3)*101))*u, P=[];   // độ ăn vào trong tại mốc k (2 đoạn kề nhau dùng chung mốc → khớp mép)
+  const L=(side==='t'||side==='b')?W:H, a0=i*L/N, a1=(i+1)*L/N, e0=i===0?-O:a0, e1=i===N-1?L+O:a1, pt=(along,d)=>side==='t'?[along,d]:side==='b'?[along,H-d]:side==='l'?[d,along]:[W-d,along];   // 'b' = cạnh DƯỚI (12/12, vết nứt YSNP)
   P.push(pt(e0,-O), pt(e1,-O)); for(let k=4;k>=0;k--){ const t=a0+(a1-a0)*k/4, kk=i*4+k; P.push(pt(k===4?e1:k===0?e0:t+(_skH(kk*3.1)-0.5)*(a1-a0)*0.12, dep(kk))); } return P; }
 function _gcEdgeRebake(){ if(!_edgeCache) _buildArenaEdge(); const c=document.createElement('canvas'); c.width=_edgeCache.width; c.height=_edgeCache.height;
   const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(_edgeCache,0,0);
@@ -21062,18 +21065,18 @@ function _gcEdgeRebake(){ if(!_edgeCache) _buildArenaEdge(); const c=document.cr
 function _gcEdgeCut(g,side,i){ if(_fdRailStamp(g,side,i)) return; const S=_ARENA_SS, M=_edgeM, P=_gcEdgePoly(side,i);
   g.save(); g.globalCompositeOperation='destination-out'; g.setTransform(S,0,0,S,M*S,M*S); g.fillStyle='#000'; g.beginPath(); P.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.restore(); }
 function _gcEdgeBreak(side,i,f,lite){ const key=side+i; if(_gcEdgeSeg[key]) return; if(!_edgeCache) _buildArenaEdge();
-  const M=_edgeM, S=_ARENA_SS, u=W/480, N=GC_EDGE_N, T=M+20*u, L=side==='t'?W:H, a0=i*L/N, a1=(i+1)*L/N, h=k=>_skH(i*17.3+k*5.1+(side==='t'?0:side==='l'?300:600)), sh=[];
-  if(_fdOk('floor_chunks')) for(let j=0;j<8;j++){ const al=a0+(a1-a0)*(0.08+0.84*h(j+40)), sz=(9+10*h(j+50))*u, cx=side==='t'?al:side==='l'?-7*u:W+7*u, cy=side==='t'?-7*u:al;   // 🪨 mảnh đá Blender văng ra ngoài rồi rơi (thay 3 mảnh chữ nhật thẳng)
-    const ox=side==='t'?(h(j)-0.5)*2.4:side==='l'?-1.2-h(j):1.2+h(j), oy=side==='t'?-1.6-h(j+5):-0.8-h(j+5)*1.2;
+  const M=_edgeM, S=_ARENA_SS, u=W/480, N=GC_EDGE_N, T=M+20*u, _hz=side==='t'||side==='b', L=_hz?W:H, a0=i*L/N, a1=(i+1)*L/N, h=k=>_skH(i*17.3+k*5.1+(side==='t'?0:side==='l'?300:side==='b'?900:600)), sh=[];
+  if(_fdOk('floor_chunks')) for(let j=0;j<8;j++){ const al=a0+(a1-a0)*(0.08+0.84*h(j+40)), sz=(9+10*h(j+50))*u, cx=_hz?al:side==='l'?-7*u:W+7*u, cy=side==='t'?-7*u:side==='b'?H+7*u:al;   // 🪨 mảnh đá Blender văng ra ngoài rồi rơi (thay 3 mảnh chữ nhật thẳng)
+    const ox=_hz?(h(j)-0.5)*2.4:side==='l'?-1.2-h(j):1.2+h(j), oy=side==='t'?-1.6-h(j+5):side==='b'?-0.5-h(j+5)*0.8:-0.8-h(j+5)*1.2;
     sh.push({ch:(i*3+j)|0,sz,cx,cy,x:0,y:0,vx:ox*(0.8+h(j+10)),vy:oy*(0.8+h(j+20)),r:h(j+60)*6,vr:(h(j+30)-0.5)*0.4}); }
-  else for(let j=0;j<3;j++){ const s0=a0+(a1-a0)*j/3, sl=(a1-a0)/3, bx=side==='t'?s0:side==='l'?-M:W-20*u, by=side==='t'?-M:s0, bw=side==='t'?sl:T, bh=side==='t'?T:sl;   // 3 mảnh cắt từ chính viền đã bake
+  else for(let j=0;j<3;j++){ const s0=a0+(a1-a0)*j/3, sl=(a1-a0)/3, bx=_hz?s0:side==='l'?-M:W-20*u, by=side==='t'?-M:side==='b'?H-20*u:s0, bw=_hz?sl:T, bh=_hz?T:sl;   // 3 mảnh cắt từ chính viền đã bake
     const c=document.createElement('canvas'); c.width=Math.ceil(bw*S)+2; c.height=Math.ceil(bh*S)+2; c.getContext('2d').drawImage(_edgeCache,(bx+M)*S,(by+M)*S,bw*S,bh*S,0,0,bw*S,bh*S);
-    const ox=side==='t'?(h(j)-0.5)*2:side==='l'?-1.6:1.6, oy=side==='t'?-1.8:-0.6-h(j);   // văng RA NGOÀI sân rồi rơi
+    const ox=_hz?(h(j)-0.5)*2:side==='l'?-1.6:1.6, oy=side==='t'?-1.8:side==='b'?-0.4:-0.6-h(j);   // văng RA NGOÀI sân rồi rơi
     sh.push({c,bw,bh,cx:bx+bw/2,cy:by+bh/2,x:0,y:0,vx:ox*(1+h(j+10)),vy:oy*(1+h(j+20)),r:0,vr:(h(j+30)-0.5)*0.3}); }
   gcEdgeBrk.push({sh,t:0}); _gcEdgeSeg[key]=1;
   if(_gcEdgeBroken && _gcEdgeBroken.src===_edgeCache) _gcEdgeCut(_gcEdgeBroken.c.getContext('2d',{willReadFrequently:true}),side,i); else _gcEdgeRebake();   // chỉ đóng dấu đoạn mới
   if(lite) return;   // ⛏️ Steve đào tường: chỉ khoét viền + mảnh văng
-  const m=(a0+a1)/2; if(tick-(f._gcFloorT??-999)>8){ f._gcFloorT=tick; if(_fdOk(FD_PIT[0])) _fdAdd('pit',side==='t'?m:side==='l'?W*0.045:W*0.955, side==='t'?W*0.04:m, W*0.032, i*131+(side==='t'?1:side==='l'?2:3)*17+tick); else _floorShatter(side==='t'?m:side==='l'?W*0.06:W*0.94, side==='t'?W*0.06:m, W*0.09, {n:10}); }   // sàn sát chỗ vỡ nứt rơi (giãn nhịp cho nhẹ máy)
+  const m=(a0+a1)/2; if(tick-(f._gcFloorT??-999)>8){ f._gcFloorT=tick; if(_fdOk(FD_PIT[0])) _fdAdd('pit',_hz?m:side==='l'?W*0.045:W*0.955, side==='t'?W*0.04:side==='b'?H-W*0.04:m, W*0.032, i*131+(side==='t'?1:side==='l'?2:side==='b'?4:3)*17+tick); else _floorShatter(_hz?m:side==='l'?W*0.06:W*0.94, side==='t'?W*0.06:side==='b'?H-W*0.06:m, W*0.09, {n:10}); }   // sàn sát chỗ vỡ nứt rơi (giãn nhịp cho nhẹ máy)
   if(tick-(f._gcSndT??-999)>10){ f._gcSndT=tick; playSample('ar_stone_break',0.8); addShake(7,10); } }
 function _gcEdgeShardsDraw(){ for(const E of gcEdgeBrk){ const fade=Math.max(0,1-Math.max(0,E.t-40)/50); ctx.save(); ctx.globalAlpha=fade;
   for(const s of E.sh){ if(s.ch!=null){ _fdChunk('rail',s.ch,s.cx+s.x,s.cy+s.y,s.sz,s.r,1); continue; } ctx.save(); ctx.translate(s.cx+s.x,s.cy+s.y); ctx.rotate(s.r); ctx.drawImage(s.c,-s.bw/2,-s.bh/2,s.c.width/_ARENA_SS,s.c.height/_ARENA_SS); ctx.restore(); } ctx.restore(); } }
@@ -25592,7 +25595,7 @@ class Fighter {
     // 😏 TROLL FACE: chạm được ai là ĐỔI DẠNG + NUỐT thẳng vào trong người (xem đồng hồ ngậm ở update(),
     // và _tfSpitOut() lo phần nhổ ra). Đang ngậm ai rồi thì không nuốt thêm.
     if(this.type==='trollface' && !this.dead && !this._tfNightmare && !this._tfVictim && touching && e && !e.dead
-       && !e._tfSwallowed && !e._lbLeap && (this._tfCD||0)<=0){   // 🏀 (anh 30/11) LeSunshine đang bay úp rổ: cú úp rổ ĐẬP XUỐNG gây dame trước, xong mới nuốt được
+       && !e._tfSwallowed && !e._lbLeap && !_ccImmune(e) && (this._tfCD||0)<=0){   // 🏀 (anh 30/11) LeSunshine đang bay úp rổ: cú úp rổ ĐẬP XUỐNG gây dame trước, xong mới nuốt được
       this._tfVictim=e; this._tfSwallowT=90; this._tfDmgT=60;   // (anh 30/11) ngậm 1.5s (trước 2s)
       this._tfMorphT=30+Math.floor(Math.random()*13);   // 😈 ảnh DẠNG NUỐT chỉ hiện 0.5–0.7s rồi trả về avatar thường
       this._tfMorphMax=this._tfMorphT;
@@ -27752,6 +27755,7 @@ class Fighter {
   }
   _takeDamageCore(dmg,attacker,isHuh=false,isBurn=false,dotIcon='',hitFx=null,isDot=false,isTrue=false){
     if(this.dead) return;
+    if((this._wzShield||0)>0 && dmg>0 && !isTrue){ const _a=Math.min(this._wzShield,dmg); this._wzShield-=_a; dmg-=_a; if(dmg<=0){ this.flash=Math.max(this.flash||0,4); floatTexts.push({x:this.x,y:this.y-this.size-12,text:'-'+Math.round(_a),color:'#90caf9',life:30,isDmg:true}); return; } }   // 🛡️ (anh 12/12) khiên Wizard lúc hô YSNP ăn đòn trước
     if(this.type==='lebronsunshine' && _lbDamage(this,dmg,isBurn,isDot)) return;   // ☀️ 0 máu → mặt trời 3 vạch
     if(this._blLW) return;   // 😱 Beluga đang nói lời cuối: không ăn thêm đòn
     if(this._nlOff) return;   // 📺 Larry đang tắt TV
@@ -30809,7 +30813,7 @@ class Fighter {
     if(this._hpTrail<this.hp) this._hpTrail=this.hp;
     this._hbLast={x:this.x, hy:_hy, bw, h:hbH, n:hbN};   // ♾️ nhớ vị trí thanh máu (Infinite Void vẽ lại thanh máu trên lãnh địa)
     _hpBarPaint(this.x,_hy,bw,hbH,{hp:this.hp, max:this.maxHp, trail:this._hpTrail, num:hbN, ncol:this.hp>this.maxHp?'#bbdefb':'#ffffff',   // vượt máu tối đa (khiên, vd Maxwell ăn steak): số xanh nhạt + đoạn xanh nối thêm
-      shield:this.hp>this.maxHp?Math.min(1,(this.hp-this.maxHp)/this.maxHp):0,
+      shield:Math.min(1,Math.max(0,this.hp-this.maxHp)/this.maxHp+((this._wzShield||0)>0?this._wzShield/this.maxHp:0)),   // + khiên Wizard lúc hô YSNP
       col:(this.type==='catexe' && _cxNR(this)) ? '#1e5bff' : ffa3Ctx ? _teamColor(this.team) : _hpCol(this.hp/this.maxHp)});
     if(!_gcBigBar) _cdPaint(this,bx,_hy+hbH+hbH*0.45,bw);   // ⏱️ thanh hồi chiêu
       // 🏆 LAST ONE STANDING: mỗi con 1 màu riêng

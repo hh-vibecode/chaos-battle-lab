@@ -39,3 +39,5 @@
   ⛔ (anh 11/12) KHÔNG lồng GIỌNG cho skill, chỉ tiếng hiệu ứng — RIÊNG YOU SHALL NOT PASS giữ giọng. `wz_icast` / `wz_explosion` (giọng) còn file + khai báo nhưng KHÔNG phát nữa.
 - (11/12) Phép to phủ lên đầu địch (vòng phép Explosion, sóng thần) → `_wzHpTop` vẽ lại thanh máu nổi trên suốt lúc phép to chạy (trước đó sóng thần làm thanh máu chìm mờ, lõi lửa Explosion đè thanh máu).
 - Soát nhanh: ép từng phép bằng `tools/x/match-shot.js … --do "<giây>:<js>"` (đặt `maxHp` cao trước để Wizard không chết giữa chừng).
+
+- (anh 12/12) YSNP: vết nứt lan TỚI MÉP SÂN → PHÁ LUÔN đoạn viền đó (đá Blender `_gcEdgeBreak`, nay có cả cạnh DƯỚI `'b'`), rộng theo bề ngang vết nứt (`_wzChasmEdge`). Lúc HÔ (3.3s): MIỄN KHỐNG CHẾ + đẩy lùi (`f._wzYsImm` → `_ccImmune()` trong js/game.js: `_hardCC` bỏ qua, Troll Face không nuốt, Trollge không tóm, choáng = 0, ghim chỗ đứng) + KHIÊN 300 máu (`f._wzShield`, ăn đòn trước, hiện đoạn xanh nhạt trên thanh máu), chưởng xuống là mất cả 2. Wizard to thêm 5% (size 48 → 50.4). Quay video: `--inject tools/x/lab/steer-wz-ysnp.js` = YSNP ở chiêu lớn THỨ 2 (chiêu đầu ngẫu nhiên).

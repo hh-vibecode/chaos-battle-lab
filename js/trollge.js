@@ -208,7 +208,7 @@ function _tgMove(f) {
   if (G.gr) {   // ✋ TÓM & QUẬT
     const g = G.gr; g.t++;
     const acc = (n) => TG_GRAB_DUR.slice(0, n).reduce((a, b) => a + b, 0);
-    if (g.t === acc(TG_GRAB_LATCH) && g.e && !g.e.dead && Math.hypot(g.e.x - f.x, g.e.y - f.y) < _tgReach(f, g.e) * 1.35) { g.held = true; g.e._tgHeld = true; playSample('tg_scare', 0.45, 0.55); }   // 😱 jumpscare (Scary Maze) đúng lúc chộp
+    if (g.t === acc(TG_GRAB_LATCH) && g.e && !g.e.dead && !(typeof _ccImmune === 'function' && _ccImmune(g.e)) && Math.hypot(g.e.x - f.x, g.e.y - f.y) < _tgReach(f, g.e) * 1.35) { g.held = true; g.e._tgHeld = true; playSample('tg_scare', 0.45, 0.55); }   // 😱 jumpscare (Scary Maze) đúng lúc chộp
     if (g.held && g.e) {
       if (g.e.dead) { _tgRelease(f); return true; }
       const h = _tgHandW(f, _tgGrabPose(f)), r = g.e.size || 30;

@@ -20,6 +20,7 @@ const WZ = { FIRST: 60, EVERY: 108, BIG_REST: 50,
   MET_LOCK: 46, MET_HIT: 80, MET_END: 120, MET_DMG: 270, MET_R: 95,
   WAVE_GO: 30, WAVE_T: 56, WAVE_END: 100, WAVE_DMG: 200, WAVE_HEAL: 100,
   MUD_GO: 30, MUD_GROW: 40, MUD_T: 360, MUD_END: 80, MUD_VULN: 1.2,
+  YS_SHIELD: 300,   // 🛡️ (anh 12/12) khiên lúc hô YSNP
   YS_SLAM: 198, YS_WAVE: 22, YS_LAG: 5, YS_OPEN: 40, YS_END: 250, YS_DMG: 220, YS_SZ: 120, YS_WHW: 58,
   BOULDERS_DMG: 95 };
 const WZ_COL = { fire: [255, 110, 40], water: [60, 180, 255], earth: [175, 220, 70] };
@@ -42,7 +43,7 @@ const WZ_SH = { exp: { n: 26 }, met: { n: 22 }, spl: { n: 16 }, ysnp: { n: 22 },
 for (const k in WZ_SH) { const im = new Image(); im._noMask = true; im.src = 'assets/img/wizardcat/WZ_FX_' + k + '.webp'; WZ_SH[k].im = im; }
 const WZ_CAST_PAL = { 'fire+fire': 'fire', 'earth+fire': 'earth', 'water+water': 'water', 'fire+water': 'steam', 'earth+water': 'mud', 'earth+earth': 'gold' };
 let wzShots = [], wzFx = [], wzMud = null, wzChasms = [], wzCraters = [], wzBubs = [];
-function _wzReset() { for (const b of wzBubs) if (b.o) b.o._wzBub = null; wzShots = []; wzFx = []; wzMud = null; wzChasms = []; wzCraters = []; wzBubs = []; }
+function _wzReset() { for (const o of (typeof fighters !== 'undefined' ? fighters : [])) { if (o) { o._wzYsImm = false; o._wzShield = 0; } } for (const b of wzBubs) if (b.o) b.o._wzBub = null; wzShots = []; wzFx = []; wzMud = null; wzChasms = []; wzCraters = []; wzBubs = []; }
 const _wzOk = im => !!(im && im.complete && im.naturalWidth > 0);
 const _wzH = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };   // băm (không đụng Math.random của trận)
 const _wzU = () => W / 480;
@@ -127,10 +128,12 @@ function _wzBigStart(f, B, combo) { const e = _wzTarget(f);
   if (combo === 'water+water') { playSample('wz_wave', 0.7, 1.0); _wzName(f, 'TSUNAMI', '#4fc3f7'); }
   if (combo === 'earth+water') { playSample('wz_mud', 0.8, 1.2); _wzName(f, 'MUD SWAMP', '#bcaaa4'); }
   if (combo === 'boulders') { playSample('wz_charge', 0.7); _wzName(f, 'ROCK BARRAGE', '#c5e1a5'); }
-  if (combo === 'earth+earth') { B.ysnp = true; playSample('wz_ysnp', 1.0); playSample('wz_quake', 0.5, 2.0);
+  if (combo === 'earth+earth') { B.ysnp = true; f._wzYsImm = true; f._wzShield = WZ.YS_SHIELD; G.px = f.x; G.py = f.y; f.stun = 0;   // 🛡️ (anh 12/12) lúc HÔ: miễn khống chế + đẩy lùi, khiên 300 máu — mất khi chưởng xuống
+    playSample('wz_ysnp', 1.0); playSample('wz_quake', 0.5, 2.0);
     const dx = G.tx - f.x, dy = G.ty - f.y, L = Math.hypot(dx, dy) || 1; G.dx = dx / L; G.dy = dy / L; G.x0 = f.x + G.dx * f.size * 1.15; G.y0 = f.y + f.size * 0.6 + G.dy * f.size * 0.6; } }
 function _wzName(f, txt, col) { floatTexts.push(_ftFollow({ x: f.x, y: f.y - f.size - 30, text: txt, color: col, life: 70, big: true }, f)); }
-function _wzBigEnd(f, B) { B.big = null; B.cd = WZ.BIG_REST; }
+function _wzBigEnd(f, B) { B.big = null; B.cd = WZ.BIG_REST; _wzYsGuardOff(f); }
+function _wzYsGuardOff(f) { f._wzYsImm = false; f._wzShield = 0; }
 
 function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
   if (G.e && !_wzFoeOk(G.e, f)) G.e = _wzTarget(f);
@@ -186,6 +189,8 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
         wzShots.push({ k: 'rock', f, x: R.x, y: R.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: G.e, t: 0, r: R.r * 0.8, rot: 0, trail: [], dmg: WZ.BOULDERS_DMG }); playSample('se_whoosh_fast', 0.55, 0.4); }
       if (t >= 90) _wzBigEnd(f, B); break; }
     case 'earth+earth': {   // 🧙‍♂️ YOU SHALL NOT PASS (anh 09/12): hô → "PASS!" CHƯỞNG mạnh xuống sàn → sóng xung kích lao về phía địch (gây dame) → vết nứt lớn lan theo đúng đường sóng
+      if (t < WZ.YS_SLAM && G.px != null) { f.x = G.px; f.y = G.py; f.stun = 0; }   // 🛡️ đang hô: đứng vững (không bị đẩy lùi / choáng)
+      if (t === WZ.YS_SLAM) _wzYsGuardOff(f);
       if (t === WZ.YS_SLAM) { if (live) { const ddx = G.e.x - f.x, ddy = G.e.y - f.y, LL = Math.hypot(ddx, ddy) || 1; G.dx = ddx / LL; G.dy = ddy / LL; f._lastFacingLeft = G.e.x < f.x;   // ngắm lại ĐÚNG lúc chưởng (địch đã đi trong lúc hô)
           G.x0 = f.x + G.dx * f.size * 1.15; G.y0 = f.y + f.size * 0.6 + G.dy * f.size * 0.6; }
         const [x1, y1] = _wzRayEdge(G.x0, G.y0, G.dx, G.dy), L = Math.hypot(x1 - G.x0, y1 - G.y0);
@@ -242,11 +247,20 @@ function _wzWorldTick() { const u = _wzU();
     if (M.t > WZ.MUD_GROW) for (const o of fighters) if (o.team !== M.f.team && !o.dead) o._slowTimer = Math.max(o._slowTimer || 0, 2);   // chậm 25% đi + ra chiêu (cơ chế chậm chung của game)
     if (M.t >= M.T) wzMud = null; }
   for (let i = wzCraters.length - 1; i >= 0; i--) { const c = wzCraters[i]; c.t++; if (c.t >= c.T) wzCraters.splice(i, 1); }
-  for (const C of wzChasms) { C.t++; _wzWaveStep(C); _wzChasmBlock(C); } }
+  for (const C of wzChasms) { C.t++; _wzWaveStep(C); _wzChasmBlock(C); _wzChasmEdge(C); } }
 
 // 🌊➡️🕳️ YSNP: SÓNG XUNG KÍCH chạy từ chỗ chưởng ra mép (YS_WAVE tick) — ai bị mặt sóng quét ăn dame + bật lùi theo hướng sóng;
 //   VẾT NỨT bám sau sóng (trễ YS_LAG), mỗi đoạn sụt dần rộng ra (YS_OPEN) → vực không đáy, không đi qua được nữa (TƯỜNG)
 function _wzWaveS(C) { return C.L * _wzEase(C.t / WZ.YS_WAVE); }
+// 🧱 (anh 12/12 "phải xuyên qua cả vỡ cạnh chuẩn với vết luôn") vết nứt lan TỚI MÉP SÂN → phá luôn đoạn viền ngay chỗ đó (đá Blender của game, _gcEdgeBreak),
+//    rộng theo bề ngang vết nứt (1–2 đoạn) · 1 lần / vết nứt
+function _wzChasmEdge(C) { if (C.edged || typeof _gcEdgeBreak !== 'function' || _wzChasmLen(C) < C.L - 2) return; C.edged = true;
+  const N = typeof GC_EDGE_N !== 'undefined' ? GC_EDGE_N : 10, x = C.x1, y = C.y1, e = 2;
+  const side = y <= e ? 't' : y >= H - e ? 'b' : x <= e ? 'l' : 'r', hz = side === 't' || side === 'b', Ls = hz ? W : H, a = hz ? x : y, seg = Ls / N;
+  const sp = C.hw * 1.6 / Math.max(0.35, Math.abs(hz ? C.dy : C.dx));   // nửa bề rộng vết nứt đo DỌC theo mép (cắt chéo thì vết trên mép dài ra)
+  const i0 = Math.max(0, Math.floor((a - sp) / seg)), i1 = Math.min(N - 1, Math.floor((a + sp) / seg));
+  for (let i = i0; i <= i1; i++) _gcEdgeBreak(side, i, C.f, true);
+  playSample('ar_stone_break', 0.9); addShake(10, 12); }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
   for (const o of _wzFoes(C.f)) { if (C.hit.has(o)) continue; const px = o.x - C.x0, py = o.y - C.y0, al = px * dx + py * dy, pp = Math.abs(px * -dy + py * dx), r = (o.size || 20) * 0.6;
