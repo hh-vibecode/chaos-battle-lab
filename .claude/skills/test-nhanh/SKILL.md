@@ -37,3 +37,5 @@ description: TEST NHANH / DÒ SEED 1vs1 — giả lập hàng chục trận bằ
 ## ⚠️ Lệch sim ↔ quay (10/12)
 - Trận có **Depressed Cat** (mưa / bão, Shinra / Chibaku) ra KHÁC lúc quay: seed 17 vs Boxing dò ra Chibaku còn 130 máu, quay ra Shinra còn 380; seed 1 vs Giant Friend dò 100 máu, quay 300. Nghi phần VẼ có `Math.random` (sim tắt vẽ).
   Các trận khác cùng lô (Larry, Wizard, Mlem, Nyan) khớp từng số. → Cần đúng chiêu kết của Depressed thì quay kèm `--inject tools/x/lab/steer-dp-chibaku.js` (chiêu bốc ngẫu nhiên, luật 08/12 cho ép), và soát khung sau khi quay.
+- (12/12) **2 đấu 1 Battle Cat + Summoner vs Giant Friend** cũng lệch: seed 24 dò (cả `--simw 360` lẫn `1620`) ra GF thắng, quay 3K ra đội kia thắng; ở lần dò 1620 cảnh vỡ sân (pha `shat`) dài 4.6s thay vì 2.7s → nghi nguồn lệch nằm quanh cảnh vỡ sân / quân triệu hồi. Seed 26, 29 quay khớp. Quay xong LUÔN đối chiếu dòng "kết quả" với bảng dò, lệch thì xoá video + báo anh.
+- Wizard Cat vs Duolingo (12/12): seed 5 / 6 chạy 2 lần ra khác nhau (seed 6 lật ngược người thắng), seed 12 ổn định → ưu tiên seed chạy lại 2 lần vẫn ra giống nhau.
