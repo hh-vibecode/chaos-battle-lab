@@ -365,6 +365,9 @@ function _wzYsBurstDraw(f, G) { const u = _wzU(), d = G.t - WZ.YS_SLAM, g = _wzY
     ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x - w * 0.5, y - h * 0.6, x, y - h); ctx.quadraticCurveTo(x + w * 0.5, y - h * 0.6, x + w, y); ctx.closePath(); ctx.fill();
     ctx.fillStyle = `rgba(255,255,240,${0.9 * fade})`; ctx.beginPath(); ctx.ellipse(x, y, w * 1.3, w * 0.45, 0, 0, Math.PI * 2); ctx.fill(); }   // chân cột loé trên mặt sàn
   ctx.restore(); }
+// ⚡ (12/12) Trollge tắt đèn phủ tối cả sân → vết nứt sáng + cột sáng + loé YSNP là NGUỒN SÁNG, vẽ lại đè lên lớp tối (gọi từ _tgDarkDraw)
+function _wzGlowOverDark() { for (const f of fighters) { const G = f._wz && f._wz.big; if (!G || G.combo !== 'earth+earth' || !G.L || f.dead) continue;
+  _wzYsCrackDraw(f, G); if (G.t >= WZ.YS_SLAM && G.t < WZ.YS_SLAM + 28) _wzYsBurstDraw(f, G); } }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
   for (const o of _wzFoes(C.f)) { if (C.hit.has(o)) continue; const px = o.x - C.x0, py = o.y - C.y0, al = px * dx + py * dy, pp = Math.abs(px * -dy + py * dx), r = (o.size || 20) * 0.6;

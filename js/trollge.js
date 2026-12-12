@@ -188,9 +188,10 @@ function _tgDarkDraw() {
       for (const q of f._tgEyes) { const r = f.size * 0.16, g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, `rgba(255,255,255,${0.95 * D})`); g.addColorStop(0.35, `rgba(235,225,255,${0.5 * D})`); g.addColorStop(1, 'rgba(200,180,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill(); }
     }
     ctx.restore();
+    if (typeof _wzGlowOverDark === 'function') _wzGlowOverDark();   // ⚡ (12/12) nguồn sáng (vết nứt / cột sáng YSNP của Wizard) xuyên qua bóng tối
     if (!duoCtx) for (const o of fighters) {   // luật: thanh máu không biến mất → vẽ lại NỔI trên lớp tối
       const hb = o._hbLast; if (!hb || o.dead) continue;
-      _hpBarPaint(hb.x, hb.hy, hb.bw, hb.h, { hp: Math.max(0, o.hp), max: o.maxHp, trail: Math.max(o.hp, o._hpTrail || o.hp), num: hb.n, ncol: '#ffffff', col: ffa3Ctx ? _teamColor(o.team) : _hpCol(Math.max(0, o.hp) / o.maxHp) });
+      _hpBarPaint(hb.x, hb.hy, hb.bw, hb.h, { hp: Math.max(0, o.hp), max: o.maxHp, trail: Math.max(o.hp, o._hpTrail || o.hp), num: hb.n, sh: o._wzShield || 0, ncol: (o._wzShield || 0) > 0 ? '#bbdefb' : '#ffffff', col: ffa3Ctx ? _teamColor(o.team) : _hpCol(Math.max(0, o.hp) / o.maxHp) });
       if (typeof _cdPaint === 'function') _cdPaint(o, hb.x - hb.bw / 2, hb.hy + hb.h + hb.h * 0.45, hb.bw);
     }
     break;
