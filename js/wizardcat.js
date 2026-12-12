@@ -21,7 +21,8 @@ const WZ = { FIRST: 60, EVERY: 108, BIG_REST: 50,
   MET_LOCK: 46, MET_HIT: 80, MET_END: 120, MET_DMG: 284, MET_R: 95,
   WAVE_GO: 30, WAVE_T: 56, WAVE_END: 100, WAVE_DMG: 210, WAVE_HEAL: 100,
   MUD_GO: 30, MUD_GROW: 40, MUD_T: 360, MUD_END: 80, MUD_VULN: 1.2,
-  YS_SHIELD: 300, YS_ROOT: 40,   // 🌿 (anh 12/12) dây leo quấn địch từ tick 40 của lúc hô tới nhịp chưởng: KHOÁ DI CHUYỂN (vẫn đánh được)
+  YS_SHIELD: 300, YS_BREAK: 9,   // 💥→🕳️ (anh 12/12 "loé lên nổ rồi mới vỡ") sàn vỡ (hình vực + viền đứt) hiện SAU nhịp chưởng 9 tick — chỉ là hình, logic vực vẫn từ nhịp chưởng
+  YS_ROOT: 40,   // 🌿 (anh 12/12) dây leo quấn địch từ tick 40 của lúc hô tới nhịp chưởng: KHOÁ DI CHUYỂN (vẫn đánh được)
     // 🛡️ (anh 12/12) khiên lúc hô YSNP
   YS_SLAM: 198, YS_WAVE: 5, YS_LAG: 0,   // 💥 (anh 12/12 "nổ effect và sụp CÙNG LÚC") cả đường nứt sụp ~0.08s ngay lúc chưởng (trước: sóng chạy 22 tick, vết nứt trễ 5)
   YS_OPEN: 40, YS_END: 250, YS_DMG: 231, YS_SZ: 120, YS_WHW: 58,
@@ -293,7 +294,8 @@ function _wzWorldTick() { const u = _wzU();
 function _wzWaveS(C) { return C.L * _wzEase(C.t / WZ.YS_WAVE); }
 // 🧱 (anh 12/12 "phải xuyên qua cả vỡ cạnh chuẩn với vết luôn") vết nứt lan TỚI MÉP SÂN → khoét KHE HỞ xuyên qua viền (_gcEdgeGap), rộng đúng bề ngang vết nứt,
 //    mảnh đá viền văng ra · 1 lần / vết nứt
-function _wzChasmEdge(C) { if (C.edged || typeof _gcEdgeGap !== 'function' || _wzChasmLen(C) < C.L - 2) return; C.edged = true;
+function _wzChasmEdge(C) { if (C.t === WZ.YS_BREAK) { playSample('ar_stone_break', 1.0, 0.9); addShake(14, 12); }   // tiếng sàn VỠ sau tiếng nổ
+  if (C.edged || typeof _gcEdgeGap !== 'function' || _wzChasmLen(C) < C.L - 2 || C.t < WZ.YS_BREAK) return; C.edged = true;
   const N = typeof GC_EDGE_N !== 'undefined' ? GC_EDGE_N : 10, x = C.x1, y = C.y1, e = 2;
   const side = y <= e ? 't' : y >= H - e ? 'b' : x <= e ? 'l' : 'r', hz = side === 't' || side === 'b', Ls = hz ? W : H, a = hz ? x : y, seg = Ls / N;
   const cs = Math.max(0.35, Math.abs(hz ? C.dy : C.dx)), sp = C.hw * 0.75 / cs;   // khe viền HẸP hơn vết nứt (vết nứt vẽ tràn qua viền phủ lên) — đo dọc theo mép, cắt chéo thì dài ra
@@ -314,13 +316,13 @@ function _wzYsGeo(G) { if (G.ysg) return G.ysg; const u = _wzU(), sd = G.sd || 0
     B.push({ d: m.d, Q, sub, w: 0.6 + 0.8 * _wzH(k, 21), ph: _wzH(k, 33) }); }
   return G.ysg = { M, B }; }
 function _wzYsCrackDraw(f, G) { const u = _wzU(), t = G.t, T = WZ.YS_SLAM, sd = G.sd || 0;
-  const burst = t >= T ? Math.max(0, 1 - (t - T) / 14) : 0; if (t >= T && burst <= 0) return;
+  const burst = t >= T ? Math.max(0, 1 - (t - T) / 24) : 0; if (t >= T && burst <= 0) return;
   const g = _wzYsGeo(G), p = t >= T ? 1 : _wzEase(Math.min(1, t / (T - 20))), len = G.L * p, ramp = Math.min(1, t / (T * 0.85)), tk = Math.floor(tick / 2);
   const line = (Q, w, c) => { if (Q.length < 2) return; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); Q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
   const part = (Q, k) => { const n = Math.max(1, Math.round((Q.length - 1) * k)); return Q.slice(0, n + 1); };
   const MP = []; for (const m of g.M) { if (m.d > len) { const a = MP.length ? MP[MP.length - 1] : [G.x0, G.y0]; if (len > 0) MP.push([G.x0 + G.dx * len, G.y0 + G.dy * len]); break; } MP.push([m.x, m.y]); }
   if (MP.length < 2) return;
-  const A = Math.min(1.6, (0.55 + 0.45 * ramp) * (0.85 + 0.15 * _wzH(tk, sd)) + burst * 1.3), W = (4 + 4 * ramp + burst * 6) * u;
+  const A = Math.min(1.6, (0.55 + 0.45 * ramp) * (0.85 + 0.15 * _wzH(tk, sd)) + burst * 1.3), W = (4 + 4 * ramp + burst * 11) * u;
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.globalCompositeOperation = 'source-over'; line(MP, W * 1.6, `rgba(14,26,6,${0.45 * Math.min(1, A)})`);   // rãnh tối (màu không bệt trắng trên sàn tím)
   ctx.globalCompositeOperation = 'lighter';
@@ -351,6 +353,17 @@ function _wzVineDraw(G) { const e = G.re, u = _wzU(); if (!e || (e.dead && G.rEn
     vine(Q, 2.6 * u);
     if (grow > 0.6) { const [x, y] = Q[2], la = -Math.PI / 2 + sg * 1.3, Lf = 7 * u; ctx.save(); ctx.translate(x, y); ctx.rotate(la); ctx.fillStyle = '#3fa535'; ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = 1.3 * u;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Lf * 0.5, -Lf * 0.42, Lf * 1.15, 0); ctx.quadraticCurveTo(Lf * 0.5, Lf * 0.42, 0, 0); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+  ctx.restore(); }
+// 💥 (anh 12/12 "cần nổ uy lực hơn, nổ nó phải LOÉ lên") NHỊP CHƯỞNG YSNP: loé trắng-xanh cả sàn ~4 khung + CỘT SÁNG phun lên dọc cả đường nứt (lõi trắng, viền xanh vàng),
+//    vọt cao rồi tắt trong ~0.45s — vẽ ĐÈ lên meme cho thấy lực. Chỉ là hình (không đổi logic / hitstop → giữ seed). Không Math.random.
+function _wzYsBurstDraw(f, G) { const u = _wzU(), d = G.t - WZ.YS_SLAM, g = _wzYsGeo(G), sd = G.sd || 0;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  if (d < 5) { const a = d < 2 ? 0.75 : 0.75 * (1 - (d - 1) / 4); ctx.fillStyle = `rgba(200,255,150,${a})`; ctx.fillRect(-W, -H, W * 3, H * 3); }   // loé cả khung
+  const k = d / 28, up = _wzEase(Math.min(1, d / 6)), fade = d < 8 ? 1 : Math.max(0, 1 - (d - 8) / 20);
+  for (let i = 0; i < g.M.length; i += 3) { const m = g.M[i], h = (70 + 90 * _wzH(i, sd + 41)) * u * up * (1 + 0.3 * k), w = (9 + 8 * _wzH(i, sd + 43)) * u * (1 - 0.4 * k), x = m.x, y = m.y;   // cột sáng
+    const gr = ctx.createLinearGradient(0, y, 0, y - h); gr.addColorStop(0, `rgba(255,255,235,${0.95 * fade})`); gr.addColorStop(0.35, `rgba(160,255,60,${0.7 * fade})`); gr.addColorStop(1, 'rgba(60,180,10,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x - w * 0.5, y - h * 0.6, x, y - h); ctx.quadraticCurveTo(x + w * 0.5, y - h * 0.6, x + w, y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,240,${0.9 * fade})`; ctx.beginPath(); ctx.ellipse(x, y, w * 1.3, w * 0.45, 0, 0, Math.PI * 2); ctx.fill(); }   // chân cột loé trên mặt sàn
   ctx.restore(); }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
@@ -445,7 +458,7 @@ function _wzCrackGeo(C) { if (C.g) return C.g; const sz = C.sz, Lx = C.L / 0.8, 
   for (let i = 2; i < n - 1; i += 2) for (const sd of [1, -1]) { if (_wzH(C.sd + sd, i * 7.7) < 0.3) continue; const ln = sz * (0.3 + 0.6 * _wzH(C.sd + sd, i * 2.9)), tw = (_wzH(C.sd + sd, i * 4.1) * 2 - 1) * 0.6;
     br.push({ i, sd, ln, tw }); }
   return C.g = { P, br, n, nx, ny, sz }; }
-function _wzChasmDraw(C) { const u = _wzU(), open = _wzChasmLen(C); if (open < 2) return;
+function _wzChasmDraw(C) { const u = _wzU(), open = _wzChasmLen(C); if (open < 2 || C.t < WZ.YS_BREAK) return;
   const g = _wzCrackGeo(C), sz = g.sz, nx = g.nx, ny = g.ny, dx = C.dx, dy = C.dy, edge = open >= C.L - 1;
   for (const p of g.P) if (p.o < 0 && (p.d <= open || edge)) p.o = C.t;   // điểm nào sóng đi qua thì bắt đầu SỤT
   const V = g.P.filter(p => p.o >= 0); if (V.length < 2) return;
@@ -494,6 +507,7 @@ function _wzDrawOver() { const u = _wzU();
     if (B.cast) _wzCastDraw(f, B.cast);
     if (B.fuse) _wzFuseDraw(f, B.fuse);
     if (B.big) _wzBigDraw(f, B.big);
+    if (B.big && B.big.combo === 'earth+earth' && B.big.L && B.big.t >= WZ.YS_SLAM && B.big.t < WZ.YS_SLAM + 28) _wzYsBurstDraw(f, B.big);   // 💥 nổ: loé + cột sáng phun dọc đường nứt (trên meme)
     if (f._wzArmN > 0) _wzArmorDraw(f);
   }
   for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, S.r, S.vx, S.vy, 0); else if (S.k === 'ice') _wzIce(S.x, S.y, Math.atan2(S.vy, S.vx), 1, 1, S.ph || 0, false); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
