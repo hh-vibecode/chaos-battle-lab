@@ -315,29 +315,44 @@ function _wzYsGeo(G) { if (G.ysg) return G.ysg; const u = _wzU(), sd = G.sd || 0
       sub.push(jag(bx, by, a0 + (c === 1 ? 0.75 : -0.75) * (0.6 + 0.6 * _wzH(k, c)), len * (0.3 + 0.3 * _wzH(k + c, 4)), 3, k + c * 50)); }
     B.push({ d: m.d, Q, sub, w: 0.6 + 0.8 * _wzH(k, 21), ph: _wzH(k, 33) }); }
   return G.ysg = { M, B }; }
-function _wzYsCrackDraw(f, G) { const u = _wzU(), t = G.t, T = WZ.YS_SLAM, sd = G.sd || 0;
+// mode 'glow' = dải sáng rộng / điểm rực / đom đóm (vẽ vào lớp BLOOM) · 'core' = rãnh tối + nét lõi sắc (vẽ thẳng) · c = context vẽ
+function _wzYsCrackDraw(f, G, c, mode) { c = c || ctx; mode = mode || 'all'; const u = _wzU(), t = G.t, T = WZ.YS_SLAM, sd = G.sd || 0, GL = mode !== 'core', CO = mode !== 'glow';
   const burst = t >= T ? Math.max(0, 1 - (t - T) / 24) : 0; if (t >= T && burst <= 0) return;
   const g = _wzYsGeo(G), p = t >= T ? 1 : _wzEase(Math.min(1, t / (T - 20))), len = G.L * p, ramp = Math.min(1, t / (T * 0.85)), tk = Math.floor(tick / 2);
-  const line = (Q, w, c) => { if (Q.length < 2) return; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); Q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+  const line = (Q, w, col) => { if (Q.length < 2) return; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); Q.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
   const part = (Q, k) => { const n = Math.max(1, Math.round((Q.length - 1) * k)); return Q.slice(0, n + 1); };
-  const MP = []; for (const m of g.M) { if (m.d > len) { const a = MP.length ? MP[MP.length - 1] : [G.x0, G.y0]; if (len > 0) MP.push([G.x0 + G.dx * len, G.y0 + G.dy * len]); break; } MP.push([m.x, m.y]); }
+  const MP = []; for (const m of g.M) { if (m.d > len) { if (len > 0) MP.push([G.x0 + G.dx * len, G.y0 + G.dy * len]); break; } MP.push([m.x, m.y]); }
   if (MP.length < 2) return;
   const A = Math.min(1.6, (0.55 + 0.45 * ramp) * (0.85 + 0.15 * _wzH(tk, sd)) + burst * 1.3), W = (4 + 4 * ramp + burst * 11) * u;
-  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.globalCompositeOperation = 'source-over'; line(MP, W * 1.6, `rgba(14,26,6,${0.45 * Math.min(1, A)})`);   // rãnh tối (màu không bệt trắng trên sàn tím)
-  ctx.globalCompositeOperation = 'lighter';
-  for (const b of g.B) { if (b.d > len) continue; const k = Math.min(1, (len - b.d) / (40 * u) + burst), fl = 0.6 + 0.4 * _wzH(tk + Math.floor(b.ph * 7), b.d), a = A * fl * b.w;   // NHÁNH nứt
-    const Q = part(b.Q, k); ctx.globalCompositeOperation = 'source-over'; line(Q, (4 + 2 * burst) * u * b.w, `rgba(70,200,20,${Math.min(0.5, 0.35 * a)})`); line(Q, 1.6 * u * b.w * (1 + burst), `rgba(120,240,30,${Math.min(1, 0.95 * a)})`); ctx.globalCompositeOperation = 'lighter'; line(Q, 0.7 * u, `rgba(230,255,170,${Math.min(1, a)})`);
-    if (k > 0.6) for (const S of b.sub) { const Q2 = part(S, (k - 0.6) / 0.4); ctx.globalCompositeOperation = 'source-over'; line(Q2, 1.2 * u * b.w, `rgba(110,235,30,${Math.min(1, 0.9 * a)})`); ctx.globalCompositeOperation = 'lighter'; line(Q2, 0.5 * u, `rgba(220,255,160,${Math.min(1, 0.8 * a)})`); } }
-  ctx.globalCompositeOperation = 'source-over'; line(MP, W * 4, `rgba(60,190,20,${Math.min(0.45, 0.28 * A)})`); line(MP, W * 2, `rgba(90,220,25,${Math.min(0.9, 0.7 * A)})`); line(MP, W * 1.15, `rgba(140,250,40,${Math.min(1, A)})`);
-  ctx.globalCompositeOperation = 'lighter'; line(MP, W * 0.6, `rgba(220,255,160,${Math.min(1, A)})`); line(MP, W * 0.25, `rgba(255,255,240,${Math.min(1, A)})`);   // RÃNH CHÍNH
-  for (let i = 0; i < g.M.length; i += 5) { const m = g.M[i]; if (m.d > len) break; const pu = 0.5 + 0.5 * Math.sin(tick * 0.35 + i * 1.9), r = (3 + 4 * pu * ramp + burst * 8) * u;   // điểm sáng rực chập chờn dọc rãnh
-    const gr = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, r * 2.4); gr.addColorStop(0, `rgba(255,255,230,${Math.min(1, 0.9 * A)})`); gr.addColorStop(0.35, `rgba(150,255,60,${Math.min(0.7, 0.45 * A)})`); gr.addColorStop(1, 'rgba(60,180,10,0)');
-    ctx.fillStyle = gr; ctx.fillRect(m.x - r * 2.4, m.y - r * 2.4, r * 4.8, r * 4.8); }
-  for (let i = 0; i < 34; i++) { const cyc = 70, ph = ((tick + i * 17) % cyc) / cyc, gen = Math.floor((tick + i * 17) / cyc), d = _wzH(i, sd + gen) * len, side = (_wzH(i + 5, sd + gen) - 0.5) * 70 * u;   // đom đóm bay lên
-    const x = G.x0 + G.dx * d - G.dy * side + Math.sin(ph * 6 + i) * 4 * u, y = G.y0 + G.dy * d + G.dx * side - ph * 34 * u, tw = 0.5 + 0.5 * Math.sin(tick * 0.4 + i * 2.3), r = (1.1 + 1.3 * _wzH(i, 7)) * u;
-    ctx.fillStyle = `rgba(170,255,90,${Math.min(1, Math.sin(ph * Math.PI) * (0.4 + 0.6 * tw) * Math.min(1, A))})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
-  ctx.restore(); }
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  c.globalCompositeOperation = 'lighter';
+  for (const b of g.B) { if (b.d > len) continue; const k = Math.min(1, (len - b.d) / (40 * u) + burst), fl = 0.6 + 0.4 * _wzH(tk + Math.floor(b.ph * 7), b.d), a = A * fl * b.w, Q = part(b.Q, k);   // NHÁNH nứt
+    if (GL) line(Q, (5 + 3 * burst) * u * b.w, `rgba(90,230,30,${Math.min(0.8, 0.55 * a)})`);
+    if (CO) { line(Q, 1.3 * u * b.w * (1 + burst), `rgba(190,255,110,${Math.min(1, 0.95 * a)})`); line(Q, 0.55 * u, `rgba(250,255,225,${Math.min(1, a)})`); }
+    if (k > 0.6) for (const S of b.sub) { const Q2 = part(S, (k - 0.6) / 0.4); if (GL) line(Q2, 3.4 * u * b.w, `rgba(90,230,30,${Math.min(0.7, 0.45 * a)})`); if (CO) line(Q2, 0.8 * u, `rgba(220,255,160,${Math.min(1, 0.9 * a)})`); } }
+  if (GL) { line(MP, W * 4.2, `rgba(60,200,20,${Math.min(0.6, 0.35 * A)})`); line(MP, W * 2, `rgba(110,245,35,${Math.min(1, 0.85 * A)})`); line(MP, W * 1.1, `rgba(190,255,110,${Math.min(1, A)})`);   // RÃNH CHÍNH (quầng)
+    for (let i = 0; i < g.M.length; i += 5) { const m = g.M[i]; if (m.d > len) break; const pu = 0.5 + 0.5 * Math.sin(tick * 0.35 + i * 1.9), r = (4 + 5 * pu * ramp + burst * 9) * u;   // điểm rực chập chờn
+      const gr = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, r * 2.4); gr.addColorStop(0, `rgba(255,255,230,${Math.min(1, A)})`); gr.addColorStop(0.35, `rgba(150,255,60,${Math.min(0.8, 0.55 * A)})`); gr.addColorStop(1, 'rgba(60,180,10,0)');
+      c.fillStyle = gr; c.fillRect(m.x - r * 2.4, m.y - r * 2.4, r * 4.8, r * 4.8); }
+    for (let i = 0; i < 34; i++) { const cyc = 70, ph = ((tick + i * 17) % cyc) / cyc, gen = Math.floor((tick + i * 17) / cyc), d = _wzH(i, sd + gen) * len, side = (_wzH(i + 5, sd + gen) - 0.5) * 70 * u;   // đom đóm bay lên
+      const x = G.x0 + G.dx * d - G.dy * side + Math.sin(ph * 6 + i) * 4 * u, y = G.y0 + G.dy * d + G.dx * side - ph * 34 * u, tw = 0.5 + 0.5 * Math.sin(tick * 0.4 + i * 2.3), r = (1.6 + 1.6 * _wzH(i, 7)) * u;
+      c.fillStyle = `rgba(190,255,110,${Math.min(1, Math.sin(ph * Math.PI) * (0.5 + 0.5 * tw) * Math.min(1, A))})`; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); } }
+  if (CO) { c.globalCompositeOperation = 'source-over'; line(MP, W * 0.75, `rgba(150,250,60,${Math.min(1, 0.9 * A)})`); c.globalCompositeOperation = 'lighter'; line(MP, W * 0.3, `rgba(240,255,215,${Math.min(1, A)})`); }   // RÃNH CHÍNH (lõi sắc, xanh → trắng)
+  c.restore(); }
+// ✨ (anh 12/12 "trông 2D code lắm, effect hơn đi") lớp sáng YSNP qua BLOOM GPU (VfxGL.fx.bloom — kawase nhiều lượt): vẽ dải sáng vào canvas phụ NỬA độ phân giải
+//    (dùng lại mỗi khung) → bloom → phủ cộng sáng lên khung; nét lõi sắc vẽ thẳng lên trên. Không có WebGL2 → vẽ thẳng như cũ.
+let _wzGlowCv = null;
+function _wzYsGlowPass(drawGlow) { const V = window.VfxGL, cv = ctx.canvas;
+  if (!(V && V.fx && V.fx.bloom)) { drawGlow(ctx); return; }
+  const w = Math.max(2, Math.round(cv.width / 2)), h = Math.max(2, Math.round(cv.height / 2));
+  if (!_wzGlowCv) _wzGlowCv = document.createElement('canvas'); if (_wzGlowCv.width !== w || _wzGlowCv.height !== h) { _wzGlowCv.width = w; _wzGlowCv.height = h; }
+  const g = _wzGlowCv.getContext('2d'), T = ctx.getTransform(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.setTransform(T.a * w / cv.width, T.b * h / cv.height, T.c * w / cv.width, T.d * h / cv.height, T.e * w / cv.width, T.f * h / cv.height);
+  drawGlow(g); let out = null; try { out = V.fx.bloom(_wzGlowCv, { threshold: 0.18, kernels: [3, 6, 10, 15], scale: 1.6 }); } catch (e) { out = null; }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const im = out || _wzGlowCv;
+  ctx.globalAlpha = 0.95; ctx.drawImage(im, 0, 0, cv.width, cv.height);   // quầng phủ ĐÈ THƯỜNG → giữ sắc xanh (cộng sáng trên sàn tím bị bệt trắng)
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35; ctx.drawImage(im, 0, 0, cv.width, cv.height); ctx.restore(); }   // + 1 phần cộng sáng cho rực
+function _wzYsLight(f, G) { const b = G.t >= WZ.YS_SLAM && G.t < WZ.YS_SLAM + 28;   // vết nứt + cột sáng: lượt glow (bloom) rồi lượt lõi
+  _wzYsGlowPass(c => { _wzYsCrackDraw(f, G, c, 'glow'); if (b) _wzYsBurstDraw(f, G, c, 'glow'); }); _wzYsCrackDraw(f, G, ctx, 'core'); if (b) _wzYsBurstDraw(f, G, ctx, 'core'); }
 // 🌿 (anh 12/12 "dây leo quấn địch, khoá di chuyển, vẫn đánh được" · "không đè / lấn vào ảnh meme, đơn giản") kiểu TRÓI CHÂN quen thuộc:
 //    VÒNG DÂY LEO nằm bẹt trên sàn ngay dưới chân (lớp sàn, dưới ảnh meme) + 6 chồi ngắn cuộn lên quanh mép vòng (thấp, ngoài viền ảnh) · nhịp chưởng → đứt, mờ ~0.3s. Không Math.random.
 function _wzVineDraw(G) { const e = G.re, u = _wzU(); if (!e || (e.dead && G.rEnd == null)) return; const t = G.t;
@@ -354,20 +369,21 @@ function _wzVineDraw(G) { const e = G.re, u = _wzU(); if (!e || (e.dead && G.rEn
     if (grow > 0.6) { const [x, y] = Q[2], la = -Math.PI / 2 + sg * 1.3, Lf = 7 * u; ctx.save(); ctx.translate(x, y); ctx.rotate(la); ctx.fillStyle = '#3fa535'; ctx.strokeStyle = '#0e2a0c'; ctx.lineWidth = 1.3 * u;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Lf * 0.5, -Lf * 0.42, Lf * 1.15, 0); ctx.quadraticCurveTo(Lf * 0.5, Lf * 0.42, 0, 0); ctx.fill(); ctx.stroke(); ctx.restore(); } }
   ctx.restore(); }
-// 💥 (anh 12/12 "cần nổ uy lực hơn, nổ nó phải LOÉ lên") NHỊP CHƯỞNG YSNP: loé trắng-xanh cả sàn ~4 khung + CỘT SÁNG phun lên dọc cả đường nứt (lõi trắng, viền xanh vàng),
-//    vọt cao rồi tắt trong ~0.45s — vẽ ĐÈ lên meme cho thấy lực. Chỉ là hình (không đổi logic / hitstop → giữ seed). Không Math.random.
-function _wzYsBurstDraw(f, G) { const u = _wzU(), d = G.t - WZ.YS_SLAM, g = _wzYsGeo(G), sd = G.sd || 0;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if (d < 5) { const a = d < 2 ? 0.75 : 0.75 * (1 - (d - 1) / 4); ctx.fillStyle = `rgba(200,255,150,${a})`; ctx.fillRect(-W, -H, W * 3, H * 3); }   // loé cả khung
+// 💥 (anh 12/12 "cần nổ uy lực hơn, nổ nó phải LOÉ lên") NHỊP CHƯỞNG YSNP: loé trắng-xanh cả khung ~4 khung (lõi) + CỘT SÁNG phun lên dọc cả đường nứt (glow → bloom),
+//    vọt cao rồi tắt trong ~0.45s — vẽ ĐÈ lên meme. Chỉ là hình (không đổi logic / hitstop → giữ seed). Không Math.random.
+function _wzYsBurstDraw(f, G, c, mode) { c = c || ctx; mode = mode || 'all'; const u = _wzU(), d = G.t - WZ.YS_SLAM, g = _wzYsGeo(G), sd = G.sd || 0;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  if (mode !== 'glow' && d < 5) { const a = d < 2 ? 0.7 : 0.7 * (1 - (d - 1) / 4); c.fillStyle = `rgba(200,255,150,${a})`; c.fillRect(-W, -H, W * 3, H * 3); }   // loé cả khung
   const k = d / 28, up = _wzEase(Math.min(1, d / 6)), fade = d < 8 ? 1 : Math.max(0, 1 - (d - 8) / 20);
   for (let i = 0; i < g.M.length; i += 3) { const m = g.M[i], h = (70 + 90 * _wzH(i, sd + 41)) * u * up * (1 + 0.3 * k), w = (9 + 8 * _wzH(i, sd + 43)) * u * (1 - 0.4 * k), x = m.x, y = m.y;   // cột sáng
-    const gr = ctx.createLinearGradient(0, y, 0, y - h); gr.addColorStop(0, `rgba(255,255,235,${0.95 * fade})`); gr.addColorStop(0.35, `rgba(160,255,60,${0.7 * fade})`); gr.addColorStop(1, 'rgba(60,180,10,0)');
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x - w * 0.5, y - h * 0.6, x, y - h); ctx.quadraticCurveTo(x + w * 0.5, y - h * 0.6, x + w, y); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = `rgba(255,255,240,${0.9 * fade})`; ctx.beginPath(); ctx.ellipse(x, y, w * 1.3, w * 0.45, 0, 0, Math.PI * 2); ctx.fill(); }   // chân cột loé trên mặt sàn
-  ctx.restore(); }
+    if (mode !== 'core') { const gr = c.createLinearGradient(0, y, 0, y - h); gr.addColorStop(0, `rgba(255,255,235,${0.95 * fade})`); gr.addColorStop(0.35, `rgba(150,255,60,${0.75 * fade})`); gr.addColorStop(1, 'rgba(60,180,10,0)');
+      c.fillStyle = gr; c.beginPath(); c.moveTo(x - w, y); c.quadraticCurveTo(x - w * 0.5, y - h * 0.6, x, y - h); c.quadraticCurveTo(x + w * 0.5, y - h * 0.6, x + w, y); c.closePath(); c.fill();
+      c.fillStyle = `rgba(255,255,240,${0.9 * fade})`; c.beginPath(); c.ellipse(x, y, w * 1.3, w * 0.45, 0, 0, Math.PI * 2); c.fill(); }   // chân cột loé
+    if (mode !== 'glow') { c.fillStyle = `rgba(255,255,240,${0.85 * fade})`; c.beginPath(); c.moveTo(x - w * 0.22, y); c.quadraticCurveTo(x, y - h * 0.7, x, y - h * 0.85); c.quadraticCurveTo(x, y - h * 0.7, x + w * 0.22, y); c.closePath(); c.fill(); } }   // lõi cột trắng mảnh
+  c.restore(); }
 // ⚡ (12/12) Trollge tắt đèn phủ tối cả sân → vết nứt sáng + cột sáng + loé YSNP là NGUỒN SÁNG, vẽ lại đè lên lớp tối (gọi từ _tgDarkDraw)
 function _wzGlowOverDark() { for (const f of fighters) { const G = f._wz && f._wz.big; if (!G || G.combo !== 'earth+earth' || !G.L || f.dead) continue;
-  _wzYsCrackDraw(f, G); if (G.t >= WZ.YS_SLAM && G.t < WZ.YS_SLAM + 28) _wzYsBurstDraw(f, G); } }
+  if (G.t < WZ.YS_SLAM + 28) _wzYsLight(f, G); } }
 function _wzChasmLen(C) { return C.L * _wzEase((C.t - WZ.YS_LAG) / WZ.YS_WAVE); }
 function _wzWaveStep(C) { if (C.t > WZ.YS_WAVE + 2) return; const u = _wzU(), s = _wzWaveS(C), dx = C.dx, dy = C.dy;
   for (const o of _wzFoes(C.f)) { if (C.hit.has(o)) continue; const px = o.x - C.x0, py = o.y - C.y0, al = px * dx + py * dy, pp = Math.abs(px * -dy + py * dx), r = (o.size || 20) * 0.6;
@@ -407,7 +423,7 @@ function _wzDrawFloor() { const u = _wzU();
       if (X.side === 't') ctx.rect(a0, -E, L2, E + 1); else if (X.side === 'b') ctx.rect(a0, H - 1, L2, E + 1); else if (X.side === 'l') ctx.rect(-E, a0, E + 1, L2); else ctx.rect(W - 1, a0, E + 1, L2); }
     ctx.clip();
     for (const C of wzChasms) { _wzChasmDraw(C); _wzShockDraw(C); } ctx.restore(); }
-  for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.L && !f.dead) _wzYsCrackDraw(f, G); }
+  for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.L && !f.dead && G.t < WZ.YS_SLAM) _wzYsLight(f, G); }   // ⚡ lúc hô: vết nứt sáng (dưới meme) — từ nhịp chưởng vẽ ở lớp trên (_wzDrawOver)
   for (const f of fighters) { const G = f._wz && f._wz.big; if (G && G.combo === 'earth+earth' && G.re) _wzVineDraw(G); }   // 🌿 dây leo ở lớp SÀN — DƯỚI ảnh meme (anh 12/12: không đè vào ảnh meme)   // ⚡ vết nứt SÁNG lan dần lúc hô
   let dim = 0;   // 🌘 lấy đà: phép to cần hô (Explosion / thiên thạch / YSNP) → SÀN tối dần (meme + vòng phép vẫn sáng nổi), nổ xong sáng lại nhanh
   for (const f of fighters) { const G = f._wz && f._wz.big; if (!G || f.dead) continue;
@@ -510,7 +526,7 @@ function _wzDrawOver() { const u = _wzU();
     if (B.cast) _wzCastDraw(f, B.cast);
     if (B.fuse) _wzFuseDraw(f, B.fuse);
     if (B.big) _wzBigDraw(f, B.big);
-    if (B.big && B.big.combo === 'earth+earth' && B.big.L && B.big.t >= WZ.YS_SLAM && B.big.t < WZ.YS_SLAM + 28) _wzYsBurstDraw(f, B.big);   // 💥 nổ: loé + cột sáng phun dọc đường nứt (trên meme)
+    if (B.big && B.big.combo === 'earth+earth' && B.big.L && B.big.t >= WZ.YS_SLAM && B.big.t < WZ.YS_SLAM + 28) _wzYsLight(f, B.big);   // 💥 nổ: loé + cột sáng (trên meme)   // 💥 nổ: loé + cột sáng phun dọc đường nứt (trên meme)
     if (f._wzArmN > 0) _wzArmorDraw(f);
   }
   for (const S of wzShots) { if (S.k === 'fire') _wzFireball(S.x, S.y, S.r, S.vx, S.vy, 0); else if (S.k === 'ice') _wzIce(S.x, S.y, Math.atan2(S.vy, S.vx), 1, 1, S.ph || 0, false); else _wzRock(S.x, S.y, S.r, S.rot, 1, S.trail); }
