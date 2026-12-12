@@ -11,9 +11,10 @@
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const CY = { FIRST: 50,
   SLAP: 36, SLAP_CD: 58, SLAP_T: 22, SLAP_HIT: 9,                          // vẫy tay tát
-  DASH_CD: 360, DASH_FIRST: 200, D_GO: 7, D_SET: 7, D_HIT: 6, D_REC: 16, DASH_DMG: 100, DASH_KB: 34,   // lướt ra sau lưng → đứng thẳng → vả văng
+  BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi (anh 12/12: bỏ lướt + bỏ cú vả mạnh)
+  RAM_CD: 240, RAM_FIRST: 150, RAM_DMG: 150, RAM_KB: 32, RAM_SPD: 3.4, RAM_T: 48,   // 🚀 đạp cạnh → địch trong nửa sân thì phóng NGƯ LÔI húc 150 đẩy văng · hồi 4s (sẵn sàng thì tự bơi ra cạnh để đạp)
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
-  SWIM_P: 52, SWIM_THR: 0.62, SWIM_DRAG: 0.95 };                          // nhịp bơi (tick / 1 lần phẩy tay) · lực đẩy · cản nước
+  SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.22, SW_DRAG: 0.955, SW_KICK: 2.1, SW_TURN: 16 };   // 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
 const CY_IMG = {};
 for (const [k, s] of [['body', 'CY_BODY'], ['armL', 'CY_ARM_L'], ['armR', 'CY_ARM_R'], ['close', 'CY_CLOSE'], ['omg', 'CY_OMG'], ['met', 'CY_FX_meteor']]) {
   const im = new Image(); im._noMask = true; im.src = 'assets/img/chiyochichi/' + s + '.webp'; CY_IMG[k] = im; }
@@ -25,17 +26,17 @@ let cyFx = [];   // vật thể thế giới: bóng mờ lúc lướt · vạch 
 const _cyU = () => W / 480;
 const _cyOk = im => !!(im && im.complete && im.naturalWidth);
 const _cyEO = k => { k = Math.max(0, Math.min(1, k)); return 1 - (1 - k) * (1 - k); };
-function _cyS(f) { return f._cy || (f._cy = { cd: CY.FIRST, dcd: CY.DASH_FIRST, slap: null, dash: null, ult: null, ultDone: false, rot: 0, sw: 0, aL: 0.12, aR: 0.12, hiT: 0 }); }
+function _cyS(f) { return f._cy || (f._cy = { cd: CY.FIRST, dcd: CY.BIG_FIRST, rcd: CY.RAM_FIRST, ram: null, slap: null, ult: null, ultDone: false, rot: 0, sw: 0, aL: 0.12, aR: 0.12, hiT: 0 }); }
 function _cyFoeOk(o, f) { return o && o.team !== f.team && !o.dead && o.hp > 0 && !(typeof _sdGone === 'function' && _sdGone(o)); }
 function _cyFoes(f) { return [...fighters.filter(o => _cyFoeOk(o, f)), ...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : [])]; }
 function _cyTarget(f) { let e = null, bd = 1e9; for (const o of _cyFoes(f)) { const d = Math.hypot(o.x - f.x, o.y - f.y) + (fighters.includes(o) ? 0 : 400); if (d < bd) { bd = d; e = o; } } return e; }
 function _cyHit(f, o, dmg) { if (fighters.includes(o)) o.takeDamage(dmg, f); else _summonTakeDamage(o, dmg, f); }
 function _cyKB(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _cyU(); o.vx = Math.cos(a) * k * u * 0.6; o.vy = Math.sin(a) * k * u * 0.6; if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 8); }
 function _cyReach(f, o) { return Math.hypot(o.x - f.x, o.y - f.y) - f.size - (o.size || 20); }
-function _cyBusy(f) { const B = f._cy; return !!(B && (B.slap || B.dash || B.ult)); }
+function _cyBusy(f) { const B = f._cy; return !!(B && (B.slap || B.ult)); }   // (ngư lôi / lộn người do _cySwim tự lo)
 function _cyFlying(f) { const U = f._cy && f._cy.ult; return !!(U && U.t >= CY.U_CLOSE + CY.U_CROUCH && !U.hit); }
-// lề sân: thân KHÔNG BAO GIỜ chạm cạnh (anh 12/12)
-function _cyBox(f) { const u = _cyU(), s = f.size; return { x0: s * 1.05 + 10 * u, x1: W - s * 1.05 - 10 * u, y0: s * 1.35 + 10 * u, y1: H - s * 1.35 - 10 * u }; }
+// lề sân cho TÂM thân: thân dài ~1.28 size mỗi phía (nằm ngang lúc bơi ngang) → gần chạm cạnh là lộn người đạp chân vào cạnh (anh 12/12)
+function _cyBox(f) { const u = _cyU(), s = f.size; return { x0: s * 1.3 + 4 * u, x1: W - s * 1.3 - 4 * u, y0: s * 1.3 + 4 * u, y1: H - s * 1.3 - 4 * u }; }
 function _cyClamp(f) { const b = _cyBox(f); if (f.x < b.x0) { f.x = b.x0; f.vx = Math.abs(f.vx || 0) * 0.3; } if (f.x > b.x1) { f.x = b.x1; f.vx = -Math.abs(f.vx || 0) * 0.3; }
   if (f.y < b.y0) { f.y = b.y0; f.vy = Math.abs(f.vy || 0) * 0.3; } if (f.y > b.y1) { f.y = b.y1; f.vy = -Math.abs(f.vy || 0) * 0.3; } }
 
@@ -48,39 +49,85 @@ function _cyTick(f) { const B = _cyS(f);
   const cc = (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0);
   if (!B.ultDone && f.hp > 0 && f.hp < (f.maxHp || 1000) * CY.ULT_K && !cc && !(typeof koWinner !== 'undefined' && koWinner) && _cyTarget(f)) { _cyUltStart(f, B); return true; }
   if (B.cd > 0) B.cd--; if (B.dcd > 0) B.dcd--;
-  if (B.hiT > 0 && --B.hiT === 0) playSample('cy_howareyou', 0.95);   // "…how are you?" nối sau "Hellooo everynyan"
-  if (cc) { B.slap = null; if (B.dash && B.dash.t <= CY.D_GO) { B.dash = null; f._cyAir = false; } return false; }
+  if (B.hiT > 0 && --B.hiT === 0) B.hiAu2 = playSample('cy_howareyou', 0.95);   // "…how are you?" nối sau "Hellooo everynyan"
+  if (cc) { B.slap = null; return false; }
   if (B.slap) _cySlapStep(f, B);
-  if (B.dash) { _cyDashStep(f, B); return !!B.dash; }   // lướt + đứng vả: tự lo vị trí
   if (_cyBusy(f)) return false;
   const e = _cyTarget(f); if (!e) return false;
-  if (B.dcd <= 0) { _cyDashStart(f, B, e); return true; }
-  if (B.cd <= 0 && _cyReach(f, e) < MELEE_REACH * 1.25) { B.slap = { t: 0, e }; B.cd = CY.SLAP_CD; f._lastFacingLeft = e.x < f.x; }
+  if (B.rcd > 0) B.rcd--;
+  if (B.dcd <= 0) { B.dcd = CY.BIG_CD; if (f.hp > (f.maxHp || 1000) * (CY.ULT_K + 0.12)) { B.hiAu = playSample('cy_hello', 0.95); B.hiT = 162; } }   // gần ngưỡng chiêu cuối thì thôi nói (không lẫn vào cảnh thiên thạch)   // 🗣️ thỉnh thoảng vừa bơi vừa nói "Hellooo everynyan… how are you?" (anh 12/12: bỏ lướt + bỏ cú vả mạnh)
+  if (_cyReach(f, e) < MELEE_REACH * 1.25 && B.cd <= 0) { B.slap = { t: 0, e }; B.cd = CY.SLAP_CD; f._lastFacingLeft = e.x < f.x; }
   return false; }
 
-// 🏊 BƠI: mỗi nhịp phẩy tay (pha quạt ~35% nhịp) đẩy người tới, rồi trôi chậm dần — gọi trong moveLogic thay đi bộ thường
-function _cySwim(f) { const B = _cyS(f);
+// 🏊 BƠI NHƯ TRONG HỒ (anh 12/12): ĐẦU HƯỚNG THEO CHIỀU BƠI (bơi xuống thì chúi đầu xuống). Mỗi sải: 2 tay duỗi qua đầu → QUẠT mạnh xuống 2 bên
+//    → người VỌT tới 1 đoạn theo hướng đầu → thu tay → lướt trôi chậm dần (tay duỗi thẳng cho thuôn) → sải tiếp. Đổi hướng chủ yếu lúc lướt.
+//    Gần tới cạnh: LỘN NGƯỜI quay đầu rồi 2 chân ĐẠP vào cạnh bật đi hướng khác. Tới sát địch: thôi sải, đứng thẳng lên để tát.
+const _cyAng = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
+function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
+  if (B.hd == null) B.hd = f.team ? Math.PI : 0;
   if (_cyBusy(f)) { f.vx *= 0.6; f.vy *= 0.6; f.x += f.vx; f.y += f.vy; _cyClamp(f); return; }
-  B.sw = (B.sw || 0) + 1; const ph = (B.sw % CY.SWIM_P) / CY.SWIM_P;
-  const e = _cyTarget(f); let tx = W / 2, ty = H / 2;
-  if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y) || 1, want = f.size + (e.size || 20) + MELEE_REACH * 0.6;
-    if (d > want) { tx = e.x; ty = e.y; } else { tx = f.x + (f.x - e.x) * 0.2; ty = f.y + (f.y - e.y) * 0.2; }
-    f._lastFacingLeft = e.x < f.x; }
-  const b = _cyBox(f), m = f.size * 1.2;   // gần mép thì lái vào trong trước khi chạm
-  let dx = tx - f.x, dy = ty - f.y;
-  if (f.x < b.x0 + m) dx += (b.x0 + m - f.x) * 3; if (f.x > b.x1 - m) dx -= (f.x - (b.x1 - m)) * 3;
-  if (f.y < b.y0 + m) dy += (b.y0 + m - f.y) * 3; if (f.y > b.y1 - m) dy -= (f.y - (b.y1 - m)) * 3;
-  const dl = Math.hypot(dx, dy) || 1, top = (f.topSpeed || 5) * (typeof _soloMoveMul === 'function' ? _soloMoveMul() : 1);
-  const push = ph < 0.35 ? Math.sin(ph / 0.35 * Math.PI) : 0;   // lực đẩy chỉ có lúc tay quạt xuống
-  f.vx += dx / dl * push * CY.SWIM_THR * top * 0.36; f.vy += dy / dl * push * CY.SWIM_THR * top * 0.36;
-  f.vx *= CY.SWIM_DRAG; f.vy *= CY.SWIM_DRAG;
-  const sp = Math.hypot(f.vx, f.vy), cap = top * 1.15; if (sp > cap) { f.vx *= cap / sp; f.vy *= cap / sp; }
+  const top = (f.topSpeed || 5) * (typeof _soloMoveMul === 'function' ? _soloMoveMul() : 1), b = _cyBox(f);
+  const e = _cyTarget(f); let tx = W / 2 + Math.cos(tick * 0.01) * W * 0.25, ty = H / 2 + Math.sin(tick * 0.013) * H * 0.25, near = false;
+  if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y), want = s + (e.size || 20) + MELEE_REACH * 0.7; tx = e.x; ty = e.y; near = d < want + s * 0.4; f._lastFacingLeft = e.x < f.x; }
+  // 🚀 NGƯ LÔI đang lao
+  if (B.ram) { _cyRamStep(f, B, top); return; }
+  // cú húc sẵn sàng → bơi ra cạnh gần nhất để đạp (không dừng lại tát)
+  const seek = e && B.rcd <= 0;
+  if (seek) { const dd = [f.x - b.x0, b.x1 - f.x, f.y - b.y0, b.y1 - f.y], i = dd.indexOf(Math.min(...dd)); near = false;
+    [tx, ty] = i === 0 ? [b.x0 - s * 2, f.y] : i === 1 ? [b.x1 + s * 2, f.y] : i === 2 ? [f.x, b.y0 - s * 2] : [f.x, b.y1 + s * 2]; }
+  B.near = near;
+  // ↩️ lộn người đạp cạnh
+  if (B.turn) { const T = B.turn; T.t++; f.vx *= 0.82; f.vy *= 0.82;
+    B.hd = T.a0 + _cyAng(T.a0, T.a1) * _cyEO(Math.min(1, T.t / (CY.SW_TURN * 0.55)));
+    if (T.t === Math.round(CY.SW_TURN * 0.55)) { if (T.ram && T.e && !T.e.dead) T.a1 = Math.atan2(T.e.y - f.y, T.e.x - f.x);   // ngư lôi: nhắm lại đúng chỗ địch lúc đạp
+      B.hd = T.a1; const kv = T.ram ? CY.RAM_SPD : T.off ? CY.SW_KICK * 0.8 : CY.SW_KICK; f.vx = Math.cos(T.a1) * top * kv; f.vy = Math.sin(T.a1) * top * kv; B.sw = CY.SW_REC; B.kick = 10;   // 🦶 đạp cạnh: bật đi
+      if (T.ram) { B.ram = { t: 0, e: T.e }; B.rcd = CY.RAM_CD; playSample('se_whoosh_fast', 0.7, 0.4); }
+      _cyDust(f.x - Math.cos(T.a1) * s * 1.2, f.y - Math.sin(T.a1) * s * 1.2, 5, 0.8); }
+    if (T.t >= CY.SW_TURN) B.turn = null;
+    f.x += f.vx; f.y += f.vy; _cyClamp(f); return; }
+  const hx = Math.cos(B.hd), hy = Math.sin(B.hd);
+  // sắp đâm cạnh theo hướng đầu → bắt đầu lộn người (hướng mới = dội khỏi cạnh, lệch về phía địch)
+  const wall = (hx < -0.3 && f.x < b.x0 + s * 0.35) ? [1, 0] : (hx > 0.3 && f.x > b.x1 - s * 0.35) ? [-1, 0] : (hy < -0.3 && f.y < b.y0 + s * 0.35) ? [0, 1] : (hy > 0.3 && f.y > b.y1 - s * 0.35) ? [0, -1] : null;
+  if (wall && !near) { const dt = hx * wall[0] + hy * wall[1], rx = hx - 2 * dt * wall[0], ry = hy - 2 * dt * wall[1], ta = Math.atan2(ty - f.y, tx - f.x);
+    let a1 = Math.atan2(ry, rx); const toT = _cyAng(a1, ta); if (Math.cos(ta - Math.atan2(wall[1], wall[0])) > 0) a1 += toT * 0.6;   // địch ở phía trong sân → bẻ hướng về phía địch
+    const R = Math.max(W, H) * 0.5, ram = !!(e && B.rcd <= 0 && Math.hypot(e.x - f.x, e.y - f.y) <= R);   // địch trong bán kính nửa sân → cú đạp này thành NGƯ LÔI
+    if (ram) a1 = Math.atan2(e.y - f.y, e.x - f.x);
+    B.turn = { t: 0, a0: B.hd, a1, ram, e }; return; }
+  // lái đầu về phía muốn tới: chủ yếu lúc lướt, đang quạt tay thì lái ít
+  const ph = (B.sw = (B.sw || 0) + 1) % CY.SW_P, want = Math.atan2(ty - f.y, tx - f.x);
+  B.hd += Math.max(-1, Math.min(1, _cyAng(B.hd, want) / 0.5)) * (ph < CY.SW_PWR ? 0.025 : 0.06);
+  if (near) { B.sw = CY.SW_REC; f.vx *= 0.88; f.vy *= 0.88; }   // tới sát địch: thôi sải, phanh lại đứng lên
+  else if (ph < CY.SW_PWR) { const k = CY.SW_THR * top * Math.sin(Math.PI * ph / CY.SW_PWR); f.vx += Math.cos(B.hd) * k; f.vy += Math.sin(B.hd) * k; }   // 💦 quạt tay: vọt tới theo hướng đầu
+  f.vx *= CY.SW_DRAG; f.vy *= CY.SW_DRAG;
+  { const sp = Math.hypot(f.vx, f.vy); if (sp > 0.01) { const va = Math.atan2(f.vy, f.vx), na = va + _cyAng(va, B.hd) * 0.08; f.vx = Math.cos(na) * sp; f.vy = Math.sin(na) * sp; } }   // nước ghì thân trôi theo hướng đầu
+  if (B.kick > 0) B.kick--;
   f.x += f.vx; f.y += f.vy; _cyClamp(f); }
-// góc tay bơi (rad, dương = dang ra ngoài): hồi tay chậm (dang ra, nâng lên) → quạt xuống nhanh (đẩy người)
-function _cySwimArm(B) { const ph = ((B.sw || 0) % CY.SWIM_P) / CY.SWIM_P; return ph < 0.35 ? 0.12 + 0.83 * (1 - _cyEO(ph / 0.35)) : 0.12 + 0.83 * Math.sin((ph - 0.35) / 0.65 * Math.PI / 2); }
+// 🚀 NGƯ LÔI: lao thẳng bằng đầu (bám nhẹ theo địch) → trúng: 150 + đẩy văng → LỘN NGƯỜI ĐẠP VÀO ĐỊCH như đạp tường rồi bơi đi (anh 12/12)
+function _cyRamStep(f, B, top) { const R = B.ram, e = R.e, s = f.size; R.t++;
+  if (e && !e.dead) { const want = Math.atan2(e.y - f.y, e.x - f.x); B.hd += Math.max(-0.08, Math.min(0.08, _cyAng(B.hd, want))); }
+  const sp = top * CY.RAM_SPD; f.vx = Math.cos(B.hd) * sp; f.vy = Math.sin(B.hd) * sp;
+  if (R.t % 2 === 1) cyFx.push({ k: 'ghost', f, x: f.x, y: f.y, t: 0, T: 10 });
+  f.x += f.vx; f.y += f.vy; _cyClamp(f);
+  if (e && !e.dead && Math.hypot(e.x - f.x, e.y - f.y) < s + (e.size || 20) * 0.9) {   // 💥 HÚC
+    _cyHit(f, e, CY.RAM_DMG); const a = B.hd, u = _cyU(); e.vx = Math.cos(a) * CY.RAM_KB * u * 0.6; e.vy = Math.sin(a) * CY.RAM_KB * u * 0.6; if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 16);
+    addShake(10, 12); playSample('se_super_hit', 0.75, 0.5); cyFx.push({ k: 'slapfx', x: (f.x + e.x) / 2, y: (f.y + e.y) / 2, a, t: 0, T: 12 });
+    B.ram = null; f.vx *= 0.2; f.vy *= 0.2; B.turn = { t: 0, a0: B.hd, a1: B.hd + Math.PI + (_skH(tick) - 0.5) * 0.8, off: true };   // lộn người đạp vào địch → bật ngược ra
+    return; }
+  const b = _cyBox(f); if (R.t > CY.RAM_T || f.x <= b.x0 || f.x >= b.x1 || f.y <= b.y0 || f.y >= b.y1) { B.ram = null; B.sw = CY.SW_REC; } }   // trượt → lướt chậm lại, bơi tiếp
+// góc tay bơi (rad, 0 = buông dọc thân, π = duỗi thẳng qua đầu): lướt = duỗi qua đầu · quạt = quét mạnh xuống 2 bên · thu tay = đưa lên lại
+function _cySwimArm(B) { if (B.ram) return 2.85; if (B.near) return 0.15; if (B.turn) return 1.6; const ph = (B.sw || 0) % CY.SW_P;
+  if (ph < CY.SW_PWR) return 2.75 - 2.6 * _cyEO(ph / CY.SW_PWR);
+  if (ph < CY.SW_REC) return 0.15 + 2.6 * Math.sin((ph - CY.SW_PWR) / (CY.SW_REC - CY.SW_PWR) * Math.PI / 2);
+  return 2.75; }
 
 // ✋ VẪY TAY TÁT: giơ tay lên → quật ngang trúng → hạ tay
-function _cySlapStep(f, B) { const S = B.slap; S.t++;
+function _cySlapStep(f, B) { const S = B.slap; S.t++; f.vx *= 0.6; f.vy *= 0.6;
+  if (S.e && !S.e.dead) f._lastFacingLeft = S.e.x < f.x;
+  if (S.big) {   // 💥 VẢ MẠNH: đứng thẳng giơ tay cao → quật đẩy văng địch ra xa
+    if (S.t === CY.BIG_HIT && S.e && !S.e.dead && _cyReach(f, S.e) < MELEE_REACH * 2.2) { const e = S.e;
+      _cyHit(f, e, CY.BIG_DMG); _cyKB(f, e, CY.BIG_KB); if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 18);
+      addShake(9, 12); playSample('se_punch_heavy', 0.7, 0.35); cyFx.push({ k: 'slapfx', x: (f.x + e.x) / 2, y: (f.y + e.y) / 2 - f.size * 0.3, a: Math.atan2(e.y - f.y, e.x - f.x), t: 0, T: 10 }); }
+    if (S.t >= CY.BIG_T) B.slap = null; return; }
   if (S.t === CY.SLAP_HIT && S.e && !S.e.dead && _cyReach(f, S.e) < MELEE_REACH * 1.6) { _cyHit(f, S.e, CY.SLAP); _cyKB(f, S.e, 5); }
   if (S.t >= CY.SLAP_T) B.slap = null; }
 function _cySlapArm(t, T, hit, big) { const up = big ? 2.75 : 2.2, lo = big ? 0.55 : 0.85;   // giơ cao (≈ trên đầu) → quật xuống ngang vai → hạ
@@ -88,26 +135,9 @@ function _cySlapArm(t, T, hit, big) { const up = big ? 2.75 : 2.2, lo = big ? 0.
   if (t <= hit) return up + (lo - up) * ((t - (hit - 2)) / 2);
   return lo + (0.12 - lo) * _cyEO((t - hit) / Math.max(1, T - hit)); }
 
-// 💨 MỖI 6s: lướt cực nhanh ra SAU LƯNG địch → đứng thẳng → vả mạnh đẩy văng + "Hellooo everynyan… how are you?"
-function _cyDashStart(f, B, e) { const a = Math.atan2(e.y - f.y, e.x - f.x), gap = (f.size + (e.size || 20)) * 0.75, b = _cyBox(f);
-  let bx = e.x + Math.cos(a) * gap, by = e.y + Math.sin(a) * gap;
-  if (bx < b.x0 || bx > b.x1 || by < b.y0 || by > b.y1) { const s = (Math.round(e.x + e.y) & 1) ? 1 : -1; bx = e.x - Math.sin(a) * gap * s; by = e.y + Math.cos(a) * gap * s; }   // sau lưng sát tường → vòng sang bên hông
-  bx = Math.max(b.x0, Math.min(b.x1, bx)); by = Math.max(b.y0, Math.min(b.y1, by));
-  B.dash = { t: 0, e, x0: f.x, y0: f.y, bx, by }; B.dcd = CY.DASH_CD; B.slap = null; f._cyAir = true; f.vx = 0; f.vy = 0;
-  playSample('cy_hello', 0.95); B.hiT = 162; playSample('se_whoosh_fast', 0.4, 0.3); }
-function _cyDashStep(f, B) { const D = B.dash; D.t++; const t = D.t, e = D.e; f.vx = 0; f.vy = 0;
-  if (t <= CY.D_GO) { const k = _cyEO(t / CY.D_GO), px = f.x, py = f.y; f.x = D.x0 + (D.bx - D.x0) * k; f.y = D.y0 + (D.by - D.y0) * k;
-    if (t % 2 === 1) cyFx.push({ k: 'ghost', f, x: px, y: py, t: 0, T: 12 });   // bóng mờ vệt lướt
-    if (t === CY.D_GO) f._cyAir = false; }
-  if (e && !e.dead) f._lastFacingLeft = e.x < f.x;
-  if (t === CY.D_GO + CY.D_SET + CY.D_HIT && e && !e.dead && _cyReach(f, e) < MELEE_REACH * 3.2) {   // 💥 VẢ
-    _cyHit(f, e, CY.DASH_DMG); _cyKB(f, e, CY.DASH_KB); if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 18);
-    addShake(9, 12); playSample('se_punch_heavy', 0.7, 0.35); cyFx.push({ k: 'slapfx', x: (f.x + e.x) / 2, y: (f.y + e.y) / 2 - f.size * 0.3, a: Math.atan2(e.y - f.y, e.x - f.x), t: 0, T: 10 }); }
-  if (t >= CY.D_GO + CY.D_SET + CY.D_HIT + CY.D_REC) B.dash = null; }
-
 // ☄️ I WISH I WERE A BIRD
 function _cyUltStart(f, B) { B.ult = { t: 0, x0: f.x, y0: f.y, rise: 0, sx: 0, sy: 0, e: _cyTarget(f), brk: false, hit: false };
-  B.ultDone = true; B.slap = null; B.dash = null; B.hiT = 0; f._cyAir = true; f.vx = 0; f.vy = 0; playSample('cy_omg', 1.0); }
+  B.ultDone = true; B.slap = null; B.ram = null; B.turn = null; B.hiT = 0; for (const a of [B.hiAu, B.hiAu2]) { try { if (a) a.pause(); } catch (e) {} } f._cyAir = true; f.vx = 0; f.vy = 0; playSample('cy_omg', 1.0); }   // 🔇 ngắt câu Hello đang nói dở — không lẫn vào chiêu thiên thạch (anh 12/12)
 function _cyUltStep(f, B) { const U = B.ult; U.t++; const t = U.t, u = _cyU(); f.vx = 0; f.vy = 0;
   const T1 = CY.U_CLOSE, T2 = T1 + CY.U_CROUCH, T3 = T2 + CY.U_UP, T4 = T3 + CY.U_TOP, T5 = T4 + CY.U_DOWN;
   if (U.hit) { B.rot *= 0.75; if (t >= U.end) { B.ult = null; B.rot = 0; return false; } return true; }
@@ -154,8 +184,7 @@ function _cyArms(f) { const B = f._cy; if (!B) return [0.12, 0.12];
   if (typeof _hardCC === 'function' && _hardCC(f)) return [B.aL, B.aR];   // ⛔ khống chế cứng: tay đứng im
   let aL, aR;
   if (B.ult) { const T2 = CY.U_CLOSE + CY.U_CROUCH, T3 = T2 + CY.U_UP; aL = aR = (B.ult.t > T2 && B.ult.t <= T3) ? 0.3 : B.ult.t > T3 ? ((B.rot || 0) > 0.8 ? 2.7 : 0.55 + 0.35 * Math.sin(B.ult.t * 0.2)) : 0.12; }   // trên đỉnh: phẩy tay lơ lửng lúc nói · lật đầu: giơ tay quá đầu (lặn)   // phóng lên: tay khép · trên đỉnh + lao xuống: tay giơ quá đầu (lặn)
-  else if (B.dash) { const D = B.dash, t0 = CY.D_GO + CY.D_SET; aR = 0.12; aL = D.t <= CY.D_GO ? 0.3 : D.t < t0 ? 0.12 : _cySlapArm(D.t - t0, CY.D_HIT + CY.D_REC, CY.D_HIT, true); }
-  else if (B.slap) { aR = 0.12; aL = _cySlapArm(B.slap.t, CY.SLAP_T, CY.SLAP_HIT, false); }
+  else if (B.slap) { aR = 0.12; aL = B.slap.big ? _cySlapArm(B.slap.t, CY.BIG_T, CY.BIG_HIT, true) : _cySlapArm(B.slap.t, CY.SLAP_T, CY.SLAP_HIT, false); }
   else aL = aR = _cySwimArm(B);
   B.aL = aL; B.aR = aR; return [aL, aR]; }
 function _cyFrame(f) { const B = _cyS(f), [aL, aR] = _cyArms(f), bd = CY_IMG.body;
@@ -174,9 +203,12 @@ function _cyFrame(f) { const B = _cyS(f), [aL, aR] = _cyArms(f), bd = CY_IMG.bod
 // [scaleX, scaleY, offX, offY, rot]
 function _cyPose(f) { const B = f._cy, s = f.size; if (!B) return null;
   const frz = typeof _hardCC === 'function' && _hardCC(f);
-  const ph = ((B.sw || 0) % CY.SWIM_P) / CY.SWIM_P, push = ph < 0.35 ? Math.sin(ph / 0.35 * Math.PI) : 0;
-  let sx = 1, sy = 1, ox = 0, oy = frz ? 0 : -(0.04 + 0.05 * push) * s, rot = frz ? 0 : Math.max(-0.16, Math.min(0.16, (f.vx || 0) * 0.025));   // 🏊 trôi nổi: nhấc người theo nhịp quạt · nghiêng theo hướng bơi
-  if (B.dash) { rot = 0; oy = 0; if (B.dash.t <= CY.D_GO) { sx = 1.12; sy = 0.92; } }   // lướt: dẹt theo tốc độ · tới nơi: ĐỨNG THẲNG
+  const ph = (B.sw || 0) % CY.SW_P, push = ph < CY.SW_PWR ? Math.sin(Math.PI * ph / CY.SW_PWR) : 0;
+  // 🏊 thân xoay ĐẦU THEO HƯỚNG BƠI (đầu ảnh = phía trên → góc xoay = hướng + 90°) · đứng thẳng khi tát / lướt vả / sát địch · mượt dần
+  if (!frz) { const up = B.slap || B.near, tg = up ? 0 : (B.hd ?? 0) + Math.PI / 2; B.prot = (B.prot ?? tg) + _cyAng(B.prot ?? tg, tg) * (B.turn || B.ram ? 0.4 : 0.2); }
+  let sx = 1 - 0.06 * push, sy = 1 + 0.08 * push, ox = 0, oy = 0, rot = B.prot || 0;   // quạt tay: thân thuôn dài ra
+  if ((B.kick || 0) > 0) { const k = B.kick / 10; sx = 1 + 0.1 * k; sy = 1 - 0.14 * k; }   // đạp cạnh: thân dồn lại rồi bật
+  if (frz) { sx = 1; sy = 1; }
   if (B.slap && B.slap.t >= CY.SLAP_HIT - 1 && B.slap.t <= CY.SLAP_HIT + 3) rot += (f._lastFacingLeft ? -1 : 1) * 0.06;
   const U = B.ult;
   if (U) { const T1 = CY.U_CLOSE, T2 = T1 + CY.U_CROUCH, T3 = T2 + CY.U_UP;

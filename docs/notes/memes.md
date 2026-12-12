@@ -493,10 +493,13 @@
   Tay xoay quanh vai dựng 1 canvas tư thế mỗi khi góc tay đổi (`_cyFrame`, xoá cache viền / tô màu theo ảnh). Bản đầu dùng khung cắt thẳng từ clip → anh chê mờ.
 - Tiếng: `cy_hello` · `cy_howareyou` · `cy_omg` · `cy_bird` (myinstants, cắt theo mốc chữ Whisper) · `cy_skyfall` + `cy_skyslam` = file anh gửi "Kaido jumps from the sky"
   tách đôi tại 2.09s (rơi / va chạm), đã lọc tạp âm (highpass 35 + afftdn + nén); SND_LUFS khai thấp 4 dB để to hơn tiếng thường (anh: "tăng sound"). Bỏ "Fine, thank you" (anh).
-- Bộ chiêu (anh chốt 12/12 tối, thay bản bong bóng hỏi-đáp): BƠI trong sân (2 tay phẩy, đẩy người theo nhịp quạt, KHÔNG BAO GIỜ chạm cạnh — `_cyBox`/`_cyClamp`) ·
-  đánh thường DUY NHẤT vẫy tay tát 36 · mỗi 6s lướt cực nhanh ra SAU LƯNG địch (bóng mờ) → đứng thẳng vả 100 đẩy văng + "Hellooo everynyan… how are you?".
+- Bộ chiêu (anh chốt 12/12 tối, lần 3): BƠI NHƯ TRONG HỒ — đầu hướng theo chiều bơi (bơi xuống chúi đầu xuống), mỗi sải: tay duỗi qua đầu → quạt mạnh xuống
+  → vọt tới 1 đoạn → lướt chậm dần; gần cạnh thì LỘN NGƯỜI 2 chân ĐẠP vào cạnh bơi hướng khác (`_cySwim`, `_cyBox`). Đánh thường: vẫy tay tát 36 khi sát địch.
+  🚀 NGƯ LÔI (`_cyRamStep`): cú húc sẵn sàng (hồi 4s) thì tự bơi ra cạnh gần nhất → đạp cạnh, địch trong bán kính nửa sân → lao thẳng húc 150 đẩy văng
+  → húc xong LỘN NGƯỜI ĐẠP VÀO ĐỊCH như đạp tường rồi bơi đi. "Hellooo everynyan… how are you?" chỉ là tiếng nói thỉnh thoảng lúc bơi (~6s), gần ngưỡng chiêu cuối
+  thì thôi nói + ngắt câu đang nói dở khi chiêu cuối bắt đầu. ĐÃ BỎ: lướt ra sau lưng (anh: "lướt hỏng tư thế"), cú vả mạnh, bong bóng hỏi-đáp.
 - Chiêu cuối I WISH I WERE A BIRD (dưới 20% máu, 1 lần, ~5.4s): cận mặt 1.1s + 7 gương mặt OMG bật quanh + tiếng "Oh my god" → vừa phóng lên RẤT CAO (2.2s, xuyên viền trên) vừa nói
   "I wish I were a bird", dừng trên đỉnh tới khi nói xong (1.25s, gần hết câu mới lật đầu) → lao xuống như THIÊN THẠCH 0.83s gia tốc chậm → nhanh (vỏ lửa Blender `CY_FX_meteor`,
   tiếng rơi Kaido dài đúng cú lao) → 300 dame + pit Blender to + mảnh sàn → còn đúng 1 MÁU (đủ giết địch thì Chiyo thắng). Lúc trên trời: `_cyAir` → `_sdGone` (không bị nhắm / không ăn đòn).
-- Cân (12/12 tối): Popcat bất tử 1112 dame/25s · vs Huh Cat thua sát (Huh còn 40 / 184).
+- Cân (12/12 tối, bản ngư lôi): Popcat bất tử 1158 dame/25s · vs Huh Cat thua (Huh còn 184 / 334).
 - Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh) · × Meowl (thấy chim thật).
