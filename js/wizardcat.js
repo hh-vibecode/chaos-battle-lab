@@ -56,7 +56,9 @@ function _wzTarget(f) { let e = null, bd = 1e9; for (const o of _wzFoes(f)) { co
 function _wzHit(f, o, dmg) { if (fighters.includes(o)) o.takeDamage(dmg, f); else _summonTakeDamage(o, dmg, f); }
 function _wzFace(f) { return f._lastFacingLeft ? -1 : 1; }
 // ✋ điểm phép ra = bàn chân đang đưa ra (khung CAST: chân phải ảnh) — đo trên khung đã vẽ (_wzVis), chưa có thì ước theo size
-function _wzPaw(f) { const V = f._wzVis; if (V) return { x: V.x + (V.fl ? -1 : 1) * Math.abs(V.w) * 0.45, y: V.y + Math.abs(V.h) * 0.03 };
+// ⚠️ (12/12) LOGIC (điểm bắn phép) KHÔNG được đọc khung đã vẽ (_wzVis nhún theo ảnh + đổi theo độ phân giải; sim tắt vẽ) → cùng seed ra trận khác nhau
+//    → lg=true: công thức CỐ ĐỊNH theo vị trí + cỡ (đo trên khung CAST thật: chân ≈ 0.8 × cỡ phía trước, 0.05 × cỡ dưới tâm). Phần VẼ vẫn bám khung thật.
+function _wzPaw(f, lg) { if (lg) return { x: f.x + _wzFace(f) * f.size * 0.8, y: f.y + f.size * 0.05 }; const V = f._wzVis; if (V) return { x: V.x + (V.fl ? -1 : 1) * Math.abs(V.w) * 0.45, y: V.y + Math.abs(V.h) * 0.03 };
   return { x: f.x + _wzFace(f) * f.size * 0.9, y: f.y - f.size * 0.35 }; }
 function _wzBusy(f) { const B = f._wz; return !!(B && (B.cast || B.fuse || B.big)); }
 
@@ -85,20 +87,20 @@ function _wzCastStart(f, B, el, e) {
 function _wzCastStep(f, B) { const C = B.cast; C.t++; f.vx = 0; f.vy = 0;
   if (C.e && !_wzFoeOk(C.e, f)) C.e = _wzTarget(f);
   if (C.e) f._lastFacingLeft = C.e.x < f.x;
-  const P = _wzPaw(f);
+  const P = _wzPaw(f, true);
   if (C.t < C.T) return;
   if (C.el === 'fire' && C.e) { const a = Math.atan2(C.e.y - P.y, C.e.x - P.x), s = WZ.FIRE_SPD * _wzU();
     wzShots.push({ k: 'fire', f, x: P.x, y: P.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: C.e, t: 0, trail: [], r: WZ.FIRE_R * _wzU() }); playSample('se_whoosh_fast', 0.55, 0.4); }
   if (C.el === 'water' && C.e) { const a0 = Math.atan2(C.e.y - P.y, C.e.x - P.x), s = WZ.ICE_SPD * _wzU();   // 🧊 3 tia băng hình QUẠT (giữa ngắm thẳng địch)
     for (const da of [-WZ.ICE_FAN, 0, WZ.ICE_FAN]) { const a = a0 + da; wzShots.push({ k: 'ice', f, x: P.x, y: P.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: null, t: 0, trail: [], ph: da < 0 ? 5 : da > 0 ? 10 : 0 }); }
     playSample('se_whoosh_fast', 0.6, 0.4); playSample('wz_ice', 0.55, 0.35); }
-  if (C.el === 'earth' && C.e) { const R = _wzRockAt(f), a = Math.atan2(C.e.y - R.y, C.e.x - R.x), s = WZ.EARTH_SPD * _wzU();
+  if (C.el === 'earth' && C.e) { const R = _wzRockAt(f, true), a = Math.atan2(C.e.y - R.y, C.e.x - R.x), s = WZ.EARTH_SPD * _wzU();
     wzShots.push({ k: 'rock', f, x: R.x, y: R.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: C.e, t: 0, r: R.r, rot: 0, trail: [], dmg: WZ.EARTH_DMG }); playSample('se_whoosh_fast', 0.6, 0.45);
     f.vx = -Math.cos(a) * 2.2 * _wzU(); }   // giật lùi nhẹ khi bắn
   B.orbs.push({ el: C.el, t: 0 }); B.cast = null; }
 
 // 🪨 đá tụ: điểm khối đá + các MẢNH (Voronoi trên ảnh khối đá) bật lên từ sàn quanh Wizard rồi bay về ráp đúng chỗ
-function _wzRockAt(f) { const P = _wzPaw(f); return { x: P.x + _wzFace(f) * f.size * 0.75, y: P.y - f.size * 0.25, r: f.size * 0.62 }; }
+function _wzRockAt(f, lg) { const P = _wzPaw(f, lg); return { x: P.x + _wzFace(f) * f.size * 0.75, y: P.y - f.size * 0.25, r: f.size * 0.62 }; }
 const WZ_SHARD_N = 13;
 let _wzCells = null;
 function _wzCellsBuild() { if (_wzCells) return _wzCells; if (!(window.d3 && d3.Delaunay)) return null;
@@ -185,7 +187,7 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
       if (t >= WZ.MUD_END) _wzBigEnd(f, B); break; }
     case 'boulders': {   // 3 khối đá liên tiếp (Đất+Đất lần 2)
       if (t === 1) G.shards = _wzShards(f);
-      if (live && (t === 40 || t === 56 || t === 72)) { const R = _wzRockAt(f), a = Math.atan2(G.e.y - R.y, G.e.x - R.x), s = WZ.EARTH_SPD * u;
+      if (live && (t === 40 || t === 56 || t === 72)) { const R = _wzRockAt(f, true), a = Math.atan2(G.e.y - R.y, G.e.x - R.x), s = WZ.EARTH_SPD * u;
         wzShots.push({ k: 'rock', f, x: R.x, y: R.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, e: G.e, t: 0, r: R.r * 0.8, rot: 0, trail: [], dmg: WZ.BOULDERS_DMG }); playSample('se_whoosh_fast', 0.55, 0.4); }
       if (t >= 90) _wzBigEnd(f, B); break; }
     case 'earth+earth': {   // 🧙‍♂️ YOU SHALL NOT PASS (anh 09/12): hô → "PASS!" CHƯỞNG mạnh xuống sàn → sóng xung kích lao về phía địch (gây dame) → vết nứt lớn lan theo đúng đường sóng
