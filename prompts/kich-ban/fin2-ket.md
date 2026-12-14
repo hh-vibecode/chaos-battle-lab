@@ -103,3 +103,10 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 3. **Chaos Chill Guy:** bóng đen kịt + viền đỏ + mắt trắng đỏ, áo quần vẫn nhận ra. Chỉ 1 dạng, dùng xuyên cảnh 2–3.
 4. **Dạng 3 của Friend** lấy đúng ảnh FORM 3 đang có trong game (Giant Friend).
 5. Làm thử trước 1 đoạn để chốt chất: em đề xuất **2.3 → 2.4** (xích đứt, hoá Chaos, đấm vỡ khiên, ~8s).
+
+## Khung phác đã vẽ (14/12) — chỗ còn lệch kịch bản, SỬA khi dựng thật
+- KB02: Chill phải còn bị xích và nằm SAU lưng Gigachad (khung phác vẽ đứng trước, không xích).
+- KB04: Chaos Chill phải đen kịt cả áo quần như KB03 (khung phác còn giữ màu áo quần).
+- KB14: cột sáng phong ấn chiếu từ mặt đất LÊN (khung phác có đầu nhọn chĩa xuống).
+- KB15: bỏ vách núi tạc mặt người ở hậu cảnh.
+- Trạng thái: CHỜ ANH DUYỆT, chưa dựng cảnh nào.
