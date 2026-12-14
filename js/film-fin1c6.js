@@ -251,7 +251,7 @@
     sfx:[[0.2,'ep3_rock',0.45,1.6,'mưa gạch đá, nhà đổ xa'],
       [T.help+0.5,'se_step_in',0.5,0.4,'Pop Cat vấp ngã, Chill Guy dừng lại đỡ dậy'],
       [T.tilt+0.1,'se_rock_break',0.6,1.3,'toà nhà nghiêng, gạch đá rơi rào rào xuống phía Banana Cat'],[T.tilt+0.35,'cry_banana_cat',0.85,T.dive-T.tilt-0.35,'+ Banana Cat ngồi khóc ngước lên (lớp của tiếng nhà đổ)'],
-      [T.dive,'se_whoosh_fast',0.7,0.4,'Chill Guy hoá vệt sáng lao tới ôm Banana'],[T.crash,'se_wall_break',0.9,0.7,'toà nhà đập sập xuống ngay sau lưng'],
+      [T.dive-0.16,'tele_magic',0.75,null,'Chill Guy hoá vệt sáng lao tới ôm Banana'],[T.crash,'se_wall_break',0.9,0.7,'toà nhà đập sập xuống ngay sau lưng'],
             [T.carHit,'pd_truck_crash',1,0.58,'xe đâm sầm, lật nhào trên mặt đường — Chill Guy nhảy né kịp'],
       [T.emerge+0.2,'dp_rinnegan',0.8,T.lift-T.emerge-0.2,'Depressed (Pain) lơ lửng bước ra từ khói, Rinnegan loé'],
       [T.lift,'l2p_riser',0.6,T.fire-T.lift,'cột đèn, mảng tường bị hút lên lơ lửng quanh Pain'],

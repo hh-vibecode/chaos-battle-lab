@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-12",
+ "ngay": "2026-12-14",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -4690,11 +4690,13 @@
   "zoro_blade": {
    "file": "assets/audio/zoro_blade.mp3",
    "dai": 1.91,
-   "moTa": "🎬 phim: tiếng chém kiếm kiểu Zoro (user gửi, đã cắt khoảng lặng cuối)",
-   "loai": "vút",
+   "moTa": "",
+   "loai": "?",
    "chu": "zoro",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "film-fin1f3"
+   ],
    "tai": [
     "Clang 32%",
     "Ding 24%",
@@ -4703,6 +4705,30 @@
     "Chink, clink 4%",
     "Music 2%"
    ]
+  },
+  "tele_anime": {
+   "file": "assets/audio/tele_anime.mp3",
+   "dai": 0.97,
+   "moTa": "🎬 (anh 14/12 gửi, Desktop teleport-anime.mp3) tele / dịch chuyển nhanh kiểu anime, chớp gọn 0.9s — đang dùng: Ninja bật vọt (fin1f3)",
+   "loai": "?",
+   "chu": "tele",
+   "nhac": false,
+   "dung": [
+    "film-fin1f3"
+   ],
+   "tai": null
+  },
+  "tele_magic": {
+   "file": "assets/audio/tele_magic.mp3",
+   "dai": 1.41,
+   "moTa": "🎬 (anh 14/12 gửi, universfield magic-teleport-whoosh, cắt 1.25–2.6s) vút dâng lên, ĐỈNH ở 0.48s = lúc tới nơi — đang dùng: Chill Guy hoá vệt sáng lao tới (fin1c6)   // 🎬 phim: tiếng chém kiếm kiểu Zoro (user gửi, đã cắt khoảng lặng cuối)",
+   "loai": "vút",
+   "chu": "tele",
+   "nhac": false,
+   "dung": [
+    "film-fin1c6"
+   ],
+   "tai": null
   },
   "cine_impact_jr1": {
    "file": "assets/audio/cine_impact_jr1.mp3",
@@ -4762,6 +4788,7 @@
     "film-fin1c7",
     "film-fin1f1",
     "film-fin1f3",
+    "jotarocat",
     "raid-friend"
    ],
    "tai": [
@@ -4876,7 +4903,8 @@
    "dung": [
     "film-fin1c4",
     "film-fin1c7",
-    "film-fin1f1"
+    "film-fin1f1",
+    "gigatitan"
    ],
    "tai": [
     "Whoosh, swoosh, swish 33%",
@@ -5026,6 +5054,102 @@
    ],
    "tai": null
   },
+  "jt_ora": {
+   "file": "assets/audio/jt_ora.mp3",
+   "dai": 0.68,
+   "moTa": "",
+   "loai": "?",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_oraora": {
+   "file": "assets/audio/jt_oraora.mp3",
+   "dai": 2.17,
+   "moTa": "",
+   "loai": "?",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_orafin": {
+   "file": "assets/audio/jt_orafin.mp3",
+   "dai": 1.36,
+   "moTa": "",
+   "loai": "?",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_yare": {
+   "file": "assets/audio/jt_yare.mp3",
+   "dai": 1.36,
+   "moTa": "",
+   "loai": "?",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_spcall": {
+   "file": "assets/audio/jt_spcall.mp3",
+   "dai": 3.37,
+   "moTa": "",
+   "loai": "?",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_resume": {
+   "file": "assets/audio/jt_resume.mp3",
+   "dai": 1.52,
+   "moTa": "",
+   "loai": "?",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_punch": {
+   "file": "assets/audio/jt_punch.mp3",
+   "dai": 0.68,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "jt",
+   "nhac": false,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
+  "jt_theme": {
+   "file": "assets/audio/jt_theme.mp3",
+   "dai": 6.77,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "jt",
+   "nhac": true,
+   "dung": [
+    "jotarocat"
+   ],
+   "tai": null
+  },
   "pd_slip": {
    "file": "assets/audio/pd_slip.mp3",
    "dai": 0.37,
@@ -5143,7 +5267,8 @@
     "film-fin1c5",
     "film-fin1c7",
     "film-fin1f1",
-    "film-fin1f3"
+    "film-fin1f3",
+    "jotarocat"
    ],
    "tai": [
     "Sound effect 35%",
@@ -5579,7 +5704,8 @@
     "film-fin1c4",
     "film-fin1c6",
     "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1f3",
+    "jotarocat"
    ],
    "tai": [
     "Whoosh, swoosh, swish 56%",
@@ -7749,7 +7875,9 @@
    "loai": "giọng",
    "chu": "gigachad",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "gigatitan"
+   ],
    "tai": [
     "Music 30%",
     "Vehicle 13%",
@@ -7758,6 +7886,30 @@
     "Motorboat, speedboat 4%",
     "Explosion 2%"
    ]
+  },
+  "gc_titan_morph": {
+   "file": "assets/audio/gc_titan_morph.mp3",
+   "dai": 2.14,
+   "moTa": "🗿 myinstants \"eren titan transformation\" (sét đánh + nổ biến hình), cắt 0.93→3.0s",
+   "loai": "vỡ",
+   "chu": "gc",
+   "nhac": false,
+   "dung": [
+    "gigatitan"
+   ],
+   "tai": null
+  },
+  "gc_aot_theme": {
+   "file": "assets/audio/gc_aot_theme.mp3",
+   "dai": 8.93,
+   "moTa": "🗿 myinstants \"attack ON titan\" (OST AOT, Sawano) — nhạc cao trào lúc hoá Titan, cắt 0.12→9.0s",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [
+    "gigatitan"
+   ],
+   "tai": null
   },
   "chillguy_uppercut": {
    "file": "assets/audio/chillguy_uppercut.mp3",
@@ -7879,10 +8031,12 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "chiyochichi",
     "film-fin1c4",
     "film-fin1c7",
     "film-fin1f1",
-    "film-fin1f3"
+    "film-fin1f3",
+    "jotarocat"
    ],
    "tai": [
     "Explosion 43%",
@@ -7930,6 +8084,7 @@
     "film-fin1f1",
     "film-fin1f2",
     "film-fin1f3",
+    "jotarocat",
     "robbierotten",
     "wizardcat"
    ],
@@ -8304,6 +8459,7 @@
     "film-fin1f1",
     "film-fin1f2",
     "film-fin1f3",
+    "jotarocat",
     "trollge"
    ],
    "tai": null

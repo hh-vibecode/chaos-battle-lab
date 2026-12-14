@@ -2,7 +2,7 @@
   {"t0":0,"t1":2.6,"co":"toàn","goc":"ngang","hanhDong":"đại lộ thành phố đổ nát cháy âm ỉ: dân meme chạy loạn sang trái, Banana Cat ngồi khóc","loai":"giới thiệu","anh":[],"sfx":["ep3_rock"],"ghiChu":""},
   {"t0":2.6,"t1":4.31,"co":"trung","goc":"ngang","hanhDong":"Chill Guy đi ngược dòng người, đỡ Pop Cat vấp ngã","loai":"thở","anh":[],"sfx":["se_step_in"],"ghiChu":""},
   {"t0":4.31,"t1":5.71,"co":"toàn","goc":"giun","hanhDong":"toà nhà nghiêng dần đổ về phía Banana Cat","loai":"ra chiêu","anh":[],"sfx":["se_rock_break","cry_banana_cat"],"ghiChu":""},
-  {"t0":5.71,"t1":6.97,"co":"trung","goc":"ngang","hanhDong":"Chill Guy hoá vệt sáng lao tới ôm Banana lăn sang trái, toà nhà sập ngay sau lưng","loai":"đánh","anh":[],"sfx":["se_whoosh_fast","se_wall_break"],"ghiChu":""},
+  {"t0":5.71,"t1":6.97,"co":"trung","goc":"ngang","hanhDong":"Chill Guy hoá vệt sáng lao tới ôm Banana lăn sang trái, toà nhà sập ngay sau lưng","loai":"đánh","anh":[],"sfx":["tele_magic","se_wall_break"],"ghiChu":""},
   {"t0":6.97,"t1":8.58,"co":"cận","goc":"ngang","hanhDong":"đặt Banana xuống, linh cảm (vạch manga), quay lại","loai":"đối mặt","anh":[],"sfx":[],"ghiChu":""},
   {"t0":8.58,"t1":10.02,"co":"toàn","goc":"ngang","hanhDong":"xe bay xoay vòng từ phải tới, Chill Guy nhảy né, xe lật nhào","loai":"đánh","anh":[],"sfx":["pd_truck_crash"],"ghiChu":""},
   {"t0":10.02,"t1":11.62,"co":"toàn","goc":"giun","hanhDong":"Depressed (Pain) lơ lửng bước ra từ khói, Rinnegan loé","loai":"ra chiêu","anh":[],"sfx":["dp_rinnegan","l2p_riser"],"ghiChu":""},

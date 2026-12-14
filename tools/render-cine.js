@@ -23,6 +23,7 @@ const opt = k => { const i = args.indexOf(k); return i >= 0 ? parseFloat(args[i 
 const sopt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; }, INTRO = sopt('--intro') ? path.resolve(sopt('--intro')) : null;
 const PART = args.includes('--part'), JOBS = Math.max(1, opt('--jobs') || 3);   // ⚠️ anh dặn: chạy NHIỀU tiến trình làm MacBook vừa LAG vừa LÂU hơn → mặc định 3 (trước là 6). Đừng tăng nếu anh không yêu cầu.
 const TSTART = Date.now(), WEBC = args.includes('--webcodecs');
+const AONLY = args.includes('--audio-only');   // 🔊 (14/12) --audio-only: KHÔNG vẽ hình, chỉ trộn tiếng ra file (.wav / .m4a) — đổi tiếng phim đã xuất mà không quay lại hình (thay track tiếng vào video cũ: tools/x/thay-tieng-phim.py)
 // --webcodecs : trình duyệt tự nén H.264 bằng phần cứng (WebCodecs → VideoToolbox) → bỏ hẳn khâu JPEG 4K + chuyển ~10MB base64/khung + ffmpeg nén lại.
 //               Tự kiểm hỗ trợ; không có thì quay về cách JPEG cũ (in ra '↩').
 // ⚡ TĂNG TỐC (thêm 28/10/2026):
@@ -68,7 +69,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
   const F0 = PART ? opt('--f0') : 0, F1 = PART ? opt('--f1') : N;
   if (!PART) console.log(`🎬 ${film} ${WIDE ? '16:9' : '9:16'} ${W}×${H} · ${(T1 - T0).toFixed(1)}s · ${N} khung · ${JOBS} tiến trình`);
   const t0 = Date.now(), tmpV = PART ? OUT : OUT + '.video.mp4';
-  if (!PART && (JOBS > 1 || CACHE)) {   // 🚀 chia đều số khung cho nhiều tiến trình chạy song song, mỗi tiến trình ra 1 đoạn video → ghép lại không nén lại
+  if (AONLY) { await br.close(); srv.close(); }
+  else if (!PART && (JOBS > 1 || CACHE)) {   // 🚀 chia đều số khung cho nhiều tiến trình chạy song song, mỗi tiến trình ra 1 đoạn video → ghép lại không nén lại
     await br.close(); srv.close();
     const per = CACHE ? Math.round(CHUNK * FPS) : Math.ceil(N / JOBS), NP = Math.ceil(N / per), parts = [];
     const CDIR = OUT + '.chunks'; if (CACHE) fs.mkdirSync(CDIR, { recursive: true });
@@ -160,8 +162,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       + `[bg][vo1]sidechaincompress=threshold=0.012:ratio=8:attack=60:release=650:knee=4[bgd];[bgd][vo2]amix=inputs=2:normalize=0:dropout_transition=0,alimiter=limit=0.95,${TR}[out]`
     : `${lab([...Array(n).keys()])}amix=inputs=${n}:normalize=0:dropout_transition=0,alimiter=limit=0.95,${TR}[out]`);
   const tmpF = OUT + '.filter.txt'; fs.writeFileSync(tmpF, mix);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmpV, ...inputs, '-filter_complex_script', tmpF, '-map', '0:v', '-map', '[out]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', (T1 - T0).toFixed(3), OUT], { stdio: 'inherit' });   // (12/12) cắt ĐÚNG độ dài phim — '-shortest' chập chờn: fin1c3 tiếng hết ở 29.4s → cả hình bị cụt theo (mất 9s đuôi) dù đã apad
-  fs.unlinkSync(tmpV); fs.unlinkSync(tmpF);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...(AONLY ? ['-f', 'lavfi', '-t', (T1 - T0).toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo'] : ['-i', tmpV]), ...inputs, '-filter_complex_script', tmpF, ...(AONLY ? [] : ['-map', '0:v']), '-map', '[out]', ...(AONLY ? [] : ['-c:v', 'copy']), ...(AONLY && /\.wav$/i.test(OUT) ? ['-c:a', 'pcm_s16le', '-ar', '48000'] : ['-c:a', 'aac', '-b:a', '192k']), '-t', (T1 - T0).toFixed(3), OUT], { stdio: 'inherit' });   // (12/12) cắt ĐÚNG độ dài phim — '-shortest' chập chờn: fin1c3 tiếng hết ở 29.4s → cả hình bị cụt theo (mất 9s đuôi) dù đã apad
+  if (!AONLY) fs.unlinkSync(tmpV); fs.unlinkSync(tmpF);
   if (INTRO && fs.existsSync(INTRO)) {   // 🎬 ghép đoạn mở đầu (đã tự tối dần ở cuối) + phim (tự hiện dần từ đen) — đưa về cùng cỡ khung/khung hình/tần số
     const tmpO = OUT + '.film.mp4'; fs.renameSync(OUT, tmpO);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', INTRO, '-i', tmpO, '-filter_complex',

@@ -441,7 +441,7 @@
       [T.sweep-0.6,'se_big_slash',0.8,0.75,'+ Berserk lao tới quét ngang đại kiếm (lớp đầu của nhát quét)'],
       [T.sweep,'se_impact_stop',0.9,null,'Ninja dựng kiếm đỡ nhát quét, kiếm va kiếm, xe bị xẻ đôi'],
       [T.glass,'se_glass',1,0.35,'+ Ninja bị đánh văng xuyên kính cửa hàng, kính vỡ tung (lớp đuôi của cú đỡ)'],
-      [T.out+0.02,'se_whoosh_fast',0.7,0.45,'Ninja bật nhảy vọt ra khỏi cửa hàng qua ô kính vỡ'],[T.out+0.45,'se_step_in',0.7,0.5,'+ Ninja đáp đất ngồi thụp trước cửa hàng (lớp đuôi của cú bật nhảy)'],
+      [T.out+0.02,'tele_anime',0.6,0.45,'Ninja bật nhảy vọt ra khỏi cửa hàng qua ô kính vỡ'],[T.out+0.45,'se_step_in',0.7,0.5,'+ Ninja đáp đất ngồi thụp trước cửa hàng (lớp đuôi của cú bật nhảy)'],
       [T.c1,'se_sword_clash',0.85,0.5,'Ninja chém nhát 1, Berserk gạt bằng bản kiếm (va kiếm)'],
       [T.c2,'se_katana_b',0.8,null,'+ chém hất nhát 2, Berserk cắm kiếm đỡ thấp, va kiếm (lớp của tràng 3 nhát)'],
       [T.c3,'se_slash',1,1.2,'nhát 3 lách qua, chém trúng rạch vai Berserk'],[T.c3+0.01,'cine_flesh',0.5,null,'+ lớp thịt nhát chém trúng vai'],
