@@ -12,17 +12,19 @@
 //     Địch hết máu → bị đấm văng xuyên viền sân bay ra ngoài, MÁY LÙI RỘNG cho thấy cả sân + chỗ vỡ + con đang bay.
 // Máu tụt NGAY lúc trúng (luật nhịp dồn dập); trong lúc dừng thời gian địch giữ 1 máu, chết thật lúc thời gian chạy lại (bay ra ngoài sân).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
+// ⚠️ S.t đếm 60 / giây THẬT (theo tick), còn các đếm khác (tw, cd, jtFx) theo bước logic 72 / giây (GAME_SPEED × TIME_SCALE = 1.2).
 const JT = { FIRST: 40, CALL: 50,   // hô "Star Platinum: The World!" (giọng Jotaro, KHÔNG phải ZA WARUDO của DIO) — vế 'The World' ở 0.77s → quả cầu lan ra ngay sau đó
-  ORA_CD: 56, ORA_T: 24, ORA_ARMS: [4, 10, 16], ORA_DMG: 20, ORA_KB: 4, ORA_REACH: 3.2,   // 3 cú / combo · hồi 0.93s · Stand với xa ~3.2 tầm cận chiến
+  ORA_CD: 56, ORA_T: 24, ORA_ARMS: [4, 10, 16], ORA_DMG: 30, ORA_KB: 4, ORA_REACH: 3.2,   // 3 cú / combo · hồi 0.93s · Stand với xa ~3.2 tầm cận chiến
   TW_CD: 360, TW_FIRST: 240, TW_DMG: 120, TW_KB: 30,                                  // The World mỗi 6s · cú đấm 120
   // The World thường (tick): cầu lan 0–12 · co về 12–20 · lướt Naoya 22–46 (10 bước, 25 hình/giây) · đấm 54 (tay bung từ 51) · tiếng chạy lại 60 · màu về 74–82
   T_OUT: 12, T_IN: 20, T_D0: 22, T_D1: 46, T_HIT: 54, T_RS: 60, T_END: 82,
-  // chiêu cuối: yare 14 · nhạc 78 (file cắt từ 0.70s: nhạc vào mạnh ở +0.30s = tick 96) · lướt đúng 1 phách 84–110 · ORA 16 cú móc kép từ 110 (phách) · cú cuối 213 (phách mạnh) · chạy lại 252
-  U_YARE: 14, U_MUS: 78, U_D0: 84, U_D1: 110, U_R0: 110, U_STEP: 3600 / 140 / 4, U_N: 16, U_FIN: 213, U_RS: 228, U_END: 252,
-  U_DMG: 15, U_FIN_DMG: 60, U_KB: 44, FLY_SPD: 17, FLY_OUT: 0.46, FLY_T: 64, FLY_SPIN: 0.2, HOPS: 10,   // bay ra ngoài: chậm lại cho thấy rõ, lộn vòng, vỡ ở ngoài sân 0.46 bề ngang
+  // chiêu cuối: 🎬 CUTSCENE 20–154 (cắt 1 nghiêng người chạm mũ 20 · cắt 2 cận mặt 58 · Stand trồi lên 72 · âm bản 90 · Stand vươn cao 94) · yare 14 · nhạc 45 (nhịp 140 BPM: cú vào mạnh +45 = tick 90, phách mạnh +135 = 180, +238 = 283)
+  //   → lướt đúng 1 phách 154–180 · ORA 16 cú móc kép từ 180 (phách mạnh) · cú cuối 283 (phách mạnh ô sau) · chạy lại 322
+  U_YARE: 14, U_MUS: 45, U_C0: 20, U_C1: 58, U_STAR: 64, U_RISE: 72, U_NEG: 90, U_HERO: 94, U_D0: 154, U_D1: 180, U_R0: 180, U_STEP: 3600 / 140 / 4, U_N: 16, U_FIN: 283, U_RS: 298, U_END: 322,
+  U_DMG: 15, U_FIN_DMG: 60, U_KB: 44, FLY_SPD: 17, FLY_OUT: 0.46, FLY_T: 64, FLY_SPIN: 0.2, HOPS: 10,   // bay ra ngoài: chậm lại cho thấy rõ, lộn vòng, vẫn bị khống chế cứng (không chiêu, ảnh động đứng 1 khung), vỡ ở ngoài sân 0.46 bề ngang
   CAM_Z: 0.6, CAM_AFTER: 30 };   // máy lùi lúc địch bay ra ngoài · giữ thêm 0.5s sau khi vỡ
 const JT_IMG = {};
-for (const [k, s] of [['stand', 'JT_STAND'], ['atk', 'JT_STAND_ATK'], ['arm', 'JT_ARM']]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/jotarocat/' + s + '.webp'; JT_IMG[k] = im; }
+for (const [k, s] of [['stand', 'JT_STAND'], ['atk', 'JT_STAND_ATK'], ['arm', 'JT_ARM'], ['cs', 'JT_CINE_SIDE'], ['cf', 'JT_CINE_FRONT'], ['cg', 'JT_CINE_STAND']]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/jotarocat/' + s + '.webp'; JT_IMG[k] = im; }
 let jtFx = [];      // ảo ảnh lướt · tay Star Platinum · vết lún · tia va chạm · bóng bay
 let jtStop = null;  // thời gian đang dừng: { f, t, ult, e, dest, x0, y0 }
 
@@ -103,12 +105,13 @@ function _jtDash(S, t0, t1) { const f = S.f, N = JT.HOPS;
 function _jtWorldTick() {
   const S = jtStop;
   if (S && S.t >= 0 && (!S.e || S.e.dead) && !S.e?._jtKill) { const n = _jtTarget(S.f, true); if (n) S.e = n; else _jtResume(); }   // địch đổi / chết giữa chừng
-  if (jtStop) { const S = jtStop; S.t++; const f = S.f, e = S.e, t = S.t, u = _jtU();
+  if (jtStop) { const S = jtStop, nw = S.tk !== tick; if (nw) { S.tk = tick; S.t++; } const f = S.f, e = S.e, t = S.t, u = _jtU();
     if (t === 0) addShake(6, 10);
     if (t === 3) _jtFreezeAll(S);
     if (t > 3) for (const o of fighters) if (o._jtStopT && o._jtPin && !o._jtFly) { o.x = o._jtPin.x; o.y = o._jtPin.y; o.vx = 0; o.vy = 0; o.stun = Math.max(o.stun || 0, 2); }
-    if (t >= 3) _jtFreezeShots();
-    if (!S.ult) {
+    if (t >= 3) { _jtFreezeShots(); const P = S.pins || (S.pins = new Map()); for (const o of [...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : []), ...(typeof uiaClones !== 'undefined' ? uiaClones : [])]) { if (!o || fighters.includes(o)) continue; const q = P.get(o); if (!q) P.set(o, { x: o.x, y: o.y }); else { o.x = q.x; o.y = q.y; if (o.vx) o.vx = 0; if (o.vy) o.vy = 0; } } }   // quân + phân thân cũng đứng yên tại chỗ
+    if (!nw) { /* ⏱️ game chạy 1.2 bước / tick → chỉ đếm theo TICK (60 / giây thật) cho khớp nhạc + tiếng */ }
+    else if (!S.ult) {
       _jtDash(S, JT.T_D0, JT.T_D1);
       if (t === JT.T_HIT - 3 && e && !e.dead) jtFx.push({ k: 'arm', f, e, dx: 0, dy: -e.size * 0.15, ro: 0, t: 0, T: JT.T_END - JT.T_HIT + 3, hitAt: 3, big: true, hold: true });
       if (t === JT.T_HIT && e && !e.dead) { _jtHit(f, e, JT.TW_DMG, true); _jtKB(S, e, JT.TW_KB); playSample('jt_punch', 1.0, 0.45); playSample('se_super_hit', 0.55, 0.4); addShake(10, 12); }
@@ -117,6 +120,7 @@ function _jtWorldTick() {
     } else {
       if (t === JT.U_YARE) playSample('jt_yare', 1.0);
       if (t === JT.U_MUS) playSample('jt_theme', 1.0);
+      if (t === JT.U_C0) playSample('ep3_whoosh', 0.45, 0.5); if (t === JT.U_C1) playSample('se_whoosh_fast', 0.5, 0.3); if (t === JT.U_STAR) playSample('ep3_shine', 0.35, 0.6); if (t === JT.U_NEG) playSample('cine_deep_impact', 0.8, 1.0);
       _jtDash(S, JT.U_D0, JT.U_D1);
       if (t === JT.U_R0) playSample('jt_oraora', 1.0, (JT.U_FIN - JT.U_R0) / 60 + 0.02);
       if (t >= JT.U_R0 && t < JT.U_FIN && e && !e.dead) {   // tay liên thanh: mỗi tick 1 tay (dame tính theo nốt móc kép bên dưới)
@@ -126,10 +130,11 @@ function _jtWorldTick() {
         _jtHit(f, e, JT.U_DMG, true); playSample('jt_punch', 0.42, 0.16);
         const h = q => _skH(k * 5.3 + q * 2.9);
         jtFx.push({ k: 'dent', e, x: e.x + (h(1) - 0.5) * e.size * 0.9, y: e.y + (h(2) - 0.6) * e.size * 0.9, t: 0, T: 12, s: 0.75 });
-        jtFx.push({ k: 'spark', x: e.x + (h(1) - 0.5) * e.size * 0.9, y: e.y + (h(2) - 0.6) * e.size * 0.9, a: h(3) * 6.28, t: 0, T: 6, s: 0.7 });
+        jtFx.push({ k: 'spark', x: e.x + (h(1) - 0.5) * e.size * 0.9, y: e.y + (h(2) - 0.6) * e.size * 0.9, a: h(3) * 6.28, t: 0, T: 7, s: 0.95 + 0.35 * h(4), blue: k % 2 === 1, sd: k * 17 });
+        if (k % 2 === 0) { const a = k * 2.4 + 0.7, r = e.size * (1.75 + 0.5 * h(5)); jtFx.push({ k: 'kana', x: Math.max(W * 0.07, Math.min(W * 0.93, e.x + (e.x >= f.x ? 1 : -1) * Math.abs(Math.cos(a)) * r * 1.1)), y: e.y + Math.sin(a) * r, a: (h(6) - 0.5) * 0.6, t: 0, T: 13, s: 0.85 + 0.35 * h(7), inv: k % 4 === 2, w: 'オラ' }); }   // chữ オラ bật quanh kiểu game đối kháng
         addShake(3, 4); }
       if (t === JT.U_FIN - 3 && e && !e.dead) jtFx.push({ k: 'arm', f, e, dx: 0, dy: -e.size * 0.15, ro: 0, t: 0, T: JT.U_END - JT.U_FIN + 3, hitAt: 3, big: true, hold: true });
-      if (t === JT.U_FIN && e && !e.dead) { _jtHit(f, e, JT.U_FIN_DMG, true); _jtKB(S, e, JT.U_KB); playSample('jt_orafin', 1.0); playSample('jt_punch', 1.0, 0.5); playSample('se_super_hit', 0.6, 0.4); addShake(14, 16); }
+      if (t === JT.U_FIN && e && !e.dead) { for (let i = jtFx.length - 1; i >= 0; i--) if (jtFx[i].k === 'kana') jtFx.splice(i, 1); jtFx.push({ k: 'kana', x: e.x, y: Math.max(H * 0.1, e.y - e.size * 3.9), a: -0.14, t: 0, T: 30, s: 1.7, inv: false, w: 'ドゴォ' }); _jtHit(f, e, JT.U_FIN_DMG, true); _jtKB(S, e, JT.U_KB); playSample('jt_orafin', 1.0); playSample('jt_punch', 1.0, 0.5); playSample('se_super_hit', 0.6, 0.4); addShake(14, 16); }
       if (t === JT.U_RS) playSample('jt_resume', 0.95);
       if (t >= JT.U_END) _jtResume();
     } }
@@ -150,9 +155,8 @@ function _jtWorldTick() {
 // tay chạm địch: cú thường gây dame + vết lún nhỏ; tay liên thanh chỉ để nhìn (dame theo nhịp nhạc); cú lớn: vết lún to giữ tới lúc chạy lại
 function _jtArmHit(p) { if (p.k !== 'arm' || p.done || p.t < p.hitAt) return; p.done = true; const e = p.e; if (!e || e.dead) return;
   const hx = e.x + p.dx, hy = e.y + p.dy;
-  if (p.small) { _jtHit(p.f, e, p.dmg, false); _jtKBs(p.f, e, JT.ORA_KB); playSample('jt_punch', 0.45, 0.22); jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 9, s: 0.6 }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 6, s: 0.6 }); }
-  if (p.big) { jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 12, s: 1.25, hold: true }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 9, s: 1.5 }); }
-  if (p.rush && p.t === p.hitAt) jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 4, s: 0.45 }); }
+  if (p.small) { _jtHit(p.f, e, p.dmg, false); _jtKBs(p.f, e, JT.ORA_KB); playSample('jt_punch', 0.45, 0.22); jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 9, s: 0.6 }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 8, s: 0.95, sd: tick }); }
+  if (p.big) { jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 12, s: 1.25, hold: true }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 16, s: 2.1, big: true, sd: 5 }); jtFx.push({ k: 'neg', t: 0, T: 5 }); } }
 function _jtKBs(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _jtU(); o.vx = Math.cos(a) * k * u * 0.6; o.vy = Math.sin(a) * k * u * 0.6; if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 6); }
 function _jtKB(S, o, k) { if (!fighters.includes(o)) return; const a = Math.atan2(o.y - S.f.y, o.x - S.f.x); o._jtKBv = { a, k }; }   // lực đấm dồn lại — thời gian chạy lại mới bay
 // ▶️ thời gian chạy lại
@@ -219,11 +223,32 @@ function _jtDentDraw(d) { const o = d.e, S = o && o._lastSprite; if (!S || !S.im
   const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R * 0.7); g.addColorStop(0, `rgba(40,10,50,${0.5 * k})`); g.addColorStop(0.55, `rgba(40,10,50,${0.18 * k})`); g.addColorStop(1, 'rgba(40,10,50,0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, R * 0.7, 0, Math.PI * 2); ctx.fill();
   ctx.restore(); }
-function _jtSparkDraw(p) { const u = _jtU(), k = p.t / p.T, r = (10 + 26 * Math.sqrt(k)) * u * p.s;
-  ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.translate(p.x, p.y); ctx.rotate(p.a);
-  ctx.fillStyle = '#fffbe8'; ctx.strokeStyle = '#1a1020'; ctx.lineWidth = 1.6 * u * p.s; ctx.lineJoin = 'miter';
-  ctx.beginPath(); for (let j = 0; j < 8; j++) { const aa = j / 8 * Math.PI * 2, rr = j % 2 ? r * 0.28 : (j % 4 ? r * 0.75 : r); ctx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke();
+// 💥 CÚ TRÚNG kiểu game đối kháng JoJo (anh 14/12 — soi ASB R + Heritage for the Future): chùm gai vàng cam lõi trắng + kim nhọn dài + vòng mảnh vàng + tàn lửa; liên thanh đan xen chùm XANH; cú lớn thêm vệt MỰC ĐEN văng + thế giới âm bản 5 tick
+const JT_PAL = [['#ff7d1a', '#ffdf3d', '#fffdf0'], ['#2b57ff', '#7fd4ff', '#ffffff']];
+function _jtSpikes(r, n, base, sd) { ctx.beginPath(); for (let j = 0; j < n; j++) { const a = (j + 0.6 * (_skH(sd + j * 3.1) - 0.5)) / n * 6.2832, h = _skH(sd + j * 7.7), R = r * (0.5 + 0.5 * h * h + (j % 4 === 0 ? 0.25 : 0)); ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R); const b = (j + 0.5) / n * 6.2832, q = r * base * (0.8 + 0.4 * _skH(sd + j * 1.9)); ctx.lineTo(Math.cos(b) * q, Math.sin(b) * q); } ctx.closePath(); }
+function _jtNeedles(r0, r1, n, w, sd) { ctx.beginPath(); for (let j = 0; j < n; j++) { const a = _skH(sd + j * 5.3) * 6.2832, R = r1 * (0.55 + 0.45 * _skH(sd + j * 2.3)), c = Math.cos(a), s = Math.sin(a), m = r0 + (R - r0) * 0.35; ctx.moveTo(c * r0, s * r0); ctx.lineTo(c * m - s * w, s * m + c * w); ctx.lineTo(c * R, s * R); ctx.lineTo(c * m + s * w, s * m - c * w); ctx.closePath(); } }
+function _jtInk(r, sd) { ctx.beginPath(); for (let j = 0; j < 11; j++) { const a = (j + _skH(sd + j) * 0.8) / 11 * 6.2832, R = r * (0.6 + 0.6 * _skH(sd + j * 4.1)), w = r * (0.05 + 0.07 * _skH(sd + j * 6.7)), c = Math.cos(a), s = Math.sin(a);
+    ctx.moveTo(0, 0); ctx.quadraticCurveTo(c * R * 0.5 - s * w * 2, s * R * 0.5 + c * w * 2, c * R, s * R); ctx.quadraticCurveTo(c * R * 0.5 + s * w * 2, s * R * 0.5 - c * w * 2, 0, 0);
+    if (j % 3) continue; const d = R * (1.04 + 0.1 * _skH(sd + j * 8.3)), q = w * 0.4; ctx.moveTo(c * d + q, s * d); ctx.arc(c * d, s * d, q, 0, 6.2832); } }
+function _jtSparkDraw(p) { const u = _jtU(), k = p.t / p.T, st = Math.floor(p.t / 2), sd = (p.sd || 0) * 1.37 + p.x * 0.013 + st * 11.3, C = JT_PAL[p.blue ? 1 : 0], r = 34 * u * p.s * (p.t < 1 ? 0.62 : 0.9 + 0.35 * k);
+  const th = k < 0.45 ? 1 : 1 - (k - 0.45) / 0.55;   // nửa sau: lõi rỗng dần, gai mảnh đi rồi tắt (không mờ kiểu sương)
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a || 0); ctx.lineJoin = 'miter';
+  ctx.fillStyle = C[1]; _jtNeedles(r * (0.2 + 1.1 * k), r * (p.big ? 2.4 : 2), p.big ? 11 : 7, r * 0.035 * (0.4 + th), sd + 3); ctx.fill();
+  if (th > 0.05) { const hole = r * 0.95 * (1 - th), R = p.big ? 20 : 14;
+    const cut = hole > r * 0.05; if (cut) { ctx.save(); ctx.beginPath(); ctx.rect(-r * 4, -r * 4, r * 8, r * 8); ctx.arc(0, 0, hole, 0, 6.2832, true); ctx.clip(); }
+    if (p.big) { ctx.fillStyle = '#0b0710'; ctx.globalAlpha = Math.min(1, th * 1.5); _jtInk(r * (1.15 + 0.35 * _jtEO(k * 2)), p.sd || 0); ctx.fill(); ctx.globalAlpha = 1; }
+    ctx.fillStyle = C[0]; _jtSpikes(r * 1.12, R, 0.52, sd); ctx.fill(); ctx.fillStyle = C[1]; _jtSpikes(r * 0.92, R, 0.46, sd); ctx.fill(); ctx.fillStyle = C[2]; _jtSpikes(r * 0.66, R, 0.4, sd); ctx.fill();
+    if (cut) ctx.restore(); }
+  ctx.strokeStyle = C[1]; ctx.globalAlpha = 1 - k; ctx.lineWidth = (p.big ? 2.2 : 1.3) * u; ctx.beginPath(); ctx.arc(0, 0, r * (0.9 + 1.1 * _jtEO(k)), 0, 6.2832); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.fillStyle = C[0]; const n = p.big ? 16 : 7; ctx.beginPath(); for (let j = 0; j < n; j++) { const a = _skH((p.sd || 0) + j * 4.4) * 6.2832, d = r * (0.7 + 1.7 * _jtEO(k) * (0.5 + 0.5 * _skH(j * 2.2 + 1))), q = r * 0.06 * (1 - k) * (0.6 + _skH(j * 3.3)); ctx.rect(Math.cos(a) * d - q, Math.sin(a) * d - q, q * 2, q * 2); } ctx.fill();   // tàn lửa
   ctx.restore(); }
+// オラ / ドゴォ: chữ truyện tranh nghiêng, viền dày (đen viền trắng · trắng viền đen đan xen)
+function _jtKanaDraw(p) { const u = _jtU(), z = p.t < 3 ? 1.5 - 0.5 * p.t / 3 : 1, k = p.t / p.T, fs = 34 * u * p.s * z; ctx.save(); ctx.globalAlpha = k > 0.7 ? (1 - k) / 0.3 : 1; ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.transform(1, 0, -0.18, 1, 0, 0);
+  ctx.font = `900 ${fs}px "Hiragino Kaku Gothic StdN","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const A = p.inv ? '#ffffff' : '#120a1c', B = p.inv ? '#120a1c' : '#ffffff';
+  ctx.strokeStyle = B; ctx.lineWidth = fs * 0.26; ctx.strokeText(p.w, 0, 0); ctx.strokeStyle = A; ctx.lineWidth = fs * 0.07; ctx.strokeText(p.w, 0, 0); ctx.fillStyle = A; ctx.fillText(p.w, 0, 0); ctx.restore(); }
+// vạch tốc độ toả từ chỗ đấm ra mép khung (chỉ lúc liên thanh + cú cuối), nằm dưới nhân vật
+function _jtRushLines(S) { if (!S.ult || S.t < JT.U_R0 || S.t > JT.U_FIN + 10 || !S.e) return; const M = ctx.getTransform(), c = M.transformPoint(new DOMPoint(S.e.x, S.e.y)), cw = ctx.canvas.width, ch = ctx.canvas.height, sc = Math.hypot(M.a, M.b), R = Math.hypot(cw, ch), sd = Math.floor(S.t / 2) * 3.7;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.setTransform(1, 0, 0, 1, c.x, c.y); for (const [col, n, o] of [['rgba(16,8,30,0.55)', 26, 0], ['rgba(255,255,255,0.8)', 22, 40]]) { ctx.fillStyle = col; ctx.beginPath(); for (let j = 0; j < n; j++) { const a = _skH(sd + o + j * 1.7) * 6.2832, r0 = S.e.size * sc * (3 + 2.2 * _skH(sd + o + j * 2.9)), w = 0.006 + 0.014 * _skH(sd + o + j * 5.1); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a - w) * R, Math.sin(a - w) * R); ctx.lineTo(Math.cos(a + w) * R, Math.sin(a + w) * R); ctx.closePath(); } ctx.fill(); } ctx.restore(); }
 // 👻 ảo ảnh từng bước lướt (kiểu Naoya): chỉ hình Jotaro mờ dần, KHÔNG khung / ô vuông (anh 14/12); bước cũ mờ hơn, vệt nhoè nhẹ theo hướng đi
 function _jtFrameDraw(p) { const S = p.f._lastSprite; if (!S || !S.img || !S.dw) return; const k = Math.min(1, (p.T - p.t) / 8); if (k <= 0) return;
   const L = Math.hypot(p.dx, p.dy) || 1, o = 5 * _jtU(), al = (0.26 + 0.026 * p.i) * k;
@@ -253,13 +278,64 @@ function _jtDrawOver() {
   if (look && look.inv) {   // 🔮 quả cầu đảo màu âm bản
     ctx.save(); ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(S.f.x, S.f.y - S.f.size * 0.2, Math.max(1, look.R), 0, Math.PI * 2); ctx.fill();
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.8; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3 * _jtU(); ctx.stroke(); ctx.restore(); }
-  if (S) _jtPathDraw(S);
+  if (S) { _jtPathDraw(S); _jtRushLines(S); }
   for (const p of jtFx) if (p.k === 'frame') _jtFrameDraw(p);
   for (const p of jtFx) if (p.k === 'ghost') _jtGhostDraw(p);
   if (S && look && (look.grey > 0 || look.inv)) { _jtStandDraw(S.f); _jtRedrawBody(S.f); }   // Jotaro + Stand còn màu giữa thế giới đứng yên
   for (const p of jtFx) if (p.k === 'arm') _jtArmDraw(p);
+  if (jtFx.some(p => p.k === 'neg')) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, cw, ch); ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); ctx.globalCompositeOperation = 'color-burn'; ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 0, cw, ch); ctx.restore(); }   // ⬛ cú lớn: thế giới âm bản đen trắng chớp 5 tick (kiểu ASB R)
   for (const p of jtFx) if (p.k === 'spark') _jtSparkDraw(p);
+  for (const p of jtFx) if (p.k === 'kana') _jtKanaDraw(p);
   if (S && look && (look.grey > 0 || look.inv) && !(typeof duoCtx !== 'undefined' && duoCtx)) for (const o of fighters) {   // luật: thanh máu không biến mất → vẽ lại nổi trên
     const hb = o._hbLast; if (!hb || o.dead) continue;
     _hpBarPaint(hb.x, hb.hy, hb.bw, hb.h, { hp: Math.max(0, o.hp), max: o.maxHp, trail: Math.max(o.hp, o._hpTrail || o.hp), num: hb.n, sh: o._wzShield || 0, ncol: (o._wzShield || 0) > 0 ? '#bbdefb' : '#ffffff', col: (typeof ffa3Ctx !== 'undefined' && ffa3Ctx) ? _teamColor(o.team) : _hpCol(Math.max(0, o.hp) / o.maxHp) });
     if (typeof _cdPaint === 'function') _cdPaint(o, hb.x - hb.bw / 2, hb.hy + hb.h + hb.h * 0.45, hb.bw); } }
+
+// 🎬 ───────── CUTSCENE CHIÊU KẾT LIỄU (anh 14/12, theo giây 12–15 video Golden Spirit anh gửi) — phủ KÍN màn, không thanh máu / chữ trận, vẽ ở lớp màn hình sau cùng
+//   cắt 1: nền đen → Jotaro Cat nghiêng người chạm vành mũ, vạch tốc độ tím toả dần + sao 4 cánh · cắt 2: cận mặt, 1 mắt dưới bóng mũ, sao loé to → Stand mèo trồi lên sau lưng, lửa trắng tím
+//   → khung ÂM BẢN đúng cú vào nhạc → máy vọt lên mặt Stand, nháy theo nốt móc đơn → loé trắng về sân, lướt + ORA ORA. Meme đứng yên, chỉ nền / hiệu ứng động.
+let _jtCB = null;   // ảnh đã nướng sẵn: nhuộm tông cảnh + bóng hồng / xanh viền lệch màu (làm 1 lần)
+function _jtCBake() { if (_jtCB) return _jtCB; if (!['cs', 'cf', 'cg'].every(k => _jtOk(JT_IMG[k]))) return null; const O = {};
+  for (const k of ['cs', 'cf', 'cg']) { const im = JT_IMG[k], w = im.naturalWidth, h = im.naturalHeight, mk = (q, fn) => { const c = document.createElement('canvas'); c.width = Math.round(w * q); c.height = Math.round(h * q); const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = 'source-atop'; fn(g, c.width, c.height); return c; };
+    O[k] = mk(1, (g, w, h) => { g.fillStyle = k === 'cg' ? 'rgba(40,20,120,0.12)' : 'rgba(66,44,150,0.2)'; g.fillRect(0, 0, w, h); const a = g.createLinearGradient(0, h * 0.45, 0, h); a.addColorStop(0, 'rgba(22,8,60,0)'); a.addColorStop(1, `rgba(22,8,60,${k === 'cg' ? 0.45 : 0.6})`); g.fillStyle = a; g.fillRect(0, 0, w, h); });
+    O[k + 'r'] = mk(0.4, (g, w, h) => { g.fillStyle = '#ff2fb4'; g.fillRect(0, 0, w, h); }); O[k + 'b'] = mk(0.4, (g, w, h) => { g.fillStyle = '#35d6ff'; g.fillRect(0, 0, w, h); }); }
+  return _jtCB = O; }
+function _jtCImg(k, x, y, w, sp, bl) { const c = _jtCB[k], h = w * c.height / c.width; if (sp > 0) { ctx.globalAlpha = 0.75; ctx.drawImage(_jtCB[k + 'r'], x - sp, y, w, h); ctx.drawImage(_jtCB[k + 'b'], x + sp, y, w, h); ctx.globalAlpha = 1; }
+  if (bl) { for (let i = 6; i > 0; i--) { ctx.globalAlpha = 0.16; ctx.drawImage(c, x, y - bl * i / 6, w, h); ctx.drawImage(c, x, y + bl * i / 6, w, h); } ctx.globalAlpha = 0.75; }   // nhoè dọc lúc máy vọt lên
+  ctx.drawImage(c, x, y, w, h); ctx.globalAlpha = 1; }
+function _jtCLines(cx, cy, sd, al) { const R = Math.hypot(ctx.canvas.width, ctx.canvas.height), q = R / 1469;   // vạch tốc độ: đen dày → tím → trắng mảnh
+  ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = al; for (const [col, n, w0, w1, r0, o] of [['#07030f', 64, 0.012, 0.05, 0.13, 0], ['#4a2fd6', 34, 0.008, 0.03, 0.14, 100], ['#a592ff', 24, 0.004, 0.014, 0.15, 200], ['#ffffff', 15, 0.004, 0.018, 0.16, 300]]) { ctx.fillStyle = col; ctx.beginPath();
+    for (let j = 0; j < n; j++) { const a = _skH(sd + o + j * 1.31) * 6.2832, w = w0 + (w1 - w0) * _skH(sd + o + j * 2.7), r = R * (r0 + 0.22 * _skH(sd + o + j * 4.9)); ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); ctx.lineTo(Math.cos(a - w) * R, Math.sin(a - w) * R); ctx.lineTo(Math.cos(a + w) * R, Math.sin(a + w) * R); ctx.closePath(); } ctx.fill(); } ctx.restore(); return q; }
+function _jtCBg(cx, cy, al) { const cw = ctx.canvas.width, ch = ctx.canvas.height; ctx.fillStyle = '#05020b'; ctx.fillRect(0, 0, cw, ch); if (al <= 0) return; const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, ch * 0.72); g.addColorStop(0, '#a48cff'); g.addColorStop(0.3, '#6a45f0'); g.addColorStop(0.65, '#2c1799'); g.addColorStop(1, '#0a0424'); ctx.globalAlpha = al; ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch); ctx.globalAlpha = 1; }
+function _jtCStar(x, y, r, col) { const g = ctx.createRadialGradient(x, y, 0, x, y, r * 0.75); g.addColorStop(0, col); g.addColorStop(1, 'rgba(120,80,255,0)'); ctx.save(); ctx.globalAlpha = 0.6; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r * 0.62, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r * 0.62, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.fill(); ctx.restore(); }
+function _jtCFire(cx, cy, r, sd) { ctx.save(); ctx.translate(cx, cy); const g = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.25); g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, 'rgba(255,255,255,0.95)'); g.addColorStop(0.75, 'rgba(236,150,255,0.65)'); g.addColorStop(1, 'rgba(122,53,255,0)');
+  const T = []; for (let j = 0; j < 34; j++) { const h = q => _skH(sd + j * 3.17 + q * 1.71); T.push([j / 34 * 6.2832 + (h(1) - 0.5) * 0.3, 0.95 + 0.75 * h(2) * h(2) + 0.15 * h(3), 0.07 + 0.1 * h(4), (h(5) - 0.5) * 0.5]); }   // lửa hào quang trắng viền tím: từng lưỡi nhọn cong, đổi dáng mỗi 3 tick
+  for (const [col, m, wm] of [['#5a22e6', 1.22, 1.5], ['#d873ff', 1.1, 1.2], ['#ffffff', 1, 0.85]]) { ctx.fillStyle = col; ctx.beginPath(); for (const [a, l, w, bd] of T) { const b0 = r * 0.45, R = r * l * m, aw = w * wm; ctx.moveTo(Math.cos(a - aw) * b0, Math.sin(a - aw) * b0); ctx.quadraticCurveTo(Math.cos(a - aw + bd * 0.3) * R * 0.72, Math.sin(a - aw + bd * 0.3) * R * 0.72, Math.cos(a + bd) * R, Math.sin(a + bd) * R); ctx.quadraticCurveTo(Math.cos(a + aw + bd * 0.3) * R * 0.66, Math.sin(a + aw + bd * 0.3) * R * 0.66, Math.cos(a + aw) * b0, Math.sin(a + aw) * b0); ctx.closePath(); } ctx.fill(); }
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 1.25, 0, 6.2832); ctx.fill(); ctx.restore(); }
+function _jtCZoom(cx, cy, k, n = 4) { const c = ctx.canvas, cw = c.width, ch = c.height; for (let i = 1; i <= n; i++) { const z = 1 + k * i; ctx.globalAlpha = 0.34; ctx.drawImage(c, cx - cx * z, cy - cy * z, cw * z, ch * z); } ctx.globalAlpha = 1; }
+function _jtCNeg(cx, cy) { const cw = ctx.canvas.width, ch = ctx.canvas.height, F = (m, c) => { ctx.globalCompositeOperation = m; ctx.fillStyle = c; ctx.fillRect(0, 0, cw, ch); };   // âm bản đen trắng gắt + ánh tím
+  F('saturation', '#808080'); F('difference', '#ffffff'); F('color-burn', '#666666'); ctx.globalCompositeOperation = 'source-over'; _jtCZoom(cx, cy, 0.05, 5); const g = ctx.createRadialGradient(cx, cy, ch * 0.08, cx, cy, ch * 0.55); g.addColorStop(0, 'rgba(255,255,255,0.0)'); g.addColorStop(0.5, 'rgba(150,80,255,0.45)'); g.addColorStop(1, 'rgba(10,0,40,0)'); F('overlay', g); ctx.globalCompositeOperation = 'source-over'; }
+function _jtScreen() { const S = jtStop; if (!S || !S.ult || S.t < JT.U_C0 || S.t >= JT.U_D0 + 5) { if (S && S.ult && S.t < JT.U_C0) _jtCBake(); return; }
+  const cw = ctx.canvas.width, ch = ctx.canvas.height, t = S.t; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  if (t >= JT.U_D0) { ctx.globalAlpha = 1 - (t - JT.U_D0) / 5; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); ctx.restore(); return; }   // loé trắng → về sân
+  if (!_jtCBake()) { ctx.restore(); return; }
+  const q = cw / 720, on3 = Math.floor(t / 3), M = Math.max(cw, ch * 9 / 16);   // màn ngang (16:9): phóng theo chiều cao
+  if (t < JT.U_C1) { const d = t - JT.U_C0, op = _jtEO((d - 3) / 10), cx = cw * 0.5, cy = ch * 0.42;   // ── CẮT 1
+    _jtCBg(cx, cy, op); if (d > 3) _jtCLines(cx, cy, on3 * 9.7, Math.min(1, op * 1.3));
+    if (d > 14) for (const [x, y, r, d0, c] of [[0.86, 0.33, 92, 14, '#b99bff'], [0.13, 0.2, 54, 18, '#ff8fe0'], [0.8, 0.14, 40, 22, '#ffc46b'], [0.9, 0.52, 46, 25, '#ff8fe0']]) { const e = d - d0; if (e >= 0 && e < 11) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (e + 1) / 12) * 1.25, c); }
+    const im = _jtCB.cs, h = ch * 0.93, w = h * im.width / im.height; _jtCImg('cs', cx - w * 0.5, ch * 1.03 - h, w, d < 5 ? (5 - d) * 3 * q : 1.6 * q, 0); if (d < 4) _jtCZoom(cx, cy, 0.02 * (4 - d), 3); }
+  else if (t < JT.U_HERO) { const d = t - JT.U_C1, cx = cw * 0.5, cy = ch * 0.5, rise = _jtEO((t - JT.U_RISE) / 9), neg = t >= JT.U_NEG;   // ── CẮT 2: cận mặt → Stand trồi lên sau lưng
+    _jtCBg(cx, cy, 1); _jtCLines(cx, cy, on3 * 7.3 + 50, 1); if (t >= JT.U_RISE) _jtCFire(cx, ch * 0.3, cw * (0.35 + 0.3 * rise), on3 * 3.1);
+    if (t >= JT.U_RISE) { const w = M * 1.62, y0 = ch * 0.4, y1 = -ch * 0.015; _jtCImg('cg', cx - w * 0.505, y0 + (y1 - y0) * rise, w, 3 * q, rise < 1 ? ch * 0.03 * (1 - rise) : 0); }
+    const e = t - JT.U_STAR; if (e >= 0 && e < 12) _jtCStar(cw * 0.84, ch * 0.3, 330 * q * Math.sin(3.1416 * (e + 1) / 13), '#e6d4ff');
+    if (d > 2 && e < 18) for (const [x, y, r, d0] of [[0.14, 0.16, 60, 2], [0.5, 0.1, 40, 7]]) { const g = d - d0; if (g >= 0 && g < 11) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (g + 1) / 12) * 1.2, '#9fe0ff'); }
+    const w = M * 1.04; _jtCImg('cf', cx - w * 0.5, ch * 0.37, w, d < 5 ? (6 - d) * 3 * q : e >= 0 && e < 5 ? 5 * q : 2 * q, 0);
+    if (d < 4) _jtCZoom(cx, ch * 0.6, 0.02 * (4 - d), 3); else if (e >= 0 && e < 4) _jtCZoom(cx, ch * 0.6, 0.012 * (4 - e), 3); if (neg) _jtCNeg(cx, ch * 0.42); }
+  else { const d = t - JT.U_HERO, cx = cw * 0.5, cy = ch * 0.4, up = _jtEO(d / 7), n8 = (t - JT.U_NEG) / (JT.U_STEP * 2), b = n8 - Math.floor(n8), bi = Math.floor(n8), pt = b * JT.U_STEP * 2;   // ── CẮT 3: máy vọt lên mặt Stand, nháy theo nốt móc đơn
+    _jtCBg(cx, cy, 1); _jtCLines(cx, cy, on3 * 5.9 + 90, 1); _jtCFire(cx, cy, cw * (0.58 + 0.1 * Math.max(0, 1 - pt / 5)), on3 * 2.3 + 7);
+    const w = M * (1.62 - 0.1 * up), y = ch * (-0.015 + 0.175 * up); _jtCImg('cg', cx - w * 0.505, y, w, (pt < 5 ? 11 - pt * 1.6 : 3) * q, d < 7 ? ch * 0.07 * (1 - up) : 0);
+    if (d < 7) { const z = M * 1.04; _jtCImg('cf', cx - z * 0.5, ch * (0.37 + 0.75 * up), z, 4 * q, ch * 0.09); }   // Jotaro tụt khỏi khung theo máy vọt lên
+    for (const [x, y, r, k] of [[0.13, 0.13, 85, 1], [0.88, 0.2, 100, 2], [0.9, 0.47, 60, 3], [0.1, 0.42, 70, 4]]) { const g = t - JT.U_NEG - k * JT.U_STEP * 2; if (g >= 0 && g < 12) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (g + 1) / 13) * 1.2, k % 2 ? '#ff9be8' : '#b99bff'); }
+    if (d >= 7 && pt < 4) _jtCZoom(cx, cy, 0.011 * (4 - pt), 3);
+    if ((bi === 2 || bi === 4) && pt < 3) _jtCNeg(cx, cy); }
+  ctx.restore(); }
