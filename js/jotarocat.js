@@ -65,7 +65,7 @@ function _jtTick(f) { const B = _jtS(f);
 
 // 👊 ORA thường: 3 tay Star Platinum phóng ra từ Stand
 function _jtOraStep(f, B) { const O = B.ora; O.t++; const e = O.e;
-  if (!e || e.dead || (fighters.includes(e) && e.hp <= 0)) { B.ora = null; return; }
+  if (!e || e.dead || (fighters.includes(e) && e.hp <= 0) || _jtReach(f, e) > MELEE_REACH * JT.ORA_REACH * 1.5) { B.ora = null; return; }   // địch bị hất ra xa giữa combo → thôi, không vươn tay dài qua cả sân
   f._lastFacingLeft = e.x < f.x;
   const i = JT.ORA_ARMS.indexOf(O.t);
   if (i >= 0) { const u = _jtU(), j = (O.t * 7 + i * 13) % 17 / 17;
@@ -155,7 +155,7 @@ function _jtWorldTick() {
 // tay chạm địch: cú thường gây dame + vết lún nhỏ; tay liên thanh chỉ để nhìn (dame theo nhịp nhạc); cú lớn: vết lún to giữ tới lúc chạy lại
 function _jtArmHit(p) { if (p.k !== 'arm' || p.done || p.t < p.hitAt) return; p.done = true; const e = p.e; if (!e || e.dead) return;
   const hx = e.x + p.dx, hy = e.y + p.dy;
-  if (p.small) { _jtHit(p.f, e, p.dmg, false); _jtKBs(p.f, e, JT.ORA_KB); playSample('jt_punch', 0.45, 0.22); jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 9, s: 0.6 }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 8, s: 0.95, sd: tick }); }
+  if (p.small) { if (_jtReach(p.f, e) > MELEE_REACH * JT.ORA_REACH * 1.5) return; _jtHit(p.f, e, p.dmg, false); _jtKBs(p.f, e, JT.ORA_KB); playSample('jt_punch', 0.45, 0.22); jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 9, s: 0.6 }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 8, s: 0.95, sd: tick }); }
   if (p.big) { jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 12, s: 1.25, hold: true }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 16, s: 2.1, big: true, sd: 5 }); jtFx.push({ k: 'neg', t: 0, T: 5 }); } }
 function _jtKBs(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _jtU(); o.vx = Math.cos(a) * k * u * 0.6; o.vy = Math.sin(a) * k * u * 0.6; if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 6); }
 function _jtKB(S, o, k) { if (!fighters.includes(o)) return; const a = Math.atan2(o.y - S.f.y, o.x - S.f.x); o._jtKBv = { a, k }; }   // lực đấm dồn lại — thời gian chạy lại mới bay
@@ -203,7 +203,7 @@ function _jtDrawUnder() { for (const f of fighters) if (f.type === 'jotarocat' &
 function _jtArmDraw(p) { const f = p.f, e = p.e, B = f._jt; if (!B || B.sx == null || !e || !_jtOk(JT_IMG.arm)) return;
   const im = JT_IMG.arm, h = _jtStandH(f), th = h * (p.big ? 0.27 : p.rush ? 0.22 : 0.2), face = B.face || 1;
   const rx = B.sx + face * h * (p.big ? 0.12 : 0.02 + 0.2 * Math.abs(p.ro || 0)), ry = B.sy + h * 0.2 + (p.ro || 0) * h * 0.14;   // gốc tay = ngực / vai Stand dáng lao tới
-  const hx = e.x + p.dx, hy = e.y + p.dy, a = Math.atan2(hy - ry, hx - rx), D = Math.hypot(hx - rx, hy - ry) + e.size * 0.12;
+  const hx = e.x + p.dx, hy = e.y + p.dy, a = Math.atan2(hy - ry, hx - rx), D = Math.min(Math.hypot(hx - rx, hy - ry) + e.size * 0.12, h * 1.15);   // tay không dài quá ~1 thân Stand
   const ext = p.t < p.hitAt ? _jtEO(p.t / p.hitAt) : p.hold && !p.rel ? 1 : Math.max(0, 1 - (p.t - p.hitAt) / Math.max(1, p.T - p.hitAt));
   if (ext <= 0.02) return;
   const nat = th * im.naturalWidth / im.naturalHeight, L = D * (0.3 + 0.7 * ext), Ld = Math.max(nat, L);   // nắm đấm ở khoảng L tính từ gốc · tay ngắn hơn ảnh thì phần vai thụt ra sau gốc (vai mờ dần nên không lộ mép)
