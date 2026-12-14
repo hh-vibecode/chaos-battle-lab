@@ -11,3 +11,4 @@ tools/x/_ref/
 # video phim cho app: nằm trên GitHub Releases "films" (tools/x/film-release.js), KHÔNG commit vào repo — chỉ video/films.json
 video/*.mp4
 video/*.part
+__pycache__/

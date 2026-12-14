@@ -31,3 +31,4 @@
 - Mảnh vỡ trong lore = tảng pha lê đen có cặp mắt vàng + hồng của Friend mở ra (docs/mau-phim/film-l2pro.js, `sEye`).
 - Windows: lệnh bash quá dài bị từ chối → viết file bằng Write rồi chạy lệnh ngắn.
 - Python: `PYTHONUTF8=1 D:/tools/rea-video/.venv/Scripts/python.exe`. Nháp: `D:\tools\tmp\cbl-work\fin2c1\`.
+- Chạy thử `cu.py` 14/12: tông meme + mặt đất đã giống Part 1. CẦN SỬA khi bắt đầu 1A: mây trong `sky()` ra sợi mảnh (phải là mảng mây cel dày như cuối Part 1), bụi `puff()` hơi hồng và phẳng.
