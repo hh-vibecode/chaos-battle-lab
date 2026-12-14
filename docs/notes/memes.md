@@ -503,3 +503,16 @@
   tiếng rơi Kaido dài đúng cú lao) → 300 dame + pit Blender to + mảnh sàn → còn đúng 1 MÁU (đủ giết địch thì Chiyo thắng). Lúc trên trời: `_cyAir` → `_sdGone` (không bị nhắm / không ăn đòn).
 - Cân (12/12 tối, bản ngư lôi): Popcat bất tử 1158 dame/25s · vs Huh Cat thua (Huh còn 184 / 334).
 - Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh) · × Meowl (thấy chim thật).
+
+## ⭐ Jotaro Cat (`jotarocat`, anh 14/12/2026) — `js/jotarocat.js` (khối `JT_*` / `_jt*`)
+- Không có skill cũ trong repo → làm theo mô tả anh 14/12. Ảnh: 2 ảnh meme anh gửi → GPT vẽ lại trung thành (mèo trắng mũ Jotaro = `avatarUrl.webp`, Stand mèo tím = `JT_STAND.webp`).
+  Anh chốt: Stand lơ lửng GIỮ NGUYÊN mặt / dáng mèo tím; lúc đấm chỉ mọc TAY hiệu ứng nét Star Platinum (`JT_ARM.webp`, GPT asset đơn lẻ, nét anime JoJo).
+- ORA: địch trong ~3.2 tầm cận chiến → 3 tay phóng ra, 3 cú × 20, hồi 0.93s, tiếng `jt_ora` + `jt_punch`, vết lún nhỏ.
+- THE WORLD mỗi 6s (đầu tiên 4s): hô "Star Platinum: The World!" (`jt_spcall` = giọng Jotaro, KHÔNG phải ZA WARUDO của DIO; cắt khoảng lặng giữa 2 vế) → 0.83s sau: cầu lan ĐẢO MÀU → co về → thế giới xám tím (`saturation` + `multiply`), Jotaro + Stand + thanh máu vẽ lại có màu.
+  Mọi meme khác `_jtStopT` (trong `_hardCC` → ảnh động đứng 1 khung, đã soát 2 khung 0.3s), ghim vị trí; Jotaro miễn dame lúc dừng (chặn ở `takeDamage`).
+  Lướt NAOYA: 6 bước nhảy cóc (24 hình/giây) ra sau lưng địch, mỗi bước để 1 khung phim viền trắng (~0.4s). Cú đấm 120, vết lún JoJo (8 vòng ảnh co về tâm cú đấm + lòng chảo tối) GIỮ tới lúc thời gian chạy lại; lực đẩy dồn lại, chạy lại mới bay.
+- Lần The World thứ 3, 6, 9…: dừng thời gian → "Yare yare daze" (`jt_yare`) → nhạc `jt_theme` (Jotaro theme, 140 BPM, file cắt từ 0.70s: nhạc vào mạnh đúng lúc lướt)
+  → tay liên thanh mỗi tick, 16 cú × 15 theo nốt móc kép (1 ô nhịp, `jt_oraora`) → cú cuối 60 đúng phách mạnh (`jt_orafin`) = 300 → chạy lại. Trong lúc dừng địch giữ ≥1 máu;
+  đủ dame giết → lúc chạy lại bị đấm BAY xuyên viền sân (`_gcEdgeBreak`) ra ngoài rồi mới chết (`_susEject`).
+- Cân: sim vs Popcat bất tử 25s = 953 trung bình (768–1110) ở ORA 19 / TW 120, rồi nhích ORA 20 (không đo lại, đã chạy 14 trận).
+- Chưa làm: đạn bay của địch KHÔNG bị dừng trong lúc dừng thời gian (chỉ meme + vị trí bị ghim); quân triệu hồi không bị đóng băng.
