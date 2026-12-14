@@ -188,6 +188,195 @@ def title(base, text, t, size=120, col=(255, 255, 255), y=0.70):
     d.text((x, H * y), text, font=fnt, fill=col + (255,), stroke_width=max(3, size // 17), stroke_fill=(0, 0, 0, 255))
     base = base.convert('RGBA'); base.alpha_composite(lay); return base.convert('RGB')
 
+# ================= EFFECT ĐỦ LỰC (nâng cấp 14/12) =================
+_NZ = {}
+def _blur(a, n=2):
+    for _ in range(n):
+        a = (a + np.roll(a, 1, 0) + np.roll(a, -1, 0)) / 3; a = (a + np.roll(a, 1, 1) + np.roll(a, -1, 1)) / 3
+    return a
+def _noise(w, h, cell, seed, ox=0.0, oy=0.0):
+    """value noise mượt (lưới ngẫu nhiên phóng bicubic), CUỘN theo (ox,oy) ô lưới -> khói tiến hoá liền mạch"""
+    gw, gh = int(w / cell) + 8, int(h / cell) + 8
+    k = (gw, gh, seed)
+    if k not in _NZ: _NZ[k] = Image.fromarray(rng(seed).random((gh * 3, gw * 3)).astype(np.float32), 'F')
+    g = _NZ[k]; x0 = (ox % (gw * 2)); y0 = (oy % (gh * 2))
+    return np.asarray(g.resize((w, h), Image.BICUBIC, box=(x0, y0, x0 + w / cell, y0 + h / cell)))
+
+def cel_smoke(base, puffs, f, light=(-0.5, -0.85), tones=((226, 218, 236), (168, 158, 186), (104, 94, 126)),
+              rim=(255, 252, 255), ink=(30, 22, 40), drift=(0.5, -0.35), seed=5, boil=0.22, lo=3, hi=True):
+    """KHÓI / BỤI CEL kiểu anime vẽ tay: mỗi bóng (x,y,r) = 1 cuộn khói tròn; mặt hướng sáng có mảng sáng + đốm sáng
+    hình lưỡi liềm, phía khuất là bóng; viền sáng phía nguồn sáng + viền mực ngoài cả khối.
+    Nhiễu CUỘN theo on2(f) chỉ làm mép "sôi" nhẹ (boil) -> khói đổi dáng mỗi 2 nhịp, không vụn như đá bọt."""
+    w, h = W // lo, H // lo
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    lx, ly = light; ln = math.hypot(lx, ly) or 1; lx, ly = lx / ln, ly / ln
+    F = [np.zeros((h, w), np.float32) for _ in range(3)]
+    for x, y, r in puffs:
+        x, y, r = x / lo, y / lo, max(1.5, r / lo)
+        x0, x1, y0, y1 = int(max(0, x - 1.6 * r)), int(min(w, x + 1.6 * r + 1)), int(max(0, y - 1.6 * r)), int(min(h, y + 1.6 * r + 1))
+        if x0 >= x1 or y0 >= y1: continue
+        X, Y = xx[y0:y1, x0:x1], yy[y0:y1, x0:x1]
+        for i, (off, rr) in enumerate(((0, 1.0), (0.26, 0.84), (0.52, 0.4))):
+            cx_, cy_ = x + lx * off * r, y + ly * off * r
+            v = np.exp(-(((X - cx_) ** 2 + (Y - cy_) ** 2) / (rr * r) ** 2) * 1.6)
+            F[i][y0:y1, x0:x1] = np.maximum(F[i][y0:y1, x0:x1], v)
+    if F[0].max() <= 0: return base
+    t = on2(f) / 2
+    n = _noise(w, h, 9, seed, t * drift[0], t * drift[1]) - 0.5
+    up = lambda a: np.asarray(Image.fromarray(a.astype(np.float32), 'F').resize((W, H), Image.BILINEAR))
+    m = up(F[0] + boil * n) > 0.42
+    ml = m & (up(F[1] + boil * n) > 0.42)
+    mh = m & (up(F[2] + boil * 0.6 * n) > 0.52)
+    arr = np.asarray(base).copy()
+    arr[m] = tones[2]; arr[ml] = tones[1]
+    if hi: arr[mh] = tones[0]   # hi=False cho khối dày nhiều cuộn (tránh chấm bi lặp đều)
+    mk = Image.fromarray((m * 255).astype(np.uint8))
+    edge = np.asarray(ImageChops.subtract(mk.filter(ImageFilter.MaxFilter(5)), mk)) > 0
+    rimm = np.asarray(ImageChops.subtract(mk, mk.filter(ImageFilter.MinFilter(7)))) > 0
+    arr[rimm & ml] = rim
+    arr[edge] = ink
+    return Image.fromarray(arr)
+
+def shock_ring(img, cx, cy, R, band=60, amp=18, ca=6, sq=1.0):
+    """SÓNG CHẤN méo không khí: vành rộng `band` quanh bán kính R bẻ cong ảnh (khúc xạ) + tách màu RGB ở vành (ca px)"""
+    if R <= 0: return img
+    arr = np.asarray(img).astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx, dy = xx - cx, (yy - cy) / sq; dist = np.hypot(dx, dy) + 1e-3
+    q = (dist - R) / band
+    wv = np.where(np.abs(q) < 1, np.sin(q * math.pi) * (1 - q * q), 0.0)
+    out = np.empty_like(arr)
+    for ch, extra in ((0, ca), (1, 0), (2, -ca)):
+        s = 1 - (amp * wv + extra * (np.abs(q) < 1)) / dist
+        sx = np.clip(cx + dx * s, 0, W - 1).astype(np.int32); sy = np.clip(cy + dy * s * sq, 0, H - 1).astype(np.int32)
+        out[..., ch] = arr[sy, sx, ch]
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8))
+
+def glow(img, thr=205, radius=14, k=0.7, tint=None):
+    """GLOW hậu kỳ: chỉ vùng rất sáng toả mềm (sét, mép vòm, năng lượng). Không phủ cả khung."""
+    a = np.asarray(img).astype(np.float32)
+    lum = a.max(axis=2)
+    bright = np.where((lum > thr)[..., None], a, 0).astype(np.uint8)
+    b = np.asarray(Image.fromarray(bright).filter(ImageFilter.GaussianBlur(radius))).astype(np.float32)
+    if tint is not None: b = b * np.array(tint, np.float32) / 255
+    return Image.fromarray((255 - (255 - a) * (255 - b * k) / 255).clip(0, 255).astype(np.uint8))
+
+def chroma(img, px=6):
+    """tách RGB cả khung (khung va chạm)"""
+    r, g, b = img.split()
+    return Image.merge('RGB', (ImageChops.offset(r, -px, 0), g, ImageChops.offset(b, px, 0)))
+
+def zoom_blur(img, cx, cy, k=0.06, n=5):
+    """nhoè phóng tâm (impact, lao tới máy)"""
+    acc = np.asarray(img).astype(np.float32); c = 1
+    for i in range(1, n):
+        s = 1 + k * i / n
+        cw, ch = W / s, H / s
+        x0, y0 = cx - cx / s, cy - cy / s
+        acc += np.asarray(img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))).astype(np.float32); c += 1
+    return Image.fromarray((acc / c).astype(np.uint8))
+
+def dir_blur(img, dx, dy, n=5):
+    """nhoè theo hướng (rung mạnh / lướt ngang)"""
+    acc = np.asarray(img).astype(np.float32)
+    for i in range(1, n):
+        acc += np.asarray(ImageChops.offset(img, int(dx * i / n), int(dy * i / n))).astype(np.float32)
+    return Image.fromarray((acc / n).astype(np.uint8))
+
+def hatch_impact(base, inv=False, thr=70, band=(60, 150), gap=9, ang=0.9, light=(255, 255, 255), dark=(10, 8, 14)):
+    """IMPACT FRAME bản đủ lực: 2 màu đặc + GẠCH BÓNG MỰC ở vùng trung gian (như nét manga), thay cho ép ngưỡng trơn"""
+    g = np.asarray(base.convert('L')).astype(np.int32)
+    m = g > thr
+    yy, xx = np.mgrid[0:H, 0:W]
+    lines = ((xx * math.cos(ang) + yy * math.sin(ang)) % gap) < 2.2
+    hat = m & (g < band[1]) & (g > band[0] - 40) & lines
+    m2 = m & ~hat
+    if inv: m2 = ~m2
+    return Image.fromarray(np.where(m2[..., None], np.array(light, np.uint8), np.array(dark, np.uint8)).astype(np.uint8))
+
+def afterimages(base, spr, pts, h, alpha0=150, tint=(200, 190, 255)):
+    """BÓNG MỜ dọc đường lao (pts = [(cx,by)...] cũ -> mới), hình cuối vẽ riêng bằng put()"""
+    out = base.convert('RGBA'); n = len(pts)
+    for i, (cx, by) in enumerate(pts):
+        s = h / spr.height
+        sp = spr.resize((max(1, round(spr.width * s)), max(1, round(h))), Image.BILINEAR)
+        col = Image.new('RGBA', sp.size, tint + (0,))
+        a = sp.getchannel('A').point(lambda v, k=alpha0 * (i + 1) / (n + 1): int(v * k / 255))
+        col.putalpha(a)
+        out.alpha_composite(col, (round(cx - sp.width / 2), round(by - sp.height)))
+    return out.convert('RGB')
+
+def streaks(base, f, x0, y0, x1, y1, n=14, spread=60, col=(255, 255, 255), a=200, seed=31, wmax=4):
+    """VỆT TỐC ĐỘ song song phía sau vật lao (từ x0,y0 tới x1,y1)"""
+    lay = Image.new('RGBA', base.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    r = rng(seed + on2(f)); L = math.hypot(x1 - x0, y1 - y0) + 1e-3
+    nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+    for _ in range(n):
+        o = r.uniform(-spread, spread); u0 = r.uniform(0, 0.5); u1 = r.uniform(0.6, 1.0)
+        d.line([(x0 + (x1 - x0) * u0 + nx * o, y0 + (y1 - y0) * u0 + ny * o), (x0 + (x1 - x0) * u1 + nx * o, y0 + (y1 - y0) * u1 + ny * o)],
+               fill=col + (a,), width=int(r.integers(1, wmax + 1)))
+    base = base.convert('RGBA'); base.alpha_composite(lay); return base.convert('RGB')
+
+def hit_spark(base, f, cx, cy, size, t, col=(255, 255, 255), ink=(20, 10, 30), n=9, seed=41):
+    """TIA VA CHẠM kiểu anime: sao nhọn nhiều cánh (đổi hình mỗi 2 nhịp) + lõi trắng + viền mực, to nhanh rồi tắt trong ~6 nhịp"""
+    if t < 0 or t > 6: return base
+    r = rng(seed + on2(t)); k = (1.0 if t < 2 else 1.25 - t * 0.12) * size
+    d = ImageDraw.Draw(base); pts = []
+    for i in range(n * 2):
+        a = i * math.pi / n + r.uniform(-0.15, 0.15)
+        rad = k * (r.uniform(0.7, 1.15) if i % 2 == 0 else r.uniform(0.18, 0.3))
+        pts.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+    d.polygon(pts, fill=col, outline=ink, width=4)
+    if t < 3: d.ellipse([cx - k * 0.22, cy - k * 0.22, cx + k * 0.22, cy + k * 0.22], fill=(255, 255, 255))
+    return base
+
+def grade(img, mul=(1, 1, 1), add=(0, 0, 0), sat=1.0):
+    """chỉnh màu theo shot (nhân / cộng từng kênh + bão hoà)"""
+    a = np.asarray(img).astype(np.float32)
+    if sat != 1.0:
+        g = a.mean(axis=2, keepdims=True); a = g + (a - g) * sat
+    a = a * np.array(mul, np.float32) + np.array(add, np.float32)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+def flip(spr): return ImageOps.mirror(spr)
+
+def tip(spr, side='right', band=0.06):
+    """điểm ĐẦU nắm đấm / chân (tỉ lệ fx,fy trong sprite): cột ngoài cùng có hình ở phía `side`, lấy tâm dọc của dải cột đó"""
+    a = np.asarray(spr.getchannel('A')) > 60
+    cols = np.where(a.any(axis=0))[0]
+    x = cols.max() if side == 'right' else cols.min()
+    w = max(2, int(spr.width * band))
+    sl = a[:, x - w:x + 1] if side == 'right' else a[:, x:x + w]
+    ys = np.where(sl.any(axis=1))[0]
+    return x / spr.width, ys.mean() / spr.height
+
+def put_at(base, spr, ax, ay, fpt, h, tone=None):
+    """dán sprite sao cho điểm tỉ lệ fpt=(fx,fy) của nó rơi đúng (ax,ay) trên màn — đặt nắm đấm / chân chạm đúng điểm va"""
+    s = h / spr.height; w = spr.width * s
+    return put(base, spr, ax - (fpt[0] - 0.5) * w, ay + (1 - fpt[1]) * h, h, tone)
+
+def speed_bg(f, ang=0.0, speed=90, c0=(40, 26, 64), c1=(92, 64, 130), line=(200, 180, 255), n=46, seed=61):
+    """NỀN TỐC ĐỘ anime (pha lao / tràng đòn): nền 2 màu + vạch dài song song trôi theo hướng ang (radian, 0 = sang phải)"""
+    img = Image.new('RGB', (W, H), c0); d = ImageDraw.Draw(img)
+    for i in range(0, H, 8):   # dải màu ngang
+        k = 0.5 + 0.5 * math.sin(i / H * math.pi)
+        d.rectangle([0, i, W, i + 8], fill=tuple(int(c0[j] + (c1[j] - c0[j]) * k) for j in range(3)))
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    r = rng(seed); ca, sa = math.cos(ang), math.sin(ang); D = math.hypot(W, H)
+    for _ in range(n):
+        o = r.uniform(-D / 2, D / 2); L = r.uniform(200, 900); p = (r.uniform(0, 3 * D) + on2(f) * speed * r.uniform(0.7, 1.4)) % (3 * D) - 1.5 * D
+        cx, cy = W / 2 + p * ca - o * sa, H / 2 + p * sa + o * ca
+        dl.line([(cx - L / 2 * ca, cy - L / 2 * sa), (cx + L / 2 * ca, cy + L / 2 * sa)], fill=line + (int(r.uniform(60, 190)),), width=int(r.integers(2, 7)))
+    img = img.convert('RGBA'); img.alpha_composite(lay); return img.convert('RGB')
+
+def ripple_rings(base, cx, cy, t, n=4, gap=34, col=(170, 120, 255), w=3, rmax=900):
+    """vòng sóng đồng tâm toả từ 1 điểm (Rinnegan, chấn động), vẽ trên 2 nhịp"""
+    d = ImageDraw.Draw(base); t2 = on2(t)
+    for i in range(n):
+        R = 30 + t2 * 26 - i * gap
+        if 10 < R < rmax: d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=col, width=w)
+    return base
+
 # ---------------- khung shot + xuất ----------------
 class Shots:
     """SHOTS = [('ten', so_khung), ...] -> .at(f) trả (ten, t trong shot, T, u=t/T)"""
@@ -201,12 +390,21 @@ class Shots:
             if s <= f < s + L: return n, f - s, L, (f - s) / L
         n, L = self.lst[-1]; return n, L - 1, L, 1.0
 
+def _afile(fn):
+    """tên tiếng: 'x.mp3' hoặc chỉ khoá 'x' -> tự tìm đuôi có thật trong assets/audio"""
+    p = os.path.join(AUDIO, fn)
+    if os.path.exists(p): return p
+    import glob
+    g = glob.glob(os.path.join(AUDIO, os.path.splitext(fn)[0] + '.*'))
+    if not g: raise SystemExit('a2d: không có tiếng ' + fn)
+    return g[0]
+
 def mix(video, cues, out, dur):
     """CUES = [(file trong assets/audio, giây bắt đầu, âm lượng, {'ss':cắt đầu,'len':dài,'fin':,'fout':})]"""
     ff = ffmpeg(); args = [ff, '-y', '-loglevel', 'error', '-i', video]; fl = []; labs = []
     for i, (fn, at, vol, o) in enumerate(cues, 1):
         if o.get('ss'): args += ['-ss', str(o['ss'])]
-        args += ['-i', os.path.join(AUDIO, fn)]
+        args += ['-i', _afile(fn)]
         c = f'[{i}]'
         if o.get('len'): c += f'atrim=0:{o["len"]},'
         c += f'volume={vol}'

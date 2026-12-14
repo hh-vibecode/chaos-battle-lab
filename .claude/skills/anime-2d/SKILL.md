@@ -5,8 +5,9 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MAPPA / JJK (chuẩn s
 
 # Phim anime 2D (chuẩn style 14/12/2026)
 
-Mẫu chuẩn: `tools/anime2d/canh_pain_shinra.py` (8.5s, 6 shot) · bộ dựng `tools/anime2d/a2d.py` · ảnh mẫu style `tools/anime2d/ref/`.
-Bản thử anh khen "ổn đấy": `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4`.
+Mẫu chuẩn: `tools/anime2d/canh_pain_shinra.py` (chiêu lớn, 8.5s) · `tools/anime2d/canh_gojo_pain_2d.py` (GIAO TRANH 2D, 4.1s)
+· bộ dựng `tools/anime2d/a2d.py` · ảnh mẫu style `tools/anime2d/ref/` (Pain: model, raise, eyes, block, hit · Gojo: model, dash, punch · nền roof, crater).
+Bản thử: `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "ổn đấy") → `… thu A (effect du luc).mp4` + `Gojo vs Pain anime 2D - thu B (giao tranh).mp4` (14/12, anh yêu cầu effect đủ lực).
 
 ## 0. Khác gì phim cũ
 - Phim cũ: ảnh meme GỐC (ảnh chụp) dán lên nền + cine-kit. Phim anime 2D: meme được GPT **chuyển sang nét anime 2D**, nền cùng nét → mọi thứ hoà vào nhau, góc máy tự do.
@@ -61,14 +62,31 @@ e) Nền biến thể: `SAME anime background art style, same palette and same <
 - **Chuyển cảnh lớn**: trắng xoá 8 nhịp cuối shot nổ → mở từ trắng 8 nhịp ở shot sau.
 - Đỉnh khung: nhân vật ở toàn cảnh đừng sát mép trên (chừa đầu); thiếu trời thì chọn góc khác / vẽ nền nhiều trời hơn.
 
+## 4b. Bộ effect ĐỦ LỰC (anh 14/12: "đổi cảnh giao tranh sang 2D thì phải xử lý được effect đủ lực") — hàm trong a2d.py
+- `cel_smoke(base, puffs, f, light, tones, hi)`: khói / bụi CEL vẽ tay — mỗi bóng = 1 cuộn tròn, mảng sáng lưỡi liềm phía nguồn sáng, viền sáng + viền mực cả khối,
+  mép "sôi" theo nhiễu cuộn on 2s. Khối dày nhiều cuộn (biển bụi) → `hi=False` (không thì CHẤM BI lặp đều). Thay hẳn `dust_mass` cũ.
+- `shock_ring(img, cx, cy, R, band, amp, ca)`: sóng chấn MÉO KHÔNG KHÍ + tách RGB nhẹ ở vành (ca ≤ 4, to hơn ra cầu vồng).
+- `hatch_impact`: impact frame 2 màu + GẠCH MỰC manga ở vùng trung gian. NỀN phía sau phải SÁNG / phẳng (nền xám → gạch kín cả khung, rối).
+- `hit_spark` (tia va chạm sao nhọn, ~6 nhịp) · `streaks` (vệt tốc độ — đi từ PHÍA đòn tới, không vắt qua mặt nhân vật) · `afterimages` (bóng mờ dọc đường lao)
+  · `speed_bg` (nền tốc độ cho pha lao / tràng đòn) · `zoom_blur` · `dir_blur` · `chroma` · `glow` (chỉ vùng rất sáng) · `grade` · `ripple_rings` (Rinnegan / chấn động).
+- `tip(spr, side)` + `put_at(...)`: đặt ĐẦU nắm đấm / đệm chân đúng điểm va chạm (tính từ hình, không đặt mò) — tia va chạm nổ ĐÚNG chỗ chạm.
+
+## 4c. Giao tranh 2D (mẫu canh_gojo_pain_2d.py)
+- Mỗi meme 3–4 hình: đứng thủ · lao · đòn (đấm / đá / chặn) · trúng đòn bật văng. Ảnh GPT vẽ 1 hướng, hướng kia `flip()`.
+- Nhịp mẫu: đối mặt 0.6s → lao (nền tốc độ + bóng mờ) 0.5s → VA CHẠM (2 nhịp gạch mực + tia + sóng chấn + bụi chân) 0.4s
+  → TRÀNG ĐÒN cắt 4 nhịp / lần giữa 2 bên (cận, tia nổ ở đầu đòn) 0.8s → CÚ QUYẾT ĐỊNH (loé trắng 2 bóng đen → văng + vệt + nhoè + tách màu) 0.5s
+  → TOÀN CẢNH hậu quả (đâm tường, khói cel nổ, mảnh văng, kẻ thắng tiền cảnh ngược sáng) 1.25s. Tiếng đúng từng cú (ed_hit*, cine_strongpunch, se_wall_break…).
+- Tấm "cận nắm đấm lao vào máy" GPT hay vẽ HỎNG giải phẫu (bàn chân to như bụng) → dựng cận bằng tư thế đấm + phóng máy + nhoè, không dùng tấm đó.
+
 ## 5. Lỗi đã gặp — soát trước khi đưa anh
 - Bụi viền từng bóng → nhìn như MÂY BÔNG / bong bóng (xấu). Mảnh vỡ nhỏ đen → như giấy vụn / dơi. Vòm qua rồi mà nhà phía sau còn nguyên → phải phủ bụi.
 - Loé sét chỉ phủ trắng cả khung → bệch, không ra sét: phải có TIA SÉT (`bolt`) + bóng đen nhân vật.
 - Nhân vật toàn cảnh quá nhỏ ở cảnh hậu quả (≥ ~55px ở 720p) + bóng tiếp đất `shadow()`; không thả "vòng bụi bong bóng" khi tiếp đất.
+- Khói đặt lơ lửng không chạm đất / ngoài mép khung → bỏ (nền đã có khói vẽ sẵn thì thôi).
 - Soát: mặt nhân vật đúng meme ở MỌI hình GPT · không tay người · nhân vật không trôi khỏi nền khi máy phóng · chữ chỉ tên chiêu · tiếng không vỡ (`volumedetect` max ≤ 0 dB).
 
 ## 6. Tiếng
-- `CUES` trong file cảnh: (file trong `assets/audio`, giây, âm lượng, {ss, len, fin, fout}). Mưa nền nhỏ, sét đúng khung loé, tiếng chiêu đúng impact.
+- `CUES` trong file cảnh: (tên tiếng trong `assets/audio` — có / không đuôi đều được, tự tìm .mp3 / .wav, giây, âm lượng, {ss, len, fin, fout}). Mưa nền nhỏ, sét đúng khung loé, tiếng chiêu đúng impact.
 - KHÔNG giọng (luật 19/11 + 11/12): file có giọng thì cắt bỏ phần giọng bằng `ss` (vd `ps_shinra` từ 1.95s). Nhạc có nhịp.
 
 ## 7. Công cụ GitHub đã kéo về (14/12, máy PC: AMD RX 560 4GB — chạy qua Vulkan)
