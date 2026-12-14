@@ -14,14 +14,14 @@
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 // ⚠️ S.t đếm 60 / giây THẬT (theo tick), còn các đếm khác (tw, cd, jtFx) theo bước logic 72 / giây (GAME_SPEED × TIME_SCALE = 1.2).
 const JT = { FIRST: 40, CALL: 50,   // hô "Star Platinum: The World!" (giọng Jotaro, KHÔNG phải ZA WARUDO của DIO) — vế 'The World' ở 0.77s → quả cầu lan ra ngay sau đó
-  ORA_CD: 56, ORA_T: 24, ORA_ARMS: [4, 10, 16], ORA_DMG: 30, ORA_KB: 4, ORA_REACH: 3.2,   // 3 cú / combo · hồi 0.93s · Stand với xa ~3.2 tầm cận chiến
-  TW_CD: 360, TW_FIRST: 240, TW_DMG: 120, TW_KB: 30,                                  // The World mỗi 6s · cú đấm 120
-  // The World thường (tick): cầu lan 0–12 · co về 12–20 · lướt Naoya 22–46 (10 bước, 25 hình/giây) · đấm 54 (tay bung từ 51) · tiếng chạy lại 60 · màu về 74–82
-  T_OUT: 12, T_IN: 20, T_D0: 22, T_D1: 46, T_HIT: 54, T_RS: 60, T_END: 82,
-  // chiêu cuối: 🎬 CUTSCENE 20–154 (cắt 1 nghiêng người chạm mũ 20 · cắt 2 cận mặt 58 · Stand trồi lên 72 · âm bản 90 · Stand vươn cao 94) · yare 14 · nhạc 45 (nhịp 140 BPM: cú vào mạnh +45 = tick 90, phách mạnh +135 = 180, +238 = 283)
-  //   → lướt đúng 1 phách 154–180 · ORA 16 cú móc kép từ 180 (phách mạnh) · cú cuối 283 (phách mạnh ô sau) · chạy lại 322
-  U_YARE: 14, U_MUS: 45, U_C0: 20, U_C1: 58, U_STAR: 64, U_RISE: 72, U_NEG: 90, U_HERO: 94, U_D0: 154, U_D1: 180, U_R0: 180, U_STEP: 3600 / 140 / 4, U_N: 16, U_FIN: 283, U_RS: 298, U_END: 322,
-  U_DMG: 15, U_FIN_DMG: 60, U_KB: 44, FLY_SPD: 17, FLY_OUT: 0.46, FLY_T: 64, FLY_SPIN: 0.2, HOPS: 10,   // bay ra ngoài: chậm lại cho thấy rõ, lộn vòng, vẫn bị khống chế cứng (không chiêu, ảnh động đứng 1 khung), vỡ ở ngoài sân 0.46 bề ngang
+  ORA_CD: 86, ORA_T: 54, ORA_ARMS: [5, 16, 29], ORA_DMG: [50, 50, 70], ORA_STAY: 9, ORA_KB: 4, ORA_FKB: 12, ORA_REACH: 3.2,   // (anh 14/12 'nhanh quá, cú chốt phải có độ trễ') 2 cú dẫn → cú 3 CHỐT: tay ghim trên người địch 9 bước rồi địch mới bật ra · hồi 1.2s · Stand với xa ~3.2 tầm cận chiến
+  TW_CD: 360, TW_FIRST: 240, TW_DMG: 150, TW_KB: 30,                                  // The World mỗi 6s · cú đấm 150
+  // The World thường (tick): cầu lan 0–14 · co về 14–24 · lướt Naoya 30–66 (15 bước, 25 hình/giây) · Stand gồng sau lưng địch 66–79 · đấm 82 (tay bung từ 79) · ĐỨNG HÌNH 0.4s · tiếng chạy lại 106 · màu về 120–128
+  T_OUT: 14, T_IN: 24, T_D0: 30, T_D1: 66, T_HIT: 82, T_RS: 106, T_END: 128,
+  // chiêu cuối: 🎬 CUTSCENE 20–156 (cắt 1 nghiêng người chạm mũ 20 · cắt 2 cận mặt 70 · Stand trồi lên 86 · âm bản 105 · Stand vươn cao 109) · yare 14 · nhạc 60 (nhịp 140 BPM: cú vào mạnh +45 = tick 105, phách mạnh +135 = 195, +238 = 298)
+  //   → lướt 156–190 · ORA 13 cú móc kép từ 195 (phách mạnh) · 279–295 Stand RÚT TAY GỒNG, im tiếng · cú cuối 298 (phách mạnh ô sau) · đứng hình 0.65s · chạy lại 360
+  U_YARE: 14, U_MUS: 60, U_C0: 20, U_C1: 70, U_STAR: 77, U_RISE: 86, U_NEG: 105, U_HERO: 109, U_D0: 156, U_D1: 190, U_R0: 195, U_STEP: 3600 / 140 / 4, U_N: 13, U_RE: 279, U_FIN: 298, U_RS: 337, U_END: 360,
+  U_DMG: 18, U_FIN_DMG: 66, U_KB: 44, FLY_SPD: 14, FLY_OUT: 0.46, FLY_T: 84, FLY_SPIN: 0.17, HOPS: 15,   // bay ra ngoài: chậm lại cho thấy rõ, lộn vòng, vẫn bị khống chế cứng (không chiêu, ảnh động đứng 1 khung), vỡ ở ngoài sân 0.46 bề ngang
   CAM_Z: 0.6, CAM_AFTER: 30 };   // máy lùi lúc địch bay ra ngoài · giữ thêm 0.5s sau khi vỡ
 const JT_IMG = {};
 for (const [k, s] of [['stand', 'JT_STAND'], ['atk', 'JT_STAND_ATK'], ['arm', 'JT_ARM'], ['cs', 'JT_CINE_SIDE'], ['cf', 'JT_CINE_FRONT'], ['cg', 'JT_CINE_STAND']]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/jotarocat/' + s + '.webp'; JT_IMG[k] = im; }
@@ -69,7 +69,7 @@ function _jtOraStep(f, B) { const O = B.ora; O.t++; const e = O.e;
   f._lastFacingLeft = e.x < f.x;
   const i = JT.ORA_ARMS.indexOf(O.t);
   if (i >= 0) { const u = _jtU(), j = (O.t * 7 + i * 13) % 17 / 17;
-    jtFx.push({ k: 'arm', f, e, dx: (j - 0.5) * e.size * 0.5, dy: (((O.t * 3 + i * 5) % 11) / 11 - 0.55) * e.size * 0.6, ro: (j - 0.5) * 0.5, t: 0, T: 7, hitAt: 3, dmg: JT.ORA_DMG, small: true }); }
+    jtFx.push({ k: 'arm', f, e, dx: (j - 0.5) * e.size * 0.5, dy: (((O.t * 3 + i * 5) % 11) / 11 - 0.55) * e.size * 0.6, ro: (j - 0.5) * 0.5, t: 0, hitAt: 4, ...(i === 2 ? { stay: JT.ORA_STAY, T: 4 + JT.ORA_STAY + 7, fin: true, dx: 0, dy: -e.size * 0.15, ro: 0 } : { stay: 2, T: 12 }), dmg: JT.ORA_DMG[i], small: true }); }
   if (O.t >= JT.ORA_T) B.ora = null; }
 
 // ⏱️ THE WORLD bắt đầu
@@ -122,10 +122,11 @@ function _jtWorldTick() {
       if (t === JT.U_MUS) playSample('jt_theme', 1.0);
       if (t === JT.U_C0) playSample('ep3_whoosh', 0.45, 0.5); if (t === JT.U_C1) playSample('se_whoosh_fast', 0.5, 0.3); if (t === JT.U_STAR) playSample('ep3_shine', 0.35, 0.6); if (t === JT.U_NEG) playSample('cine_deep_impact', 0.8, 1.0);
       _jtDash(S, JT.U_D0, JT.U_D1);
-      if (t === JT.U_R0) playSample('jt_oraora', 1.0, (JT.U_FIN - JT.U_R0) / 60 + 0.02);
-      if (t >= JT.U_R0 && t < JT.U_FIN && e && !e.dead) {   // tay liên thanh: mỗi tick 1 tay (dame tính theo nốt móc kép bên dưới)
+      if (t === JT.U_R0) playSample('jt_oraora', 1.0, (JT.U_RE - JT.U_R0) / 60 + 0.02);
+      if (t === JT.U_RE + 4) playSample('se_whoosh_fast', 0.4, 0.3);   // rút tay gồng trước cú chốt
+      if (t >= JT.U_R0 && t < JT.U_RE - 3 && t % 2 === 1 && e && !e.dead) {   // tay liên thanh: 2 tick 1 tay (dame tính theo nốt móc kép bên dưới)
         const h = k => _skH(t * 3.7 + k * 9.1);
-        jtFx.push({ k: 'arm', f, e, dx: (h(1) - 0.5) * e.size * 1.2, dy: (h(2) - 0.45) * e.size * 1.2, ro: (h(3) - 0.5) * 1.1, t: 0, T: 6, hitAt: 3, rush: true, al: 0.5 + 0.5 * h(4) }); }
+        jtFx.push({ k: 'arm', f, e, dx: (h(1) - 0.5) * e.size * 1.2, dy: (h(2) - 0.45) * e.size * 1.2, ro: (h(3) - 0.5) * 1.1, t: 0, T: 10, hitAt: 4, rush: true, al: 0.5 + 0.5 * h(4) }); }
       for (let k = 0; k < JT.U_N; k++) if (t === Math.floor(JT.U_R0 + 3 + k * JT.U_STEP) && e && !e.dead) {   // 💥 16 cú trúng đúng nốt móc kép
         _jtHit(f, e, JT.U_DMG, true); playSample('jt_punch', 0.42, 0.16);
         const h = q => _skH(k * 5.3 + q * 2.9);
@@ -151,11 +152,16 @@ function _jtWorldTick() {
   for (let i = jtFx.length - 1; i >= 0; i--) { const p = jtFx[i];
     if (p.hold && jtStop && !p.rel) { p.t = Math.min(p.t + 1, p.k === 'frame' || p.k === 'dent' ? 3 : (p.hitAt || 0) + 1); _jtArmHit(p); continue; }   // thời gian đang dừng: khung phim / vết lún / tay cú cuối đứng im
     p.t++; if (p.k === 'arm') _jtArmHit(p);
+    if (p.lock) { const e = p.e;   // 👊 cú chốt combo: nắm đấm ghim trên người địch vài bước (khựng) rồi địch mới bật ra
+      if (!e || e.dead || jtStop || p.f.dead) p.lock = false;
+      else if (p.t < p.hitAt + p.stay) { e.vx = 0; e.vy = 0; if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 2); }
+      else { p.lock = false; _jtKBs(p.f, e, JT.ORA_FKB); } }
     if (p.t >= p.T) jtFx.splice(i, 1); } }
 // tay chạm địch: cú thường gây dame + vết lún nhỏ; tay liên thanh chỉ để nhìn (dame theo nhịp nhạc); cú lớn: vết lún to giữ tới lúc chạy lại
 function _jtArmHit(p) { if (p.k !== 'arm' || p.done || p.t < p.hitAt) return; p.done = true; const e = p.e; if (!e || e.dead) return;
   const hx = e.x + p.dx, hy = e.y + p.dy;
-  if (p.small) { if (_jtReach(p.f, e) > MELEE_REACH * JT.ORA_REACH * 1.5) return; _jtHit(p.f, e, p.dmg, false); _jtKBs(p.f, e, JT.ORA_KB); playSample('jt_punch', 0.45, 0.22); jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 9, s: 0.6 }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 8, s: 0.95, sd: tick }); }
+  if (p.small) { if (_jtReach(p.f, e) > MELEE_REACH * JT.ORA_REACH * 1.5) return; const F = p.fin; _jtHit(p.f, e, p.dmg, false); if (F) p.lock = true; else _jtKBs(p.f, e, JT.ORA_KB); playSample('jt_punch', F ? 0.75 : 0.42, F ? 0.4 : 0.22); if (F) addShake(5, 7);
+    jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: F ? JT.ORA_STAY + 6 : 10, s: F ? 0.95 : 0.6 }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: F ? 14 : 9, s: F ? 1.45 : 0.9, sd: tick }); }
   if (p.big) { jtFx.push({ k: 'dent', e, x: hx, y: hy, t: 0, T: 12, s: 1.25, hold: true }); jtFx.push({ k: 'spark', x: hx, y: hy, a: Math.atan2(hy - p.f.y, hx - p.f.x), t: 0, T: 16, s: 2.1, big: true, sd: 5 }); jtFx.push({ k: 'neg', t: 0, T: 5 }); } }
 function _jtKBs(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _jtU(); o.vx = Math.cos(a) * k * u * 0.6; o.vy = Math.sin(a) * k * u * 0.6; if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 6); }
 function _jtKB(S, o, k) { if (!fighters.includes(o)) return; const a = Math.atan2(o.y - S.f.y, o.x - S.f.x); o._jtKBv = { a, k }; }   // lực đấm dồn lại — thời gian chạy lại mới bay
@@ -174,26 +180,26 @@ function _jtStop(f) { if (jtStop && jtStop.f === f) _jtResume(); }
 const _jtDh = f => { const S = f._lastSprite; return S && S.dh ? S.dh : f.size * 2.4; };
 function _jtAtk(f) { const B = f._jt; if (!B) return false; if (B.ora) return true; const S = jtStop; if (!S || S.f !== f) return false; return S.t >= (S.ult ? JT.U_R0 - 4 : JT.T_HIT - 7); }
 function _jtStandStep(f) { const B = _jtS(f), mine = jtStop && jtStop.f === f, e = mine ? jtStop.e : (B.ora ? B.ora.e : _jtTarget(f)), dash = mine && jtStop.pts && jtStop.hop < JT.HOPS, face = dash ? (f._lastFacingLeft ? -1 : 1) : _jtFace(f, e);
-  const atk = _jtAtk(f) || ((B.a || 0) > 0 && !mine && B.pose === 'atk'), call = mine && jtStop.t < 0, D = _jtDh(f), y = e ? Math.max(-0.12, Math.min(0.12, (e.y - f.y) / D * 0.4)) : 0;
-  const mx = D * 0.24, tx = Math.max(mx, Math.min(W - mx, f.x + face * D * (atk ? 0.4 : call ? -0.46 : -0.5))), ty = f.y + D * (atk ? -0.42 + y : call ? -0.68 : -0.55);
+  const atk = _jtAtk(f) || ((B.a || 0) > 0 && !mine && B.pose === 'atk'), call = mine && jtStop.t < 0, wind = mine && jtStop.ult && jtStop.t >= JT.U_RE && jtStop.t < JT.U_FIN - 3, D = _jtDh(f), y = e ? Math.max(-0.12, Math.min(0.12, (e.y - f.y) / D * 0.4)) : 0;
+  const mx = D * 0.24, tx = Math.max(mx, Math.min(W - mx, f.x + face * D * (wind ? 0.08 : atk ? 0.4 : call ? -0.46 : -0.5))), ty = f.y + D * (atk ? -0.42 + y : call ? -0.68 : -0.55);
   // 👤 CHỈ HIỆN KHI TẤN CÔNG (anh 14/12): trồi ra từ người Jotaro ~0.1s → đánh xong giữ 0.15s rồi rút về người, tan mất
   const on = !!B.ora || mine; if (on) B.hold = 9; else if (B.hold > 0) B.hold--; const out = !on && !(B.hold > 0);
   B.a = Math.max(0, Math.min(1, (B.a || 0) + (out ? -1 / 10 : atk ? 1 / 4 : 1 / 9))); if (B.a <= 0) { B.sx = f.x; B.sy = f.y; B.pose = atk ? 'atk' : 'stand'; B.face = face; B.ln = 0; B.st = 0; return; }
   if (out) { B.sx += (f.x - B.sx) * 0.2; B.sy += (f.y - B.sy) * 0.2; return; }
   if (B.sx == null || dash || (B.face !== face && B.a > 0.9)) { B.sx = tx; B.sy = ty; }   // lướt Naoya: Stand nhảy cùng bước · quay mặt: sang bên kia luôn, không trôi ngang qua người
-  const k = atk ? 0.5 : 0.2; B.sx += (tx - B.sx) * k; B.sy += (ty - B.sy) * k; B.face = face; B.pose = atk ? 'atk' : 'stand';
-  const ln = call ? -0.09 : dash ? 0.2 : atk ? 0.12 : 0; B.ln = (B.ln || 0) + (face * ln - (B.ln || 0)) * 0.35; B.st = (B.st || 0) + ((call ? 1 : 0) - (B.st || 0)) * 0.25; }   // thân Jotaro: ưỡn ra lúc hô · chúi tới lúc lướt / đấm
+  const k = wind ? 0.22 : atk ? 0.5 : 0.2; B.sx += (tx - B.sx) * k; B.sy += (ty - B.sy) * k; B.face = face; B.pose = atk ? 'atk' : 'stand';
+  const ln = call ? -0.09 : dash ? 0.2 : wind ? -0.08 : atk ? 0.12 : 0; B.ln = (B.ln || 0) + (face * ln - (B.ln || 0)) * 0.35; B.st = (B.st || 0) + ((call ? 1 : 0) - (B.st || 0)) * 0.25; }   // thân Jotaro: ưỡn ra lúc hô · chúi tới lúc lướt / đấm
 function _jtPose(f) { const B = f._jt; return B ? [1 - 0.02 * (B.st || 0), 1 + 0.05 * (B.st || 0), 0, -0.04 * f.size * (B.st || 0), B.ln || 0] : null; }
 function _jtStandH(f) { const B = f._jt; return _jtDh(f) * (B && B.pose === 'atk' ? 1.12 : 1.35); }
 function _jtStandDraw(f) { const B = f._jt; if (!B || B.sx == null || f.dead || !(B.a > 0)) return; const im = JT_IMG[B.pose === 'atk' ? 'atk' : 'stand']; if (!_jtOk(im)) return; const z = 0.55 + 0.45 * _jtEO(B.a), h = _jtStandH(f) * z, w = h * im.naturalWidth / im.naturalHeight;
   const frz = jtStop && jtStop.f !== f;
-  const bob = frz ? 0 : Math.sin(tick * 0.07) * f.size * 0.05, rush = B.pose === 'atk' && jtStop && jtStop.f === f && jtStop.ult && jtStop.t < JT.U_FIN ? Math.sin(tick * 1.9) * f.size * 0.03 : 0;
+  const bob = frz ? 0 : Math.sin(tick * 0.07) * f.size * 0.05, rush = B.pose === 'atk' && jtStop && jtStop.f === f && jtStop.ult && jtStop.t < JT.U_RE ? Math.sin(tick * 1.9) * f.size * 0.03 : 0;
   ctx.save(); ctx.globalAlpha = 0.95 * B.a; ctx.imageSmoothingEnabled = true; ctx.translate(B.sx + rush, B.sy + bob); if (B.face < 0) ctx.scale(-1, 1);
   ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
 // 🎥 địch bị đấm văng ra ngoài: máy LÙI RỘNG (bắt đầu từ lúc còn đứng hình sau cú cuối) thấy cả sân + chỗ viền vỡ + con đang bay; giữ thêm 0.5s rồi mới về con thắng
 function _jtCam() { let o = fighters.find(x => x._jtFly), a = null; const S = jtStop;
   if (o) a = Math.atan2(o._jtFly.vy, o._jtFly.vx);
-  else if (S && S.e && S.e._jtKill && S.t >= (S.ult ? JT.U_FIN : JT.T_HIT) + 8) { o = S.e; a = o._jtKBv ? o._jtKBv.a : Math.atan2(o.y - S.f.y, o.x - S.f.x); }
+  else if (S && S.e && S.e._jtKill && S.t >= (S.ult ? JT.U_FIN + 20 : JT.T_HIT + 14)) { o = S.e; a = o._jtKBv ? o._jtKBv.a : Math.atan2(o.y - S.f.y, o.x - S.f.x); }
   else { o = fighters.find(x => x._jtFlyEnd != null && tick - x._jtFlyEnd >= 0 && tick - x._jtFlyEnd < JT.CAM_AFTER); if (o) a = Math.atan2(o.y - H / 2, o.x - W / 2); }
   if (!o) return false;
   _camZ += (JT.CAM_Z - _camZ) * 0.16; _camX += (W / 2 + Math.cos(a) * W * 0.2 - _camX) * 0.16; _camY += (H / 2 + Math.sin(a) * H * 0.16 - _camY) * 0.16; return true; }
@@ -204,7 +210,7 @@ function _jtArmDraw(p) { const f = p.f, e = p.e, B = f._jt; if (!B || B.sx == nu
   const im = JT_IMG.arm, h = _jtStandH(f), th = h * (p.big ? 0.27 : p.rush ? 0.22 : 0.2), face = B.face || 1;
   const rx = B.sx + face * h * (p.big ? 0.12 : 0.02 + 0.2 * Math.abs(p.ro || 0)), ry = B.sy + h * 0.2 + (p.ro || 0) * h * 0.14;   // gốc tay = ngực / vai Stand dáng lao tới
   const hx = e.x + p.dx, hy = e.y + p.dy, a = Math.atan2(hy - ry, hx - rx), D = Math.min(Math.hypot(hx - rx, hy - ry) + e.size * 0.12, h * 1.15);   // tay không dài quá ~1 thân Stand
-  const ext = p.t < p.hitAt ? _jtEO(p.t / p.hitAt) : p.hold && !p.rel ? 1 : Math.max(0, 1 - (p.t - p.hitAt) / Math.max(1, p.T - p.hitAt));
+  const ext = p.t < p.hitAt ? _jtEO(p.t / p.hitAt) : (p.hold && !p.rel) || p.t < p.hitAt + (p.stay || 0) ? 1 : Math.max(0, 1 - (p.t - p.hitAt - (p.stay || 0)) / Math.max(1, p.T - p.hitAt - (p.stay || 0)));
   if (ext <= 0.02) return;
   const nat = th * im.naturalWidth / im.naturalHeight, L = D * (0.3 + 0.7 * ext), Ld = Math.max(nat, L);   // nắm đấm ở khoảng L tính từ gốc · tay ngắn hơn ảnh thì phần vai thụt ra sau gốc (vai mờ dần nên không lộ mép)
   ctx.save(); ctx.globalAlpha = p.al || 1; ctx.translate(rx, ry); ctx.rotate(a); if (Math.cos(a) < 0) ctx.scale(1, -1);
@@ -247,7 +253,7 @@ function _jtKanaDraw(p) { const u = _jtU(), z = p.t < 3 ? 1.5 - 0.5 * p.t / 3 : 
   ctx.font = `900 ${fs}px "Hiragino Kaku Gothic StdN","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const A = p.inv ? '#ffffff' : '#120a1c', B = p.inv ? '#120a1c' : '#ffffff';
   ctx.strokeStyle = B; ctx.lineWidth = fs * 0.26; ctx.strokeText(p.w, 0, 0); ctx.strokeStyle = A; ctx.lineWidth = fs * 0.07; ctx.strokeText(p.w, 0, 0); ctx.fillStyle = A; ctx.fillText(p.w, 0, 0); ctx.restore(); }
 // vạch tốc độ toả từ chỗ đấm ra mép khung (chỉ lúc liên thanh + cú cuối), nằm dưới nhân vật
-function _jtRushLines(S) { if (!S.ult || S.t < JT.U_R0 || S.t > JT.U_FIN + 10 || !S.e) return; const M = ctx.getTransform(), c = M.transformPoint(new DOMPoint(S.e.x, S.e.y)), cw = ctx.canvas.width, ch = ctx.canvas.height, sc = Math.hypot(M.a, M.b), R = Math.hypot(cw, ch), sd = Math.floor(S.t / 2) * 3.7;
+function _jtRushLines(S) { if (!S.ult || S.t < JT.U_R0 || (S.t > JT.U_RE && S.t < JT.U_FIN - 1) || S.t > JT.U_FIN + 16 || !S.e) return; const M = ctx.getTransform(), c = M.transformPoint(new DOMPoint(S.e.x, S.e.y)), cw = ctx.canvas.width, ch = ctx.canvas.height, sc = Math.hypot(M.a, M.b), R = Math.hypot(cw, ch), sd = Math.floor(S.t / 2) * 3.7;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.setTransform(1, 0, 0, 1, c.x, c.y); for (const [col, n, o] of [['rgba(16,8,30,0.55)', 26, 0], ['rgba(255,255,255,0.8)', 22, 40]]) { ctx.fillStyle = col; ctx.beginPath(); for (let j = 0; j < n; j++) { const a = _skH(sd + o + j * 1.7) * 6.2832, r0 = S.e.size * sc * (3 + 2.2 * _skH(sd + o + j * 2.9)), w = 0.006 + 0.014 * _skH(sd + o + j * 5.1); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a - w) * R, Math.sin(a - w) * R); ctx.lineTo(Math.cos(a + w) * R, Math.sin(a + w) * R); ctx.closePath(); } ctx.fill(); } ctx.restore(); }
 // 👻 ảo ảnh từng bước lướt (kiểu Naoya): chỉ hình Jotaro mờ dần, KHÔNG khung / ô vuông (anh 14/12); bước cũ mờ hơn, vệt nhoè nhẹ theo hướng đi
 function _jtFrameDraw(p) { const S = p.f._lastSprite; if (!S || !S.img || !S.dw) return; const k = Math.min(1, (p.T - p.t) / 8); if (k <= 0) return;
@@ -322,7 +328,7 @@ function _jtScreen() { const S = jtStop; if (!S || !S.ult || S.t < JT.U_C0 || S.
   const q = cw / 720, on3 = Math.floor(t / 3), M = Math.max(cw, ch * 9 / 16);   // màn ngang (16:9): phóng theo chiều cao
   if (t < JT.U_C1) { const d = t - JT.U_C0, op = _jtEO((d - 3) / 10), cx = cw * 0.5, cy = ch * 0.42;   // ── CẮT 1
     _jtCBg(cx, cy, op); if (d > 3) _jtCLines(cx, cy, on3 * 9.7, Math.min(1, op * 1.3));
-    if (d > 14) for (const [x, y, r, d0, c] of [[0.86, 0.33, 92, 14, '#b99bff'], [0.13, 0.2, 54, 18, '#ff8fe0'], [0.8, 0.14, 40, 22, '#ffc46b'], [0.9, 0.52, 46, 25, '#ff8fe0']]) { const e = d - d0; if (e >= 0 && e < 11) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (e + 1) / 12) * 1.25, c); }
+    if (d > 14) for (const [x, y, r, d0, c] of [[0.86, 0.33, 92, 15, '#b99bff'], [0.13, 0.2, 54, 21, '#ff8fe0'], [0.8, 0.14, 40, 28, '#ffc46b'], [0.9, 0.52, 46, 34, '#ff8fe0']]) { const e = d - d0; if (e >= 0 && e < 11) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (e + 1) / 12) * 1.25, c); }
     const im = _jtCB.cs, h = ch * 0.93, w = h * im.width / im.height; _jtCImg('cs', cx - w * 0.5, ch * 1.03 - h, w, d < 5 ? (5 - d) * 3 * q : 1.6 * q, 0); if (d < 4) _jtCZoom(cx, cy, 0.02 * (4 - d), 3); }
   else if (t < JT.U_HERO) { const d = t - JT.U_C1, cx = cw * 0.5, cy = ch * 0.5, rise = _jtEO((t - JT.U_RISE) / 9), neg = t >= JT.U_NEG;   // ── CẮT 2: cận mặt → Stand trồi lên sau lưng
     _jtCBg(cx, cy, 1); _jtCLines(cx, cy, on3 * 7.3 + 50, 1); if (t >= JT.U_RISE) _jtCFire(cx, ch * 0.3, cw * (0.35 + 0.3 * rise), on3 * 3.1);

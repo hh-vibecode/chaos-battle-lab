@@ -519,4 +519,7 @@
 - 💥 Cú trúng kiểu game đối kháng JoJo (soi All Star Battle R + Heritage for the Future) = `_jtSparkDraw`: chùm gai vàng cam lõi trắng + kim nhọn + vòng mảnh + tàn lửa; liên thanh đan xen chùm XANH + chữ オラ; cú lớn thêm mực đen văng + thế giới âm bản 5 tick + ドゴォ.
 - ⏱️ BẪY NHỊP: game chạy 1.2 bước logic / tick (GAME_SPEED × TIME_SCALE) → đếm trong vòng update là 72 / giây chứ không phải 60. Ver 1013–1014 vì thế nhạc lệch cú đấm. Giờ `S.t` chỉ tăng khi `tick` đổi = 60 / giây thật. Meme khác cần khớp nhạc thì làm y vậy. Đã đo: âm bản +0.75s, ORA đầu +2.25s, cú cuối +3.97s so với lúc nhạc phát = đúng phách.
 - Cân: sim vs Popcat bất tử 25s = 945 trung bình (810–1080, 4 trận, 14/12) ở ORA 30 / TW 120 (dừng thời gian lâu hơn nên tăng ORA 20 → 30).
+- 🥁 NHỊP (anh 14/12 trưa: "bị nhanh nhanh… skill vừa phải, có độ trễ vừa các cú chốt", Ver 1018): ORA = 2 cú dẫn x50 + cú 3 CHỐT x70 ghim tay 9 bước rồi địch mới bật ra (`ORA_STAY`), hồi 1.2s · The World: lướt 0.6s, Stand gồng 0.2s, đấm 150, đứng hình 0.4s ·
+  chiêu cuối: 13 cú theo nhạc → im tiếng 0.3s Stand rút tay gồng (`U_RE`) → cú chốt đúng phách mạnh → đứng hình 0.65s → bay ra. Sửa mốc chiêu cuối phải giữ: U_NEG = U_MUS+45 · U_R0 = U_MUS+135 · U_FIN = U_MUS+238.
+  Cỡ 44 → 46.2 (+5%). Cân lại: 915 / 25s (4 trận). Combo ORA tự bỏ khi địch bị hất xa, tay không dài quá ~1 thân Stand (Ver 1016).
 - Đạn bay của địch đứng giữa không trung lúc dừng thời gian (`_jtFreezeShots`). Quân triệu hồi + bầy UIA nhỏ cũng bị ghim tại chỗ (`S.pins`).
