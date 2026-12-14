@@ -37,6 +37,17 @@ def place(dst, img, cx, bottom, pad=0):
     dst.alpha_composite(img, (int(cx - img.width / 2), int(bottom - img.height + pad)))
 def tint(img, col, k):
     c = Image.new('RGBA', img.size, (*col, 255)); return Image.blend(img, c, k)
+def duotone(img, stops):
+    """tô lại theo độ sáng: stops = [(0,(r,g,b)), (0.5,(r,g,b)), (1,(r,g,b))] — nền xám / nhạt → 1 tông màu rực"""
+    L = img.convert('L'); lut = []
+    for ch in range(3):
+        for v in range(256):
+            t = v / 255
+            for (a, ca), (b, cb) in zip(stops, stops[1:]):
+                if a <= t <= b: u = (t - a) / max(1e-6, b - a); lut.append(int(ca[ch] * (1 - u) + cb[ch] * u)); break
+    rgb = Image.merge('RGB', (L, L, L)).point(lut); out = rgb.convert('RGBA'); out.putalpha(img.getchannel('A')); return out
+def pop(img, color=1.2, contrast=1.08):
+    a = img.getchannel('A'); im = ImageEnhance.Contrast(ImageEnhance.Color(img.convert('RGB')).enhance(color)).enhance(contrast).convert('RGBA'); im.putalpha(a); return im
 def vignette(dst, k=0.55):
     m = Image.new('L', (W // 8, H // 8), 0); d = ImageDraw.Draw(m)
     d.ellipse((-W // 16, -H // 20, W // 8 + W // 16, H // 8 + H // 20), fill=255); m = m.filter(ImageFilter.GaussianBlur(10)).resize((W, H))

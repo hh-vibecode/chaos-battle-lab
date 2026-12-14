@@ -14,14 +14,14 @@ def base():
     c = canvas()
     # ── 2 nửa nền, ranh giới chéo nhẹ ──
     L = cover(load('assets/img/cine/FIN_BG_PURPLE.webp'), fx=0.35, fy=0.45)
-    L = ImageEnhance.Brightness(L).enhance(0.72)
+    L = pop(L, 1.55, 1.15)
     R = cover(load('assets/img/mewingcat/MEW_VOID_BG.jpg'), fx=0.32, fy=0.47)
-    R = ImageEnhance.Brightness(tint(R, (40, 120, 255), 0.18)).enhance(0.8)
+    R = duotone(R, [(0, (4, 10, 40)), (0.45, (20, 90, 220)), (0.8, (90, 210, 255)), (1, (235, 250, 255))])
     m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(1010, 0), (W, 0), (W, H), (910, H)], fill=255)
     c.alpha_composite(L); c.paste(R, (0, 0), m)
     # Shinra: vòng lực toả từ tay Pain (chỉ nửa trái) · Void: hố đen sau lưng Gojo
     left = ImageChops.invert(m)
-    shockwave(c, 560, 640, [120, 250, 400, 570, 760], col=(225, 185, 255), width=14, blur=8, streaks=36, clip=left)
+    shockwave(c, 560, 640, [120, 250, 400, 570, 760], col=(235, 170, 255), width=14, blur=8, streaks=36, clip=left)
     core = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(core).ellipse((560 - 150, 640 - 150, 560 + 150, 640 + 150), fill=(235, 205, 255, 200))
     core.putalpha(ImageChops.multiply(core.getchannel('A').filter(ImageFilter.GaussianBlur(60)), left)); c.alpha_composite(core)
     ring = load('assets/img/mewingcat/MEW_VOID_RING.webp').resize((980, 980), Image.LANCZOS)
@@ -31,22 +31,24 @@ def base():
     c.alpha_composite(ln.filter(ImageFilter.GaussianBlur(8))); c.alpha_composite(ln)
     # ── Friend FORM_1 giữa, to nhất, sau lưng 2 con ──
     fr = scale_h(load('assets/img/friendeldritch/FE_FORM_1.webp'), 1000, nearest=True)
-    fo, pad = outline(fr, px=10, col=(255, 255, 255), glow=45, gcol=(255, 40, 40), galpha=0.9)
+    fo, pad = outline(fr, px=10, col=(255, 255, 255), glow=45, gcol=(255, 20, 40), galpha=1.4)
     place(c, fo, 960, 1100, pad)
     # ── Pain (lật cho đẩy về giữa) · Gojo ──
-    pn = scale_h(up('MVD_PAIN_PUSH', 'assets/img/cine/MVD_PAIN_PUSH.png'), 720).transpose(Image.FLIP_LEFT_RIGHT)
-    po, pad = outline(pn, px=12, col=(255, 255, 255), glow=34, gcol=(170, 90, 255))
+    pn = pop(scale_h(up('MVD_PAIN_PUSH', 'assets/img/cine/MVD_PAIN_PUSH.png'), 720).transpose(Image.FLIP_LEFT_RIGHT), 1.2)
+    po, pad = outline(pn, px=12, col=(255, 255, 255), glow=34, gcol=(190, 60, 255))
     place(c, po, 350, 1095, pad)
-    gj = scale_h(up('FIN_G6', 'assets/img/cine/FIN_G6.png'), 820)
-    go, pad = outline(gj, px=12, col=(255, 255, 255), glow=34, gcol=(80, 170, 255))
+    gj = pop(scale_h(up('FIN_G6', 'assets/img/cine/FIN_G6.png'), 820), 1.2)
+    go, pad = outline(gj, px=12, col=(255, 255, 255), glow=34, gcol=(40, 190, 255))
     place(c, go, 1610, 1110, pad)
-    vignette(c, 0.45)
+    vignette(c, 0.35)
     return c
 
 B = base()
-for name, s, size in [('V1-the-end', 'THE END?', 250), ('V2-its-over', "IT'S OVER", 230), ('V3-no-one-is-safe', 'NO ONE IS SAFE', 190)]:
+# chữ = ĐÚNG tiêu đề video (anh 14/12: "cho đủ vào"), 2 dòng to ở đáy
+for name, l1, l2 in [('V1-is-this-the-end', 'IS THIS THE END', 'OF THE MULTIVERSE?')]:
     c = B.copy()
-    text(c, s, 960, 955, size, grad=((255, 255, 255), (255, 214, 120)))
-    text(c, 'SHINRA TENSEI', 330, 70, 64, fill=(235, 205, 255), sw=6)
-    text(c, 'UNLIMITED VOID', 1600, 70, 64, fill=(190, 225, 255), sw=6)
+    text(c, l1, 960, 838, 168, grad=((255, 245, 90), (255, 150, 0)))
+    text(c, l2, 960, 990, 150, grad=((255, 255, 255), (215, 225, 255)))
+    text(c, 'SHINRA TENSEI', 330, 70, 64, fill=(240, 190, 255), sw=7)
+    text(c, 'UNLIMITED VOID', 1600, 70, 64, fill=(150, 225, 255), sw=7)
     save(c, os.path.join(OUT, name + '.jpg'), w=1920)
