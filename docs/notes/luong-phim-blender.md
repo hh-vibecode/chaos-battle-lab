@@ -40,6 +40,11 @@ Mọi thứ làm phim đều NẰM TRONG REPO: Mac chỉ cần `git pull` là c�
 6. Xuất video: CHỈ Mac, CHỈ khi anh bảo.
 
 ## 4. VFX mô phỏng Blender (vì sao + cách dùng)
+> ⛔ (anh 14/12, Final Part 2: "xoá cái vòng chấn cũ của blender đi, trông rất xấu và k đạt, k bh dùng bản mẫu cũ ấy nữa")
+> 💥 (anh 14/12 tối) Nổ Final Part 2 cảnh 1 chuyển hẳn sang kiểu Bom Vĩ Thú vẽ bằng code (`cu.cel_ball`), không dùng tấm mô phỏng Blender — xem `docs/notes/viec-do-14-12-fin2.md` mục "Nhớ khi dựng". `VFX_BOOM_SIM_FIRE/PURPLE` chỉ còn vì phim Final 1 (`js/film-fin1c4.js`) đang dùng.
+> - KHÔNG dùng vòng bụi sóng chấn (`--surge`) nữa — mọi lần chạy `boom_sim.py` đặt `--surge 0`.
+> - KHÔNG dùng lại các tấm mẫu cũ `VFX_BOOM_SIM_FIRE` / `VFX_BOOM_SIM_PURPLE` cho cảnh mới — mỗi cảnh mô phỏng bản riêng hợp màu / lực của cảnh
+>   (Final 2: `VFX_ERUPT_SIM_*` nổ phun đất, `VFX_LASER_SWEEP_*` vách nổ chạy theo tia — `--sweep`, `VFX_DOME_SIM_*` vòm lớn; bảng màu `--pal pink` hợp tia hồng đỏ).
 **Vì sao** (anh chê 18/11 "vụ nổ nhiều sạn", "chưa hiểu logic vật lý"): vẽ tay bằng code thì vật lý sai (vòm lớn chậm, tường bụi tăng tốc, đá lơ lửng). Blender (miễn phí, mã nguồn mở) có bộ giải chất lỏng / khí **Mantaflow** tự tính đúng: cầu lửa phồng nhanh rồi chậm dần, khí nóng nổi lên cuộn thành nấm, lửa nguội thành khói, khói tan. Anh hỏi After Effects + MCP (bài cộng đồng Claude VN): AE tốn phí + anh phải tự cài / mở → chọn Blender (em tự cài, tự chạy ngầm, anh không phải làm gì).
 
 **Luồng** (`tools/blender/boom_sim.py`, gọi qua `tools/blender/blender.js`):

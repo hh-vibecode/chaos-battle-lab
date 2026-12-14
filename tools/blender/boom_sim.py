@@ -52,6 +52,22 @@ for f, (rr, dens, temp, fuel, vel) in KEYS.items():
     fs.density, fs.temperature, fs.fuel_amount, fs.velocity_normal = dens, temp, fuel, vel
     for p in ('density', 'temperature', 'fuel_amount', 'velocity_normal'): fs.keyframe_insert(p, frame=f)
     src.keyframe_insert('scale', frame=f)
+# ⚡ (14/12, Final 2 tia laze) --sweep L: nguồn nổ TRƯỢT dọc trục X từ -L/2 tới +L/2 trong --sweep-frames khung (điểm tia chạm đất chạy tới đâu
+#   phụt lửa-khói tới đó, phần đã phụt tiếp tục cháy bốc lên thành VÁCH lửa khói chạy theo tia). Nhìn chính diện (-y) = vách nổ chạy ngang.
+SWEEP = opt('--sweep', 0.0); SWF = opt('--sweep-frames', 14)
+if SWEEP > 0:
+    src.animation_data_clear()
+    for f in range(1, SWF + 3):
+        u = min(1.0, (f - 1) / max(1, SWF - 1)); on = 1.0 if f <= SWF else 0.0
+        bu = 1.5 if f % 3 == 0 else 1.0   # nổ theo CỤM dồn dập: cứ 3 khung 1 cú phụt to
+        src.location = (-SWEEP / 2 + SWEEP * u, 0, 0.3); src.scale = (BLAST * .8 * bu, BLAST * .8 * bu, BLAST * .7 * bu)
+        fs.density, fs.temperature, fs.fuel_amount, fs.velocity_normal = 2.6 * on, 3.0 * on, 3.0 * on, opt('--sweep-vel', 16.0) * on * bu
+        for p in ('density', 'temperature', 'fuel_amount', 'velocity_normal'): fs.keyframe_insert(p, frame=f)
+        src.keyframe_insert('location', frame=f); src.keyframe_insert('scale', frame=f)
+    try:
+        for fc in src.animation_data.action.fcurves:
+            for k in fc.keyframe_points: k.interpolation = 'LINEAR'
+    except Exception: pass
 
 # 🌊 SÓNG CHẤN SÁT ĐẤT: vòng khói-bụi (vỏ trụ thấp không nắp) NỞ theo r ∝ t^0.45 (nhanh rồi chậm, như mặt sóng chấn), cuốn bụi đất ra ngoài.
 #   Vận tốc bụi = vận tốc vỏ đang nở (velocity_factor) + đẩy ra ngoài → tường bụi cuộn sát đất (base surge). Chỉ khói, không lửa, không nóng.
@@ -182,7 +198,10 @@ WARM = [C(.42, .16, .12), C(.74, .34, .17), C(.95, .60, .30), C(1.0, .86, .60)]
 if PAL == 'purple':   # (08/12, mẫu anh gửi) khói TÍM ĐEN, gần lửa hắt hồng tím — không ra khói nâu
     SMOKE = [C(.12, .06, .18), C(.26, .14, .36), C(.46, .30, .58), C(.78, .64, .88)]
     WARM = [C(.40, .08, .38), C(.72, .20, .62), C(.96, .50, .86), C(1.0, .84, .96)]   # khói ĐƯỢC LỬA HẮT SÁNG (gần lửa) — cel 2 vùng, không chuyển mờ
-FIREP = {'fire': [C(.66, .16, .08), C(.95, .44, .10), C(1, .80, .24), C(1, .98, .88)],
+if PAL == 'pink':     # (14/12, Final 2 tia laze hồng đỏ theo ảnh mẫu anh gửi) khói mận tím đen, gần lửa hắt hồng đỏ
+    SMOKE = [C(.14, .04, .10), C(.30, .10, .22), C(.52, .24, .40), C(.82, .60, .74)]
+    WARM = [C(.46, .06, .20), C(.80, .16, .36), C(.98, .46, .60), C(1.0, .84, .90)]
+FIREP = {'pink': [C(.62, .06, .30), C(.96, .20, .40), C(1, .62, .74), C(1, 1, 1)], 'fire': [C(.66, .16, .08), C(.95, .44, .10), C(1, .80, .24), C(1, .98, .88)],
          'cyan': [C(.16, .30, .70), C(.16, .66, 1), C(.56, .96, 1), C(1, 1, 1)],
          'purple': [C(.30, .10, .60), C(.62, .30, 1), C(.88, .70, 1), C(1, 1, 1)]}[PAL]
 INK = C(.10, .06, .07)

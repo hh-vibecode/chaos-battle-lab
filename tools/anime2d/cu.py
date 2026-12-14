@@ -205,3 +205,73 @@ def slash(base, pts, w, t, T=5, col=(255, 255, 255), edge=(255, 90, 60)):
             a, b = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]; dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy) + 1e-3; q = ww * k * math.sin(math.pi * (i / (len(P) - 1)) ** .8) / 2; A.append((x - dy / L * q, y + dx / L * q)); B.append((x + dy / L * q, y - dx / L * q))
         ImageDraw.Draw(base).polygon(A + B[::-1], fill=c)
     return base
+
+# ---- NỔ kiểu Bom Vĩ Thú (anh 14/12, mẫu youtube ioCsijlkSRo): khối cầu KEM TRẮNG tô phẳng, mép đỏ cam mỏng + quầng,
+#      cầu đôi dính nhau, tia sét xanh toả lúc mới nổ; vòm lớn = vỏ trong xanh trắng + vệt gió cong trắng, vành dẹt như Thổ tinh,
+#      đất / đá phía trước thành bóng đen ngược sáng. KHÔNG dùng tấm nổ Blender mẫu cũ (vòng chấn) nữa. ----
+CREAM = (255, 246, 232)
+def cel_ball(img, cx, cy, r, a=1.0, rim=(255, 104, 70), lobes=1, seed=0, bolt=0.0, halo=1.0):
+    """1 quả nổ: quầng rim -> viền rim -> thân kem phẳng (cầu đôi nếu lobes=2). bolt 0..1 = tia sét xanh trắng toả"""
+    if r < 1.5 or a <= 0.01: return img
+    if halo: img = glowdot(img, cx, cy, r * 1.9, rim, .85 * a * halo)
+    rr = rng(seed); C = [(0.0, 0.0, r)]
+    for i in range(lobes - 1):
+        an = rr.uniform(-.5, .5) + (0 if i % 2 == 0 else math.pi); C.append((math.cos(an) * r * .62, math.sin(an) * r * .35, r * rr.uniform(.78, .92)))
+    R = int(max(abs(x) + q for x, y, q in C) * 1.2 + 6); S = 2 * R
+    lay = Image.new('L', (S, S), 0); d = ImageDraw.Draw(lay)
+    for x, y, q in C: d.ellipse([R + x - q, R + y - q, R + x + q, R + y + q], fill=255)
+    rim_m = lay.filter(ImageFilter.GaussianBlur(max(1, r * .07))).point(lambda v: min(255, int(v * 2.2)))
+    body = lay.filter(ImageFilter.GaussianBlur(max(.6, r * .025)))
+    x0, y0 = round(cx - R), round(cy - R)
+    if a < 1: rim_m = rim_m.point(lambda v: int(v * a)); body = body.point(lambda v: int(v * a))
+    img.paste(Image.new('RGB', (S, S), rim), (x0, y0), rim_m)
+    img.paste(Image.new('RGB', (S, S), CREAM), (x0, y0), body)
+    img = glowdot(img, cx - r * .15, cy - r * .2, r * .7, (255, 255, 255), .5 * a)
+    if bolt > 0:   # tia sét xanh trắng gãy khúc toả từ mép
+        d = ImageDraw.Draw(img); rb = rng(seed * 7 + 3)
+        for i in range(14):
+            an = rb.uniform(0, 6.283); L = r * rb.uniform(.35, .8) * bolt; P = []
+            for j in range(5):
+                q = r * .95 + L * j / 4; jit = rb.uniform(-.08, .08)
+                P.append((cx + math.cos(an + jit) * q, cy + math.sin(an + jit) * q))
+            d.line(P, fill=(196, 226, 255), width=max(1, round(r * .018)))
+    return img
+
+def star_flare(img, x, y, L, k=1.0, col=(255, 236, 214)):
+    """đốm sáng 4–6 tia (nhịp tối trước khi nổ)"""
+    if L < 2: return img
+    img = glowdot(img, x, y, L * .9, (255, 170, 110), .8 * k)
+    d = ImageDraw.Draw(img); q = max(1, L * .05)
+    for an, ln in ((0, 1), (math.pi / 2, .75), (math.pi / 4, .4), (-math.pi / 4, .4)):
+        ca, sa = math.cos(an), math.sin(an)
+        d.polygon([(x - ca * L * ln, y - sa * L * ln), (x - sa * q, y + ca * q), (x + ca * L * ln, y + sa * L * ln), (x + sa * q, y - ca * q)], fill=col)
+    return glowdot(img, x, y, L * .25, (255, 255, 255), 1.0 * k)
+
+def ring_band(img, cx, cy, rx, ry, th, a=.85, col=(226, 228, 236), seg=9, seed=0, ph=0.0, half=None):
+    """vành dẹt như Thổ tinh / vòng mây vỡ quanh chân vòm nổ (vẽ thành từng cung đứt quãng).
+    half='back' = nửa sau (vẽ TRƯỚC quả cầu) · 'front' = nửa trước (vẽ SAU quả cầu)"""
+    if rx < 4 or a <= 0: return img
+    lay = Image.new('L', img.size, 0); d = ImageDraw.Draw(lay); r = rng(seed)
+    for i in range(seg):
+        a0 = 360 * i / seg + ph + r.uniform(-8, 8); a1 = a0 + 360 / seg * r.uniform(.55, .85)
+        w = max(1, round(th * r.uniform(.6, 1.2)))
+        d.arc([cx - rx, cy - ry, cx + rx, cy + ry], a0, a1, fill=255, width=w)
+    lay = lay.filter(ImageFilter.GaussianBlur(max(.8, th * .3)))   # mép mềm như dải mây
+    if half:
+        cut = Image.new('L', img.size, 0); y = int(cy)
+        ImageDraw.Draw(cut).rectangle([0, 0, W, y] if half == 'back' else [0, y, W, H], fill=255)
+        lay = ImageChops.multiply(lay, cut)
+    if a < 1: lay = lay.point(lambda v: int(v * a))
+    img.paste(Image.new('RGB', img.size, col), (0, 0), lay); return img
+
+def wind_arcs(img, cx, cy, R, t, n=7, a=.8, seed=0, col=(236, 240, 250)):
+    """vệt gió cong trắng quét quanh vòm nổ (vẽ trên 2 nhịp)"""
+    lay = Image.new('L', img.size, 0); d = ImageDraw.Draw(lay); r = rng(seed)
+    for i in range(n):
+        rr_ = R * r.uniform(1.02, 1.45) + on2(t) * R * .012 * r.uniform(.5, 1.5)
+        a0 = r.uniform(190, 330) + on2(t) * r.uniform(-1.5, 1.5); a1 = a0 + r.uniform(25, 70)
+        d.arc([cx - rr_, cy - rr_ * .92, cx + rr_, cy + rr_ * .92], a0, a1, fill=255, width=max(2, round(R * r.uniform(.012, .03))))
+    lay = lay.filter(ImageFilter.GaussianBlur(max(1, R * .006)))
+    if a < 1: lay = lay.point(lambda v: int(v * a))
+    img.paste(Image.new('RGB', img.size, col), (0, 0), lay); return img
+def ease_in(t): return t * t * t

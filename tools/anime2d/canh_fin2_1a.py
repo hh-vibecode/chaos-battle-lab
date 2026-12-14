@@ -101,7 +101,7 @@ def s_wide(t, f):
     base = stage2('vast', s=1.0, fx=.5, fy=.41, f=f, mid=lambda im, hy: friend_at(im, fx_, hy - H * .05, fw, f))
     hy = hy_now()
     crowd(base, f, -1, 90, .455, .72, .64, 1.02, .03, 11, ts, .5, front=[(.66, .70, 'DM_brute', 1), (.64, .73, 'cine:FIN_AKA_NINJA.png', 2), (.68, .68, CV, 3)])
-    crowd(base, f, +1, 70, .455, .72, -.02, .36, .03, 12, ts, .5, front=[(.60, .26, 'buffdoge', 3), (.58, .30, 'gigachad', 2), (.69, .33, 'chillguy', 0), (.66, .29, 'boxingcat', 1)])
+    crowd(base, f, +1, 70, .455, .72, -.02, .36, .03, 12, ts, .5, front=[(.60, .26, 'buffdoge', 3), (.58, .30, 'gigachad', 2), (.69, .33, 'chillguy', 0), (.66, .29, 'huhcat', 1)])
     k = 1.0 if t < 24 else (1 - ease_io(min(1, (t - 24) / 31)))   # 1 = nhìn mặt, 0 = nhìn 2 phe
     if k > 0:
         fh = fw * FR_AR; E = int(fh - (hy - H * .05) + H * .06)   # khung trên cùng chừa đỉnh tai
@@ -128,7 +128,7 @@ def s_good(t, f):
     """máy chạy ngang theo hàng đầu phe thiện (nền trôi sang trái)"""
     img = stage2('ground', s=1.25, fx=.28 + .34 * t / 36, fy=.62, f=f * 3)
     img = streaks(img, f, W * .95, H * .5, W * .05, H * .5, n=28, spread=H * .35, a=120, seed=71)
-    img = runrow(img, f, +1, [('popcat', .13, .80, 1.1), ('boxingcat', .87, .82, 2.4), ('berserkcat', .30, .88, .4), ('buffdoge', .70, .62, 2.0), ('chillguy', .50, .97, 0)], .72)
+    img = runrow(img, f, +1, [('popcat', .13, .80, 1.1), ('samuraicheems', .87, .82, 2.4), ('berserkcat', .30, .88, .4), ('buffdoge', .70, .62, 2.0), ('chillguy', .50, .97, 0)], .72)
     img = cin(img, f, dark=.5)
     dx, dy = shake(f, px(3)); return offset(img, dx, dy)
 

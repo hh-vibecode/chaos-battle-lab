@@ -78,15 +78,6 @@ def s_bk(t, f):
     return img
 
 # ---------- 2. Bat ném bom, Pop thổi ngược ----------
-_BOOM = None
-def boom_frame(i):
-    """khung nổ Blender (lửa -> khói), i = số khung 0..49"""
-    global _BOOM
-    if _BOOM is None:
-        import json
-        js = json.load(open(os.path.join(CINE, 'VFX_BOOM_SIM_FIRE.json'))); sh = Image.open(os.path.join(CINE, 'VFX_BOOM_SIM_FIRE.png')).convert('RGBA'); _BOOM = (js, sh)
-    js, sh = _BOOM; i = max(0, min(js['frames'] - 1, int(i))); c, r = i % js['cols'], i // js['cols']
-    return sh.crop((c * js['px'], r * js['ph'], (c + 1) * js['px'], (r + 1) * js['ph']))
 def batarang(img, x, y, s, rot, blink):
     """boomerang dơi (vật rắn đơn giản: bóng đen viền mực) + đèn đỏ nháy"""
     pts = [(-1, 0), (-.55, -.32), (-.35, -.1), (0, -.38), (.35, -.1), (.55, -.32), (1, 0), (.3, .12), (0, .32), (-.3, .12)]
@@ -130,10 +121,10 @@ def s_pop(t, f):
             if 0 <= u <= 1:
                 o = pop_o(min(7, int(u * 8))); s = px(70) * (1 + u * 1.6)
                 stamp(img, o, px_pop + h * .25 + (W * .3) * u, my + s * .5, s, alpha=1 - u * .5)
-    # NỔ ngay mặt Bat (khung Blender) + loé
+    # NỔ ngay mặt Bat: cầu kem trắng mép cam kiểu Bom Vĩ Thú (anh 14/12 — bỏ tấm nổ Blender mẫu cũ) + loé
     if t >= 26:
-        k = t - 26; fr = boom_frame(3 + k * .62); bw = W * .62
-        stamp(img, fr, px_bat, gy + h * .05, bw * fr.height / fr.width)
+        k = t - 26; r = h * .62 * ease_out(clamp01(k / 4)); a = 1 - clamp01((k - 16) / 12)
+        img = cel_ball(img, px_bat, gy - h * .5, r, a=a, rim=(255, 104, 70), lobes=2, seed=3, bolt=max(0, 1 - k / 5))
         img = glowdot(img, px_bat, gy - h * .5, px(260) * max(0, 1 - k / 10), (255, 200, 120), 1.3)
     img = finish(img, f, px(14) * max(0, 1 - (t - 26) / 24) if t >= 26 else (px(3) if 13 <= t < 20 else 0))
     if t == 26: img = white(img, .9)
