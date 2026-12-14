@@ -221,6 +221,7 @@ window.ASSET_GROUP={
 "assets/avatars/jotarocat/avatarUrl.webp": "jotarocat",
 "assets/avatars/jotarocat/thumb.webp": "critical",
 "assets/img/jotarocat/JT_STAND.webp": "jotarocat",
+"assets/img/jotarocat/JT_STAND_ATK.webp": "jotarocat",
 "assets/img/jotarocat/JT_ARM.webp": "jotarocat",
 "assets/audio/jt_ora.mp3": "jotarocat",
 "assets/audio/jt_oraora.mp3": "jotarocat",
