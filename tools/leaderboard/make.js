@@ -74,6 +74,11 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/[()]/g, 
   const rows = Object.entries(st).map(([k, s]) => ({ key: k, name: NAME[k] || short(DEFS[k] || k), img: '../../' + avatar(k), ...s }))
     .sort((a, b) => played(b) - played(a) || b.w - a.w || a.l - b.l || b.d - a.d || a.name.localeCompare(b.name));
   let rk = 0; rows.forEach((x, i) => { const p = rows[i - 1]; if (!played(x)) { x.rk = null; return; } if (!p || p.w !== x.w || p.l !== x.l || p.d !== x.d) rk++; x.rk = rk; });   // (anh 03/12) bằng điểm = cùng số, hạng sau +1 (1,2,2,3), KHÔNG nhảy cóc theo số con (1,2,2,4)
+  // ▲▼ (anh 14/12) lên / xuống hạng so tuần trước: xếp lại bảng BỎ các Short mới khoá trong 7 ngày gần nhất (pubAt) → mv = số hạng lên (+) / xuống (−) · 'new' = tuần này mới có trận đầu
+  { const from = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10), o = {};
+    for (const m of list) if (!(m.pubAt && m.pubAt >= from)) { const W = new Set(m.win); for (const t of m.teams) for (const k of t) { const q = o[k] || (o[k] = { k, w: 0, l: 0, d: 0 }); if (!W.size) q.d++; else if (W.has(k)) q.w++; else q.l++; } }
+    let r0 = 0; Object.values(o).sort((a, b) => b.w - a.w || a.l - b.l || b.d - a.d).forEach((x, i, A) => { const p = A[i - 1]; if (!p || p.w !== x.w || p.l !== x.l || p.d !== x.d) r0++; x.rk = r0; });
+    for (const x of rows) x.mv = x.rk == null ? null : o[x.key] ? o[x.key].rk - x.rk : 'new'; }
   const d = new Date(), dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0'), stamp = `${dd}-${mm}-${d.getFullYear()}`;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   // 2 ảnh 9:16 (anh 18/11: dài quá → chia 2 bảng, không dồn nhỏ): ảnh 1 = bục top 3 + CUT-3 hạng kế · ảnh 2 = phần còn lại

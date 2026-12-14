@@ -57,19 +57,25 @@ body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);position:rel
 .chip.w{color:var(--win);border:2px solid rgba(56,224,123,.5)} .chip.l{color:var(--loss);border:2px solid rgba(255,90,110,.5)} .chip.d{color:var(--draw);border:2px solid rgba(169,163,201,.45)}
 /* bảng còn lại: 2 cột */
 .cols{display:flex;align-items:center;justify-content:space-between;margin:26px 8px 10px;font-size:15px;color:var(--mute);letter-spacing:2px}
-.cols .h{display:flex;gap:0;width:calc(50% - 10px);justify-content:space-between;padding:0 16px 0 18px}
+.cols .h{display:flex;gap:0;width:calc(50% - 10px);justify-content:space-between;padding:0 25px 0 18px}
 .cols .h span:last-child{display:flex;gap:22px}
 .list{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;column-gap:20px;row-gap:var(--gap,8px);align-content:start}
-.row{display:flex;align-items:center;gap:12px;height:var(--rh,58px);padding:0 14px 0 12px;border-radius:14px;
+.row{display:flex;align-items:center;gap:8px;height:var(--rh,58px);padding:0 14px 0 12px;border-radius:14px;
   background:linear-gradient(90deg,rgba(26,58,104,.86),rgba(12,30,62,.86));border:1.5px solid rgba(190,225,255,.28)}
-.row .n{font-family:'Press Start 2P',monospace;font-size:16px;color:#cfe6ff;width:40px;text-align:center}
+.row .n{font-family:'Press Start 2P',monospace;font-size:16px;color:#cfe6ff;width:36px;text-align:center}
 .row .a{width:calc(var(--rh,58px) - 10px);height:calc(var(--rh,58px) - 10px);border-radius:12px;flex:none;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 40%,#2c5a94,#0b1a36 80%)}
 .row .a{overflow:hidden} .row .a img{max-width:90%;max-height:90%;object-fit:contain}
-.row .t{flex:1;min-width:0;font-weight:800;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .s{display:flex;gap:6px;font-family:'Press Start 2P',monospace;font-size:15px}
-.row .s i{font-style:normal;width:34px;text-align:center;padding:7px 0 6px;border-radius:8px;background:rgba(5,14,32,.65)}
+.row .t{flex:1;min-width:0;font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{display:flex;gap:5px;font-family:'Press Start 2P',monospace;font-size:15px}
+.row .s i{font-style:normal;width:32px;text-align:center;padding:7px 0 6px;border-radius:8px;background:rgba(5,14,32,.65)}
 .row.z{opacity:.5} .row .s .w{color:var(--win)} .row .s .l{color:var(--loss)} .row .s .d{color:var(--draw)}
+/* ▲▼ lên / xuống hạng so tuần trước (anh 14/12) */
+.m{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:38px;font-family:'Press Start 2P',monospace;font-size:13px;font-style:normal;color:#7f93b8}
+.m::before{content:'';width:0;height:0} .m.up{color:var(--win)} .m.dn{color:var(--loss)} .m.nw{color:var(--gold);font-size:10px}
+.m.up::before{border:7px solid transparent;border-top:0;border-bottom:11px solid var(--win)} .m.dn::before{border:7px solid transparent;border-bottom:0;border-top:11px solid var(--loss)}
+.m.eq::before{width:12px;height:3px;border-radius:2px;background:#5d7096} .m.nw::before,.m.no::before{display:none}
+.pod .m{width:auto;font-size:19px;margin-left:12px;gap:6px} .pod .m.up::before{border-width:0 10px 15px} .pod .m.dn::before{border-width:15px 10px 0} .pod .m.eq::before{width:18px;height:4px} .pod .m.nw{font-size:15px}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:800;font-size:20px;color:var(--mute)}
 .foot .h{color:#cfe6ff}
 </style>
@@ -92,12 +98,13 @@ body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);position:rel
 //   rows = MỌI meme đã xếp hạng (rk null = chưa đấu trận nào → cuối bảng, mờ) · ảnh 1: bục top 3 + rows[3..cut) · ảnh 2: rows[cut..)
 function render(LB){
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const mv=x=>x.rk==null?'<span class="m no"></span>':x.mv==='new'?'<span class="m nw">NEW</span>':x.mv>0?`<span class="m up">${x.mv}</span>`:x.mv<0?`<span class="m dn">${-x.mv}</span>`:'<span class="m eq"></span>';
   document.getElementById('sub').innerHTML=`<b>${esc(LB.period)}</b> · ${LB.matches} MATCHES · UPDATED ${esc(LB.updated)}`;
   const rows=LB.rows, pod=document.getElementById('podium'), first=LB.page===1;
   if(first){ const top=rows.slice(0,3), order=[1,0,2];
     pod.innerHTML=order.filter(i=>top[i]).map(i=>{ const x=top[i], c='r'+(i+1);
       return `<div class="pod ${c}">${i===0?'<div class="crown">👑</div>':''}<div class="rk px">${x.rk}</div>
-        <div class="ava"><img src="${esc(x.img)}"></div><div class="nm">${esc(x.name)}</div>
+        <div class="ava"><img src="${esc(x.img)}"></div><div class="nm">${esc(x.name)}${mv(x)}</div>
         <div class="rec"><span class="chip w">${x.w}W</span><span class="chip l">${x.l}L</span><span class="chip d">${x.d}D</span></div></div>`; }).join(''); }
   else pod.style.display='none';
   const rest=first?rows.slice(3,LB.cut):rows.slice(LB.cut), half=Math.ceil(rest.length/2), list=document.getElementById('list');
@@ -105,7 +112,7 @@ function render(LB){
   // hàng cỡ vừa phải (không dồn nhỏ — anh 18/11): tối đa 60px, chỉ co khi trang quá nhiều
   const avail=list.getBoundingClientRect().height || 1000, gap=half>30?5:8, rh=Math.max(34,Math.min(60,Math.floor((avail-gap*(half-1))/half)));   // (14/12) nhiều meme hơn → dòng thấp lại cho vừa khung, không tràn viền
   list.style.setProperty('--rh',rh+'px'); list.style.setProperty('--gap',gap+'px');
-  list.innerHTML=rest.map(x=>`<div class="row${x.rk==null?' z':''}"><span class="n">${x.rk==null?'–':x.rk}</span><span class="a"><img src="${esc(x.img)}"></span>
+  list.innerHTML=rest.map(x=>`<div class="row${x.rk==null?' z':''}"><span class="n">${x.rk==null?'–':x.rk}</span>${mv(x)}<span class="a"><img src="${esc(x.img)}"></span>
     <span class="t">${esc(x.name)}</span><span class="s"><i class="w">${x.w}</i><i class="l">${x.l}</i><i class="d">${x.d}</i></span></div>`).join('');
   document.getElementById('tot').textContent=`${rows.length} MEMES · ${LB.page}/${LB.pages}`;
   drawNoel();
