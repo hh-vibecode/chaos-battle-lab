@@ -22,15 +22,15 @@ for (const m of G.matchAll(/(\w+):\s*\{\s*key:'(\w+)',\s*defaultName:'([^']*)'/g
 const short = n => n.split(' - ')[0].trim();
 const BY_NAME = {}; for (const k in DEFS) BY_NAME[short(DEFS[k]).toLowerCase()] = k;
 Object.assign(BY_NAME, { 'stalin': 'stalincat', 'drooling cat': 'droolingcat', 'jonin cheems': 'samuraicheems', 'joninn cheems': 'samuraicheems',
-  'fine dog': 'finedog', 'skyrim guard': 'windguy', 'commeowder': 'commandercat', 'joseph catlin': 'stalincat', 'gojo cat': 'mewingcat', 'giant friend': 'friendeldritch', 'friend eldritch': 'friendeldritch', 'mosquito violin': 'mosquitoviolin', 'u i a cat': 'uiacat' });
+  'fine dog': 'finedog', 'skyrim guard': 'windguy', 'commeowder': 'commandercat', 'joseph catlin': 'stalincat', 'gojo cat': 'mewingcat', 'giant friend': 'friendeldritch', 'friend eldritch': 'friendeldritch', 'mosquito violin': 'mosquitoviolin', 'yelling woman': 'yellingwomen', 'crying cat': 'cryingcat', 'u i a cat': 'uiacat' });
 // ⚠️ (23/11 anh: "giant friend chưa thua trận nào") "Friend" trong tiêu đề = Friend THƯỜNG (`friend`, "Maybe Not A Friend"). Giant Friend (`friendeldritch`) cũng hay đặt tiêu đề "Friend"
 //    → video nào là Giant Friend thì ghi đội cụ thể vào results.json: "teams":[["friendeldritch"],…] (make.js ưu tiên teams hơn tiêu đề). Soát bằng khung đầu trận (tên phụ dưới tên).
-const NAME = { friendeldritch: 'Giant Friend', finedog: 'Fine Dog', samuraicheems: 'Jonin Cheems', droolingcat: 'Drooling Cats' };   // tên hiện trên bảng
+const NAME = { cryingcat: 'Crying Cat', friendeldritch: 'Giant Friend', finedog: 'Fine Dog', samuraicheems: 'Jonin Cheems', droolingcat: 'Drooling Cats' };   // tên hiện trên bảng
 const HIDE = new Set(['trainingdummy', 'fanchar']);   // không phải meme đấu thật
 // avatar: đúng ảnh game dùng (_mcDefaultAvatars), không có thì assets/avatars/<key>/avatarUrl.*
 const AVM = {}; for (const m of ((G.match(/const _mcDefaultAvatars=\{([^\n]*)/) || [])[1] || '').matchAll(/(\w+):\s*'([^']+)'/g)) AVM[m[1]] = m[2];
 AVM.arabiccat = AVM.arabiccat || (G.match(/const AR_FR=\[\s*'([^']+)'/) || [])[1];
-const avatar = k => { if (AVM[k]) return AVM[k]; for (const f of ['avatarUrl.webp', 'avatarUrl.png', 'thumb.webp']) if (fs.existsSync(path.join(ROOT, 'assets/avatars', k, f))) return `assets/avatars/${k}/${f}`; return ''; };
+const avatar = k => { if (AVM[k]) return AVM[k]; for (const f of ['avatarUrl.webp', 'avatarUrl.png', 'avatar_v2.webp', 'thumb.webp']) if (fs.existsSync(path.join(ROOT, 'assets/avatars', k, f))) return `assets/avatars/${k}/${f}`; return ''; };
 
 function edgePath() { const c = process.platform === 'win32'
     ? ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe']
@@ -44,7 +44,8 @@ function shorts() {
   return (JSON.parse(raw).entries || []).map(e => ({ id: e.id, title: e.title || '' }));
 }
 // "A & B vs C - Meme Battle" → [['a','b'],['c']] (null = tên lạ)
-const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+.*$/, '')   // (29/11) bỏ tiền tố "High speed battle:", hashtag, mọi đuôi " - …"
+const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/[()]/g, '')   // (14/12) đội viết trong ngoặc: 'A vs (B & C & D) - Meme Battle 1vs3'
+  .replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+.*$/, '')   // (29/11) bỏ tiền tố "High speed battle:", hashtag, mọi đuôi " - …"
   .split(/\s+vs\.?\s+/i).map(s => s.split(/\s*&\s*/).map(n => BY_NAME[n.trim().toLowerCase()] || null));
 
 (async () => {

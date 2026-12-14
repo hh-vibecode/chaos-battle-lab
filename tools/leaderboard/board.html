@@ -103,7 +103,7 @@ function render(LB){
   const rest=first?rows.slice(3,LB.cut):rows.slice(LB.cut), half=Math.ceil(rest.length/2), list=document.getElementById('list');
   list.style.gridTemplateRows=`repeat(${half},auto)`;
   // hàng cỡ vừa phải (không dồn nhỏ — anh 18/11): tối đa 60px, chỉ co khi trang quá nhiều
-  const avail=list.getBoundingClientRect().height || 1000, gap=8, rh=Math.max(40,Math.min(60,Math.floor((avail-gap*(half-1))/half)));
+  const avail=list.getBoundingClientRect().height || 1000, gap=half>30?5:8, rh=Math.max(34,Math.min(60,Math.floor((avail-gap*(half-1))/half)));   // (14/12) nhiều meme hơn → dòng thấp lại cho vừa khung, không tràn viền
   list.style.setProperty('--rh',rh+'px'); list.style.setProperty('--gap',gap+'px');
   list.innerHTML=rest.map(x=>`<div class="row${x.rk==null?' z':''}"><span class="n">${x.rk==null?'–':x.rk}</span><span class="a"><img src="${esc(x.img)}"></span>
     <span class="t">${esc(x.name)}</span><span class="s"><i class="w">${x.w}</i><i class="l">${x.l}</i><i class="d">${x.d}</i></span></div>`).join('');

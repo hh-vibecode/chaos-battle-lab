@@ -2648,6 +2648,28 @@
    "t": 24.6,
    "src": "render",
    "at": "2026-12-12T10:54:24.179Z"
+  },
+  {
+   "title": "Jotaro Cat vs Boxing Cat",
+   "k": "jotaro cat vs boxing cat",
+   "win": [
+    "jotarocat"
+   ],
+   "seed": 4,
+   "t": 30.1,
+   "src": "render",
+   "at": "2026-12-14T04:55:45.082Z"
+  },
+  {
+   "title": "Jotaro Cat vs Boxing Cat",
+   "k": "jotaro cat vs boxing cat",
+   "win": [
+    "jotarocat"
+   ],
+   "seed": 3,
+   "t": 29.2,
+   "src": "render",
+   "at": "2026-12-14T04:58:49.889Z"
   }
  ]
 }

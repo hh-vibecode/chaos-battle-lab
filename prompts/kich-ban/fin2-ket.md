@@ -109,4 +109,10 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 - KB04: Chaos Chill phải đen kịt cả áo quần như KB03 (khung phác còn giữ màu áo quần).
 - KB14: cột sáng phong ấn chiếu từ mặt đất LÊN (khung phác có đầu nhọn chĩa xuống).
 - KB15: bỏ vách núi tạc mặt người ở hậu cảnh.
-- Trạng thái: CHỜ ANH DUYỆT, chưa dựng cảnh nào.
+
+## ✅ ANH CHỐT (14/12 trưa)
+1. Máu / thương tích: KHÔNG cần né, làm bình thường, nhưng NHẸ NHÀNG, không quá căng (có thể có chút máu / vết thương kiểu anime, không cận cảnh ghê).
+2. Gigachad: tia laze BẮN MẤT NỬA NGƯỜI → phần còn lại TAN DẦN thành tro; lúc hồi sinh = QUAY NGƯỢC đúng đoạn đó.
+3. KHÔNG làm đoạn thử trước → dựng thẳng theo thứ tự từ cảnh 1, xong cảnh nào đưa anh xem cảnh đó (mỗi cảnh 1 file riêng).
+4. (anh 14/12 trưa) 2D CHỈ dùng cho giao tranh CHILL GUY vs DEPRESSED (cảnh 1.3 → 3.4), và LỒNG VÀO vài khoảnh khắc như cú đấm cuối của Boxing Cat (6.4–6.5), cú nện sao băng của Doge (5.7). MỌI phần còn lại dựng kiểu CŨ (ảnh meme gốc) → cột "Kiểu" trong bảng trên phải đọc theo dòng này.
+   Trạng thái: TẠM DỪNG (anh bảo làm leaderboard trước). Đã vẽ: model Chill 2D, model Chud 2D, 2 nền 2D (tools/anime2d/ref/fin2/).
