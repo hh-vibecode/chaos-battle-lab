@@ -5,6 +5,13 @@
 - Thay người: **Chill Guy = người TẤN CÔNG**, **Depressed = người ĂN ĐÒN**.
 - **Effect dùng được NGUYÊN càng tốt** (chỉ xoá người gốc, đặt meme vào).
 
+## ⭐ Dáng Chaos Chill (anh dặn 14/12 tối — LÀM SAU, xong cảnh 1 đã)
+- Chaos Chill = **DẠNG TRƯỞNG THÀNH** của Chill Guy, kiểu Gon hoá người lớn trong Hunter x Hunter: cao lớn hẳn, cơ bắp,
+  tai / lông dài bốc ngược lên, mặt vẫn là Chill Guy (mõm dài, mũi đen to, mắt lim dim → mở trừng). Lý do anh chọn: là dáng MỚI
+  nên **vẽ linh hoạt** được mọi tư thế / góc (2D GPT model sheet riêng), thay cho "bóng đen viền đỏ giữ nguyên dáng Chill thường" ghi trong kịch bản.
+- Chỉ lấy Ý (hoá trưởng thành, áp lực khủng khiếp, tóc dài bốc lên), KHÔNG chép thiết kế / áo / mặt của Gon — vẫn là Chill Guy (áo len xám rách, quần jean, giày đỏ…).
+- Việc khi làm: model sheet `chaos_model` (GPT, skill `anime-2d` mục 3a, ref = `chill_model` + mô tả trưởng thành) → anh duyệt → các tư thế cho 2.3–2.7 + chỗ thay người trong 4 đoạn UNO.
+
 ## 4 đoạn trong Kho VFX (`meme-anime-lab/lab/kho-vfx.json`, nhóm `hon-loan`, đều "cần xoá tay khi dùng")
 Nguồn: YouTube Shorts `smcNfL89brM` (When you win in UNO No Mercy — Legendary Jay). File: `D:\meme-anime-lab-videos\kho-vfx\<id>\cat.mp4` (+ R2 `kho-vfx`). Cả 4 là video DỌC 1440×2560.
 

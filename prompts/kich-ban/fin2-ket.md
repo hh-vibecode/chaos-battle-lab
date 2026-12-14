@@ -101,7 +101,7 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 ## Em đề xuất / cần anh chốt
 1. **Hình máu / mất chân tay / móc mắt:** làm bằng bóng đen 2 màu + tro sáng, đốm sáng thay cho máu → vẫn nặng đô mà không bị YouTube giới hạn tuổi. Anh muốn thấy máu thật thì bảo em.
 2. **Gigachad:** rã như TƯỢNG ĐÁ thành tro (hợp ảnh đen trắng gốc) thay vì nhát cắt kiểu Toji. Lúc hồi sinh cho tro bay ngược là khớp luôn.
-3. **Chaos Chill Guy:** bóng đen kịt + viền đỏ + mắt trắng đỏ, áo quần vẫn nhận ra. Chỉ 1 dạng, dùng xuyên cảnh 2–3.
+3. **Chaos Chill Guy:** ~~bóng đen kịt + viền đỏ + mắt trắng đỏ~~ → (anh 14/12 tối) DẠNG TRƯỞNG THÀNH kiểu Gon hoá người lớn, vẽ 2D linh hoạt → `docs/notes/fin2-chaos-no-mercy.md` mục ⭐. Làm sau cảnh 1.
 4. **Dạng 3 của Friend** lấy đúng ảnh FORM 3 đang có trong game (Giant Friend).
 5. Làm thử trước 1 đoạn để chốt chất: em đề xuất **2.3 → 2.4** (xích đứt, hoá Chaos, đấm vỡ khiên, ~8s).
 
