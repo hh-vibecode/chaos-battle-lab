@@ -14,7 +14,7 @@ Buff Doge GẤP 3 meme thường (luật gốc), Gigachad 1.7, quỷ theo DSC. B
 import cu
 from cu import *
 
-SH = Shots([('wide', 84), ('good', 36), ('evil', 36), ('close', 24), ('clash', 60)])
+SH = Shots([('wide', 84), ('good', 36), ('evil', 36), ('close', 31), ('flash', 10)])   # anh 14/12: lao vào nhau -> LOÉ -> chuyển cảnh luôn (bỏ shot tường bụi đông người)
 SEC = lambda n: SH.start[n] / FPS
 
 # ---------- diễn viên + cỡ ----------
@@ -33,9 +33,9 @@ def G(k):
 def E(k): return S(k, 'demon') if k.startswith('DM_') else S(k, 'demon', maxh=900)
 DUST = dict(col=(64, 46, 52), lit=(150, 104, 92))   # bụi xám nâu, mặt trên hắt ánh trời đỏ (không hồng)
 
-def bob(f, ph, amp=.045):
-    """nhịp chạy: nảy theo 2 nhịp, nghiêng người lao tới"""
-    b = abs(math.sin(on2(f) * .5 + ph)); return -b * amp, (b - .5) * 4
+def bob(f, ph, amp=.045, rate=1.0):
+    """nhịp chạy: nảy theo 2 nhịp, nghiêng người lao tới. rate > 1 = bước dồn nhanh hơn"""
+    b = abs(math.sin(on2(f) * .5 * rate + ph)); return -b * amp, (b - .5) * 4
 def stage2(name, **kw):
     img = stage(name, **kw); a2d.LAST['name'] = name; return img
 def hy_now():
@@ -45,13 +45,13 @@ def kick(img, x, y, r, f, seed):
     for i in range(2):
         puff(img, x - rr.uniform(.2, 1.2) * r, y - rr.uniform(.1, .4) * r, r * rr.uniform(.55, .9), seed=seed + i, a=.5, **DUST)
     return img
-def actor(img, f, k, side, x, gy, h, ph, lean=6, dust=True):
-    dy, rot = bob(f, ph)
+def actor(img, f, k, side, x, gy, h, ph, lean=6, dust=True, rate=1.0):
+    dy, rot = bob(f, ph, rate=rate)
     if dust and h > 18: kick(img, x - side * h * .28, gy, h * .2, f, int(ph * 100))
     ground_shadow(img, x, gy, h * .3, .55)
     return stamp(img, G(k) if side > 0 else E(k), x, gy + dy * h, h, rot=-side * (lean + rot))
 
-def crowd(img, f, side, n, v0, v1, u0, u1, spd, seed, tsec, C, front=()):
+def crowd(img, f, side, n, v0, v1, u0, u1, spd, seed, tsec, C, front=(), rate=1.0, lean=6):
     """1 phe (toạ độ NỀN: v sâu, u ngang), chạy theo hướng side. Cỡ theo luật chung."""
     r = rng(seed); hy = hy_now(); L = []
     for i in range(n):
@@ -60,7 +60,7 @@ def crowd(img, f, side, n, v0, v1, u0, u1, spd, seed, tsec, C, front=()):
     for v, u, k, ph in sorted(L):
         x, y = M(u, v); h = max(0, y - hy) * C * SZ(k)
         if h < 3 or x < -h or x > W + h: continue
-        actor(img, f, k, side, x, y, h, ph)
+        actor(img, f, k, side, x, y, h, ph, rate=rate, lean=lean)
     return img
 
 # ---------- Friend KHỔNG LỒ (anh 14/12: "friend nó khổng lồ mà") — cỡ thành phố như cuối Part 1 ----------
@@ -121,78 +121,50 @@ def s_wide(t, f):
 def runrow(img, f, side, cast, C):
     hy = hy_now()
     for k, x, gyf, ph in sorted(cast, key=lambda c: c[2]):
-        gy = H * gyf; actor(img, f, k, side, W * x, gy, (gy - hy) * C * SZ(k), ph, lean=8)
+        gy = H * gyf; actor(img, f, k, side, W * x, gy, (gy - hy) * C * SZ(k), ph, lean=10, rate=1.6)
     return img
 
 def s_good(t, f):
     """máy chạy ngang theo hàng đầu phe thiện (nền trôi sang trái)"""
-    img = stage2('ground', s=1.25, fx=.32 + .2 * t / 36, fy=.62, f=f * 3)
-    img = streaks(img, f, W * .95, H * .5, W * .05, H * .5, n=18, spread=H * .3, a=90, seed=71)
+    img = stage2('ground', s=1.25, fx=.28 + .34 * t / 36, fy=.62, f=f * 3)
+    img = streaks(img, f, W * .95, H * .5, W * .05, H * .5, n=28, spread=H * .35, a=120, seed=71)
     img = runrow(img, f, +1, [('popcat', .13, .80, 1.1), ('boxingcat', .87, .82, 2.4), ('berserkcat', .30, .88, .4), ('buffdoge', .70, .62, 2.0), ('chillguy', .50, .97, 0)], .72)
     img = cin(img, f, dark=.5)
     dx, dy = shake(f, px(3)); return offset(img, dx, dy)
 
 def s_evil(t, f):
-    img = stage2('ground', s=1.25, fx=.68 - .2 * t / 36, fy=.62, f=-f * 3, mid=lambda im, hy: friend_at(im, W * (.58 - .04 * t / 36), hy - H * .03, W * 1.5, f))   # chân Friend sừng sững sau phe ác
-    img = streaks(img, f, W * .05, H * .5, W * .95, H * .5, n=18, spread=H * .3, a=90, seed=72)
+    img = stage2('ground', s=1.25, fx=.72 - .34 * t / 36, fy=.62, f=-f * 3, mid=lambda im, hy: friend_at(im, W * (.58 - .04 * t / 36), hy - H * .03, W * 1.5, f))   # chân Friend sừng sững sau phe ác
+    img = streaks(img, f, W * .05, H * .5, W * .95, H * .5, n=28, spread=H * .35, a=120, seed=72)
     img = runrow(img, f, -1, [('DM_imp', .87, .84, 1.3), ('cine:FIN_AKA_BAT.png', .13, .82, .2), ('DM_brute', .30, .70, 2.2), ('cine:FIN_AKA_MLEM.png', .70, .86, 1.7), (CV, .50, .97, 0)], .72)
     img = cin(img, f, dark=.5)
     dx, dy = shake(f, px(3)); return offset(img, dx, dy)
 
 def s_close(t, f):
-    """máy thấp giữa bãi: 2 hàng lao vào giữa, cắt đúng lúc sắp chạm"""
-    u = t / 24; e = u ** 1.5
-    img = stage2('ground', s=1.6, fx=.5, fy=.55, f=f)
+    """máy thấp giữa bãi, đẩy dần vào: 2 hàng đầu lao vào giữa, SAU LƯNG mỗi bên là cả biển quân dồn tới (anh 14/12: phía sau đông hơn,
+    chạy nhanh hơn). Cắt đúng nhịp 2 bên chạm nhau -> s_flash."""
+    u = min(1, t / 30); e = u ** 1.3; ts = t / FPS
+    img = stage2('ground', s=1.6 + .15 * ease_io(u), fx=.5, fy=.55, f=f)
     hy = hy_now(); C = 1.1
-    img = speed_lines(img, f, W * .5, H * .58, n=60, a=80 + int(90 * u), rmin=px(260) * (1.2 - u * .6))
-    L = [('buffdoge', -.12, .70, 2), ('chillguy', .04, .95, 0)]; R = [('DM_brute', 1.12, .80, 1), (CV, .96, .95, 3)]
+    img = speed_lines(img, f, W * .5, H * .58, n=70, a=90 + int(100 * u), rmin=px(260) * (1.2 - u * .6))
+    # biển quân phía SAU 2 con đầu (chân cao hơn chân Doge -> nhỏ hơn đúng phối cảnh, không che hàng đầu), dồn về giữa
+    crowd(img, f, +1, 150, .553, .62, .05, .42, .07, 31, ts, C, rate=1.8, lean=12)
+    crowd(img, f, -1, 170, .553, .62, .58, .95, .07, 32, ts, C, rate=1.8, lean=12)
+    L = [('buffdoge', -.10, .70, 2), ('chillguy', .03, .95, 0)]; R = [('DM_brute', 1.10, .80, 1), (CV, .97, .95, 3)]
     for k, x0, gyf, ph, side in sorted([c + (1,) for c in L] + [c + (-1,) for c in R], key=lambda c: c[2]):
         lead = k in ('chillguy', CV)
-        x = W * (x0 + ((.45 if side > 0 else .55) - x0) * e * (1 if lead else .75))
+        x = W * (x0 + ((.46 if side > 0 else .54) - x0) * e * (1 if lead else .78))
         gy = H * gyf; h = (gy - hy) * C * SZ(k); im = G(k) if side > 0 else E(k)
-        if t > 3: img = afterimages(img, im, [(x - side * W * .05 * j, gy) for j in (3, 2, 1)], h, 80, (255, 170, 140))
-        actor(img, f, k, side, x, gy, h, ph, lean=10)
+        if t > 2: img = afterimages(img, im, [(x - side * W * .06 * j, gy) for j in (3, 2, 1)], h, 85, (255, 170, 140))
+        actor(img, f, k, side, x, gy, h, ph, lean=13, rate=1.8)
     img = cin(img, f, dark=.55)
-    dx, dy = shake(f, px(2 + 6 * u)); return offset(img, dx, dy)
+    dx, dy = shake(f, px(3 + 8 * u)); return offset(img, dx, dy)
 
-DEB = [(rng(300 + i).uniform(-1, 1), rng(400 + i).uniform(.55, 1.4), rng(500 + i).uniform(12, 30), rng(600 + i).uniform(0, 6)) for i in range(30)]
-FLY = [('DM_imp', -.8, 1.25, 30), ('DM_ghoul', .75, 1.1, -24), ('DM_shade', -.4, 1.45, 40), ('DM_imp', .5, 1.5, -36), ('DM_beast', 1.0, .95, 20)]
-def dust_wall(img, cx, cy, k, f):
-    """TƯỜNG BỤI liền khối toả từ điểm va chạm: nền bầu dục mềm + cuộn bụi chồng dày (không rời từng cục)"""
-    R = ease_out(min(1, k / 28)) * W * .38 + px(40); fade = 1 - .6 * min(1, k / 55)
-    soft(img, cx, cy - R * .08, R * .95, R * .26, (70, 50, 56), .7 * fade)
-    for i in range(36):
-        a = i / 36 * 2 * math.pi; rr = rng(70 + i).uniform(.7, 1.0)
-        x = cx + math.cos(a) * R * rr; y = cy + math.sin(a) * R * .24 * rr - px(18) - rng(75 + i).uniform(0, 1) * R * .12
-        puff(img, x, y, (px(50) + R * .12 * rng(80 + i).uniform(.7, 1.2)) * (.5 + .5 * fade), seed=i % 6, a=.9 * fade, **DUST)
-    for i in range(9):   # khối bốc cao ở tâm
-        puff(img, cx + rng(90 + i).uniform(-1, 1) * R * .3, cy - px(40) - rng(95 + i).uniform(0, 1) * R * .28, (px(70) + R * .1) * (.5 + .5 * fade), seed=(i + 3) % 6, a=.92 * fade, **DUST)
-    return img
+def s_flash(t, f):
+    """2 bên CHẠM: loé trắng 2 nhịp -> impact 2 màu 4 nhịp -> trắng (đoạn 1B mở từ trắng)"""
+    if t < 2 or t >= 6: return white(Image.new('RGB', (W, H)), 1)
+    return hatch_impact(s_close(30, f), inv=((t - 2) // 2) % 2 == 1)
 
-def s_clash(t, f):
-    img = stage2('ground', s=1.35, fx=.5, fy=.55, f=f, mid=lambda im, hy: friend_at(im, W * .8, hy - H * .03, W * 1.3, f))
-    cx, cy = M(.5, .66)
-    crowd(img, f, +1, 40, .60, .76, .28, .47, .02, 21, t / FPS, .6, front=[(.66, .465, 'chillguy', 0), (.63, .43, 'buffdoge', 2)])
-    crowd(img, f, -1, 46, .60, .76, .53, .74, .02, 22, t / FPS, .6, front=[(.66, .535, CV, 1), (.65, .57, 'DM_brute', 2)])
-    if t >= 2:
-        k = t - 2
-        for sk, vx, vy, spin in FLY:   # quỷ bị hất văng (cung bay, xoay mỗi 2 nhịp)
-            q = min(k, 40) / FPS; x = cx + vx * q * W * .42; y = cy - (vy * q - 1.1 * q * q) * H * .9
-            stamp(img, E(sk), x, y, H * .2 * DSC[sk[3:]], rot=spin * on2(k) / 2)
-        img = dust_wall(img, cx, cy, k, f)
-        d = ImageDraw.Draw(img); q = min(k, 46) / FPS
-        for vx, vy, sz, rot in DEB:   # đá văng: tối như đá nền + viền mực
-            x = cx + vx * q * W * .5; y = cy - (vy * q - 1.3 * q * q) * H * .95
-            if y < H + 40: debris(d, x, y, sz * U, rot + on2(k) * .25, fill=(52, 42, 54), lit=(98, 80, 92))
-        if k < 14: img = shock_ring(img, cx, cy, k * px(70), band=px(60), amp=px(14), ca=3, sq=.45)
-        img = glowdot(img, cx, cy - px(20), px(300) * max(0, 1 - k / 18), (255, 210, 170), 1.2)
-    img = embers(img, f, 30, 8)
-    img = cin(img, f)
-    if t < 2: return white(img, 1)                                   # loé trắng 2 nhịp đúng lúc chạm
-    if t < 6: return hatch_impact(img, inv=((t - 2) // 2) % 2 == 1)    # impact frame 2 màu + gạch mực
-    dx, dy = shake(f, px(16) * max(0, 1 - (t - 6) / 40)); return offset(img, dx, dy)
-
-FN = dict(wide=s_wide, good=s_good, evil=s_evil, close=s_close, clash=s_clash)
+FN = dict(wide=s_wide, good=s_good, evil=s_evil, close=s_close, flash=s_flash)
 def frame(f):
     n, t, T, u = SH.at(f); return FN[n](t, f)
 
@@ -202,10 +174,10 @@ CUES = [
     ('l2p_rumble', 3.4, .8, {}),
     ('se_whoosh_fast', SEC('good') - .05, .8, {}),
     ('se_whoosh_fast', SEC('evil') - .05, .8, {}),
-    ('l2p_riser', SEC('close') - .4, .7, {'len': 1.25, 'fout': .1}),
-    ('cine_deep_impact', SEC('clash') + .05, 1.0, {}),
-    ('se_big_explode', SEC('clash') + .1, .6, {'len': 2.4, 'fout': .6}),
-    ('se_rock_break', SEC('clash') + .45, .55, {'len': 1.9, 'fout': .5}),
+    ('l2p_rumble', SEC('close') - .2, .9, {'len': 1.5}),
+    ('l2p_riser', SEC('close') - .3, .7, {'len': 1.58, 'fout': .1}),
+    ('cine_deep_impact', SEC('flash'), 1.0, {'len': .42, 'fout': .12}),
+    ('se_big_explode', SEC('flash') + .02, .6, {'len': .4, 'fout': .12}),
 ]
 
 if __name__ == '__main__':
