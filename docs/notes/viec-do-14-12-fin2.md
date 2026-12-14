@@ -29,8 +29,8 @@
 
 | Đoạn | Shot | Kiểu | Trạng thái |
 |---|---|---|---|
-| **1A (~8,2s)** | trắng (nối BÙM Part 1) → MẶT CƯỜI Friend khổng lồ chiếm trời, lia dọc xuống thân → 2 phe lao vào dưới chân nó (3,5s) → hàng đầu phe thiện chạy (1,5s) → hàng đầu phe ác chạy (1,5s) → máy thấp, 2 con đầu lao vào + biển quân phía sau dồn tới (1,3s) → CHẠM: loé trắng + impact 2 màu → trắng, chuyển cảnh luôn (anh 14/12: không làm shot đông người sau va chạm) | cũ | ĐÃ DỰNG `tools/anime2d/canh_fin2_1a.py`, bản sửa lần 2 → chờ anh duyệt |
-| 1B (~10s) | 4 cặp, mỗi cặp ~2–2,5s: Berserk chém đôi quỷ brute (khói đen) · Bat ném bom, Pop "POP" thổi ngược lại · Buff Doge haki đấm, Catvader đỡ bằng kiếm, trượt lùi · Boxing đấm Ninja đỡ kiếm, kết bằng impact 2 màu | cũ | |
+| **1A (~8,2s)** | trắng (nối BÙM Part 1) → MẶT CƯỜI Friend khổng lồ chiếm trời, lia dọc xuống thân → 2 phe lao vào dưới chân nó (3,5s) → hàng đầu phe thiện chạy (1,5s) → hàng đầu phe ác chạy (1,5s) → máy thấp, 2 con đầu lao vào + biển quân phía sau dồn tới (1,3s) → CHẠM: loé trắng + impact 2 màu → trắng, chuyển cảnh luôn (anh 14/12: không làm shot đông người sau va chạm) | cũ | ĐÃ DỰNG `tools/anime2d/canh_fin2_1a.py`, bản sửa lần 2 → ANH DUYỆT 14/12 ("auke tiếp đi") |
+| **1B (~9,5s)** | 4 cặp, mỗi cặp ~2–2,5s: Berserk chém đôi quỷ brute (khói đen) · Bat ném bom, Pop "POP" thổi ngược lại · Buff Doge haki đấm, Catvader đỡ bằng kiếm, trượt lùi · Boxing đấm Ninja đỡ kiếm, kết bằng impact 2 màu → trắng sang 1C | cũ | ĐÃ DỰNG `tools/anime2d/canh_fin2_1b.py` (Desktop: "Final Part 2 - canh 1B (thu).mp4") → chờ anh duyệt |
 | 1C (~16s) | Chill lao xuyên đám quỷ → cận mắt Rinnegan → đấm / đỡ trượt lùi → vuốt / cúi né → lên gối → tràng đòn tốc độ cao → bật ra thở rồi lao lại → Depressed văng. Cách 2: cú đấm / đỡ (~7 hình) + lên gối (~6 hình) | 2D | |
 | 1D (~8s) | Chill nhảy vung cú lớn → KHỰNG, xích siết cổ tay → giằng xích → lùi máy lộ Chud ghì xích. Cách 2: lấy đà + vung (~5 hình) | 2D | |
 | 1E (~12s) | Depressed giơ mảnh vỡ → cận mảnh, mắt vàng + hồng mở ra → cái cười của Friend rực tím → tụ cầu ở mồm, đá bị hút lên → 3 nhóm meme ngẩng nhìn → Chill bị xích trong ánh tím → cầu co lại 1 điểm | cũ | |
