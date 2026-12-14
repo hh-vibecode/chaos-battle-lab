@@ -49,6 +49,4 @@ for name, l1, l2 in [('V1-is-this-the-end', 'IS THIS THE END', 'OF THE MULTIVERS
     c = B.copy()
     text(c, l1, 960, 838, 168, grad=((255, 245, 90), (255, 150, 0)))
     text(c, l2, 960, 990, 150, grad=((255, 255, 255), (215, 225, 255)))
-    text(c, 'SHINRA TENSEI', 330, 70, 64, fill=(240, 190, 255), sw=7)
-    text(c, 'UNLIMITED VOID', 1600, 70, 64, fill=(150, 225, 255), sw=7)
     save(c, os.path.join(OUT, name + '.jpg'), w=1920)
