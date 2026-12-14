@@ -14,6 +14,9 @@
 - **Cách 2 (chỉ nhịp cao trào của đoạn 2D):** GPT vẽ 6–8 hình cho 1 cú (lấy đà, smear, chạm, theo đà, nảy lại), mỗi hình đưa 2 ảnh mẫu: khung trong cảnh mẫu (lấy dáng + góc) + model sheet (lấy mặt + nét). Soát mặt từng hình, lệch thì vẽ lại.
 - KHÔNG làm cách 1 (AI thay nhân vật trên đoạn anime mẫu, thuê GPU): anh không chọn; chép nguyên cảnh anime khác còn dễ dính bản quyền YouTube.
 
+## Cảnh 2 (anh dặn 14/12 tối)
+- Đoạn Chill hoá Chaos phải chêm CẢ 4 đoạn UNO No Mercy của Kho VFX, Chill tấn công / Depressed ăn đòn, effect giữ nguyên càng tốt → `docs/notes/fin2-chaos-no-mercy.md` (bảng xếp nhịp đề xuất + việc phải xử lý: khung dọc, chữ cháy cứng, người thật, rủi ro bản quyền).
+
 ## Đã có
 - `tools/anime2d/ref/fin2/`: KB01–16 (khung phác), nền `bg_plain`, `bg_city`; hình 2D phông xanh: chill_model / dash / punch / knee / windup / chained, chud_model, pain_strike, giga_back (lưng, dang tay, dùng làm bóng đen); `chill_wrist` (cận cổ tay bị xích, cả khung dọc).
   Depressed 2D: `ref/painmeow_*` (model, raise, eyes, block, hit). block + hit vẽ nhìn PHẢI → Depressed ở bên phải thì `flip()`.
