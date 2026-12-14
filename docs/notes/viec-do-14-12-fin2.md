@@ -20,15 +20,20 @@
 - `tools/anime2d/a2d.py`: thêm `A2D_HD=1` (1080p), hệ số cỡ `U`, `px()`, `odd()`. File cảnh mới viết số theo khung 720p rồi nhân `U`.
 - `tools/anime2d/cu.py`: bộ dựng KIỂU CŨ trong python: `S()` / `good()` (meme ảnh gốc nướng tông), `stage()` (trời đỏ + mặt đất Part 1), `stamp`, `puff`, `soft`, `glowdot`, `slash`, `embers`, `cin` (hậu kỳ), danh sách `GOOD` + quỷ `DM`. Mới chạy thử nhanh, chưa dùng cho đoạn nào hoàn chỉnh.
 
-## Chia cảnh 1 thành đoạn (làm lần lượt)
-| Đoạn | Shot | Kiểu |
-|---|---|---|
-| **1A (~6,5s) LÀM TRƯỚC** | toàn cảnh 2 phe lao vào, Friend dạng 1 lơ lửng sau phe ác (2,5s) → hàng đầu phe thiện chạy (1,2s) → hàng đầu phe ác chạy (1,2s) → đâm sầm giữa bãi, bụi + đá + quỷ văng (1,5s) | cũ |
-| 1B (~5s) | 4 cặp, mỗi cặp ~1,2s: Berserk chém đôi quỷ brute (khói đen, không máu) · Bat ném bom, Pop "POP" thổi ngược lại · Buff Doge haki đấm, Catvader đỡ bằng kiếm, trượt lùi · Boxing đấm Ninja đỡ kiếm, kết bằng impact 2 màu | cũ |
-| 1C (~9s) | Chill lao xuyên đám quỷ → cận mắt Rinnegan → đấm / đỡ trượt lùi → vuốt / cúi né → lên gối → tràng đòn 4 nhịp 1 cú → bật ra thở rồi lao lại → Depressed văng | 2D |
-| 1D (~5,5s) | Chill nhảy vung cú lớn → KHỰNG, xích siết cổ tay → giằng xích → lùi máy lộ Chud ghì xích | 2D |
-| 1E (~11s) | Depressed giơ mảnh vỡ → cận mảnh, mắt vàng + hồng mở ra → cái cười của Friend rực tím → tụ cầu ở mồm, đá bị hút lên → 3 nhóm meme ngẩng nhìn → Chill bị xích trong ánh tím → cầu co lại 1 điểm | cũ |
-| 1F (~10s) | LẶNG 0,5s → bắn → tia cắt dãy nhà (tháp `FIN_F1_TOWERS`) → rãnh đất lao về máy → bóng Chill → bóng Gigachad nhảy vào dang tay chắn → vòm nổ siêu toàn → trắng | cũ |
+## Chia cảnh 1 thành đoạn (làm lần lượt) — anh 14/12 tối: cảnh 1 phải 60–70s ("ngắn kia sợ hơi ngắn")
+- Anh dặn: tia laze (1F) phải xử lý CĂNG · Chill vs Depressed (1C, 1D) = phân cảnh TỐC ĐỘ CAO, Chill là THUẦN VẬT LÝ (không năng lượng / phép, chỉ đấm đá, lực, tốc độ).
+- Anh dặn: SIZE chuẩn mọi thứ — tỉ lệ, góc máy, khung hình lớn. Đoạn cũ dùng luật cỡ chung: cao = (chân − chân trời) × C(shot) × SZ(meme) (Buff Doge ×3, Gigachad ×1,7, quỷ theo bảng). Xuất 1080p (`A2D_HD=1`).
+
+| Đoạn | Shot | Kiểu | Trạng thái |
+|---|---|---|---|
+| **1A (~10s)** | trắng (nối BÙM Part 1) → toàn cảnh 2 phe lao vào, Friend dạng 1 lơ lửng sau phe ác (3,5s) → hàng đầu phe thiện chạy (1,5s) → hàng đầu phe ác chạy (1,5s) → máy thấp, 2 hàng lao vào giữa (1s) → đâm sầm: loé trắng + impact 2 màu + tường bụi + đá + quỷ văng (2,5s) | cũ | ĐÃ DỰNG `tools/anime2d/canh_fin2_1a.py` → chờ anh duyệt |
+| 1B (~10s) | 4 cặp, mỗi cặp ~2–2,5s: Berserk chém đôi quỷ brute (khói đen) · Bat ném bom, Pop "POP" thổi ngược lại · Buff Doge haki đấm, Catvader đỡ bằng kiếm, trượt lùi · Boxing đấm Ninja đỡ kiếm, kết bằng impact 2 màu | cũ | |
+| 1C (~16s) | Chill lao xuyên đám quỷ → cận mắt Rinnegan → đấm / đỡ trượt lùi → vuốt / cúi né → lên gối → tràng đòn tốc độ cao → bật ra thở rồi lao lại → Depressed văng. Cách 2: cú đấm / đỡ (~7 hình) + lên gối (~6 hình) | 2D | |
+| 1D (~8s) | Chill nhảy vung cú lớn → KHỰNG, xích siết cổ tay → giằng xích → lùi máy lộ Chud ghì xích. Cách 2: lấy đà + vung (~5 hình) | 2D | |
+| 1E (~12s) | Depressed giơ mảnh vỡ → cận mảnh, mắt vàng + hồng mở ra → cái cười của Friend rực tím → tụ cầu ở mồm, đá bị hút lên → 3 nhóm meme ngẩng nhìn → Chill bị xích trong ánh tím → cầu co lại 1 điểm | cũ | |
+| 1F (~12s) | LẶNG 0,5s → bắn → tia cắt dãy nhà (tháp `FIN_F1_TOWERS`) → rãnh đất lao về máy → bóng Chill → bóng Gigachad nhảy vào dang tay chắn → vòm nổ siêu toàn → trắng. LAZE CĂNG. | cũ | |
+
+- `cu.py` 14/12 tối: trời làm lại đúng cuối Part 1 (dải màu + 3 lớp cụm mây dày ngồi trên chân trời, `_clump` / `_strip`); thêm tông `friend`. Bụi kiểu cũ: truyền `col=(64,46,52), lit=(150,104,92)` (không hồng); tường bụi = 1 bầu dục mềm + cuộn chồng dày (từng cục rời nhìn như bong bóng).
 
 ## Nhớ khi dựng
 - Phe thiện bên TRÁI nhìn phải, phe ác (Depressed, Catvader, Chud, Mlem, Ninja, Bat, Evil Gary, quỷ) bên PHẢI nhìn trái.

@@ -18,6 +18,7 @@ LEFT_FACING = {'chillguy', 'samuraicheems', 'kingcheems', 'chonkydog', 'breadcat
 # ---- ảnh + nướng tông ----
 TONE = dict(red=dict(desat=.25, env=((162, 82, 74), .36), foot=.6, rim=((255, 166, 128), .5), wrap=((216, 104, 76), .18)),
             demon=dict(desat=.25, env=((90, 42, 48), .36), foot=.55, rim=((255, 96, 64), .7), wrap=((120, 30, 30), .15)),
+            friend=dict(desat=0, env=((90, 36, 48), .12), foot=0, rim=((255, 106, 64), .55), wrap=((0, 0, 0), 0)),   # như tone 'friend' cuối Part 1
             violet=dict(desat=.35, env=((120, 92, 170), .5), foot=.6, rim=((214, 170, 255), .75), wrap=((150, 90, 220), .22)),
             none=None)
 _C = {}
@@ -102,19 +103,54 @@ def glowdot(img, x, y, r, col, k=1.0):
 # ---- trời + nền ----
 PAL = dict(red=dict(sky=((20, 3, 8), (60, 10, 18), (168, 52, 30)), cl=((42, 10, 16), (72, 18, 28), (116, 36, 36)), glow=(255, 120, 60), gnd=((176, 122, 120), .55), haze=(150, 64, 50)),
            violet=dict(sky=((10, 4, 22), (40, 16, 62), (120, 62, 160)), cl=((24, 10, 40), (46, 24, 74), (92, 56, 130)), glow=(190, 130, 255), gnd=((130, 104, 170), .65), haze=(110, 70, 150)))
+def _ac(dst, src, x, y):
+    """alpha_composite cho phép toạ độ âm / tràn mép (cắt phần thừa)"""
+    x0, y0 = max(0, -x), max(0, -y); x1, y1 = min(src.width, dst.width - x), min(src.height, dst.height - y)
+    if x1 > x0 and y1 > y0: dst.alpha_composite(src.crop((x0, y0, x1, y1)), (x + x0, y + y0))
+def _hash(x): return (math.sin(x * 127.1 + 311.7) * 43758.5453) % 1.0
+def _clump(pal, v):
+    """1 cụm mây dày (như clump/blob cuối Part 1): nhiều bóng tròn hợp khối, tô dải màu ngang tối -> sáng, đáy hắt ánh trời"""
+    k = ('clump', pal, v)
+    if k in _C: return _C[k]
+    P = PAL[pal]; cw, ch = 840, 360; PAD = 160; m = Image.new('L', (cw, ch + PAD), 0); d = ImageDraw.Draw(m)
+    for i in range(16):
+        an = _hash(v * 41 + i) * 6.283; dd = math.sqrt(_hash(v * 29 + i * 2.1)); r = ch * (.2 + .2 * _hash(v * 17 + i)) * (1 - .35 * dd)
+        x, y = cw / 2 + math.cos(an) * dd * cw * .34, ch * .58 + math.sin(an) * dd * ch * .3 - (1 - dd) * ch * .08
+        d.ellipse([x - r * 1.25, y - r + PAD / 2, x + r * 1.25, y + r + PAD / 2], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(2.4)); m = m.crop(m.point(lambda q: 255 if q > 8 else 0).getbbox()); cw, ch = m.size
+    x = np.linspace(0, 1, cw)[None, :, None]; c0, c1, c2 = [np.array(q, np.float32) for q in P['cl']]
+    rgb = np.where(x < .65, c0 + (c1 - c0) * (x / .65), c1 + (c2 - c1) * np.clip((x - .65) / .35, 0, 1)); rgb = np.repeat(rgb, ch, 0)
+    yy, xx = np.mgrid[0:ch, 0:cw].astype(np.float32); ug = np.clip(1 - np.hypot((xx - cw * .78) / (cw * .35), (yy - ch * .62) / (ch * .5)), 0, 1)[..., None] * .5
+    yb = np.clip((yy / ch - .55) / .3, 0, 1)[..., None] * .35; rgb = rgb * (1 - ug - yb) + np.array(P['glow']) * (ug + yb) * .75
+    _C[k] = Image.fromarray(np.dstack([rgb, np.asarray(m)]).clip(0, 255).astype(np.uint8), 'RGBA'); return _C[k]
+def _strip(pal, L):
+    """1 lớp mây = dải cụm mây lặp ngang (xa: nhỏ, nhạt vào sương · gần: to, đậm) — đúng strip() cuối Part 1"""
+    k = ('strip', pal, L)
+    if k in _C: return _C[k]
+    P = PAL[pal]; SW, SH_ = 2000, 420; n = [9, 6, 4][L]; sc = [.5, .85, 1.5][L]; im = Image.new('RGBA', (SW, SH_), (0, 0, 0, 0))
+    for i in range(n):
+        kk = .75 + .5 * _hash(L * 50 + i); cw = 420 * sc * kk * (1 + .6 * _hash(L * 60 + i)); chh = 180 * sc * kk
+        cx = (i + .25 + _hash(L * 70 + i) * .5) / n * SW; cy = SH_ - chh - _hash(L * 90 + i) * 260 * (.05 if L == 2 else .3)
+        c = _clump(pal, (L * 3 + i) % 8).resize((max(2, int(cw)), max(2, int(chh))), Image.BICUBIC)
+        for dx in (0, -SW, SW): _ac(im, c, int(cx + dx - cw / 2), int(cy))
+    hz = [.55, .22, 0][L]
+    if hz:
+        a = np.asarray(im).astype(np.float32); a[..., :3] = a[..., :3] * (1 - hz) + np.array(P['haze']) * hz; im = Image.fromarray(a.astype(np.uint8), 'RGBA')
+    _C[k] = im; return im
 def sky(pal='red', w=None, h=None, hor=.55):
-    """trời hoàng hôn + dải mây cel 3 tông, đáy mây hắt ánh; hor = vị trí chân trời (tỉ lệ cao)"""
+    """trời ngang tầm mắt như cuối Part 1: dải màu (tối trên -> đỏ cam sát chân trời) + 3 LỚP CỤM MÂY DÀY ngồi trên chân trời; hor = vị trí chân trời (tỉ lệ cao)"""
     w = w or int(W * 1.5); h = h or H; k = ('sky', pal, w, h, hor)
     if k in _C: return _C[k]
-    P = PAL[pal]; v = np.clip(np.linspace(0, 1, h) / hor, 0, 1)[:, None]; a, b, c = [np.array(q, np.float32) for q in P['sky']]
-    col = np.where(v < .6, a + (b - a) * (v / .6), b + (c - b) * np.clip((v - .6) / .4, 0, 1)); im = np.repeat(col[:, None], w, 1)
-    for i, (cell, thr, lo, hi) in enumerate(((190, .60, .0, .78), (130, .62, .25, .95), (80, .64, .55, 1.0))):
-        cw = int(w / 8); n = np.asarray(Image.fromarray(_noise_big(cw, h, cell / 8 * U, cell / 5 * U, 40 + i), 'F').resize((w, h), Image.BICUBIC))
-        vv = v[:, 0]; band = np.clip((vv - lo) / .12, 0, 1) * np.clip((hi - vv) / .08, 0, 1); m = n * (0.55 + .45 * band[:, None]) > thr
-        sh = np.roll(m, int(-7 * U), 0); im[m] = P['cl'][1 if i < 2 else 2]; under = m & ~sh; im[under] = np.array(P['cl'][2]) * .45 + np.array(P['glow']) * .4
-        im[m & np.roll(m, int(9 * U), 0) & ~np.roll(m, int(16 * U), 0)] = P['cl'][0]
-    hz = np.exp(-((np.linspace(0, 1, h) - hor) / .09) ** 2)[:, None, None] * .55; im = im * (1 - hz) + np.array(P['glow']) * .85 * hz
-    _C[k] = Image.fromarray(im.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8 * U)); return _C[k]
+    P = PAL[pal]; hz = hor * h; yy = np.linspace(0, 1, h)[:, None]
+    v = np.clip((yy * h - (hz - 1.1 * H)) / (1.1 * H), 0, 1); a, b, c = [np.array(q, np.float32) for q in P['sky']]
+    col = np.where(v < .6, a + (b - a) * (v / .6), b + (c - b) * np.clip((v - .6) / .4, 0, 1)); img = Image.fromarray(np.repeat(col[:, None, :], w, 1).clip(0, 255).astype(np.uint8)).convert('RGBA')
+    gl = Image.new('L', (w, h), 0); ImageDraw.Draw(gl).ellipse([w * .15, hz - H * .55, w * 1.05, hz + H * .15], fill=110); gl = gl.filter(ImageFilter.GaussianBlur(H * .18))
+    img = Image.composite(Image.new('RGBA', (w, h), P['glow'] + (255,)), img, gl)
+    for L in range(3):
+        s = _strip(pal, L); bh = [.11, .2, .36][L] * H * 420 / 260; sw = s.width * bh / s.height; by = hz - [.004, .07, .21][L] * H; off = -(L * 370 * U) % sw
+        ss = s.resize((max(2, int(sw)), max(2, int(bh))), Image.BICUBIC); xx = off - sw
+        while xx < w: _ac(img, ss, int(xx), int(by - bh)); xx += sw - 1
+    _C[k] = img.convert('RGB'); return _C[k]
 def _noise_big(w, h, cx, cy, seed):
     g = rng(seed).random((int(h / cy) + 6, int(w / cx) + 6)).astype(np.float32); g2 = rng(seed + 9).random((int(h / cy * 2.2) + 6, int(w / cx * 2.6) + 6)).astype(np.float32)
     f = lambda q: np.asarray(Image.fromarray(q, 'F').resize((w, h), Image.BICUBIC)); return (f(g) * .68 + f(g2) * .32).astype(np.float32)
