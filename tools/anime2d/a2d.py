@@ -15,7 +15,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops
 try: sys.stdout.reconfigure(encoding='utf-8')   # Windows cp1252 khong in duoc tieng Viet
 except Exception: pass
 
-W, H, FPS = (3840, 2160, 24) if os.environ.get('A2D_4K') else (1280, 720, 24)   # 4K: đặt biến môi trường A2D_4K=1
+W, H, FPS = (3840, 2160, 24) if os.environ.get('A2D_4K') else (1920, 1080, 24) if os.environ.get('A2D_HD') else (1280, 720, 24)   # A2D_HD=1 -> 1080p · A2D_4K=1 -> 4K
+U = H / 720   # hệ số cỡ: file cảnh mới viết px theo 720p rồi nhân U
+px = lambda v: max(1, int(round(v * U)))
+odd = lambda v: max(3, int(round(v * U)) // 2 * 2 + 1)
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 REF = os.path.join(os.path.dirname(__file__), 'ref')
 AUDIO = os.path.join(REPO, 'assets', 'audio')
@@ -131,10 +134,10 @@ def bolt(base, f, x0, y0, x1, y1, seed=21, glow=(150, 120, 255)):
     """tia sét gấp khúc: lõi trắng + viền màu"""
     r = rng(seed + on2(f)); pts = [(x0, y0)]; n = 9
     for i in range(1, n):
-        u = i / n; pts.append((x0 + (x1 - x0) * u + r.uniform(-45, 45), y0 + (y1 - y0) * u))
+        u = i / n; pts.append((x0 + (x1 - x0) * u + r.uniform(-45, 45) * U, y0 + (y1 - y0) * u))
     pts.append((x1, y1))
     d = ImageDraw.Draw(base)
-    d.line(pts, fill=glow, width=14, joint='curve'); d.line(pts, fill=(255, 255, 255), width=5, joint='curve')
+    d.line(pts, fill=glow, width=px(14), joint='curve'); d.line(pts, fill=(255, 255, 255), width=px(5), joint='curve')
     return base
 
 def dust_mass(base, balls, lit, shade, ink=(34, 26, 46)):
@@ -154,7 +157,7 @@ def dust_mass(base, balls, lit, shade, ink=(34, 26, 46)):
 def debris(d, x, y, sz, rot, fill=(84, 76, 98), lit=(132, 122, 148), ink=(14, 10, 20)):
     """mảnh bê tông 2 tông (mặt sáng + cạnh tối) + viền mực. Không dùng chấm đen nhỏ (nhìn như giấy vụn)."""
     pts = [(x + sz * math.cos(rot + q), y + sz * 0.62 * math.sin(rot + q)) for q in (0, 1.4, 2.6, 3.9, 5.1)]
-    d.polygon(pts, fill=fill, outline=ink, width=3)
+    d.polygon(pts, fill=fill, outline=ink, width=px(3))
     d.polygon([pts[0], pts[1], pts[2], (x, y)], fill=lit)
 
 def lens_dome(img, cx, cy, R, wash=(250, 245, 255)):
@@ -203,10 +206,11 @@ def _noise(w, h, cell, seed, ox=0.0, oy=0.0):
     return np.asarray(g.resize((w, h), Image.BICUBIC, box=(x0, y0, x0 + w / cell, y0 + h / cell)))
 
 def cel_smoke(base, puffs, f, light=(-0.5, -0.85), tones=((226, 218, 236), (168, 158, 186), (104, 94, 126)),
-              rim=(255, 252, 255), ink=(30, 22, 40), drift=(0.5, -0.35), seed=5, boil=0.22, lo=3, hi=True):
+              rim=(255, 252, 255), ink=(30, 22, 40), drift=(0.5, -0.35), seed=5, boil=0.22, lo=None, hi=True):
     """KHÓI / BỤI CEL kiểu anime vẽ tay: mỗi bóng (x,y,r) = 1 cuộn khói tròn; mặt hướng sáng có mảng sáng + đốm sáng
     hình lưỡi liềm, phía khuất là bóng; viền sáng phía nguồn sáng + viền mực ngoài cả khối.
     Nhiễu CUỘN theo on2(f) chỉ làm mép "sôi" nhẹ (boil) -> khói đổi dáng mỗi 2 nhịp, không vụn như đá bọt."""
+    lo = lo or px(3)
     w, h = W // lo, H // lo
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     lx, ly = light; ln = math.hypot(lx, ly) or 1; lx, ly = lx / ln, ly / ln
@@ -231,8 +235,8 @@ def cel_smoke(base, puffs, f, light=(-0.5, -0.85), tones=((226, 218, 236), (168,
     arr[m] = tones[2]; arr[ml] = tones[1]
     if hi: arr[mh] = tones[0]   # hi=False cho khối dày nhiều cuộn (tránh chấm bi lặp đều)
     mk = Image.fromarray((m * 255).astype(np.uint8))
-    edge = np.asarray(ImageChops.subtract(mk.filter(ImageFilter.MaxFilter(5)), mk)) > 0
-    rimm = np.asarray(ImageChops.subtract(mk, mk.filter(ImageFilter.MinFilter(7)))) > 0
+    edge = np.asarray(ImageChops.subtract(mk.filter(ImageFilter.MaxFilter(odd(5))), mk)) > 0
+    rimm = np.asarray(ImageChops.subtract(mk, mk.filter(ImageFilter.MinFilter(odd(7))))) > 0
     arr[rimm & ml] = rim
     arr[edge] = ink
     return Image.fromarray(arr)
@@ -257,7 +261,7 @@ def glow(img, thr=205, radius=14, k=0.7, tint=None):
     a = np.asarray(img).astype(np.float32)
     lum = a.max(axis=2)
     bright = np.where((lum > thr)[..., None], a, 0).astype(np.uint8)
-    b = np.asarray(Image.fromarray(bright).filter(ImageFilter.GaussianBlur(radius))).astype(np.float32)
+    b = np.asarray(Image.fromarray(bright).filter(ImageFilter.GaussianBlur(radius * U))).astype(np.float32)
     if tint is not None: b = b * np.array(tint, np.float32) / 255
     return Image.fromarray((255 - (255 - a) * (255 - b * k) / 255).clip(0, 255).astype(np.uint8))
 
@@ -288,7 +292,7 @@ def hatch_impact(base, inv=False, thr=70, band=(60, 150), gap=9, ang=0.9, light=
     g = np.asarray(base.convert('L')).astype(np.int32)
     m = g > thr
     yy, xx = np.mgrid[0:H, 0:W]
-    lines = ((xx * math.cos(ang) + yy * math.sin(ang)) % gap) < 2.2
+    lines = ((xx * math.cos(ang) + yy * math.sin(ang)) % (gap * U)) < 2.2 * U
     hat = m & (g < band[1]) & (g > band[0] - 40) & lines
     m2 = m & ~hat
     if inv: m2 = ~m2
@@ -314,7 +318,7 @@ def streaks(base, f, x0, y0, x1, y1, n=14, spread=60, col=(255, 255, 255), a=200
     for _ in range(n):
         o = r.uniform(-spread, spread); u0 = r.uniform(0, 0.5); u1 = r.uniform(0.6, 1.0)
         d.line([(x0 + (x1 - x0) * u0 + nx * o, y0 + (y1 - y0) * u0 + ny * o), (x0 + (x1 - x0) * u1 + nx * o, y0 + (y1 - y0) * u1 + ny * o)],
-               fill=col + (a,), width=int(r.integers(1, wmax + 1)))
+               fill=col + (a,), width=px(r.integers(1, wmax + 1)))
     base = base.convert('RGBA'); base.alpha_composite(lay); return base.convert('RGB')
 
 def hit_spark(base, f, cx, cy, size, t, col=(255, 255, 255), ink=(20, 10, 30), n=9, seed=41):
@@ -326,7 +330,7 @@ def hit_spark(base, f, cx, cy, size, t, col=(255, 255, 255), ink=(20, 10, 30), n
         a = i * math.pi / n + r.uniform(-0.15, 0.15)
         rad = k * (r.uniform(0.7, 1.15) if i % 2 == 0 else r.uniform(0.18, 0.3))
         pts.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
-    d.polygon(pts, fill=col, outline=ink, width=4)
+    d.polygon(pts, fill=col, outline=ink, width=px(4))
     if t < 3: d.ellipse([cx - k * 0.22, cy - k * 0.22, cx + k * 0.22, cy + k * 0.22], fill=(255, 255, 255))
     return base
 
@@ -364,9 +368,9 @@ def speed_bg(f, ang=0.0, speed=90, c0=(40, 26, 64), c1=(92, 64, 130), line=(200,
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
     r = rng(seed); ca, sa = math.cos(ang), math.sin(ang); D = math.hypot(W, H)
     for _ in range(n):
-        o = r.uniform(-D / 2, D / 2); L = r.uniform(200, 900); p = (r.uniform(0, 3 * D) + on2(f) * speed * r.uniform(0.7, 1.4)) % (3 * D) - 1.5 * D
+        o = r.uniform(-D / 2, D / 2); L = r.uniform(200, 900) * U; p = (r.uniform(0, 3 * D) + on2(f) * speed * U * r.uniform(0.7, 1.4)) % (3 * D) - 1.5 * D
         cx, cy = W / 2 + p * ca - o * sa, H / 2 + p * sa + o * ca
-        dl.line([(cx - L / 2 * ca, cy - L / 2 * sa), (cx + L / 2 * ca, cy + L / 2 * sa)], fill=line + (int(r.uniform(60, 190)),), width=int(r.integers(2, 7)))
+        dl.line([(cx - L / 2 * ca, cy - L / 2 * sa), (cx + L / 2 * ca, cy + L / 2 * sa)], fill=line + (int(r.uniform(60, 190)),), width=px(r.integers(2, 7)))
     img = img.convert('RGBA'); img.alpha_composite(lay); return img.convert('RGB')
 
 def ripple_rings(base, cx, cy, t, n=4, gap=34, col=(170, 120, 255), w=3, rmax=900):
@@ -426,7 +430,7 @@ def run(name, shots, frame, cues=None):
         print('chụp xong ->', rv); return
     raw = out[:-4] + '.hinh.mp4' if cues else out
     p = subprocess.Popen([ffmpeg(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', raw], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', raw], stdin=subprocess.PIPE)
     for f in range(shots.total):
         p.stdin.write(frame(f).convert('RGB').tobytes())
     p.stdin.close(); p.wait()
