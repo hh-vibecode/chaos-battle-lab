@@ -6,6 +6,8 @@ description: Xuất video MP4 của Chaos Battle Lab trên MacBook — phim Meme
 > 🎞️ (anh 04/12) Trận quay **60fps** (`--ofps 60`, giờ là mặc định render-match) — đừng ép `--ofps 50` nữa.
 > ✂️🚫 (anh 04/12) Video trận: giao BẢN GỐC render-match (không `short-open.py`, không cắt đuôi) — anh tự làm mở đầu + cắt cuối.
 
+> 🎞️🔊 (anh 14/12) PHIM DÀI (tập ghép / bản 4K cho anh dựng CapCut) → giao 2 FILE RIÊNG: `<tên> - chi hinh (khong tieng).mp4` + `<tên> - chi tieng.m4a` (cùng độ dài, mốc 0). Đổi tiếng sau = chỉ thay file `.m4a` (`tools/x/thay-tieng-phim.py … --out "<tên> - chi tieng.m4a"`).
+
 # Xuất video (macOS)
 
 > 🐢 **(anh 24/11: "không lag", "biết lượng sức mình") MacBook Intel 16GB: phim 4K xuất `--jobs 1` + `taskpolicy -b` (ưu tiên nền) — 3 tiến trình làm máy đứng (load 50–80, swap). XUẤT TỪNG TẬP riêng (fin1, fin1c5, …) rồi mới ghép, không hạ chất lượng cho nhanh.**

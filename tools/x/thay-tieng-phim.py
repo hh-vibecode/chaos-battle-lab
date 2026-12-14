@@ -5,6 +5,7 @@
 #   → chạy:  python3 tools/x/thay-tieng-phim.py "<video tập>.mp4" tools/x/edit/fin1full4k.json out/x/fin1f3.wav out/x/fin1c6.wav [--out <file>] [--inplace]
 #   Mỗi wav thay đoạn của phần cùng tên trong tiếng cũ (CHỪA 2 đoạn chuyển cảnh chồng tiếng với phần bên cạnh), cân cho cùng độ to với đoạn cũ (LUFS),
 #   nối mép 30 ms; hình chép nguyên (-c:v copy). --inplace: ghi đè đúng file cũ (giữ bản cũ cạnh nó: <tên>.tieng-cu.m4a) → CapCut đang trỏ file đó tự nhận tiếng mới.
+#   Phim dài giao 2 file riêng (anh 14/12): --out "<tên> - chi tieng.m4a" → chỉ ra file tiếng mới (đầu vào: video gộp hoặc file tiếng cũ).
 #   ⚠️ Chỉ đúng khi thời lượng / nhịp phần đó KHÔNG đổi so với lúc xuất video (đổi hình / retime thì phải xuất lại phần đó).
 import json, os, sys, subprocess, re, wave, argparse, shutil
 import numpy as np
@@ -69,8 +70,10 @@ for f in A.wavs:
     print(f'  ✔ {pid}: thay {a:.2f}–{b:.2f}s (giây phần {na:.2f}–{na + b - a:.2f}) · cân {g:+.1f} dB')
 writewav(A_TMP + '.new.wav', out)
 dst = A.out or (V if A.inplace else os.path.splitext(V)[0] + ' (tieng moi).mp4')
-tmp = dst + '.tmp.mp4'
-ff('-i', V, '-i', A_TMP + '.new.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{TOTAL:.3f}', tmp)
+AONLY = dst.lower().endswith('.m4a')   # (anh 14/12) phim dài giao hình + tiếng RIÊNG → --out '<tên> - chi tieng.m4a' ra thẳng file tiếng (đầu vào cũng có thể là file tiếng .m4a cũ)
+tmp = dst + ('.tmp.m4a' if AONLY else '.tmp.mp4')
+if AONLY: ff('-i', A_TMP + '.new.wav', '-c:a', 'aac', '-b:a', '192k', '-t', f'{TOTAL:.3f}', tmp)
+else: ff('-i', V, '-i', A_TMP + '.new.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{TOTAL:.3f}', tmp)
 if A.inplace:
     bak = os.path.splitext(V)[0] + '.tieng-cu.m4a'
     if not os.path.exists(bak): ff('-i', V, '-vn', '-c:a', 'copy', bak); print('💾 tiếng cũ →', bak)
