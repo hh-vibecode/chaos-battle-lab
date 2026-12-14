@@ -30,6 +30,7 @@ const HIDE = new Set(['trainingdummy', 'fanchar']);   // không phải meme đ�
 // avatar: đúng ảnh game dùng (_mcDefaultAvatars), không có thì assets/avatars/<key>/avatarUrl.*
 const AVM = {}; for (const m of ((G.match(/const _mcDefaultAvatars=\{([^\n]*)/) || [])[1] || '').matchAll(/(\w+):\s*'([^']+)'/g)) AVM[m[1]] = m[2];
 AVM.arabiccat = AVM.arabiccat || (G.match(/const AR_FR=\[\s*'([^']+)'/) || [])[1];
+AVM.friendeldritch = 'assets/img/friendeldritch/FE_FORM_3.webp';   // (anh 14/12) Giant Friend trên bảng = ảnh DẠNG 3
 const avatar = k => { if (AVM[k]) return AVM[k]; for (const f of ['avatarUrl.webp', 'avatarUrl.png', 'avatar_v2.webp', 'thumb.webp']) if (fs.existsSync(path.join(ROOT, 'assets/avatars', k, f))) return `assets/avatars/${k}/${f}`; return ''; };
 
 function edgePath() { const c = process.platform === 'win32'
