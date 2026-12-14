@@ -522,4 +522,11 @@
 - 🥁 NHỊP (anh 14/12 trưa: "bị nhanh nhanh… skill vừa phải, có độ trễ vừa các cú chốt", Ver 1018): ORA = 2 cú dẫn x50 + cú 3 CHỐT x70 ghim tay 9 bước rồi địch mới bật ra (`ORA_STAY`), hồi 1.2s · The World: lướt 0.6s, Stand gồng 0.2s, đấm 150, đứng hình 0.4s ·
   chiêu cuối: 13 cú theo nhạc → im tiếng 0.3s Stand rút tay gồng (`U_RE`) → cú chốt đúng phách mạnh → đứng hình 0.65s → bay ra. Sửa mốc chiêu cuối phải giữ: U_NEG = U_MUS+45 · U_R0 = U_MUS+135 · U_FIN = U_MUS+238.
   Cỡ 44 → 46.2 (+5%). Cân lại: 915 / 25s (4 trận). Combo ORA tự bỏ khi địch bị hất xa, tay không dài quá ~1 thân Stand (Ver 1016).
+- 🔁 (anh 14/12 TỐI — THAY các dòng nhịp / lướt / lần thứ 3 ở trên) nhịp vừa phải, tiếng chuẩn:
+  · ORA thường: 3 cú 30 / 30 / 40 (tổng 100) ở bước 6 / 22 / 40, hồi 1.4s; mỗi cú bật chữ オラ, cú chốt オラァ! (chữ đặt cạnh thân địch, KHÔNG lên thanh máu — `_jtKY`).
+  · THE WORLD thường (200): hiệu ứng đóng băng CHẠY CÙNG câu hô — cầu lan từ chữ "The World" tới hết giọng (0–50), co về trong lúc tiếng đóng băng kêu (50–148, hết file `jt_spcall`)
+    → HẾT tiếng mới TELE (bỏ lướt ảo ảnh Naoya: biến mất → hiện ngay, `tele_anime`) ra TRƯỚC MẶT địch → Stand bung → ĐẤM 200 (オラァ!, `jt_punch` nguyên bản) → thời gian chạy lại NGAY, địch bị đẩy.
+  · CHIÊU CUỐI: CHỈ khi tới lượt The World mà địch DƯỚI 200 máu (`ULT_HP`) — tổng 13×10 + 70 = 200 nên chắc chắn hạ. KHÔNG hô; cutscene chạm mũ → "Yare yare daze" + chữ やれやれだぜ / YARE YARE DAZE kiểu JoJo
+    → tele SAU LƯNG địch (hết chỗ thì trước mặt) → ORA liên thanh 2.75s từ nhấn mạnh +173 của nhạc (đo lại: 139.7 BPM, nhấn +44 / +173 / +354), mỗi cú bật オラ → rút tay gồng → cú cuối đúng +354, TAY TO ×1.7 → bay xuyên viền ra ngoài.
+  · Mọi cú đấm chỉ dùng `jt_punch` (bỏ lớp se_super_hit). Cân: 750 / 25s vs Popcat bất tử (số dame anh chốt, không tự nâng); vs Huh Cat 1/4 nhưng trận nào cũng sát.
 - Đạn bay của địch đứng giữa không trung lúc dừng thời gian (`_jtFreezeShots`). Quân triệu hồi + bầy UIA nhỏ cũng bị ghim tại chỗ (`S.pins`).
