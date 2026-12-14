@@ -30,23 +30,23 @@ def base():
     ln = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ln).line((1010, 0, 910, H), fill=(255, 255, 255, 255), width=6)
     c.alpha_composite(ln.filter(ImageFilter.GaussianBlur(8))); c.alpha_composite(ln)
     # ── Friend FORM_1 giữa, to nhất, sau lưng 2 con ──
-    fr = scale_h(load('assets/img/friendeldritch/FE_FORM_1.webp'), 1000, nearest=True)
+    fr = scale_h(load('assets/img/friendeldritch/FE_FORM_1.webp'), 1300, nearest=True)
     fo, pad = outline(fr, px=10, col=(255, 255, 255), glow=45, gcol=(255, 20, 40), galpha=1.4)
-    place(c, fo, 960, 1100, pad)
+    place(c, fo, 960, 1335, pad)
     # ── Pain (lật cho đẩy về giữa) · Gojo ──
-    pn = pop(scale_h(up('MVD_PAIN_PUSH', 'assets/img/cine/MVD_PAIN_PUSH.png'), 720).transpose(Image.FLIP_LEFT_RIGHT), 1.2)
+    pn = pop(scale_h(up('MVD_PAIN_PUSH', 'assets/img/cine/MVD_PAIN_PUSH.png'), 610).transpose(Image.FLIP_LEFT_RIGHT), 1.2)
     po, pad = outline(pn, px=12, col=(255, 255, 255), glow=34, gcol=(190, 60, 255))
-    place(c, po, 350, 1095, pad)
-    gj = pop(scale_h(up('FIN_G6', 'assets/img/cine/FIN_G6.png'), 820), 1.2)
+    place(c, po, 300, 1095, pad)
+    gj = pop(scale_h(up('FIN_G6', 'assets/img/cine/FIN_G6.png'), 700), 1.2)
     go, pad = outline(gj, px=12, col=(255, 255, 255), glow=34, gcol=(40, 190, 255))
-    place(c, go, 1610, 1110, pad)
+    place(c, go, 1665, 1110, pad)
     vignette(c, 0.35)
     return c
 
 B = base()
 # chữ = ĐÚNG tiêu đề video (anh 14/12: "cho đủ vào"), 2 dòng to ở đáy
-for name, l1, l2 in [('V1-is-this-the-end', 'IS THIS THE END', 'OF THE MULTIVERSE?')]:
+for name, l1, l2 in [('V1-the-end-of-the-meme-multiverse', 'THE END', 'OF THE MEME MULTIVERSE')]:
     c = B.copy()
-    text(c, l1, 960, 838, 168, grad=((255, 245, 90), (255, 150, 0)))
-    text(c, l2, 960, 990, 150, grad=((255, 255, 255), (215, 225, 255)))
+    text(c, l1, 960, 820, 210, grad=((255, 245, 90), (255, 150, 0)))
+    text(c, l2, 960, 990, 128, grad=((255, 255, 255), (215, 225, 255)))
     save(c, os.path.join(OUT, name + '.jpg'), w=1920)
