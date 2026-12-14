@@ -8,6 +8,12 @@
 - Không nhạc nền (anh tự lồng), không giọng, chữ chỉ có tên chiêu. Không tự nối file.
 - Kịch bản + bảng phân cảnh: `prompts/kich-ban/fin2-ket.md`.
 
+## Cách làm cho chuẩn anime (anh chốt 14/12 tối: "2 3 là auke")
+- Học từ video "Astra Motion Study" anh gửi (nhân vật 3D, động tác bóc từ võ sư thật, vệt vũ khí tính từ mũi vũ khí). Không bê 3D vào, chỉ học: dáng thật, nhịp thật, góc máy thật.
+- **Cách 3 (mọi đoạn):** anh gửi cảnh anime / phim mẫu + mốc giây → Claude ĐO NHỊP từng khung (shot dài bao lâu, mỗi hình giữ mấy nhịp, impact ở nhịp nào, máy rung / lia lúc nào) → dựng đoạn của mình đúng bảng nhịp đó.
+- **Cách 2 (chỉ nhịp cao trào của đoạn 2D):** GPT vẽ 6–8 hình cho 1 cú (lấy đà, smear, chạm, theo đà, nảy lại), mỗi hình đưa 2 ảnh mẫu: khung trong cảnh mẫu (lấy dáng + góc) + model sheet (lấy mặt + nét). Soát mặt từng hình, lệch thì vẽ lại.
+- KHÔNG làm cách 1 (AI thay nhân vật trên đoạn anime mẫu, thuê GPU): anh không chọn; chép nguyên cảnh anime khác còn dễ dính bản quyền YouTube.
+
 ## Đã có
 - `tools/anime2d/ref/fin2/`: KB01–16 (khung phác), nền `bg_plain`, `bg_city`; hình 2D phông xanh: chill_model / dash / punch / knee / windup / chained, chud_model, pain_strike, giga_back (lưng, dang tay, dùng làm bóng đen); `chill_wrist` (cận cổ tay bị xích, cả khung dọc).
   Depressed 2D: `ref/painmeow_*` (model, raise, eyes, block, hit). block + hit vẽ nhìn PHẢI → Depressed ở bên phải thì `flip()`.
