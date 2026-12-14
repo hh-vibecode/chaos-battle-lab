@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Final Part 2 · cảnh 1 · ĐOẠN 1B (~9.5s, KIỂU CŨ: ảnh meme gốc, màu cuối Part 1) — mở từ màn trắng cuối 1A.
-4 cặp đánh chớp nhoáng, mỗi cặp 1 cú có phản ứng:
+Final Part 2 · cảnh 1 · ĐOẠN 1B (~7.5s, KIỂU CŨ: ảnh meme gốc, màu cuối Part 1) — mở từ màn trắng cuối 1A.
+3 cặp đánh chớp nhoáng, mỗi cặp 1 cú có phản ứng:
   1. Berserk lướt qua chém 1 nhát -> quỷ brute đứt đôi (khói đen, không máu)
   2. Bat ném boomerang bom -> Pop há mồm "POP" thổi bom ngược lại -> nổ ngay mặt Bat, Bat văng
   3. Buff Doge (tay Haki) lao đấm -> Catvader đỡ bằng kiếm laze, trượt lùi
-  4. Boxing đấm -> Ninja đỡ bằng kiếm -> IMPACT 2 MÀU -> trắng (sang 1C anime 2D)
+  (Boxing KHÔNG có trong 1B — anh 14/12: Boxing chỉ đánh ở cảnh cuối. Cặp Doge x Catvader chốt: IMPACT 2 MÀU -> trắng sang 1C)
 Cỡ theo luật chung của 1A: cao = (chân - chân trời) x C x SZ(meme) (Buff Doge x3, brute x1.5).
 
     python tools/anime2d/canh_fin2_1b.py out/fin2_1b.mp4
@@ -13,7 +13,7 @@ Cỡ theo luật chung của 1A: cao = (chân - chân trời) x C x SZ(meme) (Bu
 """
 from canh_fin2_1a import *   # stage2, hy_now, actor, crowd, G, E, SZ, CV, DUST, friend_at, kick ...
 
-SH = Shots([('bk', 60), ('pop', 60), ('doge', 60), ('box', 48)])
+SH = Shots([('bk', 60), ('pop', 60), ('doge', 60)])   # Boxing KHÔNG vào 1B (anh 14/12: Boxing chỉ đánh ở cảnh cuối, ra từ Kamui)
 SEC = lambda n: SH.start[n] / FPS
 
 def Cfor(gy, target=.42):
@@ -139,7 +139,7 @@ def s_pop(t, f):
     if t == 26: img = white(img, .9)
     return img
 
-# ---------- 3. Buff Doge Haki đấm, Catvader đỡ kiếm trượt lùi ----------
+# ---------- 3. (cặp chốt) Buff Doge Haki đấm, Catvader đỡ kiếm trượt lùi ----------
 HY_DG = 1.0
 def s_doge(t, f):
     img = stage2('ground', s=1.1, fx=.5, fy=.58, f=f, mid=lambda im, hy: friend_at(im, W * .78, hy - H * .03, W * 1.2, f))
@@ -171,35 +171,12 @@ def s_doge(t, f):
             img = glowdot(img, hx - W * .08 * q * (j - 2) * .5, hy_ - H * .15 * q + H * .2 * q * q, px(10) * (1 - q), (255, 80, 50), 1.2)
     if 16 <= t < 26: img = shock_ring(img, hx, hy_, (t - 16) * px(60), band=px(50), amp=px(12), ca=3)
     img = finish(img, f, px(14) * max(0, 1 - (t - 16) / 26) if t >= 16 else 0)
-    if t == 16: img = white(img, .85)
+    if 16 <= t < 18: return white(img, 1)
+    if 18 <= t < 24: return hatch_impact(img, inv=((t - 18) // 2) % 2 == 1)   # IMPACT 2 MÀU chốt 1B
+    if t >= 46: img = white(img, ease_io((t - 46) / 13))                      # trắng -> sang 1C (anime 2D)
     return img
 
-# ---------- 4. Boxing đấm, Ninja đỡ kiếm -> IMPACT 2 MÀU -> trắng ----------
-def s_box(t, f):
-    img = stage2('ground', s=1.5 + .12 * ease_io(min(1, t / 47)), fx=.5, fy=.62, f=f)
-    gy = H * .94; C = Cfor(gy, .5); h = (gy - hy_now()) * C
-    bx = G('boxingcat'); nj = S('cine:FIN_F3_N_HSLASH.png', 'demon')
-    nx = W * .66 if t < 18 else W * (.66 + .08 * ease_out(min(1, (t - 18) / 16)))
-    if t < 10: x = W * (.22 + .19 * ease_io(t / 10))
-    else: x = W * .41 + (nx - W * .66)   # đấm ép theo, nắm đấm dính kiếm
-    if 4 <= t < 11: img = afterimages(img, bx, [(W * (.22 + .19 * ease_io(max(0, t - j * 1.3) / 10)), gy) for j in (3, 2, 1)], h, 100, (255, 200, 160))
-    if t >= 18:
-        for j in range(6): puff(img, W * .66 + (nx - W * .66) * j / 5, gy - px(5), px(16 + 10 * j / 5), seed=j, a=.55 * max(0, 1 - (t - 18) / 24), **DUST)
-    put_sp(img, nj, nx, gy, h * 1.05, rot=3 * (t >= 18))
-    put_sp(img, bx, x, gy, h, rot=-6 if t < 10 else -2)
-    hx, hy_ = (x + nx) / 2 + W * .02, gy - h * .55
-    if 10 <= t < 17: img = hit_spark(img, f, hx, hy_, px(150), t - 10)
-    if 18 <= t < 40:
-        for j in range(6):   # tia lửa thép bắn ra chỗ nắm đấm ép lưỡi kiếm
-            q = (t - 18 + j * 2.3) % 10 / 10
-            img = glowdot(img, hx + W * .05 * q * (j - 2.5) * .6, hy_ - H * .12 * q + H * .18 * q * q, px(8) * (1 - q), (255, 210, 140), 1.1)
-    img = finish(img, f, px(16) * max(0, 1 - (t - 10) / 28) if t >= 10 else 0, dark=.5)
-    if 10 <= t < 12: return white(img, 1)
-    if 12 <= t < 18: return hatch_impact(img, inv=((t - 12) // 2) % 2 == 1)   # IMPACT 2 MÀU kết cặp cuối
-    if t >= 38: img = white(img, ease_io((t - 38) / 9))                       # trắng -> sang 1C (anime 2D)
-    return img
-
-FN = dict(bk=s_bk, pop=s_pop, doge=s_doge, box=s_box)
+FN = dict(bk=s_bk, pop=s_pop, doge=s_doge)
 def frame(f):
     n, t, T, u = SH.at(f); return FN[n](t, f)
 
@@ -214,10 +191,7 @@ CUES = [
     ('se_machdash', SEC('doge') + 9 / FPS, .8, {'len': .5}),
     ('lightsaber_clash_06', SEC('doge') + 16 / FPS, 1.0, {}),
     ('cine_haki_hit', SEC('doge') + 16 / FPS, .9, {}),
-    ('se_whoosh_fast', SEC('box') + .1, .9, {}),
-    ('cine_strongpunch', SEC('box') + 10 / FPS, .9, {}),
-    ('se_sword_clash', SEC('box') + 10 / FPS, 1.0, {}),
-    ('cine_deep_impact', SEC('box') + 12 / FPS, .8, {'len': 1.6, 'fout': .6}),
+    ('cine_deep_impact', SEC('doge') + 18 / FPS, .8, {'len': 1.6, 'fout': .6}),
 ]
 
 if __name__ == '__main__':
