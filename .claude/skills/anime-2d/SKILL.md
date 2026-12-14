@@ -1,0 +1,78 @@
+---
+name: anime-2d
+description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MAPPA / JJK (chuẩn style anh chốt 14/12/2026 sau bản thử Pain Cat Shinra Tensei) — GPT chuyển meme gốc sang nhân vật anime 2D giữ đúng mặt, vẽ khung chính + nền cùng nét, code lo máy quay / impact frame / bụi / vòm lực / mưa / sét theo nhịp "on 2s", xuất mp4 kèm tiếng. Dùng cho Final Part 2 và mọi cảnh anh bảo "làm kiểu anime / vẽ 2D / chuyển sang 2D đánh nhau", kể cả đoạn 2D CHÈN GIỮA phim dựng kiểu cũ (trộn 3D + 2D). Windows + Mac.
+---
+
+# Phim anime 2D (chuẩn style 14/12/2026)
+
+Mẫu chuẩn: `tools/anime2d/canh_pain_shinra.py` (8.5s, 6 shot) · bộ dựng `tools/anime2d/a2d.py` · ảnh mẫu style `tools/anime2d/ref/`.
+Bản thử anh khen "ổn đấy": `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4`.
+
+## 0. Khác gì phim cũ
+- Phim cũ: ảnh meme GỐC (ảnh chụp) dán lên nền + cine-kit. Phim anime 2D: meme được GPT **chuyển sang nét anime 2D**, nền cùng nét → mọi thứ hoà vào nhau, góc máy tự do.
+- Luật "MEME LUÔN LÀ ẢNH GỐC" KHÔNG áp cho đoạn anime 2D (anh 14/12: "để nguyên bản bảo bọn nó chuyển 2D vẽ style anime nguyên bản là được").
+  Nhưng vẫn GIỮ NHẬN DIỆN: cùng mặt, vệt lông, màu mắt, đồ của meme. Lệch mặt = vẽ lại.
+- Giới hạn thật: GPT không giữ được nhân vật giống nhau qua chuỗi khung liên tục → KHÔNG làm sakuga từng khung. Làm **limited animation** (cách anime TV làm):
+  ít hình vẽ, mỗi hình giữ lâu, chuyển động do máy quay + VFX + cắt cảnh + impact frame.
+
+## 1. Trộn 3D (phim kiểu cũ) + 2D anime (anh 14/12)
+- Phần lớn phim vẫn dựng kiểu hiện tại (cine-kit / Blender); PHA CAO TRÀO (đánh nhau, chiêu lớn) cắt hẳn sang 2D vài giây rồi quay về.
+- Chỗ chuyển PHẢI là cú cắt có chủ đích: impact frame 2 màu / loé trắng / cận mắt / trắng xoá. Không hoà tan (dissolve) giữa 2 chất → nhìn như lỗi.
+- Mỗi đoạn 2D xuất ra file RIÊNG (luật không tự nối) — cùng 1280×720 / 3840×2160 với phần 3D để anh ghép. Nhịp: 24fps gốc; phần 3D 50fps thì ghép vẫn ổn (anime vốn 12–24 hình/s).
+
+## 2. Quy trình
+1. **Kịch bản + shotlist** (skill `viet-kich-ban`, anh duyệt). Mỗi shot ghi: cỡ cảnh, góc, hình vẽ nào, VFX code nào, giây.
+2. **Model sheet nhân vật** (1 lần / meme, lưu `tools/anime2d/ref/<meme>_model.webp`): GPT từ ảnh gốc, câu lệnh mục 3a. Soi: đúng mặt / vệt lông / mắt / đồ, không tay người. Đạt mới vẽ tiếp.
+3. **Khung chính**: mỗi shot 1 hình (tư thế / góc mới) lấy MODEL SHEET làm `--ref` (không lấy ảnh gốc) để cùng nét. Nhân vật → `--green`. Cận mặt / cận mắt → vẽ cả khung (không phông xanh).
+4. **Nền**: 1 nền chính không nhân vật (mục 3d). Cảnh sau / biến thể (hố sau vụ nổ, đêm, cháy) → vẽ với `--ref nền chính` để cùng bảng màu + khung cảnh.
+   Chạy song song 2–3 lệnh GPT được (mỗi lệnh ~45s–3 phút). Ảnh nháp: `D:\tools\tmp\cbl-work\<việc>\` (Mac: thư mục tạm), xong việc lưu ảnh dùng được vào `tools/anime2d/ref/` dạng webp q92.
+5. **File cảnh** `tools/anime2d/canh_<tên>.py` (chép mẫu Pain): `Shots([...])` + `frame(f)` + `CUES`. Toạ độ nhân vật trên nền = TỈ LỆ của nền, đặt bằng `M(fx,fy)` sau `cam()`.
+   Đo toạ độ chi tiết nền (đỉnh cột, tâm hố…) bằng cách mở ảnh, đọc px / kích thước — không ước lượng mò.
+6. **Soát khung**: `python tools/anime2d/canh_x.py x f=10,40,…` → ảnh ở `out/review/anime2d/<tên>/`, ghép bảng xem. Soát mục 5 rồi mới xuất.
+7. **Xuất**: `python tools/anime2d/canh_x.py out/<tên>.mp4` (~20s cho 8s 720p, RAM nhỏ vì đẩy thẳng ffmpeg). Chép ra `Desktop/Meme Battles/`.
+   4K: phóng nét ảnh nguồn bằng Real-CUGAN (mục 6) rồi chạy với biến môi trường `A2D_4K=1` (3840×2160). ⚠️ Mẫu Pain còn vài cỡ số cứng theo 720p (pole_h 140, cỡ 150, mảnh vỡ px) — cảnh mới viết cỡ theo `W`/`H`/`LAST['k']`.
+   Python: Windows `D:/tools/rea-video/.venv/Scripts/python.exe` · Mac `python3` (cần Pillow + numpy, ffmpeg).
+
+## 3. Câu lệnh GPT chuẩn (skill `ve-anh-gpt`, `bash tools/x/gpt-image.sh`)
+Đuôi style dùng chung (STY): `simple, flat, clean shapes, hand-drawn anime cel, bold ink lineart, 2-tone flat cel shading, NOT 3D, NOT a photo, NOT painterly, NOT AI art, no glow, no texture noise, no extra details.`
+
+a) Model sheet (từ ảnh gốc, `--green --size 1024x1536`) — PHẢI mở đầu bằng câu ghi đè, vì script tự kèm "chỉ được đổi góc / tư thế":
+```
+ART STYLE CONVERSION IS REQUESTED (this overrides 'keep look'): redraw this exact cat from the reference photo as a 2D hand-drawn TV ANIME character,
+in the style of modern Japanese action anime (Jujutsu Kaisen / MAPPA look): confident bold black ink lineart with varied line weight, flat cel shading
+with only 2 tones per color and hard-edged shadow shapes, a few sharp fur tufts drawn as clean line strokes (not painted fur texture).
+KEEP the identity exactly: <liệt kê mặt, vệt lông, mắt, mũi, râu, đồ, cách đứng như ảnh gốc>. Front view, full figure like the reference. <STY>
+```
+b) Tư thế mới (`--ref model --green --size 1024x1536`): `Same anime cat character as the reference (identical face, markings, eyes, outfit, same 2D anime cel style and lineart). NEW POSE + ANGLE: <góc máy: low-angle / over-the-shoulder…>, <tư thế>, <phối cảnh mạnh kiểu anime nếu cần>. Real cat paw with paw pads, no human hand, no fingers. <toàn thân / nửa người> fully inside the frame. <STY>`
+c) Cận mặt / mắt (`--ref model --size 1536x1024`, không green): `EXTREME CLOSE-UP cinematic anime shot of the eyes only: a wide horizontal frame filled edge to edge by the face from <..> down to <..>, <biểu cảm>. The frame is filled entirely by the face (no background visible). <STY>`
+d) Nền (`--size 1536x1024`): `Anime background art for a TV action anime (MAPPA / Jujutsu Kaisen background style): <cảnh>. <chỗ để nhân vật, ghi "empty, nobody on it">. NO characters, NO people, NO rain, NO lightning. Wide cinematic 16:9, <đường chân trời>. simple, flat, minimal detail, clean shapes, hand-drawn anime cel background, 2-3 tones per surface, ink outlines, NOT AI art, no glow, no texture noise, no clutter, no text.`
+   Mưa / sét / khói động / lửa / bụi = CODE, không cho GPT vẽ dính vào nền (luật phim 20/11).
+e) Nền biến thể: `SAME anime background art style, same palette and same <trời> as the reference image, but <thay đổi>…` + `--ref nền chính`.
+
+## 4. Ngữ pháp hình (đã thử, giữ đúng)
+- **On 2s**: mọi thứ "vẽ" (hạt mưa, vạch tốc độ, mảnh vỡ xoay, rung máy, sét) đổi mỗi 2 nhịp — dùng `on2(f)` / `shake()` / `rng(seed+on2(f))`. Máy phóng / lia mượt từng nhịp được.
+- **Cỡ shot đan xen**: toàn cảnh → cận cực (mắt) → góc thấp → impact frame → toàn cảnh hậu quả. Shot 1–2s; impact 0.4–0.5s.
+- **Impact frame**: `two_tone` đảo trắng / đen mỗi 2 nhịp + 1 nhịp `tint2` đỏ thẫm, vạch tốc độ cùng màu tương phản, rung 10, tên chiêu `title()` (CHỈ tên chiêu).
+- **Ngược sáng / sét**: nhân vật thành BÓNG ĐEN (`tone=((0,0,0),1)`) đúng khung loé; bình thường nhuộm ánh cảnh `tone=((70,55,110),0.7)` để hoà nền.
+- **Cận mắt**: 2 mí đen mở bằng `eyelids()` (ease_out) + máy đẩy nhẹ + loé trắng 2 nhịp khi mở hẳn.
+- **Vòm lực / sóng**: `lens_dome` (phình thấu kính, trắng dần ra mép, viền trắng + vạch mực), nở `ease_out` CHẬM vừa đủ để mặt sóng ở lại trong khung (~1.4s).
+- **Bụi**: `dust_mass` = 1 khối liền, 2 tông, viền mực quanh CẢ khối. Tường bụi ở MẶT SÓNG + biển bụi phủ phía sau (che phần nhà "đã bị quét").
+- **Mảnh vỡ**: `debris` = tấm bê tông 2 tông + viền mực, cỡ 18–44px, ~30 mảnh. Bay ra + lên theo sóng.
+- **Chuyển cảnh lớn**: trắng xoá 8 nhịp cuối shot nổ → mở từ trắng 8 nhịp ở shot sau.
+- Đỉnh khung: nhân vật ở toàn cảnh đừng sát mép trên (chừa đầu); thiếu trời thì chọn góc khác / vẽ nền nhiều trời hơn.
+
+## 5. Lỗi đã gặp — soát trước khi đưa anh
+- Bụi viền từng bóng → nhìn như MÂY BÔNG / bong bóng (xấu). Mảnh vỡ nhỏ đen → như giấy vụn / dơi. Vòm qua rồi mà nhà phía sau còn nguyên → phải phủ bụi.
+- Loé sét chỉ phủ trắng cả khung → bệch, không ra sét: phải có TIA SÉT (`bolt`) + bóng đen nhân vật.
+- Nhân vật toàn cảnh quá nhỏ ở cảnh hậu quả (≥ ~55px ở 720p) + bóng tiếp đất `shadow()`; không thả "vòng bụi bong bóng" khi tiếp đất.
+- Soát: mặt nhân vật đúng meme ở MỌI hình GPT · không tay người · nhân vật không trôi khỏi nền khi máy phóng · chữ chỉ tên chiêu · tiếng không vỡ (`volumedetect` max ≤ 0 dB).
+
+## 6. Tiếng
+- `CUES` trong file cảnh: (file trong `assets/audio`, giây, âm lượng, {ss, len, fin, fout}). Mưa nền nhỏ, sét đúng khung loé, tiếng chiêu đúng impact.
+- KHÔNG giọng (luật 19/11 + 11/12): file có giọng thì cắt bỏ phần giọng bằng `ss` (vd `ps_shinra` từ 1.95s). Nhạc có nhịp.
+
+## 7. Công cụ GitHub đã kéo về (14/12, máy PC: AMD RX 560 4GB — chạy qua Vulkan)
+- **Real-CUGAN** `D:\tools\realcugan-ncnn-vulkan-20220728-windows\realcugan-ncnn-vulkan.exe -i a.png -o b.png -s 2 -n 0` — phóng nét ảnh anime (6s / ảnh 1672px→3344px, nét sạch hơn hẳn). Dùng trước khi xuất 4K.
+- **RIFE** `D:\tools\rife-ncnn-vulkan-20221029-windows\rife-ncnn-vulkan.exe` — chèn khung. CHỈ dùng cho chuyển động máy / VFX mượt, KHÔNG cho hình vẽ nhân vật (phá chất on 2s).
+- KHÔNG chạy được trên máy này (cần NVIDIA 12–24GB): ToonCrafter, Index-AniSora (bilibili), ToonComposer (Tencent), AnimeInbet. Muốn dùng phải thuê GPU đám mây — hỏi anh trước.
+- Mac: chưa cài 2 công cụ trên (bản macOS ở cùng trang release của nihui).

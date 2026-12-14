@@ -9,6 +9,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
 🎺 (10/12) VIỆC DỞ: meme mới Robbie Rotten (We Are Number One, đánh theo lời bài) — ảnh + nhạc + js/robbierotten.js xong, CHƯA móc vào game.js / chưa chạy thử → `docs/notes/viec-do-10-12-robbie.md`. Xong thì xoá dòng này.
 ⚔️ (anh 10/12) KÈO ĐỊNH MỆNH = cảnh đối đầu RIÊNG khi 2 meme cụ thể gặp nhau (vd Depressed × Giant Friend: Chibaku → Giant Friend phá phong ấn → Kamui hút đi) → `docs/notes/keo-dinh-menh.md` (luật + danh sách + cách thêm).
+🎌 (anh 14/12) FINAL PART 2 = ANIME 2D VẼ TAY (MAPPA / JJK) TRỘN với phim dựng kiểu cũ: pha cao trào cắt hẳn sang 2D (qua impact frame / loé trắng), rồi quay về. Chuẩn style + câu lệnh GPT + bộ dựng: skill `anime-2d` (`tools/anime2d/`, mẫu Pain Cat Shinra Tensei). Luật "meme luôn là ảnh gốc" KHÔNG áp cho đoạn 2D (GPT chuyển meme sang nét anime, giữ đúng mặt).
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).
 📌 (01/12 tối) Giant Friend Huyết Nguyệt + One-Winged Angel + quay lại Beluga vs Giant Friend: Mac ĐÃ LÀM. CLAP chấm tiếng đã cài Mac (`tools/x/clap-score.py`). Còn mở (làm sau): VFX Sound cho lab → `docs/notes/viec-do-01-12-win.md`.
 📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.
@@ -218,7 +219,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Ghi nhớ quan trọng → ghi vào FILE TRONG REPO (bộ nhớ Claude của từng máy không sang máy khác).
 
 ## Skill của repo (`.claude/skills/`)
-`hoat-hoa-vfx` (18/11: vụ nổ lan từ tâm, tràng impact, mượt — js/vfx-boom.js) · `them-meme` · `tach-nen-anh` · `chay-thu` · `phat-hanh` · `xuat-video` (Mac) · `dung-phim` · `xem-video` (Mac) · `tao-vfx` · `ve-anh-gpt` · `viet-kich-ban` · `edit-video` · `tim-sound` (Mac) · `video-sang-sprite` (Mac) · `ghep-canh` (30/11: ghép meme vào cảnh HIỆU ỨNG mẫu — xoá nhân vật gốc, tô meme cùng kiểu, vai đối thủ để ô trống game vẽ lúc chạy) · `tap-commenter` (25/11: làm tập Commenter vs 3 Random Memes — POV 3 meme, anh quay bánh, Claude quay trận + edit).
+`hoat-hoa-vfx` (18/11: vụ nổ lan từ tâm, tràng impact, mượt — js/vfx-boom.js) · `them-meme` · `tach-nen-anh` · `chay-thu` · `phat-hanh` · `xuat-video` (Mac) · `dung-phim` · `xem-video` (Mac) · `tao-vfx` · `ve-anh-gpt` · `viet-kich-ban` · `edit-video` · `tim-sound` (Mac) · `video-sang-sprite` (Mac) · `ghep-canh` (30/11: ghép meme vào cảnh HIỆU ỨNG mẫu — xoá nhân vật gốc, tô meme cùng kiểu, vai đối thủ để ô trống game vẽ lúc chạy) · `anime-2d` (14/12: phim / đoạn anime 2D vẽ tay kiểu MAPPA, chuẩn style Final Part 2) · `tap-commenter` (25/11: làm tập Commenter vs 3 Random Memes — POV 3 meme, anh quay bánh, Claude quay trận + edit).
 
 ## Phát hành
 - Làm xong là TỰ ĐẨY lên `main` (anh đã dặn, không cần hỏi): Windows `tools/x/release.js --msg "…" --files a,b,c` (tăng số bản, gắn `?v=`, cập nhật assets-manifest.json, commit "Ver N: …", push). Mac `python3 tools/release.py "…"`.
