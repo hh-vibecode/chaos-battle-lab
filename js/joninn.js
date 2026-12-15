@@ -217,28 +217,41 @@ function _jyTorDraw(T) {   // 🌪️ (anh 15/12 "giống lốc LoL") phễu gi�
     if (Math.sin(a) < 0) continue; ctx.beginPath(); ctx.arc(cx(u) + Math.cos(a) * rx(u) * 1.05, yy(u) + Math.sin(a) * rx(u) * 0.3, Math.max(1.5, R * 0.045), 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
-function _jyWallDraw(Wl) {   // 🌬️ (anh 15/12 nâng cấp, kiểu tường gió Yasuo LoL) tường CONG phồng về phía đạn tới, mọc từ giữa ra 2 bên, dải gió chảy lên, đỉnh gợn sóng, hết thì tan dần lên trên
-  const t = Wl.t, Hh = Wl.s * 2.0, N = 18, bul = Wl.s * 0.55, nx = Math.cos(Wl.a), ny = Math.sin(Wl.a);
-  const grow = 1 - Math.pow(1 - Math.min(1, Math.max(0, t - 3) / 9), 3), die = Math.min(1, (JY.WW_T - t) / 24), k = grow * die;
+function _jyWallDraw(Wl) {   // 🌬️ (anh 15/12 "tường gió xấu, muốn đúng là gió bốc lên") KHÔNG còn tấm phẳng: các LUỒNG GIÓ mảnh bốc lên từ vạch kiếm trên sàn,
+  //    lên cao thì lắc mạnh + cuộn móc ở đỉnh rồi tan; chân cuộn bụi; thân chỉ phủ mờ rất nhẹ. Tường cong phồng về phía đạn, mọc từ giữa ra.
+  const t = Wl.t, S = Wl.s, Hh = S * 2.1, bul = S * 0.5, nx = Math.cos(Wl.a), ny = Math.sin(Wl.a);
+  const grow = 1 - Math.pow(1 - Math.min(1, Math.max(0, t - 2) / 8), 3), die = Math.min(1, (JY.WW_T - t) / 26), k = grow * die;
   const pt = u => { const v = 0.5 + (u - 0.5) * grow, b = bul * 4 * v * (1 - v); return [Wl.x0 + (Wl.x1 - Wl.x0) * v + nx * b, Wl.y0 + (Wl.y1 - Wl.y0) * v + ny * b]; };
-  const top = u => Hh * (0.78 + 0.22 * Math.sin(u * 9 + t * 0.18)) * (0.55 + 0.45 * Math.sin(Math.PI * u)) * (0.6 + 0.4 * die);
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (t < 12) { const a = 1 - t / 12, u = Math.min(1, t / 4); ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, Wl.s * 0.09);   // vệt kiếm vạch ngang trước
+  if (t < 12) { const a = 1 - t / 12, u = Math.min(1, t / 4); ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, S * 0.09);   // vệt kiếm vạch trên sàn
     ctx.beginPath(); ctx.moveTo(Wl.x0, Wl.y0); ctx.lineTo(Wl.x0 + (Wl.x1 - Wl.x0) * u, Wl.y0 + (Wl.y1 - Wl.y0) * u); ctx.stroke(); }
   if (k > 0) {
-    const base = [], tops = []; for (let i = 0; i <= N; i++) { const u = i / N, p = pt(u); base.push(p); tops.push([p[0], p[1] - top(u)]); }
-    const by = (base[0][1] + base[N][1]) / 2, g = ctx.createLinearGradient(0, by, 0, by - Hh);
-    g.addColorStop(0, 'rgba(178,235,242,0.55)'); g.addColorStop(0.5, 'rgba(128,222,234,0.28)'); g.addColorStop(1, 'rgba(225,245,254,0.04)');
-    ctx.globalAlpha = k; ctx.fillStyle = g; ctx.beginPath(); base.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = N; i >= 0; i--) ctx.lineTo(tops[i][0], tops[i][1]); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = Math.max(1.5, Wl.s * 0.06); ctx.beginPath(); base.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();   // chân tường sáng
-    ctx.strokeStyle = 'rgba(225,245,254,0.6)'; ctx.lineWidth = Math.max(1, Wl.s * 0.035); ctx.beginPath(); tops.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();   // mép trên gợn
-    const st = new Path2D(), st2 = new Path2D();
-    for (let i = 0; i < 14; i++) {   // dải gió chảy lên, uốn lượn
-      const u = (i + 0.5) / 14, p = pt(u), h = top(u), ph = ((t * 0.04 + _jyH(i * 13 + 5)) % 1), y0 = p[1] - h * ph * 0.9, len = h * 0.4, w = Wl.s * 0.1 * Math.sin(t * 0.25 + i);
-      const P = i % 2 ? st : st2; P.moveTo(p[0], y0); P.quadraticCurveTo(p[0] + w, y0 - len / 2, p[0] - w * 0.5, y0 - len);
+    // thân không khí: phủ mờ rất nhẹ, tan dần lên trên
+    const N = 14, base = []; for (let i = 0; i <= N; i++) base.push(pt(i / N));
+    const by = (base[0][1] + base[N][1]) / 2, g = ctx.createLinearGradient(0, by, 0, by - Hh * 0.9);
+    g.addColorStop(0, 'rgba(178,235,242,0.09)'); g.addColorStop(1, 'rgba(178,235,242,0)');
+    ctx.globalAlpha = k; ctx.fillStyle = g; ctx.beginPath(); base.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    for (let i = N; i >= 0; i--) ctx.lineTo(base[i][0], base[i][1] - Hh * 0.9 * Math.sin(Math.PI * (0.15 + 0.7 * i / N))); ctx.closePath(); ctx.fill();
+    // luồng gió bốc lên: mỗi luồng dài, uốn lượn, càng cao càng ngả sang 1 bên; đuôi mờ → đầu sáng; thêm dải gió rộng mờ phía sau cho ra khối gió
+    const soft = new Path2D(), tailP = new Path2D(), headP = new Path2D(), cyan = new Path2D(), M = 18;
+    for (let i = 0; i < M; i++) {
+      const hs = _jyH(i * 31 + 3), u = (i + 0.15 + 0.7 * hs) / M, p = pt(u), edge = Math.sin(Math.PI * u), sp = 0.034 + 0.02 * _jyH(i * 17 + 9);
+      const ph = (t * sp + _jyH(i * 13 + 5)) % 1, H = Hh * (0.6 + 0.4 * edge), head = ph * H * 1.25, len = H * (0.55 + 0.2 * hs), tail = Math.max(0, head - len), top = Math.min(head, H);
+      if (top - tail < 3) continue;
+      const lean = (i % 2 ? 1 : -1) * S * (0.25 + 0.2 * hs), w0 = t * 0.16 + i * 1.9, amp = S * 0.09, n = 10, X = h => p[0] + Math.sin(w0 + h / S * 3.1) * amp * (0.3 + h / H) + lean * Math.pow(h / H, 2.2);
+      const line = (Pth, h0, h1) => { for (let q = 0; q <= n; q++) { const h = h0 + (h1 - h0) * q / n; q ? Pth.lineTo(X(h), p[1] - h) : Pth.moveTo(X(h), p[1] - h); } };
+      const mid = tail + (top - tail) * 0.45;
+      line(i % 4 === 0 ? soft : tailP, tail, mid); line(i % 3 === 0 ? cyan : headP, mid, top);
+      if (i % 4 === 0) line(soft, mid, top);
     }
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.2, Wl.s * 0.045); ctx.globalAlpha = 0.8 * k; ctx.stroke(st);
-    ctx.strokeStyle = '#4dd0e1'; ctx.lineWidth = Math.max(1, Wl.s * 0.035); ctx.stroke(st2);
+    ctx.globalAlpha = 0.22 * k; ctx.strokeStyle = '#b2ebf2'; ctx.lineWidth = Math.max(3, S * 0.2); ctx.stroke(soft);   // dải gió rộng mờ
+    ctx.globalAlpha = 0.38 * k; ctx.strokeStyle = '#e0f7fa'; ctx.lineWidth = Math.max(1, S * 0.035); ctx.stroke(tailP);   // đuôi luồng: mờ
+    ctx.globalAlpha = 0.95 * k; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, S * 0.05); ctx.stroke(headP);   // đầu luồng: sáng
+    ctx.strokeStyle = '#4dd0e1'; ctx.lineWidth = Math.max(1.2, S * 0.045); ctx.stroke(cyan);
+    // bụi cuộn dưới chân
+    ctx.fillStyle = 'rgba(236,239,241,0.5)';
+    for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9, p = pt(u), ph = (t * 0.05 + _jyH(i * 5 + 1)) % 1; ctx.globalAlpha = k * 0.6 * Math.sin(Math.PI * ph);
+      ctx.beginPath(); ctx.ellipse(p[0] + Math.sin(t * 0.1 + i) * S * 0.1, p[1] - ph * S * 0.25, S * (0.06 + 0.08 * ph), S * (0.03 + 0.04 * ph), 0, 0, Math.PI * 2); ctx.fill(); }
   }
   ctx.restore();
 }
