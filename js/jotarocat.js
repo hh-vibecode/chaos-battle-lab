@@ -13,12 +13,12 @@
 // Máu tụt NGAY lúc trúng (luật nhịp dồn dập); trong lúc dừng thời gian địch giữ 1 máu, chết thật lúc thời gian chạy lại (bay ra ngoài sân).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 // ⚠️ S.t đếm 60 / giây THẬT (theo tick), còn các đếm khác (tw, cd, jtFx) theo bước logic 72 / giây (GAME_SPEED × TIME_SCALE = 1.2).
-const JT = { FIRST: 40, CALL: 33,   // hô "Star Platinum: The World!" (giọng Jotaro, KHÔNG phải ZA WARUDO của DIO) — (anh 15/12: cả hô + đóng băng + đấm còn ~2.5s, file tăng tốc 1.41×, giữ giọng) vế 'The World' ở 0.55s → quả cầu lan ra ngay sau đó
+const JT = { FIRST: 40, CALL: 47,   // hô "Star Platinum: The World!" (giọng Jotaro, KHÔNG phải ZA WARUDO của DIO) — vế 'The World' ở 0.77s → quả cầu lan ra ngay sau đó · (anh 15/12 khuya 'jotaro nói nhanh quá, chỉnh speed về chuẩn') BỎ bản tăng tốc 1.41×, file + mốc về tốc độ gốc
   ORA_CD: 100, ORA_T: 66, ORA_ARMS: [6, 22, 40], ORA_DMG: [50, 50, 50], ORA_STAY: 9, ORA_KB: 4, ORA_FKB: 12, ORA_REACH: 3.2,   // (anh 14/12 'nhanh quá, cú chốt phải có độ trễ') 2 cú dẫn → cú 3 CHỐT: tay ghim trên người địch 9 bước rồi địch mới bật ra · hồi 1.2s · Stand với xa ~3.2 tầm cận chiến
   TW_CD: 360, TW_FIRST: 240, TW_DMG: 200, TW_KB: 34, ULT_HP: 200,   // (anh 14/12 tối) mọi The World 200 · chiêu cuối CHỈ khi địch dưới 200 máu                                  // The World mỗi 6s · cú đấm 150
   // The World thường (tick, tính từ chữ 'The World' trong câu hô ~0.78s) — (anh 14/12 tối) HIỆU ỨNG ĐÓNG BĂNG CHẠY CÙNG TIẾNG: cầu lan 0–50 (hết giọng) · co về 50–148 (tiếng đóng băng tới hết file)
   //   → HẾT tiếng mới TELE (biến mất → hiện ngay, tiếng tele_anime, anh 14/12 tối: bỏ lướt ảo ảnh cũ) ra TRƯỚC MẶT địch 150 · Stand bung · ĐẤM MẠNH 160 → thời gian chạy lại NGAY, địch bị đẩy văng
-  T_OUT: 35, T_IN: 105, T_D0: 107, T_D1: 107, T_HIT: 117, T_RS: 117, T_END: 118,   // (anh 15/12) 161 → 118: mốc cũ ghi ở 2 dòng trên chia 1.41
+  T_OUT: 50, T_IN: 148, T_D0: 150, T_D1: 150, T_HIT: 160, T_RS: 160, T_END: 161,   // mốc theo giọng tốc độ GỐC (3.3s, hết file = lúc tele)
   // chiêu cuối (anh 14/12 tối: KHÔNG hô nữa — chạm mũ thì 'Yare yare daze', rồi ORA ORA liên tục 2–3s tới hết nhịp, cú ORA cuối TO, tay to hơn thường, đấm văng):
   //   🎬 CUTSCENE 20–205 (cắt 1 nghiêng người CHẠM MŨ 20 → yare 26 · cắt 2 cận mặt 70 · Stand trồi lên 86 · âm bản 105 · Stand vươn cao 109) · nhạc 60
   //   nhạc đo lại 14/12: 139.7 BPM, nhấn mạnh ở +44 (= âm bản 105), +173, +354 (phách đầu ô nhịp) tính từ lúc nhạc phát
