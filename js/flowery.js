@@ -28,7 +28,10 @@ function _fwTitleLift() { return _uiNameFs ? _uiNameFs * 0.46 : W * 0.035; }
 function _fwReset() { for (const f of (typeof fighters !== 'undefined' ? fighters : [])) if (f) f._fw = null; }
 
 // ---------- logic (mỗi tick, KHÔNG chạy lúc trận đứng hình) ----------
+// ⏱️ Jotaro đang DỪNG THỜI GIAN (15/12): hoa + Flowery cũng đứng im, không nở / hồi máu giữa lúc thế giới ngừng
+function _fwFrozen() { return typeof jtStop !== 'undefined' && !!jtStop && jtStop.t >= 3; }
 function _fwTick() {
+  if (_fwFrozen()) return;
   for (const fc of fighters) {
     if (fc.type !== 'flowercat') continue;
     let F = fc._fw;
@@ -184,11 +187,11 @@ function _fwDropPlan(fc, cd, P) {
 // hoa đang rơi (gọi từ vòng hoa game.js): true = còn đang rơi (chưa tương tác)
 function _fwFlowerDrop(fl) {
   const D = fl.drop; if (!D) return false;
-  D.t++; const u = Math.min(1, D.t / D.T), z = D.z0 * (1 - u * u);   // rơi nhanh dần
+  const fz = _fwFrozen(); if (!fz) D.t++; const u = Math.min(1, D.t / D.T), z = D.z0 * (1 - u * u);   // rơi nhanh dần
   ctx.save(); ctx.globalAlpha = 0.15 + 0.4 * u; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(fl.x, fl.y + fl.size * 0.6, fl.size * (0.4 + 0.6 * u), fl.size * 0.22 * (0.4 + 0.6 * u), 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  fl.rot = (fl.rot || 0) + 0.18;
+  if (!fz) fl.rot = (fl.rot || 0) + 0.18;
   const y0 = fl.y; fl.y = y0 - z; _flDrawFlower(fl); fl.y = y0;
-  if (u >= 1) { fl.drop = null; _hitParticles(fl.x, fl.y, '#f8bbd0', 10, false, true); addShake(2, 4); }
+  if (u >= 1 && !fz) { fl.drop = null; _hitParticles(fl.x, fl.y, '#f8bbd0', 10, false, true); addShake(2, 4); }
   return true;
 }
 function _fwHandFlower(fc, F, k) {   // hoa trên tay lúc đang mang tới chỗ thả

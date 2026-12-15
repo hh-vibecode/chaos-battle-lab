@@ -35137,6 +35137,7 @@ function loop(){
     const fl=flowers[_fi];
     if(!fl.owner || fl.owner.dead){ flowers.splice(_fi,1); continue; }
     if(_fwFlowerDrop(fl)) continue;    // 🌼 đang rơi từ tay Flowery xuống sàn (chưa tương tác)
+    if(_fwFrozen()){ _flDrawFlower(fl); continue; }   // ⏱️ Jotaro dừng thời gian: hoa đứng im giữa không trung
     const _flKick=_fwFlowerFly(fl);    // 🌼 bị Flowery đá: bay thẳng về chủ (xuyên qua mọi thứ, vướng địch thì gây dame)
     const _flS=fl.size;
     if(!_flKick){
