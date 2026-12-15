@@ -132,7 +132,7 @@ function _jyExecPath(f, e) {
 }
 function _jyExecStart(f, e, L) {
   const x1 = L.x1, y1 = L.y1;
-  const a = Math.PI / 2;   // ⚔️ (anh 15/12) chém DỌC: đôi nửa người trái / phải + xẻ dọc cả sàn
+  const a = Math.atan2(y1 - f.y, x1 - f.x);   // ⚔️ (anh 15/12 "cắt chuẩn theo nhát chém lướt qua") đường chém = ĐÚNG hướng lướt: thân địch + sàn bị xẻ dọc theo đường này
   jyEx = { f, e, t: 0, x0: f.x, y0: f.y, x1, y1, ex: e.x, ey: e.y, a };
   f._jyExPose = true; f._jyFaceAway = false; f.vx = f.vy = 0; f._jyStabT = 0; f._smSwingT = 0;
   smFx.push({ k: 'ribbon', x0: f.x, y0: f.y, x1, y1, t: 0, T: JY.EX_DASH + 26, s: f.size });   // dải lụa lướt (của chính Joninn)
@@ -149,8 +149,8 @@ function _jyExecTick(f) {
   if (X.t === JY.EX_CUT) {
     if (e && !e.dead) {
       e._jyCut = { a: X.a }; e._jyCutDone = true;
-      jyCuts.push({ x: e.x, yc: e.y + e.size * 0.75, t: 0, sd: (tick * 7919) >>> 0 });   // 🪨 (anh 15/12) sàn bị xẻ DỌC suốt từ mép trên xuống hết mặt trước → sân tách làm đôi
-      jyFx.push({ k: 'slash', x: e.x, y: e.y - e.size * 0.2, a: X.a, L: e.size * 3.4, t: 0, T: 12 });
+      jyCuts.push({ x: e.x, y: e.y + e.size * 0.6, a: X.a, t: 0, sd: (tick * 7919) >>> 0 });   // 🪨 sàn bị xẻ theo ĐÚNG đường lướt, chạy suốt từ mép sân này sang mép kia (qua chân địch) → sân tách làm đôi
+      jyFx.push({ k: 'slash', x: e.x, y: e.y, a: X.a, L: e.size * 4.4, t: 0, T: 12 });
       addShake(12, 16); playSample('ninja_slash', 1.0); playSample('se_rock_break', 0.8, 0.8);
       _smExecKill = true; try { _forceKill(e, f); } finally { _smExecKill = false; }
       if (!e.dead) e._jyCut = null;   // biến hình / bất tử của con khác: để nó tự xử
@@ -158,17 +158,21 @@ function _jyExecTick(f) {
   }
   if (X.t >= JY.EX_CUT + 24 || f.dead) { f._jyFaceAway = false; f._jyExPose = false; f.cooldown = JY.Q_CD; jyEx = null; }
 }
-// địch chết vì nhát kết liễu → 2 NỬA DỌC tách ra đổ 2 bên (gọi từ _fighterDeathFx)
+// địch chết vì nhát kết liễu → 2 NỬA tách theo đúng đường chém, ~1s sau tan biến (gọi từ _fighterDeathFx)
 function _jyHalvesStart(f, L) {
   jyHalves.push({ L: { img: L.img, sx: L.sx, sy: L.sy, sw: L.sw, sh: L.sh, dw: L.dw, dh: L.dh, fl: (L.fl !== undefined ? L.fl : L.flip) }, x: f.x, y: f.y, a: f._jyCut.a, t: 0, size: f.size, color: f.color });
 }
 // ---------- vẽ ----------
-function _jyCutGeo(C) {   // khe dọc: lan từ chỗ chém lên + xuống (8 nhịp), rộng dần (14 nhịp), mép răng cưa đá vỡ
-  const u = W / 480, top = -40 * u, bot = H + 70 * u, k = 1 - Math.pow(1 - Math.min(1, C.t / 8), 3), w = (1 - Math.pow(1 - Math.min(1, C.t / 14), 3)) * 9 * u + 1;
-  const y0 = C.yc - (C.yc - top) * k, y1 = C.yc + (bot - C.yc) * k, n = Math.max(2, Math.ceil((y1 - y0) / (14 * u))), Lp = [], Rp = [];
-  for (let i = 0; i <= n; i++) { const y = y0 + (y1 - y0) * i / n, tip = Math.min(1, Math.min(y - y0, y1 - y) / (30 * u) + (k >= 1 ? 1 : 0)), zz = (_jyH(C.sd + i) - 0.5) * 6 * u;
-    Lp.push([C.x - w * tip + zz - (_jyH(C.sd + i + 99) * 2.5 * u), y]); Rp.push([C.x + w * tip + zz + (_jyH(C.sd + i + 199) * 2.5 * u), y]); }
-  return { Lp, Rp, y0, y1, w };
+function _jyCutGeo(C) {   // khe xẻ theo đường lướt (góc C.a): lan từ chỗ chém ra 2 đầu (8 nhịp) tới hết mép sân, rộng dần (14 nhịp), mép răng cưa đá vỡ
+  const u = W / 480, dx = Math.cos(C.a), dy = Math.sin(C.a), nx = -dy, ny = dx, X0 = -40 * u, X1 = W + 40 * u, Y0 = -40 * u, Y1 = H + 70 * u;
+  let s0 = -1e9, s1 = 1e9;   // đoạn của đường thẳng nằm trong khung sân (kể cả viền + mặt trước)
+  for (const [p, d, lo, hi] of [[C.x, dx, X0, X1], [C.y, dy, Y0, Y1]]) { if (Math.abs(d) < 1e-6) continue; const a = (lo - p) / d, b = (hi - p) / d; s0 = Math.max(s0, Math.min(a, b)); s1 = Math.min(s1, Math.max(a, b)); }
+  if (!(s1 > s0)) { s0 = -1; s1 = 1; }
+  const k = 1 - Math.pow(1 - Math.min(1, C.t / 8), 3), w = (1 - Math.pow(1 - Math.min(1, C.t / 14), 3)) * 9 * u + 1, a0 = s0 * k, a1 = s1 * k;
+  const n = Math.max(2, Math.ceil((a1 - a0) / (14 * u))), Lp = [], Rp = [];
+  for (let i = 0; i <= n; i++) { const t = a0 + (a1 - a0) * i / n, tip = k >= 1 ? 1 : Math.min(1, Math.min(t - a0, a1 - t) / (30 * u)), zz = (_jyH(C.sd + i) - 0.5) * 6 * u, px = C.x + dx * t + nx * zz, py = C.y + dy * t + ny * zz;
+    const wl = w * tip + _jyH(C.sd + i + 99) * 2.5 * u, wr = w * tip + _jyH(C.sd + i + 199) * 2.5 * u; Lp.push([px - nx * wl, py - ny * wl]); Rp.push([px + nx * wr, py + ny * wr]); }
+  return { Lp, Rp };
 }
 function _jyFloorHoles() {   // khe sàn bị xẻ (lỗ thật — canvas nền lộ ra, KHÔNG tô nền giả)
   let any = false;
@@ -238,20 +242,20 @@ function _jyWallDraw(Wl) {   // 🌬️ (anh 15/12 nâng cấp, kiểu tường 
   }
   ctx.restore();
 }
-function _jyHalfDraw(Hf) {   // (anh 15/12) chém DỌC: nửa trái / phải tách ra, đổ nghiêng ra 2 bên quanh chân, nằm ~1.4s rồi vỡ mảnh
-  const { img, sx, sy, sw, sh, dw, dh, fl } = Hf.L, t = ++Hf.t;
-  const sep = Math.min(1, Math.max(0, (t - 3) / 22)), e = sep * sep * (3 - 2 * sep), gap = dw * 0.07 * e, rot = 0.3 * e * e;
-  const half = (c, side, ox, oy, r) => {   // side -1 = nửa trái, +1 = nửa phải (theo màn hình)
-    c.save(); c.translate(ox + side * gap, oy + dh / 2); c.rotate(side * r); c.translate(0, -dh / 2);   // xoay quanh CHÂN của nửa đó
-    c.beginPath(); c.rect(side < 0 ? -dw : 0, -dh, dw, dh * 2); c.clip();
-    if (fl) c.scale(-1, 1); c.drawImage(img, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh); c.restore(); };
-  if (t >= 88) {
-    const S = Math.ceil(Math.max(dw, dh) * 1.7);
-    for (const sd of [-1, 1]) { const cv = document.createElement('canvas'); cv.width = cv.height = S; cv._noMask = true; half(cv.getContext('2d'), sd, S / 2, S / 2, rot); _spawnDeathShards(Hf.x + sd * gap, Hf.y, Hf.size, Hf.color, { img: cv, sx: 0, sy: 0, sw: S, sh: S, dw: S, dh: S }); }
-    playSample('death_break', 0.6); Hf.gone = true; return;
+function _jyHalfDraw(Hf) {   // (anh 15/12) 2 nửa tách ra 2 bên ĐÚNG đường chém (góc Hf.a), nửa phía trên trượt khỏi đường cắt, rồi ~1s sau TAN BIẾN luôn
+  const { img, sx, sy, sw, sh, dw, dh, fl } = Hf.L, t = ++Hf.t, dx = Math.cos(Hf.a), dy = Math.sin(Hf.a), nx = -dy, ny = dx, R = Math.max(dw, dh) * 1.2;
+  const sep = Math.min(1, Math.max(0, (t - 3) / 18)), e = sep * sep * (3 - 2 * sep), gap = Math.max(dw, dh) * 0.1 * e, fade = t < 44 ? 1 : Math.max(0, 1 - (t - 44) / 16);
+  if (t === 44) for (const sd of [-1, 1]) spawnParticles(Hf.x + nx * sd * gap * 2, Hf.y + ny * sd * gap * 2, Hf.color || '#ffffff', 10, false, false);   // tan thành bụi
+  if (fade <= 0) { Hf.gone = true; return; }
+  ctx.save(); ctx.globalAlpha *= fade;
+  for (const sd of [-1, 1]) {
+    const top = ny * sd < -0.25, slide = top ? Math.max(dw, dh) * 0.26 * e : 0;   // nửa phía TRÊN trượt hẳn khỏi đường cắt theo hướng nhát chém rồi nghiêng đổ (cắt ngang / chéo nhìn rõ)
+    const rot = top ? 0.3 * e * e * Math.sign(dx || 1) : (Math.abs(dy) > 0.7 ? sd * 0.22 * e * e : 0);
+    ctx.save(); ctx.translate(Hf.x + nx * sd * gap + dx * slide, Hf.y + ny * sd * gap + dy * slide); ctx.rotate(rot);
+    ctx.beginPath(); ctx.moveTo(dx * R, dy * R); ctx.lineTo(dx * R + nx * R * sd, dy * R + ny * R * sd); ctx.lineTo(-dx * R + nx * R * sd, -dy * R + ny * R * sd); ctx.lineTo(-dx * R, -dy * R); ctx.closePath(); ctx.clip();
+    if (fl) ctx.scale(-1, 1); ctx.drawImage(img, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh); ctx.restore();
   }
-  ctx.save(); ctx.translate(Hf.x, Hf.y); half(ctx, -1, 0, 0, rot); half(ctx, 1, 0, 0, rot);
-  if (t < 10) { ctx.globalAlpha = 1 - t / 10; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, dw * 0.025); ctx.beginPath(); ctx.moveTo(0, -dh * 0.6); ctx.lineTo(0, dh * 0.55); ctx.stroke(); }   // đường chém còn loé trên thân
+  if (t < 10) { ctx.globalAlpha = 1 - t / 10; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, dw * 0.025); ctx.beginPath(); ctx.moveTo(Hf.x - dx * R * 0.55, Hf.y - dy * R * 0.55); ctx.lineTo(Hf.x + dx * R * 0.55, Hf.y + dy * R * 0.55); ctx.stroke(); }   // đường chém còn loé trên thân
   ctx.restore();
 }
 function _jyDrawOver() {
