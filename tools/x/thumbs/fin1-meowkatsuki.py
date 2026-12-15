@@ -20,6 +20,14 @@ place(c, fo, 960, 1270, pad)
 g = pop(scale_h(load('assets/img/cine/FIN_AKA_POSE.png'), 780), 1.15, 1.08)
 go, pad = outline(g, px=12, col=(255, 255, 255), glow=36, gcol=(255, 40, 40))
 place(c, go, 960, 1190, pad)
+# Bat Cat cũng thụt (anh 15/12 "batcat cũng cao lên") → ảnh Bat đứng đủ người
+bt = pop(scale_h(load('assets/img/cine/FIN_AKA_BAT.png'), 520), 1.15, 1.08)
+bo, pad = outline(bt, px=10, col=(255, 255, 255), glow=24, gcol=(255, 40, 40))
+place(c, bo, 655, 1060, pad)
+# Mlem trong ảnh nhóm ngồi thụt sau bệ, bị chữ đè (anh 15/12 "mlem bị thụt quá") → đè ảnh Mlem đứng đủ người, cao lên đúng chỗ đó
+ml = pop(scale_h(load('assets/img/cine/FIN_AKA_MLEM.png'), 510), 1.15, 1.08)
+mo, pad = outline(ml, px=10, col=(255, 255, 255), glow=24, gcol=(255, 40, 40))
+place(c, mo, 1222, 1060, pad)
 vignette(c, 0.3)
 
 text(c, 'MEOWKATSUKI', 960, 975, 200, grad=((255, 255, 255), (255, 215, 200)))
