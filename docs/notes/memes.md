@@ -533,3 +533,10 @@
     → tele SAU LƯNG địch (hết chỗ thì trước mặt) → ORA liên thanh 2.75s từ nhấn mạnh +173 của nhạc (đo lại: 139.7 BPM, nhấn +44 / +173 / +354), mỗi cú bật オラ → rút tay gồng → cú cuối đúng +354, TAY TO ×1.7 → bay xuyên viền ra ngoài.
   · Mọi cú đấm chỉ dùng `jt_punch` (bỏ lớp se_super_hit). Cân: 750 / 25s vs Popcat bất tử (số dame anh chốt, không tự nâng); vs Huh Cat 1/4 nhưng trận nào cũng sát.
 - Đạn bay của địch đứng giữa không trung lúc dừng thời gian (`_jtFreezeShots`). Quân triệu hồi + bầy UIA nhỏ cũng bị ghim tại chỗ (`S.pins`).
+
+## Drooling Cats — cá mập nghiến nốt (anh 15/12 tối)
+- Drooling CHẾT lúc cá mập đang ngoạm → con bị ngoạm ăn NGAY toàn bộ dame cắn còn lại (`_dlSharkFinish`, gọi đúng tick Drooling chết trong hàm chết của Fighter — trận đóng băng KO liền sau nên không đợi nhịp sau được). Đủ chết thì chết cùng = HOÀ.
+- Trận Flower Cat vs Drooling Cats seed 1 (space) nhờ vậy thành HOÀ ở 31.23s.
+
+## Beluga — thêm câu chat (anh 15/12 tối)
+- 32 meme mới mỗi con thêm 4 câu trong `BL_VS` (Jotaro, Chiyo, Wizard, Larry, Shield, Steve, Bruce Lee, Summoner, Meowl, Gigacat, Battle Cat, Cat.exe, Flower, Gigachad, Poor Dog, Spider, Mechanic, Rubik, Supreme, Drooling, Boxing, Samurai Cheems, Morse, Azel, Duolingo, Sans, Capybara, Crunchy, Ninja, Friend Eldritch, Angry Cat, LeSunshine).

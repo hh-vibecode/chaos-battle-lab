@@ -12,7 +12,7 @@ const GT_HP = 0.5;           // HOẶC máu còn ≤ 50% → hoá titan (anh 14/
 const GT_MORPH = 120;        // 2s biến hình (anh 14/12: "tăng lên 2s") — cả trận đứng hình
 const GT_HK = 1.0;           // chiều cao ảnh titan = GT_HK × chiều cao sàn (anh: "to size dọc bằng với sàn")
 const GT_WIND = 10, GT_SLAM = 5, GT_HOLD = 6, GT_BACK = 8, GT_CD = 8;   // giơ tay · gập nện · ghì · đứng lại · nghỉ (tick) ≈ 0.6s / đòn (anh 14/12: nện chậm quá)
-const GT_DMG = 300;          // dame gốc mỗi cú nện (× _gcDmgMul) — anh 14/12 "tăng dame cho nó to hẳn lên"
+const GT_DMG = 100;          // dame gốc mỗi cú nện / cú đấm (× _gcDmgMul) — (anh 15/12 tối) hạ 300 → 100
 const GT_SPR = { W: 792, H: 910 };   // khung ảnh gốc rageAvatarUrl (mọi toạ độ dưới đây đo trên khung này)
 const GT_LAYER = { SKEL: [6, 68, 760, 995], MUSCLE: [4, 68, 762, 846] };   // lớp xương / cơ (GPT vẽ cùng dáng) đặt vào khung gốc
 const GT_IMG = {}; for (const k of ['SKEL', 'MUSCLE']) { const im = new Image(); im._noMask = true; im.src = 'assets/img/gigachad/GT_' + k + '.webp'; GT_IMG[k] = im; }
@@ -20,6 +20,13 @@ const GT_IMG = {}; for (const k of ['SKEL', 'MUSCLE']) { const im = new Image();
 // 🖼️ (anh 14/12 "vẽ 3 4 form tư thế đơn giản") khung tư thế đánh GPT vẽ GIỮ NGUYÊN thân ảnh gốc, chỉ đổi tay; [x, y, rộng, cao] trong khung gốc 792×910 (đáy quần trùng ảnh gốc)
 const GT_POSE = { RAISE: [47, -261, 598, 1170], SLAM: [40, 146, 677, 764] };
 for (const k in GT_POSE) { const im = new Image(); im._noMask = true; im.src = 'assets/img/gigachad/GT_' + k + '.webp'; GT_IMG[k] = im; }   // ảnh gốc "Gigachad To" — vẽ nguyên tấm
+// 👊 (anh 15/12 tối "ở dưới thì nện, ở ngang tầm thì đấm") ĐẤM NGANG = ảnh đấm thẳng gốc của Gigachad (GC_PUNCH_STRAIGHT 1132×900, cắt ngang đùi như ảnh titan):
+//   đặt vào khung titan cho eo (x 395) trùng giữa khung (396), đỉnh đầu y 68 → đáy 910 (tỉ lệ 0.936). Nắm đấm / vai đo trên ảnh → toạ độ so với điểm xoay ở chân.
+GT_POSE.PUNCH = [26, 68, 1059, 842];
+{ const im = new Image(); im._noMask = true; im.src = 'assets/img/gigachad/GC_PUNCH_STRAIGHT.webp'; GT_IMG.PUNCH = im; }
+const GT_FIST = [632, -688], GT_SHO = [154, -655];   // nắm đấm · vai tay đấm (điểm ảnh khung gốc, gốc = giữa mép dưới, ảnh quay mặt phải)
+const GT_PL0 = -0.35, GT_PL1 = 0.5;                   // giới hạn nghiêng thân khi đấm (rad, + = gập chéo xuống phía địch)
+const GT_PR = 0.07, GT_PLX = 0.35;                   // bán kính nắm đấm (× H) · trượt thân tối đa (tiến / lùi, × H)
 let gtFx = [];               // hố nện / bụi / mảnh đá
 let gtSteam = [];            // hơi nước (chỉ để vẽ)
 function _gtReset() { _gtRiseStop(); gtFx = []; gtSteam = []; }
@@ -55,7 +62,7 @@ function _gtStart(f) {
   { const s = _gtSc(), hw = GT_SPR.W * s * 0.32; f.x = Math.max(hw, Math.min(W - hw, f.x)); }   // đứng gọn trong sân (thân vẫn tràn qua mép trên → vỡ mép)
   battleFreezeTimer = Math.max(battleFreezeTimer || 0, GT_MORPH);
   playSample('gc_titan_morph', 1.0);   // ⚡ sét đánh + nổ biến hình (AOT)
-  _gtRiseStop(); f._gt.snd.mus = 1; _gtMusic = playSample('gc_aot_theme', 0.9);   // 🎺 (anh 15/12) XL-TT (Sawano): CAO TRÀO nổ ngay lúc sét đánh, to ~3s → nhỏ thoang thoảng tới hết (tránh bị quét bản quyền)
+  _gtRiseStop(); f._gt.snd.mus = 1; _gtMusic = playSample('gc_aot_theme', 0.9);   // 🎺 (anh 15/12) XL-TT (Sawano): CAO TRÀO nổ ngay lúc sét đánh · (anh 15/12 tối "nhạc phát to hẳn lên") TO SUỐT 18s, bỏ đoạn nhỏ dần + SND_MUSIC_BOOST
   addShake(16, 20); hitStopFrames = Math.max(hitStopFrames || 0, 2);
   const b = _gtBase(f); _fdAdd('pit', f.x, b - f.size * 0.2, f.size * 2.4, (f.x * 7 + b * 13) | 0);   // sét đánh lõm sàn
 }
@@ -80,17 +87,64 @@ function _gtMove(f) {
   if (A) {
     f.vx = 0; f.vy = 0; A.t++;
     const e = A.e;
+    if (A.k === 'punch') {
+      if (A.t <= GT_WIND && e && !e.dead) { const P = _gtPunchAim(f, e); if (P) Object.assign(A, P); A.tx = e.x; A.ty = e.y; }   // bám mục tiêu tới lúc tung đấm
+      if (A.t === Math.max(1, GT_WIND + GT_SLAM - 15)) playSample('cine_haki_hit', 0.85, 0.6, 1.15);   // 👊 cùng tiếng va của titan (cùng nhân vật được lặp), cao + gọn hơn cú nện, đỉnh rơi đúng lúc nắm đấm tới
+      if (A.t === GT_WIND + GT_SLAM) _gtPunchImpact(f, A);
+    } else {
     if (A.t <= GT_WIND && e && !e.dead) { A.tx = e.x; A.ty = e.y + (e.size || 30) * 0.4; }   // bám mục tiêu tới lúc bắt đầu nện
     if (A.t === Math.max(1, GT_WIND + GT_SLAM - 15)) playSample('cine_haki_hit', 1.0, 0.9);   // đỉnh tiếng (0.26s) rơi đúng lúc nắm đấm chạm sàn
     if (A.t === GT_WIND + GT_SLAM) _gtImpact(f, A);
+    }
     if (A.t >= GT_WIND + GT_SLAM + GT_HOLD + GT_BACK) { G.atk = null; G.cd = GT_CD; }
     return true;
   }
   const e = f.enemy;
-  if (e && !e.dead && G.cd <= 0 && _gtInReach(f, e)) { G.atk = { t: 0, e, tx: e.x, ty: e.y }; f.vx = 0; f.vy = 0; f.actionState = 'attack'; f.actionTimer = GT_WIND + GT_SLAM + GT_HOLD; return true; }
+  if (e && !e.dead && G.cd <= 0 && _gtInReach(f, e)) { G.atk = { k: 'slam', t: 0, e, tx: e.x, ty: e.y }; f.vx = 0; f.vy = 0; f.actionState = 'attack'; f.actionTimer = GT_WIND + GT_SLAM + GT_HOLD; return true; }
+  if (e && !e.dead && G.cd <= 0) { const P = _gtPunchAim(f, e); if (P) { G.atk = Object.assign({ k: 'punch', t: 0, e, tx: e.x, ty: e.y }, P); f.vx = 0; f.vy = 0; f.actionState = 'attack'; f.actionTimer = GT_WIND + GT_SLAM + GT_HOLD; return true; } }   // 👊 địch ngang tầm → đấm
   return false;   // không nện → đi như thường (moveLogic chung, chậm 25%)
 }
 function _gtHome(G) { G.lean = 0; G.lx = 0; G.dip = 0; }
+// 👊 ngắm đấm: tìm góc nghiêng thân (quanh chân) cho nắm đấm ngang đúng tầm cao của địch, rồi trượt thân (≤ GT_PLX·H) cho nắm đấm tới đúng chỗ địch
+function _gtFistAt(f, dir, lean, lx) {
+  const s = _gtSc(), px = f.x + lx, py = _gtBase(f), c = Math.cos(lean), sn = Math.sin(lean);
+  const rot = (p) => { const x = p[0] * dir * s, y = p[1] * s; return [px + x * c - y * sn, py + x * sn + y * c]; };
+  return { fist: rot(GT_FIST), sho: rot(GT_SHO) };
+}
+function _gtPunchAim(f, e) {   // sân dọc hẹp (W ≈ 0.56H) mà tay titan dài ~H → ngắm để CẢ CÁNH TAY (vai → nắm đấm) quét trúng địch: thử góc nghiêng × trượt thân, lấy cách ít trượt + ít nghiêng nhất
+  if (!e || e.dead) return null;
+  const dx = e.x - f.x; if (Math.abs(dx) < H * 0.1) return null;   // sát ngay trên / dưới → để nện / đi tới
+  const dir = Math.sign(dx), pad = (e.size || 20) * 0.8, R = H * GT_PR;
+  let best = null;
+  for (let a = 0; a <= 15; a++) {
+    const lx = (a % 2 ? 1 : -1) * Math.ceil(a / 2) * H * GT_PLX / 7.5 * dir;   // 0, +, −, ++, −− … (ưu tiên đứng yên)
+    if (f.x + lx < 0 || f.x + lx > W) continue;                              // chân không ra khỏi sân
+    for (let k = 0; k <= 29; k++) {
+      const l = GT_PL0 + (GT_PL1 - GT_PL0) * k / 29, P = _gtFistAt(f, dir, dir * l, lx);
+      const dF = Math.hypot(P.fist[0] - e.x, P.fist[1] - e.y), dA = _gtSegD(e.x, e.y, P.sho, P.fist);
+      if (dF > R + pad && dA > R * 0.6 + pad) continue;
+      const c = Math.abs(lx) / H * 2 + Math.abs(l) * 1.5 + dA / H;
+      if (!best || c < best.c) best = { c, lean: dir * l, lxP: lx };
+    }
+    if (best) break;
+  }
+  return best ? { dir, lean: best.lean, lxP: best.lxP } : null;
+}
+function _gtSegD(x, y, a, b) { const vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy || 1, u = Math.max(0, Math.min(1, ((x - a[0]) * vx + (y - a[1]) * vy) / L)); return Math.hypot(x - a[0] - vx * u, y - a[1] - vy * u); }
+function _gtPunchImpact(f, A) {   // 💥 trúng: nắm đấm + cả cánh tay (vai → nắm đấm) — mọi địch trong tầm đều dính, văng lùi theo hướng cú đấm
+  const d = Math.round(GT_DMG * (f._gcDmgMul || 1)), P = _gtFistAt(f, A.dir, A.lean, A.lxP), R = H * GT_PR;
+  const a = Math.atan2(P.fist[1] - P.sho[1], P.fist[0] - P.sho[0]);
+  const hit = (u, pad) => Math.hypot(u.x - P.fist[0], u.y - P.fist[1]) <= R + pad || _gtSegD(u.x, u.y, P.sho, P.fist) <= R * 0.6 + pad;
+  _frBiteSilent = true;
+  try {
+    for (const u of fighters) { if (u === f || u.dead || u.team === f.team) continue; if (hit(u, u.size * 0.8)) { const h0 = u.hp; u.takeDamage(d, f); if (u.hp < h0 || u.dead) { _gcStack(f); if (typeof _jyKnock === 'function') _jyKnock(u, a, d); } } }
+    for (const arr of _hpSummonArrays()) for (const u of arr) { if (!u || u.dead || u.team === f.team || (u.hp !== undefined && u.hp <= 0)) continue; if (hit(u, u.size || 20)) _summonTakeDamage(u, d, f); }
+  } finally { _frBiteSilent = false; }
+  let fxX = P.fist[0], fxY = P.fist[1]; const e = A.e;   // ✨ chớp trúng đòn đặt ĐÚNG chỗ tay chạm mục tiêu (sân hẹp: hay trúng bằng cẳng / bắp tay, nắm đấm vươn ra ngoài mép)
+  if (e && Math.hypot(e.x - fxX, e.y - fxY) > R + (e.size || 20)) { const vx = P.fist[0] - P.sho[0], vy = P.fist[1] - P.sho[1], u = Math.max(0, Math.min(1, ((e.x - P.sho[0]) * vx + (e.y - P.sho[1]) * vy) / (vx * vx + vy * vy || 1))); fxX = P.sho[0] + vx * u; fxY = P.sho[1] + vy * u; }
+  gtFx.push({ k: 'punch', x: fxX, y: fxY, a, R, b: tick });
+  addShake(12, 12); hitStopFrames = Math.max(hitStopFrames || 0, 3);
+}
 function _gtInReach(f, e) { const b = _gtBase(f); return Math.abs(e.x - f.x) <= H * 0.5 && e.y >= b - H * 0.3 && e.y <= b + H * 0.22; }   // CHỈ nện đối thủ dưới chân / trước mặt (đánh hướng XUỐNG)
 function _gtImpact(f, A) {
   // 💥 (anh 15/12) AOE: MỌI địch (meme + quân triệu hồi) trong tầm CỠ NẮM TAY titan đều dính — vùng = đôi nắm tay (khung SLAM rộng ~312px / 910 → bán kính ~0.17H)
@@ -117,6 +171,14 @@ function _gtEase(u) { return u * u * (3 - 2 * u); }
 function _gtPose(f) {   // → G.lean (rad, + = đầu ngả sang phải) · G.lx (trượt ngang về phía địch) · G.dip (lún xuống)
   const G = f._gt, A = G.atk;
   if (!A) { G.lean = Math.sin(tick * 0.05) * 0.012; G.lx = 0; G.dip = 0; return; }   // đứng thở nhẹ
+  if (A.k === 'punch') {   // 👊 ngả ra sau lấy đà → tung đấm: thân nghiêng tới góc ngắm + trượt về phía địch → giữ → về thẳng
+    const t = A.t, back = -A.dir * 0.1, L = A.lean, X = A.lxP;
+    if (t <= GT_WIND) { const u = _gtEase(Math.min(1, t / (GT_WIND * 0.8))); G.lean = back * u; G.lx = -X * 0.1 * u; }
+    else if (t <= GT_WIND + GT_SLAM) { const u = Math.pow((t - GT_WIND) / GT_SLAM, 2); G.lean = back + (L - back) * u; G.lx = -X * 0.1 + X * 1.1 * u; }
+    else if (t <= GT_WIND + GT_SLAM + GT_HOLD) { G.lean = L; G.lx = X; }
+    else { const u = _gtEase(Math.min(1, (t - GT_WIND - GT_SLAM - GT_HOLD) / GT_BACK)); G.lean = L * (1 - u); G.lx = X * (1 - u); }
+    G.dip = 0; return;
+  }
   const dx = A.tx - f.x, dir = Math.abs(dx) > H * 0.03 ? Math.sign(dx) : (f.facing === 'left' ? -1 : 1);
   const LM = dir * Math.min(0.5, 0.28 + Math.abs(dx) / H * 0.6), back = -dir * 0.11, LX = Math.max(-H * 0.12, Math.min(H * 0.12, dx * 0.3));
   const t = A.t;
@@ -192,16 +254,17 @@ function _gtFiberFx(o, t) {   // 🩸 thớ thịt đỏ BẮN RA ở mặt đan
   }
   ctx.restore();
 }
-function _gtSkinAt(o, lean, lx, alpha, pose) {   // ảnh gốc (hoặc khung tư thế), xoay quanh điểm giữa mép dưới (chân)
+function _gtSkinAt(o, lean, lx, alpha, pose, flip) {   // ảnh gốc (hoặc khung tư thế), xoay quanh điểm giữa mép dưới (chân) · flip = lật ngang (đấm sang trái)
   const pim = pose && GT_IMG[pose], im = pim && pim.naturalWidth ? pim : GT_IMG.SKIN; if (!im.naturalWidth) return;
   const b = im === GT_IMG.SKIN ? [0, 0, GT_SPR.W, GT_SPR.H] : GT_POSE[pose];
   const s = o.s, px = o.x + GT_SPR.W * s / 2 + lx, py = o.y + GT_SPR.H * s;
   ctx.save(); if (alpha < 1) ctx.globalAlpha *= alpha;
-  ctx.translate(px, py); ctx.rotate(lean); ctx.drawImage(im, (b[0] - GT_SPR.W / 2) * s, (b[1] - GT_SPR.H) * s, b[2] * s, b[3] * s);
+  ctx.translate(px, py); ctx.rotate(lean); if (flip) ctx.scale(-1, 1); ctx.drawImage(im, (b[0] - GT_SPR.W / 2) * s, (b[1] - GT_SPR.H) * s, b[2] * s, b[3] * s);
   ctx.restore();
 }
 function _gtPoseKey(A) {   // khung theo pha: lấy đà = GIƠ TAY · gập xuống + ghì + nửa đầu đứng dậy = NỆN · còn lại = ảnh gốc
   if (!A) return null; const t = A.t;
+  if (A.k === 'punch') return t > GT_WIND - 2 && t <= GT_WIND + GT_SLAM + GT_HOLD + GT_BACK * 0.5 ? 'PUNCH' : null;
   if (t <= GT_WIND) return t >= 2 ? 'RAISE' : null;
   if (t <= GT_WIND + GT_SLAM + GT_HOLD + GT_BACK * 0.5) return t <= GT_WIND + 2 ? 'RAISE' : 'SLAM';
   return null;
@@ -210,10 +273,10 @@ function _gtSkin(f, o, G) {
   const A = G.atk;
   if (A && A.t > GT_WIND && A.t <= GT_WIND + GT_SLAM + 2) {   // 💨 bóng mờ quệt theo cú gập người (pha nhanh)
     const t0 = A.t, keep = [G.lean, G.lx, G.dip];
-    for (let k = 2; k >= 1; k--) { A.t = Math.max(GT_WIND, t0 - k * 2); _gtPose(f); const oo = _gtOrigin(f); _gtSkinAt(oo, G.lean, G.lx, 0.2 / k, _gtPoseKey(A)); }
+    for (let k = 2; k >= 1; k--) { A.t = Math.max(GT_WIND, t0 - k * 2); _gtPose(f); const oo = _gtOrigin(f); _gtSkinAt(oo, G.lean, G.lx, 0.2 / k, _gtPoseKey(A), A.k === 'punch' && A.dir < 0); }
     A.t = t0; [G.lean, G.lx, G.dip] = keep;
   }
-  _gtSkinAt(o, G.lean, G.lx, 1, _gtPoseKey(A));
+  _gtSkinAt(o, G.lean, G.lx, 1, _gtPoseKey(A), !!(A && A.k === 'punch' && A.dir < 0));
 }
 function _gtDraw(f) {   // gọi trong draw() của Fighter (toạ độ sân), thân thường vẽ trong suốt (TG_BLANK)
   const G = f._gt; if (!G || f.dead) return;
@@ -296,6 +359,14 @@ function _gtFxDraw() {
   gtFx = gtFx.filter(o => tick - o.b < 46);
   for (const o of gtFx) {
     const t = tick - o.b, u = t / 46, P = _gtPuff();
+    if (o.k === 'punch') {   // 👊 gọn: loé trắng ở nắm đấm + 5 vạch gió dọc hướng đấm (không bụi / đá — đấm giữa không trung)
+      if (t > 16) continue; const k = t / 16, c = Math.cos(o.a), sn = Math.sin(o.a);
+      ctx.save(); ctx.globalAlpha = 0.7 * (1 - k); ctx.fillStyle = '#fffbea'; ctx.beginPath(); ctx.arc(o.x, o.y, o.R * (0.7 + 0.8 * k), 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, o.R * 0.07);
+      for (let i = 0; i < 5; i++) { const off = (i - 2) * o.R * 0.35, L = o.R * (1.2 + 0.5 * _gtH(o.b + i)), d0 = o.R * (0.9 + 1.4 * k), x0 = o.x + c * d0 - sn * off, y0 = o.y + sn * d0 + c * off;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + c * L, y0 + sn * L); ctx.stroke(); }
+      ctx.restore(); continue;
+    }
     ctx.save();
     if (t < 5) { ctx.globalAlpha = 0.55 * (1 - t / 5); ctx.fillStyle = '#fffbea'; ctx.beginPath(); ctx.ellipse(o.x, o.y, o.R * (0.6 + t * 0.12), o.R * (0.32 + t * 0.06), 0, 0, Math.PI * 2); ctx.fill(); }   // loé sáng nhẹ đúng điểm nện
     for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + _gtH(o.sd + i) * 0.5, d = o.R * (0.4 + 1.3 * (1 - Math.pow(1 - Math.min(1, t / 20), 2))) * (0.8 + 0.4 * _gtH(o.sd + i * 3)), r = o.R * (0.5 + 0.5 * u);

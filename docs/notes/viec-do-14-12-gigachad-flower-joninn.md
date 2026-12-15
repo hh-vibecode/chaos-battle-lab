@@ -18,6 +18,12 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - (anh 15/12 "nhạc chậm quá, còn 1 hit nữa hoá thì cho nhạc luôn") Nhạc XL-TT tách 2 khúc: `gc_aot_rise` (dâng, bỏ đoạn im đầu) bật khi còn 1 đòn là hoá (`_gtRiseCheck`: máu − dame đòn vừa ăn ≤ 50%, hoặc còn 1 đòn là đủ 20) → hoá Titan thì ngắt, vào thẳng `gc_aot_theme` (cao trào, to ~3s rồi nhỏ).
   Đo video seed 2 vs Huh Cat: khúc dâng 9.39s, cao trào 11.34s. Đòn cuối tới nhanh (Pop Cat) thì khúc dâng chỉ ~0.4s.
 
+- (anh 15/12 tối, sau trận Gigachad vs Battle Cat) Dame gốc cú nện / cú đấm titan 300 → 100 (`GT_DMG`).
+  Titan KHÔNG chỉ nện dưới chân nữa: địch ở NGANG (bên trái / phải) → ĐẤM bằng ảnh đấm thẳng gốc `GC_PUNCH_STRAIGHT` (đặt khớp khung titan: `GT_POSE.PUNCH`, lật ngang khi đấm sang trái).
+  Sân dọc hẹp (W ≈ 0.56H) mà tay titan dài ~H → `_gtPunchAim` thử góc nghiêng thân × trượt thân (≤ 0.35H) cho CẢ CÁNH TAY (vai → nắm đấm) quét trúng địch; trúng thì văng lùi theo hướng đấm (`_jyKnock`).
+  Nhạc AOT TO SUỐT (bỏ đoạn nhỏ dần tôi sẵn trong `gc_aot_theme.mp3`) + `SND_MUSIC_BOOST` +4 dB cho `gc_aot4` / `gc_aot_theme`.
+  Dạng thường: bỏ tiếng nổ Râu Trắng (Boxing Cat) — chỉ `hit_heavy` gọn.
+
 ## 2. Flower Cat + Flowery — ĐÃ LÀM (15/12, PC, `js/flowery.js`)
 - Flowery = nhân vật Deltarune Chapter 5 (anh gửi ảnh tìm Google 15/12). Ảnh = SPRITE GỐC từ deltarune.wiki (anh: "lấy hình chuẩn, chỉ điều khiển nó đá, không cần vẽ tư thế"):
   `assets/img/flowercat/FW_IDLE` (battle idle 5 khung, áo choàng bay) · `FW_RUN` (overworld running 8 khung) · `FW_LEAP` / `FW_KICK` (2 khung tách từ chiêu Jarona, bỏ vệt xanh + cây).

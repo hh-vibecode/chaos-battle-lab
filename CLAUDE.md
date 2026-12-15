@@ -28,6 +28,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
    Hỏi "còn nợ gì" → xem `git log` + tin nhắn mới của anh, không đọc lại các mục ⏸️ / "chờ anh" cũ trong note.
 ✅ (30/11, Ver 810, Windows) Boxing Cat chất All Might ĐÃ LÀM: giữ lực ≥800 (khung 19) + VFX, Plus Ultra tách giọng, mốc DEATH PUNCH theo phách You Say Run, nổ mới, nhạc phát tới hết bài → `docs/notes/viec-do-bx-allmight.md` mục "ĐÃ LÀM".
 ✅ (01/12) Việc dở phiên Mac (Gigacat nhạc hoá, Bruce Lee vs Guitar) ĐÃ LÀM → `docs/notes/viec-do-01-12-mac.md`.
+❓ (anh 15/12) Anh KHÔNG nhớ chuẩn tên gọi / số liệu trong code (vd nói "Gigacat" mà ý là Gigachad, "dame gốc 150" mà code đang để 300) → so với code, thấy LỆCH hoặc câu hiểu được nhiều cách thì CHỦ ĐỘNG HỎI LẠI, kèm số thật đang có trong code. Không tự đoán rồi sửa.
 ⚠️ Anh chê 16/11 "làm nhanh xong toàn làm sai" → làm KỸ từng shot, soát từng shot rồi mới sang shot sau. Cách làm phim / VFX / edit nằm trong skill (`dung-phim`, `edit-video`, `viet-kich-ban`, `ve-anh-gpt`…).
 
 ⛔ (anh dặn 18/11) Khi còn ~20% usage: CHỦ ĐỘNG viết note việc dở (docs/notes/…) + đẩy lên main → DỪNG, hỏi anh có làm tiếp được không.
