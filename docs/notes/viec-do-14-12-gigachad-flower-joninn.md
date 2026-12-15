@@ -15,11 +15,16 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - ⏸️ CHỜ ANH CHỐT: thử 2 trận tự nhiên Gigachad thắng cả Pop Cat (18.15s, lật kèo) lẫn Huh Cat (14.38s). Anh từng nói "đánh với Huh thua là đúng" → hỏi anh có hạ dame (300 → ~200) để thua Huh Cat không. Anh chưa trả lời.
 - Ảnh duyệt `out/review/gigachad-titan/` (chỉ trên PC, tự xoá 15/12 chiều).
 
-## 2. Flower Cat + Flowery — CHƯA LÀM
-- ❓ PHẢI HỎI ANH TRƯỚC: "Flowery" là nhân vật nào (ảnh / mô tả)? Chưa có ảnh. Đoán: Flowey (Undertale)? — KHÔNG tự đoán, hỏi anh.
-- "janora" = rất có thể là tiếng đã có `assets/audio/flower_jarona.mp3` (Deltarune), đang phát ở js/game.js khi hoa sắp chạm Flower Cat (tìm `flower_jarona`). Hỏi anh xác nhận luôn.
-- Cần làm: Flowery xuất hiện cùng Flower Cat; khi bông hoa bay GẦN Flower Cat thì Flowery chạy ra ĐÁ bông hoa như đá banh, hô "janora", hoa văng NHANH hơn, bay về phía Flower Cat (vòng lặp vật lý hoa: tìm `flower_jarona` trong js/game.js).
-- Làm lại hoạt cảnh skill Transcendence (`_flowerStartTranscend` / `_flowerSeqTick` trong js/game.js): NHANH hơn, uy lực + "flowery" hơn, BỎ chất giống JoJo hiện tại; thay sound (skill `tim-sound`, không mượn tiếng signature meme khác).
+## 2. Flower Cat + Flowery — ĐÃ LÀM (15/12, PC, `js/flowery.js`)
+- Flowery = nhân vật Deltarune Chapter 5 (anh gửi ảnh tìm Google 15/12). Ảnh = SPRITE GỐC từ deltarune.wiki (anh: "lấy hình chuẩn, chỉ điều khiển nó đá, không cần vẽ tư thế"):
+  `assets/img/flowercat/FW_IDLE` (battle idle 5 khung, áo choàng bay) · `FW_RUN` (overworld running 8 khung) · `FW_LEAP` / `FW_KICK` (2 khung tách từ chiêu Jarona, bỏ vệt xanh + cây).
+- Thả hoa (anh 15/12): giây ~1.2 Flowery lao tới góc xa nhất tay giơ hoa → giây 1.5 thả → giây 2 hoa chạm sàn rồi mới trôi. Sau mỗi lần Siêu Việt cũng 2s (trước 3s).
+- Đá hoa: hoa trôi tới gần Flower Cat (< 42% cạnh ngắn sân) → Flowery lao ra, hô "Jarona" (`flower_jarona`), ĐÁ hoa → hoa vút thẳng về Flower Cat (bám chủ, xuyên mọi thứ); vướng ĐỊCH trên đường → 69 dame (anh 15/12).
+- Hiệu ứng tấn công = đúng chiêu Jarona trong game: bóng ảnh XANH DƯƠNG ĐẶC (#003ce5) đuổi theo thân lúc lao / đá + vệt cung xanh; hoa bị đá có vệt bóng xanh.
+- Siêu Việt làm lại (bỏ vũ trụ / ∞ / đường hầm / bóp méo xoay khung kiểu JoJo): đứng hình 0.67s (trước 2s) — hoa khổng lồ nở trên sàn + cánh hoa xoáy hút vào → 0.55s BÙNG: chớp hồng, cánh hoa nổ khắp sân, mỗi địch nở hoa trên người + dame.
+  Tiếng mới tự trộn (`flower_transcend.mp3`: tiếng phép myinstants "anime magic" + nổ trầm Kenney + "magical twinkle"), nổ đúng 0.55s. CLAP "powerful magical burst" 40 (cũ 10).
+- Cân: thêm Flowery → hoa về nhanh, dame vs Pop Cat 1867/25s (quá mạnh) → hạ dame Siêu Việt 350 → 200 → 1067 (chuẩn). Thắng Huh Cat 3/3 (22–25s). Anh muốn giữ 350 thì phải chỉnh chỗ khác (vd Flowery đá muộn hơn).
+- Ảnh duyệt `out/review/flowercat/` (PC).
 
 ## 3. Joninn Cheems (`samuraicheems`) kiểu Yasuo — ĐÃ LÀM (15/12, PC, `js/joninn.js`)
 - Hình: ảnh gốc + áo choàng xanh đậm (GPT sửa đúng 1 chỗ, giữ khung 640×609), bản rút kiếm `SM_NOHILT` cũng có áo choàng. Ảnh kết liễu `rageAvatarUrl` giữ nguyên (không dùng nữa).
@@ -33,5 +38,4 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - Bỏ gạt đạn ngẫu nhiên cũ (`_smRoll` trả false). Thử: thắng Pop Cat 2/4. Video thử `out/review/joninn/Joninn vs Pop Cat test.mp4` (PC).
 
 ## Còn lại
-1. Hỏi anh: Flowery là ai + có hạ dame Gigachad không.
-2. Flower Cat + Flowery (sau khi anh trả lời).
+1. Gigachad: anh chốt có hạ dame nện để thua Huh Cat không (15/12 Gigachad vẫn thắng Huh 2/2). (15/12 đã đổi nhạc hoá Titan = XL-TT 20s đầu, to 3s rồi nhỏ; cú nện AOE theo cỡ nắm tay.)

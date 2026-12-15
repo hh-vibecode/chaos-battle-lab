@@ -1528,12 +1528,14 @@
   },
   "flower_transcend": {
    "file": "assets/audio/flower_transcend.mp3",
-   "dai": 1.93,
-   "moTa": "",
-   "loai": "?",
+   "dai": 1.96,
+   "moTa": "🌸 Flower Cat Siêu Việt (15/12, tự trộn): phép myinstants anime-magic + nổ trầm Kenney lowFrequency_explosion_001 + magical-twinkle — NỔ đúng 0.55s (= lúc bùng hoa)",
+   "loai": "năng lượng",
    "chu": "flower",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "flowery"
+   ],
    "tai": [
     "Music 41%",
     "Cacophony 11%",
@@ -1541,7 +1543,8 @@
     "Sound effect 5%",
     "Static 3%",
     "Buzz 2%"
-   ]
+   ],
+   "tay": true
   },
   "loading_sound": {
    "file": "assets/audio/loading_sound.mp3",
@@ -6562,7 +6565,9 @@
    "loai": "?",
    "chu": "flower",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "flowery"
+   ],
    "tai": [
     "Speech 55%",
     "Sound effect 6%",
@@ -8404,6 +8409,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "flowery",
     "robbierotten"
    ],
    "tai": null
