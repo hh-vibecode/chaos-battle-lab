@@ -25,7 +25,7 @@ Object.assign(BY_NAME, { 'stalin': 'stalincat', 'drooling cat': 'droolingcat', '
   'fine dog': 'finedog', 'skyrim guard': 'windguy', 'commeowder': 'commandercat', 'joseph catlin': 'stalincat', 'gojo cat': 'mewingcat', 'giant friend': 'friendeldritch', 'friend eldritch': 'friendeldritch', 'mosquito violin': 'mosquitoviolin', 'yelling woman': 'yellingwomen', 'crying cat': 'cryingcat', 'u i a cat': 'uiacat' });
 // ⚠️ (23/11 anh: "giant friend chưa thua trận nào") "Friend" trong tiêu đề = Friend THƯỜNG (`friend`, "Maybe Not A Friend"). Giant Friend (`friendeldritch`) cũng hay đặt tiêu đề "Friend"
 //    → video nào là Giant Friend thì ghi đội cụ thể vào results.json: "teams":[["friendeldritch"],…] (make.js ưu tiên teams hơn tiêu đề). Soát bằng khung đầu trận (tên phụ dưới tên).
-const NAME = { cryingcat: 'Crying Cat', friendeldritch: 'Giant Friend', finedog: 'Fine Dog', samuraicheems: 'Jonin Cheems', droolingcat: 'Drooling Cats' };   // tên hiện trên bảng
+const NAME = { cryingcat: 'Crying Cat', friendeldritch: 'Giant Friend', finedog: 'Fine Dog', samuraicheems: 'Samurai Cheems', droolingcat: 'Drooling Cats' };   // tên hiện trên bảng
 const HIDE = new Set(['trainingdummy', 'fanchar']);   // không phải meme đấu thật
 // avatar: đúng ảnh game dùng (_mcDefaultAvatars), không có thì assets/avatars/<key>/avatarUrl.*
 const AVM = {}; for (const m of ((G.match(/const _mcDefaultAvatars=\{([^\n]*)/) || [])[1] || '').matchAll(/(\w+):\s*'([^']+)'/g)) AVM[m[1]] = m[2];
