@@ -777,7 +777,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     kermit: { key:'kermit', defaultName:'Kermit the Frog', emoji:'🐸', color:'#4caf50', hp:1000, speed:5, size:45, skill:'Bắn sóng âm đẩy lùi địch mỗi 2s (60 dmg, tầm xa). Dưới 40% máu: biến thành Darkside Kermit vĩnh viễn, rút lightsaber 2 lưỡi đỏ cận chiến (100 dmg), sóng âm đổi thành lực hút kéo địch lại gần, hút xong choáng địch 1.5s.' },
     coughcat: { key:'coughcat', defaultName:'Cough Cat', emoji:'🤧', color:'#8bc34a', hp:1000, speed:5, size:49, skill:'Không cận chiến. Mỗi 1.5s ho trong 2s, nhổ ra 1 bọc đờm độc bay về phía địch gần nhất, bay giữa chừng thì vỡ ra thành 3 con virus văng tung toé rồi rơi xuống đất. Địch dẫm phải dính độc VĨNH VIỄN tới chết: lần 1 mất 10 HP/s, lần 2 20, lần 3 30... tăng dần không giới hạn.' },
     spidercat: { key:'spidercat', defaultName:'Spider Cat', emoji:'🕷️', color:'#4a148c', hp:1000, speed:1, size:43, skill:'Di chuyển rất chậm. Va chạm bất kỳ ai/tường đều bị bật lại rất xa, tăng vĩnh viễn 0.4 tốc di chuyển (không giới hạn). Va trúng ĐỊCH gây 20+ dame (tăng theo đúng tốc đã cộng dồn) và hồi 10 HP. Giảm dame nhận theo tốc độ hiện tại (tối đa 50%).' },
-    flowercat: { key:'flowercat', defaultName:'Flower Cat - The Transcendent One', emoji:'🌸', color:'#f8bbd0', hp:1000, speed:5, size:43, skill:'Có FLOWERY (Deltarune) đi cùng. Giây 1.5 Flowery mang hoa tới góc xa nhất thả xuống, giây 2 hoa chạm sàn rồi trôi nảy khắp sàn. Hoa trôi tới gần Flower Cat → Flowery lao ra hô "Jarona!" ĐÁ hoa như đá banh, hoa vút thẳng về Flower Cat (vướng địch trên đường → địch ăn 69 dame). Hoa chạm Flower Cat: hồi 69 máu + Siêu Việt — hoa khổng lồ nở trên sàn, cánh hoa xoáy rồi bùng khắp sân, mọi địch nở hoa trên người + 200 dame. 2s sau Flowery mang hoa mới tới.' },
+    flowercat: { key:'flowercat', defaultName:'Flower Cat - The Transcendent One', emoji:'🌸', color:'#f8bbd0', hp:1000, speed:5, size:43, skill:'Có FLOWERY (Deltarune) đi lại trên PHẦN TÊN phía trên sân. Hết hoa → giây 1.5 Flowery thả hoa từ trên tên xuống, giây 2 hoa chạm sàn rồi trôi nảy khắp sàn. Cứ 4s Flowery mới nhảy xuống 1 lần: hoa trôi tới gần Flower Cat → hô "Jarona!" ĐÁ hoa như đá banh, hoa vút thẳng về Flower Cat (vướng địch trên đường → địch ăn 69 dame), rồi nhảy về chỗ tên. Hoa chạm Flower Cat: hồi 69 máu + Siêu Việt TOÀN MÀN — hoa khổng lồ nở tràn kín màn, cánh hoa xoáy rồi bùng thành bão cánh hoa, mọi địch nở hoa trên người + 200 dame. 2s sau Flowery thả hoa mới.' },
     loadingcat: { key:'loadingcat', defaultName:'Loading Cat', emoji:'⏳', color:'#90a4ae', hp:1000, speed:5, size:47, skill:'Có 1 mũi tên Yaka (kiểu Yondu) vĩnh viễn. Xen kẽ ngẫu nhiên: Loading 3-7s (đứng yên, vòng loading xoay giữa trán, điều khiển mũi tên bay theo quán tính lượn vòng đâm xuyên địch — mỗi lượt xuyên qua 80 dame + thủng 1 lỗ nhỏ, phải lượn vòng lại mới đâm tiếp) rồi Di chuyển 3-5s (mũi tên cắm im vào tường, đi lang thang bình thường).' },
     capybara: { key:'capybara', emoji:'🐹', color:'#8d6e63', hp:1000, speed:5, size:52, defaultName:'Capybara', skill:'Vào trận đã ở DẠNG DUNG HỢP (2 con cưỡi nhau) 1000 máu, CHỈ có đúng 1 chiêu: cứ 2.5s lại đứng yên tích lực 1s rồi lao húc về phía địch — trúng thì 150 dmg và đẩy văng rất mạnh (chỉ đẩy văng, không có dame đập tường). Không có đòn cận chiến nào ở dạng này. Khi ăn đòn chí mạng, thay vì chết thì BẬT VĂNG ra làm 2 con — con dùng AVATAR CHÍNH 300 máu (không đánh, chỉ lạch bạch đi qua đi lại), con CẦM DAO (ô ảnh phụ) 200 máu và còn đánh cận chiến 45 dmg. Sống sót qua 5s ở dạng tách thì 2 con hợp lại làm 1 với 500 máu (rồi lại tụt xuống 0 là tách tiếp, lặp vô hạn); mất 1 con trong 5s đó thì không hợp lại được nữa.' },
     catexe: { key:'catexe', defaultName:'Cat.exe', emoji:'💻', color:'#2f6fe0', hp:1000, speed:5, size:46, skill:'Không đánh thường — chỉ HÚC (55 dame / cú). Mỗi lần va chạm địch hoặc tường +20% RAM (thanh dưới chân), lúc thường đi mượt. RAM 100% → NOT RESPONDING 10s: mặt ngáo phát sáng, RỚT KHUNG HÌNH — lao thẳng nhưng cứ 0.3s mới giật cóc tới chỗ mới 1 lần, có lúc giật LÙI, sát tường có lúc lag văng ra ngoài sân rồi giật về (hết 10s mà đang ở ngoài là rơi xuống vũ trụ, thua luôn); địch húc vào nó lúc này bị MÉO MẶT, mỗi cú lõm thêm 1 chỗ + bầm đỏ; cứ 0.6s để lại 1 bản sao treo hình (giữ 3 bản, húc vào bị nảy như tường + 45 dame), mọi cú húc KHÔNG gây dame ngay mà treo Loading… trên đầu địch (65 / cú); hết 10s nổ dồn toàn bộ + 20% sát thương chuẩn rồi về mặt nghiêm túc, RAM về 0.' },
@@ -20869,6 +20869,7 @@ function _camPaintWorldUI(c, ctaOn){
   } else if(tbBattleCtx && tbState){
     _tbHeaderPaint(c,_maxW);   // 👥 Team Battle 3vs3: 2 cột khung tên + VS
   } else if(!fanCtx){
+    _uiNameFs=_fs;   // 🌼 Flowery đứng trên mặt chữ dòng tên dưới (js/flowery.js, chỉ để vẽ)
     _line(_t1, -W*0.30, _teamColor(0));
     _sub(_p1.title, -W*0.30+_fs*0.80, _teamColor(0));
     _kiem(_p1.title ? -W*0.205+_fs*0.28 : -W*0.205);   // tên trên có biệt danh → kiếm xuống giữa khe (biệt danh ↔ tên dưới), không đè chữ biệt danh (07/12)
@@ -26969,8 +26970,8 @@ class Fighter {
       //  Toàn bộ sát thương của Chill Guy dồn hết vào đúng 1 cú song phi dứt điểm sau khi thức tỉnh.)
     }
 
-    // ===== FLOWER CAT: hoa chạm sàn đúng giây 2 (và 2s sau mỗi lần Siêu Việt) ở góc XA NHẤT — (anh 15/12) FLOWERY mang hoa tới:
-    //   cd = 48 Flowery lao tới góc, tay giơ hoa · cd = 30 (giây 1.5) thả, hoa rơi 0.5s · chạm sàn (giây 2) mới bắt đầu trôi (js/flowery.js)
+    // ===== FLOWER CAT: hoa chạm sàn đúng giây 2 (và 2s sau mỗi lần Siêu Việt) ở góc XA NHẤT — (anh 15/12) FLOWERY thả từ trên PHẦN TÊN:
+    //   cd = 54 Flowery đi dọc dòng tên tới chỗ ngay trên điểm rơi (x kéo vào trong dòng tên), tay giơ hoa · cd = 30 (giây 1.5) thả, hoa rơi 0.5s · chạm sàn (giây 2) mới bắt đầu trôi (js/flowery.js)
     if(this.type==='flowercat' && !this.dead){
       const _hasFlower = flowers.some(fl=>fl.owner===this);
       if(!_hasFlower){
@@ -33032,7 +33033,7 @@ function loop(){
       _jtWorldTick();   // ⭐ The World: đóng băng · lướt Naoya · tay ORA · bay ra ngoài sân
       _cyWorldTick();   // 🟡 bong bóng bay · mảnh sàn văng · bụi
       _jyWorldTick();   // ⚔️ lốc / tường gió / bị cuốn tung (Joninn)
-      _fwTick();        // 🌼 Flowery: theo Flower Cat · mang hoa tới thả · lao ra đá hoa
+      _fwTick();        // 🌼 Flowery: đi trên phần tên · thả hoa từ trên tên · 4s nhảy xuống đá hoa 1 lần
       _bounceFighters(); // 💥 không cho các char đè/xuyên qua nhau (tách sát điểm chạm + nảy nhẹ)
       _nlWorldTick();    // 📺 chấm hồng ngoại · chuyển kênh · hết 4s hoá meme → về Larry · tắt TV
       _cxWorldTick();    // 💻 bản sao treo hình Cat.exe chặn địch như tường + gói dame nổ dồn

@@ -25,6 +25,13 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
   Tiếng mới tự trộn (`flower_transcend.mp3`: tiếng phép myinstants "anime magic" + nổ trầm Kenney + "magical twinkle"), nổ đúng 0.55s. CLAP "powerful magical burst" 40 (cũ 10).
 - Cân: thêm Flowery → hoa về nhanh, dame vs Pop Cat 1867/25s (quá mạnh) → hạ dame Siêu Việt 350 → 200 → 1067 (chuẩn). Thắng Huh Cat 3/3 (22–25s). Anh muốn giữ 350 thì phải chỉnh chỗ khác (vd Flowery đá muộn hơn).
 - Ảnh duyệt `out/review/flowercat/` (PC).
+- (anh 15/12 tối) Flowery SỐNG TRÊN PHẦN TÊN: bình thường đi lại trên dòng tên dưới của tiêu đề (`_fwRow`: y = -W·0.11, x 0.2–0.8W; nhỏ còn 60% như ở xa, `FW_TITLE_SC`).
+  Hết hoa → đi / nhảy dọc dòng tên tới ngay trên điểm rơi (x kéo vào trong dòng tên), giơ hoa, THẢ từ trên tên → hoa rơi 0.5s chạm sân đúng hết hồi 2s.
+  4s mới NHẢY XUỐNG đá hoa 1 lần (`FW_KICK_CD` 240) rồi nhảy ngược lên tên. Logic chỉ dùng toạ độ cố định (seed sim = quay); cỡ chữ thật `_uiNameFs` chỉ để vẽ chân đặt trên mặt chữ.
+- (anh 15/12 tối "hiệu ứng không đủ hoành tráng, muốn toàn màn") Siêu Việt TOÀN MÀN: cả màn ửng hồng + mép tối tím, hoa khổng lồ (2 lớp xoay ngược) nở tràn kín khung hình,
+  cánh hoa từ mép màn xoáy hút vào → bùng: loé cả màn (≤0.6, thanh máu vẫn thấy) + bão 90 cánh hoa tràn qua mép + mưa cánh hoa rơi khắp màn; hoa nở trên NGỰC địch (không che mặt).
+  Cân sau khi đổi: 1067 dame / 25s vs Pop Cat (chuẩn), thắng Huh Cat 4/4. Ảnh: `out/review/flowery-title/`, `out/review/flower-fullscreen/`.
+- (anh 15/12) Joninn kết liễu: "omae wa mou shindeiru" dứt là tiếng chém Zoro (`zoro_blade`, myinstants rononoa zoro) — đo video: đỉnh tiếng 22.50s = đúng khung xẻ đôi (Ver 1034).
 
 ## 3. Joninn Cheems (`samuraicheems`) kiểu Yasuo — ĐÃ LÀM (15/12, PC, `js/joninn.js`)
 - Hình: ảnh gốc + áo choàng xanh đậm (GPT sửa đúng 1 chỗ, giữ khung 640×609), bản rút kiếm `SM_NOHILT` cũng có áo choàng. Ảnh kết liễu `rageAvatarUrl` giữ nguyên (không dùng nữa).
