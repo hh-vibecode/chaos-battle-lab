@@ -23,6 +23,7 @@ dự án CapCut "Final Part 1 - tieng le" (`tools/x/capcut-draft.py`, mỗi ti�
 - 🎚️ GỘP TIẾNG: `tools/x/capcut-premix.py "<dự án>"` trộn mọi đoạn tiếng (âm lượng + fade) thành 1 WAV trên 1 track → CapCut nhẹ; `--undo` trả lại các track cũ để sửa
   từng tiếng. Ráp lại bằng capcut-fin1yt.py thì chạy premix lại sau đó. (24/11: tiếng máy giật KHÔNG phải do CapCut mà do trình duyệt ngầm khi quay — xem CLAUDE.md 🔊.)
   Thumbnail 4 bản: `~/Desktop/Meme Battles/Final Part 1 thumbnail/`.
+- 🖼️ (15/12) Ảnh VUÔNG cho post YouTube: `film-check.js <id> --t <giây> --sq --w 2160 --cols 1 --no-sfx` (vẽ lại khung 1:1 từ phim, không cắt; bỏ 18px chữ giờ trên cùng). Phim nền tấm 2D (fin1f1) thì chụp 16:9 `--w 3840` rồi cắt giữa.
 
 ## 🎬 Bộ dựng phim anime (bắt đầu 28/10, dựng xong khung 29/10/2026)
 Mục tiêu anh đặt: Claude dựng được ~70–75% cảnh bất kỳ anh yêu cầu, đặc biệt cảnh COMBAT NHANH kiểu anime, góc máy liên tục, góc khó

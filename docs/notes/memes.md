@@ -484,6 +484,7 @@
   đường bò bo tròn ở góc (thân xoay liền), gần góc thì chồm thẳng người cho đầu không thò ra ngoài; đầu nhìn theo + thỉnh thoảng bẻ cổ giật. Tư thế khoá (biến hình 22 · vả 6 · tóm 13) sinh từ rig Python (scratchpad: rig.py / eng.py / anim.py / export.py — muốn sửa tư thế thì dựng lại script theo mô tả này).
 - Biến hình 1.5s, battleFreezeTimer (cả trận đứng hình): vỏ cũ nứt (`_tfShedShell`) → đầu + thân trồi lên → tay phải / tay trái / 2 chân mọc ra từng khúc, bẻ ngược khớp rồi rắc về, cổ gãy nghiêng 90°, giơ vuốt. Tiếng: chuông Trollge `tg_bell` → rắc xương `tg_crack`/`tg_snap` → gầm `tf_nightmare`.
 - 💡 Đèn chập chờn (anh 10/12, jumpscare): mỗi 1s đèn nháy rồi TẮT ~0.23s (tối om, chỉ còn 2 mắt trắng, thanh máu vẽ lại nổi trên), giữa lúc tối nó đổi chỗ trên tường (2/3 lần hiện sát địch).
+- (anh 15/12) DẠNG 3 giảm 20% dame: vả 90 → 72 (`TG_DMG`), tóm quật 160 → 128 (`TG_GRAB_DMG`). Số bên dưới là số cũ. Sau đổi: Boxing Cat thắng 10/10.
 - Đòn: vả vuốt 90 (hồi 0.5s, VĂNG địch lực 13 + khựng hình 3 nhịp; vết cào GORE: 3 nhát rách mép răng cưa, lòng thâm, máu phun + nhỏ giọt + vũng máu trên sàn; tiếng `tg_claw` = myinstants 'wolverine claws') · TÓM & QUẬT 160 mỗi 5s (0.87s, địch hard CC `_tgHeld` ghim đúng lòng vuốt, quật làm hố sàn Blender + tiếng hét jumpscare `tg_scare`) · địch đứng xa >3s thì lao qua sàn vồ.
 - Cân (10/12 tối, bản 3 dạng): 10/10 thắng Huh Cat, trận nào cũng LẬT KÈO, thắng sát còn 8–212 máu → mạnh; chờ anh quyết có giảm không.
 

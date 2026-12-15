@@ -14,6 +14,7 @@ fs.mkdirSync(OUT, { recursive: true });
 let FILE = opt('--file', null);
 if (!FILE) { const own = path.join(ROOT, 'js', 'film-' + ID + '.js'); FILE = fs.existsSync(own) && fs.statSync(own).size > 2048 ? ID : ID.replace(/c\d+$/, ''); }
 const q = new URLSearchParams({ id: ID, file: FILE, w: opt('--w', '320'), cols: opt('--cols', '6') });
+if (has('--sq')) q.set('sq', '1'); if (opt('--zoom')) q.set('zoom', opt('--zoom'));   // khung vuông 1:1 cho ảnh post YouTube
 if (opt('--t')) q.set('t', opt('--t')); else { q.set('step', opt('--step', '0.5')); if (opt('--a')) q.set('a', opt('--a')); if (opt('--b')) q.set('b', opt('--b')); }
 const NODE = process.execPath, ENV = Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' });
 const PROFILE = path.join((process.platform === 'win32' && require('fs').existsSync('D:/tools') ? 'D:/tools/tmp' : os.tmpdir()), 'film-check-profile-' + PORT), steps = path.join(OUT, '.steps.txt'), png = path.join(OUT, ID + '.png'), log = path.join(OUT, '.cdp.log');

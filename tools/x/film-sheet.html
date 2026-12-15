@@ -12,6 +12,12 @@ const load = src => new Promise(r => { const s = document.createElement('script'
   try {
     for (const f of ['cine-kit', 'vfx-gl', 'cine-cam', 'vfx-manga']) await load('../../js/' + f + '.js');
     try { const ff = new FontFace('Shojumaru', 'url(../../assets/fonts/Shojumaru.ttf)'); document.fonts.add(await ff.load()); } catch (e) {}
+    if (Q.get('sq')) {   // 🖼️ (15/12) &sq=1: vẽ khung VUÔNG 1:1 (ảnh post YouTube) — giữ ĐỦ bề ngang của khung 16:9, mở thêm trên + dưới; bỏ dải đen letterbox. &zoom=1.3 phóng thêm
+      const K = CineKit, f0 = K.film, c0 = K.camAt, Z = +(Q.get('zoom') || 1), D = Math.PI / 180;
+      K.film = d => { const n = d.VW || 960; return f0(Object.assign(d, { _vh0: d.VH, VW: n, VH: n })); };
+      K.camAt = (...a) => { const c = Object.assign({}, c0(...a)), fl = 270 / Math.tan((c.fov || 50) * D / 2) * Z; c.fov = 2 * Math.atan(480 / fl) / D; return c; };
+      K.letterbox = () => {};
+    }
     if (!(await load('../../js/film-' + FILE + '.js'))) throw new Error('không tải được js/film-' + FILE + '.js');
     await new Promise(r => setTimeout(r, 60));   // CineKitFx gắn chậm
     const film = CineKit.films[ID]; if (!film) throw new Error('không có phim ' + ID);
