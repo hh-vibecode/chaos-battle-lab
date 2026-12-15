@@ -14,7 +14,7 @@ const JY = {
   EXEC_HP: 150, EX_DASH: 8, EX_CUT: 70,      // kết liễu: ngưỡng máu · lướt (tick) · lúc chém đôi (sau khi "omae" vừa dứt)
 };
 let jyFx = [], jyTor = [], jyWalls = [], jyCuts = [], jyHalves = [], jyEx = null;
-function _jyReset() { jyFx = []; jyTor = []; jyWalls = []; jyCuts = []; jyHalves = []; jyEx = null; }
+function _jyReset() { jyFx = []; jyTor = []; jyWalls = []; jyCuts = []; jyHalves = []; jyEx = null; jyZ = null; }
 function _jyH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }
 function _jyS(f) { return f._jy || (f._jy = { q: 0, ww: 150 }); }
 function _jyFoe(f, u) { return u && u !== f && !u.dead && u.team !== f.team && !u._untarget; }
@@ -134,6 +134,7 @@ function _jyExecStart(f, e, L) {
   const x1 = L.x1, y1 = L.y1;
   const a = Math.atan2(y1 - f.y, x1 - f.x);   // ⚔️ (anh 15/12 "cắt chuẩn theo nhát chém lướt qua") đường chém = ĐÚNG hướng lướt: thân địch + sàn bị xẻ dọc theo đường này
   jyEx = { f, e, t: 0, x0: f.x, y0: f.y, x1, y1, ex: e.x, ey: e.y, a };
+  _jyZStart(jyEx);   // khung tối + vệt neon
   f._jyExPose = true; f._jyFaceAway = false; f.vx = f.vy = 0; f._jyStabT = 0; f._smSwingT = 0;
   smFx.push({ k: 'ribbon', x0: f.x, y0: f.y, x1, y1, t: 0, T: JY.EX_DASH + 26, s: f.size });   // dải lụa lướt (của chính Joninn)
   playSample('sm_schwing', 1.0); playSample('jy_omae_fast', 1.0);
@@ -151,8 +152,8 @@ function _jyExecTick(f) {
     if (e && !e.dead) {
       e._jyCut = { a: X.a }; e._jyCutDone = true;
       jyCuts.push({ x: e.x, y: e.y + e.size * 0.6, a: X.a, t: 0, sd: (tick * 7919) >>> 0 });   // 🪨 sàn bị xẻ theo ĐÚNG đường lướt, chạy suốt từ mép sân này sang mép kia (qua chân địch) → sân tách làm đôi
-      jyFx.push({ k: 'slash', x: e.x, y: e.y, a: X.a, L: e.size * 4.4, t: 0, T: 12 });
-      addShake(12, 16); playSample('se_rock_break', 0.5, 0.6);   // sàn nứt (nhỏ, nằm dưới tiếng Zoro)
+      _jyZCut(); hitStopFrames = Math.max(hitStopFrames, JZ_INK);   // ⚔️ tranh mực + lưỡi chém khổng lồ (khựng hình 0.1s)
+      addShake(20, 26); playSample('se_rock_break', 0.5, 0.6);   // sàn nứt (nhỏ, nằm dưới tiếng Zoro)
       _smExecKill = true; try { _forceKill(e, f); } finally { _smExecKill = false; }
       if (!e.dead) e._jyCut = null;   // biến hình / bất tử của con khác: để nó tự xử
     }
@@ -161,7 +162,84 @@ function _jyExecTick(f) {
 }
 // địch chết vì nhát kết liễu → 2 NỬA tách theo đúng đường chém, ~1s sau tan biến (gọi từ _fighterDeathFx)
 function _jyHalvesStart(f, L) {
-  jyHalves.push({ L: { img: L.img, sx: L.sx, sy: L.sy, sw: L.sw, sh: L.sh, dw: L.dw, dh: L.dh, fl: (L.fl !== undefined ? L.fl : L.flip) }, x: f.x, y: f.y, a: f._jyCut.a, t: 0, size: f.size, color: f.color });
+  jyHalves.push({ L: { img: L.img, sx: L.sx, sy: L.sy, sw: L.sw, sh: L.sh, dw: L.dw, dh: L.dh, fl: (L.fl !== undefined ? L.fl : L.flip) }, x: f.x, y: f.y, a: f._jyCut.a, t: -14, size: f.size, color: f.color });   // t âm: chờ lưỡi chém qua rồi 2 nửa mới tách (nhìn rõ)
+}
+// ---------- ⚔️ HIỆU ỨNG NHÁT KẾT LIỄU (anh 15/12 "effect slash lực hơn, tham khảo Zoro OP") ----------
+// Nhịp học từ đoạn Zoro chém King (Shishi Sonson): lướt xong cả khung TỐI ĐEN + 1 vệt neon nằm dưới chân địch, giữ yên trong lúc nói "omae…"
+//   → trên người địch hiện 1 sợi sáng mảnh phình dần → đúng tiếng chém: 2 khung tranh mực (trắng rồi đen) → LƯỠI CHÉM khổng lồ xé ngang cả màn
+//   + ánh sáng phụt ra từ vết chém + mảnh sáng văng → tối tan dần, khe sàn còn sáng. Màu gió xanh ngọc của Joninn. Chỉ để VẼ, không đổi luật chơi, không Math.random.
+// Trước nhát chém chạy theo jyEx.t (nhịp trận), sau nhát chém chạy theo c (nhịp vẽ — vẫn chạy lúc khựng hình).
+const JZ_INK = 6;   // 2 khung tranh mực, mỗi khung 3 nhịp (= số nhịp khựng hình lúc chém)
+let jyZ = null;
+function _jyZStart(X) { const e = X.e; jyZ = { X, f: X.f, e, a: X.a, x: e.x, y: e.y, s: e.size, c: -1, sd: (tick * 7919) >>> 0, eL: null, fL: null }; }
+function _jyZCut() { const Z = jyZ; if (!Z) return; Z.c = 0; Z.eL = Z.e._lastSprite; Z.fL = Z.f._lastSprite; Z.x = Z.e.x; Z.y = Z.e.y; }
+function _jyZLens(x, y, a, L, w, col, al) {   // lưỡi sáng 2 đầu nhọn, dài L, dày w
+  if (w < 0.3 || al <= 0) return;
+  ctx.save(); ctx.globalAlpha = Math.min(1, al); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-L / 2, 0);
+  ctx.quadraticCurveTo(-L * 0.12, -w / 2, L * 0.08, -w / 2); ctx.quadraticCurveTo(L * 0.3, -w / 2, L / 2, 0); ctx.quadraticCurveTo(L * 0.3, w / 2, L * 0.08, w / 2); ctx.quadraticCurveTo(-L * 0.12, w / 2, -L / 2, 0); ctx.fill(); ctx.restore();
+}
+function _jyZUnder() {   // dưới nhân vật: khung tối + vệt neon trên sàn
+  const Z = jyZ; if (!Z) return;
+  if (Z.c < 0 && jyEx !== Z.X) { jyZ = null; return; }
+  if (Z.c >= 0 && ++Z.c > 64) { jyZ = null; return; }
+  const T = Z.X.t, c = Z.c, s = Z.s, cv = _fxCoverRect(1.15), D = Math.hypot(cv[2], cv[3]), fy = Z.y + s * 0.6;
+  const dk = c < 0 ? Math.max(0, Math.min(1, (T - 3) / 6)) : c < 22 ? 1 : Math.max(0, 1 - (c - 22) / 30);
+  ctx.save(); ctx.globalAlpha = 0.88 * dk; ctx.fillStyle = '#02060b'; ctx.fillRect(cv[0], cv[1], cv[2], cv[3]); ctx.restore();
+  // ánh xanh ngọc hắt 2 bên vệt neon
+  const gl = c < 0 ? dk * 0.42 : 0.75 * Math.max(0, 1 - c / 44), gh = s * (c < 0 ? 1.7 : 3);
+  ctx.save(); ctx.translate(Z.x, fy); ctx.rotate(Z.a); const g = ctx.createLinearGradient(0, -gh, 0, gh);
+  g.addColorStop(0, 'rgba(29,205,190,0)'); g.addColorStop(0.5, 'rgba(29,205,190,1)'); g.addColorStop(1, 'rgba(29,205,190,0)'); ctx.globalAlpha = gl; ctx.fillStyle = g; ctx.fillRect(-D, -gh, D * 2, gh * 2); ctx.restore();
+  // vệt neon: phóng dọc đường lướt rồi nằm yên, mảnh dần; lúc chém bừng lên theo khe sàn
+  const k = Math.min(1, T / 7), w = c < 0 ? s * (T < 12 ? 0.34 - 0.018 * T : 0.12) * (0.88 + 0.12 * _jyH(Z.sd + (T >> 1))) : s * 0.42 * Math.pow(Math.max(0, 1 - c / 46), 2);
+  const L = D * 2 * k, ox = Math.cos(Z.a) * D * (k - 1) * 0.5, oy = Math.sin(Z.a) * D * (k - 1) * 0.5;
+  _jyZLens(Z.x + ox, fy + oy, Z.a, L, w * 2.4, '#19b8a8', 0.6); _jyZLens(Z.x + ox, fy + oy, Z.a, L, w, '#e8fffb', 1);
+}
+function _jyZSil(L, u, x, y, col) {   // bóng đặc của nhân vật trong khung tranh mực
+  if (!L || !L.img) return; const m = _tintMask(L.img, col); if (!m) return;
+  ctx.save(); ctx.translate(x, y); if (L.fl !== undefined ? L.fl : L.flip) ctx.scale(-1, 1); ctx.drawImage(m, L.sx, L.sy, L.sw, L.sh, -L.dw / 2, -L.dh / 2, L.dw, L.dh); ctx.restore();
+}
+function _jyZOver() {   // trên nhân vật: sợi sáng trên người địch → tranh mực → lưỡi chém khổng lồ + sáng phụt + mảnh sáng
+  const Z = jyZ; if (!Z) return;
+  const s = Z.s, a = Z.a, c = Z.c, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+  if (c < 0) {
+    const k = (Z.X.t - 44) / (JY.EX_CUT - 44); if (k <= 0) return;
+    const w = 1.5 + s * 0.34 * k * k * k, L = s * (1.6 + 1.6 * Math.min(1, k * 1.6));
+    _jyZLens(Z.x, Z.y, a, L * 1.08, w * 2.6, '#22d3c0', 0.55); _jyZLens(Z.x, Z.y, a, L, w, '#f2fffd', 1); return;
+  }
+  const cv = _fxCoverRect(1.15), D = Math.hypot(cv[2], cv[3]);
+  if (c <= JZ_INK) {   // 🖋️ 2 khung tranh mực: trắng (bóng đen) → đen (bóng trắng)
+    const A = c <= JZ_INK / 2, bg = A ? '#ffffff' : '#04080c', fg = A ? '#05070a' : '#f4fffd';
+    ctx.save(); ctx.fillStyle = bg; ctx.fillRect(cv[0], cv[1], cv[2], cv[3]);
+    ctx.fillStyle = fg; ctx.beginPath();   // nét mực toả từ chỗ chém ra mép màn (dồn dọc 2 bên đường chém, chừa giữa)
+    for (let i = 0; i < 74; i++) { const h = _jyH(Z.sd + i * 3 + (A ? 0 : 500)), h2 = _jyH(Z.sd + i * 5 + 77), an = i / 74 * 6.283 + (h - 0.5) * 0.1, r0 = s * (1.9 + 2.2 * h2), r1 = D * (0.5 + 0.4 * h), ww = (0.006 + 0.016 * h2) * (A ? 1 : 0.7);
+      ctx.moveTo(Z.x + Math.cos(an) * r0, Z.y + Math.sin(an) * r0); ctx.lineTo(Z.x + Math.cos(an - ww) * r1, Z.y + Math.sin(an - ww) * r1); ctx.lineTo(Z.x + Math.cos(an + ww) * r1, Z.y + Math.sin(an + ww) * r1); ctx.closePath(); }
+    ctx.fill(); ctx.restore();
+    _jyZSil(Z.fL, Z.f, Z.f.x, Z.f.y, fg); _jyZSil(Z.eL, Z.e, Z.x, Z.y, fg);
+    _jyZLens(Z.x, Z.y, a, D * 1.3, s * (A ? 0.3 : 0.6), A ? '#05070a' : '#18c9b6', 1); _jyZLens(Z.x, Z.y, a, D * 1.3, s * (A ? 0.16 : 0.36), '#ffffff', 1);
+    return;
+  }
+  const t = c - JZ_INK;
+  // 💥 sáng phụt 2 bên vết chém: gai nhọn cao ở chỗ địch, thấp dần ra 2 đầu (1 đường vẽ cho cả loạt)
+  const env = t < 4 ? 0.55 + 0.45 * t / 4 : Math.max(0, 1 - (t - 4) / 17);
+  if (env > 0) for (const [m, col, al] of [[1, '#1ccbb8', 0.75], [0.62, '#b9fff3', 0.9], [0.34, '#ffffff', 1]]) {
+    ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = col; ctx.beginPath();
+    for (let i = 0; i < 34; i++) { const h = _jyH(Z.sd + i * 11), h2 = _jyH(Z.sd + i * 23 + (t >> 1)), sd = i % 2 ? 1 : -1, d = (i / 33 - 0.5) * D * 0.95, q = d / (s * 3.2), hh = s * (0.35 + 3.4 * Math.exp(-q * q)) * (0.45 + 0.55 * h) * (0.8 + 0.2 * h2) * env * m, b = s * (0.16 + 0.2 * h) * m * env, ln = d * 0.12 + s * 0.35 * (h - 0.5);
+      const X = Z.x + dx * d, Y = Z.y + dy * d; ctx.moveTo(X - dx * b, Y - dy * b); ctx.lineTo(X + dx * ln + nx * sd * hh, Y + dy * ln + ny * sd * hh); ctx.lineTo(X + dx * b, Y + dy * b); ctx.closePath(); }
+    ctx.fill(); ctx.restore();
+  }
+  // ⚔️ lưỡi chém khổng lồ xé ngang cả màn: dày → mảnh → mất, kèm 4 vệt song song
+  const bl = Math.pow(Math.max(0, 1 - t / 24), 1.6);
+  if (bl > 0) {
+    _jyZLens(Z.x, Z.y, a, D * 1.35, s * 1.25 * bl, '#15b5a5', 0.8); _jyZLens(Z.x, Z.y, a, D * 1.32, s * 0.85 * bl, '#a8fff0', 0.95); _jyZLens(Z.x, Z.y, a, D * 1.3, s * 0.5 * bl, '#ffffff', 1);
+    for (let i = 0; i < 4; i++) { const o = [-1.15, -0.75, 0.8, 1.3][i] * s * (0.8 + 0.02 * t), l = (_jyH(Z.sd + i + 900) - 0.5) * D * 0.4 + t * s * 0.12; _jyZLens(Z.x + nx * o + dx * l, Z.y + ny * o + dy * l, a, D * (0.35 + 0.2 * _jyH(Z.sd + i)), s * 0.09 * bl, '#e8fffb', 0.9); }
+  }
+  // 🔹 mảnh sáng trắng viền ngọc văng 2 bên
+  const al = t < 26 ? 1 : Math.max(0, 1 - (t - 26) / 22); if (al <= 0) return;
+  ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = '#f4fffd'; ctx.strokeStyle = '#1fd6c2'; ctx.lineWidth = Math.max(1.5, s * 0.06); ctx.lineJoin = 'miter'; ctx.beginPath();
+  for (let i = 0; i < 30; i++) { const h = _jyH(Z.sd + 300 + i * 7), h2 = _jyH(Z.sd + 400 + i * 13), h3 = _jyH(Z.sd + 600 + i * 19), sd = i % 2 ? 1 : -1, go = 1 - Math.pow(0.9, t + 1), d = (h - 0.5) * s * 5, p = sd * s * (0.6 + 5.2 * h2) * go, X = Z.x + dx * (d + d * 0.8 * go) + nx * p, Y = Z.y + dy * (d + d * 0.8 * go) + ny * p + t * t * 0.02;
+    const r = s * (0.1 + 0.34 * h3 * h3) * (1 - t / 60), an = h * 6.283 + t * (h2 - 0.5) * 0.25;
+    for (const [j, aa, rr] of [[0, 0, 1.5], [1, 1.9, 0.7], [2, 3.3, 1.2], [3, 4.6, 0.6]]) { const px = X + Math.cos(an + aa) * r * rr, py = Y + Math.sin(an + aa) * r * rr; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); }
+  ctx.stroke(); ctx.fill(); ctx.restore();
 }
 // ---------- vẽ ----------
 function _jyCutGeo(C) {   // khe xẻ theo đường lướt (góc C.a): lan từ chỗ chém ra 2 đầu (8 nhịp) tới hết mép sân, rộng dần (14 nhịp), mép răng cưa đá vỡ
@@ -181,7 +259,7 @@ function _jyFloorHoles() {   // khe sàn bị xẻ (lỗ thật — canvas nền
     ctx.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) ctx.lineTo(P[i][0], P[i][1]); ctx.closePath(); any = true; }
   return any;
 }
-function _jyDrawUnder() {   // mặt sàn: mép khe xẻ (nét tối mỏng ôm 2 bờ) — nằm TRÊN lớp sàn
+function _jyDrawUnder() { _jyZUnder();   // mặt sàn: mép khe xẻ (nét tối mỏng ôm 2 bờ) — nằm TRÊN lớp sàn
   for (const C of jyCuts) { const G = _jyCutGeo(C);
     ctx.save(); ctx.strokeStyle = 'rgba(20,16,30,0.6)'; ctx.lineWidth = Math.max(1.5, W / 480 * 1.6); ctx.lineJoin = 'round';
     for (const S of [G.Lp, G.Rp]) { ctx.beginPath(); S.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
@@ -269,7 +347,7 @@ function _jyHalfDraw(Hf) {   // (anh 15/12) 2 nửa tách ra 2 bên ĐÚNG đư�
     ctx.beginPath(); ctx.moveTo(dx * R, dy * R); ctx.lineTo(dx * R + nx * R * sd, dy * R + ny * R * sd); ctx.lineTo(-dx * R + nx * R * sd, -dy * R + ny * R * sd); ctx.lineTo(-dx * R, -dy * R); ctx.closePath(); ctx.clip();
     if (fl) ctx.scale(-1, 1); ctx.drawImage(img, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh); ctx.restore();
   }
-  if (t < 10) { ctx.globalAlpha = 1 - t / 10; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, dw * 0.025); ctx.beginPath(); ctx.moveTo(Hf.x - dx * R * 0.55, Hf.y - dy * R * 0.55); ctx.lineTo(Hf.x + dx * R * 0.55, Hf.y + dy * R * 0.55); ctx.stroke(); }   // đường chém còn loé trên thân
+  if (t < 10) { ctx.globalAlpha = Math.min(1, 1 - t / 10); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, dw * 0.025); ctx.beginPath(); ctx.moveTo(Hf.x - dx * R * 0.55, Hf.y - dy * R * 0.55); ctx.lineTo(Hf.x + dx * R * 0.55, Hf.y + dy * R * 0.55); ctx.stroke(); }   // đường chém còn loé trên thân
   ctx.restore();
 }
 function _jyDrawOver() {
@@ -292,10 +370,6 @@ function _jyDrawOver() {
       }
       if (q.t >= 2 && q.t <= 7) { const r = q.s * 0.42 * (1 - Math.abs(q.t - 4) / 4), x = X(q.L), y = Y(q.L);   // sao 4 cánh loé ở mũi
         ctx.globalAlpha = 1; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.fill(); }
-    } else if (q.k === 'slash') {   // nhát chém đôi: 1 vạch trắng mảnh xuyên qua địch + sàn
-      const dx = Math.cos(q.a), dy = Math.sin(q.a);
-      ctx.globalAlpha = 1 - u; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, q.L * 0.03 * (1 - u));
-      ctx.beginPath(); ctx.moveTo(q.x - dx * q.L / 2, q.y - dy * q.L / 2); ctx.lineTo(q.x + dx * q.L / 2, q.y + dy * q.L / 2); ctx.stroke();
     } else if (q.k === 'puff') {   // đạn tan vào tường gió
       ctx.globalAlpha = 1 - u; ctx.strokeStyle = '#e0f7fa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q.x, q.y, 4 + 14 * u, 0, Math.PI * 2); ctx.stroke();
     } else if (q.k === 'charge' && q.f && !q.f.dead) {   // vừa đủ 2 Q: vòng gió cuộn quanh Cheems
@@ -305,6 +379,7 @@ function _jyDrawOver() {
     ctx.restore();
   }
   if (jyFx.length) jyFx = jyFx.filter(q => q.t < q.T);
+  _jyZOver();
   for (const f of fighters) {   // 2 vạch cộng dồn Q dưới chân (luật: số đếm / stack nằm DƯỚI CHÂN)
     if (f.type !== 'samuraicheems' || f.dead || !f._jy) continue;
     const y = _footY(f) + 6, q = f._jy.q;

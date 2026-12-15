@@ -43,6 +43,9 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - VFX nâng cấp kiểu LoL: Q = mũi giáo gió lõi trắng viền xanh + 4 vệt gió + sao loé ở mũi · lốc = phễu gió trong mờ, dải gió xoắn xoay (trước sáng / sau mờ), chân cuốn bụi · tường gió cong phồng về phía đạn, mọc từ giữa ra, dải gió chảy lên, đỉnh gợn, tan dần.
 - Bị lốc: vọt lên → LƠ LỬNG XOAY ~2.5 vòng → rơi phịch (64 nhịp) rồi choáng 1s; ảnh vẫn 1 khung, chỉ xoay cả ảnh.
 - Bỏ gạt đạn ngẫu nhiên cũ (`_smRoll` trả false). Thử: thắng Pop Cat 2/4. Video thử `out/review/joninn/Joninn vs Pop Cat test.mp4` (PC).
+- (anh 15/12 "effect slash lực hơn, tham khảo Zoro OP") Nhát kết liễu làm lại (`jyZ`, `_jyZUnder` / `_jyZOver`), học nhịp Zoro chém King (youtube 8o2XpW0_sp8, 0:14–0:24): lướt xong cả khung tối đen + 1 vệt neon xanh ngọc dưới chân địch
+  → sợi sáng trên người địch phình dần → đúng tiếng `zoro_blade`: 2 khung tranh mực (trắng / đen, khựng hình 6 nhịp) → lưỡi chém khổng lồ xé ngang màn + sáng phụt 2 bên + mảnh sáng văng → 2 nửa tách ra, tối tan dần.
+  Lúc `jyZ` đang chạy thì tắt 2 lớp loé trắng theo khung sân trong game.js (lộ ô vuông xám). Ảnh `out/review/joninn-slash/`.
 
 ## Còn lại
 1. Gigachad: anh chốt có hạ dame nện để thua Huh Cat không (15/12 Gigachad vẫn thắng Huh 2/2). (15/12 đã đổi nhạc hoá Titan = XL-TT 20s đầu, to 3s rồi nhỏ; cú nện AOE theo cỡ nắm tay.)
