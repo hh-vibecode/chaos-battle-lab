@@ -11,7 +11,7 @@ const JY = {
   T_DMG: 90, T_SPD: 8, T_DIST: 0.62,         // lốc: dame · tốc độ (px/tick) · quãng bay = W × T_DIST
   T_AIR: 64, T_STUN: 60,                     // bị cuốn tung lên (tick) · choáng sau khi rơi xuống 1s
   WW_CD: 420, WW_T: 180, WW_LEN: 3.6,        // tường gió: hồi 7s · đứng 3s · dài = size × WW_LEN
-  EXEC_HP: 150, EX_DASH: 8, EX_CUT: 74,      // kết liễu: ngưỡng máu · lướt (tick) · lúc chém đôi (sau khi "omae" vừa dứt)
+  EXEC_HP: 150, EX_DASH: 8, EX_CUT: 70,      // kết liễu: ngưỡng máu · lướt (tick) · lúc chém đôi (sau khi "omae" vừa dứt)
 };
 let jyFx = [], jyTor = [], jyWalls = [], jyCuts = [], jyHalves = [], jyEx = null;
 function _jyReset() { jyFx = []; jyTor = []; jyWalls = []; jyCuts = []; jyHalves = []; jyEx = null; }
@@ -145,13 +145,14 @@ function _jyExecTick(f) {
   if (X.t <= JY.EX_DASH) { const u = X.t / JY.EX_DASH, k = 1 - Math.pow(1 - u, 3), px = f.x, py = f.y; f.x = X.x0 + (X.x1 - X.x0) * k; f.y = X.y0 + (X.y1 - X.y0) * k;
     if (f._lastSprite && X.t % 2 === 0) smFx.push({ k: 'ghost', x: px, y: py, sp: f._lastSprite, t: 0, T: 14 });
     if (X.t === JY.EX_DASH) { f._jyFaceAway = true; addShake(5, 8); } return; }
-  if (X.t === JY.EX_CUT - 6) { f._jyExPose = false; playSample('bk_clang', 0.7, 0.4); }   // tra kiếm "cạch"
+  if (X.t === JY.EX_CUT - 6) f._jyExPose = false;   // tra kiếm
+  if (X.t === JY.EX_CUT - 5) playSample('zoro_blade', 1.0);   // ⚔️ (anh 15/12) tiếng chém Zoro (myinstants rononoa zoro): "omae wa mou shindeiru" vừa dứt (~1.15s) là tới — tiếng nghe từ 0.08s → phát sớm 5 nhịp, rơi ĐÚNG nhát xẻ đôi
   if (X.t === JY.EX_CUT) {
     if (e && !e.dead) {
       e._jyCut = { a: X.a }; e._jyCutDone = true;
       jyCuts.push({ x: e.x, y: e.y + e.size * 0.6, a: X.a, t: 0, sd: (tick * 7919) >>> 0 });   // 🪨 sàn bị xẻ theo ĐÚNG đường lướt, chạy suốt từ mép sân này sang mép kia (qua chân địch) → sân tách làm đôi
       jyFx.push({ k: 'slash', x: e.x, y: e.y, a: X.a, L: e.size * 4.4, t: 0, T: 12 });
-      addShake(12, 16); playSample('ninja_slash', 1.0); playSample('se_rock_break', 0.8, 0.8);
+      addShake(12, 16); playSample('se_rock_break', 0.5, 0.6);   // sàn nứt (nhỏ, nằm dưới tiếng Zoro)
       _smExecKill = true; try { _forceKill(e, f); } finally { _smExecKill = false; }
       if (!e.dead) e._jyCut = null;   // biến hình / bất tử của con khác: để nó tự xử
     }
