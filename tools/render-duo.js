@@ -43,7 +43,7 @@ async function openMatch(br, PORT, seed) {
     const _ps = playSample; playSample = function (key, volume = 1) { nextLoud = volume > 1 ? volume : ((typeof _LOUD !== 'undefined' && _LOUD[key]) || 1); try { return _ps.apply(this, arguments); } finally { nextLoud = 1; } };
     P.play = function () { try { if (!this.__id) this.__id = ++aid; const p = new URL(this.currentSrc || this.src, location.href).pathname, k = rev[p] || null;
       let mus = false; try { mus = _sndMusicPlaying(); } catch (e) {}
-      __aud.push({ id: this.__id, ev: 'play', t: __vt, path: p, key: k, vol: this.volume, rate: this.playbackRate || 1, loop: !!this.loop, ct: this.currentTime || 0, loud: nextLoud, duck: mus ? SND_SFX_DUCK : 1 }); } catch (e) {}
+      __aud.push({ id: this.__id, ev: 'play', t: __vt, path: p, key: k, vol: this.volume, rate: this.playbackRate || 1, loop: !!this.loop, ct: this.currentTime || 0, loud: nextLoud, duck: mus && !SND_NO_DUCK.has(k) ? SND_SFX_DUCK : 1 }); } catch (e) {}
       this.muted = true; return op.call(this); };
     P.pause = function () { try { if (this.__id) __aud.push({ id: this.__id, ev: 'pause', t: __vt }); } catch (e) {} return opa.call(this); };
     duoActuallyStart();

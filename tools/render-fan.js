@@ -95,7 +95,7 @@ async function openFan(br, PORT, seed, cw, bseed) {
       const p0 = this.__v ? (this.__v.end ? 0 : __vpos(this)) : (CT.get.call(this) || 0);
       this.__v = { on: true, p0, t0: __vt, end: false }; __vplay.add(this);
       let mus = false; try { mus = _sndMusicPlaying(); } catch (e) {}
-      __aud.push({ id: this.__id, ev: 'play', t: __vt, path: p, key: k, vol: this.volume, rate: this.playbackRate || 1, loop: !!this.loop, ct: p0, loud: nextLoud, duck: mus ? SND_SFX_DUCK : 1 }); } catch (e) {}
+      __aud.push({ id: this.__id, ev: 'play', t: __vt, path: p, key: k, vol: this.volume, rate: this.playbackRate || 1, loop: !!this.loop, ct: p0, loud: nextLoud, duck: mus && !SND_NO_DUCK.has(k) ? SND_SFX_DUCK : 1 }); } catch (e) {}
       return Promise.resolve(); };
     P.pause = function () { try { if (this.__v && this.__v.on) { this.__v.p0 = __vpos(this); this.__v.on = false; __vplay.delete(this); __aud.push({ id: this.__id, ev: 'pause', t: __vt }); } } catch (e) {} };
     window.__vEnded = () => { for (const el of [...__vplay]) { const v = el.__v; if (!v || !v.on || el.loop) continue; const d = durOf(el); if (d > 0 && __vpos(el) >= d - 1e-6) { v.p0 = d; v.on = false; v.end = true; __vplay.delete(el); __aud.push({ id: el.__id, ev: 'pause', t: __vt }); try { el.dispatchEvent(new Event('ended')); } catch (e) {} } } };
