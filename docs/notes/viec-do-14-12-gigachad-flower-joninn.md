@@ -49,6 +49,8 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - (anh 15/12 "effect slash lực hơn, tham khảo Zoro OP") Nhát kết liễu làm lại (`jyZ`, `_jyZUnder` / `_jyZOver`), học nhịp Zoro chém King (youtube 8o2XpW0_sp8, 0:14–0:24): lướt xong cả khung tối đen + 1 vệt neon xanh ngọc dưới chân địch
   → sợi sáng trên người địch phình dần → đúng tiếng `zoro_blade`: 2 khung tranh mực (trắng / đen, khựng hình 6 nhịp) → lưỡi chém khổng lồ xé ngang màn + sáng phụt 2 bên + mảnh sáng văng → 2 nửa tách ra, tối tan dần.
   Lúc `jyZ` đang chạy thì tắt 2 lớp loé trắng theo khung sân trong game.js (lộ ô vuông xám). Ảnh `out/review/joninn-slash/`.
+- (anh 15/12) TRA KIẾM: lướt qua xong, vừa nói "omae…" vừa tra kiếm từ từ vào vỏ, chỉ kiếm chuyển động, "cạch" đúng lúc dứt câu (nhịp 16→67), chém ở nhịp 76. Hàm `_jySheathDraw` / `_jyShGlint`, tiếng `jy_sheath`.
+- (anh 15/12) VÀO NGƯỠNG TỬ (địch ≤150 máu): bật nhạc Zoro "King of Hell" (`jy_koh`) + biểu tượng katana rơi xuống treo trên đầu địch (`_jyMarkTick` / `_jyMarkDraw`). Giữ 0.5s (`MARK_T: 30`) cho kịp thấy rồi mới lướt; trong 0.5s đó Joninn không đâm thường. Địch hồi máu / Joninn chết → tắt. Thắng Pop Cat 4/10 (không giữ 0.5s: 5/10, chỉ khác seed 3). Anh cho phép ngoại lệ luật "trên đầu chỉ có thanh máu".
 
 ## Còn lại
 1. Gigachad: anh chốt có hạ dame nện để thua Huh Cat không (15/12 Gigachad vẫn thắng Huh 2/2). (15/12 đã đổi nhạc hoá Titan = XL-TT 20s đầu, to 3s rồi nhỏ; cú nện AOE theo cỡ nắm tay.)

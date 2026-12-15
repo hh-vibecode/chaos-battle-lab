@@ -11,15 +11,44 @@ const JY = {
   T_DMG: 90, T_SPD: 8, T_DIST: 0.62,         // lốc: dame · tốc độ (px/tick) · quãng bay = W × T_DIST
   T_AIR: 64, T_STUN: 60,                     // bị cuốn tung lên (tick) · choáng sau khi rơi xuống 1s
   WW_CD: 420, WW_T: 180, WW_LEN: 3.6,        // tường gió: hồi 7s · đứng 3s · dài = size × WW_LEN
-  EXEC_HP: 150, EX_DASH: 8, EX_CUT: 70,      // kết liễu: ngưỡng máu · lướt (tick) · lúc chém đôi (sau khi "omae" vừa dứt)
+  EXEC_HP: 150, MARK_T: 30, EX_DASH: 8, EX_SH0: 16, EX_SH1: 67, EX_CUT: 76,   // EX_SH0→EX_SH1: kiếm trượt từ từ vào vỏ, "cạch" đúng lúc nói dứt câu · kết liễu: ngưỡng máu · lướt (tick) · lúc chém đôi (sau khi "omae" vừa dứt)
 };
 let jyFx = [], jyTor = [], jyWalls = [], jyCuts = [], jyHalves = [], jyEx = null;
-function _jyReset() { jyFx = []; jyTor = []; jyWalls = []; jyCuts = []; jyHalves = []; jyEx = null; jyZ = null; }
+function _jyReset() { jyFx = []; jyTor = []; jyWalls = []; jyCuts = []; jyHalves = []; jyEx = null; jyZ = null; _jyMusStop(); }
 function _jyH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }
 function _jyS(f) { return f._jy || (f._jy = { q: 0, ww: 150 }); }
 function _jyFoe(f, u) { return u && u !== f && !u.dead && u.team !== f.team && !u._untarget; }
 function _jySegD(px, py, x0, y0, x1, y1) { const dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1, k = Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / L2)); return Math.hypot(px - x0 - dx * k, py - y0 - dy * k); }
 function _jyCross(ax, ay, bx, by, cx, cy, dx, dy) { const d = (bx - ax) * (dy - cy) - (by - ay) * (dx - cx); if (Math.abs(d) < 1e-9) return false; const u = ((cx - ax) * (dy - cy) - (cy - ay) * (dx - cx)) / d, v = ((cx - ax) * (by - ay) - (cy - ay) * (bx - ax)) / d; return u >= 0 && u <= 1 && v >= 0 && v <= 1; }
+
+// ---------- ☠️ (anh 15/12 "lúc địch vào ngưỡng máu tử lên nhạc, có hình kiếm trên đầu") ----------
+// Địch vừa tụt xuống ngưỡng kết liễu → nhạc Zoro "King of Hell" + thanh katana treo trên đầu địch. Giữ MARK_T nhịp cho người xem kịp thấy rồi mới lướt
+// (trong lúc đó Joninn không đâm thường, khỏi giết mất trước khi kết liễu). Địch hồi máu lên lại / Joninn chết → mất dấu, tắt nhạc.
+let _jyMus = null;
+function _jyMusStop() { if (_jyMus) { try { _jyMus.pause(); } catch (e) {} _jyMus = null; } }
+function _jyMarkTick(f, e) {
+  const ok = !f.dead && e && !e.dead && e.hp > 0 && e.hp <= JY.EXEC_HP && !e._jyCutDone && fighters.includes(e) && e.team !== f.team;
+  if (f._jyMk && (!ok || f._jyMk.e !== e)) { const o = f._jyMk.e; f._jyMk = null; if (f.dead || (o && !o.dead && !ok)) _jyMusStop(); }
+  if (ok && !f._jyMk) { f._jyMk = { e, t: 0 }; if (!_jyMus || _jyMus.ended) _jyMus = playSample('jy_koh', 0.9); }
+  if (f._jyMk) f._jyMk.t++;
+}
+function _jyMarkDraw(f) {   // biểu tượng katana bản to dựng đứng, mũi chĩa xuống đầu địch: rơi phập xuống 6 nhịp rồi treo nhún nhẹ
+  const M = f._jyMk, e = M && M.e; if (!e || e.dead || f.dead) return;
+  const u = Math.min(1, M.t / 6), S = e.size, top = (e._hpTopY != null ? e._hpTopY : e.y - S * 1.5);
+  const tip = top - 4 - (1 - u * u) * S * 1.6 + (u >= 1 ? Math.sin((M.t - 6) * 0.13) * 1.6 - 1.6 : 0);
+  const B = S * 1.0, w = S * 0.12, gy = -B, ol = Math.max(2, S * 0.07);   // B: dài lưỡi · w: nửa bề ngang lưỡi · gy: chỗ chắn kiếm
+  const blade = () => { ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.quadraticCurveTo(w * 1.7, -B * 0.5, w, gy); ctx.lineTo(-w, gy); ctx.quadraticCurveTo(-w * 0.25, -B * 0.5, -w * 0.75, -B * 0.16); ctx.closePath(); };
+  const guard = () => { ctx.beginPath(); ctx.roundRect(-S * 0.27, gy - S * 0.1, S * 0.54, S * 0.12, S * 0.05); }, grip = () => { ctx.beginPath(); ctx.roundRect(-w * 0.85, gy - S * 0.5, w * 1.7, S * 0.42, S * 0.05); };
+  ctx.save(); ctx.globalAlpha = Math.min(1, M.t / 3); ctx.translate(e.x, tip); ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#05070c'; ctx.lineWidth = ol * 2; for (const d of [grip, blade, guard]) { d(); ctx.stroke(); }
+  grip(); ctx.fillStyle = '#16323a'; ctx.fill();
+  ctx.strokeStyle = '#e8fffb'; ctx.lineWidth = Math.max(1, S * 0.04); for (let n = 0; n < 3; n++) { const y = gy - S * (0.18 + n * 0.12); ctx.beginPath(); ctx.moveTo(-w * 0.8, y); ctx.lineTo(w * 0.8, y - S * 0.07); ctx.stroke(); }
+  blade(); ctx.fillStyle = '#f4ffff'; ctx.fill();
+  ctx.save(); blade(); ctx.clip(); ctx.fillStyle = '#1dcdbe'; ctx.beginPath(); ctx.moveTo(w * 0.45, 0); ctx.quadraticCurveTo(w * 0.75, -B * 0.5, w * 0.25, gy); ctx.lineTo(w * 3, gy); ctx.lineTo(w * 3, 0); ctx.fill(); ctx.restore();   // sống kiếm xanh ngọc
+  guard(); ctx.fillStyle = '#ffc93c'; ctx.fill(); ctx.restore();
+  if (M.t >= 6 && M.t < 15) { const r = S * 0.6 * Math.sin(Math.PI * (M.t - 5) / 10), y = tip;   // mũi kiếm loé 1 chấm sao lúc dừng
+    ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(e.x - r, y); ctx.quadraticCurveTo(e.x, y, e.x, y - r); ctx.quadraticCurveTo(e.x, y, e.x + r, y); ctx.quadraticCurveTo(e.x, y, e.x, y + r); ctx.quadraticCurveTo(e.x, y, e.x - r, y); ctx.fill(); ctx.restore(); }
+}
 
 // ---------- mỗi nhịp của Joninn (thay hẳn _smTick cũ) ----------
 function _jyTick(f) {
@@ -28,17 +57,18 @@ function _jyTick(f) {
   if ((f._jyStabT || 0) > 0) f._jyStabT--;
   if ((f._jyLeanT || 0) > 0) f._jyLeanT--;
   if (S.ww > 0) S.ww--;
+  _jyMarkTick(f, jyEx && jyEx.f === f ? jyEx.e : f.enemy);
   if (jyEx && jyEx.f === f) { _jyExecTick(f); return true; }
   if (f.dead || (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0) return true;
   if ((typeof _arIsChick === 'function' && _arIsChick(f)) || (typeof _arIsStone === 'function' && _arIsStone(f))) return true;
   const e = f.enemy;
-  if (e && !e.dead && fighters.includes(e) && e.hp > 0 && e.hp <= JY.EXEC_HP && !e._jyCutDone) { const L = _jyExecPath(f, e); if (L) { _jyExecStart(f, e, L); return true; } }   // (anh 15/12) đủ ngưỡng máu + PHÍA SAU địch còn chỗ trống mới lướt; chưa có chỗ thì đánh tiếp
+  if (f._jyMk && f._jyMk.e === e && f._jyMk.t >= JY.MARK_T) { const L = _jyExecPath(f, e); if (L) { _jyExecStart(f, e, L); return true; } }   // (anh 15/12) đủ ngưỡng máu + PHÍA SAU địch còn chỗ trống mới lướt; chưa có chỗ thì đánh tiếp
   if (S.ww <= 0) _jyWallTry(f);
   return true;
 }
 // ---------- Q (gọi từ _smAttack mỗi nhịp có địch) ----------
 function _jyAttack(f, e, dist) {
-  if (!e || e.dead || (jyEx && jyEx.f === f) || f.cooldown > 0) return true;
+  if (!e || e.dead || (jyEx && jyEx.f === f) || f.cooldown > 0 || (f._jyMk && f._jyMk.t < JY.MARK_T)) return true;
   const S = _jyS(f), reach = f.size + e.size + MELEE_REACH * JY.Q_REACH;
   if (S.q >= 2) { if (dist <= W * 0.5) { _jyTornado(f, e); S.q = 0; f.cooldown = JY.Q_CD; } return true; }
   if (dist > reach) return true;
@@ -70,6 +100,7 @@ function _jyAirLift(u) { const A = u._jyAir; if (!A || A.t >= A.air) return 0; c
 function _jyAirSpin(u) { const A = u._jyAir; if (!A || A.t >= A.air) return 0; const k = Math.min(1, A.t / (A.air - 4)), e = 1 - Math.pow(1 - k, 2.2);   // ~2.5 vòng, chậm dần, đáp xuống đúng thẳng đứng
   return (u._jyAirDir || 1) * e * Math.PI * 5; }
 function _jyWorldTick() {
+  if (_jyMus && !fighters.some(u => u.type === 'samuraicheems' && !u.dead)) _jyMusStop();   // Joninn gục → tắt nhạc
   for (let i = jyTor.length - 1; i >= 0; i--) {
     const T = jyTor[i]; T.t++; T.x += T.vx; T.y += T.vy; T.left -= JY.T_SPD;
     const o = T.owner;
@@ -135,7 +166,7 @@ function _jyExecStart(f, e, L) {
   const a = Math.atan2(y1 - f.y, x1 - f.x);   // ⚔️ (anh 15/12 "cắt chuẩn theo nhát chém lướt qua") đường chém = ĐÚNG hướng lướt: thân địch + sàn bị xẻ dọc theo đường này
   jyEx = { f, e, t: 0, x0: f.x, y0: f.y, x1, y1, ex: e.x, ey: e.y, a };
   _jyZStart(jyEx);   // khung tối + vệt neon
-  f._jyExPose = true; f._jyFaceAway = false; f.vx = f.vy = 0; f._jyStabT = 0; f._smSwingT = 0;
+  f._jyExPose = true; f._jyExIn = false; f._jyFaceAway = false; f.vx = f.vy = 0; f._jyStabT = 0; f._smSwingT = 0;
   smFx.push({ k: 'ribbon', x0: f.x, y0: f.y, x1, y1, t: 0, T: JY.EX_DASH + 26, s: f.size });   // dải lụa lướt (của chính Joninn)
   playSample('sm_schwing', 1.0); playSample('jy_omae_fast', 1.0);
 }
@@ -146,7 +177,8 @@ function _jyExecTick(f) {
   if (X.t <= JY.EX_DASH) { const u = X.t / JY.EX_DASH, k = 1 - Math.pow(1 - u, 3), px = f.x, py = f.y; f.x = X.x0 + (X.x1 - X.x0) * k; f.y = X.y0 + (X.y1 - X.y0) * k;
     if (f._lastSprite && X.t % 2 === 0) smFx.push({ k: 'ghost', x: px, y: py, sp: f._lastSprite, t: 0, T: 14 });
     if (X.t === JY.EX_DASH) { f._jyFaceAway = true; addShake(5, 8); } return; }
-  if (X.t === JY.EX_CUT - 6) f._jyExPose = false;   // tra kiếm
+  if (X.t === JY.EX_SH0) playSample('jy_sheath', 0.9);   // 🗡️ (anh 15/12 "vừa nói vừa tra kiếm vào vỏ, có tiếng tra kiếm") "xoẹt" trượt vỏ 0.85s rồi "cạch" (tiếng tra kiếm One Piece) đúng EX_SH1
+  if (X.t === JY.EX_SH1) { f._jyExPose = false; f._jyExIn = true; }   // kiếm vào hết vỏ → về ảnh gốc (chuôi nằm trong vỏ)
   if (X.t === JY.EX_CUT - 5) playSample('zoro_blade', 1.0);   // ⚔️ (anh 15/12) tiếng chém Zoro (myinstants rononoa zoro): "omae wa mou shindeiru" vừa dứt (~1.15s) là tới — tiếng nghe từ 0.08s → phát sớm 5 nhịp, rơi ĐÚNG nhát xẻ đôi
   if (X.t === JY.EX_CUT) {
     if (e && !e.dead) {
@@ -158,7 +190,7 @@ function _jyExecTick(f) {
       if (!e.dead) e._jyCut = null;   // biến hình / bất tử của con khác: để nó tự xử
     }
   }
-  if (X.t >= JY.EX_CUT + 24 || f.dead) { f._jyFaceAway = false; f._jyExPose = false; f.cooldown = JY.Q_CD; jyEx = null; }
+  if (X.t >= JY.EX_CUT + 24 || f.dead) { f._jyFaceAway = false; f._jyExPose = false; f._jyExIn = false; f.cooldown = JY.Q_CD; jyEx = null; }
 }
 // địch chết vì nhát kết liễu → 2 NỬA tách theo đúng đường chém, ~1s sau tan biến (gọi từ _fighterDeathFx)
 function _jyHalvesStart(f, L) {
@@ -379,6 +411,7 @@ function _jyDrawOver() {
     ctx.restore();
   }
   if (jyFx.length) jyFx = jyFx.filter(q => q.t < q.T);
+  for (const f of fighters) if (f._jyMk) _jyMarkDraw(f);
   _jyZOver();
   for (const f of fighters) {   // 2 vạch cộng dồn Q dưới chân (luật: số đếm / stack nằm DƯỚI CHÂN)
     if (f.type !== 'samuraicheems' || f.dead || !f._jy) continue;
@@ -386,6 +419,26 @@ function _jyDrawOver() {
     for (let i = 0; i < 2; i++) { const x = f.x + (i - 0.5) * 14; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
       ctx.fillStyle = i < q ? (q >= 2 ? '#80deea' : '#e0f7fa') : 'rgba(255,255,255,0.18)'; ctx.fillRect(-3.5, -3.5, 7, 7); ctx.restore(); }
   }
+}
+// 🗡️ tra kiếm lúc nói "omae…" (gọi trong _smDrawSword, toạ độ ảnh avatar 640×609): CHỈ thanh kiếm chuyển động, thân đứng yên.
+//   Miệng vỏ đo trên ảnh = (343,378), chuôi lúc nằm gọn trong vỏ = tâm (285,349), hướng 0.42 rad. Phần lưỡi đã qua miệng vỏ thì cắt bỏ (nằm trong vỏ).
+function _jySheathDraw(f, L, k) {
+  const t = jyEx.t, A = 0.42, ca = Math.cos(A), sa = Math.sin(A), OUT = 300;
+  const u = Math.max(0, Math.min(1, (t - JY.EX_SH0) / (JY.EX_SH1 - JY.EX_SH0)));
+  const d = u < 0.86 ? OUT * (1 - 0.8 * (u / 0.86)) : OUT * 0.2 * (1 - Math.pow((u - 0.86) / 0.14, 2));   // trượt đều chậm, đoạn cuối đẩy nhanh "cạch"
+  const c = SM_BLADE * 0.045 * Math.pow(Math.min(1, d / SM_BLADE), 2);   // bù độ cong lưỡi để chỗ lưỡi chui vào luôn đúng miệng vỏ
+  let gx = 285 - ca * d + sa * c, gy = 349 - sa * d - ca * c, a = A;
+  const m = Math.max(0, Math.min(1, (t - JY.EX_DASH) / (JY.EX_SH0 - JY.EX_DASH))), e = m * m * (3 - 2 * m);   // từ thế lướt đưa kiếm về miệng vỏ
+  if (e < 1) { gx = 300 + (gx - 300) * e; gy = 360 + (gy - 360) * e; a = 0.75 + (A - 0.75) * e; }
+  const g = L(gx, gy), M = L(343, 378), R = 1200 * k;
+  ctx.save();
+  if (e > 0.6) { ctx.beginPath(); ctx.moveTo(M[0] - sa * R, M[1] + ca * R); ctx.lineTo(M[0] + sa * R, M[1] - ca * R); ctx.lineTo(M[0] + sa * R - ca * R, M[1] - ca * R - sa * R); ctx.lineTo(M[0] - sa * R - ca * R, M[1] + ca * R - sa * R); ctx.closePath(); ctx.clip(); }
+  _smKatana(g[0], g[1], a, k, false); ctx.restore();
+}
+function _jyShGlint(f, sp) {
+  const t = jyEx.t - JY.EX_SH1; if (t > 9) return;
+  const rs = (sp.nw || SM_AV_W) / SM_AV_W, x = -sp.dw / 2 + (330 * rs - sp.sx) * sp.dw / sp.sw, y = -sp.dh / 2 + (368 * rs - sp.sy) * sp.dh / sp.sh, r = f.size * 0.75 * Math.sin(Math.PI * (t + 1) / 11);
+  ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.fill(); ctx.restore();
 }
 // kiếm sáng (đủ 2 Q): vầng gió quấn quanh lưỡi — gọi trong _smKatana trước khi vẽ lưỡi
 function _jyBladeGlow(P, b0, B, tw) {

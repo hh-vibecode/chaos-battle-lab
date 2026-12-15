@@ -1614,6 +1614,8 @@ window.ASSET_GROUP={
 "assets/audio/jy_hasagi.mp3": "samuraicheems",
 "assets/audio/jy_omae_fast.mp3": "samuraicheems",
 "assets/audio/zoro_blade.mp3": "samuraicheems",
+"assets/audio/jy_sheath.mp3": "samuraicheems",
+"assets/audio/jy_koh.mp3": "samuraicheems",
 "assets/audio/chillguy_uppercut.mp3": "chillguy",
 "assets/img/slapcat/SLAPCAT_HAND_IMG.webp": "slapcat",
 "assets/img/berserkcat/BK_SWORD_IMG.webp": "berserkcat",

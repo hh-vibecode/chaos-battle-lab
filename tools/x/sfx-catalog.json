@@ -7995,6 +7995,32 @@
    ],
    "tai": null
   },
+  "jy_sheath": {
+   "file": "assets/audio/jy_sheath.mp3",
+   "dai": 1.36,
+   "moTa": "Tra kiếm vào vỏ: xoẹt trượt dần 0.85s rồi cạch (tiếng tra kiếm One Piece)",
+   "loai": "vút",
+   "chu": "jy",
+   "nhac": false,
+   "dung": [
+    "joninn"
+   ],
+   "tai": null,
+   "tay": true
+  },
+  "jy_koh": {
+   "file": "assets/audio/jy_koh.mp3",
+   "dai": 18.08,
+   "moTa": "Nhạc Zoro King of Hell (bản epic Carameii, từ 66.15s): vào ngay giai điệu chính, lúc địch vào ngưỡng kết liễu",
+   "loai": "nhạc",
+   "chu": "jy",
+   "nhac": true,
+   "dung": [
+    "joninn"
+   ],
+   "tai": null,
+   "tay": true
+  },
   "chillguy_uppercut": {
    "file": "assets/audio/chillguy_uppercut.mp3",
    "dai": 0.86,
