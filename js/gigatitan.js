@@ -1,7 +1,7 @@
 // ==================== 🗿 GIGACHAD — HOÁ TITAN (anh 14/12) ====================
 // Không còn to dần theo đòn ăn. Ăn đủ GT_HITS đòn tấn công → SÉT đánh xuống, hoá TITAN kiểu Attack on Titan trong 1.5s
 // (cả trận đứng hình xem): khung XƯƠNG mọc lên → GÂN THỊT đỏ bò phủ xương → DA thịt Gigachad phủ kín, hơi nước bốc nghi ngút,
-// gầm (gigachad_roar) + nhạc cao trào AOT (gc_aot_theme). Titan cao BẰNG SÀN, thân tràn qua mép sân là phá vỡ mép (_gcBreakTick).
+// gầm (gigachad_roar) + nhạc XL-TT AOT (gc_aot_theme, bật ngay đầu biến hình). Titan cao BẰNG SÀN, thân tràn qua mép sân là phá vỡ mép (_gcBreakTick).
 // ⛔ (anh 14/12) GIỮ NGUYÊN FORM CẢ NGƯỜI = đúng ảnh gốc "Gigachad To", không cắt tay / không vẽ tư thế mới.
 //   Đòn đánh kiểu TITAN CAT (Battle Cats): ngả người ra sau lấy đà → GẬP CẢ THÂN CHÉO XUỐNG phía meme địch → ghì → đứng thẳng lại;
 //   chỗ địch đứng lõm hố + bụi + đá văng (dame vùng).
@@ -46,6 +46,7 @@ function _gtStart(f) {
   { const s = _gtSc(), hw = GT_SPR.W * s * 0.32; f.x = Math.max(hw, Math.min(W - hw, f.x)); }   // đứng gọn trong sân (thân vẫn tràn qua mép trên → vỡ mép)
   battleFreezeTimer = Math.max(battleFreezeTimer || 0, GT_MORPH);
   playSample('gc_titan_morph', 1.0);   // ⚡ sét đánh + nổ biến hình (AOT)
+  f._gt.snd.mus = 1; _gtMusic = playSample('gc_aot_theme', 0.9);   // 🎺 (anh 15/12) XL-TT 20s đầu (Sawano), bật NGAY lúc chuẩn bị biến hình: 1.5s dâng → to ~3s → nhỏ thoang thoảng tới hết (tránh bị quét bản quyền)
   addShake(16, 20); hitStopFrames = Math.max(hitStopFrames || 0, 2);
   const b = _gtBase(f); _fdAdd('pit', f.x, b - f.size * 0.2, f.size * 2.4, (f.x * 7 + b * 13) | 0);   // sét đánh lõm sàn
 }
@@ -53,7 +54,6 @@ function _gtMorphStep(f) {   // chạy TRONG lúc cả trận đứng hình (nh�
   const G = f._gt; if (!G || G.ph !== 'morph') return;
   G.t++;
   if (G.t === 78 && !G.snd.roar) { G.snd.roar = 1; playSample('gigachad_roar', 0.95); addShake(12, 24); }   // 🗿 gầm titan (lúc thịt phủ kín, da bắt đầu mọc)
-  if (G.t === 92 && !G.snd.mus) { G.snd.mus = 1; _gtMusic = playSample('gc_aot_theme', 0.85); }            // 🎺 nhạc cao trào AOT
   if (G.t % 10 === 0) addShake(5, 8);
   if (G.t >= GT_MORPH) { G.ph = 'go'; G.t = 0; }
 }
@@ -84,11 +84,18 @@ function _gtMove(f) {
 function _gtHome(G) { G.lean = 0; G.lx = 0; G.dip = 0; }
 function _gtInReach(f, e) { const b = _gtBase(f); return Math.abs(e.x - f.x) <= H * 0.5 && e.y >= b - H * 0.3 && e.y <= b + H * 0.22; }   // CHỈ nện đối thủ dưới chân / trước mặt (đánh hướng XUỐNG)
 function _gtImpact(f, A) {
-  const d = Math.round(GT_DMG * (f._gcDmgMul || 1)), R = H * 0.13, x = A.tx, y = A.ty;
+  // 💥 (anh 15/12) AOE: MỌI địch (meme + quân triệu hồi) trong tầm CỠ NẮM TAY titan đều dính — vùng = đôi nắm tay (khung SLAM rộng ~312px / 910 → bán kính ~0.17H)
+  //   tính ở 2 chỗ: điểm nện (hố) + chỗ đôi nắm tay thật sự chạm sàn theo tư thế gập (xoay quanh chân) — mỗi địch chỉ dính 1 lần
+  const d = Math.round(GT_DMG * (f._gcDmgMul || 1)), R = H * 0.17, x = A.tx, y = A.ty;
+  _gtPose(f);
+  const G = f._gt, o = _gtOrigin(f), s = o.s, px = o.x + GT_SPR.W * s / 2 + G.lx, py = o.y + GT_SPR.H * s;
+  const fx0 = -18 * s, fy0 = -62 * s, c = Math.cos(G.lean), sn = Math.sin(G.lean);   // tâm đôi nắm tay trong khung SLAM (so với điểm xoay ở chân)
+  const pts = [[x, y], [px + fx0 * c - fy0 * sn, py + fx0 * sn + fy0 * c]];
+  const near = (u, pad) => pts.some(q => Math.hypot(u.x - q[0], u.y - q[1]) <= R + pad);
   _frBiteSilent = true;
   try {
-    for (const u of fighters) { if (u === f || u.dead || u.team === f.team) continue; if (Math.hypot(u.x - x, u.y - y) <= R + u.size * 0.8) { const h0 = u.hp; u.takeDamage(d, f); if (u.hp < h0 || u.dead) _gcStack(f); } }
-    for (const arr of _hpSummonArrays()) for (const u of arr) { if (!u || u.dead || u.team === f.team || (u.hp !== undefined && u.hp <= 0)) continue; if (Math.hypot(u.x - x, u.y - y) <= R + (u.size || 20)) _summonTakeDamage(u, d, f); }
+    for (const u of fighters) { if (u === f || u.dead || u.team === f.team) continue; if (near(u, u.size * 0.8)) { const h0 = u.hp; u.takeDamage(d, f); if (u.hp < h0 || u.dead) _gcStack(f); } }
+    for (const arr of _hpSummonArrays()) for (const u of arr) { if (!u || u.dead || u.team === f.team || (u.hp !== undefined && u.hp <= 0)) continue; if (near(u, u.size || 20)) _summonTakeDamage(u, d, f); }
   } finally { _frBiteSilent = false; }
   const sd = ((tick * 2654435761) ^ (f.slotIdx * 97)) >>> 0;
   _fdAdd('pit', x, y, R * 1.05, sd);                                   // 🪨 sàn lõm hố (ảnh Blender)
