@@ -2780,6 +2780,61 @@
    "t": 33.1,
    "src": "render",
    "at": "2026-12-15T13:34:02.435Z"
+  },
+  {
+   "title": "Chiyo-chichi vs Poor Dog",
+   "k": "chiyo chichi vs poor dog",
+   "win": [
+    "poordog"
+   ],
+   "seed": 7,
+   "t": 24.5,
+   "src": "render",
+   "at": "2026-12-15T13:50:42.566Z"
+  },
+  {
+   "title": "Jotaro Cat vs Flower Cat",
+   "k": "jotaro cat vs flower cat",
+   "win": [
+    "jotarocat"
+   ],
+   "seed": 19,
+   "t": 33.8,
+   "src": "render",
+   "at": "2026-12-15T13:55:28.231Z"
+  },
+  {
+   "title": "Jotaro Cat vs Sans",
+   "k": "jotaro cat vs sans",
+   "win": [
+    "jotarocat"
+   ],
+   "seed": 5,
+   "t": 16.9,
+   "src": "render",
+   "at": "2026-12-15T13:57:39.496Z"
+  },
+  {
+   "title": "Bread Cat vs Jotaro Cat",
+   "k": "bread cat vs jotaro cat",
+   "win": [
+    "breadcat"
+   ],
+   "seed": 10,
+   "t": 35.7,
+   "src": "render",
+   "at": "2026-12-15T14:01:51.616Z"
+  },
+  {
+   "title": "Gigachad vs Battle Cat",
+   "k": "gigachad vs battle cat",
+   "win": [
+    "gigachad"
+   ],
+   "seed": 10,
+   "t": 25.4,
+   "src": "render",
+   "at": "2026-12-15T14:04:43.174Z"
   }
  ]
 }
