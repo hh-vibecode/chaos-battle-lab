@@ -25,6 +25,7 @@ description: TEST NHANH / DÒ SEED 1vs1 — giả lập hàng chục trận bằ
 ## Đọc kết quả
 - Mỗi dòng: `seed · ai thắng · giây (2 số lẻ, như render-match --sim) · máu còn · 🔄 LẬT KÈO <giây>: <con thắng> <máu> / <con thua> <máu>`.
 - Cuối: bảng ĐỀ CỬ — lật kèo lên đầu (con thắng từng kém > 200 máu ở giữa / gần cuối trận, anh 03/12), rồi trận sát (con thắng còn ít máu nhất). Báo anh theo luật CLAUDE.md (seed · thắng · độ dài · máu · điểm nhấn · lật kèo), anh chọn rồi mới quay.
+- ⚖️ (anh 15/12) Bảng đề cử của công cụ chỉ xếp lật kèo + trận sát → TỰ nhặt thêm ≥1 seed THẮNG DỄ (con thắng còn ≥50% máu, không lật kèo, vẫn có điểm nhấn): khoảng 20% số trận quay phải là thắng dễ cho tự nhiên, đỡ cảm giác dàn xếp. Ghi cột "KIỂU" trong bảng báo anh (luật đầy đủ ở CLAUDE.md, mục Leaderboard).
 
 ## Chuẩn cân bằng
 - Huh Cat (`huhcat`) là thước đo thắng-thua (thay Doge, anh 29/11). Đo dame: đấu Popcat `--immortal --n 6`.
