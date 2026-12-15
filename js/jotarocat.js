@@ -126,9 +126,10 @@ function _jtWorldTick() {
       if (t === JT.U_RE + 4) playSample('se_whoosh_fast', 0.4, 0.3);   // rút tay gồng trước cú chốt
       if (t >= JT.U_R0 && t < JT.U_RE - 3 && t % 2 === 1 && e && !e.dead) {   // tay liên thanh: 2 tick 1 tay (dame tính theo nốt móc kép bên dưới)
         const h = k => _skH(t * 3.7 + k * 9.1);
-        jtFx.push({ k: 'arm', f, e, dx: (h(1) - 0.5) * e.size * 1.2, dy: (h(2) - 0.45) * e.size * 1.2, ro: (h(3) - 0.5) * 1.1, t: 0, T: 10, hitAt: 4, rush: true, al: 0.5 + 0.5 * h(4) }); }
+        jtFx.push({ k: 'arm', f, e, dx: (h(1) - 0.5) * e.size * 1.2, dy: (h(2) - 0.45) * e.size * 1.2, ro: (h(3) - 0.5) * 1.1, t: 0, T: 10, hitAt: 4, rush: true, sh: ((t - 1) / 2) % 2 ? -1 : 1, al: 0.5 + 0.5 * h(4) }); }   // (anh 15/12) ĐẤM 2 TAY: luân phiên vai gần / vai xa của Stand
       for (let k = 0; k < JT.U_N; k++) if (t === Math.floor(JT.U_R0 + 3 + k * JT.U_STEP * 2) && e && !e.dead) {   // 💥 13 cú trúng đúng nốt móc đơn
-        _jtHit(f, e, JT.U_DMG, true); playSample('jt_punch', 0.45, 0.3);
+        if (k === 0) S.hp0 = e.hp;   // (anh 15/12) máu địch tụt ĐỀU qua 13 cú liên thanh về đúng 1 → cú ORA cuối mới hạ gục + hất văng ra ngoài
+        _jtHit(f, e, Math.max(0, e.hp - (1 + Math.round((S.hp0 - 1) * (1 - (k + 1) / JT.U_N)))), true); playSample('jt_punch', 0.45, 0.3);
         const h = q => _skH(k * 5.3 + q * 2.9);
         jtFx.push({ k: 'dent', e, x: e.x + (h(1) - 0.5) * e.size * 0.9, y: e.y + (h(2) - 0.6) * e.size * 0.9, t: 0, T: 12, s: 0.75 });
         jtFx.push({ k: 'spark', x: e.x + (h(1) - 0.5) * e.size * 0.9, y: e.y + (h(2) - 0.6) * e.size * 0.9, a: h(3) * 6.28, t: 0, T: 7, s: 0.95 + 0.35 * h(4), blue: k % 2 === 1, sd: k * 17 });
@@ -210,7 +211,8 @@ function _jtDrawUnder() { for (const f of fighters) if (f.type === 'jotarocat' &
 // ───────── VẼ tay Star Platinum: từ ngực Stand vươn tới điểm đấm trên người địch (nắm đấm lún vào thân 1 chút)
 function _jtArmDraw(p) { const f = p.f, e = p.e, B = f._jt; if (!B || B.sx == null || !e || !_jtOk(JT_IMG.arm)) return;
   const im = JT_IMG.arm, h = _jtStandH(f), th = h * (p.huge ? 0.46 : p.big ? 0.27 : p.rush ? 0.22 : 0.2), face = B.face || 1;
-  const rx = B.sx + face * h * (p.big ? 0.12 : 0.02 + 0.2 * Math.abs(p.ro || 0)), ry = B.sy + h * 0.2 + (p.ro || 0) * h * 0.14;   // gốc tay = ngực / vai Stand dáng lao tới
+  let rx = B.sx + face * h * (p.big ? 0.12 : 0.02 + 0.2 * Math.abs(p.ro || 0)), ry = B.sy + h * 0.2 + (p.ro || 0) * h * 0.14;   // gốc tay = ngực / vai Stand dáng lao tới
+  if (p.sh) { rx = B.sx + face * h * (p.sh > 0 ? 0.3 : -0.26); ry = B.sy + h * (p.sh > 0 ? 0.07 : -0.04); }   // 🤜🤛 liên thanh 2 tay: vai gần (giáp vai phải ảnh ATK) / vai xa (giáp vai trái)
   const hx = e.x + p.dx, hy = e.y + p.dy, a = Math.atan2(hy - ry, hx - rx), D = Math.min(Math.hypot(hx - rx, hy - ry) + e.size * 0.12, h * (p.huge ? 1.5 : 1.15));   // tay không dài quá ~1 thân Stand (cú cuối to: 1.5)
   const ext = p.t < p.hitAt ? _jtEO(p.t / p.hitAt) : (p.hold && !p.rel) || p.t < p.hitAt + (p.stay || 0) ? 1 : Math.max(0, 1 - (p.t - p.hitAt - (p.stay || 0)) / Math.max(1, p.T - p.hitAt - (p.stay || 0)));
   if (ext <= 0.02) return;
@@ -289,8 +291,9 @@ function _jtDrawOver() {
   if (S) { _jtPathDraw(S); _jtRushLines(S); }
   for (const p of jtFx) if (p.k === 'frame') _jtFrameDraw(p);
   for (const p of jtFx) if (p.k === 'ghost') _jtGhostDraw(p);
+  for (const p of jtFx) if (p.k === 'arm' && p.sh < 0) _jtArmDraw(p);   // 🤛 tay VAI XA nằm SAU thân Stand (anh 15/12: liên thanh 2 tay)
   if (S && look && (look.grey > 0 || look.inv)) { _jtStandDraw(S.f); _jtRedrawBody(S.f); }   // Jotaro + Stand còn màu giữa thế giới đứng yên
-  for (const p of jtFx) if (p.k === 'arm') _jtArmDraw(p);
+  for (const p of jtFx) if (p.k === 'arm' && !(p.sh < 0)) _jtArmDraw(p);
   if (jtFx.some(p => p.k === 'neg')) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, cw, ch); ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); ctx.globalCompositeOperation = 'color-burn'; ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 0, cw, ch); ctx.restore(); }   // ⬛ cú lớn: thế giới âm bản đen trắng chớp 5 tick (kiểu ASB R)
   for (const p of jtFx) if (p.k === 'spark') _jtSparkDraw(p);
   for (const p of jtFx) if (p.k === 'kana') _jtKanaDraw(p);
@@ -346,14 +349,13 @@ function _jtScreen() { const S = jtStop; if (!S || !S.ult || S.t < JT.U_C0 || S.
     if (t >= JT.U_RISE) { const w = M * 1.62, y0 = ch * 0.4, y1 = -ch * 0.015; _jtCImg('cg', cx - w * 0.505, y0 + (y1 - y0) * rise, w, 3 * q, rise < 1 ? ch * 0.03 * (1 - rise) : 0); }
     const e = t - JT.U_STAR; if (e >= 0 && e < 12) _jtCStar(cw * 0.84, ch * 0.3, 330 * q * Math.sin(3.1416 * (e + 1) / 13), '#e6d4ff');
     if (d > 2 && e < 18) for (const [x, y, r, d0] of [[0.14, 0.16, 60, 2], [0.5, 0.1, 40, 7]]) { const g = d - d0; if (g >= 0 && g < 11) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (g + 1) / 12) * 1.2, '#9fe0ff'); }
-    const w = M * 1.04; _jtCImg('cf', cx - w * 0.5, ch * 0.37, w, d < 5 ? (6 - d) * 3 * q : e >= 0 && e < 5 ? 5 * q : 2 * q, 0);
-    if (d < 4) _jtCZoom(cx, ch * 0.6, 0.02 * (4 - d), 3); else if (e >= 0 && e < 4) _jtCZoom(cx, ch * 0.6, 0.012 * (4 - e), 3); if (neg) _jtCNeg(cx, ch * 0.42); }
+    const w = M * 1.04; _jtCImg('cf', cx - w * 0.5, ch * 0.37, w, d < 5 ? (6 - d) * 3 * q : 2 * q, 0);
+    if (d < 4) _jtCZoom(cx, ch * 0.6, 0.02 * (4 - d), 3); if (neg) _jtCNeg(cx, ch * 0.42); }   // (anh 15/12 'giật khung, khó chịu') bỏ phóng giật + tách màu đập theo sao: meme đứng yên, chỉ hiệu ứng đổi
   else { const d = t - JT.U_HERO, cx = cw * 0.5, cy = ch * 0.4, up = _jtEO(d / 7), n8 = (t - JT.U_NEG) / (JT.U_STEP * 2), b = n8 - Math.floor(n8), bi = Math.floor(n8), pt = b * JT.U_STEP * 2;   // ── CẮT 3: máy vọt lên mặt Stand, nháy theo nốt móc đơn
     _jtCBg(cx, cy, 1); _jtCLines(cx, cy, on3 * 5.9 + 90, 1); _jtCFire(cx, cy, cw * (0.58 + 0.1 * Math.max(0, 1 - pt / 5)), on3 * 2.3 + 7);
-    const w = M * (1.62 - 0.1 * up), y = ch * (-0.015 + 0.175 * up); _jtCImg('cg', cx - w * 0.505, y, w, (pt < 5 ? 11 - pt * 1.6 : 3) * q, d < 7 ? ch * 0.07 * (1 - up) : 0);
+    const w = M * (1.62 - 0.1 * up), y = ch * (-0.015 + 0.175 * up); _jtCImg('cg', cx - w * 0.505, y, w, 3 * q, d < 7 ? ch * 0.07 * (1 - up) : 0);   // (anh 15/12 'giật khung') tách màu CỐ ĐỊNH, không đập theo nốt
     if (d < 7) { const z = M * 1.04; _jtCImg('cf', cx - z * 0.5, ch * (0.37 + 0.75 * up), z, 4 * q, ch * 0.09); }   // Jotaro tụt khỏi khung theo máy vọt lên
     for (const [x, y, r, k] of [[0.13, 0.13, 85, 1], [0.88, 0.2, 100, 2], [0.9, 0.47, 60, 3], [0.1, 0.42, 70, 4]]) { const g = t - JT.U_NEG - k * JT.U_STEP * 2; if (g >= 0 && g < 12) _jtCStar(x * cw, y * ch, r * q * Math.sin(3.1416 * (g + 1) / 13) * 1.2, k % 2 ? '#ff9be8' : '#b99bff'); }
-    if (d >= 7 && pt < 4) _jtCZoom(cx, cy, 0.011 * (4 - pt), 3);
     if ((bi === 2 || bi === 4) && pt < 3) _jtCNeg(cx, cy); }
   _jtYareText(t, cw, ch, q);
   ctx.restore(); }

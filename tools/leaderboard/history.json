@@ -2769,6 +2769,17 @@
    "t": 27.7,
    "src": "render",
    "at": "2026-12-15T13:29:50.871Z"
+  },
+  {
+   "title": "Bruce Lee Cat vs Nyan Cat",
+   "k": "bruce lee cat vs nyan cat",
+   "win": [
+    "bruceleecat"
+   ],
+   "seed": 13,
+   "t": 33.1,
+   "src": "render",
+   "at": "2026-12-15T13:34:02.435Z"
   }
  ]
 }
