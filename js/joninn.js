@@ -9,7 +9,7 @@
 const JY = {
   Q_DMG: 60, Q_CD: 46, Q_REACH: 2.4,        // dame Q · hồi (tick) · tầm đâm thêm = MELEE_REACH × Q_REACH
   T_DMG: 90, T_SPD: 8, T_DIST: 0.62,         // lốc: dame · tốc độ (px/tick) · quãng bay = W × T_DIST
-  T_AIR: 34, T_STUN: 60,                     // bị cuốn tung lên (tick) · choáng sau khi rơi xuống 1s
+  T_AIR: 64, T_STUN: 60,                     // bị cuốn tung lên (tick) · choáng sau khi rơi xuống 1s
   WW_CD: 420, WW_T: 180, WW_LEN: 3.6,        // tường gió: hồi 7s · đứng 3s · dài = size × WW_LEN
   EXEC_HP: 150, EX_DASH: 8, EX_CUT: 74,      // kết liễu: ngưỡng máu · lướt (tick) · lúc chém đôi (sau khi "omae" vừa dứt)
 };
@@ -26,12 +26,13 @@ function _jyTick(f) {
   const S = _jyS(f);
   if ((f._smSwingT || 0) > 0) f._smSwingT--;
   if ((f._jyStabT || 0) > 0) f._jyStabT--;
+  if ((f._jyLeanT || 0) > 0) f._jyLeanT--;
   if (S.ww > 0) S.ww--;
   if (jyEx && jyEx.f === f) { _jyExecTick(f); return true; }
   if (f.dead || (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0) return true;
   if ((typeof _arIsChick === 'function' && _arIsChick(f)) || (typeof _arIsStone === 'function' && _arIsStone(f))) return true;
   const e = f.enemy;
-  if (e && !e.dead && fighters.includes(e) && e.hp > 0 && e.hp <= JY.EXEC_HP && !e._jyCutDone) { _jyExecStart(f, e); return true; }
+  if (e && !e.dead && fighters.includes(e) && e.hp > 0 && e.hp <= JY.EXEC_HP && !e._jyCutDone) { const L = _jyExecPath(f, e); if (L) { _jyExecStart(f, e, L); return true; } }   // (anh 15/12) đủ ngưỡng máu + PHÍA SAU địch còn chỗ trống mới lướt; chưa có chỗ thì đánh tiếp
   if (S.ww <= 0) _jyWallTry(f);
   return true;
 }
@@ -46,9 +47,9 @@ function _jyAttack(f, e, dist) {
 }
 function _jyStab(f, e, reach) {
   const a = Math.atan2(e.y - f.y, e.x - f.x), L = reach + e.size * 0.3, x1 = f.x + Math.cos(a) * L, y1 = f.y + Math.sin(a) * L, w = f.size * 0.42;
-  for (const u of fighters) if (_jyFoe(f, u) && _jySegD(u.x, u.y, f.x, f.y, x1, y1) <= u.size * 0.85 + w) u.takeDamage(JY.Q_DMG, f);
+  for (const u of fighters) if (_jyFoe(f, u) && _jySegD(u.x, u.y, f.x, f.y, x1, y1) <= u.size * 0.85 + w) { u.takeDamage(JY.Q_DMG, f); _jyKnock(u, a, JY.Q_DMG); }
   for (const u of _summonFoes(f.team)) if (_jySegD(u.x, u.y, f.x, f.y, x1, y1) <= (u.size || 20) + w) _summonTakeDamage(u, JY.Q_DMG, f);
-  f._jyStabT = 12; f.attackAvatarTimer = 12;
+  f._jyStabT = 12; f.attackAvatarTimer = 12; f._jyAimA = a; f._jyLeanT = 14;   // (anh 15/12) thân nghiêng + kiếm chĩa ĐÚNG hướng địch
   jyFx.push({ k: 'thrust', x0: f.x, y0: f.y, a, L, s: f.size, t: 0, T: 14 });
   playSample('jy_q', 1.0, 0.6);
   if (_jyS(f).q + 1 >= 2) jyFx.push({ k: 'charge', f, t: 0, T: 18 });   // vừa đủ 2 → gió cuộn quanh lưỡi
@@ -56,19 +57,26 @@ function _jyStab(f, e, reach) {
 function _jyTornado(f, e) {
   const a = Math.atan2(e.y - f.y, e.x - f.x), D = W * JY.T_DIST;
   jyTor.push({ x: f.x + Math.cos(a) * f.size * 0.6, y: f.y + Math.sin(a) * f.size * 0.6, vx: Math.cos(a) * JY.T_SPD, vy: Math.sin(a) * JY.T_SPD, left: D, R: f.size * 0.95, team: f.team, owner: f, t: 0, hit: new Set(), sd: (tick * 131) >>> 0 });
-  f._smSwingT = 14; f._smSide = -(f._smSide || 1); f.attackAvatarTimer = 14;
+  f._jyStabT = 12; f._smSwingT = 0; f.attackAvatarTimer = 14; f._jyAimA = a; f._jyLeanT = 16;   // tung lốc = đâm kiếm về phía địch, thân nghiêng theo
   playSample('jy_hasagi', 1.0); playSample('jy_tornado', 0.85, 1.2);
 }
 // ---------- lốc + bị cuốn tung ----------
-function _jyAirLift(u) { const A = u._jyAir; if (!A || A.t >= A.air) return 0; const k = A.t / A.air; return 4 * k * (1 - k) * (u.size || 40) * 2.2; }
+// 🌪️ (anh 15/12) bị lốc cuốn: vọt lên 14 nhịp → LƠ LỬNG XOAY TÍT 34 nhịp → rơi phịch 16 nhịp (rồi choáng nốt T_STUN)
+const JY_UP = 14, JY_FALL = 16;
+function _jyAirLift(u) { const A = u._jyAir; if (!A || A.t >= A.air) return 0; const Hm = (u.size || 40) * 2.3, t = A.t;
+  if (t < JY_UP) { const k = t / JY_UP; return Hm * (1 - (1 - k) * (1 - k)); }
+  if (t < A.air - JY_FALL) return Hm * (1 + 0.08 * (t - JY_UP) / (A.air - JY_FALL - JY_UP));   // trôi lên rất nhẹ trong lốc (không nhún)
+  const k = (t - (A.air - JY_FALL)) / JY_FALL; return Hm * 1.08 * (1 - k * k); }
+function _jyAirSpin(u) { const A = u._jyAir; if (!A || A.t >= A.air) return 0; const k = Math.min(1, A.t / (A.air - 4)), e = 1 - Math.pow(1 - k, 2.2);   // ~2.5 vòng, chậm dần, đáp xuống đúng thẳng đứng
+  return (u._jyAirDir || 1) * e * Math.PI * 5; }
 function _jyWorldTick() {
   for (let i = jyTor.length - 1; i >= 0; i--) {
     const T = jyTor[i]; T.t++; T.x += T.vx; T.y += T.vy; T.left -= JY.T_SPD;
     const o = T.owner;
     for (const u of fighters) {
-      if (u.dead || u.team === T.team || T.hit.has(u) || u._untarget || Math.hypot(u.x - T.x, u.y - T.y) > T.R + u.size * 0.6) continue;
+      if (T.fade || u.dead || u.team === T.team || T.hit.has(u) || u._untarget || Math.hypot(u.x - T.x, u.y - T.y) > T.R + u.size * 0.6) continue;
       T.hit.add(u); u.takeDamage(JY.T_DMG, o);
-      if (!u.dead && !(typeof _ccImmune === 'function' && _ccImmune(u))) { u._jyAir = { t: 0, air: JY.T_AIR, T: JY.T_AIR + JY.T_STUN }; u.stun = Math.max(u.stun || 0, JY.T_AIR + JY.T_STUN); u.vx = 0; u.vy = 0; }
+      if (!u.dead && !(typeof _ccImmune === 'function' && _ccImmune(u))) { u._jyAir = { t: 0, air: JY.T_AIR, T: JY.T_AIR + JY.T_STUN }; u._jyAirDir = T.vx >= 0 ? 1 : -1; u.stun = Math.max(u.stun || 0, JY.T_AIR + JY.T_STUN); u.vx = 0; u.vy = 0; }
     }
     for (const u of _summonFoes(T.team)) { if (T.hit.has(u) || Math.hypot(u.x - T.x, u.y - T.y) > T.R + (u.size || 20)) continue; T.hit.add(u); _summonTakeDamage(u, JY.T_DMG, o); }
     if (T.left <= 0 || T.x < -T.R || T.x > W + T.R || T.y < -T.R || T.y > H + T.R) { T.fade = (T.fade || 0) + 1; if (T.fade > 12) jyTor.splice(i, 1); }
@@ -97,7 +105,7 @@ function _jyWallTry(f) {   // có đạn địch đang bay tới gần → dựn
   if (!best) return;
   const S = _jyS(f), a = Math.atan2(best.y - f.y, best.x - f.x), cx = f.x + Math.cos(a) * f.size * 1.7, cy = f.y + Math.sin(a) * f.size * 1.7, L = f.size * JY.WW_LEN / 2, px = -Math.sin(a), py = Math.cos(a);
   jyWalls.push({ team: f.team, x0: cx - px * L, y0: cy - py * L, x1: cx + px * L, y1: cy + py * L, a, s: f.size, t: 0, prev: new WeakMap() });
-  S.ww = JY.WW_CD; f._smSwingT = 14; f._smSide = -(f._smSide || 1); f.attackAvatarTimer = 14;
+  S.ww = JY.WW_CD; f._jyAimA = a; f._jyLeanT = 14; f._smSwingT = 14; f._smSide = -(f._smSide || 1); f.attackAvatarTimer = 14;
   playSample('jy_wall', 1.0, 1.2); playSample('sm_schwing', 0.6, 0.5);
 }
 function _jyWallBlock(Wl) {
@@ -112,16 +120,18 @@ function _jyWallBlock(Wl) {
   });
 }
 // ---------- kết liễu ----------
-function _jyExecStart(f, e) {
-  const dir = e.x >= f.x ? 1 : -1, go = e.size + f.size + 34;
-  // lướt XUYÊN QUA địch theo đúng hướng lao (cả ngang lẫn dọc); địch sát tường / góc → xoay dần hướng tới khi đáp được cách địch đủ xa (không đứng chồng lên nó)
-  const base = Math.atan2(e.y - f.y, e.x - f.x), cl = (v, m) => Math.max(f.size, Math.min(m - f.size, v));
-  let x1 = cl(e.x + dir * go, W), y1 = cl(e.y, H), best = -1;
-  for (const da of [0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, -2.0, 2.6, -2.6]) {
-    const a = base + da, cx = cl(e.x + Math.cos(a) * go, W), cy = cl(e.y + Math.sin(a) * go, H), d = Math.hypot(cx - e.x, cy - e.y);
-    if (d >= go * 0.85) { x1 = cx; y1 = cy; best = 1; break; }
-    if (d > best) { best = d; x1 = cx; y1 = cy; }
+// (anh 15/12) lướt XUYÊN QUA người địch theo đúng hướng Joninn → địch (ở dưới thì lướt lên, ở bên phải thì lướt sang trái…).
+//   Điểm đáp ở phía bên kia địch, cách đủ xa; chỉ được lệch hướng chút ít (≤0.25 rad) — vẫn phải đi qua người địch. Không có chỗ → null (chưa kết liễu).
+function _jyExecPath(f, e) {
+  const go = e.size + f.size + 34, m = f.size + 4, base = Math.atan2(e.y - f.y, e.x - f.x);
+  for (const da of [0, 0.12, -0.12, 0.25, -0.25]) {
+    const a = base + da, x1 = e.x + Math.cos(a) * go, y1 = e.y + Math.sin(a) * go;
+    if (x1 >= m && x1 <= W - m && y1 >= m && y1 <= H - m) return { x1, y1 };
   }
+  return null;
+}
+function _jyExecStart(f, e, L) {
+  const x1 = L.x1, y1 = L.y1;
   const a = Math.PI / 2;   // ⚔️ (anh 15/12) chém DỌC: đôi nửa người trái / phải + xẻ dọc cả sàn
   jyEx = { f, e, t: 0, x0: f.x, y0: f.y, x1, y1, ex: e.x, ey: e.y, a };
   f._jyExPose = true; f._jyFaceAway = false; f.vx = f.vy = 0; f._jyStabT = 0; f._smSwingT = 0;
@@ -172,33 +182,59 @@ function _jyDrawUnder() {   // mặt sàn: mép khe xẻ (nét tối mỏng ôm 
     for (const S of [G.Lp, G.Rp]) { ctx.beginPath(); S.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
     ctx.restore(); }
 }
-function _jyTorDraw(T) {   // 🌪️ lốc: phễu gió xoáy (các vòng elip nét trắng-xanh, rộng dần lên trên), nghiêng theo hướng bay
-  const fade = T.fade ? Math.max(0, 1 - T.fade / 12) : Math.min(1, T.t / 4), R = T.R, Hh = R * 2.6, baseY = T.y + R * 0.55;
-  ctx.save(); ctx.globalAlpha = fade; ctx.lineCap = 'round';
-  for (let i = 0; i < 9; i++) {
-    const u = i / 8, y = baseY - Hh * u, rx = R * (0.28 + 0.85 * u), ry = rx * 0.28, sway = Math.sin(T.t * 0.35 + i * 0.9) * R * 0.12 * u, ph = T.t * 0.5 + i * 1.3;
-    ctx.strokeStyle = i % 2 ? 'rgba(225,245,254,0.85)' : 'rgba(128,222,234,0.7)'; ctx.lineWidth = Math.max(1.5, R * (0.07 - 0.03 * u));
-    ctx.beginPath(); ctx.ellipse(T.x + sway, y, rx, ry, 0, ph % (Math.PI * 2), ph % (Math.PI * 2) + Math.PI * 1.35); ctx.stroke();
+function _jyTorDraw(T) {   // 🌪️ (anh 15/12 "giống lốc LoL") phễu gió trong mờ: chân hẹp cuốn bụi, đỉnh loe, các dải gió XOẮN quấn quanh thân xoay nhanh (dải trước sáng, dải sau mờ)
+  const fade = T.fade ? Math.max(0, 1 - T.fade / 12) : Math.min(1, T.t / 4), R = T.R, Hh = R * 3.0, baseY = T.y + R * 0.55, N = 22, sp = T.t * 0.55;
+  const cx = u => T.x + Math.sin(T.t * 0.22 + u * 3.2) * R * 0.16 * u, rx = u => R * (0.2 + 0.92 * Math.pow(u, 1.25)), yy = u => baseY - Hh * u;
+  ctx.save(); ctx.globalAlpha = fade; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // bụi cuộn dưới chân
+  ctx.fillStyle = 'rgba(207,216,220,0.28)'; ctx.beginPath(); ctx.ellipse(T.x, baseY, R * 0.95, R * 0.26, 0, 0, Math.PI * 2); ctx.fill();
+  const back = new Path2D(), front = new Path2D();
+  for (let k = 0; k < 6; k++) {   // dải gió xoắn: chia đoạn trước / sau thân
+    const ph = k * Math.PI / 3 + sp;
+    for (let i = 0; i < N; i++) {
+      const u0 = i / N, u1 = (i + 1) / N, a0 = ph + u0 * 7.5, a1 = ph + u1 * 7.5, P = Math.sin((a0 + a1) / 2) > 0 ? front : back;
+      P.moveTo(cx(u0) + Math.cos(a0) * rx(u0), yy(u0) + Math.sin(a0) * rx(u0) * 0.28); P.lineTo(cx(u1) + Math.cos(a1) * rx(u1), yy(u1) + Math.sin(a1) * rx(u1) * 0.28);
+    }
   }
-  for (let j = 0; j < 6; j++) {   // lá / bụi cuốn quanh
-    const th = T.t * 0.4 + j * 1.05, u = (j / 6 + T.t * 0.02) % 1, x = T.x + Math.cos(th) * R * (0.3 + 0.8 * u), y = baseY - Hh * u + Math.sin(th) * R * 0.15;
-    ctx.fillStyle = j % 2 ? '#b2ebf2' : '#ffffff'; ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, R * 0.05), 0, Math.PI * 2); ctx.fill();
-  }
+  ctx.strokeStyle = 'rgba(128,222,234,0.32)'; ctx.lineWidth = Math.max(1.2, R * 0.05); ctx.stroke(back);
+  // thân phễu trong mờ
+  const g = ctx.createLinearGradient(0, baseY, 0, baseY - Hh); g.addColorStop(0, 'rgba(178,235,242,0.42)'); g.addColorStop(0.6, 'rgba(200,240,250,0.2)'); g.addColorStop(1, 'rgba(225,245,254,0.05)');
+  ctx.fillStyle = g; ctx.beginPath();
+  for (let i = 0; i <= N; i++) { const u = i / N; ctx.lineTo(cx(u) - rx(u), yy(u)); }
+  for (let i = N; i >= 0; i--) { const u = i / N; ctx.lineTo(cx(u) + rx(u), yy(u)); }
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.88)'; ctx.lineWidth = Math.max(1.5, R * 0.07); ctx.stroke(front);
+  // vành đỉnh loe xoay
+  ctx.strokeStyle = 'rgba(225,245,254,0.55)'; ctx.lineWidth = Math.max(1.2, R * 0.045);
+  ctx.beginPath(); ctx.ellipse(cx(1), yy(1), rx(1), rx(1) * 0.28, 0, sp % (Math.PI * 2), sp % (Math.PI * 2) + Math.PI * 1.2); ctx.stroke();
+  // vài vụn bụi / lá cuốn lên theo phễu
+  ctx.fillStyle = '#eceff1';
+  for (let j = 0; j < 5; j++) { const u = (j / 5 + T.t * 0.025) % 1, a = sp * 1.3 + j * 2.1 + u * 7.5;
+    if (Math.sin(a) < 0) continue; ctx.beginPath(); ctx.arc(cx(u) + Math.cos(a) * rx(u) * 1.05, yy(u) + Math.sin(a) * rx(u) * 0.3, Math.max(1.5, R * 0.045), 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
-function _jyWallDraw(Wl) {   // 🌬️ tường gió: dải gió dựng đứng dọc vệt kiếm, các sợi gió chạy lên
-  const t = Wl.t, k = t < 4 ? 0 : Math.min(1, (t - 4) / 8) * Math.min(1, (JY.WW_T - t) / 20), Hh = Wl.s * 1.9;
-  ctx.save(); ctx.lineCap = 'round';
-  if (t < 10) { const a = 1 - t / 10, u = Math.min(1, t / 4); ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, Wl.s * 0.08);   // vệt kiếm kẻ ngang
+function _jyWallDraw(Wl) {   // 🌬️ (anh 15/12 nâng cấp, kiểu tường gió Yasuo LoL) tường CONG phồng về phía đạn tới, mọc từ giữa ra 2 bên, dải gió chảy lên, đỉnh gợn sóng, hết thì tan dần lên trên
+  const t = Wl.t, Hh = Wl.s * 2.0, N = 18, bul = Wl.s * 0.55, nx = Math.cos(Wl.a), ny = Math.sin(Wl.a);
+  const grow = 1 - Math.pow(1 - Math.min(1, Math.max(0, t - 3) / 9), 3), die = Math.min(1, (JY.WW_T - t) / 24), k = grow * die;
+  const pt = u => { const v = 0.5 + (u - 0.5) * grow, b = bul * 4 * v * (1 - v); return [Wl.x0 + (Wl.x1 - Wl.x0) * v + nx * b, Wl.y0 + (Wl.y1 - Wl.y0) * v + ny * b]; };
+  const top = u => Hh * (0.78 + 0.22 * Math.sin(u * 9 + t * 0.18)) * (0.55 + 0.45 * Math.sin(Math.PI * u)) * (0.6 + 0.4 * die);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (t < 12) { const a = 1 - t / 12, u = Math.min(1, t / 4); ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, Wl.s * 0.09);   // vệt kiếm vạch ngang trước
     ctx.beginPath(); ctx.moveTo(Wl.x0, Wl.y0); ctx.lineTo(Wl.x0 + (Wl.x1 - Wl.x0) * u, Wl.y0 + (Wl.y1 - Wl.y0) * u); ctx.stroke(); }
   if (k > 0) {
-    ctx.globalAlpha = 0.22 * k; ctx.fillStyle = '#b2ebf2';
-    ctx.beginPath(); ctx.moveTo(Wl.x0, Wl.y0); ctx.lineTo(Wl.x1, Wl.y1); ctx.lineTo(Wl.x1, Wl.y1 - Hh); ctx.lineTo(Wl.x0, Wl.y0 - Hh); ctx.closePath(); ctx.fill();
-    for (let i = 0; i < 9; i++) {
-      const u = (i + 0.5) / 9, bx = Wl.x0 + (Wl.x1 - Wl.x0) * u, by = Wl.y0 + (Wl.y1 - Wl.y0) * u, ph = ((t * 0.045 + _jyH(i * 7)) % 1), y0 = by - Hh * ph, len = Hh * 0.35;
-      ctx.globalAlpha = 0.75 * k * Math.sin(ph * Math.PI); ctx.strokeStyle = i % 2 ? '#ffffff' : '#80deea'; ctx.lineWidth = Math.max(1.2, Wl.s * 0.045);
-      ctx.beginPath(); ctx.moveTo(bx, y0); ctx.quadraticCurveTo(bx + Math.sin(t * 0.3 + i) * Wl.s * 0.12, y0 - len / 2, bx, y0 - len); ctx.stroke();
+    const base = [], tops = []; for (let i = 0; i <= N; i++) { const u = i / N, p = pt(u); base.push(p); tops.push([p[0], p[1] - top(u)]); }
+    const by = (base[0][1] + base[N][1]) / 2, g = ctx.createLinearGradient(0, by, 0, by - Hh);
+    g.addColorStop(0, 'rgba(178,235,242,0.55)'); g.addColorStop(0.5, 'rgba(128,222,234,0.28)'); g.addColorStop(1, 'rgba(225,245,254,0.04)');
+    ctx.globalAlpha = k; ctx.fillStyle = g; ctx.beginPath(); base.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = N; i >= 0; i--) ctx.lineTo(tops[i][0], tops[i][1]); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = Math.max(1.5, Wl.s * 0.06); ctx.beginPath(); base.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();   // chân tường sáng
+    ctx.strokeStyle = 'rgba(225,245,254,0.6)'; ctx.lineWidth = Math.max(1, Wl.s * 0.035); ctx.beginPath(); tops.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();   // mép trên gợn
+    const st = new Path2D(), st2 = new Path2D();
+    for (let i = 0; i < 14; i++) {   // dải gió chảy lên, uốn lượn
+      const u = (i + 0.5) / 14, p = pt(u), h = top(u), ph = ((t * 0.04 + _jyH(i * 13 + 5)) % 1), y0 = p[1] - h * ph * 0.9, len = h * 0.4, w = Wl.s * 0.1 * Math.sin(t * 0.25 + i);
+      const P = i % 2 ? st : st2; P.moveTo(p[0], y0); P.quadraticCurveTo(p[0] + w, y0 - len / 2, p[0] - w * 0.5, y0 - len);
     }
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.2, Wl.s * 0.045); ctx.globalAlpha = 0.8 * k; ctx.stroke(st);
+    ctx.strokeStyle = '#4dd0e1'; ctx.lineWidth = Math.max(1, Wl.s * 0.035); ctx.stroke(st2);
   }
   ctx.restore();
 }
@@ -226,10 +262,18 @@ function _jyDrawOver() {
   for (const q of jyFx) {
     q.t++; const u = q.t / q.T;
     ctx.save(); ctx.lineCap = 'round';
-    if (q.k === 'thrust') {   // vệt kiếm đâm thẳng: lõi trắng + viền xanh, quét ra rồi mờ dần từ đuôi
-      const head = Math.min(1, q.t / 3), tail = Math.max(0, (q.t - 3) / (q.T - 3)), x0 = q.x0 + Math.cos(q.a) * q.L * tail, y0 = q.y0 + Math.sin(q.a) * q.L * tail, x1 = q.x0 + Math.cos(q.a) * q.L * head, y1 = q.y0 + Math.sin(q.a) * q.L * head;
-      ctx.globalAlpha = 1 - tail * 0.6; ctx.strokeStyle = 'rgba(128,222,234,0.75)'; ctx.lineWidth = q.s * 0.22; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = q.s * 0.08; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    if (q.k === 'thrust') {   // ⚔️ (anh 15/12 nâng cấp, kiểu Q Yasuo LoL) mũi gió nhọn hình ngọn giáo: phóng ra 3 nhịp, lõi trắng viền xanh, vệt gió song song, loé sao ở mũi
+      const head = 1 - Math.pow(1 - Math.min(1, q.t / 3), 2), tail = Math.max(0, (q.t - 3) / (q.T - 3)), ca = Math.cos(q.a), sa = Math.sin(q.a), nx = -sa, ny = ca;
+      const b0 = q.L * (0.08 + 0.55 * tail), b1 = q.L * head, w = q.s * 0.3 * (1 - tail * 0.7), X = d => q.x0 + ca * d, Y = d => q.y0 + sa * d;
+      if (b1 > b0) {
+        const spear = (ww, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(X(b0) + nx * ww * 0.35, Y(b0) + ny * ww * 0.35); ctx.quadraticCurveTo(X((b0 + b1) / 2) + nx * ww, Y((b0 + b1) / 2) + ny * ww, X(b1), Y(b1));
+          ctx.quadraticCurveTo(X((b0 + b1) / 2) - nx * ww, Y((b0 + b1) / 2) - ny * ww, X(b0) - nx * ww * 0.35, Y(b0) - ny * ww * 0.35); ctx.closePath(); ctx.fill(); };
+        ctx.globalAlpha = 1 - tail * 0.85; spear(w, 'rgba(77,208,225,0.55)'); spear(w * 0.45, 'rgba(255,255,255,0.95)');
+        ctx.strokeStyle = 'rgba(225,245,254,0.9)'; ctx.lineWidth = Math.max(1, q.s * 0.035);   // 4 vệt gió song song vọt lên trước
+        for (const [o, k] of [[-1.25, 0.85], [-0.7, 1.05], [0.7, 1.0], [1.25, 0.8]]) { const d1 = b1 * k, d0 = Math.max(b0, d1 - q.L * 0.35); ctx.beginPath(); ctx.moveTo(X(d0) + nx * w * o, Y(d0) + ny * w * o); ctx.lineTo(X(d1) + nx * w * o, Y(d1) + ny * w * o); ctx.stroke(); }
+      }
+      if (q.t >= 2 && q.t <= 7) { const r = q.s * 0.42 * (1 - Math.abs(q.t - 4) / 4), x = X(q.L), y = Y(q.L);   // sao 4 cánh loé ở mũi
+        ctx.globalAlpha = 1; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.quadraticCurveTo(x, y, x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.fill(); }
     } else if (q.k === 'slash') {   // nhát chém đôi: 1 vạch trắng mảnh xuyên qua địch + sàn
       const dx = Math.cos(q.a), dy = Math.sin(q.a);
       ctx.globalAlpha = 1 - u; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, q.L * 0.03 * (1 - u));
@@ -258,4 +302,24 @@ function _jyBladeGlow(P, b0, B, tw) {
   ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1, tw * 0.25);   // sợi gió xoắn quanh lưỡi
   ctx.beginPath(); for (let i = 0; i <= 20; i++) { const u = i / 20, q = P(b0 + B * u, Math.sin(u * 18 - tick * 0.5) * tw * 0.9); i ? ctx.lineTo(...q) : ctx.moveTo(...q); } ctx.stroke();
   ctx.restore();
+}
+
+// (anh 15/12) lúc đâm / tung lốc / dựng tường: CẢ THÂN nghiêng về phía mục tiêu (tối đa ~0.45 rad), nhún vào rồi trả về — gọi trong lúc vẽ thân (game.js)
+function _jyLeanRot(f, faceL) {
+  const T = f._jyLeanT || 0; if (T <= 0 || f._jyAimA === undefined) { f._jyLeanR = 0; return 0; }
+  const fw = faceL ? Math.PI : 0; let d = f._jyAimA - fw; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+  d = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, d));
+  const u = 1 - T / 14, env = u < 0.25 ? u / 0.25 : Math.max(0, 1 - (u - 0.25) / 0.75);
+  return (f._jyLeanR = Math.max(-0.45, Math.min(0.45, d * 0.55)) * env);
+}
+// góc kiếm trong toạ độ ẢNH sao cho ngoài sân kiếm chĩa đúng góc a (bù phần thân đang nghiêng + lật ảnh)
+function _jySwordLocal(f, a) { const b = a - (f._jyLeanR || 0), sx = f._lastFacingLeft ? -1 : 1; return Math.atan2(Math.sin(b), sx * Math.cos(b)); }
+
+// 💥 (anh 15/12 "cơ chế đánh bị lùi của t đâu") Q tầm dài nên _hitReact hay xếp vào "đòn xa" (chỉ khựng) → ép phản ứng ĐÒN GẦN: văng lùi theo dame, đúng hướng mũi kiếm (luật 03/12, cùng hằng số HR_*)
+function _jyKnock(u, a, dmg) {
+  if (!u || u.dead || u.hp <= 0 || (typeof bossCtx !== 'undefined' && bossCtx) || _hardCC(u) || HR_IMMUNE.has(u.type) || (u._arKbT || 0) > 0) return;
+  if ((u.type === 'gigachad' && typeof _gcBig === 'function' && _gcBig(u)) || (u.type === 'berserkcat' && u.hp < u.maxHp * BK_UNSTOP_HP)) return;
+  const m = Math.min(HR_MAX, 1 + HR_K * dmg); if (m <= _hitMul(u)) return;
+  const sp = Math.max(Math.hypot(u.vx, u.vy), (u.topSpeed || 5) * _soloMoveMul() * 0.5);
+  u.vx = Math.cos(a) * sp; u.vy = Math.sin(a) * sp; u._lastAngle = a; u._hrM = m; u._hrT = tick;
 }

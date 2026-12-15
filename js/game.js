@@ -11329,7 +11329,7 @@ function _smDrawSword(f,sp){
   let gx=SM_GRIP[0], gy=SM_GRIP[1], ang;
   const _jyGlow=!!(f._jy && f._jy.q>=2);
   if(f._jyExPose || f._smDash || f._smSheathe){ ang=0.75; gx=300; gy=360; }
-  else if((f._jyStabT||0)>0){ const u=1-(f._jyStabT||0)/12, th=u<0.3?u/0.3:1-(u-0.3)/0.7*0.6; ang=Math.PI+0.06; gx=SM_GRIP[0]-120*th; gy=330; }   // ⚔️ Q: đâm thẳng về trước
+  else if((f._jyStabT||0)>0){ const u=1-(f._jyStabT||0)/12, th=u<0.3?u/0.3:1-(u-0.3)/0.7*0.6; ang=(f._jyAimA!==undefined && typeof _jySwordLocal==='function') ? _jySwordLocal(f,f._jyAimA) : Math.PI+0.06; gx=SM_GRIP[0]+Math.cos(ang)*120*th; gy=330+Math.sin(ang)*60*th; }   // ⚔️ Q: đâm thẳng — mũi kiếm chĩa ĐÚNG hướng địch (anh 15/12)
   else if(_jyGlow && !((f._smSwingT||0)>0)){ ang=Math.PI+0.45; gx=SM_GRIP[0]-10; gy=345; }   // 🌪️ kiếm sáng: cầm chúc xuống trước mặt, chờ tung lốc   // lướt xong: kiếm chúc mũi ra SAU, xuống dưới
   else if((f._smBlockT||0)>0){ const sw=Math.max(0,((f._smBlockT||0)-10)/6); ang=Math.PI+(f._smBlockSide||1)*(0.15+0.55*sw); gy=300-(f._smBlockSide||1)*18*sw; }   // gạt đạn: kiếm vung ngang trước mặt, mỗi lần gạt quật sang 1 phía
   else { const T=14, t=T-(f._smSwingT||0), u=Math.min(1,t/5), e=1-Math.pow(1-u,3);   // chém: vung từ trên cao sau lưng → chém xuống phía trước
@@ -28909,7 +28909,8 @@ class Fighter {
       ctx.beginPath(); ctx.moveTo(this.x-s*3,Ly-s*0.05); for(let i=0;i<=16;i++){ const q=i/16*2-1, X=this.x+q*s*1.3, lip=Math.sqrt(Math.max(0,1-q*q))*s*0.16;   // mép TRƯỚC của miệng hố: cong xuống phía máy (bầu dục), răng cưa đá
         ctx.lineTo(X,Ly-s*0.05+lip+(_gkH(S.seed+i*1.7)-0.5)*s*0.07); } ctx.lineTo(this.x+s*3,Ly-s*0.05); ctx.lineTo(this.x+s*3,Ly-H*3); ctx.lineTo(this.x-s*3,Ly-H*3); ctx.closePath(); ctx.clip(); }
     if(this._wzBub && typeof _wzBubLift==='function') offY-=_wzBubLift(this);
-    if(this._jyAir && typeof _jyAirLift==='function') offY-=_jyAirLift(this);   // 🌪️ bị lốc Joninn cuốn tung lên rồi rơi (đứng 1 khung — _hardCC)   // 🫧 bị nhốt trong bong bóng sôi Wizard Cat: thân nhấc lên lơ lửng
+    if(this.type==='samuraicheems' && typeof _jyLeanRot==='function') rotation+=_jyLeanRot(this, shouldFaceLeft);   // ⚔️ (anh 15/12) đâm / lốc / tường: cả thân nghiêng về phía địch
+    if(this._jyAir && typeof _jyAirLift==='function'){ offY-=_jyAirLift(this); if(typeof _jyAirSpin==='function') rotation+=_jyAirSpin(this); }   // 🌪️ (anh 15/12) bay lên, XOAY trên không 1 đoạn rồi mới rơi — ảnh vẫn 1 khung, chỉ xoay cả ảnh   // 🌪️ bị lốc Joninn cuốn tung lên rồi rơi (đứng 1 khung — _hardCC)   // 🫧 bị nhốt trong bong bóng sôi Wizard Cat: thân nhấc lên lơ lửng
     if(this._cbLay && typeof _cbLayPose==='function'){ const _L=_cbLayPose(this); if(_L){ rotation+=_L[0]; offY+=_L[1]; } }   // 🌑 Chibaku Tensei: bị aura chấn NẰM NGANG (đứng 1 khung — _cbHeld)
     { const _mk=typeof _wzMudSink==='function'?_wzMudSink(this):0; if(_mk>0.001){ const Ly=this.y+s*0.95; this._wzMudLy=Ly; this._wzMudS=s; offY+=s*0.55*_mk; offX+=Math.sin(tick*0.22)*s*0.025*_mk;   // 🟤 (anh 10/12) dính bùn Wizard Cat: LÚN NỬA NGƯỜI — thân tụt xuống, phần dưới mặt bùn cắt hẳn (vành bùn _wzMudRim phủ mép cắt)
       ctx.beginPath(); ctx.rect(this.x-s*4,Ly-H*3,s*8,H*3); ctx.clip(); } else this._wzMudLy=null; }

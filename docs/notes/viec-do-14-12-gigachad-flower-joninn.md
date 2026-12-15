@@ -26,6 +26,10 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - Q = đâm thẳng 60 dmg (tiếng `jy_q`, cắt từ YouTube "Q de Yasuo"). Đủ 2 Q → kiếm quấn gió sáng + 2 hình thoi dưới chân. Q3 = lốc bay thẳng 90 dmg, "Hasagi" + `jy_tornado`, cuốn địch tung lên rồi rơi, choáng 1s (`_jyAir` trong `_hardCC`, thanh máu bay theo).
 - Tường gió mỗi 7s (`CD_OF` = `_jy.ww`): dựng khi có đạn địch bay tới, chặn đạn mảng `projectiles` + `CV_SYS`. ⚠️ CHƯA chặn tia laser / beam (không phải vật bay) — báo anh nếu muốn.
 - Kết liễu địch ≤150 máu: lướt XUYÊN qua ra sau lưng (sát tường thì xoay hướng tìm chỗ đáp), "omae wa mou shindeiru" nói nhanh 1.5× (`jy_omae_fast`), quay lưng, tra kiếm → (anh 15/12 "nửa dọc á, cùng sàn") địch bị chém DỌC 2 nửa trái / phải đổ ra 2 bên rồi vỡ mảnh + sàn xẻ 1 khe DỌC suốt từ mép trên xuống hết mặt trước (lỗ thật `_floorHoleFns`, lộ nền canvas).
+- (anh 15/12 chiều, sửa thêm) Kết liễu CHỈ khi đủ 2 điều kiện: địch ≤150 máu + phía SAU địch (theo hướng Joninn → địch) còn chỗ trống → đóng băng địch, lướt XUYÊN QUA người nó (ở dưới thì lướt lên, bên phải thì lướt sang trái…), lệch tối đa 0.25 rad; không có chỗ thì đánh tiếp (`_jyExecPath`).
+- Q: thân NGHIÊNG về phía địch + mũi kiếm chĩa ĐÚNG hướng địch (`_jyLeanRot`, `_jySwordLocal`); trúng Q = đòn gần → địch VĂNG LÙI theo dame đúng hướng mũi kiếm (`_jyKnock`, cùng hằng số `_hitReact`). Lốc = khống chế → KHÔNG lùi (anh: "cái k lùi chỉ áp dụng cho cc").
+- VFX nâng cấp kiểu LoL: Q = mũi giáo gió lõi trắng viền xanh + 4 vệt gió + sao loé ở mũi · lốc = phễu gió trong mờ, dải gió xoắn xoay (trước sáng / sau mờ), chân cuốn bụi · tường gió cong phồng về phía đạn, mọc từ giữa ra, dải gió chảy lên, đỉnh gợn, tan dần.
+- Bị lốc: vọt lên → LƠ LỬNG XOAY ~2.5 vòng → rơi phịch (64 nhịp) rồi choáng 1s; ảnh vẫn 1 khung, chỉ xoay cả ảnh.
 - Bỏ gạt đạn ngẫu nhiên cũ (`_smRoll` trả false). Thử: thắng Pop Cat 2/4. Video thử `out/review/joninn/Joninn vs Pop Cat test.mp4` (PC).
 
 ## Còn lại
