@@ -1,6 +1,6 @@
 // ==================== 🌼 FLOWERY (Deltarune Chapter 5) — đồng hành của Flower Cat (anh 14–15/12) ====================
 // (anh 15/12 tối) Flowery SỐNG TRÊN PHẦN TÊN (tiêu đề trên sân): bình thường đi lại / leo trên dòng chữ tên.
-//   · HẾT HOA → đi tới chỗ ngay trên điểm rơi, giơ hoa rồi THẢ từ trên tên xuống sân: thả giây 1.5, hoa chạm sân ĐÚNG giây 2 (= hồi 2s).
+//   · HẾT HOA → đi tới chỗ ngay trên điểm rơi, giơ hoa rồi THẢ từ trên tên xuống 1 chỗ NGẪU NHIÊN trên sân: thả giây 2.5, hoa chạm sân ĐÚNG giây 3 (anh 15/12 tối: giãn cách 2 → 3s, `FW_CD`).
 //   · Cứ 4s mới NHẢY XUỐNG SÂN 1 lần: bông hoa trôi tới gần Flower Cat → lao xuống (hô "Jarona!") ĐÁ hoa như đá banh về Flower Cat,
 //     rồi nhảy ngược lên tên. Hoa đang bay vướng ĐỊCH → địch ăn FW_HIT dame (mỗi cú đá 1 lần / 1 địch).
 // ⛔ (anh 15/12 "lấy hình chuẩn, chỉ điều khiển nó đá, không cần vẽ tư thế") ảnh = sprite GỐC của game (wiki Deltarune):
@@ -14,6 +14,7 @@ const FW_TIP = { x: 90, y: 38 };      // mũi chân đá trong FW_KICK (điểm 
 const FW_H = 2.7;                     // cao battle idle (114px) = FW_H × size Flower Cat
 const FW_TRIG = 0.42;                 // hoa cách Flower Cat < 42% cạnh ngắn sân → Flowery xuống đá
 const FW_KICK_SPD = 13, FW_KICK_T = 18, FW_HIT = 69, FW_WALK = 2.2;
+const FW_CD = 180;                    // hết hoa → 3s sau có hoa mới chạm sân
 const FW_KICK_CD = 240;               // (anh 15/12) 4s mới xuống đá 1 lần
 const FW_BACK_L = 22;                 // nhảy ngược lên tên 0.37s
 const FW_BLUE = '0,60,229';
@@ -201,16 +202,16 @@ function _fwHandFlower(fc, F, k) {   // hoa trên tay lúc đang mang tới ch�
 }
 
 // ==================== 🌸✨ TRANSCENDENCE mới (anh 14/12: nhanh, uy lực, flowery, KHÔNG giống JoJo) ====================
-// Chạm hoa → trận đứng 1s, hiệu ứng TOÀN MÀN (anh 15/12 tối "không đủ hoành tráng, muốn toàn màn"): cả màn ửng hồng, bông hoa KHỔNG LỒ nở
+// Chạm hoa → (anh 15/12 tối) trận VẪN CHẠY, hiệu ứng TOÀN MÀN (anh 15/12 tối "không đủ hoành tráng, muốn toàn màn"): cả màn ửng hồng, bông hoa KHỔNG LỒ nở
 // từ chân Flower Cat tràn kín khung hình + cánh hoa từ mép màn xoáy hút vào → 0.55s BÙNG: loé cả màn, bão cánh hoa phủ kín màn,
 // MỖI địch nở 1 bông hoa trên người + FB_DMG dame (khớp tiếng nổ trong flower_transcend ở 0.55s) → mưa cánh hoa rơi khắp màn rồi tan.
 // Bỏ hẳn cảnh vũ trụ / ∞ / đường hầm / bóp méo + xoay khung (chất JoJo cũ).
-const FB_SEQ = 60, FB_BURST = 33, FB_DMG = 200;   // (anh 15/12 "vẫn đứng 1s") đứng hình 1s, bùng ở 0.55s khớp tiếng nổ ·   // (15/12) 350 → 200: Flowery đá hoa về nhanh + hồi 2s nên nổ ~5 lần / 25s — đo vs Pop Cat ~1867 → về chuẩn 1000–1200
+const FB_SEQ = 60, FB_BURST = 33, FB_DMG = 200;   // (anh 15/12 "vẫn đứng 1s") nở 1s (trận KHÔNG đứng hình nữa, anh 15/12 tối), bùng ở 0.55s khớp tiếng nổ ·   // (15/12) 350 → 200: Flowery đá hoa về nhanh + hồi 2s nên nổ ~5 lần / 25s — đo vs Pop Cat ~1867 → về chuẩn 1000–1200
 let fcBloom = null;
 function _fbH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }
 function _fcBloomStart(fc) {
   flowerSeqT = FB_SEQ; flowerSeqFC = fc; flowerSeqT0 = performance.now(); flowerZoom = 0; flowerSpotlight = 0;
-  battleFreezeTimer = Math.max(battleFreezeTimer, 2);
+  fc._flowerCD = 999;   // (anh 15/12 "flower không đóng băng thời gian nữa") trận vẫn chạy lúc hoa nở → khoá thả hoa mới tới khi nở xong (đặt lại FW_CD)
   fc.actionState = 'attack'; fc.attackAvatarTimer = FB_SEQ + 10;
   playSample('flower_transcend', 1.0);
   addShake(4, 8);
@@ -219,20 +220,20 @@ function _fcBloomStart(fc) {
 function _fcBloomTick() {   // = _flowerSeqTick (gọi ở tầng loop, kể cả lúc đứng hình)
   if (flowerSeqT <= 0) return;
   if (!flowerSeqFC || flowerSeqFC.dead) { flowerSeqT = 0; flowerSeqFC = null; return; }
+  if (_fwFrozen()) { flowerSeqT0 = performance.now() - (FB_SEQ - flowerSeqT) * 1000 / 60; return; }   // Jotaro dừng thời gian: hoa đang nở cũng dừng
   const tgt = Math.max(0, FB_SEQ - Math.floor((performance.now() - flowerSeqT0) / (1000 / 60)));
-  battleFreezeTimer = Math.max(battleFreezeTimer, 2);
   do { flowerSeqT--; _fcBloomStep(); } while (flowerSeqT > tgt && flowerSeqT > 0 && flowerSeqFC);
 }
 function _fcBloomStep() {
   const fc = flowerSeqFC; if (!fc) return; const t = FB_SEQ - flowerSeqT;
   if (t === FB_BURST) {   // 💥 bùng hoa — AOE toàn sân (quân triệu hồi TRƯỚC, fighters SAU: xem ghi chú cú hú Calm Dog)
     const B = fcBloom;
-    for (const arr of _hpSummonArrays()) for (const s of arr) { if (s.team !== fc.team && !s.dead && s.hp > 0) { if (B) B.hits.push({ x: s.x, y: s.y, s: s.size || 20 }); s.takeDamage(FB_DMG, fc); } }
-    fighters.forEach(f => { if (f.team !== fc.team && !f.dead) { if (B) B.hits.push({ x: f.x, y: f.y, s: f.size }); f.takeDamage(FB_DMG, fc); } });
+    for (const arr of _hpSummonArrays()) for (const s of arr) { if (s.team !== fc.team && !s.dead && s.hp > 0) { if (B) B.hits.push({ o: s, x: s.x, y: s.y, s: s.size || 20 }); s.takeDamage(FB_DMG, fc); } }
+    fighters.forEach(f => { if (f.team !== fc.team && !f.dead) { if (B) B.hits.push({ o: f, x: f.x, y: f.y, s: f.size }); f.takeDamage(FB_DMG, fc); } });
     if (B) B.burstU = B.u;
     addShake(14, 16); hitStopFrames = Math.max(hitStopFrames || 0, 3);
   }
-  if (flowerSeqT <= 0) { fc.actionState = 'attack'; fc.attackAvatarTimer = 16; fc._flowerCD = 120; flowerSeqFC = null; }   // hoa mới sau 2s
+  if (flowerSeqT <= 0) { fc.actionState = 'attack'; fc.attackAvatarTimer = 16; fc._flowerCD = FW_CD; flowerSeqFC = null; }   // hoa mới sau 3s
 }
 // cánh hoa phẳng (tô cel + viền), gốc ở (0,0) mọc theo trục +x, dài L
 function _fbPetal(L, w, fill, line) {
@@ -250,7 +251,9 @@ function _fbBloomFlower(x, y, R, rot, open, alpha, sq) {   // 1 bông hoa nhìn 
   ctx.restore();
 }
 function _fcBloomBG() {   // = _flCosBG (dưới nhân vật): (anh 15/12 "muốn hiệu ứng TOÀN MÀN") cả màn ửng hồng + bông hoa KHỔNG LỒ nở tràn kín khung hình
-  const B = fcBloom; if (!B) return; B.u++;
+  const B = fcBloom; if (!B) return; if (!_fwFrozen()) B.u++;
+  if (B.burstU < 0) { B.x = B.f.x; B.y = B.f.y; }   // trận không đứng hình → tâm hoa bám theo Flower Cat tới lúc bùng
+  for (const H of B.hits) if (H.o && !H.o.dead) { H.x = H.o.x; H.y = H.o.y; }   // hoa trên người địch đi theo địch
   const f = B.f, u = B.u, s = f.size, bu = B.burstU, cv = _fxCoverRect(1.05), diag = Math.hypot(cv[2], cv[3]);
   if (bu >= 0 && u - bu > 70) { fcBloom = null; return; }
   const grow = Math.min(1, u / FB_BURST), e = 1 - Math.pow(1 - grow, 3);
