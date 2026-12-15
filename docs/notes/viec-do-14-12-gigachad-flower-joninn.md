@@ -21,14 +21,13 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - Cần làm: Flowery xuất hiện cùng Flower Cat; khi bông hoa bay GẦN Flower Cat thì Flowery chạy ra ĐÁ bông hoa như đá banh, hô "janora", hoa văng NHANH hơn, bay về phía Flower Cat (vòng lặp vật lý hoa: tìm `flower_jarona` trong js/game.js).
 - Làm lại hoạt cảnh skill Transcendence (`_flowerStartTranscend` / `_flowerSeqTick` trong js/game.js): NHANH hơn, uy lực + "flowery" hơn, BỎ chất giống JoJo hiện tại; thay sound (skill `tim-sound`, không mượn tiếng signature meme khác).
 
-## 3. Joninn Cheems (`samuraicheems`) kiểu Yasuo — CHƯA LÀM
-- Hình mới: Cheems samurai đội nón rơm, áo choàng, cầm katana — ảnh mẫu anh gửi: `docs/notes/img/joninn-yasuo-ref.jpg`. Vẽ lại lên phông xanh bằng skill `ve-anh-gpt` (giữ đúng mặt Cheems), tách nền `gkey.js`, cho anh duyệt.
-- Q: hiện vệt kiếm rồi đâm 1 đường kiếm THẲNG. Sau 2 lần Q → kiếm PHÁT SÁNG, lần Q thứ 3 = LỐC xoáy cuốn địch lên rồi rơi xuống, choáng 1s (hard CC → thêm vào `_hardCC()`, chụp 2 khung soát đứng yên), lồng tiếng "HASAGI" lúc bắn lốc (tìm trên myinstants, skill `tim-sound`).
-- Mỗi 7s: kẻ 1 đường kiếm tạo TƯỜNG GIÓ chặn TOÀN BỘ tia / đạn bay tới (xem hệ đạn chung — skill `them-meme` mục hệ đạn / Catvader phản đạn để biết mảng đạn nào phải chặn).
-- Chiêu cuối kết liễu giữ, mốc ≤150 máu (cũ cao hơn), làm NHANH: địch còn ≤150 máu → lướt ra SAU LƯNG địch, nói nhanh "omae wa mou shindeiru" (đã có `sm_omae.mp3`), rồi CẮT ĐÔI cả meme địch lẫn mảng SÀN nó đứng (sàn xẻ = đăng ký lỗ `_floorHoleFns`, mẫu `_wzFloorHoles` js/wizardcat.js — KHÔNG tô nền giả).
-- Code hiện tại: CHAR_DEFS `samuraicheems` (tên "Joninn Cheems", bộ hơi thở nước + kết liễu). Đổi skill → cập nhật mô tả, `CD_OF`, câu Beluga `BL_VS`, info / blurb (skill `them-meme`).
+## 3. Joninn Cheems (`samuraicheems`) kiểu Yasuo — ĐÃ LÀM (15/12, PC, `js/joninn.js`)
+- Hình: ảnh gốc + áo choàng xanh đậm (GPT sửa đúng 1 chỗ, giữ khung 640×609), bản rút kiếm `SM_NOHILT` cũng có áo choàng. Ảnh kết liễu `rageAvatarUrl` giữ nguyên (không dùng nữa).
+- Q = đâm thẳng 60 dmg (tiếng `jy_q`, cắt từ YouTube "Q de Yasuo"). Đủ 2 Q → kiếm quấn gió sáng + 2 hình thoi dưới chân. Q3 = lốc bay thẳng 90 dmg, "Hasagi" + `jy_tornado`, cuốn địch tung lên rồi rơi, choáng 1s (`_jyAir` trong `_hardCC`, thanh máu bay theo).
+- Tường gió mỗi 7s (`CD_OF` = `_jy.ww`): dựng khi có đạn địch bay tới, chặn đạn mảng `projectiles` + `CV_SYS`. ⚠️ CHƯA chặn tia laser / beam (không phải vật bay) — báo anh nếu muốn.
+- Kết liễu địch ≤150 máu: lướt XUYÊN qua ra sau lưng (sát tường thì xoay hướng tìm chỗ đáp), "omae wa mou shindeiru" nói nhanh 1.5× (`jy_omae_fast`), quay lưng, tra kiếm → (anh 15/12 "nửa dọc á, cùng sàn") địch bị chém DỌC 2 nửa trái / phải đổ ra 2 bên rồi vỡ mảnh + sàn xẻ 1 khe DỌC suốt từ mép trên xuống hết mặt trước (lỗ thật `_floorHoleFns`, lộ nền canvas).
+- Bỏ gạt đạn ngẫu nhiên cũ (`_smRoll` trả false). Thử: thắng Pop Cat 2/4. Video thử `out/review/joninn/Joninn vs Pop Cat test.mp4` (PC).
 
-## Thứ tự đề xuất
+## Còn lại
 1. Hỏi anh: Flowery là ai + có hạ dame Gigachad không.
-2. Joninn Cheems (đủ dữ liệu, làm được ngay).
-3. Flower Cat + Flowery (sau khi anh trả lời).
+2. Flower Cat + Flowery (sau khi anh trả lời).
