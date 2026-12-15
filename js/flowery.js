@@ -188,10 +188,10 @@ function _fwHandFlower(fc, F, k) {   // hoa trên tay lúc đang mang tới ch�
 }
 
 // ==================== 🌸✨ TRANSCENDENCE mới (anh 14/12: nhanh, uy lực, flowery, KHÔNG giống JoJo) ====================
-// Chạm hoa → trận đứng 0.67s: hoa khổng lồ NỞ trên sàn dưới chân Flower Cat + cánh hoa xoáy hút vào → 0.55s BÙNG: chớp hồng,
+// Chạm hoa → trận đứng 1s: hoa khổng lồ NỞ trên sàn dưới chân Flower Cat + cánh hoa xoáy hút vào → 0.55s BÙNG: chớp hồng,
 // cánh hoa nổ toả khắp sân, MỖI địch nở 1 bông hoa trên người + FB_DMG dame (khớp tiếng nổ trong flower_transcend ở 0.55s) → cánh hoa rơi lả tả rồi tan.
 // Bỏ hẳn cảnh vũ trụ / ∞ / đường hầm / bóp méo + xoay khung (chất JoJo cũ).
-const FB_SEQ = 40, FB_BURST = 33, FB_DMG = 200;   // (15/12) 350 → 200: Flowery đá hoa về nhanh + hồi 2s nên nổ ~5 lần / 25s — đo vs Pop Cat ~1867 → về chuẩn 1000–1200
+const FB_SEQ = 60, FB_BURST = 33, FB_DMG = 200;   // (anh 15/12 "vẫn đứng 1s") đứng hình 1s, bùng ở 0.55s khớp tiếng nổ ·   // (15/12) 350 → 200: Flowery đá hoa về nhanh + hồi 2s nên nổ ~5 lần / 25s — đo vs Pop Cat ~1867 → về chuẩn 1000–1200
 let fcBloom = null;
 function _fbH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }
 function _fcBloomStart(fc) {
