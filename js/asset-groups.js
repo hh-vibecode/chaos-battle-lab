@@ -1607,6 +1607,7 @@ window.ASSET_GROUP={
 "assets/img/gigachad/GT_SLAM.webp": "gigachad",
 "assets/audio/gc_titan_morph.mp3": "gigachad",
 "assets/audio/gc_aot_theme.mp3": "gigachad",
+"assets/audio/gc_aot_rise.mp3": "gigachad",
 "assets/audio/jy_q.mp3": "samuraicheems",
 "assets/audio/jy_tornado.mp3": "samuraicheems",
 "assets/audio/jy_wall.mp3": "samuraicheems",

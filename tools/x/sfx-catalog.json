@@ -549,8 +549,7 @@
    "chu": "ninja",
    "nhac": false,
    "dung": [
-    "film-fin1f3",
-    "joninn"
+    "film-fin1f3"
    ],
    "tai": [
     "Whoosh, swoosh, swish 33%",
@@ -4702,7 +4701,8 @@
    "chu": "zoro",
    "nhac": false,
    "dung": [
-    "film-fin1f3"
+    "film-fin1f3",
+    "joninn"
    ],
    "tai": [
     "Clang 32%",
@@ -6952,8 +6952,7 @@
    "chu": "bk",
    "nhac": false,
    "dung": [
-    "film-fin1f3",
-    "joninn"
+    "film-fin1f3"
    ],
    "tai": [
     "Clang 54%",
@@ -7912,8 +7911,21 @@
   },
   "gc_aot_theme": {
    "file": "assets/audio/gc_aot_theme.mp3",
-   "dai": 20.06,
-   "moTa": "🗿 XL-TT (Sawano) 20s đầu, bỏ 0.88s im — lúc hoá Titan: dâng 1.5s, to ~3s rồi nhỏ thoang thoảng (anh 15/12, tránh quét bản quyền)",
+   "dai": 18.63,
+   "moTa": "🗿 XL-TT (Sawano) khúc CAO TRÀO — nổ ngay lúc sét đánh hoá Titan: to ~3s rồi nhỏ thoang thoảng (anh 15/12, tránh quét bản quyền)",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [
+    "gigatitan"
+   ],
+   "tai": null,
+   "tay": true
+  },
+  "gc_aot_rise": {
+   "file": "assets/audio/gc_aot_rise.mp3",
+   "dai": 7.05,
+   "moTa": "🗿 XL-TT (Sawano) khúc DÂNG — bật khi Gigachad còn 1 đòn nữa là hoá Titan, hoá thì ngắt để vào cao trào",
    "loai": "nhạc",
    "chu": "gc",
    "nhac": true,

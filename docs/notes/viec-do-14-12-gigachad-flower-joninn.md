@@ -15,6 +15,9 @@ Phiên Windows 14/12 làm. Máy nào làm tiếp cũng đọc file này trước
 - ⏸️ CHỜ ANH CHỐT: thử 2 trận tự nhiên Gigachad thắng cả Pop Cat (18.15s, lật kèo) lẫn Huh Cat (14.38s). Anh từng nói "đánh với Huh thua là đúng" → hỏi anh có hạ dame (300 → ~200) để thua Huh Cat không. Anh chưa trả lời.
 - Ảnh duyệt `out/review/gigachad-titan/` (chỉ trên PC, tự xoá 15/12 chiều).
 
+- (anh 15/12 "nhạc chậm quá, còn 1 hit nữa hoá thì cho nhạc luôn") Nhạc XL-TT tách 2 khúc: `gc_aot_rise` (dâng, bỏ đoạn im đầu) bật khi còn 1 đòn là hoá (`_gtRiseCheck`: máu − dame đòn vừa ăn ≤ 50%, hoặc còn 1 đòn là đủ 20) → hoá Titan thì ngắt, vào thẳng `gc_aot_theme` (cao trào, to ~3s rồi nhỏ).
+  Đo video seed 2 vs Huh Cat: khúc dâng 9.39s, cao trào 11.34s. Đòn cuối tới nhanh (Pop Cat) thì khúc dâng chỉ ~0.4s.
+
 ## 2. Flower Cat + Flowery — ĐÃ LÀM (15/12, PC, `js/flowery.js`)
 - Flowery = nhân vật Deltarune Chapter 5 (anh gửi ảnh tìm Google 15/12). Ảnh = SPRITE GỐC từ deltarune.wiki (anh: "lấy hình chuẩn, chỉ điều khiển nó đá, không cần vẽ tư thế"):
   `assets/img/flowercat/FW_IDLE` (battle idle 5 khung, áo choàng bay) · `FW_RUN` (overworld running 8 khung) · `FW_LEAP` / `FW_KICK` (2 khung tách từ chiêu Jarona, bỏ vệt xanh + cây).

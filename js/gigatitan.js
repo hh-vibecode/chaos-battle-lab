@@ -1,7 +1,7 @@
 // ==================== 🗿 GIGACHAD — HOÁ TITAN (anh 14/12) ====================
 // Không còn to dần theo đòn ăn. Ăn đủ GT_HITS đòn tấn công → SÉT đánh xuống, hoá TITAN kiểu Attack on Titan trong 1.5s
 // (cả trận đứng hình xem): khung XƯƠNG mọc lên → GÂN THỊT đỏ bò phủ xương → DA thịt Gigachad phủ kín, hơi nước bốc nghi ngút,
-// gầm (gigachad_roar) + nhạc XL-TT AOT (gc_aot_theme, bật ngay đầu biến hình). Titan cao BẰNG SÀN, thân tràn qua mép sân là phá vỡ mép (_gcBreakTick).
+// gầm (gigachad_roar) + nhạc XL-TT AOT (gc_aot_rise khi còn 1 đòn là hoá → gc_aot_theme nổ lúc hoá). Titan cao BẰNG SÀN, thân tràn qua mép sân là phá vỡ mép (_gcBreakTick).
 // ⛔ (anh 14/12) GIỮ NGUYÊN FORM CẢ NGƯỜI = đúng ảnh gốc "Gigachad To", không cắt tay / không vẽ tư thế mới.
 //   Đòn đánh kiểu TITAN CAT (Battle Cats): ngả người ra sau lấy đà → GẬP CẢ THÂN CHÉO XUỐNG phía meme địch → ghì → đứng thẳng lại;
 //   chỗ địch đứng lõm hố + bụi + đá văng (dame vùng).
@@ -22,7 +22,7 @@ const GT_POSE = { RAISE: [47, -261, 598, 1170], SLAM: [40, 146, 677, 764] };
 for (const k in GT_POSE) { const im = new Image(); im._noMask = true; im.src = 'assets/img/gigachad/GT_' + k + '.webp'; GT_IMG[k] = im; }   // ảnh gốc "Gigachad To" — vẽ nguyên tấm
 let gtFx = [];               // hố nện / bụi / mảnh đá
 let gtSteam = [];            // hơi nước (chỉ để vẽ)
-function _gtReset() { gtFx = []; gtSteam = []; }
+function _gtReset() { _gtRiseStop(); gtFx = []; gtSteam = []; }
 function _gtH(n) { n = (n ^ 61) ^ (n >>> 16); n = (n + (n << 3)) >>> 0; n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d) >>> 0; n ^= n >>> 15; return (n >>> 0) / 4294967296; }
 function _gtOn(f) { return !!(f && f._gt); }
 function _gtSc() { return H * GT_HK / GT_SPR.H; }                 // đơn vị thế giới / 1 điểm ảnh khung gốc
@@ -36,7 +36,16 @@ function _gtOnHit(f) {   // gọi mỗi lần Gigachad ăn 1 đòn tấn công t
   if (f._gtHits >= GT_HITS && f.hp > 0) _gtStart(f);
   else _gtHpCheck(f);
 }
-function _gtHpCheck(f) { if (f && !f._gt && !f._gtDone && !f.dead && f.hp > 0 && f.hp <= f.maxHp * GT_HP) _gtStart(f); }   // gọi mỗi nhịp (moveLogic) + sau mỗi đòn ăn
+// 🎺 (anh 15/12 "nhạc chậm quá, còn 1 hit nữa hoá thì cho nhạc luôn") còn ĐÚNG 1 đòn là hoá (theo dame đòn vừa ăn, hoặc còn 1 đòn là đủ GT_HITS) → bật khúc DÂNG; hoá thì ngắt, vào thẳng khúc cao trào
+let _gtRise = null;
+function _gtRiseStop() { if (_gtRise) { try { _gtRise.pause(); } catch (e) {} _gtRise = null; } }
+function _gtRiseCheck(f) {
+  if (!f || f._gt || f._gtDone || f._gtRose || f.dead || f.hp <= 0) return;
+  const d = (f._gtHpL === undefined ? f.hp : f._gtHpL) - f.hp; f._gtHpL = f.hp; if (d >= 15) f._gtHitD = d;   // đòn thật gần nhất (bỏ cháy / độc lặt vặt)
+  if (!f._gtHitD || (f.hp - f._gtHitD > f.maxHp * GT_HP && (f._gtHits || 0) < GT_HITS - 1)) return;
+  f._gtRose = 1; _gtRise = playSample('gc_aot_rise', 0.9);
+}
+function _gtHpCheck(f) { if (f && !f._gt && !f._gtDone && !f.dead && f.hp > 0 && f.hp <= f.maxHp * GT_HP) _gtStart(f); else _gtRiseCheck(f); }   // gọi mỗi nhịp (moveLogic) + sau mỗi đòn ăn
 function _gtStart(f) {
   if (f._gt || f._gtDone || f.dead) return;   // ⛔ chỉ hoá 1 lần (đủ 20 đòn + tụt 50% máu cùng lúc cũng chỉ 1)
   f._gtDone = 1;
@@ -46,7 +55,7 @@ function _gtStart(f) {
   { const s = _gtSc(), hw = GT_SPR.W * s * 0.32; f.x = Math.max(hw, Math.min(W - hw, f.x)); }   // đứng gọn trong sân (thân vẫn tràn qua mép trên → vỡ mép)
   battleFreezeTimer = Math.max(battleFreezeTimer || 0, GT_MORPH);
   playSample('gc_titan_morph', 1.0);   // ⚡ sét đánh + nổ biến hình (AOT)
-  f._gt.snd.mus = 1; _gtMusic = playSample('gc_aot_theme', 0.9);   // 🎺 (anh 15/12) XL-TT 20s đầu (Sawano), bật NGAY lúc chuẩn bị biến hình: 1.5s dâng → to ~3s → nhỏ thoang thoảng tới hết (tránh bị quét bản quyền)
+  _gtRiseStop(); f._gt.snd.mus = 1; _gtMusic = playSample('gc_aot_theme', 0.9);   // 🎺 (anh 15/12) XL-TT (Sawano): CAO TRÀO nổ ngay lúc sét đánh, to ~3s → nhỏ thoang thoảng tới hết (tránh bị quét bản quyền)
   addShake(16, 20); hitStopFrames = Math.max(hitStopFrames || 0, 2);
   const b = _gtBase(f); _fdAdd('pit', f.x, b - f.size * 0.2, f.size * 2.4, (f.x * 7 + b * 13) | 0);   // sét đánh lõm sàn
 }
