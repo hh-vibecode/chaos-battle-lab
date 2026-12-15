@@ -7929,11 +7929,91 @@
    "loai": "nhạc",
    "chu": "gc",
    "nhac": true,
+   "dung": [],
+   "tai": null,
+   "tay": true
+  },
+  "gc_aot1": {
+   "file": "assets/audio/gc_aot1.mp3",
+   "dai": 9.93,
+   "moTa": "AOT bài 1: Call of Silence, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gc_aot2": {
+   "file": "assets/audio/gc_aot2.mp3",
+   "dai": 9.12,
+   "moTa": "AOT bài 2: YouSeeBIGGIRL/T:T, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gc_aot3": {
+   "file": "assets/audio/gc_aot3.mp3",
+   "dai": 8.25,
+   "moTa": "AOT bài 3: Vogel im Käfig, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gc_aot4": {
+   "file": "assets/audio/gc_aot4.mp3",
+   "dai": 7.52,
+   "moTa": "AOT bài 4: Attack on Titan, Hiroyuki Sawano  — 🎺 (anh 15/12) khúc DÂNG trước lúc Gigachad hoá Titan",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
    "dung": [
     "gigatitan"
    ],
-   "tai": null,
-   "tay": true
+   "tai": null
+  },
+  "gc_aot5": {
+   "file": "assets/audio/gc_aot5.mp3",
+   "dai": 6.5,
+   "moTa": "AOT bài 5: Ashes on the Fire, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gc_aot6": {
+   "file": "assets/audio/gc_aot6.mp3",
+   "dai": 6.74,
+   "moTa": "AOT bài 6: The Reluctant Heroes, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gc_aot7": {
+   "file": "assets/audio/gc_aot7.mp3",
+   "dai": 5.8,
+   "moTa": "AOT bài 7: Barricades, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
+  "gc_aot8": {
+   "file": "assets/audio/gc_aot8.mp3",
+   "dai": 6.16,
+   "moTa": "AOT bài 8: Bauklötze, Hiroyuki Sawano",
+   "loai": "nhạc",
+   "chu": "gc",
+   "nhac": true,
+   "dung": [],
+   "tai": null
   },
   "jy_q": {
    "file": "assets/audio/jy_q.mp3",

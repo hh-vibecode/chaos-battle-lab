@@ -1,7 +1,7 @@
 // ==================== 🗿 GIGACHAD — HOÁ TITAN (anh 14/12) ====================
 // Không còn to dần theo đòn ăn. Ăn đủ GT_HITS đòn tấn công → SÉT đánh xuống, hoá TITAN kiểu Attack on Titan trong 1.5s
 // (cả trận đứng hình xem): khung XƯƠNG mọc lên → GÂN THỊT đỏ bò phủ xương → DA thịt Gigachad phủ kín, hơi nước bốc nghi ngút,
-// gầm (gigachad_roar) + nhạc XL-TT AOT (gc_aot_rise khi còn 1 đòn là hoá → gc_aot_theme nổ lúc hoá). Titan cao BẰNG SÀN, thân tràn qua mép sân là phá vỡ mép (_gcBreakTick).
+// gầm (gigachad_roar) + nhạc AOT (gc_aot4 'Attack on Titan' khi còn 1 đòn là hoá → gc_aot_theme nổ lúc hoá). Titan cao BẰNG SÀN, thân tràn qua mép sân là phá vỡ mép (_gcBreakTick).
 // ⛔ (anh 14/12) GIỮ NGUYÊN FORM CẢ NGƯỜI = đúng ảnh gốc "Gigachad To", không cắt tay / không vẽ tư thế mới.
 //   Đòn đánh kiểu TITAN CAT (Battle Cats): ngả người ra sau lấy đà → GẬP CẢ THÂN CHÉO XUỐNG phía meme địch → ghì → đứng thẳng lại;
 //   chỗ địch đứng lõm hố + bụi + đá văng (dame vùng).
@@ -43,7 +43,7 @@ function _gtRiseCheck(f) {
   if (!f || f._gt || f._gtDone || f._gtRose || f.dead || f.hp <= 0) return;
   const d = (f._gtHpL === undefined ? f.hp : f._gtHpL) - f.hp; f._gtHpL = f.hp; if (d >= 15) f._gtHitD = d;   // đòn thật gần nhất (bỏ cháy / độc lặt vặt)
   if (!f._gtHitD || (f.hp - f._gtHitD > f.maxHp * GT_HP && (f._gtHits || 0) < GT_HITS - 1)) return;
-  f._gtRose = 1; _gtRise = playSample('gc_aot_rise', 0.9);
+  f._gtRose = 1; _gtRise = playSample('gc_aot4', 0.9);   // 🎺 (anh 15/12) khúc dâng = AOT bài 4 'Attack on Titan' (Sawano), thay khúc dâng XL-TT
 }
 function _gtHpCheck(f) { if (f && !f._gt && !f._gtDone && !f.dead && f.hp > 0 && f.hp <= f.maxHp * GT_HP) _gtStart(f); else _gtRiseCheck(f); }   // gọi mỗi nhịp (moveLogic) + sau mỗi đòn ăn
 function _gtStart(f) {
