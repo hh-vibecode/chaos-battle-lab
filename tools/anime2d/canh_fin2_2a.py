@@ -8,8 +8,8 @@ Sét / nổ đỏ / mảnh vỡ = CODE (không dùng clip unm-set, unm-vo: clip 
 """
 from a2d import *
 
-SH = Shots([('mat', 12), ('guc', 12), ('tay', 10), ('trang', 14), ('set', 18), ('dut', 4), ('day', 26), ('chom', 16), ('matdp', 10), ('vut', 2), ('trong', 12),
-            ('sau', 8), ('keo', 6), ('khien', 6), ('tayvut', 2), ('cham', 4), ('do', 2), ('vo', 10), ('trung', 6), ('van', 22), ('het', 14)])
+SH = Shots([('mat', 12), ('guc', 12), ('tay', 10), ('trang', 14), ('set', 4), ('bao', 18), ('dut', 4), ('day', 26), ('muc', 12), ('chom', 18), ('dap', 9), ('nut', 14), ('cham3', 38), ('phong', 8), ('matdp', 8), ('vut', 2), ('trong', 12),
+            ('sau', 8), ('keo', 6), ('khien', 6), ('tayvut', 2), ('cham', 4), ('do', 2), ('vong', 7), ('vo', 14), ('trung', 6), ('quang', 11), ('van', 22), ('vach', 15), ('noxa', 16), ('het', 14)])
 SEC = lambda n: SH.start[n] / FPS
 RED, RED2 = (186, 14, 28), (96, 4, 14)
 PUR, PUR2 = (138, 84, 226), (212, 182, 255)
@@ -206,13 +206,18 @@ def rocks_up(img, t, seed=140, n=16, v=13, x0=0.0, x1=1.0, smax=34, near=3):
             d.polygon(P, fill=((14, 12, 16) if big else (48, 45, 52)) + (255,), outline=INK + (255,), width=px(3))
             if not big: d.polygon([P[2], P[3], P[4], (x, y)], fill=(170, 168, 176, 255))
     return over(img, dr)
+def flash(img, k):
+    """loé cháy sáng: đẩy phần sáng lên trắng, GIỮ mực đen (trộn trắng thẳng thì cả khung xám đục)"""
+    return img.point(lambda v: min(255, int(v * (1 + 7 * k)))) if k > 0 else img
+
+
 def near_shards(img, cx, cy, t, seed, n=5, col=PUR, lit=PUR2, v=150):
     """mảnh TO lao vụt qua sát máy (nhoè hướng bay)"""
     r = rng(seed); lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for i in range(n):
         a = r.uniform(0, 2 * math.pi); q = (t + 1) * v * U * r.uniform(.7, 1.3); sz = (36 + 34 * t) * U * r.uniform(.7, 1.3); x, y = cx + math.cos(a) * q, cy + math.sin(a) * q * .8; rot = r.uniform(0, 6)
-        P = [(x + sz * m * math.cos(rot + b), y + sz * m * math.sin(rot + b)) for b, m in ((0, 1.2), (2.2, .6), (3.4, 1.0), (4.9, .5))]
-        d.polygon(P, fill=col + (255,), outline=INK + (255,), width=px(5)); d.polygon([P[0], P[1], (x, y)], fill=lit + (255,))
+        N = 5; M_ = r.uniform(.72, 1.15, N); P = [(x + sz * M_[j] * math.cos(rot + j * 2 * math.pi / N), y + sz * .82 * M_[j] * math.sin(rot + j * 2 * math.pi / N)) for j in range(N)]; c_ = (x + sz * .12, y - sz * .1)
+        d.polygon(P, fill=col + (255,)); d.polygon([P[2], P[3], P[4], c_], fill=lit + (255,)); d.line(P + [P[0]], fill=INK + (255,), width=px(5))
     lay = lay.filter(ImageFilter.GaussianBlur(px(1 + t * .9))); b = img.convert('RGBA'); b.alpha_composite(lay); return b.convert('RGB')
 def cone(img, x, y, L, spread, f, ang=math.pi, seed=150, n=26, cols=(INK, RED, (255, 255, 255), INK)):
     """LUỒNG ÁP LỰC xuyên thẳng từ đầu nắm đấm: bó nêm nhọn toả theo hướng đấm"""
@@ -314,16 +319,95 @@ def crack_lines(img, x, y, u, seed=44, n=9, L=230):
                 a += r.uniform(-.5, .5); s = L * U * u * r.uniform(.14, .3); xx += math.cos(a) * s; yy += math.sin(a) * s * .32; P.append((xx, yy))
             d.line(P, fill=INK + (255,), width=px(3)); d.line(P[:3], fill=INK + (255,), width=px(6))
     return over(img, dr)
+def suck(img, cx, cy, t, f, n=34, seed=150, col=((235, 235, 238), RED, INK)):
+    """hút năng lượng: vệt nhọn + đá vụn lao VÀO tâm, càng gần càng nhanh"""
+    r = rng(seed)
+    def dr(d):
+        for i in range(n):
+            a = r.uniform(0, 2 * math.pi); ph = (r.uniform(0, 1) + t * r.uniform(.07, .12)) % 1; R0 = W * .72 * (1 - ph ** 1.8) + px(70); L = px(90 + 260 * ph); w = r.uniform(3, 9) * U; c, s_ = math.cos(a), math.sin(a)
+            x, y = cx + c * R0, cy + s_ * R0 * .75; d.polygon([(x, y), (x + c * L * .3 - s_ * w, y + s_ * L * .3 + c * w), (x + c * L, y + s_ * L * .75), (x + c * L * .3 + s_ * w, y + s_ * L * .3 - c * w)], fill=col[i % 3] + (255,))
+    return over(img, dr)
 def s_chom(t, f):
-    img = cam(bg(), 1.18 + .05 * t / 16, .5, .60); gy = H * .965; z = 1.0 + .05 * t / 16
-    s = chaos('chaos_model'); hh = H * .80 * z; w = s.width * hh / s.height; x = W * .47
-    img = shadow(img, x, gy - px(14), w * .42); img = crack_lines(img, x + w * .36, gy - px(16), ease_out(clamp01((t - 3) / 6)))
-    if 3 <= t < 9: img = ring(img, x + w * .36, gy - px(10), 120 * (t - 2), sq=.45)
-    if t >= 3: img = slabs(img, x + w * .36, gy - px(24), px(300), ease_out(min(1, (t - 2) / 4)), n=12, seed=133)
-    img = put(img, s, x, gy, hh)
-    if t >= 3: img = shards(img, x + w * .36, gy - px(10), (t - 3) * .8, 12, n=16, v=24, grav=.9, smin=8, smax=26, **DARKROCK); img = rocks_up(img, t - 3, 142, n=14, v=12, near=2)
-    img = red_fall(img, f, 14)
-    return offset(vig(img), *shake(f, px(18 - 2 * (t - 3)) if 3 <= t < 11 else px(2)))
+    """TÍCH LỰC: chống tay, aura + đá bị hút vào người, nền tối dần, máy ép sát"""
+    u = t / 18; img = blend(cam(bg(), 1.18 + .16 * u, .5, .60), (6, 4, 8), min(.86, .35 + .7 * u)); gy = H * (.965 + .03 * u); z = 1.0 + .17 * u
+    s = chaos('chaos_model'); hh = H * .80 * z; w = s.width * hh / s.height; x = W * .47; cx, cy = x + w * .02, gy - hh * .45
+    img = suck(img, cx, cy, t, f, n=80); img = slabs(img, x + w * .30, gy - px(24), px(330), ease_out(min(1, (t + 2) / 8)), n=14, seed=133)
+    if t % 6 < 2: img = ring(img, cx, cy, 420 - 150 * (t % 6), band=80, amp=-26)   # sóng co VÀO
+    img = aura_column(img, cx, gy + px(20), w * .62 * (1 - .25 * u), f, k=.75) if t > 5 else img
+    img = put(img, s, x + shake(f, px(1 + 5 * u), 9)[0], gy, hh); img = suck(img, cx, cy, t + 5, f, n=26, seed=151)
+    if t >= 16: return offset(neg(img, t == 17, thr=90, hi=(255, 255, 255)), *shake(f, px(14)))
+    return offset(vig(img, .5), *shake(f, px(3 + 9 * u)))
+def s_dap(t, f):
+    """GIẬM: 1 nhịp tối lặng -> đế giày nện xuống, đất sụp"""
+    if t == 0: return Image.new('RGB', (W, H), (4, 3, 5))
+    q = t - 1; img = plate('k2_T2', q, 1.75, 1.06, 1.12, 8, .5, .62, 3); hx, hy = W * .5, H * .70
+    if q in (0, 2): return offset(neg(img, q == 0, hi=(255, 255, 255) if q == 0 else (226, 20, 34), thr=115), *shake(f, px(40)))
+    img = shards(img, hx, hy, q + 4, 73, n=40, v=64, grav=2.0, smin=10, smax=58, **DARKROCK); img = near_shards(img, hx, hy, q, 27, n=7, v=160, **DARKROCK)
+    img = ring(img, hx, hy, 170 * q, band=120, amp=44, sq=.55); img = zoom_blur(img, hx, hy, max(.015, .075 - .012 * q), 13)
+    return offset(img, *shake(f, jolt(q, 40, 3.2, 8)))
+def s_nut(t, f):
+    """nhìn thẳng từ trên: vết nứt CHẠY từ chân ra 4 mép (lộ dần theo bán kính răng cưa)"""
+    full_ = plate('k2_T1', 9, 1.5, 1.06, 1.06, 14); u = clamp01((t + 1) / 7) ** .8; Rr = W * .64 * u; r = rng(52)
+    if t < 7:
+        dk = blend(full_.filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.GaussianBlur(px(9))), (34, 32, 38), .82); m = Image.new('L', (W, H), 0)
+        P = [(W / 2 + math.cos(a) * Rr * q, H / 2 + math.sin(a) * Rr * q) for a, q in [(i * math.pi / 36, r.uniform(.55, 1.25)) for i in range(72)]]; ImageDraw.Draw(m).polygon(P, fill=255); img = Image.composite(full_, dk, m)
+    else: img = full_
+    z = 1.35 - .35 * ease_out(clamp01(t / 10)); img = img.resize((W, H), Image.BILINEAR, box=(W / 2 - W / 2 / z, H / 2 - H / 2 / z, W / 2 + W / 2 / z, H / 2 + H / 2 / z))
+    if t in (6, 7): img = neg(img, t == 6, thr=120)
+    img = ring(img, W / 2, H / 2, 110 * t, band=110, amp=34); img = shards(img, W / 2, H / 2, t * .9 + 6, 74, n=34, v=50, grav=0, smin=10, smax=50, **DARKROCK) if t > 1 else img
+    return offset(zoom_blur(img, W / 2, H / 2, .08, 13) if t < 8 else img, *shake(f, jolt(t, 30, 2, 5)))
+def rock_lay(seed, n, sz0, sz1, y0, y1, blur=0.0, tone_=((46, 43, 50), (172, 170, 178)), at=None):
+    """1 LỚP đá lơ lửng (vẽ 1 lần trên tấm rộng): slowmo trôi theo lớp, gần nhanh xa chậm"""
+    def mk():
+        w2, h2 = int(W * 1.5), int(H * 1.5); lay = Image.new('RGBA', (w2, h2), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); r = rng(seed)
+        for j in range(len(at) if at else n):
+            x, y, sz, rot = r.uniform(0, w2), h2 * r.uniform(y0, y1), r.uniform(sz0, sz1) * U, r.uniform(0, 6)
+            if at: x, y, sz = w2 / 2 + (at[j][0] - .5) * W, h2 / 2 + (at[j][1] - .5) * H, at[j][2] * U   # at = toạ độ màn hình lúc đầu (chừa MẶT nhân vật)
+            N = int(r.integers(5, 8)); P = [(x + sz * m * math.cos(rot + i * 2 * math.pi / N), y + sz * .8 * m * math.sin(rot + i * 2 * math.pi / N)) for i, m in enumerate(r.uniform(.65, 1.1, N))]
+            c = (x + sz * r.uniform(-.2, .2), y + sz * r.uniform(-.2, .1)); d.polygon(P, fill=tone_[0] + (255,)); k = sorted(range(N), key=lambda i: P[i][1])[:3]; k = sorted(k)
+            d.polygon([P[k[0]], P[k[1]], P[k[2]], c], fill=tone_[1] + (255,)); d.line(P + [P[0]], fill=INK + (255,), width=px(3 + sz / U / 40), joint='curve'); d.line([c, P[k[0]]], fill=INK + (255,), width=px(2))
+        return lay.filter(ImageFilter.GaussianBlur(px(blur))) if blur else lay
+    return _once(('rl', seed), mk)
+def lay_on(img, lay, dx, dy, z):
+    w2, h2 = W / z, H / z; x0 = min(max((lay.width - w2) / 2 - dx, 0), lay.width - w2); y0 = min(max((lay.height - h2) / 2 - dy, 0), lay.height - h2)
+    b = img.convert('RGBA'); b.alpha_composite(lay.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w2, y0 + h2))); return b.convert('RGB')
+def s_cham3(t, f):
+    """SLOWMO: đất đá vừa vỡ LƠ LỬNG trước trăng, Chaos thấp người chờ phóng; mọi thứ trôi thật chậm theo lớp -> 5 nhịp cuối giật nhanh trở lại.
+    Chạy từng khung (không on2) vì slowmo phải mượt."""
+    T0 = 32; sl = t * .95 + 3.5 * ease_out(min(1, t / 7)); fast = max(0, t - T0); e = fast ** 2.2
+    z = 1.0 + .0042 * t + .02 * fast; img = cam(_once('moon', lambda: cover(redink(Image.open(os.path.join(REF, 'fin2', 'k2_T5.webp')).convert('RGB')), 1.06)), 1.0 + .5 * (z - 1), .5, .5)
+    img = lay_on(img, rock_lay(301, 26, 7, 22, .12, .72), 0, -px(1.1) * sl - px(9) * e, 1.04 + .4 * (z - 1))
+    img = lay_on(img, rock_lay(302, 13, 26, 58, .10, .74), px(.5) * sl, -px(2.2) * sl - px(16) * e, 1.04 + (z - 1))
+    s = chaos('k2_T3'); hh = H * .86 * z; x, gy = W * .46, H * 1.015
+    img = shadow(img, x, gy - px(26), s.width * hh / s.height * .46)
+    br = 1 + .006 * math.sin(t * .35); img = put(img, s.resize((s.width, int(s.height * br))) if False else s, x - px(10) * fast, gy + px(5) * fast, hh * br)
+    img = lay_on(img, rock_lay(303, 0, 0, 0, 0, 0, 1.2, ((30, 28, 34), (120, 118, 126)), ((.06, .80, 62), (.15, .42, 44), (.90, .84, 78), (.955, .50, 52), (.80, 1.02, 50), (.30, 1.10, 60), (.04, .16, 34), (.88, .20, 36))), -px(1.2) * sl, -px(3.6) * sl - px(34) * e, 1.06 + 1.6 * (z - 1))
+    img = lay_on(img, rock_lay(304, 0, 0, 0, 0, 0, 9, ((8, 7, 10), (30, 28, 34)), ((-.02, 1.08, 190), (1.03, 1.20, 200), (1.06, .10, 120))), -px(3.4) * sl, -px(5.4) * sl - px(60) * e, 1.08 + 2.6 * (z - 1))
+    r = rng(305)
+    def dust(d):   # hạt bụi + vệt đỏ treo lơ lửng
+        for i in range(60):
+            X, Y = r.uniform(0, W), r.uniform(0, H * 1.2) - px(1.6) * sl * r.uniform(.5, 1.6); q = r.uniform(1, 3.2) * U
+            if i % 5: d.ellipse([X - q, Y - q, X + q, Y + q], fill=(225, 224, 230, 255))
+            else: d.polygon([(X, Y - 16 * q), (X + q, Y), (X, Y + 16 * q), (X - q, Y)], fill=RED + (255,))
+    img = over(img, dust)
+    if t < 4: img = flash(img, .9 - .22 * t)
+    if 13 <= t < 19: img = glow(img, thr=248, radius=12 + 3 * (t - 13), k=.5)   # mắt loé
+    if t == T0: return neg(img, True, thr=90)
+    if fast: img = zoom_blur(img, x, H * .75, .035 * fast, 13); return offset(img, *shake(f, px(5 * fast)))
+    return vig(img, .45)
+def s_phong(t, f):
+    """PHÓNG: thân thành mũi tên, đất sau lưng nổ tung thành rãnh"""
+    img = speed_bg(f, 0, 190, (8, 6, 10), (52, 49, 57), (235, 235, 238), n=70, seed=62); gy = H * .90
+    img = over(img, lambda d: d.rectangle([0, H * .80, W, H], fill=(26, 24, 29, 255))); u = (t / 7) ** 1.5; x = W * (.34 + .62 * u)
+    if t in (0, 1): img = blast(img, W * .14, gy, px(420 - 90 * t), f, 131, sq=.8)
+    for i in range(6):
+        q = t * 1.2 - i * .9 + 2
+        if q > 0: X = W * (.02 + .15 * i); img = slabs(img, X, gy + px(18), px(230), ease_out(min(1, q / 3)), n=7, seed=240 + i); img = boomdust(img, X - px(60), gy - px(20), px(150 + 20 * (6 - i)), q, f, 180 + i, dirx=-.3) if i < 4 else img
+    img = streaks(img, f, -W * .1, H * .55, x, H * .55, n=16, spread=H * .30, col=(255, 255, 255), a=235, wmax=7); img = streaks(img, f + 1, 0, H * .55, x, H * .55, n=10, spread=H * .24, col=RED, a=240, wmax=8)
+    s = chaos('k2_T4'); hh = H * .52; img = afterimages(img, s, [(x - W * .20, H * .84), (x - W * .10, H * .84)], hh, 150, RED); img = put(img, s, x, H * .84, hh)
+    img = shards(img, W * .12, gy, t + 2, 77, n=30, v=70, smin=14, smax=70, **DARKROCK); img = ring(img, W * .14, gy, 190 * (t + 1), band=120, amp=36) if t < 5 else img
+    if t == 1: img = neg(img, False, thr=105)
+    return offset(dir_blur(img, px(22), 0, 8) if t > 3 else img, *shake(f, jolt(t, 34, 3, 12)))
 def s_matdp(t, f):
     img = eye_crop(full('painmeow_eyes', purple=True), 1.04 + .05 * ease_out(t / 10), .50); return vig(img, .55)
 DPX, CHX, GY = .77, .22, .93
@@ -399,7 +483,7 @@ def s_vo(t, f):
     z = 1.75 - .03 * t; ox = 590 - 5 * t; T = stagept(z, ox, 340); hx, hy = T(FX, FY); s = chaos('k2_A7', True); ft = _once('tipA7', lambda: tip(s, 'left', .05))
     if t == 0: img = duel(cam(bg(), 1.7, .5, .46), z=z, ox=ox, oy=340, crack=1.0); return offset(img, *shake(f, px(18)))
     if t == 1: return blast(Image.new('RGB', (W, H), (4, 3, 5)), hx, hy, px(120), f, 124, cols=((4, 3, 5), RED, (255, 255, 255), (255, 255, 255)))   # tối sầm 1 nhịp, chỉ còn điểm chạm
-    q = t - 2; img = red_burst(hx - px(60), hy, f); img = cone(img, hx, hy, W * 1.1, .42, f, n=30, cols=((255, 255, 255), INK, RED, (255, 255, 255)))
+    q = t - 2; img = plate('k2_U4', q, 1.7, 1.05, 1.25, 12, .5, .5, 4) if q not in (1, 2) else red_burst(hx - px(60), hy, f); img = cone(img, hx, hy, W * 1.1, .42, f, n=30, cols=((255, 255, 255), INK, RED, (255, 255, 255)))
     c = sp('painmeow_block', True).rotate(min(18, 3.2 * q), Image.BICUBIC, expand=True); x, y = T(322 - 20 * q, 792); img = put(img, c, x, y, 690 * z * U)
     img = shards(img, hx - px(30), hy, q + 1, 21, n=26, v=54, col=(60, 58, 64), lit=(225, 222, 228), dirx=-.6, smin=12, smax=46)
     fx = FX - 22 * ease_out(min(1, q / 4)) * 3; x, y = T(fx, FY)
@@ -464,7 +548,7 @@ def s_van(t, f):
 def s_het(t, f):
     z = 1.10 + .03 * t / 14; img = cam(bg(), z, .5, .55); hy = (M(.5, HOR))[1]; g = H * .92
     def tw(d):   # 2 toà nhà xa thủng lỗ toác
-        for j, (x, w, h) in enumerate(((.085, 104, 268), (.245, 120, 206))):
+        for j, (x, w, h) in enumerate(((.085, 104, 268),)):
             X = W * x; r = rng(90 + j); d.rectangle([X - px(w) / 2, hy - px(h), X + px(w) / 2, hy + px(6)], fill=(22, 20, 25, 255)); d.rectangle([X + px(w) * .36, hy - px(h), X + px(w) / 2, hy + px(6)], fill=(64, 62, 70, 255))
             P = [(X + math.cos(a) * px(w) * .40 * q, hy - px(h) * .5 + math.sin(a) * px(46) * q) for a, q in [(i * math.pi / 8, r.uniform(.7, 1.12)) for i in range(16)]]; d.polygon(P, fill=(214, 213, 217, 255), outline=INK + (255,), width=px(3))
     img = over(img, tw); gr = ease_out(clamp01((t + 4) / 14))   # cột bụi cao hơn cả nhà
@@ -490,6 +574,76 @@ def s_het(t, f):
     img = red_fall(img, f, 16); img = rocks_up(img, 8 + t * .6, 143, n=12, v=10, x0=.1, x1=.6, near=0, smax=20)
     return vig(offset(img, *shake(f, px(16 - 2 * t) if t < 8 else 0)), .4)
 
+# ---------- 7 TRANH EFFECT (k2_U1..U7): GPT vẽ lại từ khung clip UNO (thay người, bỏ chữ), code lo chuyển động + chồng effect ----------
+def redink(im):
+    """tranh GPT: chỉ giữ ĐỎ, mọi màu khác ép đen trắng"""
+    a = np.asarray(im).astype(np.float32); g = (a @ np.array((.3, .59, .11), np.float32))[..., None]; m = np.clip((a[..., 0] - np.maximum(a[..., 1], a[..., 2]) - 45) / 30, 0, 1) * np.clip((135 - a[..., 1]) / 30, 0, 1)
+    return Image.fromarray((g * (1 - m[..., None]) + a * m[..., None]).clip(0, 255).astype(np.uint8))
+def plate(n, t, z0=1.42, z1=1.06, z2=1.12, T=14, fx=.5, fy=.5, snap=5):
+    """máy GIẬT vào tranh: phóng to -> bật lùi nhanh trong `snap` nhịp -> trôi chậm"""
+    im = _once(('pl', n), lambda: cover(redink(Image.open(os.path.join(REF, 'fin2', n + '.webp')).convert('RGB')), 1.0))
+    z = z0 + (z1 - z0) * ease_out(clamp01(t / snap)) if t < snap else z1 + (z2 - z1) * clamp01((t - snap) / max(1, T - snap))
+    return cam(im, z, fx, fy)
+def jolt(t, big=30, k=3.0, lo=3): return px(max(lo, big - k * t))
+def s_bao(t, f):
+    img = plate('k2_U1', t, 1.5, 1.04, 1.14, 18, .5, .58)
+    if t in (0, 8): return offset(neg(img, t == 8, thr=120), *shake(f, px(30)))
+    if t < 5: img = zoom_blur(img, W * .5, H * .74, .12 * (1 - t / 5), 13)
+    for i, x in enumerate((.10, .27, .74, .91)):
+        if (t + i * 2) % 7 < 2: img = jag_bolt(img, W * x + px(50), -px(20), W * x, H * .80, px(22), 410 + i + on2(t), branch=3)
+    img = rocks_up(img, t, 144, n=24, v=20, smax=32, near=0)
+    if t in (1, 9): img = flash(img, .6)
+    return offset(img, *shake(f, jolt(t % 8, 28, 2.6, 8)))
+def s_muc(t, f):
+    img = plate('k2_U2', t, 1.0, 1.10, 1.34, 12, .60, .42, 3)
+    if t < 2: return offset(neg(img, t == 0, thr=128), *shake(f, px(20)))
+    if t % 4 == 3: img = neg(img, False, hi=(255, 255, 255), thr=118)   # nhịp ép mực: nét sôi lên
+    img = streaks(img, f, W, H * .42, 0, H * .42, n=12, spread=H * .5, col=INK, a=220, wmax=5); img = streaks(img, f + 1, W * .5, H * .40, 0, H * .36, n=7, spread=px(60), col=RED, a=240, wmax=9)
+    if t > 9: img = zoom_blur(img, W * .6, H * .42, .10 * (t - 9), 13)
+    return offset(img, *shake(f, px(9)))
+def s_vong(t, f):
+    img = plate('k2_U3', t, 1.7, 1.05, 1.12, 7, .5, .5, 3)
+    if t in (0, 3): return offset(neg(img, t == 0, hi=(255, 255, 255) if t == 0 else (226, 20, 34), thr=120), *shake(f, px(34)))
+    img = lines_in(img, W / 2, H / 2, f, n=40, rmin=.70); img = zoom_blur(img, W / 2, H / 2, .10 if t < 3 else .05, 13)
+    return offset(img, *shake(f, jolt(t, 32, 3)))
+def s_quang(t, f):
+    img = plate('k2_U5', t, 1.6, 1.04, 1.16, 11, .42, .5, 4)
+    if t in (0, 1): return offset(neg(img, t == 0, hi=(255, 255, 255) if t == 0 else (226, 20, 34), thr=110), *shake(f, px(34)))
+    img = cone(img, W * .62, H * .46, W * .9, .22, f, n=9, cols=(RED, INK, (255, 255, 255))) if t < 5 else img
+    img = near_shards(img, W * .55, H * .46, t - 2, 25, n=6, col=(20, 18, 23), lit=(150, 148, 156)) if t < 8 else img
+    img = ring(img, W * .55, H * .46, 150 * t, band=110, amp=36) if t < 8 else img
+    if t < 7: img = zoom_blur(img, W * .5, H * .47, .16 - .02 * t, 13)
+    return offset(img, *shake(f, jolt(t, 32, 2.8, 5)))
+def s_vach(t, f):
+    """đâm sầm vào vách đá"""
+    img = plate('k2_U6', t, 2.1, 1.04, 1.10, 15, .5, .5, 4); cx, cy = W * .5, H * .5
+    if t == 0: return Image.new('RGB', (W, H), (4, 3, 5)) if False else offset(neg(img, True, thr=110), *shake(f, px(36)))
+    if t == 1: return offset(flash(img, .9), *shake(f, px(36)))
+    if t in (2, 3): img = blast(img, cx, cy, px(430 - 110 * (t - 2)), f, 129)
+    if t == 6: return offset(neg(img, False, hi=(226, 20, 34), thr=120), *shake(f, px(30)))   # dội lần 2
+    img = shards(img, cx, cy, (t - 1) * .9 + 6, 72, n=44, v=58, grav=2.2, smin=12, smax=64, **DARKROCK); img = near_shards(img, cx, cy, t - .5, 26, n=7, v=190, **DARKROCK) if 1 < t < 7 else img
+    img = ring(img, cx, cy, 130 * t, band=120, amp=40)
+    if t < 6 or 6 < t < 10: img = zoom_blur(img, cx, cy, .18 - .03 * (t if t < 6 else t - 5), 13)
+    if t > 8: img = boomdust(img, W * .12, H * 1.02, px(330), t - 8, f, 163); img = boomdust(img, W * .90, H * 1.04, px(330), t - 8, f, 164)
+    return offset(img, *shake(f, jolt(t if t < 6 else t - 6, 36, 2.8, 5)))
+def s_noxa(t, f):
+    """vụ nổ ở chân trời, Chaos đứng tiền cảnh bên phải thành bóng đen"""
+    img = plate('k2_U7', t, 1.30, 1.03, 1.10, 16, .40, .55, 6)
+    if t == 0: return Image.new('RGB', (W, H), (255, 255, 255))
+    if t == 2: img = neg(img, True, thr=110)
+    k = ease_out(clamp01(t / 8)); ex, ey = W * .36, H * .52
+    if t < 8: img = ring(img, ex, ey, 110 * t, band=110, amp=34)
+    img = rocks_up(img, t, 145, n=18, v=14, smax=26, near=0)
+    s = chaos('k2_A7', True); X_, hh = W * .80 + px(1.5) * t, H * .74
+    if t != 2:
+        for o_, c_ in ((13, RED), (7, (255, 255, 255))): img = put(img, s, X_ - px(o_), H * 1.06 - px(o_ * .35), hh, (c_, 1))
+    img = put(img, s, X_, H * 1.06, hh, ((14, 12, 17), .30) if t != 2 else ((255, 255, 255), 1))
+    if t > 3: img = boomdust(img, W * (.30 - .02 * t), H * 1.10, px(170 + 12 * t), t - 3, f, 165, dirx=-.3)   # tường bụi tràn tới chân
+    if t < 6: img = zoom_blur(img, ex, ey, .14 - .022 * t, 13)
+    img = red_fall(img, f, 12)
+    if t > 13: img = flash(img, .4 * (t - 13))
+    return offset(img, *shake(f, jolt(t, 26, 1.6, 6)))
+
 FN = {k[2:]: v for k, v in list(globals().items()) if k.startswith('s_') and callable(v)}
 def frame(f):
     n, t, T, u = SH.at(f); return FN[n](t, f)
@@ -498,11 +652,22 @@ CUES = [
     ('cine_heart', .12, 1.0, {'len': 1.35, 'fout': .15}),
     ('ep3_chain', SEC('tay'), .9, {'len': .42, 'fout': .05}),
     ('holy_thunder', SEC('set') + .08, .8, {'len': .7, 'fout': .2}),
-    ('thunder_big', SEC('set') + 4 / FPS, .75, {'len': 1.2, 'fout': .5}),
+    ('thunder_big', SEC('bao'), .75, {'len': 1.1, 'fout': .4}),
+    ('holy_thunder', SEC('bao') + 8 / FPS, .8, {'len': .4, 'fout': .15}),
     ('ep3_chain', SEC('dut') - .04, .9, {'ss': .78, 'len': .5, 'fout': .2}),
     ('cine_deep_impact', SEC('dut'), .9, {'len': 1.2, 'fout': .6}),
     ('se_aura', SEC('day') + .02, 2.6, {'ss': .34, 'len': 1.75, 'fout': .4}),
-    ('tg_crack', SEC('chom') + 2 / FPS, 2.0, {}),
+    ('ep3_whoosh', SEC('muc'), .8, {'len': .4, 'fout': .1}),
+    ('l2p_riser', SEC('chom') - .05, .9, {'ss': 2.2, 'len': .78, 'fout': .03}),
+    ('cine_strongpunch', SEC('dap') + 1 / FPS, 1.0, {'ss': .3, 'len': .8, 'fout': .3}),
+    ('se_rock_break', SEC('dap') + 1 / FPS, 1.0, {'len': 1.0, 'fout': .4}),
+    ('gf_boom', SEC('dap') + 1 / FPS, .55, {'ss': .3, 'len': 1.3, 'fout': .7}),
+    ('ar_stone_break', SEC('nut') + 2 / FPS, .9, {}),
+    ('l2p_rumble', SEC('cham3'), .45, {'len': 1.35, 'fin': .2, 'fout': .2}),
+    ('cine_heart', SEC('cham3') + .35, .9, {'len': .95, 'fout': .1}),
+    ('se_machdash', SEC('phong') - .04, 1.0, {'len': .5, 'fout': .2}),
+    ('ar_stone_break', SEC('phong'), 1.0, {}),
+    ('se_big_explode', SEC('phong'), .5, {'ss': 1.8, 'len': .45, 'fout': .2}),
     ('se_teleport', SEC('vut'), .9, {'len': .45, 'fout': .2}),
     ('cine_heart', SEC('sau'), .8, {'len': .33, 'fout': .05}),
     ('ep3_whoosh', SEC('keo'), .8, {'len': .4, 'fout': .1}),
@@ -510,15 +675,21 @@ CUES = [
     ('se_whoosh_fast', SEC('tayvut') - .04, .8, {'ss': .08, 'len': .16}),
     ('cine_strongpunch', SEC('cham'), 1.0, {'len': .5, 'fout': .2}),
     ('cine_deep_impact', SEC('vo') + 2 / FPS, 1.0, {'ss': .62, 'len': .9, 'fout': .4}),
+    ('punch2', SEC('vong'), 1.0, {}),
     ('se_glass', SEC('vo') + 2 / FPS, 2.6, {'len': 1.0, 'fout': .4}),
     ('se_big_explode', SEC('vo') + 2 / FPS, .7, {'len': .9, 'fout': .4}),
     ('se_punch_heavy', SEC('trung'), 1.6, {'ss': .26, 'len': .5, 'fout': .2}),
+    ('cine_strongpunch', SEC('quang'), 1.0, {'ss': .2, 'len': .6, 'fout': .3}),
     ('se_wall_break', SEC('van') + B_AT[0] / FPS, 1.8, {'ss': .1, 'len': .5, 'fout': .15}),
     ('kn_explode_crunch', SEC('van') + B_AT[0] / FPS, .9, {'ss': .4, 'len': .5, 'fout': .2}),
     ('se_rock_break', SEC('van') + B_AT[1] / FPS, 1.0, {'len': .9, 'fout': .4}),
     ('gf_boom', SEC('van') + B_AT[1] / FPS, .5, {'ss': .3, 'len': .9, 'fout': .4}),
-    ('l2p_rumble', SEC('het'), .35, {'len': .58, 'fout': .3}),
+    ('kn_explode_crunch', SEC('vach'), 1.1, {'ss': .4, 'len': .6, 'fout': .2}),
+    ('se_wall_break', SEC('vach'), 1.6, {'ss': .1, 'len': .7, 'fout': .3}),
+    ('cine_deep_impact', SEC('vach'), .9, {'ss': .62, 'len': .7, 'fout': .3}),
+    ('se_big_explode', SEC('noxa'), .9, {'ss': 1.7, 'len': 1.25, 'fout': .7}),
+    ('gf_boom', SEC('noxa'), .5, {'ss': .3, 'len': 1.2, 'fout': .6}),
+    ('l2p_rumble', SEC('het') - .2, .4, {'len': .78, 'fout': .4}),
 ]
 if __name__ == '__main__':
-    assert SH.total == 216, SH.total
     run('fin2_2a', SH, frame, CUES)

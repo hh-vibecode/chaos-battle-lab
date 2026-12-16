@@ -106,6 +106,10 @@ e) Nền biến thể: `SAME anime background art style, same palette and same <
 - Môi trường phải chịu hậu quả: nhà GÃY ĐÔI (nửa trên đổ), đất cày thành rãnh lật 2 mép, cột bụi cao hơn nhà.
 - Lỗi đã gặp: tách RGB ở vành sóng → viền CẦU VỒNG, phá chất đen trắng (để ca = 0) · gai nổ đều → thành BÔNG HOA (góc + độ dài phải lệch, vài gai rất dài) · sóng chấn vẽ SAU nhân vật
   làm gãy chân / mặt → vẽ trước khi đặt nhân vật · bụi nhỏ rời → như viên bi · tiếng có đoạn dạo đầu → đo điểm nổ rồi cắt `ss`.
+- Loé sáng dùng `flash()` (nhân sáng, giữ mực đen), KHÔNG `blend` với trắng: khung nền đen bị xám đục.
+- Đá / mảnh vỡ tiền cảnh: đặt toạ độ tay ở mép khung (`rock_lay(at=…)`), seed ngẫu nhiên hay rơi đúng MẶT nhân vật. Mảnh nổ từ tâm thì cho chạy sẵn vài nhịp để không che người ở giữa.
+- Nhân vật đen trên nền đen: vẽ lót chính bóng đó lệch vài px về phía nguồn sáng (đỏ rồi trắng) làm viền sáng.
+- Nhịp tích lực (mẫu `s_chom → s_dap → s_nut → s_cham3 → s_phong`): hút lực → giậm → nứt từ trên nhìn xuống → slowmo chạy TỪNG KHUNG (không on 2s), 5 khung cuối tăng tốc → âm bản → phóng.
 
 ## 4c. Giao tranh 2D (mẫu canh_gojo_pain_2d.py)
 - Mỗi meme 3–4 hình: đứng thủ · lao · đòn (đấm / đá / chặn) · trúng đòn bật văng. Ảnh GPT vẽ 1 hướng, hướng kia `flip()`.

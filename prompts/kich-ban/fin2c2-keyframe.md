@@ -1,7 +1,8 @@
 # Final Part 2 · Cảnh 2 — BẢNG KEYFRAME combat Chaos Chill vs Depressed
-> Trạng thái (16/12): anh bảo "triển tiếp đi" → **Đ1 ĐÃ DỰNG**: `tools/anime2d/canh_fin2_2a.py` (9,0s, 0 credit vidIQ), CHỜ ANH XEM. Đ2, Đ3 chưa làm. Luật: `docs/notes/lam-phim.md` mục 0 · nét: skill `anime-2d`.
-> 7 key đã vẽ: `tools/anime2d/ref/fin2/k2_A1 … k2_A7.webp`. Xuất: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4`.
-> ⚠️ KHÔNG dùng clip `unm-set`, `unm-vo` trong Đ1: `unm-vo` có tên tác giả ("Written / Directed / Edited by Legendary Jay") chạy suốt, xoá tên rồi đăng là rủi ro bản quyền nặng nhất → sét, nổ đỏ, mảnh khiên vẽ bằng CODE (`jag_bolt`, `red_burst`, `shards`, `shield`, `aura_column`).
+> Trạng thái (16/12 tối): **Đ1 BẢN 3 ĐÃ DỰNG** theo anh "effect căng hơn nữa, đánh đấm phải lực, cứ xài cả UNO, cắt khung ra đưa nó xử lý" + "thêm đoạn tích lực đạp đất sau biến thân, slowmo chấn vỡ đất rồi lao đi": 354 khung = 14,75s, CHỜ ANH XEM. Đ2, Đ3 chưa làm.
+> Dựng: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4` (bảng cảnh `SHOTS` + `CUES` trong file là bản ĐÚNG NHẤT). Luật: `docs/notes/lam-phim.md` · nét: skill `anime-2d`.
+> 19 hình GPT: `tools/anime2d/ref/fin2/k2_A1…A7` (key nhân vật) · `k2_U1…U7` (khung effect UNO, GPT VẼ LẠI thành tranh của mình) · `k2_T1…T5` (tích lực, giậm đất, slowmo). CHƯA dùng AI video, 0 credit vidIQ: chuyển động toàn bộ là code.
+> Clip UNO gốc có tên tác giả cháy cứng (`unm-vo`) → chỉ dùng làm mẫu cho GPT vẽ lại, KHÔNG dán clip, không xoá tên, không commit khung gốc.
 > Model: Chaos `tools/anime2d/ref/fin2/chaos_model.webp` (anh chốt 16/12) · Depressed `tools/anime2d/ref/painmeow_*.webp`.
 
 ## Cách dựng chung (đề xuất)
@@ -11,7 +12,22 @@
 - Trục: 2.3 Chaos TRÁI, Depressed PHẢI. 2.4 Chaos tele ra sau lưng → từ đó Chaos PHẢI, Depressed TRÁI tới hết 2.5.
 - Chia 3 đoạn, duyệt xong đoạn này mới làm đoạn sau: **Đ1** = 2.3 + 2.4 (9s) · **Đ2** = 2.5 tràng 8–10 cú · **Đ3** = 2.6 + 2.7.
 
-## Đ1 — Hoá Chaos → đấm vỡ khiên (216 khung, 24 hình/s = 9,0s)
+## Đ1 bản 3 — nhịp hiện tại (354 khung = 14,75s)
+| khung | giây | cảnh | hình |
+|---|---|---|---|
+| 0–47 | 0,0 | mắt đờ · gục · xích siết · mắt trắng | A1, A2, `chill_wrist`, A3 |
+| 48–69 | 2,0 | sét giáng · bão sét quanh Chill bị xích | U1 |
+| 70–111 | 2,9 | xích đứt · Chaos đứng dậy trong cột aura · mặt mực, mắt rực | A4, U2 |
+| 112–129 | 4,7 | TÍCH LỰC: vạch lực hút vào người, đất rạn | `chaos_model` |
+| 130–152 | 5,4 | GIẬM ĐẤT · nhìn từ trên, vết nứt chạy ra 4 mép | T2, T1 |
+| 153–190 | 6,4 | SLOWMO: đá lơ lửng trước trăng, 5 khung cuối giật nhanh lại | T5, T3 + 4 lớp đá |
+| 191–198 | 8,0 | PHÓNG ĐI, đất sau lưng nổ | T4 |
+| 199–242 | 8,3 | mắt Depressed · vút · chỗ đứng trống · hiện sau lưng · kéo tay · khiên | A5, A6 |
+| 243–275 | 10,1 | CHẠM bóng 2 tông · sóng xung kích · vỡ khiên · trúng mặt | A7, U3, U4 |
+| 276–323 | 11,5 | văng · xuyên nhà · đâm vách đá | U5, U6 |
+| 324–353 | 13,5 | nổ ở chân trời, Chaos đứng trước · giữ dáng | U7, A7 |
+
+## Đ1 bản 1 — bảng anh duyệt đầu tiên (216 khung = 9,0s, giữ để đối chiếu)
 | # | khung | giây | giữ | hình | cỡ + góc | lấp | VFX | tiếng |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0 | 0.00 | 12 | **[mới A1]** mắt Chill lim dim, đờ ra | cực cận | giữ | nhịp tim 1: màu rút một nửa | tim |

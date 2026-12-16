@@ -5,6 +5,10 @@ Luật cũ trong CLAUDE.md / skill `dung-phim` đã gom về đây; dòng nào b
 
 ---
 
+> 💥 (anh 16/12, nhắc 2 lần trong ngày) **CẢNH ĐÁNH ĐẤM: EFFECT PHẢI THẬT LỰC + NHIỀU, càng căng càng tốt.** Cú nào cũng đủ lớp: âm bản → nổ lõi trắng → sóng chấn → mảnh vỡ sát máy → đất / nhà chịu hậu quả
+> (công thức + lỗi đã gặp: skill `anime-2d` mục 4b+). Đừng giao bản effect hiền rồi chờ anh nhắc. Dựng + duyệt TỪNG ĐOẠN một.
+> 🃏 (anh 16/12 "cứ xài cả UNO đi, cắt khung ra đưa nó xử lý là được") Clip UNO trong Kho VFX: CẮT KHUNG effect → GPT VẼ LẠI thành tranh 2D của mình (thay người, bỏ chữ, 16:9) → code cho chuyển động. Không dán thẳng clip gốc.
+
 ## 0. ⚔️ CẢNH COMBAT = LÀM THEO KEYFRAME (anh 16/12, học từ cách studio anime chia việc)
 
 ### Studio làm thế nào
