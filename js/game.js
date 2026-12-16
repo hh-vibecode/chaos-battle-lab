@@ -12464,7 +12464,8 @@ const BC_FR=['BC_IDLE','BC_BUTTER','BC_LOAF'].map(n=>{ const im=new Image(); im.
 const BC_HEAL=100, BC_DROP_T=180, BC_FIRST=60, BC_FALL_T=240, BC_MAX_TOASTS=4, BC_SPIN_T=300, BC_RIFT_T=264, BC_SING_T=24, BC_BREAK_HITS=3, BC_JAM_T=30, BC_DARK_T=90;
 let _bcInterSfx=null, bcToasts=[], bcFx=[], bcDark=0, bcPx=null, bcBangT=null, bcStarT=null;   // bcBangT = tick nổ Big Bang → sau đó trắng xoá, chỉ còn ổ bánh mì   // bcPx = nghịch lý đang diễn → cả sân dừng lại · bcDark = độ tối của sân (sau Big Bang giữ tối tới hết trận)
 // 🌀 BC_SPIN_T = 5s xoay THẬT (60 tick/s — trước 216 tick = 3.6s, anh thấy ngắn) · BC_RIFT_T ≈ 4.4s XÉ SÂN (anh dặn 3/11): sét → sân nứt 5 tảng lớn → vỡ vụn → mảnh vụn + meme địch bị cuốn vào tâm xoáy → co về 1 điểm (BC_SING_T) → Big Bang
-const BC_BANG_AT=BC_SPIN_T+BC_RIFT_T+BC_SING_T, BC_STAR_T=168, BC_FLASH_T=20;   // hút xong → 2.8s tối đen chỉ còn 1 VÌ SAO xanh lớn dần (GIF mẫu KwxeRW.gif anh gửi 3/11) → 0.33s bùng trắng → trắng tinh
+const BC_BANG_AT=BC_SPIN_T+BC_RIFT_T+BC_SING_T, BC_STAR_T=0, BC_FLASH_T=20;   // (anh 16/12 "cho nhanh hơn, hút vào xong loé sáng ra nền trắng luôn, không tích nữa") BỎ 2.8s vì sao lớn dần (168 → 0): co về 1 điểm là NỔ trắng ngay
+//   // hút xong → 2.8s tối đen chỉ còn 1 VÌ SAO xanh lớn dần (GIF mẫu KwxeRW.gif anh gửi 3/11) → 0.33s bùng trắng → trắng tinh
 const _bcH=(a,b)=>{ const v=Math.sin(a*127.1+b*311.7)*43758.5453; return v-Math.floor(v); };   // băm cho hiệu ứng vẽ (không đụng chuỗi random của trận)
 const _bcR=f=>f.size*0.55;   // bán kính lát bánh
 const _bcLift=f=>{ const B=f._bc; return B&&B.px ? Math.min(1,B.t/40)*f.size*0.9 : 0; };
@@ -12520,7 +12521,7 @@ function _bcRiftTick(f,B,rt){
   if(rt===40){ playSample('l2p_crack',0.7); addShake(18,16); for(const q of bcToasts.filter(q=>q.f===f)) bcFx.push({k:'crumbs',x:q.x,y:q.y,t:0,T:34,s:tick}); bcToasts=bcToasts.filter(q=>q.f!==f); }   // sân nứt: lát bánh trên sàn vụn tan
   if(rt>=46 && rt<=96 && rt%5===1){ const k=(rt-46)/5|0, side=['t','l','r'][k%3], i=(k*7)%GC_EDGE_N; f._gcFloorT=tick; f._gcSndT=tick; _gcEdgeBreak(side,i,f); }   // viền gãy không kêu riêng   // viền sân gãy dần (không kèm nứt sàn riêng)
   if(rt===100) addShake(14,14);
-  if(rt===130){ playSample('bc_suck',1.0); _bcInterSfx=playSample('bc_interstellar',0.45);   // 🌌 Interstellar chạy từ lúc mở lỗ hổng tới HẾT TRẬN (cả bài 18.9s, mờ dần cuối) — ra menu là tắt (anh 18/11)   // 🔊 hút vào: rít dâng to dần, đỉnh rơi đúng lúc co về 1 điểm (anh 17/11: trước dùng blackhole bị nhạc + động cơ át mất)
+  if(rt===130){ playSample('bc_suck',1.0);   // 🌌 Interstellar chạy từ lúc mở lỗ hổng tới HẾT TRẬN (cả bài 18.9s, mờ dần cuối) — ra menu là tắt (anh 18/11)   // 🔊 hút vào: rít dâng to dần, đỉnh rơi đúng lúc co về 1 điểm (anh 17/11: trước dùng blackhole bị nhạc + động cơ át mất)
     R.foes=[...fighters.filter(u=>u!==f && !u.dead && u.team!==f.team), ..._summonFoes(f.team)].map(u=>({u,a0:Math.atan2(u.y-R.cy,u.x-R.cx),r0:Math.hypot(u.x-R.cx,u.y-R.cy),dl:Math.round(_bcH(u.x,u.y)*20)}));
     R.items=[bananaPeels,pdPeels].flatMap(A=>A.map(o=>({A,o,a0:Math.atan2(o.y-R.cy,o.x-R.cx),r0:Math.hypot(o.x-R.cx,o.y-R.cy),dl:Math.round(_bcH(o.x,o.y)*25)}))); }   // đồ vật địch để lại trên sân (vỏ chuối…) cũng bị cuốn vào
   if(R.foes) for(const q of R.foes){ const u=q.u; if(!u || u.dead) continue; const s=Math.min(1,Math.max(0,(rt-130-q.dl)/100)), e=s*s*(3-2*s);   // meme địch bị cuốn xoáy vào tâm
@@ -12564,7 +12565,8 @@ function _bcRiftOver(f,B){ const R=B.rift; if(!R) return; const rt=B.t-BC_SPIN_T
       VfxGL.boltSet(ctx,R.cx,R.cy,a,L,2.2,sd*11+i,{core:'#fffaf0',rim:'#ffc35c',glow:'rgba(190,120,255,0.28)'}); } ctx.globalAlpha=1; }
   ctx.restore(); }
 // 💥 bị đánh trúng 3 lần lúc đang xoay: về ảnh gốc, lát bánh văng thành vụn, khựng 0.5s bốc khói như máy hỏng (B.jam) rồi đi tiếp, nhặt lát khác
-function _bcBreak(f){ const B=f._bc; if(!B || !B.px) return; B.px=0; B.t=0; B.hits=0; bcPx=null; bcDark=0; B.jam=BC_JAM_T; B.jx=f.x; B.jy=f.y; f.vx=f.vy=0;
+function _bcMusicStop(){ if(_bcInterSfx){ try{ _bcInterSfx.pause(); _bcInterSfx.currentTime=0; }catch(e){} _bcInterSfx=null; } }
+function _bcBreak(f){ const B=f._bc; if(!B || !B.px) return; B.px=0; B.t=0; B.hits=0; bcPx=null; bcDark=0; B.jam=BC_JAM_T; B.jx=f.x; B.jy=f.y; f.vx=f.vy=0; _bcMusicStop();   // 🌌 gãy nghịch lý = mất nhạc
   try{ if(B.snd){ B.snd.pause(); B.snd.currentTime=0; } }catch(e){} B.snd=null;
   bcFx.push({k:'crumbs',x:f.x,y:f.y-f.size*0.4,t:0,T:40,s:tick}); bcFx.push({k:'crumbs',x:f.x+f.size*0.3,y:f.y-f.size*0.2,t:0,T:40,s:tick+7});
   playSample('hit_heavy',0.7);   /* tiếng gãy kêu NGAY (cine_impact to nhất ở 0.96s → nghe trễ) */ addShake(8,10);
@@ -12573,17 +12575,17 @@ function _bcBreak(f){ const B=f._bc; if(!B || !B.px) return; B.px=0; B.t=0; B.hi
 function _bcWorldTick(){
   for(let i=bcFx.length-1;i>=0;i--) if(++bcFx[i].t>=bcFx[i].T) bcFx.splice(i,1);
   if(!bcPx) return; const f=bcPx.f, B=f._bc;
-  if(f.dead){ try{ if(B.snd) B.snd.pause(); }catch(e){} B.px=0; bcPx=null; bcDark=0; return; }   // chết giữa lúc xoay → huỷ
+  if(f.dead){ try{ if(B.snd) B.snd.pause(); }catch(e){} _bcMusicStop(); B.px=0; bcPx=null; bcDark=0; return; }   // chết giữa lúc xoay → huỷ
   B.t++;
   f.x=B.x0; f.y=B.y0; f.vx=f.vy=0;
   const k=Math.min(1,B.t/BC_SPIN_T);
-  if(B.t<BC_SPIN_T){ const I=_bcI(B.t); if(B.t%6===0 && I>0.15) addShake(1+11*I,6); if(B.t===2) B.snd=playSample('bc_spin',0.65,BC_BANG_AT/60);   // 🔊 động cơ rít to dần đúng suốt màn quay
+  if(B.t<BC_SPIN_T){ const I=_bcI(B.t); if(B.t%6===0 && I>0.15) addShake(1+11*I,6); if(B.t===2){ B.snd=playSample('bc_spin',0.65,BC_BANG_AT/60); _bcMusicStop(); _bcInterSfx=playSample('bc_interstellar',1.0); }   // 🌌 (anh 16/12) Interstellar phát NGAY LÚC BẮT ĐẦU XOAY (trước: lúc mở lỗ hổng), to hơn (0.45 → 1.0); bị đánh gãy là tắt   // 🔊 động cơ rít to dần đúng suốt màn quay
     if(B.t===Math.round(BC_SPIN_T*0.75)-36 || B.t===Math.round(BC_SPIN_T*0.93)-36) playSample('bc_zap',0.35+0.25*I);   // bc_zap to nhất ở 0.6s → phát sớm 36 tick cho đỉnh rơi đúng mốc   // ⚡ 2 tiếng chập điện là đủ (anh chê lộn xộn 5/11)   // ⚡ điện chập dày dần theo đèn chớp
   }
   if(B.t>=BC_SPIN_T && B.t<BC_SPIN_T+BC_RIFT_T) _bcRiftTick(f,B,B.t-BC_SPIN_T);
   if(B.t===BC_BANG_AT+BC_STAR_T){ playSample('bc_bang',1.0); playSample('ep3_end_boom',0.8); addShake(26,40); bcBangT=tick; }   // 🔊 nổ có cả dải cao (ep3_end_boom chỉ toàn trầm <200Hz → loa điện thoại gần như câm) + lớp trầm cũ   // 💥 1 tiếng nổ duy nhất   // 💥 vì sao BÙNG NỔ → trắng
   if(B.t===BC_BANG_AT){   // 🌟 hút xong: tối đen, sinh ra 1 vì sao (vũ trụ mới) — xoá sổ mọi địch còn sót
-    playSample('l2p_rumble',0.5); bcStarT=tick;   // 🔊 trước nổ: 1 tiếng ầm dâng vừa phải (bỏ tiếng gồng Saiyan)
+    bcStarT=tick;   // (anh 16/12) không còn pha vì sao tích lực → bỏ tiếng ầm dâng trước nổ, nổ luôn
     // xoá sổ như Hollow Purple: không xác, không mảnh vỡ · anh dặn 5/11: XUYÊN MỌI skill bất tử / cứu mạng / tách thân (dùng cờ của Sus Cat — _susEject)
     for(const u of fighters) if(u!==f && !u.dead && u.team!==f.team){ u._mwErased=true; try{ _stopFighterSfx(u); }catch(e){} _susEject(u,f); if(!u.dead){ u.hp=0; u.dead=true; u._deathTick=tick; } }
     for(const u of _summonFoes(f.team)){ _susEject(u,f); if(!u.dead){ u.hp=0; u.dead=true; } }
@@ -12671,7 +12673,7 @@ function _bcStarDraw(s){ const C=ctx.canvas, Wc=C.width, Hc=C.height, U=Math.min
 // ☀️ sau Big Bang: mọi thứ loé trắng tinh — không sàn, không viền, không chữ — chỉ còn Bread Cat dạng ổ bánh mì lơ lửng giữa nền trắng,
 //    thanh máu hiện ∞ (anh dặn 2/11)
 function _bcWhiteDraw(){ if(bcBangT==null) return; const v=tick-bcBangT, wk=1;
-  if(v<BC_FLASH_T){ _bcStarDraw(BC_STAR_T+v); const C=ctx.canvas, U=Math.max(C.width,C.height), e=1-Math.pow(1-v/BC_FLASH_T,2.2), r=U*(0.06+1.05*e), cx=C.width/2, cy=C.height*0.46;   // 💥 vì sao bùng ra trắng xoá
+  if(v<BC_FLASH_T){ const C=ctx.canvas, U=Math.max(C.width,C.height), e=1-Math.pow(1-v/BC_FLASH_T,2.2), r=U*(0.06+1.05*e), cx=C.width/2, cy=C.height*0.46;   // 💥 vì sao bùng ra trắng xoá
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.7,'rgba(255,255,255,1)'); g.addColorStop(0.86,'rgba(170,225,255,0.85)'); g.addColorStop(1,'rgba(120,200,255,0)');
     ctx.fillStyle=g; ctx.fillRect(0,0,C.width,C.height); ctx.restore(); return; }   // trắng xoá NGAY (anh dặn 3/11: nổ là xung quanh trắng xoá) — chậm thì sân nguyên vẹn hiện lại
   if(wk>0.5){ for(const id of ['bottomCtaMsg','mechInfoWrap']){ const el=document.getElementById(id); if(el && el.style.display!=='none') el.style.display='none'; }   // 2 ô này trận sau tự bật lại lúc vào trận
