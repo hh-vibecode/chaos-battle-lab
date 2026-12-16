@@ -5,15 +5,13 @@
 - Thay người: **Chill Guy = người TẤN CÔNG**, **Depressed = người ĂN ĐÒN**.
 - **Effect dùng được NGUYÊN càng tốt** (chỉ xoá người gốc, đặt meme vào).
 
-## ⭐ Dáng Chaos Chill (anh dặn 14/12 tối — LÀM SAU, xong cảnh 1 đã)
-- 🖤 (anh 16/12, THAY bản "trưởng thành cơ bắp" bên dưới — 3 bản nháp đó anh không lấy) **DẠNG HẮC ÁM kiểu Gon nổi điên**: "giữ form đầu của Chill, còn lại nó hắc ám
-  kiểu nét vẽ như này" (mẫu: Gon rage Netflix — bóng đen, mắt trắng phát sáng; bản phác mực r/HunterXHunter — thân đen nét cào, tóc dài bốc thẳng, tay dài, đứng dạng chân).
-  Cả thân đen kịt nét mực cào xước, mắt TRẮNG phát sáng không con ngươi, lông lởm chởm bốc thẳng lên, tay dài móng sắc, áo quần chỉ còn mảnh rách. Model sheet: `tools/anime2d/ref/fin2/chaos_model.webp` (khi anh duyệt).
-- Chaos Chill = **DẠNG TRƯỞNG THÀNH** của Chill Guy, kiểu Gon hoá người lớn trong Hunter x Hunter: cao lớn hẳn, cơ bắp,
-  tai / lông dài bốc ngược lên, mặt vẫn là Chill Guy (mõm dài, mũi đen to, mắt lim dim → mở trừng). Lý do anh chọn: là dáng MỚI
-  nên **vẽ linh hoạt** được mọi tư thế / góc (2D GPT model sheet riêng), thay cho "bóng đen viền đỏ giữ nguyên dáng Chill thường" ghi trong kịch bản.
-- Chỉ lấy Ý (hoá trưởng thành, áp lực khủng khiếp, tóc dài bốc lên), KHÔNG chép thiết kế / áo / mặt của Gon — vẫn là Chill Guy (áo len xám rách, quần jean, giày đỏ…).
-- Việc khi làm: model sheet `chaos_model` (GPT, skill `anime-2d` mục 3a, ref = `chill_model` + mô tả trưởng thành) → anh duyệt → các tư thế cho 2.3–2.7 + chỗ thay người trong 4 đoạn UNO.
+## ⭐ Dáng Chaos Chill — ✅ ANH CHỐT 16/12 ("bản 2 ngầu đét")
+- Model: `tools/anime2d/ref/fin2/chaos_model.webp` (phông xanh, dáng chồm lao sang phải). Mọi key vẽ mới lấy ảnh này làm `--ref`.
+- = dạng **SULONG** (tộc Mink, One Piece) + **HẮC ÁM** (Gon nổi điên, HxH), nét Madhouse: thân CƠ BẮP đen kịt, cơ khắc bằng viền sáng TRẮNG sắc cạnh; bờm ĐEN dài viền trắng
+  MỌC LIỀN từ đầu, gáy, vai, lưng, cẳng tay, tung ngược theo gió; mắt trắng loé không con ngươi; móng vuốt; cổ áo len rách, quần jean rách thành quần đùi, giày vải. Vệt đỏ thẫm rơi dọc.
+- Giữ của Chill: mõm dài, mũi đen to, 2 tai, NỤ CƯỜI NHẾCH.
+- Đã thử và anh chê, đừng quay lại: gầy trơ xương ("gầy quá, lực vào") · thân đen trơn như hình cắt · tóc dựng cột / tóc xoã rời ("tóc k gắn vào người") · dáng đứng thẳng.
+- Chỉ lấy Ý, không chép nhân vật / đồ của HxH, One Piece.
 
 ## 4 đoạn trong Kho VFX (`meme-anime-lab/lab/kho-vfx.json`, nhóm `hon-loan`, đều "cần xoá tay khi dùng")
 Nguồn: YouTube Shorts `smcNfL89brM` (When you win in UNO No Mercy — Legendary Jay). File: `D:\meme-anime-lab-videos\kho-vfx\<id>\cat.mp4` (+ R2 `kho-vfx`). Cả 4 là video DỌC 1440×2560.
@@ -36,7 +34,7 @@ Bảng phân cảnh cảnh 2: `prompts/kich-ban/fin2-ket.md` (2.3 xích đứt h
 (2.6 quật Chud không dùng đoạn nào — giữ như bảng phân cảnh.)
 
 ## Cách làm
-- Skill `ghep-canh`: xoá người thật trong từng khung, tô meme vào CÙNG KIỂU khung đó (bảng màu, viền, bóng đen / trắng), giữ nguyên hiệu ứng. Chaos Chill = bóng đen viền đỏ, mắt trắng đỏ, vẫn nhận ra dáng / áo (chốt ở kịch bản). Depressed dùng hình 2D `tools/anime2d/ref/painmeow_*` hoặc bóng.
+- Skill `ghep-canh`: xoá người thật trong từng khung, tô meme vào CÙNG KIỂU khung đó (bảng màu, viền, bóng đen / trắng), giữ nguyên hiệu ứng. Chaos Chill = model chốt 16/12 (mục ⭐). Depressed dùng hình 2D `tools/anime2d/ref/painmeow_*` hoặc bóng.
 - Cảnh 2 là đoạn 2D → khung UNO chêm vào giữa, chỗ chuyển là cú cắt có chủ đích (loé trắng / impact / cận mắt), không hoà tan.
 
 ## Phải xử lý (em soát 14/12)

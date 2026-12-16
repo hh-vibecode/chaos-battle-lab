@@ -15,8 +15,11 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 1
 > bỏ hẳn nền (đen / trắng / màu chiêu). Chỉ vẽ chi tiết môi trường khi nó là một PHẦN của đòn (tường bị đấm vỡ, mặt đất nứt) — và chỉ đúng chỗ đó.
 > 🎨 (anh 16/12) Môi trường cảnh combat CHỈ CẦN ĐƠN GIẢN, miễn **TÔNG NỀN TRÙNG với cảnh phim** đang dựng (lấy 2–3 màu chủ đạo của trời / đất ở phần phim kiểu cũ ngay trước – sau đoạn 2D) → cắt qua lại 2D ↔ phim cũ không bị lệch màu.
 >
-> 🖤 Chaos Chill = DẠNG HẮC ÁM (anh 16/12, mẫu Gon rage): GIỮ HÌNH ĐẦU Chill (mõm dài, mũi to, 2 tai), còn lại cả thân ĐEN KỊT nét mực cào xước,
-> mắt TRẮNG phát sáng (không con ngươi), lông dài lởm chởm bốc THẲNG lên, tay dài buông thấp, móng sắc, áo quần chỉ còn mảnh rách hoà vào khối đen.
+> ⚫⚪ (anh 16/12 "cảnh đánh dồn dập thành art đen trắng luôn kèm effect, trông cho chất và khác biệt") PHA ĐÁNH DỒN DẬP = **ART ĐEN TRẮNG nét mực + EFFECT**:
+> nhân vật + nền chuyển đen trắng (code ở khâu dựng: xám → ép tương phản thành nét mực, nền giấy trắng / đen), effect vẽ SAU lớp đen trắng. Vào pha: cắt qua impact frame;
+> ra pha: loé trắng về màu phim. Clip AI cũng ép đen trắng → che lệch màu giữa các khung. ❓ CHỜ ANH CHỐT: effect giữ MÀU (mỗi nhân vật 1 màu riêng) hay cũng trắng / đỏ;
+> những đoạn nào tính là "dồn dập".
+> 🖤 Chaos Chill (anh chốt 16/12): `tools/anime2d/ref/fin2/chaos_model.webp`, mô tả + thứ anh đã chê ở `docs/notes/fin2-chaos-no-mercy.md` mục ⭐.
 
 > ⚔️ (16/12) Cảnh GIAO TRANH: làm BẢNG KEYFRAME trước (6 key / đòn) rồi mới vẽ — `docs/notes/lam-phim.md` mục 0. Đoạn đổi dáng liên tục
 > được lấp bằng AI video (Seedance 2, key đầu / key cuối, vidIQ — hỏi anh + báo credit); mục 4c bên dưới là cách lấp bằng code khi không dùng AI.

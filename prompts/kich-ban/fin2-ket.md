@@ -38,6 +38,7 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 | 1.8 | 1 thân hình nhảy vào chắn trước Chill (chỉ thấy bóng đen) → nổ trắng màn | ngược sáng | 2D | |
 
 ## Cảnh 2 — Gigachad ngã xuống · CHAOS Chill Guy (`fin2c2`, ~75s)
+> ⚔️ (16/12) Bảng keyframe combat 2.3 → 2.7: `prompts/kich-ban/fin2c2-keyframe.md`.
 > 🃏 (anh 14/12) Đoạn Chaos Chill PHẢI chêm cả 4 đoạn "UNO No Mercy" trong Kho VFX (`unm-vo`, `unm-set`, `unm-khoi`, `unm-trang`): Chill = người tấn công, Depressed = người ăn đòn, effect giữ nguyên càng tốt → `docs/notes/fin2-chaos-no-mercy.md`.
 | # | Chuyện gì → phản ứng | Máy | Kiểu | Khung |
 |---|---|---|---|---|
@@ -110,7 +111,7 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 
 ## Khung phác đã vẽ (14/12) — chỗ còn lệch kịch bản, SỬA khi dựng thật
 - KB02: Chill phải còn bị xích và nằm SAU lưng Gigachad (khung phác vẽ đứng trước, không xích).
-- KB04: Chaos Chill phải đen kịt cả áo quần như KB03 (khung phác còn giữ màu áo quần).
+- KB03, KB04: dáng Chaos cũ, thay bằng `chaos_model` (anh chốt 16/12).
 - KB14: cột sáng phong ấn chiếu từ mặt đất LÊN (khung phác có đầu nhọn chĩa xuống).
 - KB15: bỏ vách núi tạc mặt người ở hậu cảnh.
 

@@ -78,6 +78,7 @@ Video mẫu anh gửi 16/12 (Neji vs Yuji, 96s) cũng làm kiểu này: AI sinh 
 ### 🧹 Môi trường cảnh combat (anh 16/12) + khuôn 2D MADHOUSE
 - Môi trường quá phức tạp = gây rối, không cần thiết → LƯỢC GIẢN TỐI ĐA, dồn vào 2 nhân vật + effect. Chỉ cần đơn giản (trời trơn + đất trơn, hoặc nền trơn / dải tốc độ),
   miễn **tông nền TRÙNG với cảnh phim** đang dựng (2–3 màu chủ đạo của phần phim trước – sau). Chi tiết môi trường chỉ vẽ khi nó là phần của đòn (tường vỡ, đất nứt).
+- ⚫⚪ (anh 16/12) Pha đánh DỒN DẬP = art ĐEN TRẮNG nét mực + effect (chi tiết + câu còn chờ anh chốt: skill `anime-2d` đầu file).
 - Mọi đoạn 2D theo nét MADHOUSE (khuôn One Punch Man mùa 1; dạng hắc ám kiểu Gon nổi điên HxH 2011) → câu lệnh ở skill `anime-2d`.
 
 ### 🎬 Ngữ pháp video mẫu Neji vs Yuji (soi lại 16/12, 2 bảng khung) → bám cái này khi làm combat
