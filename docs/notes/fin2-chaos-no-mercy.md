@@ -6,6 +6,9 @@
 - **Effect dùng được NGUYÊN càng tốt** (chỉ xoá người gốc, đặt meme vào).
 
 ## ⭐ Dáng Chaos Chill (anh dặn 14/12 tối — LÀM SAU, xong cảnh 1 đã)
+- 🖤 (anh 16/12, THAY bản "trưởng thành cơ bắp" bên dưới — 3 bản nháp đó anh không lấy) **DẠNG HẮC ÁM kiểu Gon nổi điên**: "giữ form đầu của Chill, còn lại nó hắc ám
+  kiểu nét vẽ như này" (mẫu: Gon rage Netflix — bóng đen, mắt trắng phát sáng; bản phác mực r/HunterXHunter — thân đen nét cào, tóc dài bốc thẳng, tay dài, đứng dạng chân).
+  Cả thân đen kịt nét mực cào xước, mắt TRẮNG phát sáng không con ngươi, lông lởm chởm bốc thẳng lên, tay dài móng sắc, áo quần chỉ còn mảnh rách. Model sheet: `tools/anime2d/ref/fin2/chaos_model.webp` (khi anh duyệt).
 - Chaos Chill = **DẠNG TRƯỞNG THÀNH** của Chill Guy, kiểu Gon hoá người lớn trong Hunter x Hunter: cao lớn hẳn, cơ bắp,
   tai / lông dài bốc ngược lên, mặt vẫn là Chill Guy (mõm dài, mũi đen to, mắt lim dim → mở trừng). Lý do anh chọn: là dáng MỚI
   nên **vẽ linh hoạt** được mọi tư thế / góc (2D GPT model sheet riêng), thay cho "bóng đen viền đỏ giữ nguyên dáng Chill thường" ghi trong kịch bản.

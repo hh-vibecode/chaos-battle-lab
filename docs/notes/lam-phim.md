@@ -75,6 +75,11 @@ Chỉ đưa ảnh mẫu + câu lệnh tả cả pha = AI TỰ biên đạo:
 Khoá keyframe trước thì AI chỉ còn việc nối → giữ đúng bên, đúng dáng, đúng nhịp mình muốn.
 Video mẫu anh gửi 16/12 (Neji vs Yuji, 96s) cũng làm kiểu này: AI sinh từng pha + người cắt nhanh, chèn impact frame trắng đen, chữ, giọng.
 
+### 🧹 Môi trường cảnh combat (anh 16/12) + khuôn 2D MADHOUSE
+- Môi trường quá phức tạp = gây rối, không cần thiết → LƯỢC GIẢN TỐI ĐA, dồn vào 2 nhân vật + effect. Chỉ cần đơn giản (trời trơn + đất trơn, hoặc nền trơn / dải tốc độ),
+  miễn **tông nền TRÙNG với cảnh phim** đang dựng (2–3 màu chủ đạo của phần phim trước – sau). Chi tiết môi trường chỉ vẽ khi nó là phần của đòn (tường vỡ, đất nứt).
+- Mọi đoạn 2D theo nét MADHOUSE (khuôn One Punch Man mùa 1; dạng hắc ám kiểu Gon nổi điên HxH 2011) → câu lệnh ở skill `anime-2d`.
+
 ### 🎬 Ngữ pháp video mẫu Neji vs Yuji (soi lại 16/12, 2 bảng khung) → bám cái này khi làm combat
 - **1 nền duy nhất cả trận**: sa mạc phẳng + trời xanh trơn, màu phẳng, ít chi tiết → AI không phải vẽ lại cảnh mỗi clip, khung nào cũng khớp nhau.
 - **Màu phẳng 2 tông, nét mảnh, mặt trơn**: không bóng đổ phức tạp, không glow phủ. Chỉ có hiệu ứng màu mạnh khi ra chiêu (xanh lam chakra, đỏ máu).

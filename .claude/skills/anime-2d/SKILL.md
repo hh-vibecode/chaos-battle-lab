@@ -1,9 +1,22 @@
 ---
 name: anime-2d
-description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MAPPA / JJK (chuẩn style anh chốt 14/12/2026 sau bản thử Pain Cat Shinra Tensei) — GPT chuyển meme gốc sang nhân vật anime 2D giữ đúng mặt, vẽ khung chính + nền cùng nét, code lo máy quay / impact frame / bụi / vòm lực / mưa / sét theo nhịp "on 2s", xuất mp4 kèm tiếng. Dùng cho Final Part 2 và mọi cảnh anh bảo "làm kiểu anime / vẽ 2D / chuyển sang 2D đánh nhau", kể cả đoạn 2D CHÈN GIỮA phim dựng kiểu cũ (trộn 3D + 2D). Windows + Mac.
+description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 16/12/2026: khuôn One Punch Man mùa 1 + dạng hắc ám kiểu Gon nổi điên HxH 2011; thay chuẩn MAPPA / JJK 14/12) — GPT chuyển meme gốc sang nhân vật anime 2D giữ đúng mặt, vẽ khung chính + nền cùng nét, code lo máy quay / impact frame / bụi / vòm lực / mưa / sét theo nhịp "on 2s", xuất mp4 kèm tiếng. Dùng cho Final Part 2 và mọi cảnh anh bảo "làm kiểu anime / vẽ 2D / chuyển sang 2D đánh nhau", kể cả đoạn 2D CHÈN GIỮA phim dựng kiểu cũ (trộn 3D + 2D). Windows + Mac.
 ---
 
-# Phim anime 2D (chuẩn style 14/12/2026)
+# Phim anime 2D (chuẩn style MADHOUSE — anh chốt 16/12/2026)
+
+> ⭐ (anh 16/12 "từ giờ lấy đấy làm khuôn, mọi 2D mình làm ra sẽ theo hướng studio đó") KHUÔN = **MADHOUSE, One Punch Man mùa 1**
+> (đạo diễn Shingo Natsume, thiết kế nhân vật Chikashi Kubota). Dạng hắc ám / nổi điên = kiểu **Gon nổi điên HxH 2011** (cũng Madhouse).
+> Mẫu đã tải (KHÔNG đưa vào repo — bản quyền): `D:\meme-anime-lab-videos\ref-madhouse-opm\` (Saitama vs Genos `km2OPUctni4`, Saitama vs Boros `ErXfj3sbIfU`, bảng khung `*_sheet.jpg`).
+> Câu lệnh STY mới ở mục 3 (đã thay chữ MAPPA / JJK). Chỉ học NÉT / ÁNH SÁNG / NHỊP, không chép nhân vật, áo, mặt của OPM / HxH.
+>
+> 🧹 (anh 16/12 "cảnh môi trường quá phức tạp gây rối, không cần thiết") **MÔI TRƯỜNG LƯỢC GIẢN TỐI ĐA**: dồn hết mắt người xem vào 2 nhân vật đang đánh + effect.
+> Nền = 1–2 mảng màu phẳng (trời trơn + mặt đất trơn / nền đen / nền trắng / dải tốc độ), không nhà cửa chi tiết, không vật lặt vặt. Pha đánh dồn dập có thể
+> bỏ hẳn nền (đen / trắng / màu chiêu). Chỉ vẽ chi tiết môi trường khi nó là một PHẦN của đòn (tường bị đấm vỡ, mặt đất nứt) — và chỉ đúng chỗ đó.
+> 🎨 (anh 16/12) Môi trường cảnh combat CHỈ CẦN ĐƠN GIẢN, miễn **TÔNG NỀN TRÙNG với cảnh phim** đang dựng (lấy 2–3 màu chủ đạo của trời / đất ở phần phim kiểu cũ ngay trước – sau đoạn 2D) → cắt qua lại 2D ↔ phim cũ không bị lệch màu.
+>
+> 🖤 Chaos Chill = DẠNG HẮC ÁM (anh 16/12, mẫu Gon rage): GIỮ HÌNH ĐẦU Chill (mõm dài, mũi to, 2 tai), còn lại cả thân ĐEN KỊT nét mực cào xước,
+> mắt TRẮNG phát sáng (không con ngươi), lông dài lởm chởm bốc THẲNG lên, tay dài buông thấp, móng sắc, áo quần chỉ còn mảnh rách hoà vào khối đen.
 
 > ⚔️ (16/12) Cảnh GIAO TRANH: làm BẢNG KEYFRAME trước (6 key / đòn) rồi mới vẽ — `docs/notes/lam-phim.md` mục 0. Đoạn đổi dáng liên tục
 > được lấp bằng AI video (Seedance 2, key đầu / key cuối, vidIQ — hỏi anh + báo credit); mục 4c bên dưới là cách lấp bằng code khi không dùng AI.
@@ -38,20 +51,30 @@ Bản thử: `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "�
    Python: Windows `D:/tools/rea-video/.venv/Scripts/python.exe` · Mac `python3` (cần Pillow + numpy, ffmpeg).
 
 ## 3. Câu lệnh GPT chuẩn (skill `ve-anh-gpt`, `bash tools/x/gpt-image.sh`)
-Đuôi style dùng chung (STY): `simple, flat, clean shapes, hand-drawn anime cel, bold ink lineart, 2-tone flat cel shading, NOT 3D, NOT a photo, NOT painterly, NOT AI art, no glow, no texture noise, no extra details.`
+Đuôi style dùng chung (STY): `Madhouse TV anime look (One Punch Man season 1), simple, clean shapes, hand-drawn anime cel, sharp thin-to-thick ink lineart, 2-tone hard-edged cel shading with light hatching in shadows, NOT 3D, NOT a photo, NOT painterly, NOT AI art, no glow, no texture noise, no extra details.`
 
 a) Model sheet (từ ảnh gốc, `--green --size 1024x1536`) — PHẢI mở đầu bằng câu ghi đè, vì script tự kèm "chỉ được đổi góc / tư thế":
 ```
 ART STYLE CONVERSION IS REQUESTED (this overrides 'keep look'): redraw this exact cat from the reference photo as a 2D hand-drawn TV ANIME character,
-in the style of modern Japanese action anime (Jujutsu Kaisen / MAPPA look): confident bold black ink lineart with varied line weight, flat cel shading
-with only 2 tones per color and hard-edged shadow shapes, a few sharp fur tufts drawn as clean line strokes (not painted fur texture).
+in the style of Madhouse TV action anime (One Punch Man season 1 look): sharp, clean black ink lineart that goes thin-to-thick, angular hard-edged
+cel shadows (2 tones per color) plus a few thin hatching lines in the shadow areas, crisp highlights, strong dramatic contrast; fur tufts as sharp clean
+line strokes (not painted fur texture).
 KEEP the identity exactly: <liệt kê mặt, vệt lông, mắt, mũi, râu, đồ, cách đứng như ảnh gốc>. Front view, full figure like the reference. <STY>
 ```
 b) Tư thế mới (`--ref model --green --size 1024x1536`): `Same anime cat character as the reference (identical face, markings, eyes, outfit, same 2D anime cel style and lineart). NEW POSE + ANGLE: <góc máy: low-angle / over-the-shoulder…>, <tư thế>, <phối cảnh mạnh kiểu anime nếu cần>. Real cat paw with paw pads, no human hand, no fingers. <toàn thân / nửa người> fully inside the frame. <STY>`
 c) Cận mặt / mắt (`--ref model --size 1536x1024`, không green): `EXTREME CLOSE-UP cinematic anime shot of the eyes only: a wide horizontal frame filled edge to edge by the face from <..> down to <..>, <biểu cảm>. The frame is filled entirely by the face (no background visible). <STY>`
-d) Nền (`--size 1536x1024`): `Anime background art for a TV action anime (MAPPA / Jujutsu Kaisen background style): <cảnh>. <chỗ để nhân vật, ghi "empty, nobody on it">. NO characters, NO people, NO rain, NO lightning. Wide cinematic 16:9, <đường chân trời>. simple, flat, minimal detail, clean shapes, hand-drawn anime cel background, 2-3 tones per surface, ink outlines, NOT AI art, no glow, no texture noise, no clutter, no text.`
+d) Nền (`--size 1536x1024`): `MINIMAL anime background for a Madhouse TV action anime: <cảnh, CHỈ 1–2 mảng lớn: trời trơn + mặt đất trơn>. NO buildings detail, NO small objects. <chỗ để nhân vật, ghi "empty, nobody on it">. NO characters, NO people, NO rain, NO lightning. Wide cinematic 16:9, <đường chân trời>. simple, flat, minimal detail, clean shapes, hand-drawn anime cel background, 2-3 tones per surface, ink outlines, NOT AI art, no glow, no texture noise, no clutter, no text.`
    Mưa / sét / khói động / lửa / bụi = CODE, không cho GPT vẽ dính vào nền (luật phim 20/11).
 e) Nền biến thể: `SAME anime background art style, same palette and same <trời> as the reference image, but <thay đổi>…` + `--ref nền chính`.
+
+## 3x. Ngữ pháp MADHOUSE — One Punch Man mùa 1 (soi 48 khung Saitama vs Genos, 16/12)
+- **Nhân vật**: nét đen mảnh, sắc, nhấn đậm ở chỗ khuất; bóng cel 2 tông mép cứng + 1 mảng sáng bóng nhỏ; mặt nghiêm = thêm vài nét gạch bóng (hatching). Mắt là điểm nhấn màu (vàng phát sáng tròng đen).
+- **Nền**: CHỈ 2–3 khối lớn (vách đá, mặt đất, trời xanh đậm + mây trắng mảng to), màu đậm đà, không vật nhỏ → khớp luật lược giản. Nền đất = vân bụi mờ nhẹ.
+- **Đòn nặng**: nổ VÀNG – CAM trắng loá ở tâm + tia lửa nhỏ, mảnh vỡ là KHỐI ĐEN sắc cạnh bay toả; vết cháy đỏ rực rãnh nứt trên đất; bụi trắng xám khối mềm cuộn.
+- **Tốc độ**: nhân vật nhoè MOTION BLUR ngang cả khối (không vẽ rõ dáng) + vệt sáng; nhiều pha máy xoay nghiêng / lộn ngược (cận mặt lộn đầu, nhìn từ dưới lên trời).
+- **Nhấn cảm xúc**: thẻ chữ đỏ trên nền đen (kiểu chữ 死) → kênh mình dùng cho TÊN CHIÊU; khung 2 tông đỏ – đen có vết nứt cho impact.
+- **Hài ↔ nghiêm**: Saitama nét đơn giản (mắt chấm) cạnh đối thủ vẽ rất kỹ — đổi độ chi tiết theo nhịp truyện (Chill thường đơn giản → Chaos chi tiết / hắc ám).
+- Dạng HẮC ÁM (Gon nổi điên, HxH 2011): thân thành khối đen nét mực cào, mắt trắng phát sáng, tóc dài bốc thẳng; nền tối giản (đen / xám), chỉ còn mắt + viền sáng.
 
 ## 4. Ngữ pháp hình (đã thử, giữ đúng)
 - **On 2s**: mọi thứ "vẽ" (hạt mưa, vạch tốc độ, mảnh vỡ xoay, rung máy, sét) đổi mỗi 2 nhịp — dùng `on2(f)` / `shake()` / `rng(seed+on2(f))`. Máy phóng / lia mượt từng nhịp được.
