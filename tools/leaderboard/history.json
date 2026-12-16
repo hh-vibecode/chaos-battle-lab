@@ -2888,6 +2888,17 @@
    "t": 35.7,
    "src": "render",
    "at": "2026-12-16T02:34:06.376Z"
+  },
+  {
+   "title": "Bread Cat vs Jotaro Cat",
+   "k": "bread cat vs jotaro cat",
+   "win": [
+    "breadcat"
+   ],
+   "seed": 10,
+   "t": 35.7,
+   "src": "render",
+   "at": "2026-12-16T02:38:32.213Z"
   }
  ]
 }
