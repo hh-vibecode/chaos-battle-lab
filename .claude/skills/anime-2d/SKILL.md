@@ -100,6 +100,13 @@ e) Nền biến thể: `SAME anime background art style, same palette and same <
   · `speed_bg` (nền tốc độ cho pha lao / tràng đòn) · `zoom_blur` · `dir_blur` · `chroma` · `glow` (chỉ vùng rất sáng) · `grade` · `ripple_rings` (Rinnegan / chấn động).
 - `tip(spr, side)` + `put_at(...)`: đặt ĐẦU nắm đấm / đệm chân đúng điểm va chạm (tính từ hình, không đặt mò) — tia va chạm nổ ĐÚNG chỗ chạm.
 
+### 💥 4b+ (anh 16/12 "cần mấy cái effect nó thật là LỰC") — bộ effect NẶNG, mẫu `canh_fin2_2a.py`
+- Mỗi cú lớn xếp đủ lớp theo nhịp: 1 nhịp ÂM BẢN / tối sầm chỉ còn điểm chạm (`neg`) → nổ gai lõi trắng (`blast`) + luồng áp lực (`cone`) → sóng chấn bẻ cong (`ring`) + nhoè phóng
+  (`zoom_blur` ≥ 13 mẫu) → mảnh vỡ nhiều cỡ, có mảnh TO lao sát máy (`near_shards`) → đất bật tung (`slabs`), đá nhấc lên (`rocks_up`), bụi khổng lồ (`boomdust`). Rung 24–30px rồi tắt dần.
+- Môi trường phải chịu hậu quả: nhà GÃY ĐÔI (nửa trên đổ), đất cày thành rãnh lật 2 mép, cột bụi cao hơn nhà.
+- Lỗi đã gặp: tách RGB ở vành sóng → viền CẦU VỒNG, phá chất đen trắng (để ca = 0) · gai nổ đều → thành BÔNG HOA (góc + độ dài phải lệch, vài gai rất dài) · sóng chấn vẽ SAU nhân vật
+  làm gãy chân / mặt → vẽ trước khi đặt nhân vật · bụi nhỏ rời → như viên bi · tiếng có đoạn dạo đầu → đo điểm nổ rồi cắt `ss`.
+
 ## 4c. Giao tranh 2D (mẫu canh_gojo_pain_2d.py)
 - Mỗi meme 3–4 hình: đứng thủ · lao · đòn (đấm / đá / chặn) · trúng đòn bật văng. Ảnh GPT vẽ 1 hướng, hướng kia `flip()`.
 - Nhịp mẫu: đối mặt 0.6s → lao (nền tốc độ + bóng mờ) 0.5s → VA CHẠM (2 nhịp gạch mực + tia + sóng chấn + bụi chân) 0.4s
