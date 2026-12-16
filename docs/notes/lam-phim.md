@@ -75,6 +75,40 @@ Chỉ đưa ảnh mẫu + câu lệnh tả cả pha = AI TỰ biên đạo:
 Khoá keyframe trước thì AI chỉ còn việc nối → giữ đúng bên, đúng dáng, đúng nhịp mình muốn.
 Video mẫu anh gửi 16/12 (Neji vs Yuji, 96s) cũng làm kiểu này: AI sinh từng pha + người cắt nhanh, chèn impact frame trắng đen, chữ, giọng.
 
+### 🎬 Ngữ pháp video mẫu Neji vs Yuji (soi lại 16/12, 2 bảng khung) → bám cái này khi làm combat
+- **1 nền duy nhất cả trận**: sa mạc phẳng + trời xanh trơn, màu phẳng, ít chi tiết → AI không phải vẽ lại cảnh mỗi clip, khung nào cũng khớp nhau.
+- **Màu phẳng 2 tông, nét mảnh, mặt trơn**: không bóng đổ phức tạp, không glow phủ. Chỉ có hiệu ứng màu mạnh khi ra chiêu (xanh lam chakra, đỏ máu).
+- **Cỡ cảnh xoay vòng, mỗi shot 0,5–2s, cắt cứng**: toàn (2 người nhỏ xa nhau, bụi) → trung 2 người đấu tay → cận nắm đấm / cánh tay + VFX → qua vai từ sau lưng → thấp hất lên lúc lao / gồng.
+- **Lao = vệt tốc độ**: thân nhoè thành vệt đen ngang khung, không vẽ dáng chạy → đỡ lỗi dáng (khớp luật "pha nhanh = vệt, không sprite").
+- **Trúng đòn nặng = cột bụi khổng lồ + đá văng tảng to**, người bị đánh mờ trong bụi; máy ĐỨNG YÊN cho bụi nở 1–2s.
+- **Đấu tay trung cảnh**: 2 người đứng cố định 2 bên, tay nhoè chuyển động (smear), vài tia máu đỏ; KHÔNG đổi bên.
+- **Chiêu đặc trưng**: 1 hình khối rõ (vòm cầu xanh, xoáy, sóng) — gọn, đúng 1 thứ, không chồng nhiều lớp.
+- Người dựng chèn thêm: chữ phụ đề, giọng kể (kênh mình KHÔNG lấy 2 thứ này), impact frame, tiếng.
+
+### 📝 MẪU CÂU LỆNH AI VIDEO CHO 1 PHA COMBAT (Seedance 2, khung đầu + khung cuối)
+Viết TIẾNG ANH, đúng thứ tự 5 khối. 1 câu lệnh = 1 pha giữa 2 key (thường K2 lấy đà → K5 theo đà), 4s.
+```
+[1 STYLE] 2D Japanese TV anime fight scene, flat 2-tone cel shading, clean thin lineart, flat colors,
+simple flat background (same as first frame), 24fps animated on 2s, sharp motion smears on fast limbs.
+[2 SHOT] <cỡ cảnh: wide / medium two-shot / close-up on fist / low angle / over-the-shoulder>,
+camera <locked | slow push-in | quick pan following the dash>. <A> stays on the LEFT facing right,
+<B> stays on the RIGHT facing left for the whole clip.
+[3 ACTION theo giây] 0.0–0.8s: <A> <lấy đà: crouches, pulls fist back>.
+0.8–1.2s: <A> <ra đòn: lunges in, body a dark speed-streak>.
+1.2–1.6s: <CHẠM: fist hits B's cheek/guard>, hit-stop, shockwave ring of dust.
+1.6–4.0s: <B> <phản ứng: is knocked back, skids on the ground, dust trail>, ends exactly on the last frame pose.
+[4 PHYSICS/VFX] heavy impact: huge tan dust cloud and big rock chunks flying, ground cracks;
+<màu chiêu nếu có, 1 thứ thôi>.
+[5 KEEP] Keep both characters' faces, outfits and colors exactly as in the first frame.
+No side swapping, no morphing, no extra limbs, no human hands on animal characters (round dog paws),
+no text, no logo, no camera spin, no scene change.
+```
+- Khối 3 là quan trọng nhất: chia theo GIÂY đúng bảng keyframe (6 key) → AI không tự biên đạo. Mỗi khoảng chỉ 1 động tác.
+- Pha đỡ – phản đòn: thêm "B blocks with forearm at 1.2s, then counters with ..." — vẫn ghi rõ ai bên nào.
+- Pha lao: "<A> becomes a horizontal dark speed-streak across the frame" thay vì tả dáng chạy.
+- Câu chặn cuối (khối 5) LUÔN giữ nguyên, kể cả khi thử MiniMax.
+- Lưu câu lệnh đã dùng vào bảng keyframe của cảnh (cột "lấp khung giữa") để làm lại / sửa từ đó.
+
 ### Vẽ key bằng GPT (skill `ve-anh-gpt`)
 - `--ref` = MODEL SHEET của meme (không lấy ảnh gốc mỗi lần) + nếu có cảnh mẫu thì thêm khung mẫu làm khuôn dáng / góc.
 - Đoạn 2D anime: câu lệnh chuẩn ở skill `anime-2d` mục 3b. Đoạn ảnh gốc: "same photographic meme texture, NOT 3D".

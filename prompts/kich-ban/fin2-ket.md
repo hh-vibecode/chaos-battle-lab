@@ -90,7 +90,7 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 | 6.1 | Depressed quỵ. Quả cầu nứt, xúc tu đâm ra tua tủa. Depressed + Ninja hét giữ phong ấn | cận ↔ toàn | 2D | |
 | 6.1a | (anh thêm 16/12) Giữ không nổi: xúc tu đập, quả cầu phình ra; Ninja / Depressed / Doge gồng, chân trượt lùi, máu mũi. "We can't hold it any longer!" → "Is there any plan?!" | cận từng mặt, cắt nhanh | CŨ | |
 | 6.1b | Doge ngẩng lên, nhếch mép: "There is. We still have HIM." → cắt thẳng sang Kamui | cận Doge | CŨ | |
-| 6.2 | KAMUI xoáy mở → Boxing Cat bước ra **FARM AURA** (~1,5–2s, nhịp hài trước cú lớn): giữa đất đá đang rơi nó đứng tạo dáng ngầu, gió thổi tung, aura phừng, đá rơi quanh không chạm → rồi mới lao ra, chạy xuyên đất đá rơi, nhảy qua từng tảng | máy chạy theo | 2D | |
+| 6.2 | ⭐ (anh 16/12) TỪ ĐÂY SANG 2D LUÔN, giữ 2D liền tới hết 6.6 (Friend bị xoáy nuốt). KAMUI xoáy mở → Boxing Cat bước ra **FARM AURA** (~1,5–2s, nhịp hài trước cú lớn): giữa đất đá đang rơi nó đứng tạo dáng ngầu, gió thổi tung, aura phừng, đá rơi quanh không chạm → rồi mới lao ra, chạy xuyên đất đá rơi, nhảy qua từng tảng | máy chạy theo | 2D | |
 | 6.3 | CLAP → Boxing đổi chỗ, đứng ngay dưới đáy quả cầu | 1 nhịp cắt | 2D | |
 | 6.4 | Sợi sáng vàng từ từng meme nằm xuống chạy về nắm đấm (kiểu All Might) | ngước cực thấp | 2D | KB13 |
 | 6.5 | Lặng 0,4s → UPPERCUT: cả quả cầu bay khỏi hành tinh, mây khoét thành lỗ tròn | dọc lên trời | 2D | |
@@ -118,5 +118,5 @@ Dài dự kiến ~6 phút, chia 6 cảnh = 6 file riêng (không tự nối).
 1. Máu / thương tích: KHÔNG cần né, làm bình thường, nhưng NHẸ NHÀNG, không quá căng (có thể có chút máu / vết thương kiểu anime, không cận cảnh ghê).
 2. Gigachad: tia laze BẮN MẤT NỬA NGƯỜI → phần còn lại TAN DẦN thành tro; lúc hồi sinh = QUAY NGƯỢC đúng đoạn đó.
 3. KHÔNG làm đoạn thử trước → dựng thẳng theo thứ tự từ cảnh 1, xong cảnh nào đưa anh xem cảnh đó (mỗi cảnh 1 file riêng).
-4. (anh 14/12 trưa) 2D CHỈ dùng cho giao tranh CHILL GUY vs DEPRESSED (1.3–1.4, 2.3–2.7, 3.1, 3.3, 3.4), và LỒNG VÀO vài khoảnh khắc như cú đấm cuối của Boxing Cat (6.4–6.5), cú nện sao băng của Doge (5.7). MỌI phần còn lại dựng kiểu CŨ (ảnh meme gốc) → cột "Kiểu" trong bảng trên phải đọc theo dòng này.
+4. (anh 14/12 trưa) 2D CHỈ dùng cho giao tranh CHILL GUY vs DEPRESSED (1.3–1.4, 2.3–2.7, 3.1, 3.3, 3.4), và LỒNG VÀO vài khoảnh khắc như cú đấm cuối của Boxing Cat (6.4–6.5 → anh 16/12 MỞ RỘNG: 2D từ lúc Boxing bước ra khỏi Kamui 6.2 tới khi dịch chuyển được Friend đi 6.6; 6.1–6.1b vẫn CŨ), cú nện sao băng của Doge (5.7). MỌI phần còn lại dựng kiểu CŨ (ảnh meme gốc) → cột "Kiểu" trong bảng trên phải đọc theo dòng này.
    Trạng thái (14/12 chiều): CHỜ ANH BẢO mới làm tiếp, làm TỪNG ĐOẠN ngắn, anh duyệt xong mới sang đoạn sau. Cách chia đoạn + đồ đã có: docs/notes/viec-do-14-12-fin2.md.
