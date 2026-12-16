@@ -36802,13 +36802,13 @@ function loop(){
   }
 
   // white hit flash overlay — brief on big hits
-  if(!bxIsle && !jyZ && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn
+  if(!bxIsle && !jyZ && bcBangT==null && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn · 🍞 (16/12) Bread Cat nổ trắng: lớp loé khung sân lộ thành ô vuông trắng → tắt
     // 🏝️ sân đã vỡ mất thì KHÔNG loé theo khung sân (03/12: lộ mảng trắng vuông mép thẳng) — loé cả màn ở _bxQuakeDraw
     ctx.fillStyle=`rgba(255,255,255,${(screenShake.str-5)/30})`;
     ctx.fillRect(0,0,W,H);
   }
   // KO chớp sáng (mạnh ở đầu rồi tắt)
-  if(koZoom>0.55 && !bxIsle && !jyZ){ ctx.fillStyle=`rgba(255,255,255,${(koZoom-0.55)*0.9})`; ctx.fillRect(0,0,W,H); }
+  if(koZoom>0.55 && !bxIsle && !jyZ && bcBangT==null){ ctx.fillStyle=`rgba(255,255,255,${(koZoom-0.55)*0.9})`; ctx.fillRect(0,0,W,H); }
   if(_worldFx) ctx.restore();
   // 🎁 Rick Roll / 🕺 UIA Hiphop: cả 2 tự vẽ trực tiếp bằng toạ độ world (W/H) giống hệt fighters — PHẢI chạy TRƯỚC
   // khi đóng camera (dòng dưới), nếu không ở Solo 1vs1 (camera bám + zoom theo 2 đấu thủ) chúng sẽ vẽ lệch hẳn ra
