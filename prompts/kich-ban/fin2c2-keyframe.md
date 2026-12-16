@@ -1,8 +1,8 @@
 # Final Part 2 · Cảnh 2 — BẢNG KEYFRAME combat Chaos Chill vs Depressed
-> Trạng thái (16/12 tối): **Đ1 BẢN 4 = GPT key + 4 CLIP SEEDANCE 2 + code** (anh: "xài seedance nhé, minimax chất lượng k ổn", "cứ cân các đoạn m cần, t cho m tự xử lý"), 428 khung = 17,8s, CHỜ ANH XEM. Đ2, Đ3 chưa làm.
+> Trạng thái (16/12 tối): **Đ1 BẢN 5 = GPT key + 4 CLIP SEEDANCE 2 + 2 CLIP KLING (biến thân) + code**. Bản 4 anh khen "chất lượng"; bản 5 thay màn biến thân code bằng animation thật (anh: "t muốn n có animation biến thân"), 506 khung = 21,1s, CHỜ ANH XEM. Đ2, Đ3 chưa làm.
 > Dựng: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4` (bảng cảnh `SH` + `CUES` trong file là bản ĐÚNG NHẤT). Luật: `docs/notes/lam-phim.md` · nét: skill `anime-2d`.
 > Hình GPT: `tools/anime2d/ref/fin2/k2_A* · k2_U* (khung effect UNO, GPT VẼ LẠI) · k2_T*`. Không dán clip UNO gốc, không xoá tên tác giả, không commit khung gốc.
-> Clip AI (ngoài repo): `D:\meme-anime-lab-videos\fin2-ai\c2d1_clip1…4.mp4` + khung đầu / cuối `.png` + `f1…f4/` (khung đã phóng nét, làm lại bằng `tools/anime2d/phong_net_ai.py`).
+> Clip AI (ngoài repo): `D:\meme-anime-lab-videos\fin2-ai\c2d1_clip1…4.mp4` + khung đầu / cuối `.png` + `f1…f4/` · biến thân: `bien-than\clipA_kling.mp4, clipB_kling.mp4` + `r_a/r_b/r_c.png` + lệnh `lenh.md` → khung `f5/ f6/` (1080p, không cần phóng nét) (khung đã phóng nét, làm lại bằng `tools/anime2d/phong_net_ai.py`).
 > Model: Chaos `tools/anime2d/ref/fin2/chaos_model.webp` (anh chốt 16/12) · Depressed `tools/anime2d/ref/painmeow_*.webp`.
 
 ## Cách dựng chung (đề xuất)
@@ -12,10 +12,12 @@
 - Trục: 2.3 Chaos TRÁI, Depressed PHẢI. 2.4 Chaos tele ra sau lưng → từ đó Chaos PHẢI, Depressed TRÁI tới hết 2.5.
 - Chia 3 đoạn, duyệt xong đoạn này mới làm đoạn sau: **Đ1** = 2.3 + 2.4 (9s) · **Đ2** = 2.5 tràng 8–10 cú · **Đ3** = 2.6 + 2.7.
 
-## Đ1 bản 4 — nhịp hiện tại (428 khung = 17,8s) · 4 clip Seedance 2 720p 4s = 480 credit, đạt cả 4 ngay lần đầu
+## Đ1 bản 5 — nhịp hiện tại (506 khung = 21,1s) · 4 clip Seedance 2 720p 4s = 480 credit + 2 clip Kling 4.5 1080p 5s = 400 credit, đạt cả 6 ngay lần đầu
 | cảnh (tên trong `SH`) | nguồn |
 |---|---|
-| mat · guc · tay · trang · set · bao · dut · day · muc | tranh GPT + code |
+| mat · tay · muc | tranh GPT + code |
+| **quy** (quỳ, xích, mặt chìm bóng) → tay → **gam** (đứng dậy, NGỬA MẶT GẦM, sóng xung kích, sét, xích đứt) | **KLING A** (r_a → r_b) + âm bản trắng / đỏ lúc bùng, vòng sóng, rung · tiếng gầm `demon_roar2` |
+| **bien** (mực đen lan, phình cơ, lông hoá đen → BỜM BÙNG + cột hào quang đen viền đỏ) | **KLING B** (r_b → r_c) + âm bản lúc bờm bùng, vòng sóng |
 | **tich** (gồng, co gối) → dap (giày nện) → nut (nứt nhìn từ trên) → **lun** (sụp hố) | **CLIP 2** + tranh |
 | **cham3** (slowmo trước trăng) → **bat** (bật khỏi đất) → phong | **CLIP 1** + tranh |
 | matdp · vut · trong · sau | tranh + code |

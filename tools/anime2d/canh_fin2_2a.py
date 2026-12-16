@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-Final Part 2 · cảnh 2 · ĐOẠN Đ1 (9.0s, 2D Madhouse ĐEN TRẮNG) — Chill đứt xích hoá CHAOS -> đấm vỡ khiên Depressed.
+Final Part 2 · cảnh 2 · ĐOẠN Đ1 (~21s, 2D Madhouse ĐEN TRẮNG) — Chill đứt xích hoá CHAOS -> đấm vỡ khiên Depressed.
 Đúng bảng prompts/kich-ban/fin2c2-keyframe.md (21 dòng, 216 khung). Nhân vật + nền đen trắng; effect: Chaos ĐỎ THẪM, Depressed TÍM.
+Biến thân (quy, gam, bien) = 2 clip Kling 4.5 (f5, f6); các cú cần thân chuyển động = 4 clip Seedance (f1-f4).
 Sét / nổ đỏ / mảnh vỡ = CODE (không dùng clip unm-set, unm-vo: clip có tên tác giả cháy cứng).
     python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4
     python tools/anime2d/canh_fin2_2a.py x f=0,20,60
 """
 from a2d import *
 
-SH = Shots([('mat', 12), ('guc', 12), ('tay', 10), ('trang', 14), ('set', 4), ('bao', 18), ('dut', 4), ('day', 26), ('muc', 12), ('tich', 30), ('dap', 9), ('nut', 12), ('lun', 14), ('cham3', 40), ('bat', 15), ('phong', 7), ('matdp', 8), ('vut', 2), ('trong', 12),
+SH = Shots([('mat', 12), ('quy', 12), ('tay', 10), ('gam', 64), ('bien', 80), ('muc', 12), ('tich', 30), ('dap', 9), ('nut', 12), ('lun', 14), ('cham3', 40), ('bat', 15), ('phong', 7), ('matdp', 8), ('vut', 2), ('trong', 12),
             ('sau', 8), ('lay', 22), ('cham', 4), ('do', 2), ('giang', 10), ('vo', 10), ('xuyen', 10), ('vong', 7), ('bay', 12), ('quang', 11), ('van', 22), ('vach', 15), ('noxa', 16), ('het', 18)])
 SEC = lambda n: SH.start[n] / FPS
 RED, RED2 = (186, 14, 28), (96, 4, 14)
@@ -247,69 +248,12 @@ def s_mat(t, f):
     sat = 1.0 if t < 5 else .42
     img = eye_crop(full('fin2/k2_A1', sat=sat), 1.03 + .05 * u + .002 * t)
     return vig(img, .35 + .4 * u)
-def hung(img, t, f, h=.86, cx=.5, by=.97, tone=None, sat=0.0, rat=0):
-    s = sp('fin2/k2_A2', sat=sat); hh = H * h; w = s.width * hh / s.height; x, y = W * cx + rat, H * by
-    wy = y - hh * (1 - WR[1]); lx, rx = x - w / 2 + w * .03, x + w / 2 - w * .03
-    img = chain_to(img, lx, wy, -W * .06, wy - H * .20, px(17)); img = chain_to(img, rx, wy, W * 1.06, wy - H * .20, px(17))
-    return put(img, s, x, y, hh, tone)
-WR = (0, .19)
-def s_guc(t, f):
-    u = max(0, 1 - abs(t - 3) / 4) if t >= 3 else 0
-    sat = .42 if t < 3 else 0.0
-    img = cam(bg(), 1.12 + .04 * u + .003 * t, .5, .56); img = shadow(img, W * .5, H * .955, W * .12)
-    return vig(hung(img, t, f, sat=sat), .4 + .5 * u)
 def s_tay(t, f):
     def mk():   # ảnh dọc: đặt sát trái, nền phẳng kéo dài sang phải -> thấy đủ nắm đấm + xích
         im = full('fin2/chill_wrist'); w2 = round(W * .74); h2 = round(im.height * w2 / im.width); im = im.resize((w2, h2), Image.LANCZOS); y0 = round(h2 * .155); im = im.crop((0, y0, w2, y0 + H))
         o = im.crop((w2 - 2, 0, w2 - 1, H)).filter(ImageFilter.BoxBlur(9)).resize((W, H)); o.paste(im, (0, 0)); return o
     img = cam(_once('tay', mk), 1.03 + .012 * t, .42, .5)
     return vig(offset(img, *shake(f, px(2 + t * 1.3))), .5)
-def s_trang(t, f):
-    a = full('fin2/k2_A1'); b = full('fin2/k2_A3')
-    img = eye_crop(a if t < 3 else b, 1.08 + .05 * ease_out(clamp01((t - 3) / 8)))
-    img = eyelids(img, .08 if t < 2 else .34 if t < 3 else min(1, .55 + .45 * ease_out((t - 3) / 3)), INK)
-    if t in (4, 5): return blend(img, (255, 255, 255), .75 if t == 4 else .35)
-    if t > 5:   # mắt trắng loé
-        img = glow(img, thr=244, radius=16, k=.55)
-    return vig(offset(img, *shake(f, px(4) if t < 10 else 0)), .55)
-def s_set(t, f):
-    img = cam(bg(.66), 1.2, .5, .52); gx, gy = W * .5, H * .93; big = t in (4, 5, 6, 7, 12, 13)
-    if big: img = blend(img, (255, 255, 255), .82 if t in (4, 5, 12) else .45)
-    if t >= 4: img = smoke(img, [(gx + (i - 5) * px(88), gy + px(26), px(70 + 4 * (t - 4) + 34 * ((i * 2) % 3))) for i in range(11)], f, dark=True)
-    img = hung(img, t, f, h=.60, cx=.5, by=.94, tone=((0, 0, 0), 1) if big else ((70, 70, 78), 1), rat=shake(f, px(5))[0])
-    if t >= 4: img = slabs(img, gx, gy + px(10), px(430), ease_out(min(1, (t - 3) / 4)), n=16)
-    for i, (x, s0) in enumerate(((.16, 1), (.83, 2), (.33, 9), (.69, 10))):
-        if s0 <= t < s0 + 4: img = jag_bolt(img, W * x + px(60), -px(20), W * x, H * (.60 + .04 * i), px(9), 200 + i + on2(t), branch=2)
-    if t in (4, 5, 6, 7, 12, 13, 14): img = jag_bolt(img, W * .56, -px(30), gx, gy - H * .50, px(78 if t in (4, 5, 12) else 34), 300 + on2(t), branch=6)
-    if t in (4, 5, 12, 13): img = blast(img, gx, gy - px(6), px(250 if t in (4, 12) else 310), f, 121, sq=.42); img = hung(img, t, f, h=.60, cx=.5, by=.94, tone=((0, 0, 0), 1))
-    if t >= 4: img = smoke(img, [(gx + (i - 4) * px(120), gy + px(70), px(50 + 4.5 * (t - 4) + 16 * ((i + 1) % 3))) for i in range(9)], f, seed=8, dark=True)
-    if t >= 4: img = rocks_up(img, t - 4, n=20, v=20)
-    if t in (5, 13): return offset(neg(img, True, lo=INK, hi=(255, 255, 255)), *shake(f, px(22)))
-    if t >= 4: img = ring(img, gx, gy - px(60), 110 * ((t - 4) % 8 + 1))
-    if t >= 15: img = blend(img, (255, 255, 255), (t - 14) / 4)
-    return offset(vig(img, .3), *shake(f, px(24 if t in (4, 6, 7, 12, 14) else 12) if t >= 4 else px(4)))
-def s_dut(t, f):
-    img = Image.new('RGB', (W, H), (255, 255, 255)); img = lines_in(img, W / 2, H * .5, f, rmin=.42)
-    s = sp('fin2/k2_A2'); img = put(img, s, W / 2, H * .98, H * .9, ((0, 0, 0), 1)); img = links(img, W / 2, H * .48, t)
-    if t < 2: return offset(img, *shake(f, px(12)))
-    a = np.asarray(img.convert('L')) > 110; return offset(Image.fromarray(np.where(a[..., None], np.array(RED, np.uint8), np.array((6, 4, 6), np.uint8)).astype(np.uint8)), *shake(f, px(12)))
-def s_day(t, f):
-    if t < 1: return Image.new('RGB', (W, H), (255, 255, 255))
-    z = 1.0 + .10 * ease_out(t / 26); img = cam(bg(), 1.35, .5, .40)
-    k = ease_out(clamp01((t - 1) / 8)); gy = H * .985
-    img = aura_column(img, W / 2, gy, px(640) * z, f, k=(.5 + .75 * t) if t < 3 else 1 + 1.15 * (1 - k) + .05 * (on2(f) % 4 == 0))
-    img = slabs(img, W * .5, gy - px(34), px(820), ease_out(clamp01((t - 1) / 5)), n=18, seed=131)
-    img = smoke(img, [(W * .5 + (i - 5) * px(130), gy + px(34), px(92 + 40 * ((i * 2) % 3)) + px(6) * min(t, 8)) for i in range(11)], f, seed=6, dark=True)
-    s = chaos('k2_A4'); hh = H * .93 * z; rise = (1 - ease_out(clamp01(t / 7))) * H * .16
-    img = put(img, s, W * .5, gy + H * .035 * z + rise, hh, ((0, 0, 0), .75) if t < 3 else None)
-    img = smoke(img, [(W * (.04 + .115 * i), gy + px(70), px(84 + 34 * ((i * 2) % 3))) for i in range(9)], f, seed=9, dark=True)
-    img = red_fall(img, -f, 12)
-    img = rocks_up(img, t, 141, n=22, v=15)
-    if t < 3: img = blend(img, (255, 255, 255), .6 - .25 * (t - 1))
-    if t in (3, 4): return offset(neg(img, False, hi=(255, 255, 255) if t == 3 else RED, thr=95), *shake(f, px(26)))
-    if t < 12: img = ring(img, W / 2, H * .62, 115 * t, band=90, amp=34)
-    if t < 9: img = zoom_blur(img, W / 2, H * .8, .16 * (1 - t / 9), 13)
-    return offset(vig(img, .25), *shake(f, px(max(6, 26 - t * 1.6))))
 def crack_lines(img, x, y, u, seed=44, n=9, L=230):
     r = rng(seed)
     def dr(d):
@@ -532,15 +476,6 @@ def plate(n, t, z0=1.42, z1=1.06, z2=1.12, T=14, fx=.5, fy=.5, snap=5):
     z = z0 + (z1 - z0) * ease_out(clamp01(t / snap)) if t < snap else z1 + (z2 - z1) * clamp01((t - snap) / max(1, T - snap))
     return cam(im, z, fx, fy)
 def jolt(t, big=30, k=3.0, lo=3): return px(max(lo, big - k * t))
-def s_bao(t, f):
-    img = plate('k2_U1', t, 1.5, 1.04, 1.14, 18, .5, .58)
-    if t in (0, 8): return offset(neg(img, t == 8, thr=120), *shake(f, px(30)))
-    if t < 5: img = zoom_blur(img, W * .5, H * .74, .12 * (1 - t / 5), 13)
-    for i, x in enumerate((.10, .27, .74, .91)):
-        if (t + i * 2) % 7 < 2: img = jag_bolt(img, W * x + px(50), -px(20), W * x, H * .80, px(22), 410 + i + on2(t), branch=3)
-    img = rocks_up(img, t, 144, n=24, v=20, smax=32, near=0)
-    if t in (1, 9): img = flash(img, .6)
-    return offset(img, *shake(f, jolt(t % 8, 28, 2.6, 8)))
 def s_muc(t, f):
     img = plate('k2_U2', t, 1.0, 1.10, 1.34, 12, .60, .42, 3)
     if t < 2: return offset(neg(img, t == 0, thr=128), *shake(f, px(20)))
@@ -606,6 +541,42 @@ def ai(c, i, con=1.0, lo=0, pink=False):
     k = ('ai', c, int(i), con, lo, pink)
     for o in [o for o in _C if o[0] == 'ai' and o != k]: del _C[o]   # chỉ giữ 1 khung (RAM)
     return _once(k, mk)
+def _ramp(*parts):
+    """ghép bảng khung nguồn: (đầu, cuối, bước) -> danh sách khung clip"""
+    out = []
+    for a, b, st in parts:
+        n = int(round((b - a) / st)); out += [a + round(i * st) for i in range(n)]
+    return out
+GAM = _ramp((0, 36, 3))
+GAM2 = _ramp((36, 60, 1.5), (60, 68, 1), (68, 84, 1), (84, 120, 1.5))   # 16 + 8 + 16 + 24 = 64
+BIEN = _ramp((0, 36, 1.5), (36, 60, 2), (60, 84, 1), (84, 112, 1.4))    # 24 + 12 + 24 + 20 = 80
+G_BURST, G_SNAP, B_ERUPT = 22, 47, 35
+B_THR = 62   # khung bùng bờm rất tối: ngưỡng thấp để âm bản ra mảng gọn, không lấm tấm   # nhịp (t) : sóng xung kích bung · xích đứt · bờm bùng
+def s_quy(t, f):
+    """CLIP KLING A (đầu): quỳ, bị xích, mặt chìm trong bóng — chỉ run vai, máy ép vào chậm"""
+    img = cam(ai(5, GAM[t], 1.12, 6), 1.06 + .006 * t, .5, .56)
+    return vig(offset(img, *shake(f, px(1 + .4 * t))), .45)
+def s_gam(t, f):
+    """CLIP KLING A: đứng dậy -> NGỬA MẶT GẦM -> sóng xung kích toả -> sét, đá bay -> xích đứt (mực đỏ)"""
+    z = 1.10 - .04 * ease_out(t / 22) if t < G_BURST else 1.16 - .14 * ease_out(clamp01((t - G_BURST) / 6))
+    img = cam(ai(5, GAM2[t], 1.12, 6), z, .5, .52 if t < G_BURST else .50); cx, cy = W * .5, H * .40
+    if t in (G_BURST, G_BURST + 1): return offset(neg(img, t == G_BURST, hi=(255, 255, 255) if t == G_BURST else RED, thr=110), *shake(f, px(34)))
+    if t < G_BURST: return vig(offset(img, *shake(f, px(2 + .25 * t))), .40 - .2 * t / G_BURST)
+    if t < G_BURST + 10: img = ring(img, cx, cy, 150 * (t - G_BURST - 1), band=110, amp=34); img = zoom_blur(img, cx, cy, .10 - .009 * (t - G_BURST), 13)
+    if G_SNAP <= t < G_SNAP + 4: img = zoom_blur(img, cx, H * .45, .045 - .012 * (t - G_SNAP), 11)   # xích đứt: giật máy (không flash: đỏ hoá hồng)
+    k = jolt(t - G_BURST - 2, 30, 2.4, 7) if t < G_SNAP else jolt(t - G_SNAP, 24, 2.4, 6)
+    return offset(vig(img, .25), *shake(f, k))
+def s_bien(t, f):
+    """CLIP KLING B: mực đen lan từ cổ tay -> phình cơ, lông hoá đen -> BỜM BÙNG thẳng lên + cột hào quang đen viền đỏ -> hạ cằm đứng"""
+    z = 1.02 + .06 * ease_out(clamp01(t / B_ERUPT)) if t < B_ERUPT else 1.14 - .10 * ease_out(clamp01((t - B_ERUPT) / 8)) + .03 * clamp01((t - 50) / 30)
+    img = cam(ai(6, BIEN[t], 1.10, 6), z, .5, .48); cx, cy = W * .5, H * .45
+    if t in (B_ERUPT, B_ERUPT + 1): return offset(neg(img, t == B_ERUPT, hi=(255, 255, 255) if t == B_ERUPT else RED, thr=B_THR), *shake(f, px(36)))
+    if t < B_ERUPT:   # mỗi nhịp phình là 1 gợn sóng nhỏ trong bụi
+        if t % 8 < 3: img = ring(img, cx, H * .78, 300 + 160 * (t % 8), band=70, amp=-16, sq=.5)
+        return vig(offset(img, *shake(f, px(5 + .3 * t))), .30)
+    if t < B_ERUPT + 10: img = ring(img, cx, cy, 160 * (t - B_ERUPT - 1), band=120, amp=38); img = zoom_blur(img, cx, H * .30, .12 - .011 * (t - B_ERUPT), 13)
+    img = red_fall(img, f, 10)
+    return offset(vig(img, .30), *shake(f, jolt(t - B_ERUPT - 2, 30, 2.0, 4)))
 def s_tich(t, f):
     """CLIP 2: gồng, đá nhấc lên, CO GỐI cao -> nện xuống. Code thêm: lực hút vào người, nền tối dần, máy ép sát"""
     M_ = [10 + round(t_ * 2.2) for t_ in range(13)] + list(range(39, 51)) + [53, 56, 58] + [59, 60]; u = t / 29
@@ -681,12 +652,19 @@ def frame(f):
 CUES = [
     ('cine_heart', .12, 1.0, {'len': 1.35, 'fout': .15}),
     ('ep3_chain', SEC('tay'), .9, {'len': .42, 'fout': .05}),
-    ('holy_thunder', SEC('set') + .08, .8, {'len': .7, 'fout': .2}),
-    ('thunder_big', SEC('bao'), .75, {'len': 1.1, 'fout': .4}),
-    ('holy_thunder', SEC('bao') + 8 / FPS, .8, {'len': .4, 'fout': .15}),
-    ('ep3_chain', SEC('dut') - .04, .9, {'ss': .78, 'len': .5, 'fout': .2}),
-    ('cine_deep_impact', SEC('dut'), .9, {'len': 1.2, 'fout': .6}),
-    ('se_aura', SEC('day') + .02, 2.6, {'ss': .34, 'len': 1.75, 'fout': .4}),
+    ('l2p_rumble', SEC('gam'), .5, {'len': 1.0, 'fin': .15, 'fout': .2}),
+    ('ep3_chain', SEC('gam') + 8 / FPS, .6, {'len': .4, 'fout': .1}),
+    ('demon_roar2', SEC('gam') + (G_BURST - 3) / FPS, 1.0, {'len': 2.5, 'fout': .7}),
+    ('cine_deep_impact', SEC('gam') + G_BURST / FPS, 1.0, {'len': 1.1, 'fout': .5}),
+    ('thunder_big', SEC('gam') + G_BURST / FPS, .7, {'len': 1.0, 'fout': .4}),
+    ('holy_thunder', SEC('gam') + (G_BURST + 12) / FPS, .7, {'len': .5, 'fout': .2}),
+    ('ep3_chain', SEC('gam') + G_SNAP / FPS, .9, {'ss': .78, 'len': .5, 'fout': .2}),
+    ('kn_explode_crunch', SEC('gam') + G_SNAP / FPS, .6, {'ss': .4, 'len': .4, 'fout': .2}),
+    ('ep3_dark', SEC('bien'), .8, {'len': 1.0, 'fout': .3}),
+    ('l2p_riser', SEC('bien') + 10 / FPS, .8, {'ss': 1.70, 'len': (B_ERUPT - 10) / FPS, 'fout': .03}),
+    ('cine_deep_impact', SEC('bien') + B_ERUPT / FPS, .9, {'len': .9, 'fout': .4}),
+    ('gf_boom', SEC('bien') + B_ERUPT / FPS, .55, {'ss': .3, 'len': 1.2, 'fout': .6}),
+    ('se_aura', SEC('bien') + B_ERUPT / FPS, 2.6, {'ss': .34, 'len': 1.75, 'fout': .4}),
     ('ep3_whoosh', SEC('muc'), .8, {'len': .4, 'fout': .1}),
     ('l2p_riser', SEC('tich') - .02, .9, {'ss': 1.70, 'len': 1.25, 'fout': .03}),
     ('ep3_whoosh', SEC('tich') + 14 / FPS, .6, {'len': .4, 'fout': .1}),
