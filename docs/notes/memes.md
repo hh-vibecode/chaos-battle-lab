@@ -495,14 +495,20 @@
 - Tiếng: `cy_hello` · `cy_howareyou` · `cy_omg` · `cy_bird` (myinstants, cắt theo mốc chữ Whisper) · `cy_skyfall` + `cy_skyslam` = file anh gửi "Kaido jumps from the sky"
   tách đôi tại 2.09s (rơi / va chạm), đã lọc tạp âm (highpass 35 + afftdn + nén); SND_LUFS khai thấp 4 dB để to hơn tiếng thường (anh: "tăng sound"). Bỏ "Fine, thank you" (anh).
 - Bộ chiêu (anh chốt 12/12 tối, lần 3): BƠI NHƯ TRONG HỒ — đầu hướng theo chiều bơi (bơi xuống chúi đầu xuống), mỗi sải: tay duỗi qua đầu → quạt mạnh xuống
-  → vọt tới 1 đoạn → lướt chậm dần; gần cạnh thì LỘN NGƯỜI 2 chân ĐẠP vào cạnh bơi hướng khác (`_cySwim`, `_cyBox`). Đánh thường: vẫy tay tát 36 khi sát địch.
-  🚀 NGƯ LÔI (`_cyRamStep`): cú húc sẵn sàng (hồi 4s) thì tự bơi ra cạnh gần nhất → đạp cạnh, địch trong bán kính nửa sân → lao thẳng húc 150 đẩy văng
-  → húc xong LỘN NGƯỜI ĐẠP VÀO ĐỊCH như đạp tường rồi bơi đi. "Hellooo everynyan… how are you?" chỉ là tiếng nói thỉnh thoảng lúc bơi (~6s), gần ngưỡng chiêu cuối
-  thì thôi nói + ngắt câu đang nói dở khi chiêu cuối bắt đầu. ĐÃ BỎ: lướt ra sau lưng (anh: "lướt hỏng tư thế"), cú vả mạnh, bong bóng hỏi-đáp.
+  → vọt tới 1 đoạn → lướt chậm dần; gần cạnh thì LỘN NGƯỜI 2 chân ĐẠP vào cạnh bơi hướng khác (`_cySwim`, `_cyBox`).
+  🍜 TAY MÌ (anh 16/12 — BỎ ngư lôi "lỗi lắm" + bỏ tát sát người): vào tầm TRUNG (mép tới mép ≤ 0.95 × 3.1 size) thì DỪNG, ĐỨNG THẲNG, quất CẶP 2 tay thay nhau
+  liên tục: 20 dame / quật, tốc 2.5 (24 tick / quật), tay 1 vòng cung PHÍA TRÊN, tay 2 PHÍA DƯỚI, tay nào quất thì thân nghiêng nhẹ về bên tay đó; trúng thì địch văng lùi
+  theo dame (`_cyKnock`, như `_jyKnock`). Vùng đứng có TRỄ (vào ≤0.75 tầm, ra >1.25 tầm; địch lùi thì lướt nhẹ tới, vẫn đứng) → không lật người bơi lại giữa 2 cú quất.
+  Tay vươn VẼ RIÊNG (`_cyNoodleUnder` / `_cyNoodle1`, móc ngay trước khi vẽ thân trong game.js): đa giác theo đường cong trong toạ độ ẢNH GỐC, đúng màu + viền tay gốc
+  (`CY_ARMG`: ruột #fddc5c, viền nâu 8.5 / rộng 40 trên ảnh 1100), nằm DƯỚI thân (vai khuất), đổi toạ độ sân → ảnh bằng phép biến đổi thật của khung (`f._cyWxf`).
+  Tay rảnh dang nhẹ (thế thủ) cho tay mì từ sau lưng vươn qua không trùng chỗ. Khống chế CỨNG: tay mì đứng im; choáng thường: hỏng đòn, rút tay về.
+  Tiếng: `cy_stretch` (myinstants 'Luffy arm stretch' 0.42–0.82s) lúc vươn · `cy_whip` (myinstants 'Johnny Test Whip Crack' 0.41–0.71s) lúc trúng.
+  "Hellooo everynyan… how are you?" chỉ là tiếng nói thỉnh thoảng lúc bơi (~6s), gần ngưỡng chiêu cuối thì thôi nói + ngắt câu đang nói dở khi chiêu cuối bắt đầu.
+  Tên "Chiyo-chichi" hiện 1 dòng (anh 16/12): `_nameParts` chỉ tách biệt hiệu ở " - " có dấu cách, gạch nối trần là 1 phần của tên.
 - Chiêu cuối I WISH I WERE A BIRD (dưới 20% máu, 1 lần, ~5.4s): cận mặt 1.1s + 7 gương mặt OMG bật quanh + tiếng "Oh my god" → vừa phóng lên RẤT CAO (2.2s, xuyên viền trên) vừa nói
   "I wish I were a bird", dừng trên đỉnh tới khi nói xong (1.25s, gần hết câu mới lật đầu) → lao xuống như THIÊN THẠCH 0.83s gia tốc chậm → nhanh (vỏ lửa Blender `CY_FX_meteor`,
   tiếng rơi Kaido dài đúng cú lao) → 300 dame + pit Blender to + mảnh sàn → còn đúng 1 MÁU (đủ giết địch thì Chiyo thắng). Lúc trên trời: `_cyAir` → `_sdGone` (không bị nhắm / không ăn đòn).
-- Cân (12/12 tối, bản ngư lôi): Popcat bất tử 1158 dame/25s · vs Huh Cat thua (Huh còn 184 / 334).
+- Cân (16/12, bản tay mì): Popcat bất tử 1430 dame/25s (trên chuẩn 1000–1200 — số dame / tốc theo anh chốt) · vs Huh Cat 3/6, trận nào cũng sát (Chiyo thắng còn 1 máu sau thiên thạch).
 - Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh) · × Meowl (thấy chim thật).
 
 ## ⭐ Jotaro Cat (`jotarocat`, anh 14/12/2026) — `js/jotarocat.js` (khối `JT_*` / `_jt*`)

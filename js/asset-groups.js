@@ -243,6 +243,8 @@ window.ASSET_GROUP={
 "assets/img/chiyochichi/CY_CLOSE.webp": "chiyochichi",
 "assets/img/chiyochichi/CY_FX_meteor.webp": "chiyochichi",
 "assets/audio/cy_hello.mp3": "chiyochichi",
+"assets/audio/cy_stretch.mp3": "chiyochichi",
+"assets/audio/cy_whip.mp3": "chiyochichi",
 "assets/audio/cy_howareyou.mp3": "chiyochichi",
 "assets/audio/cy_omg.mp3": "chiyochichi",
 "assets/audio/cy_bird.mp3": "chiyochichi",

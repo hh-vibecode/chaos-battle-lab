@@ -1,39 +1,51 @@
 // 🟡 ===== CHIYO-CHICHI — "HELLO EVERYNYAN" (anh 12/12) — khối CY_* / _cy* =====
 // Nguồn meme: cảnh mơ trong anime Azumanga Daioh (Short anh gửi KJJJplS8A6s).
-// Bộ chiêu (anh chốt lại 12/12 tối):
-//   • DI CHUYỂN NHƯ ĐANG BƠI: 2 tay phẩy nhẹ đẩy người trôi nổi, KHÔNG BAO GIỜ chạm cạnh sân.
-//   • Đánh thường DUY NHẤT: VẪY TAY TÁT.
-//   • Mỗi 6s: lướt CỰC NHANH ra sau lưng địch → đứng thẳng VẢ MẠNH 1 cái đẩy văng địch + "Hellooo everynyan… how are you?" (tiếng của chính nó).
-//   • I WISH I WERE A BIRD (dưới 20% máu, 1 lần, gói ~4.7s): cận mặt + nhiều gương mặt "OH MY GOD!" bật quanh (+ tiếng) → phóng lên rất cao (~2s)
-//     → dừng trên đó 0.75s ("…a bird!") → lao xuống như THIÊN THẠCH, gia tốc từ chậm tới nhanh → 300 dame + vỡ 1 mảng lớn ở sàn → còn đúng 1 MÁU.
+// Bộ chiêu (anh chốt 12/12 tối · sửa 16/12):
+//   • DI CHUYỂN NHƯ ĐANG BƠI: quạt tay vọt tới rồi lướt, gần cạnh thì lộn người đạp chân vào cạnh bơi hướng khác.
+//   • 🍜 TAY MÌ (anh 16/12, thay ngư lôi "lỗi lắm" + cú tát sát người): địch vào tầm TRUNG → DỪNG LẠI tại chỗ, đứng thẳng nghiêng về phía địch,
+//     co tay lấy đà → tay VƯƠN DÀI như SỢI MÌ (lượn sóng) quất trúng địch → rút về lượn sóng. Tay vươn VẼ RIÊNG bằng đa giác theo đường cong
+//     (đúng màu + viền tay gốc, nằm DƯỚI thân → vai khuất sau người), tay kia vẫn là ảnh gốc (_cyNoodleUnder).
+//   • Thỉnh thoảng (~6s) vừa bơi vừa nói "Hellooo everynyan… how are you?".
+//   • I WISH I WERE A BIRD (dưới 20% máu, 1 lần, gói ~5.4s): cận mặt + nhiều gương mặt "OH MY GOD!" bật quanh (+ tiếng) → phóng lên rất cao
+//     → dừng trên đó ("…a bird!") → lao xuống như THIÊN THẠCH, gia tốc từ chậm tới nhanh → 300 dame + vỡ 1 mảng lớn ở sàn → còn đúng 1 MÁU.
 // Hình (anh 12/12: "upscale toàn bộ, mờ thế"): vẽ lại TRUNG THÀNH bằng GPT từ clip (ve-anh-gpt) → thân + 2 tay RỜI (tách theo mép thân),
-//   tay xoay quanh vai (bơi / vẫy / vả) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
+//   tay xoay quanh vai (bơi) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const CY = { FIRST: 50,
-  SLAP: 36, SLAP_CD: 58, SLAP_T: 22, SLAP_HIT: 9,                          // vẫy tay tát
-  BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi (anh 12/12: bỏ lướt + bỏ cú vả mạnh)
-  RAM_CD: 240, RAM_FIRST: 150, RAM_DMG: 150, RAM_KB: 32, RAM_SPD: 3.4, RAM_T: 48,   // 🚀 đạp cạnh → địch trong nửa sân thì phóng NGƯ LÔI húc 150 đẩy văng · hồi 4s (sẵn sàng thì tự bơi ra cạnh để đạp)
+  ND_R: 3.1, ND_DMG: 20, ND_CD: 24, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12): tầm với = 3.1 × size (mép tới mép) · 20 dame mỗi quật · tốc 2.5 (24 tick / quật, 2 tay THAY NHAU) · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
+  BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
   SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.22, SW_DRAG: 0.955, SW_KICK: 2.1, SW_TURN: 16 };   // 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
+const CY_ND_T = CY.ND_W + CY.ND_E + CY.ND_H + CY.ND_B;   // 22 tick ≈ 0.37s / 1 tay
 const CY_IMG = {};
 for (const [k, s] of [['body', 'CY_BODY'], ['armL', 'CY_ARM_L'], ['armR', 'CY_ARM_R'], ['close', 'CY_CLOSE'], ['omg', 'CY_OMG'], ['met', 'CY_FX_meteor']]) {
   const im = new Image(); im._noMask = true; im.src = 'assets/img/chiyochichi/' + s + '.webp'; CY_IMG[k] = im; }
 // vai trái / phải trên ảnh thân (điểm ảnh) · pad = lề 2 bên canvas cho tay dang ra (tools: tách tay theo mép thân, xem docs/notes/memes.md)
 const CY_RIG = { pad: 395, L: [89, 405], R: [533, 401], w: 626, h: 1100 };
+// 🍜 tay gốc đo trên ảnh (điểm ảnh 1100 cao): vai → đầu ngón tay buông dọc thân · chỗ tay CHUI vào thân (khuất sau thân) · rộng 40 · viền nâu 8.5 · màu
+const CY_ARMG = { L: { v: [-68, 375], in: [124, 442] }, R: { v: [72, 379], in: [500, 438] }, w: 40, ol: 8.5, fill: '#fddc5c', line: '#4f1f00', bow: 0.058 };
 const CY_MET = { n: 14, cols: 7, px: 448, hx: 0.78 };   // sheet vỏ lửa: đầu lửa ở 78% ngang ô (tools/blender/cy_meteor.py)
-let cyFx = [];   // vật thể thế giới: bóng mờ lúc lướt · vạch vả · mảnh sàn văng · bụi · loé
+let cyFx = [];   // vật thể thế giới: vạch tát · mảnh sàn văng · bụi · loé
 
 const _cyU = () => W / 480;
 const _cyOk = im => !!(im && im.complete && im.naturalWidth);
 const _cyEO = k => { k = Math.max(0, Math.min(1, k)); return 1 - (1 - k) * (1 - k); };
-function _cyS(f) { return f._cy || (f._cy = { cd: CY.FIRST, dcd: CY.BIG_FIRST, rcd: CY.RAM_FIRST, ram: null, slap: null, ult: null, ultDone: false, rot: 0, sw: 0, aL: 0.12, aR: 0.12, hiT: 0 }); }
+const _cyIO = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+function _cyS(f) { return f._cy || (f._cy = { cd: CY.FIRST, dcd: CY.BIG_FIRST, nds: [], nside: 'L', ult: null, ultDone: false, rot: 0, sw: 0, aL: 0.12, aR: 0.12, hiT: 0 }); }
 function _cyFoeOk(o, f) { return o && o.team !== f.team && !o.dead && o.hp > 0 && !(typeof _sdGone === 'function' && _sdGone(o)); }
 function _cyFoes(f) { return [...fighters.filter(o => _cyFoeOk(o, f)), ...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : [])]; }
 function _cyTarget(f) { let e = null, bd = 1e9; for (const o of _cyFoes(f)) { const d = Math.hypot(o.x - f.x, o.y - f.y) + (fighters.includes(o) ? 0 : 400); if (d < bd) { bd = d; e = o; } } return e; }
 function _cyHit(f, o, dmg) { if (fighters.includes(o)) o.takeDamage(dmg, f); else _summonTakeDamage(o, dmg, f); }
 function _cyKB(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _cyU(); o.vx = Math.cos(a) * k * u * 0.6; o.vy = Math.sin(a) * k * u * 0.6; if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 8); }
+// đòn tay mì tầm xa hơn ngưỡng "đòn gần" của _hitReact → bị xếp nhầm đòn xa (chỉ khựng) → ép VĂNG LÙI theo dame như đòn gần (luật anh 15/12, mẫu _jyKnock)
+function _cyKnock(u, a, dmg) {
+  if (!u || u.dead || u.hp <= 0 || (typeof bossCtx !== 'undefined' && bossCtx) || _hardCC(u) || HR_IMMUNE.has(u.type) || (u._arKbT || 0) > 0) return;
+  if ((u.type === 'gigachad' && typeof _gcBig === 'function' && _gcBig(u)) || (u.type === 'berserkcat' && u.hp < u.maxHp * BK_UNSTOP_HP)) return;
+  const m = Math.min(HR_MAX, 1 + HR_K * dmg); if (m <= _hitMul(u)) return;
+  const sp = Math.max(Math.hypot(u.vx, u.vy), (u.topSpeed || 5) * _soloMoveMul() * 0.5);
+  u.vx = Math.cos(a) * sp; u.vy = Math.sin(a) * sp; u._lastAngle = a; u._hrM = m; u._hrT = tick; }
 function _cyReach(f, o) { return Math.hypot(o.x - f.x, o.y - f.y) - f.size - (o.size || 20); }
-function _cyBusy(f) { const B = f._cy; return !!(B && (B.slap || B.ult)); }   // (ngư lôi / lộn người do _cySwim tự lo)
+function _cyBusy(f) { const B = f._cy; return !!(B && ((B.nds && B.nds.length) || B.ult)); }   // (lộn người do _cySwim tự lo)
 function _cyFlying(f) { const U = f._cy && f._cy.ult; return !!(U && U.t >= CY.U_CLOSE + CY.U_CROUCH && !U.hit); }
 // lề sân cho TÂM thân: thân dài ~1.28 size mỗi phía (nằm ngang lúc bơi ngang) → gần chạm cạnh là lộn người đạp chân vào cạnh (anh 12/12)
 function _cyBox(f) { const u = _cyU(), s = f.size; return { x0: s * 1.3 + 4 * u, x1: W - s * 1.3 - 4 * u, y0: s * 1.3 + 4 * u, y1: H - s * 1.3 - 4 * u }; }
@@ -43,45 +55,55 @@ function _cyClamp(f) { const b = _cyBox(f); if (f.x < b.x0) { f.x = b.x0; f.vx =
 // ───────── TICK từng con (gọi trong _updateCore — chạy cả lúc choáng). Trả true = đang tự lo vị trí → game bỏ qua đi lại / kẹp tường / đánh thường
 function _cyTick(f) { const B = _cyS(f);
   if (f.dead) { f._cyAir = false; return false; }
-  if (B.ult) { if (f.flash > 0) f.flash--; if (f._hitFl > 0) f._hitFl--; return _cyUltStep(f, B); }   // (game bỏ qua phần còn lại của update → tự giảm loé đỏ trúng đòn, không thì bị tô đỏ suốt cảnh bay)
+  if (B.ult) { B.pair = 0; if (f.flash > 0) f.flash--; if (f._hitFl > 0) f._hitFl--; return _cyUltStep(f, B); }   // (game bỏ qua phần còn lại của update → tự giảm loé đỏ trúng đòn, không thì bị tô đỏ suốt cảnh bay)
   _cyClamp(f);
   if ((f._introLock || 0) > 0) return false;
-  const cc = (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0);
+  const hard = (typeof _hardCC === 'function' && _hardCC(f)) || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0), cc = hard || (f.stun || 0) > 0;
   if (!B.ultDone && f.hp > 0 && f.hp < (f.maxHp || 1000) * CY.ULT_K && !cc && !(typeof koWinner !== 'undefined' && koWinner) && _cyTarget(f)) { _cyUltStart(f, B); return true; }
   if (B.cd > 0) B.cd--; if (B.dcd > 0) B.dcd--;
   if (B.hiT > 0 && --B.hiT === 0) B.hiAu2 = playSample('cy_howareyou', 0.95);   // "…how are you?" nối sau "Hellooo everynyan"
-  if (cc) { B.slap = null; return false; }
-  if (B.slap) _cySlapStep(f, B);
-  if (_cyBusy(f)) return false;
+  if (hard) return false;   // ⛔ khống chế CỨNG: tay mì đang vươn thì ĐỨNG IM (B.nd.t không chạy → hình không đổi), hết khống chế mới chạy tiếp
+  if (cc) { for (const N of B.nds) N.miss = true; _cyNdStep(f, B); return false; }   // 💫 choáng thường: tay mì hỏng đòn (không dame), vẫn rút về chứ không đơ giữa chừng
+  _cyNdStep(f, B);
   const e = _cyTarget(f); if (!e) return false;
-  if (B.rcd > 0) B.rcd--;
-  if (B.dcd <= 0) { B.dcd = CY.BIG_CD; if (f.hp > (f.maxHp || 1000) * (CY.ULT_K + 0.12)) { B.hiAu = playSample('cy_hello', 0.95); B.hiT = 162; } }   // gần ngưỡng chiêu cuối thì thôi nói (không lẫn vào cảnh thiên thạch)   // 🗣️ thỉnh thoảng vừa bơi vừa nói "Hellooo everynyan… how are you?" (anh 12/12: bỏ lướt + bỏ cú vả mạnh)
-  if (_cyReach(f, e) < MELEE_REACH * 1.25 && B.cd <= 0) { B.slap = { t: 0, e }; B.cd = CY.SLAP_CD; f._lastFacingLeft = e.x < f.x; }
+  if (B.dcd <= 0) { B.dcd = CY.BIG_CD; if (f.hp > (f.maxHp || 1000) * (CY.ULT_K + 0.12)) { B.hiAu = playSample('cy_hello', 0.95); B.hiT = 162; } }   // gần ngưỡng chiêu cuối thì thôi nói (không lẫn vào cảnh thiên thạch)   // 🗣️ thỉnh thoảng vừa bơi vừa nói "Hellooo everynyan… how are you?"
+  if (B.cd <= 0 && !B.turn && (B.pair === 1 || (B.near && _cyReach(f, e) <= f.size * CY.ND_R * 0.95))) _cyNdStart(f, B, e);   // vào ĐÚNG tầm mới quất · luôn quất CẶP 2 tay (tay 1 → tay 2), đứng yên thì quất liên tục
   return false; }
+
+// 🍜 TAY MÌ — logic (vẽ ở _cyNoodleUnder). Điểm chạm = mép địch phía Chiyo, kẹp trong tầm với; trúng rồi thì KHOÁ điểm chạm (địch văng đi, tay rút về từ chỗ đó)
+function _cyNdAim(f, N) { const e = N.e; if (!e || e.dead || e.hp <= 0) return;
+  const dx = e.x - f.x, dy = e.y - f.y, d = Math.hypot(dx, dy) || 1, er = (e.size || 20) * 0.55, lim = f.size * (1 + CY.ND_R) + er, dd = Math.min(d - er, lim);
+  N.cx = f.x + dx / d * dd; N.cy = f.y + dy / d * dd; f._lastFacingLeft = dx < 0; }
+function _cyNdStart(f, B, e) { const side = B.nside || 'L'; B.nside = side === 'L' ? 'R' : 'L';
+  const arc = B.pair === 1 ? -1 : 1; B.pair = B.pair === 1 ? 0 : 1;   // 2 tay quất từ 2 HƯỚNG: tay 1 vòng PHÍA TRÊN, tay 2 vòng PHÍA DƯỚI
+  const N = { side, arc, t: 0, e, hit: false, a0: (side === 'L' ? B.aL : B.aR) ?? 0.15 }; _cyNdAim(f, N); B.nds.push(N); B.cd = CY.ND_CD;
+  playSample('cy_stretch', 0.5, 0.3); }
+function _cyNdStep(f, B) { if (!B.nds.length) return; f.vx *= 0.6; f.vy *= 0.6;   // đứng lại tại chỗ
+  for (const N of B.nds) { N.t++;
+    if (!N.hit) _cyNdAim(f, N);
+    if (N.t === CY.ND_W + CY.ND_E) { N.hit = true; const e = N.e;
+      if (!N.miss && e && !e.dead && e.hp > 0 && !(typeof _sdGone === 'function' && _sdGone(e)) && _cyReach(f, e) <= f.size * CY.ND_R * 1.1) {
+        const a = Math.atan2(e.y - f.y, e.x - f.x); _cyHit(f, e, CY.ND_DMG); if (fighters.includes(e)) _cyKnock(e, a, CY.ND_DMG);
+        playSample('cy_whip', 0.6, 0.28); addShake(2, 4); cyFx.push({ k: 'slapfx', x: N.cx, y: N.cy, a, t: 0, T: 9 }); } } }
+  B.nds = B.nds.filter(N => N.t < CY_ND_T); }
 
 // 🏊 BƠI NHƯ TRONG HỒ (anh 12/12): ĐẦU HƯỚNG THEO CHIỀU BƠI (bơi xuống thì chúi đầu xuống). Mỗi sải: 2 tay duỗi qua đầu → QUẠT mạnh xuống 2 bên
 //    → người VỌT tới 1 đoạn theo hướng đầu → thu tay → lướt trôi chậm dần (tay duỗi thẳng cho thuôn) → sải tiếp. Đổi hướng chủ yếu lúc lướt.
-//    Gần tới cạnh: LỘN NGƯỜI quay đầu rồi 2 chân ĐẠP vào cạnh bật đi hướng khác. Tới sát địch: thôi sải, đứng thẳng lên để tát.
+//    Gần tới cạnh: LỘN NGƯỜI quay đầu rồi 2 chân ĐẠP vào cạnh bật đi hướng khác. Vào tầm TRUNG với địch: thôi sải, đứng thẳng lên (tay mì).
 const _cyAng = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   if (B.hd == null) B.hd = f.team ? Math.PI : 0;
   if (_cyBusy(f)) { f.vx *= 0.6; f.vy *= 0.6; f.x += f.vx; f.y += f.vy; _cyClamp(f); return; }
   const top = (f.topSpeed || 5) * (typeof _soloMoveMul === 'function' ? _soloMoveMul() : 1), b = _cyBox(f);
   const e = _cyTarget(f); let tx = W / 2 + Math.cos(tick * 0.01) * W * 0.25, ty = H / 2 + Math.sin(tick * 0.013) * H * 0.25, near = false;
-  if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y), want = s + (e.size || 20) + MELEE_REACH * 0.7; tx = e.x; ty = e.y; near = d < want + s * 0.4; f._lastFacingLeft = e.x < f.x; }
-  // 🚀 NGƯ LÔI đang lao
-  if (B.ram) { _cyRamStep(f, B, top); return; }
-  // cú húc sẵn sàng → bơi ra cạnh gần nhất để đạp (không dừng lại tát)
-  const seek = e && B.rcd <= 0;
-  if (seek) { const dd = [f.x - b.x0, b.x1 - f.x, f.y - b.y0, b.y1 - f.y], i = dd.indexOf(Math.min(...dd)); near = false;
-    [tx, ty] = i === 0 ? [b.x0 - s * 2, f.y] : i === 1 ? [b.x1 + s * 2, f.y] : i === 2 ? [f.x, b.y0 - s * 2] : [f.x, b.y1 + s * 2]; }
+  let edge = 0, ux = 0, uy = 0;
+  if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y) || 1; edge = d - s - (e.size || 20); ux = (e.x - f.x) / d; uy = (e.y - f.y) / d; tx = e.x; ty = e.y;
+    near = edge <= s * CY.ND_R * (B.near ? 1.25 : 0.75); f._lastFacingLeft = e.x < f.x; }   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
   B.near = near;
   // ↩️ lộn người đạp cạnh
   if (B.turn) { const T = B.turn; T.t++; f.vx *= 0.82; f.vy *= 0.82;
     B.hd = T.a0 + _cyAng(T.a0, T.a1) * _cyEO(Math.min(1, T.t / (CY.SW_TURN * 0.55)));
-    if (T.t === Math.round(CY.SW_TURN * 0.55)) { if (T.ram && T.e && !T.e.dead) T.a1 = Math.atan2(T.e.y - f.y, T.e.x - f.x);   // ngư lôi: nhắm lại đúng chỗ địch lúc đạp
-      B.hd = T.a1; const kv = T.ram ? CY.RAM_SPD : T.off ? CY.SW_KICK * 0.8 : CY.SW_KICK; f.vx = Math.cos(T.a1) * top * kv; f.vy = Math.sin(T.a1) * top * kv; B.sw = CY.SW_REC; B.kick = 10;   // 🦶 đạp cạnh: bật đi
-      if (T.ram) { B.ram = { t: 0, e: T.e }; B.rcd = CY.RAM_CD; playSample('se_whoosh_fast', 0.7, 0.4); }
+    if (T.t === Math.round(CY.SW_TURN * 0.55)) { B.hd = T.a1; f.vx = Math.cos(T.a1) * top * CY.SW_KICK; f.vy = Math.sin(T.a1) * top * CY.SW_KICK; B.sw = CY.SW_REC; B.kick = 10;   // 🦶 đạp cạnh: bật đi
       _cyDust(f.x - Math.cos(T.a1) * s * 1.2, f.y - Math.sin(T.a1) * s * 1.2, 5, 0.8); }
     if (T.t >= CY.SW_TURN) B.turn = null;
     f.x += f.vx; f.y += f.vy; _cyClamp(f); return; }
@@ -90,54 +112,25 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   const wall = (hx < -0.3 && f.x < b.x0 + s * 0.35) ? [1, 0] : (hx > 0.3 && f.x > b.x1 - s * 0.35) ? [-1, 0] : (hy < -0.3 && f.y < b.y0 + s * 0.35) ? [0, 1] : (hy > 0.3 && f.y > b.y1 - s * 0.35) ? [0, -1] : null;
   if (wall && !near) { const dt = hx * wall[0] + hy * wall[1], rx = hx - 2 * dt * wall[0], ry = hy - 2 * dt * wall[1], ta = Math.atan2(ty - f.y, tx - f.x);
     let a1 = Math.atan2(ry, rx); const toT = _cyAng(a1, ta); if (Math.cos(ta - Math.atan2(wall[1], wall[0])) > 0) a1 += toT * 0.6;   // địch ở phía trong sân → bẻ hướng về phía địch
-    const R = Math.max(W, H) * 0.5, ram = !!(e && B.rcd <= 0 && Math.hypot(e.x - f.x, e.y - f.y) <= R);   // địch trong bán kính nửa sân → cú đạp này thành NGƯ LÔI
-    if (ram) a1 = Math.atan2(e.y - f.y, e.x - f.x);
-    B.turn = { t: 0, a0: B.hd, a1, ram, e }; return; }
+    B.turn = { t: 0, a0: B.hd, a1 }; return; }
   // lái đầu về phía muốn tới: chủ yếu lúc lướt, đang quạt tay thì lái ít
   const ph = (B.sw = (B.sw || 0) + 1) % CY.SW_P, want = Math.atan2(ty - f.y, tx - f.x);
   B.hd += Math.max(-1, Math.min(1, _cyAng(B.hd, want) / 0.5)) * (ph < CY.SW_PWR ? 0.025 : 0.06);
-  if (near) { B.sw = CY.SW_REC; f.vx *= 0.88; f.vy *= 0.88; }   // tới sát địch: thôi sải, phanh lại đứng lên
+  if (near) { B.sw = CY.SW_REC; f.vx *= 0.88; f.vy *= 0.88; if (edge > s * CY.ND_R * 0.6) { f.vx += ux * top * 0.07; f.vy += uy * top * 0.07; } }   // vào tầm trung: thôi sải, ĐỨNG THẲNG · địch lùi xa thì lướt nhẹ tới (vẫn đứng)
   else if (ph < CY.SW_PWR) { const k = CY.SW_THR * top * Math.sin(Math.PI * ph / CY.SW_PWR); f.vx += Math.cos(B.hd) * k; f.vy += Math.sin(B.hd) * k; }   // 💦 quạt tay: vọt tới theo hướng đầu
   f.vx *= CY.SW_DRAG; f.vy *= CY.SW_DRAG;
   { const sp = Math.hypot(f.vx, f.vy); if (sp > 0.01) { const va = Math.atan2(f.vy, f.vx), na = va + _cyAng(va, B.hd) * 0.08; f.vx = Math.cos(na) * sp; f.vy = Math.sin(na) * sp; } }   // nước ghì thân trôi theo hướng đầu
   if (B.kick > 0) B.kick--;
   f.x += f.vx; f.y += f.vy; _cyClamp(f); }
-// 🚀 NGƯ LÔI: lao thẳng bằng đầu (bám nhẹ theo địch) → trúng: 150 + đẩy văng → LỘN NGƯỜI ĐẠP VÀO ĐỊCH như đạp tường rồi bơi đi (anh 12/12)
-function _cyRamStep(f, B, top) { const R = B.ram, e = R.e, s = f.size; R.t++;
-  if (e && !e.dead) { const want = Math.atan2(e.y - f.y, e.x - f.x); B.hd += Math.max(-0.08, Math.min(0.08, _cyAng(B.hd, want))); }
-  const sp = top * CY.RAM_SPD; f.vx = Math.cos(B.hd) * sp; f.vy = Math.sin(B.hd) * sp;
-  if (R.t % 2 === 1) cyFx.push({ k: 'ghost', f, x: f.x, y: f.y, t: 0, T: 10 });
-  f.x += f.vx; f.y += f.vy; _cyClamp(f);
-  if (e && !e.dead && Math.hypot(e.x - f.x, e.y - f.y) < s + (e.size || 20) * 0.9) {   // 💥 HÚC
-    _cyHit(f, e, CY.RAM_DMG); const a = B.hd, u = _cyU(); e.vx = Math.cos(a) * CY.RAM_KB * u * 0.6; e.vy = Math.sin(a) * CY.RAM_KB * u * 0.6; if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 16);
-    addShake(10, 12); playSample('se_super_hit', 0.75, 0.5); cyFx.push({ k: 'slapfx', x: (f.x + e.x) / 2, y: (f.y + e.y) / 2, a, t: 0, T: 12 });
-    B.ram = null; f.vx *= 0.2; f.vy *= 0.2; B.turn = { t: 0, a0: B.hd, a1: B.hd + Math.PI + (_skH(tick) - 0.5) * 0.8, off: true };   // lộn người đạp vào địch → bật ngược ra
-    return; }
-  const b = _cyBox(f); if (R.t > CY.RAM_T || f.x <= b.x0 || f.x >= b.x1 || f.y <= b.y0 || f.y >= b.y1) { B.ram = null; B.sw = CY.SW_REC; } }   // trượt → lướt chậm lại, bơi tiếp
 // góc tay bơi (rad, 0 = buông dọc thân, π = duỗi thẳng qua đầu): lướt = duỗi qua đầu · quạt = quét mạnh xuống 2 bên · thu tay = đưa lên lại
-function _cySwimArm(B) { if (B.ram) return 2.85; if (B.near) return 0.15; if (B.turn) return 1.6; const ph = (B.sw || 0) % CY.SW_P;
+function _cySwimArm(B) { if (B.near) return 0.15; if (B.turn) return 1.6; const ph = (B.sw || 0) % CY.SW_P;
   if (ph < CY.SW_PWR) return 2.75 - 2.6 * _cyEO(ph / CY.SW_PWR);
   if (ph < CY.SW_REC) return 0.15 + 2.6 * Math.sin((ph - CY.SW_PWR) / (CY.SW_REC - CY.SW_PWR) * Math.PI / 2);
   return 2.75; }
 
-// ✋ VẪY TAY TÁT: giơ tay lên → quật ngang trúng → hạ tay
-function _cySlapStep(f, B) { const S = B.slap; S.t++; f.vx *= 0.6; f.vy *= 0.6;
-  if (S.e && !S.e.dead) f._lastFacingLeft = S.e.x < f.x;
-  if (S.big) {   // 💥 VẢ MẠNH: đứng thẳng giơ tay cao → quật đẩy văng địch ra xa
-    if (S.t === CY.BIG_HIT && S.e && !S.e.dead && _cyReach(f, S.e) < MELEE_REACH * 2.2) { const e = S.e;
-      _cyHit(f, e, CY.BIG_DMG); _cyKB(f, e, CY.BIG_KB); if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 18);
-      addShake(9, 12); playSample('se_punch_heavy', 0.7, 0.35); cyFx.push({ k: 'slapfx', x: (f.x + e.x) / 2, y: (f.y + e.y) / 2 - f.size * 0.3, a: Math.atan2(e.y - f.y, e.x - f.x), t: 0, T: 10 }); }
-    if (S.t >= CY.BIG_T) B.slap = null; return; }
-  if (S.t === CY.SLAP_HIT && S.e && !S.e.dead && _cyReach(f, S.e) < MELEE_REACH * 1.6) { _cyHit(f, S.e, CY.SLAP); _cyKB(f, S.e, 5); }
-  if (S.t >= CY.SLAP_T) B.slap = null; }
-function _cySlapArm(t, T, hit, big) { const up = big ? 2.75 : 2.2, lo = big ? 0.55 : 0.85;   // giơ cao (≈ trên đầu) → quật xuống ngang vai → hạ
-  if (t < hit - 2) return 0.12 + (up - 0.12) * _cyEO(t / (hit - 2));
-  if (t <= hit) return up + (lo - up) * ((t - (hit - 2)) / 2);
-  return lo + (0.12 - lo) * _cyEO((t - hit) / Math.max(1, T - hit)); }
-
 // ☄️ I WISH I WERE A BIRD
 function _cyUltStart(f, B) { B.ult = { t: 0, x0: f.x, y0: f.y, rise: 0, sx: 0, sy: 0, e: _cyTarget(f), brk: false, hit: false };
-  B.ultDone = true; B.slap = null; B.ram = null; B.turn = null; B.hiT = 0; for (const a of [B.hiAu, B.hiAu2]) { try { if (a) a.pause(); } catch (e) {} } f._cyAir = true; f.vx = 0; f.vy = 0; playSample('cy_omg', 1.0); }   // 🔇 ngắt câu Hello đang nói dở — không lẫn vào chiêu thiên thạch (anh 12/12)
+  B.ultDone = true; B.nds = []; B.turn = null; B.hiT = 0; for (const a of [B.hiAu, B.hiAu2]) { try { if (a) a.pause(); } catch (e) {} } f._cyAir = true; f.vx = 0; f.vy = 0; playSample('cy_omg', 1.0); }   // 🔇 ngắt câu Hello đang nói dở — không lẫn vào chiêu thiên thạch (anh 12/12)
 function _cyUltStep(f, B) { const U = B.ult; U.t++; const t = U.t, u = _cyU(); f.vx = 0; f.vy = 0;
   const T1 = CY.U_CLOSE, T2 = T1 + CY.U_CROUCH, T3 = T2 + CY.U_UP, T4 = T3 + CY.U_TOP, T5 = T4 + CY.U_DOWN;
   if (U.hit) { B.rot *= 0.75; if (t >= U.end) { B.ult = null; B.rot = 0; return false; } return true; }
@@ -182,14 +175,15 @@ function _cyWorldTick() {
 const CY_CV_H = 700;   // chiều cao canvas tư thế (điểm ảnh)
 function _cyArms(f) { const B = f._cy; if (!B) return [0.12, 0.12];
   if (typeof _hardCC === 'function' && _hardCC(f)) return [B.aL, B.aR];   // ⛔ khống chế cứng: tay đứng im
-  let aL, aR;
+  let aL, aR; const ez = (c, g) => (c ?? 0.15) + (g - (c ?? 0.15)) * 0.35;
   if (B.ult) { const T2 = CY.U_CLOSE + CY.U_CROUCH, T3 = T2 + CY.U_UP; aL = aR = (B.ult.t > T2 && B.ult.t <= T3) ? 0.3 : B.ult.t > T3 ? ((B.rot || 0) > 0.8 ? 2.7 : 0.55 + 0.35 * Math.sin(B.ult.t * 0.2)) : 0.12; }   // trên đỉnh: phẩy tay lơ lửng lúc nói · lật đầu: giơ tay quá đầu (lặn)   // phóng lên: tay khép · trên đỉnh + lao xuống: tay giơ quá đầu (lặn)
-  else if (B.slap) { aR = 0.12; aL = B.slap.big ? _cySlapArm(B.slap.t, CY.BIG_T, CY.BIG_HIT, true) : _cySlapArm(B.slap.t, CY.SLAP_T, CY.SLAP_HIT, false); }
-  else aL = aR = _cySwimArm(B);
+  else if (B.nds.length) { const on = B.nds.map(N => N.side).join('');   // 🍜 tay đang vươn vẽ riêng (_cyNoodleUnder) · tay RẢNH dang nhẹ ra (thế thủ) cho tay mì từ sau lưng vươn qua không trùng chỗ
+    aL = B.fL = ez(B.fL, on.includes('R') ? 0.7 : 0.15); aR = B.fR = ez(B.fR, on.includes('L') ? 0.7 : 0.15); }
+  else { const g = _cySwimArm(B); if (B.near) { aL = B.fL = ez(B.fL, g); aR = B.fR = ez(B.fR, g); } else { aL = aR = g; B.fL = B.fR = g; } }   // đứng giữa 2 cú quất: tay hạ về mượt
   B.aL = aL; B.aR = aR; return [aL, aR]; }
 function _cyFrame(f) { const B = _cyS(f), [aL, aR] = _cyArms(f), bd = CY_IMG.body;
   if (!_cyOk(bd) || !_cyOk(CY_IMG.armL) || !_cyOk(CY_IMG.armR)) return bd;
-  const q = a => Math.round(a / 0.06) * 0.06, key = q(aL) + '|' + q(aR), P = CY_RIG.pad, sc = CY_CV_H / bd.naturalHeight;
+  const q = a => Math.round(a / 0.06) * 0.06, hid = B.ult ? '' : B.nds.map(N => N.side).join(''), key = q(aL) + '|' + q(aR) + '|' + hid, P = CY_RIG.pad, sc = CY_CV_H / bd.naturalHeight;
   let cv = B.cv;
   if (!cv) { cv = B.cv = document.createElement('canvas'); cv.width = Math.round((bd.naturalWidth + P * 2) * sc); cv.height = CY_CV_H;
     cv._noMask = true; cv.complete = true; cv.naturalWidth = cv.width; cv.naturalHeight = cv.height; cv._crop = { sx: 0, sy: 0, sw: cv.width, sh: cv.height }; cv._byH = 1; B.cvKey = ''; }
@@ -197,7 +191,7 @@ function _cyFrame(f) { const B = _cyS(f), [aL, aR] = _cyArms(f), bd = CY_IMG.bod
   B.cvKey = key; for (const k of ['_olCache', '_sil', '_tintC', '_soulPale', '_slowTint', '_iceTint', '_wcXr', '_wcGl', '_scEvil', '_vbS']) delete cv[k];   // cache theo ảnh → dựng lại theo dáng mới
   const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(sc, 0, 0, sc, P * sc, 0);
   const arm = (im, sh, a, sgn) => { g.save(); g.translate(sh[0], sh[1]); g.rotate(sgn * q(a)); g.drawImage(im, -sh[0], -sh[1]); g.restore(); };   // ảnh tay cùng khổ ảnh thân → xoay quanh vai
-  arm(CY_IMG.armR, CY_RIG.R, aR, -1); arm(CY_IMG.armL, CY_RIG.L, aL, 1);   // tay vẽ trước, thân đè lên chỗ vai → chỗ nối kín
+  if (!hid.includes('R')) arm(CY_IMG.armR, CY_RIG.R, aR, -1); if (!hid.includes('L')) arm(CY_IMG.armL, CY_RIG.L, aL, 1);   // tay vẽ trước, thân đè lên chỗ vai → chỗ nối kín
   g.drawImage(bd, 0, 0);
   return cv; }
 // [scaleX, scaleY, offX, offY, rot]
@@ -205,11 +199,12 @@ function _cyPose(f) { const B = f._cy, s = f.size; if (!B) return null;
   const frz = typeof _hardCC === 'function' && _hardCC(f);
   const ph = (B.sw || 0) % CY.SW_P, push = ph < CY.SW_PWR ? Math.sin(Math.PI * ph / CY.SW_PWR) : 0;
   // 🏊 thân xoay ĐẦU THEO HƯỚNG BƠI (đầu ảnh = phía trên → góc xoay = hướng + 90°) · đứng thẳng khi tát / lướt vả / sát địch · mượt dần
-  if (!frz) { const up = B.slap || B.near, tg = up ? 0 : (B.hd ?? 0) + Math.PI / 2; B.prot = (B.prot ?? tg) + _cyAng(B.prot ?? tg, tg) * (B.turn || B.ram ? 0.4 : 0.2); }
+  if (!frz) { const up = B.nds.length || B.near, tg = up ? 0 : (B.hd ?? 0) + Math.PI / 2; B.prot = (B.prot ?? tg) + _cyAng(B.prot ?? tg, tg) * (B.turn ? 0.4 : B.nds.length ? 0.3 : 0.2); }
   let sx = 1 - 0.06 * push, sy = 1 + 0.08 * push, ox = 0, oy = 0, rot = B.prot || 0;   // quạt tay: thân thuôn dài ra
   if ((B.kick || 0) > 0) { const k = B.kick / 10; sx = 1 + 0.1 * k; sy = 1 - 0.14 * k; }   // đạp cạnh: thân dồn lại rồi bật
   if (frz) { sx = 1; sy = 1; }
-  if (B.slap && B.slap.t >= CY.SLAP_HIT - 1 && B.slap.t <= CY.SLAP_HIT + 3) rot += (f._lastFacingLeft ? -1 : 1) * 0.06;
+  if (!B.ult) for (const N of B.nds) { if (N.cx == null) continue; const ev = _cyNdEnv(N.t), fl = !!(f._lastSprite && f._lastSprite.fl), aim = Math.atan2(N.cy - f.y, N.cx - f.x);   // 🍜 tay nào quất thì thân NGHIÊNG NHẸ về bên tay đó (bên trái / phải THẬT trên màn, tính cả lật ảnh) + nhún nhẹ về phía địch
+    rot += (N.side === 'L' ? -1 : 1) * (fl ? -1 : 1) * 0.13 * ev; ox += Math.cos(aim) * s * 0.08 * ev; oy += Math.sin(aim) * s * 0.05 * ev; }
   const U = B.ult;
   if (U) { const T1 = CY.U_CLOSE, T2 = T1 + CY.U_CROUCH, T3 = T2 + CY.U_UP;
     oy = 0; rot = B.rot || 0;
@@ -218,9 +213,55 @@ function _cyPose(f) { const B = f._cy, s = f.size; if (!B) return null;
     else if (U.hit && U.t <= U.end) { const k = (U.end - U.t) / 14; sx = 1 + 0.22 * k; sy = 1 - 0.25 * k; } }
   return [sx, sy, ox, oy, rot]; }
 
+// 🍜 độ "nhún" thân theo nhịp tay mì: co lấy đà (−0.35) → quất (1) → giữ → rút tay về 0
+function _cyNdEnv(t) { const W1 = CY.ND_W, E1 = W1 + CY.ND_E, H1 = E1 + CY.ND_H;
+  if (t <= W1) return -0.35 * _cyEO(t / W1); if (t <= E1) return -0.35 + 1.35 * _cyEO((t - W1) / CY.ND_E); if (t <= H1) return 1; return 1 - _cyIO((t - H1) / CY.ND_B); }
+// 🍜 VẼ TAY MÌ — gọi trong lượt vẽ thân, NGAY TRƯỚC khi vẽ ảnh thân (ctx = phép biến đổi thật của thân: dời / nhún / xoay / lật) → tay nằm DƯỚI thân,
+//   chỗ vai chui vào thân bị thân che kín. Vẽ trong toạ độ ẢNH GỐC (1100 cao) → đúng cỡ tay gốc ở mọi cỡ / lật / nghiêng.
+//   Tay = đa giác bám đường cong: viền ngoài (viền trắng / màu đội như sticker) → viền nâu → ruột vàng, đầu tay tròn. Hình chỉ phụ thuộc N.t → bị khống chế là đứng im.
+function _cyNoodleUnder(f, img, dw, dh) { const B = f._cy; if (!B || B.ult || f.dead || !B.nds.length || !f._cyWxf || !img || !img.width) return;
+  for (const N of B.nds) if (N.cx != null) _cyNoodle1(f, N, img, dw, dh); }
+function _cyNoodle1(f, N, img, dw, dh) {
+  const P = CY_RIG.pad, sc = CY_CV_H / CY_RIG.h, kx = sc * dw / img.width, ky = sc * dh / img.height;
+  ctx.save(); ctx.transform(kx, 0, 0, ky, -dw / 2 + P * kx, -dh / 2);
+  let Mi; try { Mi = ctx.getTransform().inverse(); } catch (e) { ctx.restore(); return; }
+  const toI = (x, y) => { const d = f._cyWxf.transformPoint(new DOMPoint(x, y)); return Mi.transformPoint(d); };
+  const G = CY_ARMG, A = G[N.side], S0 = CY_RIG[N.side], sg = N.side === 'L' ? 1 : -1, T = toI(N.cx, N.cy), t = N.t;
+  const W1 = CY.ND_W, E1 = W1 + CY.ND_E, H1 = E1 + CY.ND_H;
+  const L0 = Math.hypot(A.v[0], A.v[1]), restAng = a => { a *= sg; return Math.atan2(A.v[0] * Math.sin(a) + A.v[1] * Math.cos(a), A.v[0] * Math.cos(a) - A.v[1] * Math.sin(a)); };   // góc tay gốc khi xoay a quanh vai (như canvas)
+  const aT = Math.atan2(T.y - S0[1], T.x - S0[0]), D = Math.max(L0 * 0.8, Math.hypot(T.x - S0[0], T.y - S0[1]));
+  const lerpA = (a, b, k) => a + _cyAng(a, b) * k, a0 = restAng(N.a0), a1 = restAng(0.15), aW = lerpA(a0, aT, 0.35);
+  let ang, len, amp, arc;
+  if (t <= W1) { const k = _cyEO(t / W1); ang = lerpA(a0, aT, 0.35 * k); len = L0 * (1 - 0.15 * k); amp = 0; arc = 0.2 * k; }                       // co tay lấy đà, hướng dần về địch
+  else if (t <= E1) { const k = (t - W1) / CY.ND_E, e = 1 - Math.pow(1 - k, 3); ang = lerpA(aW, aT, _cyEO(k * 1.6)); len = L0 * 0.85 + (D * 1.06 - L0 * 0.85) * e; amp = 0.06 * (1 - k) + 0.02; arc = 0.2 + 0.12 * Math.sin(Math.PI * Math.min(1, k * 1.4)) - 0.27 * k; }   // quất VÒNG CUNG (trên / dưới) rồi duỗi thẳng lúc chạm   // VƯƠN vút (vượt 6%) · sóng mì chạy dọc tay
+  else if (t <= H1) { const k = (t - E1) / CY.ND_H; ang = aT; len = D * (1.06 - 0.06 * _cyEO(k)); amp = 0.04 * (1 - k); arc = 0.05 * (1 - k); }                     // nảy lại đúng điểm chạm
+  else { const k = (t - H1) / CY.ND_B; ang = lerpA(aT, a1, _cyIO((k - 0.35) / 0.65)); len = D + (L0 - D) * _cyIO(k); amp = 0.1 * Math.sin(Math.PI * k); arc = -0.08 * Math.sin(Math.PI * k); }   // RÚT về lượn sóng → buông dọc thân
+  const dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy * sg, ny = dx * sg;   // pháp tuyến hướng RA NGOÀI thân khi buông (tay L / R ngược nhau)
+  const up0 = toI(f.x, f.y), up1 = toI(f.x, f.y - 10), arcS = ((up1.x - up0.x) * nx + (up1.y - up0.y) * ny) >= 0 ? 1 : -1;   // phía "TRÊN màn hình" so với tay
+  const n = Math.max(14, Math.min(48, Math.round(len / 22))), bow = G.bow * Math.min(1, L0 / len) * len + arc * (N.arc || 1) * arcS * len, wv = amp * len, ph = t * 0.95;
+  const C = [[A.in[0], A.in[1]]];   // bắt đầu TRONG thân (khuất)
+  for (let i = 0; i <= n; i++) { const s = i / n, sn = Math.sin(Math.PI * s), lat = bow * sn + wv * sn * Math.sin(Math.PI * 2 * 1.25 * s - ph);
+    C.push([S0[0] + dx * len * s + nx * lat, S0[1] + dy * len * s + ny * lat]); }
+  const wMid = G.w * Math.max(0.85, Math.min(1, Math.sqrt(L0 / len)));   // kéo dài thì thon lại (mì căng)
+  const wAt = i => i === 0 ? wMid : wMid * (0.42 + 0.58 * _cyIO(Math.min(1, ((i - 1) / n) * len / 70)));   // chỗ vai thuôn nhọn như tay gốc
+  const tube = (extra) => { const Lp = [], Rp = [];
+    for (let i = 0; i < C.length; i++) { const a = C[Math.max(0, i - 1)], b = C[Math.min(C.length - 1, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1, hw = Math.max(0.5, wAt(i) / 2 + extra);
+      Lp.push([C[i][0] - ty / tl * hw, C[i][1] + tx / tl * hw]); Rp.push([C[i][0] + ty / tl * hw, C[i][1] - tx / tl * hw]); }
+    const e = C[C.length - 1], p = C[C.length - 2], ta = Math.atan2(e[1] - p[1], e[0] - p[0]), r = wAt(C.length - 1) / 2 + extra;
+    ctx.beginPath(); ctx.moveTo(Lp[0][0], Lp[0][1]); for (const q of Lp) ctx.lineTo(q[0], q[1]);
+    ctx.arc(e[0], e[1], r, ta + Math.PI / 2, ta - Math.PI / 2, true);   // đầu tay tròn
+    for (let i = Rp.length - 1; i >= 0; i--) ctx.lineTo(Rp[i][0], Rp[i][1]); ctx.closePath(); ctx.fill(); };
+  const solo = typeof MEME_RIM_SOLO !== 'undefined' && MEME_RIM_SOLO && !((typeof duoCtx !== 'undefined' && duoCtx) || (typeof ffa3Ctx !== 'undefined' && ffa3Ctx));
+  const rim = (solo ? Math.max(1, f.size * 0.022) : Math.max(1.2, f.size * 0.036) * 2.4) / kx;   // viền sticker (đơn vị ảnh)
+  ctx.fillStyle = solo ? 'rgba(255,255,255,0.92)' : (typeof _teamColor === 'function' ? _teamColor(f.team) : '#fff'); tube(rim);
+  ctx.fillStyle = G.line; tube(0);
+  ctx.fillStyle = G.fill; tube(-G.ol);
+  ctx.restore(); }
+
 // ───────── VẼ vỏ lửa thiên thạch (gọi trong lượt vẽ của chính Chiyo-chichi, trước thân — vẽ ở lượt "dưới meme" chung bị trễ 1 nhịp lúc lao nhanh)
 function _cyDrawUnder() {}
-function _cyMeteorDraw(f) { const B = f._cy, U = B && B.ult; if (!U || f.dead) return;
+function _cyMeteorDraw(f) { f._cyWxf = ctx.getTransform();   // 🍜 phép biến đổi THẾ GIỚI của khung này (tay mì đổi toạ độ sân → toạ độ ảnh thân)
+  const B = f._cy, U = B && B.ult; if (!U || f.dead) return;
   const T3 = CY.U_CLOSE + CY.U_CROUCH + CY.U_UP, T4 = T3 + CY.U_TOP, T5 = T4 + CY.U_DOWN;
   let a = 0; if (U.t > T4 - 14 && U.t <= T5) a = Math.min(1, (U.t - (T4 - 14)) / 14); else if (U.hit) a = Math.max(0, 1 - (U.t - T5) / 5);   // lửa bùng cuối lúc dừng trên đỉnh
   if (a <= 0 || !_cyOk(CY_IMG.met)) return;
@@ -231,12 +272,10 @@ function _cyMeteorDraw(f) { const B = f._cy, U = B && B.ult; if (!U || f.dead) r
   ctx.drawImage(CY_IMG.met, sxp, syp, S.px, S.px, -L * S.hx - f.size * 0.25, -L / 2, L, L);
   ctx.restore(); }
 
-// ───────── VẼ trên meme: bóng mờ lướt · vạch vả · mảnh sàn · bụi
+// ───────── VẼ trên meme: vạch tát · mảnh sàn · bụi
 function _cyDrawOver() { const u = _cyU();
   for (const p of cyFx) {
-    if (p.k === 'ghost') { const f = p.f, ls = f && f._lastSprite; if (!ls || !ls.img) continue;
-      ctx.save(); ctx.globalAlpha = 0.35 * (1 - p.t / p.T); ctx.translate(p.x, p.y); if (ls.fl) ctx.scale(-1, 1); ctx.drawImage(ls.img, ls.sx, ls.sy, ls.sw, ls.sh, -ls.dw / 2, -ls.dh / 2, ls.dw, ls.dh); ctx.restore(); }
-    else if (p.k === 'slapfx') { const k = p.t / p.T, r = (14 + 26 * k) * u; ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff6c8'; ctx.lineCap = 'round'; ctx.lineWidth = 5 * u * (1 - k) + 1;
+    if (p.k === 'slapfx') { const k = p.t / p.T, r = (14 + 26 * k) * u; ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff6c8'; ctx.lineCap = 'round'; ctx.lineWidth = 5 * u * (1 - k) + 1;
       for (let j = -2; j <= 2; j++) { const a = p.a + j * 0.32; ctx.beginPath(); ctx.moveTo(p.x + Math.cos(a) * r * 0.4, p.y + Math.sin(a) * r * 0.4); ctx.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); ctx.stroke(); } ctx.restore(); }   // vạch nhấn toả theo hướng vả
     else if (p.k === 'chunk') { const al = Math.min(1, (p.T - p.t) / 14); if (typeof _fdChunk === 'function') _fdChunk('floor', p.i, p.x, p.y, p.sz, p.rot, al); }
     else if (p.k === 'dust') { const k = p.t / p.T; ctx.save(); ctx.globalAlpha = 0.5 * (1 - k); ctx.fillStyle = '#d9d2e8'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.7 + 0.8 * k), 0, Math.PI * 2); ctx.fill(); ctx.restore(); } } }
