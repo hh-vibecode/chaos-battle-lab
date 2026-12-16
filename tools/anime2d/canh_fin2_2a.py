@@ -8,8 +8,8 @@ Sét / nổ đỏ / mảnh vỡ = CODE (không dùng clip unm-set, unm-vo: clip 
 """
 from a2d import *
 
-SH = Shots([('mat', 12), ('guc', 12), ('tay', 10), ('trang', 14), ('set', 4), ('bao', 18), ('dut', 4), ('day', 26), ('muc', 12), ('chom', 18), ('dap', 9), ('nut', 14), ('cham3', 38), ('phong', 8), ('matdp', 8), ('vut', 2), ('trong', 12),
-            ('sau', 8), ('keo', 6), ('khien', 6), ('tayvut', 2), ('cham', 4), ('do', 2), ('vong', 7), ('vo', 14), ('trung', 6), ('quang', 11), ('van', 22), ('vach', 15), ('noxa', 16), ('het', 14)])
+SH = Shots([('mat', 12), ('guc', 12), ('tay', 10), ('trang', 14), ('set', 4), ('bao', 18), ('dut', 4), ('day', 26), ('muc', 12), ('tich', 30), ('dap', 9), ('nut', 12), ('lun', 14), ('cham3', 40), ('bat', 15), ('phong', 7), ('matdp', 8), ('vut', 2), ('trong', 12),
+            ('sau', 8), ('lay', 22), ('cham', 4), ('do', 2), ('giang', 10), ('vo', 10), ('xuyen', 10), ('vong', 7), ('bay', 12), ('quang', 11), ('van', 22), ('vach', 15), ('noxa', 16), ('het', 18)])
 SEC = lambda n: SH.start[n] / FPS
 RED, RED2 = (186, 14, 28), (96, 4, 14)
 PUR, PUR2 = (138, 84, 226), (212, 182, 255)
@@ -371,30 +371,6 @@ def rock_lay(seed, n, sz0, sz1, y0, y1, blur=0.0, tone_=((46, 43, 50), (172, 170
 def lay_on(img, lay, dx, dy, z):
     w2, h2 = W / z, H / z; x0 = min(max((lay.width - w2) / 2 - dx, 0), lay.width - w2); y0 = min(max((lay.height - h2) / 2 - dy, 0), lay.height - h2)
     b = img.convert('RGBA'); b.alpha_composite(lay.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w2, y0 + h2))); return b.convert('RGB')
-def s_cham3(t, f):
-    """SLOWMO: đất đá vừa vỡ LƠ LỬNG trước trăng, Chaos thấp người chờ phóng; mọi thứ trôi thật chậm theo lớp -> 5 nhịp cuối giật nhanh trở lại.
-    Chạy từng khung (không on2) vì slowmo phải mượt."""
-    T0 = 32; sl = t * .95 + 3.5 * ease_out(min(1, t / 7)); fast = max(0, t - T0); e = fast ** 2.2
-    z = 1.0 + .0042 * t + .02 * fast; img = cam(_once('moon', lambda: cover(redink(Image.open(os.path.join(REF, 'fin2', 'k2_T5.webp')).convert('RGB')), 1.06)), 1.0 + .5 * (z - 1), .5, .5)
-    img = lay_on(img, rock_lay(301, 26, 7, 22, .12, .72), 0, -px(1.1) * sl - px(9) * e, 1.04 + .4 * (z - 1))
-    img = lay_on(img, rock_lay(302, 13, 26, 58, .10, .74), px(.5) * sl, -px(2.2) * sl - px(16) * e, 1.04 + (z - 1))
-    s = chaos('k2_T3'); hh = H * .86 * z; x, gy = W * .46, H * 1.015
-    img = shadow(img, x, gy - px(26), s.width * hh / s.height * .46)
-    br = 1 + .006 * math.sin(t * .35); img = put(img, s.resize((s.width, int(s.height * br))) if False else s, x - px(10) * fast, gy + px(5) * fast, hh * br)
-    img = lay_on(img, rock_lay(303, 0, 0, 0, 0, 0, 1.2, ((30, 28, 34), (120, 118, 126)), ((.06, .80, 62), (.15, .42, 44), (.90, .84, 78), (.955, .50, 52), (.80, 1.02, 50), (.30, 1.10, 60), (.04, .16, 34), (.88, .20, 36))), -px(1.2) * sl, -px(3.6) * sl - px(34) * e, 1.06 + 1.6 * (z - 1))
-    img = lay_on(img, rock_lay(304, 0, 0, 0, 0, 0, 9, ((8, 7, 10), (30, 28, 34)), ((-.02, 1.08, 190), (1.03, 1.20, 200), (1.06, .10, 120))), -px(3.4) * sl, -px(5.4) * sl - px(60) * e, 1.08 + 2.6 * (z - 1))
-    r = rng(305)
-    def dust(d):   # hạt bụi + vệt đỏ treo lơ lửng
-        for i in range(60):
-            X, Y = r.uniform(0, W), r.uniform(0, H * 1.2) - px(1.6) * sl * r.uniform(.5, 1.6); q = r.uniform(1, 3.2) * U
-            if i % 5: d.ellipse([X - q, Y - q, X + q, Y + q], fill=(225, 224, 230, 255))
-            else: d.polygon([(X, Y - 16 * q), (X + q, Y), (X, Y + 16 * q), (X - q, Y)], fill=RED + (255,))
-    img = over(img, dust)
-    if t < 4: img = flash(img, .9 - .22 * t)
-    if 13 <= t < 19: img = glow(img, thr=248, radius=12 + 3 * (t - 13), k=.5)   # mắt loé
-    if t == T0: return neg(img, True, thr=90)
-    if fast: img = zoom_blur(img, x, H * .75, .035 * fast, 13); return offset(img, *shake(f, px(5 * fast)))
-    return vig(img, .45)
 def s_phong(t, f):
     """PHÓNG: thân thành mũi tên, đất sau lưng nổ tung thành rãnh"""
     img = speed_bg(f, 0, 190, (8, 6, 10), (52, 49, 57), (235, 235, 238), n=70, seed=62); gy = H * .90
@@ -545,35 +521,6 @@ def s_van(t, f):
         if t == at + 1: img = zoom_blur(img, cx, cy, .14, 13)
     sh_ = max([px(30 - 3.4 * (t - at)) for at in B_AT if 0 <= t - at < 7] + [px(4)])
     return offset(vig(img, .25), *shake(f, sh_))
-def s_het(t, f):
-    z = 1.10 + .03 * t / 14; img = cam(bg(), z, .5, .55); hy = (M(.5, HOR))[1]; g = H * .92
-    def tw(d):   # 2 toà nhà xa thủng lỗ toác
-        for j, (x, w, h) in enumerate(((.085, 104, 268),)):
-            X = W * x; r = rng(90 + j); d.rectangle([X - px(w) / 2, hy - px(h), X + px(w) / 2, hy + px(6)], fill=(22, 20, 25, 255)); d.rectangle([X + px(w) * .36, hy - px(h), X + px(w) / 2, hy + px(6)], fill=(64, 62, 70, 255))
-            P = [(X + math.cos(a) * px(w) * .40 * q, hy - px(h) * .5 + math.sin(a) * px(46) * q) for a, q in [(i * math.pi / 8, r.uniform(.7, 1.12)) for i in range(16)]]; d.polygon(P, fill=(214, 213, 217, 255), outline=INK + (255,), width=px(3))
-    img = over(img, tw); gr = ease_out(clamp01((t + 4) / 14))   # cột bụi cao hơn cả nhà
-    P = [(-30, 20, 120), (70, 60, 150), (190, 50, 150), (310, 24, 110), (400, 8, 70), (40, 190, 120), (170, 210, 130), (270, 140, 90), (110, 320, 96), (200, 330, 70), (20, 300, 70)]
-    img = smoke(img, [(px(a_), hy - px(b_) * (.55 + .5 * gr), px(c_) * (.7 + .35 * gr)) for a_, b_, c_ in P], f, seed=4)
-    s = chaos('k2_A7', True); hh = H * .60; x = W * .70; w = s.width * hh / s.height; img = shadow(img, x, g - px(6), px(220))
-    r = rng(47); E0, E1 = [], []   # rãnh đất bị áp lực cú đấm cày toác tới chân trời
-    for i in range(13):
-        u = (i / 12) ** 1.6; yy = hy + px(8) + (g + px(6) - hy - px(8)) * u; xx = W * .20 + (x - w * .30 - W * .20) * u; ww = px(5) + px(60) * u; E0.append((xx - ww * r.uniform(.8, 1.35), yy)); E1.append((xx + ww * r.uniform(.8, 1.35), yy - px(10) * u))
-    img = over(img, lambda d: d.polygon(E0 + E1[::-1], fill=(14, 12, 16, 255)))
-    def flap(d):   # tấm đất lật nghiêng ra 2 bên mép rãnh, gần to xa nhỏ
-        rr = rng(48)
-        for i in range(1, 12):
-            u = (i / 12) ** 1.6
-            for sd, E in ((-1, E0), (1, E1)):
-                (xa, ya), (xb, yb) = E[i], E[i + 1]; h_ = (px(10) + px(118) * u) * rr.uniform(.6, 1.25); o = sd * h_ * rr.uniform(.35, .7)
-                T_ = [(xa, ya), (xa + o, ya - h_ * rr.uniform(.6, .9)), (xa + (xb - xa) * .55 + o * 1.2, ya - h_), (xb + o * .5, yb - h_ * rr.uniform(.2, .5)), (xb, yb)]
-                d.polygon(T_, fill=((150, 148, 156) if sd < 0 else (52, 49, 56)) + (255,), outline=INK + (255,), width=px(3))
-    img = over(img, flap)
-    if t < 6: img = ring(img, x - w * .5, H * .5, 170 * (t + 1), band=110, amp=30)
-    img = streaks(img, f, x - w * .5, H * .47, W * .12, hy - px(120), n=max(0, 12 - t), spread=px(80), col=INK, a=190, wmax=5)
-    img = put(img, s, x, g, hh)
-    img = red_fall(img, f, 16); img = rocks_up(img, 8 + t * .6, 143, n=12, v=10, x0=.1, x1=.6, near=0, smax=20)
-    return vig(offset(img, *shake(f, px(16 - 2 * t) if t < 8 else 0)), .4)
-
 # ---------- 7 TRANH EFFECT (k2_U1..U7): GPT vẽ lại từ khung clip UNO (thay người, bỏ chữ), code lo chuyển động + chồng effect ----------
 def redink(im):
     """tranh GPT: chỉ giữ ĐỎ, mọi màu khác ép đen trắng"""
@@ -644,6 +591,89 @@ def s_noxa(t, f):
     if t > 13: img = flash(img, .4 * (t - 13))
     return offset(img, *shake(f, jolt(t, 26, 1.6, 6)))
 
+# ---------- 4 CLIP AI (Seedance 2, 720p 4s, khung đầu + cuối = key của mình; phóng nét ×2 Real-CUGAN) ----------
+AIK = os.environ.get('A2D_AIK', 'D:/meme-anime-lab-videos/fin2-ai')   # f1..f4/NNN.jpg; làm lại từ c2d1_clipN.mp4 (xem prompts/kich-ban/fin2c2-keyframe.md)
+def ai(c, i, con=1.0, lo=0, pink=False):
+    """1 khung clip AI. pink=True: má hồng / mắt hồng tím AI tự thêm -> xám / tím của mình"""
+    def mk():
+        im = Image.open('%s/f%d/%03d.jpg' % (AIK, c, int(i))).convert('RGB')
+        if con != 1.0 or lo: im = im.point(lambda v: max(0, min(255, int((v - lo) * con))))
+        if pink:
+            a = np.asarray(im).astype(np.float32).copy(); r, g, b = a[..., 0], a[..., 1], a[..., 2]; sat = a.max(-1) - a.min(-1); L = a @ np.array([.3, .59, .11], np.float32)
+            m = (sat > 26) & (r > b * 1.04); a[m] = L[m][:, None]; m = (sat > 26) & ~m; a[..., 0][m] = np.minimum(r, b * .80)[m]
+            im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+        return im.resize((W, H), Image.LANCZOS)
+    k = ('ai', c, int(i), con, lo, pink)
+    for o in [o for o in _C if o[0] == 'ai' and o != k]: del _C[o]   # chỉ giữ 1 khung (RAM)
+    return _once(k, mk)
+def s_tich(t, f):
+    """CLIP 2: gồng, đá nhấc lên, CO GỐI cao -> nện xuống. Code thêm: lực hút vào người, nền tối dần, máy ép sát"""
+    M_ = [10 + round(t_ * 2.2) for t_ in range(13)] + list(range(39, 51)) + [53, 56, 58] + [59, 60]; u = t / 29
+    img = cam(ai(2, M_[t], 1.22, 14), 1.16 + .16 * ease_out(u), .48, .60 - .06 * u); cx, cy = W * .50, H * .50
+    if t < 25: img = suck(img, cx, cy, t, f, n=46); img = rocks_up(img, t, 146, n=16, v=11, smax=24, near=0)
+    if t < 25 and t % 8 < 3: img = ring(img, cx, H * .60, 460 - 150 * (t % 8), band=80, amp=-24)
+    if t in (25, 26, 27): img = lines_in(img, cx, cy, f, n=70, rmin=.62)
+    if t == 29: return offset(neg(img, True, thr=80), *shake(f, px(26)))
+    return offset(vig(img, .30 + .25 * u), *shake(f, px(2 + 9 * u)))
+def s_lun(t, f):
+    """CLIP 2 (tiếp): đất sụp thành hố, Chaos lún theo"""
+    M_ = [61, 61, 62, 62, 63, 64, 66, 68, 70, 72, 74, 76, 78, 80]; img = cam(ai(2, M_[t], 1.3, 16), 1.20 - .12 * ease_out(min(1, t / 6)), .5, .6)
+    if t == 1: return offset(neg(img, False, hi=(226, 20, 34), thr=110), *shake(f, px(38)))
+    img = ring(img, W * .48, H * .86, 190 * t, band=130, amp=42, sq=.45) if t < 8 else img; img = shards(img, W * .48, H * .88, t + 2, 78, n=34, v=60, grav=2.2, smin=12, smax=54, **DARKROCK)
+    return offset(img, *shake(f, jolt(t, 40, 2.6, 8)))
+def s_cham3(t, f):
+    """CLIP 1: SLOWMO trước trăng, người nén xuống như lò xo. Chạy từng khung (không on2)"""
+    img = cam(ai(1, min(63, 5 + t * 1.49)), 1.0 + .075 * (t / 39) ** 1.3, .52, .62); r = rng(305)
+    def dust(d):
+        for i in range(46):
+            X, Y = r.uniform(0, W), r.uniform(0, H * 1.2) - px(2.2) * t * r.uniform(.5, 1.6); q = r.uniform(1, 3) * U
+            if i % 4: d.ellipse([X - q, Y - q, X + q, Y + q], fill=(200, 199, 205, 255))
+            else: d.polygon([(X, Y - 15 * q), (X + q, Y), (X, Y + 15 * q), (X - q, Y)], fill=RED + (255,))
+    img = over(img, dust)
+    if t < 3: img = flash(img, .9 - .3 * t)
+    if 18 <= t < 25: img = glow(img, thr=248, radius=10 + 2 * (t - 18), k=.35)
+    if t >= 34: img = offset(img, *shake(f, px(2 * (t - 33))))
+    return vig(img, .4)
+def s_bat(t, f):
+    """CLIP 1 (tiếp): BẬT khỏi mặt đất, đá + bụi nổ sau lưng"""
+    img = cam(ai(1, 64 + t), 1.075 - .05 * ease_out(min(1, t / 6)), .52, .62)
+    if t in (2, 4): return offset(neg(img, t == 2, hi=(255, 255, 255) if t == 2 else (226, 20, 34), thr=110), *shake(f, px(36)))
+    if t > 3: img = ring(img, W * .34, H * .92, 190 * (t - 3), band=130, amp=40, sq=.6) if t < 11 else img; img = shards(img, W * .34, H * .92, t - 2, 79, n=34, v=66, grav=2.0, smin=12, smax=64, **DARKROCK)
+    if 3 <= t < 8: img = zoom_blur(img, W * .34, H * .9, .07 - .012 * (t - 3), 13)
+    return offset(img, *shake(f, jolt(max(0, t - 2), 38, 3, 7) if t > 1 else px(8)))
+def s_lay(t, f):
+    """CLIP 3: vặn cả người lấy đà; khiên tím bật ra"""
+    M_ = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 27, 30, 33, 34]; img = cam(ai(3, M_[t], 1.1, 6, True), 1.03 + .05 * t / 21, .55, .5)
+    if t == 6: img = flash(img, .25)
+    if 15 <= t < 20: img = lines_in(img, W * .86, H * .48, f, n=46, rmin=.75)
+    if t >= 20: img = zoom_blur(img, W * .44, H * .46, .06, 11)
+    return offset(vig(red_fall(img, f, 8), .3), *shake(f, px(3 + (7 if t > 16 else 0))))
+def s_giang(t, f):
+    """CLIP 3 (tiếp): nắm đấm nghiến vào khiên, khiên lõm + rạn"""
+    img = ai(3, 40 + t * 3, 1.15, 8, True); hx, hy = W * .47, H * .45; z = 1.30 + .04 * t; img = cam(img, z, .46, .46)
+    img = lines_in(img, W / 2, H / 2, f, n=44, rmin=.70); img = ring(img, W / 2, H / 2, 140 * (t % 5), band=80, amp=9); img = shards(img, W / 2, H / 2, t * .7 + 2, 86, n=16, v=44, smin=6, smax=22)
+    return offset(img, *shake(f, px(14 + 2.2 * t)))
+def s_xuyen(t, f):
+    """CLIP 4: khiên vỡ tung, nắm đấm xuyên qua cắm vào ngực Depressed"""
+    M_ = [2, 2, 3, 4, 5, 6, 7, 9, 11, 14]; img = cam(ai(4, M_[t], 1.12, 8, True), 1.34 - .10 * ease_out(min(1, t / 5)), .42, .46); hx, hy = W * .46, H * .50
+    if t in (0, 1): return offset(neg(img, t == 0, hi=(255, 255, 255) if t == 0 else (226, 20, 34), thr=110), *shake(f, px(40)))
+    img = near_shards(img, hx, hy, t - 1, 29, n=7, v=170) if t < 8 else img; img = ring(img, hx, hy, 170 * (t - 1), band=110, amp=40) if t < 8 else img
+    if t < 7: img = zoom_blur(img, hx, hy, .12 - .018 * t, 13)
+    return offset(img, *shake(f, jolt(t - 1, 36, 2.6, 9)))
+def s_bay(t, f):
+    """CLIP 4 (tiếp): khựng -> Depressed bị thổi bay, đất rách theo"""
+    M_ = [33, 35, 36, 36, 37, 37, 38, 39, 40, 41, 42, 43]; img = cam(ai(4, M_[t], 1.12, 8, t < 2), 1.10 - .04 * t / 11, .46, .5); hx, hy = W * .44, H * .46
+    if t == 1: return offset(neg(img, True, thr=110), *shake(f, px(30)))
+    if t in (2, 3): img = blast(img, hx, hy, px(300 - 90 * (t - 2)), f, 141); img = cone(img, hx, hy, W * .8, .16, f, n=9, cols=(INK, (255, 255, 255), RED))
+    if t > 1: img = ring(img, hx, hy, 210 * (t - 1), band=130, amp=44) if t < 9 else img; img = shards(img, W * .55, H * .86, t, 87, n=30, v=56, dirx=-.5, grav=2.0, smin=10, smax=48, **DARKROCK)
+    if 1 < t < 7: img = dir_blur(img, px(26 - 4 * t), 0, 8)
+    return offset(img, *shake(f, jolt(max(0, t - 2), 40, 3, 7)))
+def s_het(t, f):
+    """CLIP 4 (cuối): máy ép vào Chaos còn vươn nắm đấm, bờm hạ dần"""
+    img = cam(ai(4, 62 + t * 1.9, 1.15, 8), 1.62 + .05 * t / 17, .80, .42); img = red_fall(img, f, 18); img = rocks_up(img, 8 + t * .6, 143, n=10, v=9, x0=.0, x1=.5, near=0, smax=18)
+    if t < 2: img = flash(img, .7 - .4 * t)
+    return vig(offset(img, *shake(f, px(14 - 2 * t) if t < 7 else 0)), .45)
+
 FN = {k[2:]: v for k, v in list(globals().items()) if k.startswith('s_') and callable(v)}
 def frame(f):
     n, t, T, u = SH.at(f); return FN[n](t, f)
@@ -658,27 +688,39 @@ CUES = [
     ('cine_deep_impact', SEC('dut'), .9, {'len': 1.2, 'fout': .6}),
     ('se_aura', SEC('day') + .02, 2.6, {'ss': .34, 'len': 1.75, 'fout': .4}),
     ('ep3_whoosh', SEC('muc'), .8, {'len': .4, 'fout': .1}),
-    ('l2p_riser', SEC('chom') - .05, .9, {'ss': 2.2, 'len': .78, 'fout': .03}),
+    ('l2p_riser', SEC('tich') - .02, .9, {'ss': 1.70, 'len': 1.25, 'fout': .03}),
+    ('ep3_whoosh', SEC('tich') + 14 / FPS, .6, {'len': .4, 'fout': .1}),
+    ('se_whoosh_fast', SEC('dap') - .10, .8, {'ss': .08, 'len': .16}),
     ('cine_strongpunch', SEC('dap') + 1 / FPS, 1.0, {'ss': .3, 'len': .8, 'fout': .3}),
     ('se_rock_break', SEC('dap') + 1 / FPS, 1.0, {'len': 1.0, 'fout': .4}),
     ('gf_boom', SEC('dap') + 1 / FPS, .55, {'ss': .3, 'len': 1.3, 'fout': .7}),
     ('ar_stone_break', SEC('nut') + 2 / FPS, .9, {}),
+    ('cine_deep_impact', SEC('lun'), .8, {'ss': .62, 'len': .7, 'fout': .4}),
+    ('se_rock_break', SEC('lun') + 1 / FPS, .9, {'len': .6, 'fout': .3}),
     ('l2p_rumble', SEC('cham3'), .45, {'len': 1.35, 'fin': .2, 'fout': .2}),
     ('cine_heart', SEC('cham3') + .35, .9, {'len': .95, 'fout': .1}),
-    ('se_machdash', SEC('phong') - .04, 1.0, {'len': .5, 'fout': .2}),
-    ('ar_stone_break', SEC('phong'), 1.0, {}),
-    ('se_big_explode', SEC('phong'), .5, {'ss': 1.8, 'len': .45, 'fout': .2}),
+    ('se_machdash', SEC('bat') + 1 / FPS, 1.0, {'len': .5, 'fout': .2}),
+    ('ar_stone_break', SEC('bat') + 2 / FPS, 1.0, {}),
+    ('gf_boom', SEC('bat') + 2 / FPS, .5, {'ss': .3, 'len': .8, 'fout': .4}),
+    ('ep3_whoosh', SEC('phong') - .03, .9, {'len': .35, 'fout': .1}),
+    ('se_big_explode', SEC('bat') + 2 / FPS, .6, {'ss': 1.8, 'len': .7, 'fout': .3}),
     ('se_teleport', SEC('vut'), .9, {'len': .45, 'fout': .2}),
     ('cine_heart', SEC('sau'), .8, {'len': .33, 'fout': .05}),
-    ('ep3_whoosh', SEC('keo'), .8, {'len': .4, 'fout': .1}),
-    ('stv_shield', SEC('khien') + 2 / FPS, .7, {'ss': .27}),
-    ('se_whoosh_fast', SEC('tayvut') - .04, .8, {'ss': .08, 'len': .16}),
+    ('ep3_whoosh', SEC('lay') + 2 / FPS, .8, {'len': .4, 'fout': .1}),
+    ('stv_shield', SEC('lay') + 6 / FPS, .7, {'ss': .27}),
+    ('se_whoosh_fast', SEC('cham') - .10, .8, {'ss': .08, 'len': .16}),
     ('cine_strongpunch', SEC('cham'), 1.0, {'len': .5, 'fout': .2}),
     ('cine_deep_impact', SEC('vo') + 2 / FPS, 1.0, {'ss': .62, 'len': .9, 'fout': .4}),
     ('punch2', SEC('vong'), 1.0, {}),
     ('se_glass', SEC('vo') + 2 / FPS, 2.6, {'len': 1.0, 'fout': .4}),
     ('se_big_explode', SEC('vo') + 2 / FPS, .7, {'len': .9, 'fout': .4}),
-    ('se_punch_heavy', SEC('trung'), 1.6, {'ss': .26, 'len': .5, 'fout': .2}),
+    ('ar_stone_break', SEC('giang'), .7, {}),
+    ('l2p_rumble', SEC('giang'), .5, {'len': .45, 'fout': .05}),
+    ('cine_strongpunch', SEC('xuyen'), 1.0, {'ss': .2, 'len': .5, 'fout': .2}),
+    ('punch2', SEC('xuyen'), 1.0, {}),
+    ('se_machdash', SEC('bay') + 1 / FPS, .9, {'len': .45, 'fout': .2}),
+    ('kn_explode_crunch', SEC('bay') + 2 / FPS, .9, {'ss': .4, 'len': .5, 'fout': .25}),
+    ('se_punch_heavy', SEC('vong'), 1.6, {'ss': .26, 'len': .5, 'fout': .2}),
     ('cine_strongpunch', SEC('quang'), 1.0, {'ss': .2, 'len': .6, 'fout': .3}),
     ('se_wall_break', SEC('van') + B_AT[0] / FPS, 1.8, {'ss': .1, 'len': .5, 'fout': .15}),
     ('kn_explode_crunch', SEC('van') + B_AT[0] / FPS, .9, {'ss': .4, 'len': .5, 'fout': .2}),

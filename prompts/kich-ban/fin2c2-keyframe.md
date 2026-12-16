@@ -1,8 +1,8 @@
 # Final Part 2 · Cảnh 2 — BẢNG KEYFRAME combat Chaos Chill vs Depressed
-> Trạng thái (16/12 tối): **Đ1 BẢN 3 ĐÃ DỰNG** theo anh "effect căng hơn nữa, đánh đấm phải lực, cứ xài cả UNO, cắt khung ra đưa nó xử lý" + "thêm đoạn tích lực đạp đất sau biến thân, slowmo chấn vỡ đất rồi lao đi": 354 khung = 14,75s, CHỜ ANH XEM. Đ2, Đ3 chưa làm.
-> Dựng: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4` (bảng cảnh `SHOTS` + `CUES` trong file là bản ĐÚNG NHẤT). Luật: `docs/notes/lam-phim.md` · nét: skill `anime-2d`.
-> 19 hình GPT: `tools/anime2d/ref/fin2/k2_A1…A7` (key nhân vật) · `k2_U1…U7` (khung effect UNO, GPT VẼ LẠI thành tranh của mình) · `k2_T1…T5` (tích lực, giậm đất, slowmo). CHƯA dùng AI video, 0 credit vidIQ: chuyển động toàn bộ là code.
-> Clip UNO gốc có tên tác giả cháy cứng (`unm-vo`) → chỉ dùng làm mẫu cho GPT vẽ lại, KHÔNG dán clip, không xoá tên, không commit khung gốc.
+> Trạng thái (16/12 tối): **Đ1 BẢN 4 = GPT key + 4 CLIP SEEDANCE 2 + code** (anh: "xài seedance nhé, minimax chất lượng k ổn", "cứ cân các đoạn m cần, t cho m tự xử lý"), 428 khung = 17,8s, CHỜ ANH XEM. Đ2, Đ3 chưa làm.
+> Dựng: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4` (bảng cảnh `SH` + `CUES` trong file là bản ĐÚNG NHẤT). Luật: `docs/notes/lam-phim.md` · nét: skill `anime-2d`.
+> Hình GPT: `tools/anime2d/ref/fin2/k2_A* · k2_U* (khung effect UNO, GPT VẼ LẠI) · k2_T*`. Không dán clip UNO gốc, không xoá tên tác giả, không commit khung gốc.
+> Clip AI (ngoài repo): `D:\meme-anime-lab-videos\fin2-ai\c2d1_clip1…4.mp4` + khung đầu / cuối `.png` + `f1…f4/` (khung đã phóng nét, làm lại bằng `tools/anime2d/phong_net_ai.py`).
 > Model: Chaos `tools/anime2d/ref/fin2/chaos_model.webp` (anh chốt 16/12) · Depressed `tools/anime2d/ref/painmeow_*.webp`.
 
 ## Cách dựng chung (đề xuất)
@@ -12,20 +12,19 @@
 - Trục: 2.3 Chaos TRÁI, Depressed PHẢI. 2.4 Chaos tele ra sau lưng → từ đó Chaos PHẢI, Depressed TRÁI tới hết 2.5.
 - Chia 3 đoạn, duyệt xong đoạn này mới làm đoạn sau: **Đ1** = 2.3 + 2.4 (9s) · **Đ2** = 2.5 tràng 8–10 cú · **Đ3** = 2.6 + 2.7.
 
-## Đ1 bản 3 — nhịp hiện tại (354 khung = 14,75s)
-| khung | giây | cảnh | hình |
-|---|---|---|---|
-| 0–47 | 0,0 | mắt đờ · gục · xích siết · mắt trắng | A1, A2, `chill_wrist`, A3 |
-| 48–69 | 2,0 | sét giáng · bão sét quanh Chill bị xích | U1 |
-| 70–111 | 2,9 | xích đứt · Chaos đứng dậy trong cột aura · mặt mực, mắt rực | A4, U2 |
-| 112–129 | 4,7 | TÍCH LỰC: vạch lực hút vào người, đất rạn | `chaos_model` |
-| 130–152 | 5,4 | GIẬM ĐẤT · nhìn từ trên, vết nứt chạy ra 4 mép | T2, T1 |
-| 153–190 | 6,4 | SLOWMO: đá lơ lửng trước trăng, 5 khung cuối giật nhanh lại | T5, T3 + 4 lớp đá |
-| 191–198 | 8,0 | PHÓNG ĐI, đất sau lưng nổ | T4 |
-| 199–242 | 8,3 | mắt Depressed · vút · chỗ đứng trống · hiện sau lưng · kéo tay · khiên | A5, A6 |
-| 243–275 | 10,1 | CHẠM bóng 2 tông · sóng xung kích · vỡ khiên · trúng mặt | A7, U3, U4 |
-| 276–323 | 11,5 | văng · xuyên nhà · đâm vách đá | U5, U6 |
-| 324–353 | 13,5 | nổ ở chân trời, Chaos đứng trước · giữ dáng | U7, A7 |
+## Đ1 bản 4 — nhịp hiện tại (428 khung = 17,8s) · 4 clip Seedance 2 720p 4s = 480 credit, đạt cả 4 ngay lần đầu
+| cảnh (tên trong `SH`) | nguồn |
+|---|---|
+| mat · guc · tay · trang · set · bao · dut · day · muc | tranh GPT + code |
+| **tich** (gồng, co gối) → dap (giày nện) → nut (nứt nhìn từ trên) → **lun** (sụp hố) | **CLIP 2** + tranh |
+| **cham3** (slowmo trước trăng) → **bat** (bật khỏi đất) → phong | **CLIP 1** + tranh |
+| matdp · vut · trong · sau | tranh + code |
+| **lay** (vặn người, khiên bật) → cham · do (impact) → **giang** (nghiến khiên) | **CLIP 3** + code |
+| vo → **xuyen** (khiên vỡ, đấm trúng ngực) → vong → **bay** (thổi bay) | **CLIP 4** + tranh |
+| quang · van · vach · noxa → **het** (bờm hạ) | tranh + code · **CLIP 4** đoạn cuối, cắt cận |
+
+Khung đầu → khung cuối: 1 Chaos thấp người trước trăng → hố trống + bụi · 2 đứng → chồm trong hố · 3 tay vươn, mèo giơ chân → đấm chạm khiên · 4 (= khung cuối clip 3) → mèo văng xa.
+Công thức lệnh: mẫu 5 khối ở `lam-phim.md`, chia hành động theo giây. Lỗi AI tự thêm: má mèo hồng, mắt hồng → lọc màu `ai(pink=True)`; thân mèo không gập quanh nắm đấm (cắt còn 10 khung, chèn impact).
 
 ## Đ1 bản 1 — bảng anh duyệt đầu tiên (216 khung = 9,0s, giữ để đối chiếu)
 | # | khung | giây | giữ | hình | cỡ + góc | lấp | VFX | tiếng |

@@ -56,6 +56,9 @@ Mỗi cảnh combat viết 1 bảng (để trong `prompts/kich-ban/<tên>.md`), 
 1. **Không lấp — giữ key + cắt cứng** (limited animation kiểu anime TV): rẻ nhất, an toàn nhất. Dùng cho K1, K4, K6, đối mặt, cận mặt.
 2. **Code lấp**: dịch / xoay / phóng ảnh key theo ease + smear + bóng mờ + vệt (a2d.py `put`, `afterimages`, `streaks`; cine-kit `K.sprite smear`).
    Dùng cho lao, văng, bay, máy đẩy. Không đổi được dáng tay chân.
+> 🏆 (16/12 tối, Final 2 cảnh 2 Đ1) **QUY TRÌNH ĐÃ CHẠY RA 4/4 CLIP ĐẠT, KHÔNG LÀM LẠI:** ghép khung đầu SẠCH từ key có sẵn (không nhoè, không mảnh) → cho GPT vẽ khung CUỐI từ chính khung đầu (cùng góc, cùng cỡ) → Seedance 2 720p 4s
+>   → cắt lấy phần hay, đổi tốc độ, phóng nét Real-CUGAN ×2 → code đè impact / âm bản / sóng / mảnh / rung. Clip sau lấy khung cuối clip trước làm khung đầu thì nối liền. Chỉ đưa AI chỗ THÂN PHẢI CỬ ĐỘNG.
+> ⛔ (anh 16/12) CHỈ dùng **Seedance**, KHÔNG dùng MiniMax, kể cả thử nháp ("minimax chất lượng k ổn").
 3. **AI lấp (in-between bằng AI video)**: đưa **key đầu làm khung đầu + key cuối làm khung cuối** (vidIQ `vidiq_generate_video`: `startFrameUrl` + `endFrameUrl`)
    → AI vẽ 2–5s chuyển động liền giữa 2 key. Dùng cho đoạn ĐỔI DÁNG mà code không làm được: tung đòn liên hoàn, xoay người đá, đỡ – phản đòn.
    - 1 clip AI = 1 cú cắt (1 pha giữa 2 key). Cắt ghép nhiều clip ở hậu kỳ, không bắt AI tự cắt cảnh.
@@ -66,7 +69,7 @@ Mỗi cảnh combat viết 1 bảng (để trong `prompts/kich-ban/<tên>.md`), 
      1. Tiền mất chủ yếu vì LÀM LẠI → khoá bảng keyframe + key tĩnh cho anh duyệt TRƯỚC (vẽ ảnh GPT không tốn credit vidIQ). Chỉ sinh video khi khung đầu / cuối đã đạt.
      2. AI chỉ lấp đoạn ĐỔI DÁNG ngắn (K2 → K5, thường 1.5–3s) → xin clip **4s**, không 5–10s. Thủ thế, cận mặt, văng, bay = giữ key / code, miễn phí.
      3. 1 clip 4s cắt ra được 2–3 shot (đổi cỡ / lật / tua chậm) — tận dụng hết trước khi sinh clip mới.
-     4. Chưa chắc dáng / bố cục → thử MiniMax H3 (24 / 4s) trước, đạt mới chạy Seedance. Seedance 2 Fast (100 / 4s) khi không cần 1080p.
+     4. Chưa chắc dáng / bố cục → sửa KEY TĨNH bằng GPT (miễn phí) tới khi chắc, rồi mới chạy Seedance. Seedance 2 Fast (100 / 4s) khi không cần 1080p.
      5. Chỉ dùng cho 2–4 pha cao trào mỗi tập, không làm cả phim bằng AI.
    - ⚠️ Credit theo TÀI KHOẢN vidIQ đang nối với Claude: 16/12 có lúc phiên nối nhầm tài khoản khác (gói 150) — trước khi tạo, `vidiq_balance` xem đúng tài khoản (gói 2000) chưa.
    - Ra clip → soát từng khung (mặt, đổi bên, tay người) → chỉ lấy đoạn đạt, phần lỗi cắt bỏ / thay bằng key tĩnh.
