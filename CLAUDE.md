@@ -2,6 +2,7 @@
 Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/notes/films.md` · mẫu comment YouTube: `docs/notes/youtube-comment.md` · funny tips từng meme cho mô tả video: `docs/notes/youtube-funny-tips.md` · luật gốc đầy đủ (ví dụ, lời anh dặn): `docs/notes/rules-full.md`.
 🍎 **Mac chưa cài luồng làm phim** (từ khi làm phim trên PC, Mac chỉ update game + nhân vật): phiên Mac đọc `docs/notes/luong-phim-blender.md` mục 2 rồi cài TRƯỚC khi làm phim. VFX nổ / khói / lửa lớn = mô phỏng Blender (`tools/blender/`, cùng file đó mục 4).
 Đọc file đó KHI làm đúng phần đó (không cần đọc hết mỗi phiên).
+🎬⚔️ (anh 16/12) LÀM PHIM / CUTSCENE / ĐOẠN ANIME → đọc `docs/notes/lam-phim.md` TRƯỚC (file gốc duy nhất, đã dọn luật cũ). CẢNH COMBAT = BẢNG KEYFRAME (6 key / đòn: thủ thế · lấy đà · smear · CHẠM · theo đà · phản ứng) anh duyệt trước, rồi mới vẽ key + lấp khung giữa (giữ key / code / AI video khung đầu – cuối).
 🧼 (anh 02/12) MỌI THỨ LEAN + SOUND ĐÃ (so Short @CatMemeArena): giữ tiếng CỦA MÌNH nhưng cắt gọn (đuôi, trầm), bộ trộn bớt trầm, ngoại cảnh tối, bỏ đá dưới sân, trúng đòn chỉ lóe sáng nhẹ + jelly 5% → `docs/notes/lean-sound-02-12.md`.
 ⚡ (anh 02/12) NHỊP DỒN DẬP = gu người xem kênh: giây nào cũng có va chạm / dame / máu tụt / tiếng meme (trống ≤2s); cutscene cắt bỏ lấy đà (mỗi cảnh 1–1,5s), THANH MÁU KHÔNG BIẾN MẤT (chỉ trận / cutscene game — PHIM không thêm thanh máu, anh 02/12), tiếng meme đúng điểm chạm, nhạc phim CÓ NHỊP, tiếng phim chấm bằng CLAP. Short thì luật này THẮNG luật nhịp anime TV cũ (lặng 0,3–0,7s, giữ hậu quả 2,5–4s, nhạc epic dài) → `docs/notes/nhip-don-dap-kenh.md`.
 🎧 (03/12, anh: "sound tự làm đi") Tiếng Final 1 Claude ĐÃ TỰ CHỌN + THAY, anh không phải nghe chọn nữa. Nhạc có nhịp: danh sách gợi ý, anh tự lồng CapCut → `docs/notes/viec-do-02-12-clap-fin1.md`.
@@ -109,37 +110,14 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
   Có dùng thì câu lệnh phải hạn chế TỐI ĐA nét vẽ AI + chi tiết dư thừa + quá đà: "simple, flat, minimal detail, clean shapes, hand-drawn anime cel, NOT AI art, no extra details, no glow, no texture noise, no clutter".
 - VŨ KHÍ / đồ vật rắn: GPT vẽ nền xanh + `gkey.js`, code lo chuyển động / gắn vào tay. ⚠️ VFX (chém, cột sáng, nổ, hào quang…): HẠN CHẾ ảnh GPT (anh 17/11: "xấu, cứng, AI lắm") → làm bằng CODE / shader / hạt / bóp méo có chuyển động thật; chỉ dùng ảnh GPT cho VFX khi anh bảo. Không tự vẽ bộ phận nhân vật bằng code.
 - Ghép nối phải khéo: mọi chỗ 2 thứ gặp nhau (tay ↔ bàn tay, nhân vật ↔ nền, cảnh ↔ cảnh) phải có phương án (cùng nét, mép mờ, khói / bụi phủ chân, không mép cắt thẳng). Xong phải chụp soát kỹ chỗ nối.
-- 🎨 PHIM: NHÂN VẬT PHẢI HOÀ VÀO CẢNH, không nổi như PNG dán lên nền (anh chốt 20/11, áp MỌI phim). Dựng ảnh trên LỚP RIÊNG rồi mới dán: bớt rực ảnh thật (~0.25–0.3)
-  · multiply ánh môi trường · TỐI DẦN VỀ CHÂN · ánh hắt MỎNG từ phía nguồn sáng (dải màu phía trên — KHÔNG viền lệch nhiều hướng, thành đường viền bao) · mép mềm (lớp mờ dưới + lớp nét trên)
-  · bóng tiếp đất + sương chân hình BẦU DỤC mềm (không hộp chữ nhật) · đám đông / vật xa: ngược sáng gần đen + nhạt dần theo xa. Mẫu: `sprBlend` trong docs/mau-phim/film-megaband.js. Hàm CHUNG (23/11): `K.toned(c,tone)` + đặt `F.tone=K.TONE.<tên>` đầu world() → mọi K.sprite / W.actor tự nướng.
-- 📏 PHIM: hiệu ứng gắn vào CHI TIẾT của ảnh (lửa nến, mắt, miệng, tay cầm…) phải ĐO toạ độ bằng `tools/x/plate-grid.html` (phóng vùng + lưới số), KHÔNG ước lượng
-  (anh 20/11: mắt gargoyle + nến đặt lệch — "phải rất để ý vị trí"). Bộ khung cùng khổ thì neo chung 1 tỉ lệ + điểm chân (không cắt sát từng khung → nhảy cỡ).
-- PHIM: VFX vòng tròn toả (sóng âm hình vòng) anh chê "xấu lắm" (20/11) → không dùng; hiệu ứng nhạc = nốt, khuông nhạc, vạch nhấn, dây rung.
+- PHIM: nhân vật hoà vào cảnh · đo toạ độ chi tiết ảnh · không VFX vòng tròn toả → `docs/notes/lam-phim.md` mục 3a.
 
-## 🎞️ Cảnh VFX nặng = dựng THEO LỚP (anh chốt 16/11)
-- NỀN = chỉ khung cảnh (GPT, nét anime VẼ TAY: tô phẳng, 2–3 tông, viền mực — "NOT AI art"). Không nhân vật, không hiệu ứng.
-- VẬT CÓ TƯƠNG TÁC (toà nhà bị húc đổ, đá bay, băng vỡ…) vẽ RIÊNG trên phông xanh → code gắn vào, cho gãy / đổ / nổ / bay. Meme (ảnh gốc) + effect cũng gắn bằng code.
-- Có video mẫu → chụp khung làm khuôn bố cục. Cảnh anh dặn "làm cẩn thận" → VFX mạnh (sóng chấn bóp méo, tách RGB, impact frame, cháy trắng, bóng đen mắt sáng khi gồng).
-- Mẫu: js/film-fin1f1.js (bảng `SHOTS` 2D, mỗi shot 1 góc tĩnh). Ảnh GPT PNG ~2.5MB → nén JPG 0.86 trước khi đưa vào `assets/`.
-
-## 🎬 Phim — dựng
-- Kịch bản trước (skill `viet-kich-ban`, mẫu `.claude/skills/viet-kich-ban/mau-cua-anh.md`) → anh duyệt → mới dựng (skill `dung-phim`). Đòn nào cũng có phản ứng (đỡ / né / trúng + bật lùi).
-- Không giới hạn thời lượng: số anh nói là xấp xỉ, cần dài cho đủ cảnh thì cứ dài, không nén tới mức vội.
-- CẮT CẢNH, không cho máy bám / trượt trong khung 3D. Mỗi pha 1 góc tĩnh.
-- 🧷 (anh 08/12: "meme bị trượt ở khung nền… muốn mọi thứ liên kết, nhuần nhuyễn") Nền 2D có máy trôi (phóng / lia) thì meme + vật + hiệu ứng mặt đất PHẢI đặt theo TOẠ ĐỘ NỀN (`M.X/M.Y`, cỡ × `M.s`, hoặc `M.pin`), KHÔNG toạ độ màn hình. Soát + kế hoạch nâng cấp anime Final 1: `docs/notes/nang-cap-anime-fin1.md`.
-- Nhịp: shot TB 1.3–1.8s nhưng NHANH – CHẬM ĐAN XEN (bùng nổ cực nhanh → khựng / thở → căng chậm). Không giãn đều. Không theo AMV. Mỗi trận 1 cấu trúc riêng.
-- Pha nhanh (húc, lướt, tràng đòn) = vệt tốc độ / bóng mờ / smear + VFX va chạm, không cần vẽ người.
-- Tỉ lệ nhất quán giữa vật khổng lồ và meme ở mọi góc (meme ~100–170 đơn vị thế giới). Vật khổng lồ trông to = đưa máy lại gần, không phóng to meme.
-- Tiếng: mỗi cú 1 tiếng đúng chất, không dùng lại cho cú khác loại; cú nặng 2–3 lớp ('+'); ≤9 tiếng / 10s; nhạc lặng 0.3–0.7s trước cú quyết định. Nhạc: mỗi trận 1 bản epic chạy dài (không lặp đoạn ngắn), KHÔNG lồng giọng (anh 19/11): thoại + tên chiêu CHỈ bằng CHỮ trên màn hình — CHỈ TÊN CHIÊU, KHÔNG dòng mô tả (anh 23/11, vd chỉ "HOLLOW PURPLE").
-- Sakuga / impact frame / Yutapon / explosion FX / sao 4 cánh: checklist ở skill `edit-video` mục 8.
-- ⚡ (anh 24/11: xuất 4K cảnh Chill Guy làm SẬP máy 2 lần) Cảnh phức tạp KHÔNG được "căng": cấm `shadowBlur` / `filter` trong vòng lặp từng phần tử, gom lệnh vẽ, không tạo canvas mỗi khung, đo khung nặng nhất ở 4K (≤ ~0.5 s/khung) trước khi báo xong — skill `dung-phim` mục "⚡ NGÂN SÁCH VẼ".
-- Video mẫu dài: không tự dò cả video → hỏi anh mốc phút, hoặc đọc phụ đề (rẻ) rồi chỉ chụp đúng đoạn cần.
-
-## 🔎 Soát phim trước khi báo xong
-- Chụp mỗi giây 1 khung (`film-check.js <id> --t …`, ≥360px) + soát cận mọi chỗ nối / nghi. Dò: vật che nhân vật, vật sát máy phình to, nhân vật lơ lửng / chìm, đi lùi, cỡ không đồng nhất, chỗ nối vũ khí / xích, khoá track bỏ trống z/y.
-- 🪞 (anh 19/11 "so sánh là kĩ năng rất cần thiết") Có MẪU (GIF / video / ảnh anh gửi) → làm xong phải ĐẶT SONG SONG so: `tools/x/compare.js <id> --t … --ref tools/x/_ref/<mẫu> --rt …` (mỗi hàng: khung mình | khung mẫu), liệt kê từng điểm lệch, sửa, so lại rồi mới báo. GIF → bảng khung: `tools/x/gif-frames.html`.
-- 🔊 Tiếng mới: đo lặng đầu (`tools/x/sfx-measure.html` → `__leadJson`) thêm vào `K.SND_LEAD` (js/cine-kit.js) — phim tự phát sớm cho tiếng khớp hình.
-- `tools/x/film-lint.js` + `sfx-lint.js` phải SẠCH. Shotlist `js/shots/<id>.json` phải khớp giờ sau RETIME.
+## 🎬 Phim (dọn 16/12 — mọi luật dựng / nhịp / tiếng / soát phim nằm ở `docs/notes/lam-phim.md`)
+- Kịch bản (skill `viet-kich-ban`) → BẢNG KEYFRAME / phân cảnh → anh duyệt → mới vẽ + dựng. Dựng TỪNG ĐOẠN 5–12s, anh OK mới sang đoạn sau. Đòn nào cũng có phản ứng.
+- Không giới hạn thời lượng (số anh nói là xấp xỉ). Video mẫu dài: hỏi anh mốc phút, không tự dò cả video.
+- Chữ trên màn hình CHỈ TÊN CHIÊU; KHÔNG lồng giọng. Mọi thứ chuyển động = code, GPT chỉ vẽ nền / vật đứng yên / key nhân vật.
+- 4K không "căng" (cấm `shadowBlur` / filter trong vòng lặp từng phần tử, đo khung nặng nhất ≤ ~0.5 s/khung) — anh 24/11, máy từng sập 2 lần.
+- AI video (vidIQ Seedance / MiniMax) chỉ để LẤP KHUNG GIỮA 2 keyframe; HỎI anh + báo số credit trước mỗi lần tạo.
 
 ## 🎥 Xuất video
 - 🎞️ (anh 23/11 — lỗi NGUY HIỂM NHẤT: xem phim Chill Guy tới giây 7 là treo cả máy) APP KHÔNG VẼ PHIM TRỰC TIẾP NỮA: rạp phim CHỈ phát video xuất sẵn.

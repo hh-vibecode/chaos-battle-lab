@@ -1,9 +1,16 @@
 ---
 name: dung-phim
-description: Quy trình DỰNG PHIM anime / cảnh combat cho Meme Cinema bằng bộ khung chung CINE-KIT (js/cine-kit.js, góc máy 2.5D bay vòng, góc cao chéo, khói, vệt chém, hào quang, impact frame) — kịch bản → bảng phân cảnh anh duyệt → câu lệnh ChatGPT vẽ khung chính → dựng từng shot → xem thử → xuất. Dùng khi anh yêu cầu phim / cảnh đánh mới.
+description: Quy trình DỰNG PHIM / CẢNH COMBAT — cảnh đánh làm theo BẢNG KEYFRAME (6 key / đòn, anh duyệt trước) rồi lấp khung giữa bằng giữ key / code / AI video; bộ khung CINE-KIT (js/cine-kit.js) cho phim cũ + 14 mẹo đòn có lực, mẹo anime TV, tiếng cảnh đánh, bảng tự soát. Dùng khi anh yêu cầu phim / cảnh đánh / cutscene mới hoặc sửa phim cũ.
 ---
 
-# Dựng phim bằng CINE-KIT
+# Dựng phim — ĐỌC `docs/notes/lam-phim.md` TRƯỚC (file gốc, dọn 16/12/2026)
+
+## ⚔️ CẢNH COMBAT = KEYFRAME TRƯỚC (anh 16/12) → chi tiết `docs/notes/lam-phim.md` mục 0
+1. Viết BẢNG KEYFRAME: mỗi đòn 6 key — THỦ THẾ (giữ 8–16 khung) · LẤY ĐÀ ngược hướng (4–6) · SMEAR (1–2) · **CHẠM** (giữ 3–4 + 1–2 khung impact) · THEO ĐÀ vượt quá (4–6) · THU VỀ / PHẢN ỨNG (6–10).
+   Mỗi dòng: giây, A trái / B phải làm gì, cỡ + góc máy, cách lấp khung giữa, VFX, tiếng. 10s đánh ≈ 6–12 key. ANH DUYỆT bảng trước khi vẽ / tốn credit.
+2. Vẽ key bằng GPT từ MODEL SHEET (skill `ve-anh-gpt`, câu tả tư thế ở cuối file này). Soát: bóng đen đọc được tư thế, đường lực rõ, đúng mặt, chân mèo, đúng bên.
+3. Lấp khung giữa từng dòng: GIỮ KEY + cắt cứng (rẻ nhất) · CODE (dịch / xoay / smear / bóng mờ) · AI VIDEO khung đầu = key trước, khung cuối = key sau (vidIQ, hỏi anh + báo credit).
+4. Hậu kỳ của mình: hit-stop, impact frame 2 màu, rung, tiếng. 14 mẹo đòn có lực + mẹo anime TV bên dưới vẫn áp cho từng key.
 
 ## ⚡ NHỊP DỒN DẬP CỦA KÊNH — ĐỌC TRƯỚC MỌI PHIM / CUTSCENE (anh 02/12/2026) → chi tiết `docs/notes/nhip-don-dap-kenh.md`
 Người xem kênh đang ở chế độ "xem game tốc độ cao": chuyển sang "xem phim cắt cảnh chậm" là lướt (mẫu xấu: Rematch Mewing vs Depressed — cảnh ngước toà nhà lên trời
@@ -18,10 +25,9 @@ Người xem kênh đang ở chế độ "xem game tốc độ cao": chuyển sa
 
 📚 **THƯ VIỆN CẢNH MẪU** (9/11/2026): repo riêng `hh-vibecode/meme-anime-lab`, thư mục `../meme-anime-lab` (cạnh chaos-battle-lab trong `0.van-phong-ao`).
 Anh nạp clip anime → bảng cảnh + luật đạo diễn + công thức code ở `meme-anime-lab/playbook/`. TRƯỚC KHI lên bảng phân cảnh phim mới: `git pull` repo đó rồi đọc `playbook/`.
-🔧 Công cụ ngoài anh gửi (Blender / Unity add-on…) = THAM KHẢO rồi TỰ DỰNG LẠI trong cine-kit, không cài vào quy trình (anh chốt 9/11). Đang chờ: bộ góc máy làm sẵn `CineKit.cam.*`.
+🔧 Công cụ ngoài anh gửi (Blender / Unity add-on…) = THAM KHẢO rồi TỰ DỰNG LẠI trong bộ dựng của mình, không cài vào quy trình (anh chốt 9/11). Ngoại lệ đã duyệt: Blender (nổ, vỡ sàn), Real-CUGAN / RIFE, AI video lấp khung giữa.
 
-Đọc trước: `CLAUDE.md` (tỉ lệ cỡ nhân vật, phân việc ảnh — ảnh nhân vật do ANH vẽ ChatGPT, Claude chỉ làm chuyển động + VFX bằng code),
-bộ nhớ: mỗi nhịp 1 hành động có lý do, không VFX nứt đất, mỗi nhịp 1 tiếng, skill của meme phải giống trong game.
+Ảnh nhân vật / key: Claude TỰ VẼ (skill `ve-anh-gpt`); code lo chuyển động + VFX. Mỗi nhịp 1 hành động có lý do, không VFX nứt đất, mỗi nhịp 1 tiếng, skill của meme phải giống trong game.
 Mẫu đầy đủ: `docs/mau-phim/film-dvc.js` (Buff Doge vs Samurai Cheems, ~7.6s) — copy file này rồi sửa.
 
 ## ⚡ NGÂN SÁCH VẼ — CẢNH PHỨC TẠP KHÔNG ĐƯỢC "CĂNG" (anh 24/11/2026: xuất 4K làm SẬP máy Mac 2 lần — "từ h các cảnh phức tạp cũng k nhất thiết phải căng như cảnh chill guy")
@@ -65,8 +71,8 @@ Cảnh đánh nào cũng phải có đủ các mẹo dưới đây — đây là
 6. **Biên đạo rõ**: mỗi pha có tấn công → đỡ/né → phản đòn; 2 bên luân phiên chiếm ưu thế (trận ngang sức thì cuối cùng hoà).
 7. **Hiệu ứng ít mà đúng chỗ**: vệt, bụi, tia lửa, chữ tượng thanh ĐÚNG khung chạm; máy lia theo đòn, zoom nhẹ lúc trúng.
 8. **Tiếng khớp từng khung**: vút lúc vung (đầu đoạn nhanh), bốp đúng khung chạm, không lệch.
-9. **Tư thế = ảnh riêng (cách 1, anh chốt)**: mỗi nhân vật cần bộ ảnh THỦ THẾ / LẤY ĐÀ / RA ĐÒN / TRÚNG ĐÒN / NÉ (anh vẽ ChatGPT), đổi ảnh theo nhịp đòn
-   — mẫu lệnh 10 tư thế ở cuối file này. Lệnh vẽ LUÔN ghi "real cat anatomy, round cat paws with paw pads, no human hands/fingers" + hướng mặt cố định (con trái nhìn PHẢI, con phải nhìn TRÁI).
+9. **Tư thế = KEYFRAME** (16/12, thay "anh vẽ ChatGPT"): mỗi nhân vật có bộ ảnh THỦ THẾ / LẤY ĐÀ / RA ĐÒN / TRÚNG ĐÒN / NÉ do Claude vẽ, đổi ảnh đúng dòng của bảng keyframe
+   — câu tả tư thế ở cuối file này. Lệnh vẽ LUÔN ghi "real cat anatomy, round cat paws with paw pads, no human hands/fingers" + hướng mặt cố định (con trái nhìn PHẢI, con phải nhìn TRÁI).
 10. **Khung dọc 9:16 hẹp**: 2 nhân vật cách nhau ~400 đơn vị thì máy cần dist ≳ 900 mới lọt cả 2 — soi khung trước khi báo xong.
 11. **KHÔNG bó vào khung giữa** (anh chê 3/11): đặt nhân vật lệch 1/3 khung (`ox` ±0.08–0.14), nghiêng máy (`roll`), đổi phía máy theo từng đòn, máy bám theo vật đang bay.
 12. **Cắt dày, chiêu ra NHANH**: mỗi shot 0.25–1s ở đoạn cao trào; gồng chiêu ≤0.5s, cắt xen 2 bên (gồng A → gồng B → bắn A → bắn B → toàn cảnh va nhau); tránh vật bay chậm 2–3s.
@@ -180,24 +186,23 @@ Anh chê điều gì MỚI → thêm 1 dòng vào bảng này ngay trong phiên 
 
 ## Quy trình
 1. **Kịch bản → bảng phân cảnh** (gửi anh duyệt TRƯỚC khi code): mỗi shot 1 dòng — giây, cỡ cảnh + góc máy, hành động (có lý do), hiệu ứng, tiếng.
-   Anh gửi video mẫu → chạy skill `xem-video` trước, bám nhịp cắt + góc máy của mẫu.
+   Cảnh COMBAT: bảng phân cảnh = BẢNG KEYFRAME (mục đầu file). Anh gửi video mẫu → đo nhịp mẫu trước (Mac: skill `xem-video`; PC: ffmpeg chụp khung), bám nhịp cắt + góc máy.
 2. 🖼️ **TỰ VẼ ẢNH NGAY, SONG SONG** (anh dặn 9/11/2026, nhắc nhiều lần: "trong lúc sửa đã phải tạo ảnh sẵn, đến đoạn ấy thay vào luôn"; "ảnh tạo không phải 1 phát là ưng"):
    có kịch bản / bảng phân cảnh là liệt kê MỌI ảnh cần → TỰ VẼ bằng skill `ve-anh-gpt` (`tools/x/gpt-image.sh --ref <ảnh gốc nhân vật> --green`) CHẠY NỀN
    ngay lúc bắt đầu dựng — KHÔNG hỏi anh, KHÔNG chờ, KHÔNG viết lệnh bắt anh tự vẽ. Nháp 1 ảnh soát đạt rồi vẽ loạt (2–3 ảnh song song, `timeout 420`).
    Vẽ xong: Read soát (đúng mặt, chân mèo, đúng hướng) → skill `tach-nen-anh` (`tools/x/gkey.js`) → thay ẢNH TẠM trong phim. Ảnh anh tự gửi thì dùng ảnh anh.
    Ảnh còn chờ / chưa đạt ghi CLAUDE.md mục phim ("CHỜ ẢNH") cho máy kia biết.
-   **Danh sách ảnh cần vẽ**: tận dụng ảnh có sẵn (`assets/img/cine/`, `assets/avatars/<meme>/`). Thiếu tư thế → viết CÂU LỆNH ChatGPT cho anh (mẫu dưới),
-   anh gửi ảnh về → skill `tach-nen-anh` (nền xanh → webp cắt sát) → để ở `assets/img/cine/`.
-3. **Dựng**: `js/film-<id>.js` gọi `CineKit.film({...})`; thêm 1 mục vào thư mục `__lab` (Anime Lab) hoặc thư mục phim trong `openCinema()` (js/game.js) với `id:'ck:<id>'`.
+   **Danh sách ảnh cần vẽ**: tận dụng ảnh có sẵn (`assets/img/cine/`, `assets/avatars/<meme>/`, `tools/anime2d/ref/`). Thiếu tư thế → Claude tự vẽ (câu tả cuối file).
+3. **Dựng**: cảnh MỚI ưu tiên Python (`tools/anime2d/cu.py` kiểu ảnh gốc · `a2d.py` anime 2D — skill `anime-2d`). cine-kit JS (`js/film-<id>.js` gọi `CineKit.film({...})`) để sửa Final Part 1 / phim cũ.
 4. **Xem thử = 1 LỆNH** `tools/x/film-check.js <id> [--t 1.2,3.4 | --step 0.5] [--out <scratchpad>/chk] [--sfx-id <idTập>]` (Mac: `node …`, PC: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/node.ps1 …`)
    → bảng khung `<out>/<id>.png` (Read) + báo cáo tiếng `<out>/<id>-sfx.md`; ~6–60s, giới hạn cứng 240s, LUÔN tự tắt trình duyệt + máy chủ (10/11 — trước đó lệnh cdp chạy tay treo 3 tiếng).
-   KHÔNG chạy `cdp.js --launch … | grep` bằng tay nữa. Chụp nhỏ (`--w 320`) và chỉ các mốc vừa sửa để đỡ tốn. Hoặc anh mở Meme Cinema xem trong game.
+   KHÔNG chạy `cdp.js --launch … | grep` bằng tay nữa. Chụp nhỏ (`--w 320`) và chỉ các mốc vừa sửa để đỡ tốn.
    📐 **Bảng phân cảnh = DỮ LIỆU** (10/11, Bước 6): phim MỚI phải có `js/shots/<id>.json` — `[{t0,t1,co,goc,hanhDong,loai,anh:[],sfx:[],ghiChu}]`
    (1 dòng = 1 shot nhìn thấy, phủ kín 0→DUR; mẫu `js/shots/fin1c4.json`; giá trị co / goc / loai xem đầu `tools/x/film-lint.js`).
    film-check tự chạy `tools/x/film-lint.js <id>` → `<out>/<id>-shots.md`: đánh 0.2–0.9s, không shot > 3s, ≥ 3 cỡ / 10s, thở 1.4–1.6s sau nổ lớn,
    âm bản ±0.1s ở mỗi va chạm (nhãn tiếng có đấm / trúng / va / đập), ảnh có trong imgs. Chỉ báo anh khi film-lint **0 lỗi** (lệch có chủ ý thì ghi lý do cho anh).
-   🎞️ **(23/11) App CHỈ phát video**: soát xong → `tools/x/film-video.js <id>` (Windows / Mac, ~1 phút) tự đẩy video lên GitHub Releases (giữ 2 bản: mới nhất + bản trước) + ghi link vào `video/films.json` → phát hành CHỈ films.json (video không vào repo). Không có video thì anh KHÔNG xem được phim trong app (app không vẽ trực tiếp nữa — vẽ trực tiếp làm treo máy anh). Phim mới → thêm id vào `FILMS` trong film-video.js + rạp `openCinema`.
-5. **Xuất** (chỉ khi anh bảo): `node tools/render-cine.js <id> out.mp4 --scale 1.3333` (9:16 2K) — phim cine-kit tự nhận, không cần thêm vào `FILMS`. Xem skill `xuat-video`.
+   🎞️ **(23/11) App CHỈ phát video**: soát xong → `tools/x/film-video.js <id>` (Windows / Mac, ~1 phút) tự đẩy video lên GitHub Releases (giữ 2 bản: mới nhất + bản trước) + ghi link vào `video/films.json` → phát hành CHỈ films.json (video không vào repo). Không có video thì anh KHÔNG xem được phim trong app (app không vẽ trực tiếp nữa — vẽ trực tiếp làm treo máy anh). Phim mới → thêm id vào `FILMS` trong film-video.js + 1 mục `phim.muc` trong `meme-anime-lab/lab/danh-muc.json`, rồi `meme-anime-lab/lab/day-len.js` (Lab online).
+5. **Xuất bản YouTube** (chỉ khi anh bảo): 4K, phim dài giao 2 file riêng chỉ hình / chỉ tiếng — skill `xuat-video` + CLAUDE.md mục Xuất video.
 
 ## 🧩 TẬP DÀI = NHIỀU CẢNH (anh chốt 9/11/2026) — `CineKit.seq`
 - Mỗi CẢNH là 1 `CineKit.film({id, DUR, imgs CHỈ ảnh cảnh đó, sfx, fadeIn:false/fadeOut:false nếu nằm giữa tập …})`.
@@ -248,19 +253,10 @@ Tự kiểm + xem ảnh: `tools/x/vfx-manga-test.html`. Nguồn + khi nào dùng
 - `FX.rimLight(F,img,x,y,w,h,{col,dir,dark})` — quái NGƯỢC SÁNG: khối tối + viền sáng (bỏ `dir` = sáng bao quanh, `dir:-90` = từ trên). ~11ms
 (ms đo trên CPU trình duyệt chạy ngầm 1280×720 — chưa đo GPU thật.) Còn chờ: lưới biến dạng ảnh 2D thật (dẹt / thở / nghiêng) trong `vfx-gl`.
 
-## Mẫu câu lệnh ChatGPT cho 1 khung chính (anh dán vào ChatGPT)
-```
-Draw <nhân vật: tả đúng meme gốc, vd "the Buff Doge meme (muscular shiba inu with the doge face)">, full body, <tư thế/hành động cụ thể>,
-seen from <góc máy: high angle looking down diagonally / low angle from below / from behind / side view>, anime fight scene style
-(Jujutsu Kaisen / Mappa look: bold clean lineart, cel shading, strong rim light), keep the original meme face exactly.
-Plain solid green background (#00FF00), no shadow on the background, no text, character not cut off at the edges.
-```
-- 1 tư thế / 1 ảnh (hoặc nhiều tư thế cách xa nhau trên 1 tấm nền xanh — `tach-nen-anh` tự tách).
-- Cùng 1 phim: nhắc lại đúng câu tả phong cách ở mọi lệnh để nét vẽ đồng nhất; gửi kèm ảnh khung trước cho ChatGPT làm mẫu.
-
-## Mẫu lệnh ChatGPT bộ 5 tư thế đánh tay đôi (mỗi nhân vật)
-Gửi kèm ảnh toàn thân sẵn có của nhân vật làm mẫu; ảnh đầu ổn thì gửi kèm ảnh đó ở các lệnh sau.
-Đoạn chung dán CUỐI mọi lệnh: "IMPORTANT: it is a real cat with real CAT ANATOMY: four cat legs, round cat paws with paw pads, no human hands, no fingers, no human arms or legs, no human body. Keep exactly the same character, the same realistic photo look and the same dramatic anime-style rim lighting as the reference image. No energy effects, no smoke, no motion lines, no particles. Plain solid green background (#00FF00), no shadow on the background, no text, the whole cat fully visible, not cut off at the edges."
+## Câu tả TƯ THẾ cho key (Claude tự vẽ: `tools/x/gpt-image.sh --ref <model sheet> --green`, skill `ve-anh-gpt`)
+- Đoạn 2D anime: dùng khung câu lệnh skill `anime-2d` mục 3b, thay phần "NEW POSE" bằng câu tả bên dưới. Đoạn ảnh gốc: giữ "same photographic meme texture, NOT 3D".
+- 1 tư thế / 1 ảnh. Cùng 1 phim nhắc lại đúng câu tả phong cách ở mọi lệnh; key sau lấy key trước / model sheet làm `--ref`. Thêm góc máy (low angle / over-the-shoulder / side view) đúng cột bảng keyframe.
+Đoạn chung đặt CUỐI mọi lệnh (bản ảnh gốc; bản 2D bỏ câu "realistic photo look"): "IMPORTANT: it is a real cat with real CAT ANATOMY: four cat legs, round cat paws with paw pads, no human hands, no fingers, no human arms or legs, no human body. Keep exactly the same character, the same realistic photo look and the same dramatic anime-style rim lighting as the reference image. No energy effects, no smoke, no motion lines, no particles. Plain solid green background (#00FF00), no shadow on the background, no text, the whole cat fully visible, not cut off at the edges."
 - THỦ THẾ: "full body, side view facing RIGHT/LEFT, in a calm fighting guard stance: low and balanced, both front paws raised loosely in front of its chest, ready."
 - LẤY ĐÀ: "winding up for a strike: body coiled and twisted backward, weight on the back leg, one front paw pulled far back, the other paw forward to aim."
 - RA ĐÒN: "in the middle of a powerful lunging paw strike: body stretched forward, back leg fully extended pushing off, one front paw thrust straight forward with claws out."

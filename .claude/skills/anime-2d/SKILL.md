@@ -5,6 +5,9 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MAPPA / JJK (chuẩn s
 
 # Phim anime 2D (chuẩn style 14/12/2026)
 
+> ⚔️ (16/12) Cảnh GIAO TRANH: làm BẢNG KEYFRAME trước (6 key / đòn) rồi mới vẽ — `docs/notes/lam-phim.md` mục 0. Đoạn đổi dáng liên tục
+> được lấp bằng AI video (Seedance 2, key đầu / key cuối, vidIQ — hỏi anh + báo credit); mục 4c bên dưới là cách lấp bằng code khi không dùng AI.
+
 Mẫu chuẩn: `tools/anime2d/canh_pain_shinra.py` (chiêu lớn, 8.5s) · `tools/anime2d/canh_gojo_pain_2d.py` (GIAO TRANH 2D, 4.1s)
 · bộ dựng `tools/anime2d/a2d.py` · ảnh mẫu style `tools/anime2d/ref/` (Pain: model, raise, eyes, block, hit · Gojo: model, dash, punch · nền roof, crater).
 Bản thử: `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "ổn đấy") → `… thu A (effect du luc).mp4` + `Gojo vs Pain anime 2D - thu B (giao tranh).mp4` (14/12, anh yêu cầu effect đủ lực).
@@ -92,5 +95,6 @@ e) Nền biến thể: `SAME anime background art style, same palette and same <
 ## 7. Công cụ GitHub đã kéo về (14/12, máy PC: AMD RX 560 4GB — chạy qua Vulkan)
 - **Real-CUGAN** `D:\tools\realcugan-ncnn-vulkan-20220728-windows\realcugan-ncnn-vulkan.exe -i a.png -o b.png -s 2 -n 0` — phóng nét ảnh anime (6s / ảnh 1672px→3344px, nét sạch hơn hẳn). Dùng trước khi xuất 4K.
 - **RIFE** `D:\tools\rife-ncnn-vulkan-20221029-windows\rife-ncnn-vulkan.exe` — chèn khung. CHỈ dùng cho chuyển động máy / VFX mượt, KHÔNG cho hình vẽ nhân vật (phá chất on 2s).
-- KHÔNG chạy được trên máy này (cần NVIDIA 12–24GB): ToonCrafter, Index-AniSora (bilibili), ToonComposer (Tencent), AnimeInbet. Muốn dùng phải thuê GPU đám mây — hỏi anh trước.
+- KHÔNG chạy được trên máy này (cần NVIDIA 12–24GB): ToonCrafter, Index-AniSora (bilibili, bản nhẹ 12GB, nhận khung đầu / giữa / cuối), ToonComposer (Tencent), AnimeInbet, Wan 2.2 (24–80GB), LTX-2. Muốn dùng phải thuê GPU đám mây — hỏi anh trước.
+- (16/12) Thay thế đã thử, chạy được ngay: **vidIQ AI video** (Seedance 2 / MiniMax H3) — test Gojo vs Pain 5s giữ đúng mặt + đồ cả 2 meme; anh chọn Seedance. Cách dùng + giá + cách đỡ tốn: `docs/notes/lam-phim.md` mục 0.
 - Mac: chưa cài 2 công cụ trên (bản macOS ở cùng trang release của nihui).
