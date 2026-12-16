@@ -43,3 +43,9 @@ Bảng phân cảnh cảnh 2: `prompts/kich-ban/fin2-ket.md` (2.3 xích đứt h
 3. **Người thật** trong mọi đoạn (mặt cận, thân, bóng) → xoá hết, không để lộ mép / tay người.
 4. **Tiếng gốc** có giọng + nhạc → KHÔNG dùng giọng (luật 19/11); tiếng hiệu ứng tự lồng.
 5. ⚠️ **Rủi ro bản quyền**: đây là video của kênh khác. Dùng hiệu ứng càng nguyên thì YouTube càng dễ đánh bản quyền / Content ID. Giảm rủi ro: xoá hết người + chữ, thay meme, đổi màu / lật / cắt nhịp, trộn hiệu ứng của mình. Anh quyết mức "nguyên" bao nhiêu.
+
+## 🧪 Thử AI THAY NGƯỜI trong clip UNO (16/12, `unm-trang`, CHỜ ANH XEM)
+- Cách làm: cắt 4s clip dọc (bỏ chữ phụ đề) + 3 ảnh tham chiếu nền xám (Chaos, Depressed đứng, Depressed văng) → vidIQ MiniMax H3 `videoUrls` + `ingredients`, 768p, 16:9. Giá THẬT **48 credit / 4s** (sửa video tính cả giây clip gốc).
+- ĐƯỢC: giữ đúng nhịp cắt + vụ nổ, tự nới dọc → ngang 16:9, Chaos đúng mẫu (bờm, mắt trắng, quần rách), đúng vai, không còn người thật.
+- LỖI: (1) lúc 1,3–1,6s Depressed TRÔI VỀ PHÍA nắm đấm thay vì văng ra; (2) Depressed giữ y dáng ảnh tham chiếu, không thành bóng đen → trông như dán; (3) vụ nổ còn sót số "10" của clip gốc + vệt nối mờ bên phải; (4) nét gạch mực thô của clip gốc mất, thành nét sạch; (5) cận mặt Chaos dữ như sói, mất nụ cười nhếch của Chill.
+- Rút ra cho lần sau: xoá số / logo trong clip TRƯỚC khi gửi; vai bị đánh gửi ảnh BÓNG ĐEN nếu muốn ra bóng đen; ghi rõ "already touching the fist at the first frame, then flies away to the right"; cận mặt gửi ảnh cận mặt riêng.
