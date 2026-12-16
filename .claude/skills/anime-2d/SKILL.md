@@ -123,7 +123,10 @@ e) Nền biến thể: `SAME anime background art style, same palette and same <
 - Loé sét chỉ phủ trắng cả khung → bệch, không ra sét: phải có TIA SÉT (`bolt`) + bóng đen nhân vật.
 - Nhân vật toàn cảnh quá nhỏ ở cảnh hậu quả (≥ ~55px ở 720p) + bóng tiếp đất `shadow()`; không thả "vòng bụi bong bóng" khi tiếp đất.
 - Khói đặt lơ lửng không chạm đất / ngoài mép khung → bỏ (nền đã có khói vẽ sẵn thì thôi).
-- Soát: mặt nhân vật đúng meme ở MỌI hình GPT · không tay người · nhân vật không trôi khỏi nền khi máy phóng · chữ chỉ tên chiêu · tiếng không vỡ (`volumedetect` max ≤ 0 dB).
+- ✋ (anh 16/12, "pain cat m hay bị vẽ nó có 1 tay lúc đỡ hay tấn công") Depressed / Pain Cat lúc ĐỠ (dựng khiên) hoặc TẤN CÔNG hay bị GPT / AI vẽ chỉ còn 1 TAY.
+  → câu lệnh key GPT + AI video ghi rõ "the cat has TWO arms, both arms visible" + tả tay kia đang làm gì (giơ chắn, chống, nắm lại); đưa ảnh tham chiếu có ĐỦ 2 tay.
+  → Soát MỌI key + khung AI có Pain Cat: đếm tay. Thiếu tay → vẽ lại key bằng GPT TRƯỚC khi đưa AI (key thiếu tay thì clip AI cũng thiếu). Cùng loại lỗi: Chill "tay cụt" khi ảnh tham chiếu bị xích che tay.
+- Soát: mặt nhân vật đúng meme ở MỌI hình GPT · ĐỦ TAY (đếm tay từng nhân vật) · không tay người · nhân vật không trôi khỏi nền khi máy phóng · chữ chỉ tên chiêu · tiếng không vỡ (`volumedetect` max ≤ 0 dB).
 
 ## 6. Tiếng
 - `CUES` trong file cảnh: (tên tiếng trong `assets/audio` — có / không đuôi đều được, tự tìm .mp3 / .wav, giây, âm lượng, {ss, len, fin, fout}). Mưa nền nhỏ, sét đúng khung loé, tiếng chiêu đúng impact.

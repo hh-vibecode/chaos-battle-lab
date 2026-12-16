@@ -1,5 +1,5 @@
 # Final Part 2 · Cảnh 2 — BẢNG KEYFRAME combat Chaos Chill vs Depressed
-> Trạng thái (16/12 tối): **Đ1 BẢN 5 = GPT key + 4 CLIP SEEDANCE 2 + 2 CLIP KLING (biến thân) + code**. Bản 4 anh khen "chất lượng"; bản 5 thay màn biến thân code bằng animation thật (anh: "t muốn n có animation biến thân"), 506 khung = 21,1s, CHỜ ANH XEM. Đ2, Đ3 chưa làm.
+> Trạng thái (16/12 tối): **Đ1 BẢN 5 = GPT key + 4 CLIP SEEDANCE 2 + 2 CLIP KLING (biến thân) + code**. Bản 5 thay màn biến thân code bằng animation thật, 506 khung = 21,1s — ✅ ANH DUYỆT 16/12 ("phim auke r, combat cũng được 70% mong muốn"). ⚠️ Đ2/Đ3: Pain Cat hay bị vẽ còn 1 TAY lúc đỡ / tấn công → đếm tay mọi key (skill anime-2d mục 5). Đ2, Đ3 chưa làm.
 > Dựng: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4` (bảng cảnh `SH` + `CUES` trong file là bản ĐÚNG NHẤT). Luật: `docs/notes/lam-phim.md` · nét: skill `anime-2d`.
 > Hình GPT: `tools/anime2d/ref/fin2/k2_A* · k2_U* (khung effect UNO, GPT VẼ LẠI) · k2_T*`. Không dán clip UNO gốc, không xoá tên tác giả, không commit khung gốc.
 > Clip AI (ngoài repo): `D:\meme-anime-lab-videos\fin2-ai\c2d1_clip1…4.mp4` + khung đầu / cuối `.png` + `f1…f4/` · biến thân: `bien-than\clipA_kling.mp4, clipB_kling.mp4` + `r_a/r_b/r_c.png` + lệnh `lenh.md` → khung `f5/ f6/` (1080p, không cần phóng nét) (khung đã phóng nét, làm lại bằng `tools/anime2d/phong_net_ai.py`).
