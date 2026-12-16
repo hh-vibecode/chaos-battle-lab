@@ -1,5 +1,7 @@
 # Final Part 2 · Cảnh 2 — BẢNG KEYFRAME combat Chaos Chill vs Depressed
-> Trạng thái (16/12): Claude ĐỀ XUẤT, CHỜ ANH DUYỆT. Chưa vẽ key, chưa tốn credit. Luật: `docs/notes/lam-phim.md` mục 0 · nét: skill `anime-2d`.
+> Trạng thái (16/12): anh bảo "triển tiếp đi" → **Đ1 ĐÃ DỰNG**: `tools/anime2d/canh_fin2_2a.py` (9,0s, 0 credit vidIQ), CHỜ ANH XEM. Đ2, Đ3 chưa làm. Luật: `docs/notes/lam-phim.md` mục 0 · nét: skill `anime-2d`.
+> 7 key đã vẽ: `tools/anime2d/ref/fin2/k2_A1 … k2_A7.webp`. Xuất: `A2D_HD=1 python tools/anime2d/canh_fin2_2a.py out/fin2_2a.mp4`.
+> ⚠️ KHÔNG dùng clip `unm-set`, `unm-vo` trong Đ1: `unm-vo` có tên tác giả ("Written / Directed / Edited by Legendary Jay") chạy suốt, xoá tên rồi đăng là rủi ro bản quyền nặng nhất → sét, nổ đỏ, mảnh khiên vẽ bằng CODE (`jag_bolt`, `red_burst`, `shards`, `shield`, `aura_column`).
 > Model: Chaos `tools/anime2d/ref/fin2/chaos_model.webp` (anh chốt 16/12) · Depressed `tools/anime2d/ref/painmeow_*.webp`.
 
 ## Cách dựng chung (đề xuất)

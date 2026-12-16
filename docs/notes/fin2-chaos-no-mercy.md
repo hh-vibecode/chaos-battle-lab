@@ -49,3 +49,4 @@ Bảng phân cảnh cảnh 2: `prompts/kich-ban/fin2-ket.md` (2.3 xích đứt h
 - ĐƯỢC: giữ đúng nhịp cắt + vụ nổ, tự nới dọc → ngang 16:9, Chaos đúng mẫu (bờm, mắt trắng, quần rách), đúng vai, không còn người thật.
 - LỖI: (1) lúc 1,3–1,6s Depressed TRÔI VỀ PHÍA nắm đấm thay vì văng ra; (2) Depressed giữ y dáng ảnh tham chiếu, không thành bóng đen → trông như dán; (3) vụ nổ còn sót số "10" của clip gốc + vệt nối mờ bên phải; (4) nét gạch mực thô của clip gốc mất, thành nét sạch; (5) cận mặt Chaos dữ như sói, mất nụ cười nhếch của Chill.
 - Rút ra cho lần sau: xoá số / logo trong clip TRƯỚC khi gửi; vai bị đánh gửi ảnh BÓNG ĐEN nếu muốn ra bóng đen; ghi rõ "already touching the fist at the first frame, then flies away to the right"; cận mặt gửi ảnh cận mặt riêng.
+- (16/12) Đ1 dựng xong KHÔNG dùng clip UNO (tên tác giả cháy cứng trong `unm-vo`): effect tự vẽ bằng code theo tinh thần clip. Đ2 / Đ3 định dùng clip thật thì HỎI anh trước (xin phép / ghi nguồn tác giả).
