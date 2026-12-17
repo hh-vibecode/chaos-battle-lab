@@ -1,0 +1,41 @@
+# Việc dở 17/12 — Kling 4.5 qua API (fal.ai) để Claude tự gọi
+
+Anh 17/12: tìm bên có Kling 4.5 + API cho Claude điều khiển thay anh; giá ngang Kling gốc (rẻ hơn càng tốt), phải uy tín.
+→ Anh duyệt hướng **fal.ai**, chiều 17/12 cho phiên **WINDOWS** làm tiếp.
+
+## Vì sao fal.ai (tra 17/12/2026)
+
+| Bên | 1080p / giây | Clip 5s | API cho Claude | Uy tín |
+|---|---|---|---|---|
+| kling.ai web gói Standard ($8.80 = 660 credit) | ~$0.20 (nếu 15 credit/s — số 1 người thử 11/12, Kling chưa công bố) | ~$1.00 | ❌ anh tự bấm | gốc |
+| kling.ai web gói Pro ($32.56 = 3000 credit) | ~$0.16 | ~$0.82 | ❌ | gốc |
+| API chính hãng Kling | chưa công bố | — | ❌ 4.5 mới mở cho doanh nghiệp được chọn | gốc |
+| **fal.ai** | **$0.197** | **$0.985** | ✅ | cao (đối tác lớn của Kling) |
+| kie.ai | $0.177 | $0.885 | ✅ | thấp hơn (bán lại nhỏ, nạp trước) |
+
+Giá nháp 480p trên fal: **$0.049/s** (5s ≈ $0.25). Nháp ưng → nâng lên 1080p qua `draft-to-video` ($0.197/s), trong 14 ngày.
+So sánh: hôm 16/12 dùng Kling 4.5 qua vidIQ = 200 credit vidIQ / clip 5s 1080p (`docs/notes/lam-phim.md`).
+
+## API fal.ai (Kling 4.5 Preview)
+
+- Ảnh → video: `https://fal.run/kling/v4.5-preview/image-to-video` (model id `kling/v4.5-preview/image-to-video`)
+  - `prompt` (gọi khung đầu `@image_1`, khung cuối `@image_2`) · `start_image_url` · `end_image_url` (mỗi ảnh ≥300px mỗi cạnh, ≤30 MB, tỉ lệ 2:5–5:2)
+  - `duration` 3–45 (mặc định 10 — LUÔN đặt rõ, vd 5) · `resolution` `"480p"` (nháp) | `"1080p"` (mặc định)
+  - Trả về `video` (+ `draft_id`, `draft_expires_at` nếu 480p).
+- Nâng nháp: `kling/v4.5-preview/draft-to-video` (đưa `draft_id`).
+- Chữ → video: `kling/v4.5-preview/text-to-video`.
+- Không có tham số tiếng / tỉ lệ khung riêng → tỉ lệ theo ảnh khung đầu.
+- Tài liệu: https://fal.ai/models/kling/v4.5-preview/image-to-video/llms.txt (đọc lại trước khi code, có thể đã đổi). Việc lâu → dùng hàng chờ `https://queue.fal.run/<model id>` (gửi → hỏi trạng thái → lấy kết quả), header `Authorization: Key <key>`.
+- Ảnh khung: thử gửi data URI base64; không nhận thì đẩy lên kho tạm của fal (hoặc R2 `tools/x/r2.js url`).
+
+## Việc phiên Windows làm
+
+1. Anh: đăng ký fal.ai → nạp ít ($10–20) → tạo API key → lưu `D:\tools\fal-key.txt` (Mac: `~/.config/chaos-battle-lab/fal-key.txt`). KHÔNG dán chat, KHÔNG in, KHÔNG commit.
+2. Claude viết `tools/x/kling.js`: `--start a.png --end b.png --prompt "…" --dur 5 [--draft] [--from-draft <id>] --out x.mp4`
+   - In GIÁ ƯỚC TÍNH trước khi gửi; mặc định CHỈ in giá, phải có `--go` mới tạo (luật: hỏi anh + báo tiền trước mỗi lần tạo).
+   - Ghi sổ mỗi lần tạo (ngày, model, giây, độ phân giải, tiền, draft_id, đường dẫn) vào `out/kling-log.json` (gitignore) để nâng nháp sau.
+   - Video tải về để ổ D / `out/`, không commit.
+3. Thử 1 clip nháp 480p 5s (~$0.25) bằng cặp khung có sẵn của Final Part 2 → so với clip Kling qua vidIQ hôm 16/12.
+4. Ghi cách dùng vào `docs/notes/lam-phim.md` (mục AI video) + skill `anime-2d` / `dung-phim`, rồi xoá dòng việc dở trong CLAUDE.md.
+
+Nguồn: fal.ai llms.txt ở trên · https://kie.ai/pricing · https://www.inreels.ai/blog/kling-4-5-preview · https://note.com/akiyoshisanbass/n/nc1e3b8ca2f47 · https://www.eesel.ai/blog/kling-ai-pricing
