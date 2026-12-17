@@ -3,6 +3,13 @@
 **Mẫu đạt:** `tools/anime2d/ref/fin2/key1g_tach_gpt.webp` (GPT 2 lượt, anh chốt 17/12: "áp prompt cho GPT, như ảnh 2 là ok") và `key1g_tach.webp` (Nano). Key mới phải cùng chất này, vẽ xong đặt cạnh mẫu so lại.
 **Vì sao:** anh chê "thừa mứa nét, trông rất AI, dày đặc". AI thấy chỗ trống là lấp → câu lệnh phải ĐẾM nét và CHỈ RÕ chỗ để trống.
 
+## ⚠️ ĐỌC TRƯỚC: "ít nét" CHỈ áp cho THÂN nhân vật (anh chê 17/12: "sao đơn giản thế", "quá lười")
+- Em từng áp "nền trống ≥ nửa khung" cho mọi key → 6 khung phẳng, nền đen trơn, thua hẳn bộ triệu hồi. SAI.
+- **Thân:** gọn, mảng lớn, ít nét. **Bối cảnh:** phải GIÀU như bộ triệu hồi (`key1ef_01…11.webp`): trời đỏ cuộn, phố đổ nát 2 bên, đá / xe / cột đèn tiền cảnh, khói, 3 lớp sâu, ánh sáng hắt thật. Đưa `key1ef_06` + `key1ef_07` làm ảnh mẫu thế giới.
+- Nền tối trống chỉ dùng cho khung LẶNG hoặc nhìn từ trên cao (như cú tia rách).
+- **Số khung:** cảnh lớn ~10s phải có 12–18 key, RỘNG và ZOOM xen kẽ (mắt, tay, chân, miệng, vật vỡ). Không được toàn khung rộng.
+- Mỗi key có chỉ đạo riêng: góc cực đoan (kiến nhìn lên, ống kính cong, phối cảnh lao vào máy), tiền cảnh, hướng sáng.
+
 ## Cách làm (4 bước)
 1. **Model: GPT, LUÔN 2 LƯỢT** (`tools/x/gpt-image.sh`, gói đang có, $0, ~1–2 phút / lượt). ⛔ Không đưa anh xem bản lượt 1: nó phẳng, nhà thành khối hộp. Nano Banana 3 chỉ là dự phòng khi GPT 2 lượt vẫn hỏng (fal, còn 12 lượt miễn phí tính tới 17/12, sau đó ~$0.06 / ảnh 2K → hỏi anh).
 2. **3 ảnh đưa vào, đúng thứ tự:**
