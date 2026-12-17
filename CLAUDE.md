@@ -9,7 +9,7 @@
 6. **Đánh nhau:** 1 shot trọn 1 pha (lấy đà → ra đòn → CHẠM, khựng → phản ứng), giữ bên trái / phải, nhìn là biết ai đánh ai. ⛔ Cắt vụn.
 7. **Effect thật lực:** âm bản → lõi trắng → sóng chấn → mảnh vỡ sát máy → đất, nhà chịu hậu quả. Nền lược giản, tông trùng cảnh phim. Nét Madhouse.
 8. **Nhịp + tiếng:** Short có sự kiện mỗi ≤2s; phim dài shot TB 1.3–1.8s. Mỗi cú 1 tiếng đúng chất. Không lồng giọng, chữ chỉ có tên chiêu.
-9. **Clip AI:** hỏi anh + báo giá TRƯỚC, anh gật mới tạo, mỗi lần 1 clip. Làm hay ĐỔI gì (model, bản model, cách đưa ảnh, độ dài, độ nét) cũng phải XÁC NHẬN LẠI với anh, không tự đổi. Anh nói "Kling" = Kling 4.5. Vướng thì tự tìm phương án (việc miễn phí làm luôn), trình anh chốt.
+9. **Clip AI:** hỏi anh + báo giá TRƯỚC, anh gật mới tạo, mỗi lần 1 clip. Làm hay ĐỔI gì (model, bản model, cách đưa ảnh, độ dài, độ nét) cũng phải XÁC NHẬN LẠI với anh, không tự đổi. Anh nói "Kling" = Kling 4.5. Cảnh KHÓ (bố cục đã chốt, chiêu lớn) → NẮN bằng key khung đầu + cuối; chỉ cảnh ĐƠN GIẢN mới đưa mẫu + nền cho AI tự do. Vướng thì tự tìm phương án (việc miễn phí làm luôn), trình anh chốt.
 10. **Xong:** soát từng khung → đẩy tab Studio ngay (`meme-anime-lab/lab/studio.js`; anh chỉ xem, bàn trong chat) → anh khen / chê / gửi mẫu thì thêm thẻ vào `playbook/canh-key.json` NGAY.
 Chi tiết khi cần: `docs/notes/lam-phim.md` (gốc) · skill `anime-2d`, `dung-phim`, `kling-prompt` · `meme-anime-lab/playbook/luat.md` · Final Part 2: `prompts/kich-ban/fin2-canh.json`, key mẫu đạt `tools/anime2d/ref/fin2/key1ef_01…11.webp`.
 
