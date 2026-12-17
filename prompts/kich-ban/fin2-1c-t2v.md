@@ -34,3 +34,21 @@ TIMELINE
 
 AVOID: side swapping, extra characters, text, logo, speech, 3D, photorealism, glowing particles.
 ```
+
+## Bản Kling 4.5 (anh 17/12 tối: "mô tả cho chuẩn, mèo màu lông + áo Akatsuki, Chill Guy ghi rõ là nhân vật Chill Guy + mô tả")
+Khung đầu @image_1 = `tools/anime2d/ref/fin2/bg_city.webp` (phố trống), nhân vật CHỈ tả bằng chữ (Kling 4.5 không nhận ảnh mẫu). Nháp 480p 10s = $0.49.
+Lệnh: `node tools/x/kling.js --start out/t2v-1c/nen-kling.png --prompt-file <câu dưới> --dur 10 --out out/kling/1c.mp4 --go`
+```
+Story: On the empty ruined street of @image_1 under a blood red sky, Chill Guy and Depressed Cat fight an evenly matched hand-to-hand duel that ends in one head-on collision pushing both apart.
+
+0-1s: Continues from @image_1, wide shot down the street, camera low. Chill Guy lands on the left, Depressed Cat floats down on the right, both take fighting stances. Dust drifts.
+1s hard cut. 1-3s: Side medium shot, camera tracks with them. Fast exchange: Chill throws a jab and a cross, the Cat parries both with the backs of his paws (white sparks, dust puffs); Chill spins a high roundhouse kick, the Cat leans back under it; the Cat counters with a palm strike, Chill blocks with crossed forearms and skids back, sneakers leaving two dark tracks.
+3s hard cut. 3-4.5s: Chill pulls his right fist far back, body coiled like a spring, then punches from a distance: a chain of white shock rings with spiky black ink edges grows bigger and bigger along the punch line, rocks blasted away, horizontal speed lines. The Cat snaps open a round purple energy shield, the rings ripple it, he slides back.
+4.5s hard cut. 4.5-6.5s: Sudden extreme slow motion. Alternating close-ups: Chill's calm half-lidded eyes and tiny smirk, a drop of sweat; the Cat's sad purple ringed eyes narrowing. Both wind back for their strongest blow, sweater and cloak lifting, pebbles floating, the air bending between them. Total silence.
+6.5s hard cut. 6.5-8s: Snaps to full speed, wide side view. Both launch as ink smears, fist and paw meet exactly in the centre: one inverted black and white impact frame, a tall vertical white shock blade erupts between them, the ground debris splits into two huge walls of rock and dust tearing outward left and right.
+8s hard cut. 8-10s: Both are pushed back to the left and right edges, sliding on their feet, carving long grooves, then stop and face each other across the torn road, equal strength, dust settling.
+
+Look: 2D hand-drawn Japanese TV action anime in the Madhouse style of One Punch Man season 1: thin confident ink outlines, big flat simple shapes, few lines on bodies, flat cel shading with hard two-tone shadows, high contrast blood red sky, black and purple, effects drawn as flat graphic shapes with ink edges, smear frames, speed lines and impact frames on every hit, sakuga key animation, normal real-time speed except the one slow-motion beat.
+Rules: CHILL GUY is the famous "Chill Guy" meme character: a small anthropomorphic cartoon dog with a light tan head, a long blunt snout ending in a big solid black nose, two tall upright ears, small half-lidded relaxed eyes, a tiny confident smirk, a loose light grey knit sweater, pale blue rolled-up jeans, red and white sneakers. He always looks calm and unbothered and fights bare-handed. DEPRESSED CAT is a fluffy calico tabby cat with patchy orange, brown and black fur, a cream muzzle, pink nose, long white whiskers and sad half-closed lavender purple eyes with concentric ripple rings; he wears the Akatsuki cloak from Naruto: a long black cloak with a high stiff collar up to his chin, red lining and red clouds outlined in white; only his small paws come out of the sleeves. Chill Guy always stays on the left facing right, the Cat on the right facing left. Only these two characters. Keep the purple shield color identical in every shot.
+Avoid: text, logo, speech, extra characters, swapping sides, 3D render, photoreal textures, pink haze, sparkles, glowing particles.
+```
