@@ -5,7 +5,7 @@ description: Quy trình DỰNG PHIM / CẢNH COMBAT — cảnh anime / đánh nh
 
 # Dựng phim — ĐỌC `docs/notes/lam-phim.md` TRƯỚC (file gốc, dọn 16/12/2026)
 
-> 🎬 (CHỐT 17/12 tối, THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 CLIP AI TRỌN CẢNH, ảnh đưa model CHỈ là mẫu nhân vật / đạo cụ cần đúng nguyên bản (+ khung cuối clip trước), KHÔNG vẽ key trước, câu lệnh do GPT xem ảnh mẫu rồi viết (dạy 6 key / đòn + nhịp 1/1·1/2·1/3), style Madhouse, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT / khung đầu–cuối bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+> 🎬 (CHỐT 17/12 tối, anh: "như kia t thấy ổn" — THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 clip KLING 4.5 ~10s trọn cảnh: KHUNG ĐẦU GPT vẽ nhân vật ĐÚNG MẪU đặt lên nền (đếm tay chân; mẫu nhân vật anime phải được anh DUYỆT ẢNH TRƯỚC), câu lệnh tả kỹ góc máy / zoom từng nhịp, KHÔNG ghi tên nhân vật / phim nổi tiếng (fal chặn), nháp 480p rồi tự phóng 4K bằng Real-ESRGAN anime, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
 
 
 > 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).

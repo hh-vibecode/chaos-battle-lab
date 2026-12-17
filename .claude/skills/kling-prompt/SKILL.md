@@ -5,7 +5,7 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 
 # Kling 4.5 — câu lệnh cảnh đánh anime (học 17/12/2026)
 
-> 🎬 (CHỐT 17/12 tối, THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 CLIP AI TRỌN CẢNH, ảnh đưa model CHỈ là mẫu nhân vật / đạo cụ cần đúng nguyên bản (+ khung cuối clip trước), KHÔNG vẽ key trước, câu lệnh do GPT xem ảnh mẫu rồi viết (dạy 6 key / đòn + nhịp 1/1·1/2·1/3), style Madhouse, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT / khung đầu–cuối bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+> 🎬 (CHỐT 17/12 tối, anh: "như kia t thấy ổn" — THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 clip KLING 4.5 ~10s trọn cảnh: KHUNG ĐẦU GPT vẽ nhân vật ĐÚNG MẪU đặt lên nền (đếm tay chân; mẫu nhân vật anime phải được anh DUYỆT ẢNH TRƯỚC), câu lệnh tả kỹ góc máy / zoom từng nhịp, KHÔNG ghi tên nhân vật / phim nổi tiếng (fal chặn), nháp 480p rồi tự phóng 4K bằng Real-ESRGAN anime, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
 
 
 > Anh 17/12: AI giờ làm HIỆU ỨNG (nổ, lửa, nước, sóng xung kích) đẹp + mượt hơn code mình dán lên → cảnh làm bằng Kling thì
@@ -22,7 +22,7 @@ Bóc bằng skill `xem-video` (`--cut 0.42`): **141 cảnh, trung bình 1,6s / c
 4. **Hiệu ứng TO, phủ gần kín khung**, vẽ phẳng có nét (lửa, phi tiêu nước, lốc, vòm nổ, bờm lửa) — hiệu ứng là nhân vật chính của khung.
 5. **Cắt theo nhịp nhạc** (nhịp rơi 0,3–0,5s một lần trong cảnh).
 6. Khác biệt của mình: Pokémon AI THUỘC LÒNG (gõ chữ là ra đúng). Meme của mình (Chill Guy, Pain Cat, Chaos…) AI KHÔNG biết →
-   Kling 4.5 KHÔNG nhận ảnh mẫu nhân vật → tả nhân vật thật kỹ bằng chữ trong Rules; khung đầu chỉ dùng khi nối tiếp clip trước (khung cuối clip trước). (17/12 tối: BỎ luật "cảnh nào cũng phải có khung đầu GPT vẽ".)
+   Kling 4.5 KHÔNG nhận ảnh mẫu nhân vật (đã tra fal 17/12) → **cảnh nào cũng phải có KHUNG ĐẦU** GPT vẽ nhân vật đúng mẫu đặt lên nền (đếm tay); tả bằng chữ thôi thì Chill Guy ra sai mặt (thử 17/12). ⛔ Không ghi tên nhân vật / phim nổi tiếng trong câu lệnh (fal chặn 422).
 
 ## 1. Hai cách giữ liền mạch
 
