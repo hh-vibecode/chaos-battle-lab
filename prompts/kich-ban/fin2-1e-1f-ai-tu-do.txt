@@ -1,0 +1,21 @@
+=== CLIP 1 (cảnh 1E, 8s): TRIỆU HỒI — ảnh mẫu theo thứ tự: mau_dep, mau_friend, mau_manh, key1ef_03, key1ef_05, key1ef_07 ===
+2D hand-drawn TV anime, Madhouse style: bold black ink outlines, flat cel shading, high contrast blood red, black and purple. One continuous flowing sequence, the camera never stops moving and every beat melts into the next. You are the director: choose the angles and the motion, make the summoning feel terrifying and gigantic.
+
+Keep these designs exactly:
+@Image1 is DEPRESSED: a sad-eyed calico cat in a black high-collar cloak with red clouds.
+@Image2 is FRIEND: a colossal pure flat black monster with a thin red outline, pointed ears, NO eyes, two white grins made of separate tooth chunks, five thick finger-like legs. It is alive: it leans, sways, its grins stretch wider.
+@Image3 is the black crystal shard with one yellow eye and one pink eye.
+@Image4, @Image5 and @Image6 are storyboard moments from this same scene. Use them for mood, framing and the true SIZE difference (the cat is a speck, Friend is hundreds of meters tall). Do not freeze on them, pass through them in motion.
+
+What happens, in order:
+1. Far away over the ruined city the cat floats in mid-air, cloak whipping in the wind. It thrusts the shard toward the camera.
+2. The camera dives into the shard: its two eyes snap open, a white grin flashes inside the pupil, black ink bursts out from behind the cat and swallows the red sky.
+3. From high above, a gigantic two-eared shadow slides over the whole city and covers it. We do not see the monster yet.
+4. Right behind the cat's calm face, in pure blackness, an enormous white grin slowly opens.
+5. A leg as thick as a city block slams down on the street, buildings burst and slabs fly past the camera.
+6. The camera rips backward in one smooth sweep, farther and farther, until the cat is a dot in front of the colossus that blocks the sky. Friend leans forward over it and a white-hot point of energy starts to gather between its upper teeth, debris streaming toward it.
+
+No text, no other characters, no eyes on Friend, no 3D look, no music.
+
+=== CLIP 2 (cảnh 1F, 8s, NỐI TIẾP từ khung cuối clip 1): BẮN ===
+Viết lại sau khi anh duyệt clip 1, theo key1ef_08 … key1ef_11: tụ năng lượng nhìn từ trong miệng → lặng nửa giây, tia phản chiếu trong mắt Chill → bắn NGANG, hình nón mở cực to (mau_tia: vòng xung kích quấn quanh, vệt trắng + sọc đen rách), nhà bị xẻ ngọn, đất bật tung → tia ập thẳng tới Chill đang bị xích.

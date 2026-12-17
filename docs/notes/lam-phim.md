@@ -11,6 +11,10 @@ Luật cũ trong CLAUDE.md / skill `dung-phim` đã gom về đây; dòng nào b
 
 ## 0. ⚔️ CẢNH COMBAT = LÀM THEO KEYFRAME (anh 16/12, học từ cách studio anime chia việc)
 
+### 🎴 Bước 0: tra kho cảnh key (anh 17/12)
+Trước khi vẽ key: `node ../meme-anime-lab/lab/canh-key.js <tình huống>` → MỞ ẢNH MẪU trong thẻ → khai `lab/studio.js hoc <cảnh> <thẻ>` → mới vẽ và đẩy lên Studio. Mẫu / lời chê mới của anh = thêm thẻ ngay trong phiên.
+Mỗi key 1 ý, góc cực đoan, có tiền cảnh làm thước đo, giấu trước lộ sau. Cấm đứng giữa nhìn chính diện. Mẫu đạt: `tools/anime2d/ref/fin2/key1ef_01…11.webp`.
+
 ### Studio làm thế nào
 - **Storyboard** (đạo diễn): chia cảnh thành từng cú cắt, mỗi cú bao lâu. 10 giây đánh nhau ≈ 6–12 khung phác.
 - **Keyframe / genga** (thợ lão làng, đắt nhất): chỉ vẽ các TƯ THẾ QUYẾT ĐỊNH của 1 đòn — khởi đầu, lấy đà, xoải tay, CHẠM, theo đà.

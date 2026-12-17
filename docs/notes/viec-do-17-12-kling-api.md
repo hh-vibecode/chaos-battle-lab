@@ -78,5 +78,7 @@ vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seeda
 - Anh chê clip laze Test 1: Friend bất động, không giống Friend, chưa đủ to.
 - Hướng mới: KHÔNG đưa khung đầu. Đưa **ảnh mẫu nhân vật + ảnh bối cảnh**, câu lệnh chỉ kể CHUYỆN GÌ XẢY RA, góc máy / cắt cảnh / chuyển động / hiệu ứng để AI tự quyết (chế độ reference-to-video).
 - Ảnh mẫu phải CHUẨN FORM NGUYÊN BẢN (đồ lại đúng dáng, chỉ đổi nét): `tools/anime2d/ref/fin2/mau_friend|mau_chill|mau_giga|mau_titan.webp` + nền `bg_city.webp`. Friend trùng 96% bóng ảnh gốc. Răng Friend = vài mảng RỜI, không phải hàm răng cưa.
-- Câu lệnh 1F: `prompts/kich-ban/fin2-1f-ai-tu-do.txt`. CHƯA tạo clip, chờ anh gật.
+- Câu lệnh 1E (triệu hồi) + ý 1F (bắn): `prompts/kich-ban/fin2-1e-1f-ai-tu-do.txt`. CHƯA tạo clip, chờ anh gật.
+- Anh chê key đầu "nghĩ đơn giản quá" → vẽ lại 11 key góc táo bạo `tools/anime2d/ref/fin2/key1ef_01…11.webp` (1–7 = 1E, 8–11 = 1F), đã lên Studio. Ảnh mẫu thêm: `mau_dep`, `mau_manh`, `mau_tia`. Key chỉ để dẫn không khí + cỡ, KHÔNG khoá khung đầu.
+- ⚠️ Rủi ro của cách thả tự do (gặp 16/12): AI tự đổi bên trái / phải, bỏ impact frame.
 - Model nhận ảnh mẫu (giá 17/12): Seedance 2 qua vidIQ (`ingredients`, tối đa 9 ảnh) 8s 720p = 240 credit · trên fal: HappyWan ~$0.10/s 720p, Kling 4 $0.157/s 720p, Seedance 2 Fast $0.2419/s 720p, Seedance 2 ~$0.30/s 720p. Kling 4.5 KHÔNG nhận ảnh mẫu.

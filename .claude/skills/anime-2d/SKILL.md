@@ -5,6 +5,8 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 1
 
 # Phim anime 2D (chuẩn style MADHOUSE — anh chốt 16/12/2026)
 
+> 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
+
 > ⭐ (anh 16/12 "từ giờ lấy đấy làm khuôn, mọi 2D mình làm ra sẽ theo hướng studio đó") KHUÔN = **MADHOUSE, One Punch Man mùa 1**
 > (đạo diễn Shingo Natsume, thiết kế nhân vật Chikashi Kubota). Dạng hắc ám / nổi điên = kiểu **Gon nổi điên HxH 2011** (cũng Madhouse).
 > Mẫu đã tải (KHÔNG đưa vào repo — bản quyền): `D:\meme-anime-lab-videos\ref-madhouse-opm\` (Saitama vs Genos `km2OPUctni4`, Saitama vs Boros `ErXfj3sbIfU`, bảng khung `*_sheet.jpg`).

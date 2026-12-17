@@ -5,6 +5,8 @@ description: Quy trình DỰNG PHIM / CẢNH COMBAT — cảnh đánh làm theo 
 
 # Dựng phim — ĐỌC `docs/notes/lam-phim.md` TRƯỚC (file gốc, dọn 16/12/2026)
 
+> 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
+
 ## ⚔️ CẢNH COMBAT = KEYFRAME TRƯỚC (anh 16/12) → chi tiết `docs/notes/lam-phim.md` mục 0
 1. Viết BẢNG KEYFRAME: mỗi đòn 6 key — THỦ THẾ (giữ 8–16 khung) · LẤY ĐÀ ngược hướng (4–6) · SMEAR (1–2) · **CHẠM** (giữ 3–4 + 1–2 khung impact) · THEO ĐÀ vượt quá (4–6) · THU VỀ / PHẢN ỨNG (6–10).
    Mỗi dòng: giây, A trái / B phải làm gì, cỡ + góc máy, cách lấp khung giữa, VFX, tiếng. 10s đánh ≈ 6–12 key. ANH DUYỆT bảng trước khi vẽ / tốn credit.
