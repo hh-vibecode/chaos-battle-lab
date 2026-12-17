@@ -4,7 +4,7 @@
 **Vì sao:** anh chê "thừa mứa nét, trông rất AI, dày đặc". AI thấy chỗ trống là lấp → câu lệnh phải ĐẾM nét và CHỈ RÕ chỗ để trống.
 
 ## Cách làm (4 bước)
-1. **Model:** Nano Banana 3 Edit trên fal (`google/nano-banana-3/edit`, 16:9, 2K). Trang phải ghi "Free … left" mới bấm; hết lượt miễn phí → hỏi anh. GPT cùng câu lệnh ra phẳng quá, chỉ để vẽ bố cục nháp.
+1. **Model:** Nano Banana 3 Edit trên fal (`google/nano-banana-3/edit`, 16:9, 2K). Trang phải ghi "Free … left" mới bấm; hết lượt miễn phí → hỏi anh. GPT (gói đang có, $0) 1 lượt thì phẳng quá, nhưng SỬA LƯỢT 2 bằng câu lệnh B + tả riêng Titan / khói bên dưới là lên gần bằng Nano (thử 17/12) → key thường vẽ GPT 2 lượt, key chủ chốt mới dùng Nano. Giá Nano hết lượt miễn phí: ~$0.06 / ảnh 2K trên fal.
 2. **3 ảnh đưa vào, đúng thứ tự:**
    - Ảnh 1 = BỐ CỤC: vẽ nháp bằng GPT rồi LÀM NHOÈ (GaussianBlur ~13 ở 1672px) → AI chỉ lấy góc máy, vị trí, sáng tối, không chép chi tiết thừa.
    - Ảnh 2 = MẪU NÉT: 4 khung Madhouse `D:\meme-anime-lab-videos\ref-madhouse-opm\mau-net.png` (bản quyền, KHÔNG đưa vào repo). Không có thì dùng mẫu đạt ở trên.
