@@ -1,21 +1,56 @@
-=== CLIP 1 (cảnh 1E, 8s): TRIỆU HỒI — ảnh mẫu theo thứ tự: mau_dep, mau_friend, mau_manh, key1ef_03, key1ef_05, key1ef_07 ===
-2D hand-drawn TV anime, Madhouse style: bold black ink outlines, flat cel shading, high contrast blood red, black and purple. One continuous flowing sequence, the camera never stops moving and every beat melts into the next. You are the director: choose the angles and the motion, make the summoning feel terrifying and gigantic.
+=== CLIP 1 (cảnh 1E): TRIỆU HỒI — ảnh theo thứ tự: mau_dep, mau_friend, mau_manh (NGUYÊN TÁC, AI phải chép y) · bo_cuc_1e, key1ef_04 (CHỈ tham khảo bối cảnh + sắp xếp) ===
+(Seedance qua vidIQ: đổi "Image N" thành "@ImageN")
+2D hand-drawn TV anime, Madhouse style: bold black ink outlines, flat cel shading, high contrast blood red, black and purple. One continuous flowing sequence, the camera never stops moving and every beat melts into the next. Terrifying, gigantic summoning scene.
 
-Keep these designs exactly:
-@Image1 is DEPRESSED: a sad-eyed calico cat in a black high-collar cloak with red clouds.
-@Image2 is FRIEND: a colossal pure flat black monster with a thin red outline, pointed ears, NO eyes, two white grins made of separate tooth chunks, five thick finger-like legs. It is alive: it leans, sways, its grins stretch wider.
-@Image3 is the black crystal shard with one yellow eye and one pink eye.
-@Image4, @Image5 and @Image6 are storyboard moments from this same scene. Use them for mood, framing and the true SIZE difference (the cat is a speck, Friend is hundreds of meters tall). Do not freeze on them, pass through them in motion.
+CHARACTERS. Copy them EXACTLY from Image 1, Image 2 and Image 3 in every frame. These three images are the only truth for how the characters look. Never redesign them, never add details, never change their proportions.
+- Image 1 is DEPRESSED: a sad-eyed calico cat with purple ringed eyes, in a black high-collar cloak with red clouds that hides its whole body down to the hem. Same face, same fur pattern, same calm tired look.
+- Image 2 is FRIEND: one flat solid pitch black silhouette with a thin red outline and no inner shading. Two pointed ears, NO eyes, two white grins made of separate tooth chunks (big one on top, small one below), narrow head, sloping round shoulders, exactly FIVE thick straight legs hanging down like fingers. No arms, no muscles, no hands, no fur, no tail.
+- Image 3 is the SHARD: a long black crystal with one yellow eye and one pink eye.
+
+PLACE AND LAYOUT. Image 4 and Image 5 are only rough guides for the location, the colors, the camera angle and the size difference: a ruined city under a red storm sky, the cat is a speck, Friend is hundreds of meters tall. Do not freeze on them and do not copy the characters from them. You choose the camera moves and the motion.
 
 What happens, in order:
-1. Far away over the ruined city the cat floats in mid-air, cloak whipping in the wind. It thrusts the shard toward the camera.
-2. The camera dives into the shard: its two eyes snap open, a white grin flashes inside the pupil, black ink bursts out from behind the cat and swallows the red sky.
+1. Far away over the ruined city the cat floats in mid-air, cloak whipping in the wind, the shard hovering in front of it. The shard flies toward the camera.
+2. The camera dives into the shard: its two eyes snap open, purple shock, black ink bursts out from behind the cat and swallows the red sky.
 3. From high above, a gigantic two-eared shadow slides over the whole city and covers it. We do not see the monster yet.
 4. Right behind the cat's calm face, in pure blackness, an enormous white grin slowly opens.
-5. A leg as thick as a city block slams down on the street, buildings burst and slabs fly past the camera.
-6. The camera rips backward in one smooth sweep, farther and farther, until the cat is a dot in front of the colossus that blocks the sky. Friend leans forward over it and a white-hot point of energy starts to gather between its upper teeth, debris streaming toward it.
+5. One colossal black leg slams down on the street, buildings burst and slabs fly past the camera.
+6. The camera rips backward in one smooth sweep, farther and farther, until the cat is a dot in front of Friend, who blocks the whole sky, sways and leans forward. A white-hot point of energy starts to gather between its upper teeth, debris streaming toward it.
 
-No text, no other characters, no eyes on Friend, no 3D look, no music.
+No text, no other characters, no humans, no 3D look.
 
-=== CLIP 2 (cảnh 1F, 8s, NỐI TIẾP từ khung cuối clip 1): BẮN ===
-Viết lại sau khi anh duyệt clip 1, theo key1ef_08 … key1ef_11: tụ năng lượng nhìn từ trong miệng → lặng nửa giây, tia phản chiếu trong mắt Chill → bắn NGANG, hình nón mở cực to (mau_tia: vòng xung kích quấn quanh, vệt trắng + sọc đen rách), nhà bị xẻ ngọn, đất bật tung → tia ập thẳng tới Chill đang bị xích.
+=== CLIP 2 (cảnh 1F): BẮN — chỉ đưa MẪU + NỀN TRỐNG, góc máy để AI tự làm (anh 17/12). Ảnh: mau_friend, mau_chill, mau_tia, bg_1e ===
+2D hand-drawn TV anime, Madhouse style: bold black ink outlines, flat cel shading, high contrast blood red, black, purple and hot magenta. Overwhelming force, fluid motion, the camera is always alive. You are the director: choose every angle, cut and camera move yourself.
+
+Keep the characters EXACTLY as in their images, never redesign them:
+@Image1 is FRIEND: one flat pitch black silhouette with a thin red outline, two pointed ears, NO eyes, two white grins made of separate tooth chunks, exactly five thick finger-like legs, no arms. SUPER COLOSSAL, hundreds of meters tall.
+@Image2 is CHILL GUY, small, calm, both arms pulled apart by two iron chains.
+@Image3 is the LASER: a gigantic horizontal cone of energy, tiny white point at the teeth, opening taller than the frame, magenta edges, shock rings around it. Only the beam matters in this image.
+@Image4 is the place: a ruined city under a red storm sky.
+
+Story:
+1. Friend leans over the ruined city. Light, rocks and roofs are sucked into one point between its upper teeth, smaller and smaller, brighter and brighter.
+2. Everything stops, dust hangs in the air. The tiny point is reflected in Chill Guy's eye. Half a second of silence.
+3. The laser bursts out HORIZONTALLY. The recoil pushes Friend backward, its legs dig trenches.
+4. The laser tears through the city, towers are sliced, the street peels up like a wave.
+5. It races straight toward chained Chill Guy and fills the whole sky in front of him.
+
+No text, no other characters, no 3D look.
+
+=== CLIP 3 (cảnh 1G + 2A, 12s, Kling 4): GIGACHAD HOÁ TITAN ĐỠ TIA — chỉ đưa MẪU + NỀN TRỐNG, góc máy để AI tự làm (anh 17/12). Ảnh: mau_giga, mau_titan, mau_chill, mau_tia, bg_1e ===
+2D hand-drawn TV anime, Madhouse style: bold black ink outlines, flat cel shading, high contrast blood red, black, purple and hot magenta. Epic, brutal, heroic. Fluid motion, the camera is always alive. You are the director: choose every angle, cut and camera move yourself.
+
+Keep the characters EXACTLY as in their images, never redesign them:
+@Image1 is GIGACHAD, strictly black, white and grey even in colored light.
+@Image2 is his TITAN form: the same man, skinless red muscle with pale tendon lines, same hair, beard and jaw.
+@Image3 is CHILL GUY, small, calm, both arms pulled apart by two iron chains.
+@Image4 is the LASER: a gigantic horizontal blast, white core, magenta edges, shock rings around it. Only the beam matters in this image.
+@Image5 is the place: a ruined city under a red storm sky.
+
+Story:
+1. The gigantic laser races through the city straight toward chained Chill Guy. Gigachad runs in and plants himself in front of him, facing the laser.
+2. He calmly bites his own hand. A colossal yellow lightning bolt strikes him. Out of boiling steam a giant skeleton grows, then red muscles race over the bones: he becomes the TITAN, SUPER COLOSSAL, hundreds of meters tall, his head above the clouds, buildings only reach his ankles.
+3. The Titan raises BOTH HANDS IN FRONT OF HIM, palms open toward the laser, arms braced, and blocks it. The laser hits his palms and SPLITS IN TWO, one half is thrown to his left, the other half to his right, both tear through the city. His feet are pushed back, steam explodes from his arms. Chill Guy stands safe behind him between the two beams.
+4. White flash, silence, smoke drifts away. The Titan still stands, but only HALF of his body and HALF of his face are left, the edge glows like burning paper, no blood. He looks back at Chill Guy and still smiles. Then he crumbles into ash and blows away in the wind.
+
+Only one Titan, he is Gigachad himself. Two arms, two legs. No text, no other characters, no 3D look.

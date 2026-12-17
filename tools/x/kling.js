@@ -3,6 +3,8 @@
 //   node tools/x/kling.js --check                                   -> thử key + xem giá hiện tại (miễn phí)
 //   node tools/x/kling.js --start a.png [--end b.png] --prompt "…" | --prompt-file p.txt --dur 12 --out out/kling/x.mp4 [--go]
 //        mặc định NHÁP 480p; --hd = 1080p thẳng
+//   node tools/x/kling.js --refs a.png,b.png,… --prompt-file p.txt --dur 12 --out x.mp4 [--v4] [--go]   -> KLING 4 nhận ẢNH MẪU (tối đa 10, trong câu lệnh gọi @Image1, @Image2…), AI tự chọn góc máy.
+//        mặc định bản Flash 720p $0.094/s (3–20s); --v4 = Kling 4 đầy đủ 720p $0.157/s (3–30s). Không có nháp 480p, không có lượt free.
 //   node tools/x/kling.js --from-draft <draft_id> --out x.mp4 [--go] -> nâng nháp lên 1080p (số giây lấy trong sổ, hoặc --dur)
 //   node tools/x/kling.js --resume <request_id> --out x.mp4         -> lấy lại clip ĐÃ TRẢ TIỀN (mất mạng / tắt máy giữa chừng), không tạo mới
 //   node tools/x/kling.js --log                                     -> sổ các lần tạo + tổng tiền
@@ -14,7 +16,8 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..'), LOG = path.join(ROOT, 'out', 'kling-log.json');
 const I2V = 'kling/v4.5-preview/image-to-video', D2V = 'kling/v4.5-preview/draft-to-video';
-const USD = { '480p': 0.049, '1080p': 0.197 };   // $/giây, fal.ai 17/12/2026 — soát lại bằng --check
+const R2V = { 'flash 720p': 'kling/v4/flash/reference-to-video', 'v4 720p': 'kling/v4/reference-to-video' };
+const USD = { '480p': 0.049, '1080p': 0.197, 'flash 720p': 0.094, 'v4 720p': 0.157 };   // $/giây, fal.ai 17/12/2026 — soát lại bằng --check
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 const argv = process.argv.slice(2), has = k => argv.includes('--' + k);
@@ -109,11 +112,12 @@ async function waitAndSave(row, out) {
     const prompt = opt('prompt-file') ? fs.readFileSync(opt('prompt-file'), 'utf8').trim() : opt('prompt');
     if (!prompt) die('thiếu --prompt hoặc --prompt-file');
     if (prompt.length > 5000) die(`câu lệnh ${prompt.length} ký tự, quá 5000`);
-    if (!opt('start') && !opt('end')) die('thiếu --start (Kling không biết mặt meme → luôn phải có khung đầu)');
+    const refs = opt('refs') ? opt('refs').split(',') : null; if (refs && (refs.length > 10 || opt('start') || opt('end'))) die('--refs: tối đa 10 ảnh, không đi cùng --start / --end');
+    if (!refs && !opt('start') && !opt('end')) die('thiếu --start (Kling không biết mặt meme → luôn phải có khung đầu)');
     dur = +(opt('dur') || die('thiếu --dur (3–45 giây)'));
-    if (!Number.isInteger(dur) || dur < 3 || dur > 45) die('--dur phải là số nguyên 3–45');
-    model = I2V; res = has('hd') ? '1080p' : '480p';
-    input = { prompt, duration: dur, resolution: res };
+    const dmax = !refs ? 45 : has('v4') ? 30 : 20; if (!Number.isInteger(dur) || dur < 3 || dur > dmax) die('--dur phải là số nguyên 3–' + dmax);
+    if (refs) { res = has('v4') ? 'v4 720p' : 'flash 720p'; model = R2V[res]; input = { prompt, duration: dur, resolution: '720p', aspect_ratio: opt('ratio') || '16:9', image_urls: refs.map(image) }; }
+    else { model = I2V; res = has('hd') ? '1080p' : '480p'; input = { prompt, duration: dur, resolution: res }; }
     if (opt('start')) input.start_image_url = image(opt('start'));
     if (opt('end')) input.end_image_url = image(opt('end'));
   }

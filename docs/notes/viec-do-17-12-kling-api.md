@@ -82,3 +82,9 @@ vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seeda
 - Anh chê key đầu "nghĩ đơn giản quá" → vẽ lại 11 key góc táo bạo `tools/anime2d/ref/fin2/key1ef_01…11.webp` (1–7 = 1E, 8–11 = 1F), đã lên Studio. Ảnh mẫu thêm: `mau_dep`, `mau_manh`, `mau_tia`. Key chỉ để dẫn không khí + cỡ, KHÔNG khoá khung đầu.
 - ⚠️ Rủi ro của cách thả tự do (gặp 16/12): AI tự đổi bên trái / phải, bỏ impact frame.
 - Model nhận ảnh mẫu (giá 17/12): Seedance 2 qua vidIQ (`ingredients`, tối đa 9 ảnh) 8s 720p = 240 credit · trên fal: HappyWan ~$0.10/s 720p, Kling 4 $0.157/s 720p, Seedance 2 Fast $0.2419/s 720p, Seedance 2 ~$0.30/s 720p. Kling 4.5 KHÔNG nhận ảnh mẫu.
+
+## 17/12 chiều muộn: đưa MẪU + NỀN TRỐNG, còn lại AI tự làm (anh chốt cách thử)
+- ⛔ Đừng đưa key có nhân vật vẽ lại làm ảnh tham khảo: AI chép theo nhân vật sai trong key (key 7 vẽ Friend 4 chân, bản gốc 5 chân). Ảnh đưa vào = mẫu nguyên tác + nền KHÔNG người (`bg_1e.webp`). Cần chỉ bố cục thì ghép mẫu nguyên tác lên nền bằng code (`bo_cuc_1e.webp`).
+- Kling 4.5 chỉ nhận khung đầu / cuối. Kling 4 nhận ảnh mẫu: `kling.js --refs a.png,b.png … ` (Flash 720p $0.094/s mặc định, `--v4` $0.157/s). fal không có lượt free cho Kling.
+- HappyWan reference: lượt free CHỈ tới 480p + 10s, bấm trên web Playground (trả tiền: 480p $0.05/s · 720p $0.10/s · 1080p $0.20/s). Tạo lâu: 10s 480p đã quá 10 phút.
+- Titan (anh): SIÊU khổng lồ · đỡ = HAI TAY ĐƯA LÊN TRƯỚC MẶT chắn · tia tách đôi sang 2 bên · khói tan còn nửa người, nửa mặt, vẫn mỉm cười rồi tan thành tro.
