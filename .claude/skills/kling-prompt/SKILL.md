@@ -5,6 +5,8 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 
 # Kling 4.5 — câu lệnh cảnh đánh anime (học 17/12/2026)
 
+> ⭐⭐ (anh 17/12) VẼ KEY ANIME: đọc `prompts/CAU-LENH-CHINH.md` + mở mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp` TRƯỚC. Ít nét, nền trống, đếm rõ số nét; hình dày đặc = trông AI = vẽ lại.
+
 > Anh 17/12: AI giờ làm HIỆU ỨNG (nổ, lửa, nước, sóng xung kích) đẹp + mượt hơn code mình dán lên → cảnh làm bằng Kling thì
 > **để Kling vẽ hiệu ứng trong cảnh**. Code chỉ bổ sung thứ AI không làm được (khớp tiếng đúng khung, chữ tên chiêu) — và chỉ khi cần.
 > Luật cũ "mọi thứ chuyển động trong phim = code" KHÔNG áp cho cảnh làm bằng Kling.

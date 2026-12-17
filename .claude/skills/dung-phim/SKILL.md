@@ -5,6 +5,8 @@ description: Quy trình DỰNG PHIM / CẢNH COMBAT — cảnh đánh làm theo 
 
 # Dựng phim — ĐỌC `docs/notes/lam-phim.md` TRƯỚC (file gốc, dọn 16/12/2026)
 
+> ⭐⭐ (anh 17/12) VẼ KEY ANIME: đọc `prompts/CAU-LENH-CHINH.md` + mở mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp` TRƯỚC. Ít nét, nền trống, đếm rõ số nét; hình dày đặc = trông AI = vẽ lại.
+
 > 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
 
 ## ⚔️ CẢNH COMBAT = KEYFRAME TRƯỚC (anh 16/12) → chi tiết `docs/notes/lam-phim.md` mục 0

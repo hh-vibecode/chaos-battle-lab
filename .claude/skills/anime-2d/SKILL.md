@@ -5,6 +5,8 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 1
 
 # Phim anime 2D (chuẩn style MADHOUSE — anh chốt 16/12/2026)
 
+> ⭐⭐ (anh 17/12 "note thành cái quan trọng luôn đọc") CÂU LỆNH VẼ KEY = `prompts/CAU-LENH-CHINH.md`, mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp`. Nó THAY đuôi STY và câu lệnh ở mục 3 (STY cũ làm thừa nét, trông AI).
+
 > 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
 
 > ⭐ (anh 16/12 "từ giờ lấy đấy làm khuôn, mọi 2D mình làm ra sẽ theo hướng studio đó") KHUÔN = **MADHOUSE, One Punch Man mùa 1**
@@ -56,7 +58,7 @@ Bản thử: `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "�
    Python: Windows `D:/tools/rea-video/.venv/Scripts/python.exe` · Mac `python3` (cần Pillow + numpy, ffmpeg).
 
 ## 3. Câu lệnh GPT chuẩn (skill `ve-anh-gpt`, `bash tools/x/gpt-image.sh`)
-Đuôi style dùng chung (STY): `Madhouse TV anime look (One Punch Man season 1), simple, clean shapes, hand-drawn anime cel, sharp thin-to-thick ink lineart, 2-tone hard-edged cel shading with light hatching in shadows, NOT 3D, NOT a photo, NOT painterly, NOT AI art, no glow, no texture noise, no extra details.`
+⛔ STY dưới đây ĐÃ BỎ cho key mới (17/12) → dùng `prompts/CAU-LENH-CHINH.md`. Giữ lại để biết hình cũ vẽ bằng gì: `Madhouse TV anime look (One Punch Man season 1), simple, clean shapes, hand-drawn anime cel, sharp thin-to-thick ink lineart, 2-tone hard-edged cel shading with light hatching in shadows, NOT 3D, NOT a photo, NOT painterly, NOT AI art, no glow, no texture noise, no extra details.`
 
 a) Model sheet (từ ảnh gốc, `--green --size 1024x1536`) — PHẢI mở đầu bằng câu ghi đè, vì script tự kèm "chỉ được đổi góc / tư thế":
 ```
