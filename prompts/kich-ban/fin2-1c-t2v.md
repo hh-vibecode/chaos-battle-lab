@@ -6,22 +6,31 @@ Bản thử: KHÔNG thay 1C đang có (1C hiện là ảnh gốc kiểu cũ), ch
 **Ảnh vào (3):** `tools/anime2d/ref/fin2/chill_model.webp` · `tools/anime2d/ref/painmeow_model.webp` · `tools/anime2d/ref/fin2/bg_city.webp`
 **Model đề xuất:** HappyWan 720p 10s (vidIQ 140 credit; nhận tối đa 9 ảnh mẫu, ra kèm tiếng). Chờ anh gật.
 
-## Câu lệnh
+## Bản 3 = ĐÃ CHẠY 17/12 tối (Seedance 2.5 · 10s · 720p · vidIQ 380 credit · job_818a44fc-7bf9-4936-b90c-39c7bf6ce36d)
+Anh đổi (17/12): BỎ văng qua nhà; giao tranh 1vs1 căng, kết = 1 pha 2 con cùng ra đòn, ĐẨY LÙI ra 2 bên, ngang tài ngang sức.
+Mẫu hiệu ứng anh gửi (manga, bản quyền → để `out/t2v-1c/`, KHÔNG vào repo): (1) cú đấm xa nhả CHUỖI VÒNG XUNG KÍCH trắng to dần, mép mực gai, đá văng, vạch tốc độ ngang;
+(2) 2 người va nhau ở giữa, LƯỠI SÓNG DỌC trắng bùng lên, đất đá xẻ thành 2 BỨC TƯỜNG toé sang 2 bên.
+Cách viết (anh: "prompt cho nó hiểu về keyframe + cách triển khai keyframe + mấy cái học từ cảnh anime"): GPT (Codex, `-i` 5 ảnh) nhìn ảnh mẫu rồi viết; yêu cầu gửi GPT có đủ
+6 KEY / đòn, nhịp vẽ trộn 1/1 · 1/2 · 1/3, tương phản nhịp, nén → xả, impact frame, slow-mo chi tiết, tiếng (trầm nén → lặng 0,5s → nổ), cảm xúc nhân vật. Yêu cầu: `out/t2v-1c/yeu-cau.txt` (nháp).
+Ảnh vào Seedance: CHỈ Chill · Depressed · nền (luật "ảnh mẫu chỉ cho thứ cần đúng nguyên bản"). Bản GPT 5724 ký tự → rút còn 3482 (vidIQ tối đa 4000).
 ```
-2D hand-drawn Japanese TV action anime, Madhouse style like One Punch Man season 1: thin clean ink lines, flat two-tone cel shading, big simple shapes, bold impact frames, very fluid key animation. One continuous fight sequence with fast dynamic camera moves and a few hard cuts. Blood red storm sky, low sun at the end of a wide ruined purple street, exactly the world of Image 3.
+STYLE: 2D hand-drawn Japanese TV action anime, sakuga timing, thin clean ink lines, flat two-tone cel shading, readable silhouettes, strong curved poses, graphic black-and-white impact frames. Palette of Image 3: blood-red sky, low yellow sun, purple-gray concrete. Simple background, fighters clear. Effects are hand-inked flat shapes, never soft CGI.
 
-CHARACTERS, copy them exactly from their images in every frame, never redesign them:
-- Image 1 is CHILL GUY: small calm cartoon dog, tan head, long snout with a big black nose, two tall ears, half-lidded relaxed eyes, small smirk, grey sweater, pale blue jeans, red and white sneakers, two arms, two legs. He fights with a lazy calm face, never angry.
-- Image 2 is DEPRESSED CAT: tabby cat with sad half-closed purple ringed eyes, wearing a long black cloak with red clouds and a high red collar, two small paws come out of the cloak. He floats a little above the ground and fights with purple energy.
+CHARACTERS
+Image 1, Chill Guy: tan cartoon dog, long muzzle, solid black nose, upright ears, half-lidded eyes, tiny calm smirk. Gray ribbed sweater, pale blue cuffed jeans, red sneakers. Fights bare-handed, relaxed but focused.
+Image 2, Depressed Cat: fluffy brown-black-orange tabby head, sad but determined purple ringed eyes, tall black cloak with red clouds outlined in white. Fights with paws and small round purple energy shields.
+Image 3: the ruined street, low sun at the vanishing point.
 
-WHAT HAPPENS, in order, about 10 seconds:
-0-1.5s: Wide low shot down the street. Chill Guy sprints toward the camera along the street, dust kicking behind his sneakers. Three small black shadow imps jump at him from both sides; without slowing down he shoulder-checks the first one, it bursts into black ink, the other two are thrown spinning into the ruins.
-1.5-2.5s: Camera whips around: Depressed Cat floats in the middle of the street, cloak waving, lifts one paw. A ring of purple light pulses out from his palm along the ground, the asphalt cracks in a circle.
-2.5-4s: Chill Guy leaps over the purple wave and lands right in front of him. Fast exchange at high speed, side view, Chill on the LEFT, Depressed on the RIGHT: Chill throws a right jab, Depressed tilts his head and it misses; Chill throws a left hook, Depressed blocks it with a small round purple shield, sparks of purple light and a shock ring; Depressed counters with a palm strike, Chill ducks under it, his ears flatten from the wind.
-4-5.5s: They trade blows so fast the arms become ink smears, each contact a white flash and a small shock ring, dust spirals around them, the ground under them cracks more with every hit.
-5.5-7s: Chill spins low and sweeps Depressed's legs, Depressed floats up out of reach, and for one frozen instant they stare at each other face to face, Chill calm, Depressed annoyed.
-7-8.5s: Chill plants his foot, the street caves in under it, and throws one huge straight right punch. IMPACT on Depressed's cheek: one black and white impact frame, his face squashes around the fist, a big white shock ring blows the dust away.
-8.5-10s: Depressed is blasted far down the street, cloak flapping, crashes into the asphalt and skids, tearing a long furrow with slabs flying up. Chill stays in his finished punch pose, fist forward, sleeves and ears blown back, then slowly lowers his arm with the same lazy calm face.
+ANIMATION RULES: every full strike has six keys: K1 guard; K2 anticipation, body winds away from the strike, knees loaded (big blow: wind back twice); K3 1-2 frame ink smear with speed lines; K4 impact, both bodies freeze 0.1-0.15s while effects and camera keep moving, 1-2 inverted black-and-white frames, then flash, white core, shock ring, debris past camera, ground damage; K5 overshoot and recoil, feet gouging ground; K6 recover or reaction. Combo hits use K2 to K4 only. Exchanges and the final collision on ones (24 drawings/s), normal motion on twos, standoff and holds on threes; contrast held poses with explosive bursts. Each shot is a complete exchange. Chill Guy always screen-left facing right, Depressed Cat always screen-right facing left.
 
-Only these two characters (plus the three small shadow imps at the start). Chill always has the same tan dog face, Depressed always has the cloak. Never swap sides during the exchange. No text, no logo, no speech, no 3D look.
+TIMELINE
+0-1s: wide view down the street, both settle into opposing stances. Low bass rumble, wind.
+1-3.2s: fast evenly matched exchange, one side-on shot. Chill punches, Cat parries with a purple paw shield (flash, small ring). Cat kicks, Chill blocks and pivots. Chill sweeps low, Cat hops and swipes, Chill ducks. Each contact: sharp crack, flash, small ring, dust; cloth snaps on every whoosh.
+3.2-4s: Chill winds his fist far back (K2), smear (K3), K4: a chain of white oval shock rings with black ink edges grows bigger and bigger along the punch line toward Cat, speed lines, stones blasted away. Cat braces behind a round purple shield, the rings ripple it, he slides back a step.
+4-6s: slow-motion standoff on threes, close-ups and two-shot. Chill calm, Cat's eyes narrow with resolve. Both wind back twice, energy gathers, sweater, whiskers and cloak lift, single dust grains, a sweat drop, floating pebbles, air bending between them. Camera pushes in. Bass tightens, then total silence for the last half second.
+6-7.2s: final simultaneous collision on ones, wide side view. Both launch as opposing ink smears, fist and paw meet exactly center frame, freeze 0.1-0.15s, 1-2 inverted frames, then a tall vertical white shock blade erupts between them and the debris tears into two enormous walls of rock and dust blasting outward left and right. Deafening crack and boom.
+7.2-8.8s: both forced backward equally, Chill sliding left, Cat sliding right, feet carving long grooves, dust walls roll behind them. Camera pulls wide. Scraping stone, debris raining.
+8.8-10s: wide symmetrical hold, Chill at the left edge, Cat at the right, still facing each other across the torn road, both standing, neither wins. Dust settles, sun glows between them, sound fades to wind.
+
+AVOID: side swapping, extra characters, text, logo, speech, 3D, photorealism, glowing particles.
 ```

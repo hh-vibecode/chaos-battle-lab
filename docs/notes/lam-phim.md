@@ -223,3 +223,9 @@ Nguồn học keyframe (16/12): bình luận nhóm Nghiên AI anh gửi (key fra
 - Cảnh thử đầu tiên anh gợi ý: Chill Guy vs Depressed (Pain) giao tranh lúc đầu (cảnh 1C). Báo giá + anh gật mới tạo.
 - Tiếng: giữ tiếng gốc của clip (luật 🔊 17/12 ở mục AI video).
 - Kết quả thử ghi vào đây: được thì thành cách làm chính cho cảnh đánh, key vẽ chỉ còn dùng khi model không hiểu.
+- 📌 (anh 17/12 tối) Câu lệnh text-to-video phải DẠY model: (1) KEYFRAME — 6 key / đòn K1 thủ thế · K2 lấy đà (ngược hướng đánh, cú lớn lấy đà 2 lần) · K3 smear 1–2 khung · K4 CHẠM (đứng hình 0,1–0,15s, 1–2 khung âm bản, rồi loé → lõi trắng → vòng xung kích → mảnh sát máy → đất chịu hậu quả) · K5 theo đà · K6 phản ứng; tràng đòn nhanh chỉ K2→K4;
+  (2) NHỊP VẼ 1/1 · 1/2 · 1/3 (bài anh gửi): đổi đòn + cú kết trên 1/1 (24 hình/s), di chuyển thường 1/2, gồng / nhìn nhau / giữ thế 1/3 — nhiều khung KHÔNG phải lúc nào cũng đẹp, lực nằm ở tương phản giữ thế ↔ bùng nổ;
+  (3) bài học anime: tương phản nhịp (đánh nhanh → khựng slow-mo cho mắt nghỉ), nén → xả, slow-mo thấy từng hạt bụi / giọt mồ hôi / không khí cong, tiếng trầm nén → tim đập / lặng 0,5s → nổ chói tai, mặt nhân vật lộ tâm trạng.
+  Ảnh mẫu hiệu ứng (manga / anime) KHÔNG đưa model video → cho GPT nhìn rồi TẢ BẰNG CHỮ. Mẫu đã chạy: `prompts/kich-ban/fin2-1c-t2v.md` bản 3.
+- ⚙️ `codex exec` gọi từ script PHẢI có `< /dev/null`, không thì treo mãi ở "Reading additional input from stdin". Ảnh đính kèm: `-i a.png -i b.png`, lấy câu trả lời: `-o file.txt`.
+- 💳 vidIQ (17/12): Seedance 2.5 720p = 38 credit/s (10s = 380) · Seedance 2 720p = 30/s · HappyWan 720p = 14/s. vidIQ prompt tối đa 4000 ký tự.
