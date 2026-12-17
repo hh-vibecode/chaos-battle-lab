@@ -3,7 +3,7 @@
 
 ```
 STYLE  
-2D hand-drawn action anime with bold black ink outlines, flat cel shading, huge graphic silhouettes, and hard glowing effects. High contrast: pitch black, blood red, hot purple and magenta, with blinding white energy. Ruined city under a violent red-purple storm sky. Extreme cinematic scale and impact. One continuous 10-second shot sequence, starting exactly on Image 1’s final frame and moment. You choose dramatic camera moves that clearly tell the beats in order.
+2D hand-drawn Japanese TV action anime in the MADHOUSE style (One Punch Man season 1 look: thin confident ink lines, big flat simple shapes, few lines on bodies, sakuga key animation), with bold black ink outlines, flat cel shading, huge graphic silhouettes, and hard glowing effects. High contrast: pitch black, blood red, hot purple and magenta, with blinding white energy. Ruined city under a violent red-purple storm sky. Extreme cinematic scale and impact. One continuous 10-second shot sequence, starting exactly on Image 1’s final frame and moment. You choose dramatic camera moves that clearly tell the beats in order.
 
 CHARACTERS  
 Image 2 — FRIEND: one flat pitch-black silhouette with a thin red outline and no inner shading, two pointed ears, NO eyes, two white grins made of separate tooth chunks (big one on top, small one below), exactly FIVE thick straight legs hanging like fingers, no arms, no fur. Hundreds of meters tall.  
