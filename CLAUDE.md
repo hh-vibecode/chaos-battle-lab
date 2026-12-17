@@ -1,7 +1,7 @@
 # Chaos Battle Lab — luật làm việc (bản gọn 16/11/2026)
 
 ## 🎬 CHECK TRƯỚC KHI LÀM PHIM (anh 17/12: cứ đụng tới phim / cảnh / key / clip AI là đọc lại 10 dòng này)
-1. **MỞ MẪU TRƯỚC KHI VẼ:** `node ../meme-anime-lab/lab/canh-key.js <lo-dien | trieu-hoi | tu-chieu | ban-tia | pha-huy | hau-qua | doi-mat | danh | bien-than>` → mở ảnh mẫu ra XEM BẰNG MẮT → khai `studio.js hoc`.
+1. **MỞ MẪU TRƯỚC KHI VẼ:** `node ../meme-anime-lab/lab/canh-key.js <lo-dien | trieu-hoi | tu-chieu | ban-tia | do-tia | pha-huy | hau-qua | doi-mat | danh | bien-than>` → mở ảnh mẫu ra XEM BẰNG MẮT → khai `studio.js hoc`.
 2. **Duyệt trước:** kịch bản → bảng key → anh gật mới dựng. Làm từng đoạn 5–12s, anh OK mới sang đoạn sau.
 3. **Key táo bạo:** góc cực đoan, có tiền cảnh, giấu trước lộ sau, mỗi key 1 ý. ⛔ Đứng giữa nhìn chính diện, phẳng.
 4. **Nhân vật:** đúng form gốc, luôn cử động. Khổng lồ phải có nhà / người làm thước đo.
