@@ -91,6 +91,34 @@ vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seeda
 - Test Kling 4 Flash cảnh 1G (12s, $1.13, Claude tự đổi model chưa hỏi, anh nhắc: "Kling" = 4.5, đổi gì cũng phải xác nhận). Được: Gigachad, Titan, Chill đúng mẫu; đoạn sét → xương → cơ mọc đẹp. Hỏng: tia thành 2 luồng đâm vào từ hai bên (không phải 1 tia bị xẻ đôi), tay không chắn trước mặt, Chill đứng bỏ tay ra sau, Gigachad nhỏ vẫn còn khi đã có Titan, cuối phim không mất nửa người mà bị vạch sáng hình chữ V, nền + tia bị dán y nguyên ảnh mẫu.
 - Phương án cho Kling 4.5 nhận mẫu (CHƯA thử): gom mẫu + nền vào 1 tấm làm khung đầu, câu lệnh "reference sheet, 0.3s hard cut", nháp 480p 12s $0.59.
 - HappyWan 1E (lượt free, 480p, 10s, $0): Được: Depressed đúng mẫu, mảnh vỡ mở mắt + sóng tím, bóng hai tai phủ thành phố, nụ cười mở sau lưng mèo, tụ sáng giữa hai hàm. Hỏng: 5.2–6.4s Friend sai form (lông, thân u, có tay như gấu), toàn thân có hai tay buông chứ không phải 5 chân thẳng, đoạn cuối chính diện + gần như đứng yên, mảnh vỡ dính trước mặt mèo chứ không bay tới máy.
-- (anh 17/12 tối) CÁCH LÀM: cảnh khó nắn bằng key (khung đầu + khung cuối), cảnh đơn giản mới để AI tự do với ảnh mẫu.
+- (anh 17/12 tối) CÁCH LÀM (sửa lại, dòng cũ hiểu lệch ý anh): trọn cảnh trong 1 clip 10s như 1E; cảnh khó thì đưa thêm key chủ chốt làm ảnh mẫu, không chẻ thành clip ngắn khung đầu + cuối.
 - fal: lượt miễn phí xem ở trang Generate (`/dashboard/create/video?model=happy-wan`, nút Generate ghi "Free · N left"), trang Playground chỉ hiện 1 trong 2 nhóm lượt. HappyWan dài 2-45s; miễn phí tới 10s 480p (con số của trang Playground, trang Generate chưa thử); 480p $0.05/s, 720p $0.10/s, 1080p $0.20/s.
 - KEY CHỦ CHỐT cảnh đỡ tia = tia rách làm hai nhìn từ trên cao (thẻ `do-3`, mẫu Boros giây 6.40-11.1 anh gửi). Màu tia theo Friend: lõi trắng ngả tím nhạt, vệt mực đen, viền đỏ máu, KHÔNG hồng sen.
+
+## Câu lệnh 1F + 1G, 1 clip HappyWan 10s (17/12)
+5 ảnh mẫu: khung cuối 1E · Gigachad · Titan · Chill bị xích · key tia rách (`tools/anime2d/ref/fin2/key1g_tach.webp`).
+```
+2D hand-drawn TV anime, Madhouse style: very few lines, flat cel shading, big dark silhouettes with a thin bright rim, calm empty backgrounds. Colors only black, dark purple, blood red and white. One continuous flowing sequence, the camera never stops moving and every beat melts into the next. Epic, brutal, heroic, gigantic scale.
+
+This is the direct continuation of the previous shot. Image 1 is the LAST FRAME of that shot: start from this place, this sky and this moment.
+
+CHARACTERS. Copy them EXACTLY from their images in every frame. Never redesign them.
+- The monster FRIEND in Image 1: one flat pitch black silhouette, two pointed ears, no eyes, two white grins, five thick straight legs, no arms, no fur.
+- Image 2 is GIGACHAD: muscular bearded man, bare chest, dark trousers, strictly black, white and grey even in red light.
+- Image 3 is his TITAN form: the same man as a skinless giant, dark red raw muscle, a few pale tendon bands, short hair and beard, two arms, two legs. White steam always pours off his body.
+- Image 4 is CHILL GUY: small calm dog, grey sweater, blue jeans, red sneakers, both arms held by iron chains.
+
+THE BEAM: solid white with a soft pale lavender inside, long black ink streaks, blood red edge glow. As thick as a city block. Never pink, never yellow, never blue.
+
+Image 5 is the KEY PICTURE of the climax: reach exactly this camera, this pose and these two beams at the end.
+
+What happens, in order:
+1. The white ball in Friend's grin shrinks to a point, one instant of silence, then ONE gigantic beam blasts out, the city is torn loose on both sides of it.
+2. At the other end of the street tiny Chill Guy stands chained, his face lit white. A huge black boot slams down right in front of the camera: Gigachad slides in between him and the beam.
+3. Close on Gigachad's face, completely calm, he bites his own hand.
+4. One colossal lightning bolt swallows him. Inside a tower of boiling steam a giant rib cage and spine shoot up past the rooftops, red muscle races over the bones, he keeps growing past the clouds. Buildings only reach his ankles.
+5. The Titan thrusts BOTH HANDS STRAIGHT OUT in front of him, palms open, and the beam slams into them. One frozen black and white instant: only one small point of light burns at his palms.
+6. The camera sweeps up high behind him into Image 5: from that point two thin white threads rip across the city, then swell into TWO colossal beams, one to the left, one to the lower right. He does not let go, his arms shake, his feet are pushed back, steam tears off his back. Hold this picture to the end.
+
+Only one monster, only one beam coming in, only one Titan. After the transformation there is no small Gigachad anymore. No text, no other characters, no 3D look.
+```
