@@ -39,3 +39,7 @@ So sánh: hôm 16/12 dùng Kling 4.5 qua vidIQ = 200 credit vidIQ / clip 5s 1080
 4. Ghi cách dùng vào `docs/notes/lam-phim.md` (mục AI video) + skill `anime-2d` / `dung-phim`, rồi xoá dòng việc dở trong CLAUDE.md.
 
 Nguồn: fal.ai llms.txt ở trên · https://kie.ai/pricing · https://www.inreels.ai/blog/kling-4-5-preview · https://note.com/akiyoshisanbass/n/nc1e3b8ca2f47 · https://www.eesel.ai/blog/kling-ai-pricing
+
+## Bổ sung 17/12 (Mac)
+- Đã có skill `kling-prompt` (câu lệnh + quy trình + mẫu Chaos vs Pain Cat) — phiên Windows đọc skill đó trước khi viết câu lệnh.
+- Còn chờ anh chốt: đoạn đánh dùng nét hắc ám nền lược giản (Madhouse) hay nét chiếu rạp nền đẹp như video mẫu Pokémon → HỎI anh trước khi vẽ khung.
