@@ -1,6 +1,6 @@
 ---
 name: dung-phim
-description: Quy trình DỰNG PHIM / CẢNH COMBAT — storyboard + keyframe (key GPT đúng mẫu, anh duyệt) → mỗi cảnh nhỏ 1 clip Kling 4.5 ngắn 3–5s từ key đầu → key cuối rồi ghép (chốt 17/12); bảng keyframe + lấp khung giữa chỉ khi anh bảo vẽ key / cảnh dựng code; bộ khung CINE-KIT (js/cine-kit.js) cho phim cũ + 14 mẹo đòn có lực, mẹo anime TV, tiếng cảnh đánh, bảng tự soát. Dùng khi anh yêu cầu phim / cảnh đánh / cutscene mới hoặc sửa phim cũ.
+description: Quy trình DỰNG PHIM / CẢNH COMBAT — storyboard + keyframe (key GPT đúng mẫu, anh duyệt) → mỗi cảnh nhỏ 1 clip Kling 4.5 ngắn 3–5s từ key đầu → key cuối rồi ghép (chốt 17/12); lấp bằng code chỉ cho phim dựng kiểu cũ; bộ khung CINE-KIT (js/cine-kit.js) cho phim cũ + 14 mẹo đòn có lực, mẹo anime TV, tiếng cảnh đánh, bảng tự soát. Dùng khi anh yêu cầu phim / cảnh đánh / cutscene mới hoặc sửa phim cũ.
 ---
 
 # Dựng phim — ĐỌC `docs/notes/lam-phim.md` TRƯỚC (file gốc, dọn 16/12/2026)
