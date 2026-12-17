@@ -6,7 +6,9 @@
 //   node tools/x/kling.js --from-draft <draft_id> --out x.mp4 [--go] -> nâng nháp lên 1080p (số giây lấy trong sổ, hoặc --dur)
 //   node tools/x/kling.js --resume <request_id> --out x.mp4         -> lấy lại clip ĐÃ TRẢ TIỀN (mất mạng / tắt máy giữa chừng), không tạo mới
 //   node tools/x/kling.js --log                                     -> sổ các lần tạo + tổng tiền
-// Chặn: 1 lần tạo quá $3 phải thêm --max <số tiền>.
+// 💰 Giám sát chi phí (anh 17/12): mỗi lần chạy đều in ĐÃ TIÊU THÁNG NÀY / $20 (gói Starter). Chặn: quá $3 / lần (--max <số tiền>) ·
+//    quá $20 / tháng (--thang <mức mới>) · đang có clip chưa xong (mỗi lúc CHỈ 1 clip; --resume cho xong, hoặc --bo <request_id> nếu clip đó hỏng).
+// 🎁 Lượt FREE (HappyWan / Nano Banana 3) KHÔNG dùng được qua API, chỉ bấm trên web Playground / Sandbox (fal.ai/docs/documentation/model-apis/sandbox).
 // Khoá: Windows D:\tools\fal-key.txt · Mac ~/.config/chaos-battle-lab/fal-key.txt (1 dòng). KHÔNG in, KHÔNG commit.
 // Sổ: out/kling-log.json (gitignore, riêng từng máy) — ghi NGAY lúc gửi, trước khi chờ kết quả.
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -27,6 +29,10 @@ function saveLog(row) {
   if (i >= 0) all[i] = { ...all[i], ...row }; else all.push(row);
   fs.mkdirSync(path.dirname(LOG), { recursive: true }); fs.writeFileSync(LOG, JSON.stringify(all, null, 1));
 }
+
+const NGAN_SACH = 20;   // $ / tháng = credit gói Starter
+const thangNay = () => { const m = gioVN(Date.now()).slice(0, 7); return readLog().filter(x => x.ngay.startsWith(m)).reduce((t, x) => t + x.usd, 0); };
+const baoTien = () => console.log(`💰 đã tiêu tháng này (theo sổ máy này): ${money(thangNay())} / ${money(NGAN_SACH)}`);
 
 function key() {
   const f = ['D:/tools/fal-key.txt', path.join(os.homedir(), '.config/chaos-battle-lab/fal-key.txt')].find(x => fs.existsSync(x));
@@ -71,7 +77,7 @@ async function waitAndSave(row, out) {
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, Buffer.from(await v.arrayBuffer()));
   saveLog({ request_id: row.request_id, trang_thai: 'xong', out, video_url: r.video.url, ...(r.draft_id ? { draft_id: r.draft_id, het_han: r.draft_expires_at ? gioVN(r.draft_expires_at) : null } : {}) });
-  console.log(`✅ ${out} (${(fs.statSync(out).size / 1048576).toFixed(1)} MB)`);
+  console.log(`✅ ${out} (${(fs.statSync(out).size / 1048576).toFixed(1)} MB)`); baoTien();
   if (r.draft_id) console.log(`   nâng 1080p: --from-draft ${r.draft_id}${r.draft_expires_at ? ' · hết hạn ' + gioVN(r.draft_expires_at) + ' giờ VN' : ''}`);
 }
 
@@ -84,6 +90,10 @@ async function waitAndSave(row, out) {
   if (has('check')) {
     const r = await call(`https://api.fal.ai/v1/models/pricing?endpoint_id=${encodeURIComponent(I2V)}`);
     return console.log('✅ key dùng được. Giá fal trả về: ' + JSON.stringify(r.prices || r));
+  }
+  if (has('bo')) {
+    const id = opt('bo'); if (!readLog().some(x => x.request_id === id)) die('không thấy request này trong sổ');
+    saveLog({ request_id: id, trang_thai: 'bỏ' }); return baoTien();
   }
   const out = opt('out') || die('thiếu --out');
   if (has('resume')) {
@@ -110,6 +120,11 @@ async function waitAndSave(row, out) {
   const usd = dur * USD[res], max = +(opt('max') || 3);
   console.log(`💵 ${has('from-draft') ? 'nâng nháp' : 'tạo mới'} · ${res} · ${dur}s = ${money(usd)}`);
   if (usd > max) die(`quá mức chặn ${money(max)} / lần → anh đồng ý thì thêm --max ${Math.ceil(usd)}`);
+  baoTien();
+  const tran = +(opt('thang') || NGAN_SACH);
+  if (thangNay() + usd > tran) die(`clip này làm tháng này vượt ${money(tran)} → hỏi anh trước, đồng ý thì thêm --thang <mức mới>`);
+  const dangChay = readLog().find(x => x.trang_thai === 'đang chạy');
+  if (dangChay) die(`đang có clip chưa xong (${dangChay.request_id}) → --resume lấy về trước, mỗi lúc chỉ 1 clip`);
   if (!has('go')) return console.log('   CHƯA tạo gì, chưa tốn tiền. Anh đồng ý rồi thì thêm --go.');
 
   const q = await call(`https://queue.fal.run/${model}`, 'POST', input);   // không tự gửi lại khi lỗi: tránh trả tiền 2 lần

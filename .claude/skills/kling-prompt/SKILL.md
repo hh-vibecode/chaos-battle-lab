@@ -89,7 +89,7 @@ Avoid: text, subtitles, logos, 3D render, photorealism, glossy bloom, soft focus
 1. Bảng phân cảnh / keyframe → anh duyệt (`docs/notes/lam-phim.md`).
 2. GPT vẽ: 1 tấm nhân vật nhiều góc + mỗi lần tạo 1 khung đầu có đủ nhân vật, VẼ RÕ TAY (Pain Cat hay bị cụt 1 tay — đếm tay).
 3. **Báo anh số tiền + hỏi trước mỗi lần tạo.** Tạo NHÁP 480p (`resolution: "480p"`, $0.049/s → 12s ≈ $0.59).
-4. Anh ưng → nâng 1080p bằng `draft-to-video` ($0.197/s → 12s ≈ $2.36). Tài liệu nói nháp giữ 14 ngày nhưng có người thử thấy hết hạn sau ~1 giờ → **nâng ngay trong phiên**.
+4. Anh ưng → nâng 1080p bằng `draft-to-video` ($0.197/s → 12s ≈ $2.36). ⚠️ Nháp HẾT HẠN SAU 1 GIỜ (đo thật 17/12: tạo 14:42, hạn 15:42; tài liệu ghi 14 ngày là sai) → soát + đưa anh chốt **ngay**.
 5. Cắt + dựng theo nhịp nhạc, lồng tiếng của mình (không giọng). Cần 4K thì phóng nét (Real-CUGAN như các clip trước).
 - 1 phút đánh nhau ≈ 5–6 lần tạo 10–15s nhiều cảnh (hoặc ~20 lần 5s) → nháp ~2 lượt mỗi lần + nâng 1080p ≈ **$20–30 / phút**.
 

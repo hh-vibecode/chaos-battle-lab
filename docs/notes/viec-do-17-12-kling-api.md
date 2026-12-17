@@ -65,3 +65,11 @@ vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seeda
 - `kling/v4/image-to-video`: `middle_image_urls` (tối đa 8 key giữa) · `multi_prompt` (câu lệnh + số giây riêng từng cảnh) · 3–30s · tới 4K. Không có nháp 480p.
 - `kling/v4/reference-to-video`: thêm tối đa 10 ảnh mẫu + 7 nhân vật (`elements`) → có thể giữ mặt meme qua các cú cắt. Cùng giá.
 - Chưa thử trên meme của mình, `kling.js` chưa hỗ trợ Kling 4.
+
+## Test 1: Giant Friend bắn laze (17/12 chiều, Kling 4.5 nháp 480p 6s, 1 lần, $0.29)
+- Anh muốn AI nâng cấp 2 cảnh: Giant Friend bắn laze + Gigachad chạy ra hoá Titan kiểu AoT chắn tia. Anh dặn TIẾT KIỆM: mỗi lần chỉ 1 clip, 1 bên; có lượt free thì dùng free trước; vừa làm vừa giám sát chi phí.
+- Kết quả: 1 khung đầu GPT + câu lệnh 4 nhịp ra ĐÚNG 3 shot, cắt đúng giây 3.0 và 4.5. Friend (không mắt, 2 cái cười, viền đỏ), Chill bị xích, màu tia giữ nguyên qua các cú cắt. Tạo ~1 phút.
+- Chưa ổn: 0.75–1.9s Friend gần như đứng im (cắt được) · lúc bắn ra QUẢ CẦU sáng phình to chứ chưa ra hình TIA · nửa trên toà tháp chưa đổ rõ.
+- Nháp ở `out/review/kling-laze/` trên PC (+ Desktop). Khung đầu / cuối cảnh Gigachad + câu lệnh đã sẵn (`B_start.png`, `B_end.png`, `D:\tools\tmp\cbl-work\kling\B.txt`), CHƯA tạo clip.
+- Anh đã mua gói fal Starter $20 / tháng. 5 lượt free HappyWan / Nano Banana 3 (dùng trước 31/01/2027) CHỈ chạy trên web Playground / Sandbox, không qua API.
+- HappyWan qua API đang giảm 50% tới 14/01/2027: ~$0.05/s 720p, ~$0.10/s 1080p.
