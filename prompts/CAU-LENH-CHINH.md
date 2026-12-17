@@ -11,7 +11,7 @@
 - Mỗi key có chỉ đạo riêng: góc cực đoan (kiến nhìn lên, ống kính cong, phối cảnh lao vào máy), tiền cảnh, hướng sáng.
 
 ## Cách làm (4 bước)
-1. **Model: GPT, LUÔN 2 LƯỢT** (`tools/x/gpt-image.sh`, gói đang có, $0, ~1–2 phút / lượt). ⛔ Không đưa anh xem bản lượt 1: nó phẳng, nhà thành khối hộp. Nano Banana 3 chỉ là dự phòng khi GPT 2 lượt vẫn hỏng (fal, còn 12 lượt miễn phí tính tới 17/12, sau đó ~$0.06 / ảnh 2K → hỏi anh).
+1. **Model: GPT, LUÔN 2 LƯỢT** (`tools/x/gpt-image.sh`, gói đang có, $0, ~1–2 phút / lượt). ⛔ Không đưa anh xem bản lượt 1: nó phẳng, nhà thành khối hộp. (17/12 tối so GPT với Nano CÙNG câu lệnh 3 key cảnh 1G: GPT bám kịch bản, ít nét hơn → anh chốt "xài gpt".) Nano Banana 3 chỉ là dự phòng khi GPT 2 lượt vẫn hỏng (fal, còn 12 lượt miễn phí tính tới 17/12, sau đó ~$0.06 / ảnh 2K → hỏi anh).
 2. **3 ảnh đưa vào, đúng thứ tự:**
    - Ảnh 1 = BỐ CỤC: vẽ nháp bằng GPT rồi LÀM NHOÈ (GaussianBlur ~13 ở 1672px) → AI chỉ lấy góc máy, vị trí, sáng tối, không chép chi tiết thừa.
    - Ảnh 2 = MẪU NÉT: 4 khung Madhouse `D:\meme-anime-lab-videos\ref-madhouse-opm\mau-net.png` (bản quyền, KHÔNG đưa vào repo). Không có thì dùng mẫu đạt ở trên.

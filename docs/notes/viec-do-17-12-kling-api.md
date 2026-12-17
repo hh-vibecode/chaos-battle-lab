@@ -96,6 +96,7 @@ vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seeda
 - KEY CHỦ CHỐT cảnh đỡ tia = tia rách làm hai nhìn từ trên cao (thẻ `do-3`, mẫu Boros giây 6.40-11.1 anh gửi). Màu tia theo Friend: lõi trắng ngả tím nhạt, vệt mực đen, viền đỏ máu, KHÔNG hồng sen.
 
 ## Câu lệnh 1F + 1G, 1 clip HappyWan 10s (17/12)
+> 17/12 tối: TRƯỚC clip phải vẽ xong 18 key mới → `docs/notes/viec-do-17-12-key-1g.md` (việc giao Mac). Ảnh 1 (khung cuối 1E) = `tools/anime2d/ref/fin2/khung_cuoi_1e.webp`, Chill bị xích = `chill_xich_1g.webp`.
 5 ảnh mẫu: khung cuối 1E · Gigachad · Titan · Chill bị xích · key tia rách (`tools/anime2d/ref/fin2/key1g_tach.webp`).
 ```
 2D hand-drawn TV anime, Madhouse style: very few lines, flat cel shading, big dark silhouettes with a thin bright rim, calm empty backgrounds. Colors only black, dark purple, blood red and white. One continuous flowing sequence, the camera never stops moving and every beat melts into the next. Epic, brutal, heroic, gigantic scale.
