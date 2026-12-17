@@ -1,6 +1,6 @@
 # 1F + 1G (cảnh Titan): 1 clip Kling 4.5 trọn cảnh (chốt 17/12 tối)
 
-> ⚠️ (anh 17/12 tối) DẠNG CUỐI = GIGACHAD KHỔNG LỒ CÓ DA, y mẫu Gigachad gốc (xám trắng đen, tóc vuốt, râu ngắn), cao hơn mây — KHÔNG phải người khổng lồ lột da đỏ. CHỈ QUÁ TRÌNH BIẾN giống titan: mọc từ XƯƠNG → CƠ → GÂN → phủ DA. Mẫu `mau_titan.webp` (đỏ lột da) + key `key1g_tach_gpt.webp` = SAI dạng cuối, chỉ dùng tham khảo giai đoạn đang mọc / bố cục xẻ tia.
+> ⚠️ (anh 17/12 tối) DẠNG CUỐI = GIGACHAD KHỔNG LỒ CÓ DA, y mẫu Gigachad gốc (xám trắng đen, tóc vuốt, râu ngắn), cao hơn mây — KHÔNG phải người khổng lồ lột da đỏ. CHỈ QUÁ TRÌNH BIẾN giống titan: mọc từ XƯƠNG → CƠ → GÂN → phủ DA. Mẫu `mau_titan.webp` (đỏ lột da) + key `key1g_tach_gpt.webp` = SAI dạng cuối, chỉ dùng tham khảo giai đoạn đang mọc / bố cục xẻ tia. MẪU ĐÚNG (y game): dạng thường `assets/avatars/gigachad/avatarUrl.webp` → biến: `assets/img/gigachad/GT_SKEL.webp` (khung xương) → `GT_MUSCLE.webp` (cơ đỏ + gân) → dạng cuối = DẠNG TO `assets/avatars/gigachad/rageAvatarUrl.webp` (Gigachad xám có da, thân trên phình cực to, đầu nhỏ, quần jean) phóng lên khổng lồ cao hơn mây.
 Khung đầu @image_1 = `tools/anime2d/ref/fin2/khung_cuoi_1e.webp` (khung cuối clip 1E anh duyệt) · khung cuối @image_2 = `key1g_tach_gpt.webp` (key Titan anh duyệt). Không tên nổi tiếng (luật 🎬 số 5). Nháp 480p 10s $0.49.
 Lệnh: `node tools/x/kling.js --start <khung đầu .png> --end <khung cuối .png> --prompt-file <câu dưới> --dur 10 --out out/kling/1fg.mp4 --go`
 
