@@ -142,7 +142,7 @@ no text, no logo, no camera spin, no scene change.
 | Đường | Dùng khi | Bộ dựng | Meme là |
 |---|---|---|---|
 | **A. Kiểu cũ (ảnh gốc)** | phim Lore thường, cảnh 1 Final Part 2, cutscene có meme gốc | Python `tools/anime2d/cu.py` (cảnh mới) · cine-kit JS `js/film-*.js` (CHỈ sửa Final Part 1 / phim cũ) | ẢNH GỐC + code chuyển động |
-| **B. Anime 2D vẽ tay** | pha cao trào Final Part 2 (từ cảnh Chill hoá Chaos), cảnh anh bảo "làm kiểu anime" | Python `tools/anime2d/a2d.py` (skill `anime-2d`) | GPT chuyển meme sang nét anime, giữ mặt |
+| **B. Anime 2D vẽ tay** | pha cao trào Final Part 2 (từ cảnh 1E Depressed triệu hồi Friend, anh sửa 17/12), cảnh anh bảo "làm kiểu anime" | Python `tools/anime2d/a2d.py` (skill `anime-2d`) | GPT chuyển meme sang nét anime, giữ mặt |
 | **C. AI in-between** | đoạn đổi dáng liên tục trong đường B (hoặc A nếu anh bảo) | key vẽ ở B/A → vidIQ khung đầu + cuối | như key |
 | **Cutscene trong TRẬN** | chiêu lớn trong game | code game (js/*.js), skill `tao-vfx` / `them-meme` | ảnh gốc |
 

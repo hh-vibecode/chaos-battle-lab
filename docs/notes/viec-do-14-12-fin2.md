@@ -6,7 +6,7 @@
 - "làm từng phần 1 thôi, từng đoạn 1, chứ cả phim hơi khó, làm từng phần t thấy okê mới làm tiếp".
   → Mỗi lần CHỈ dựng 1 đoạn ngắn (~5–12s), xuất 1 file riêng, đưa anh xem. Anh OK mới sang đoạn sau. Không viết code trước cho cả cảnh.
 - ⛔ (anh 14/12 tối, SỬA dòng cũ: "đánh nhau cảnh này k anime đâu · cảnh hoá chao mới bắt đầu dùng mà · lẫn à · xài gốc thôi") CẢNH 1 TOÀN BỘ dựng KIỂU CŨ bằng ẢNH MEME GỐC, kể cả Chill đấu Depressed (1C, 1D).
-  2D vẽ tay CHỈ bắt đầu từ cảnh CHILL HOÁ CHAOS (cảnh 2) trở đi. 6 hình GPT vẽ cho bản 1C anime cũ đã bỏ (cất ở `D:\tools\tmp\cbl-work\fin2c1\bo-anime-1c\`, không vào repo).
+  2D vẽ tay CHỈ bắt đầu từ cảnh CHILL HOÁ CHAOS (cảnh 2) trở đi (anh sửa 17/12: bắt đầu sớm hơn, từ cảnh 1E triệu hồi Friend). 6 hình GPT vẽ cho bản 1C anime cũ đã bỏ (cất ở `D:\tools\tmp\cbl-work\fin2c1\bo-anime-1c\`, không vào repo).
 - Máu / vết thương: có nhưng nhẹ nhàng. Gigachad: laze bắn mất nửa người rồi tan dần thành tro; lúc hồi sinh chạy ngược lại.
 - Không nhạc nền (anh tự lồng), không giọng, chữ chỉ có tên chiêu. Không tự nối file.
 - Kịch bản + bảng phân cảnh: `prompts/kich-ban/fin2-ket.md`.

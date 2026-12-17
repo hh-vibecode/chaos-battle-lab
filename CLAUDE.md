@@ -1,8 +1,22 @@
 # Chaos Battle Lab — luật làm việc (bản gọn 16/11/2026)
+
+## 🎬 CHECK TRƯỚC KHI LÀM PHIM (anh 17/12: cứ đụng tới phim / cảnh / key / clip AI là đọc lại 10 dòng này)
+1. **MỞ MẪU TRƯỚC KHI VẼ:** `node ../meme-anime-lab/lab/canh-key.js <lo-dien | trieu-hoi | tu-chieu | ban-tia | pha-huy | hau-qua | doi-mat | danh | bien-than>` → mở ảnh mẫu ra XEM BẰNG MẮT → khai `studio.js hoc`.
+2. **Duyệt trước:** kịch bản → bảng key → anh gật mới dựng. Làm từng đoạn 5–12s, anh OK mới sang đoạn sau.
+3. **Key táo bạo:** góc cực đoan, có tiền cảnh, giấu trước lộ sau, mỗi key 1 ý. ⛔ Đứng giữa nhìn chính diện, phẳng.
+4. **Nhân vật:** đúng form gốc, luôn cử động. Khổng lồ phải có nhà / người làm thước đo.
+5. **Cảnh lớn:** lộ 1 chi tiết → bóng → toàn thân. Chiêu lớn: co lại → lặng → bùng → đứng yên nhìn hậu quả.
+6. **Đánh nhau:** 1 shot trọn 1 pha (lấy đà → ra đòn → CHẠM, khựng → phản ứng), giữ bên trái / phải, nhìn là biết ai đánh ai. ⛔ Cắt vụn.
+7. **Effect thật lực:** âm bản → lõi trắng → sóng chấn → mảnh vỡ sát máy → đất, nhà chịu hậu quả. Nền lược giản, tông trùng cảnh phim. Nét Madhouse.
+8. **Nhịp + tiếng:** Short có sự kiện mỗi ≤2s; phim dài shot TB 1.3–1.8s. Mỗi cú 1 tiếng đúng chất. Không lồng giọng, chữ chỉ có tên chiêu.
+9. **Clip AI:** hỏi anh + báo giá TRƯỚC, anh gật mới tạo, mỗi lần 1 clip. Chỉ Seedance / Kling.
+10. **Xong:** soát từng khung → đẩy tab Studio ngay (`meme-anime-lab/lab/studio.js`; anh chỉ xem, bàn trong chat) → anh khen / chê / gửi mẫu thì thêm thẻ vào `playbook/canh-key.json` NGAY.
+Chi tiết khi cần: `docs/notes/lam-phim.md` (gốc) · skill `anime-2d`, `dung-phim`, `kling-prompt` · `meme-anime-lab/playbook/luat.md` · Final Part 2: `prompts/kich-ban/fin2-canh.json`, key mẫu đạt `tools/anime2d/ref/fin2/key1ef_01…11.webp`.
+
+## Việc khác + việc dở
 Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/notes/films.md` · mẫu comment YouTube: `docs/notes/youtube-comment.md` · funny tips từng meme cho mô tả video: `docs/notes/youtube-funny-tips.md` · luật gốc đầy đủ (ví dụ, lời anh dặn): `docs/notes/rules-full.md`.
 🍎 **Mac chưa cài luồng làm phim** (từ khi làm phim trên PC, Mac chỉ update game + nhân vật): phiên Mac đọc `docs/notes/luong-phim-blender.md` mục 2 rồi cài TRƯỚC khi làm phim. VFX nổ / khói / lửa lớn = mô phỏng Blender (`tools/blender/`, cùng file đó mục 4).
 Đọc file đó KHI làm đúng phần đó (không cần đọc hết mỗi phiên).
-🎬⚔️ (anh 16/12) LÀM PHIM / CUTSCENE / ĐOẠN ANIME → đọc `docs/notes/lam-phim.md` TRƯỚC (file gốc duy nhất, đã dọn luật cũ). CẢNH COMBAT = BẢNG KEYFRAME (6 key / đòn: thủ thế · lấy đà · smear · CHẠM · theo đà · phản ứng) anh duyệt trước, rồi mới vẽ key + lấp khung giữa (giữ key / code / AI video khung đầu – cuối).
 🧼 (anh 02/12) MỌI THỨ LEAN + SOUND ĐÃ (so Short @CatMemeArena): giữ tiếng CỦA MÌNH nhưng cắt gọn (đuôi, trầm), bộ trộn bớt trầm, ngoại cảnh tối, bỏ đá dưới sân, trúng đòn chỉ lóe sáng nhẹ + jelly 5% → `docs/notes/lean-sound-02-12.md`.
 ⚡ (anh 02/12) NHỊP DỒN DẬP = gu người xem kênh: giây nào cũng có va chạm / dame / máu tụt / tiếng meme (trống ≤2s); cutscene cắt bỏ lấy đà (mỗi cảnh 1–1,5s), THANH MÁU KHÔNG BIẾN MẤT (chỉ trận / cutscene game — PHIM không thêm thanh máu, anh 02/12), tiếng meme đúng điểm chạm, nhạc phim CÓ NHỊP, tiếng phim chấm bằng CLAP. Short thì luật này THẮNG luật nhịp anime TV cũ (lặng 0,3–0,7s, giữ hậu quả 2,5–4s, nhạc epic dài) → `docs/notes/nhip-don-dap-kenh.md`.
 🎧 (03/12, anh: "sound tự làm đi") Tiếng Final 1 Claude ĐÃ TỰ CHỌN + THAY, anh không phải nghe chọn nữa. Nhạc có nhịp: danh sách gợi ý, anh tự lồng CapCut → `docs/notes/viec-do-02-12-clap-fin1.md`.
@@ -10,13 +24,9 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
 🎺 (10/12) VIỆC DỞ: meme mới Robbie Rotten (We Are Number One, đánh theo lời bài) — ảnh + nhạc + js/robbierotten.js xong, CHƯA móc vào game.js / chưa chạy thử → `docs/notes/viec-do-10-12-robbie.md`. Xong thì xoá dòng này.
 🪟 (14/12) VIỆC DỞ cho phiên WINDOWS (Mac không có token Release): Ver 1024 đổi tiếng fin1f3 + fin1c6 (tele) → `film-video.js fin1f3 fin1c6` rồi `edit-phim.js tools/x/edit/fin1full.json` + `meme-anime-lab/lab/day-len.js` cho Lab online. (Bản 4K CapCut trên Mac đã thay tiếng rồi.) Xong thì xoá dòng này.
-🎬 (anh 17/12) PHIM ĐANG LÀM xem ở tab **STUDIO** của Lab online: anh CHỈ XEM, bàn + duyệt trong chat. Claude chia sẵn kịch bản thành cảnh, làm xong phần nào (chữ · khung ảnh · video) đẩy lên NGAY bằng `meme-anime-lab/lab/studio.js` (Final Part 2: `prompts/kich-ban/fin2-canh.json`).
-🎴 (anh 17/12 "dạy m rất nhiều rồi, làm cách nào để m nhớ") TRƯỚC KHI VẼ BẤT KỲ KEY NÀO của cảnh chủ chốt: tra KHO CẢNH KEY `node ../meme-anime-lab/lab/canh-key.js <tình huống>` (lo-dien · trieu-hoi · tu-chieu · ban-tia · pha-huy · hau-qua · doi-mat · danh · bien-than), MỞ ẢNH MẪU ghi trong thẻ ra xem, rồi mới vẽ. Công cụ Studio khoá, chưa khai `hoc` thì không đẩy khung lên được. Anh gửi mẫu mới / chê / duyệt → thêm thẻ vào `meme-anime-lab/playbook/canh-key.json` NGAY trong phiên.
-   Key phải TÁO BẠO: góc cực đoan, có tiền cảnh, giấu trước lộ sau, mỗi key 1 ý. ⛔ Cấm nhân vật đứng giữa nhìn chính diện, phẳng. Mẫu đạt: `tools/anime2d/ref/fin2/key1ef_01…11.webp`.
-⛔ (anh 17/12) TRƯỚC MỖI LẦN tạo video AI PHẢI HỎI ANH + báo giá, anh gật mới tạo; mỗi lần 1 clip.
 🆕 (anh 17/12) VIỆC DỞ cảnh 1F + 1G: thử cho AI TỰ DO (đưa ảnh mẫu nhân vật + bối cảnh, KHÔNG đưa khung đầu vẽ sẵn) → `docs/notes/viec-do-17-12-kling-api.md` mục cuối. Xong thì xoá dòng này.
 ⚔️ (anh 10/12) KÈO ĐỊNH MỆNH = cảnh đối đầu RIÊNG khi 2 meme cụ thể gặp nhau (vd Depressed × Giant Friend: Chibaku → Giant Friend phá phong ấn → Kamui hút đi) → `docs/notes/keo-dinh-menh.md` (luật + danh sách + cách thêm).
-🎌 (anh 14/12; 16/12 đổi khuôn) MỌI ĐOẠN 2D = nét MADHOUSE (khuôn One Punch Man mùa 1; dạng hắc ám kiểu Gon nổi điên HxH 2011), MÔI TRƯỜNG LƯỢC GIẢN TỐI ĐA để dồn vào 2 nhân vật + effect. FINAL PART 2 = ANIME 2D VẼ TAY TRỘN với phim dựng kiểu cũ: pha cao trào cắt hẳn sang 2D (qua impact frame / loé trắng), rồi quay về. ⛔ (anh 14/12 tối) CẢNH 1 (kể cả Chill đấu Depressed) = ẢNH GỐC kiểu cũ; 2D CHỈ bắt đầu từ cảnh Chill hoá Chaos. Chuẩn style + câu lệnh GPT + bộ dựng: skill `anime-2d` (`tools/anime2d/`, mẫu Pain Cat Shinra Tensei). Luật "meme luôn là ảnh gốc" KHÔNG áp cho đoạn 2D (GPT chuyển meme sang nét anime, giữ đúng mặt).
+🎌 (anh 14/12; 16/12 đổi khuôn) MỌI ĐOẠN 2D = nét MADHOUSE (khuôn One Punch Man mùa 1; dạng hắc ám kiểu Gon nổi điên HxH 2011), MÔI TRƯỜNG LƯỢC GIẢN TỐI ĐA để dồn vào 2 nhân vật + effect. FINAL PART 2 = ANIME 2D VẼ TAY TRỘN với phim dựng kiểu cũ: pha cao trào cắt hẳn sang 2D (qua impact frame / loé trắng), rồi quay về. ⛔ (anh 14/12 tối, sửa 17/12) CẢNH 1A–1D = ẢNH GỐC kiểu cũ; từ 1E (Depressed triệu hồi Friend) chuyển hẳn sang anime. Chuẩn style + câu lệnh GPT + bộ dựng: skill `anime-2d` (`tools/anime2d/`, mẫu Pain Cat Shinra Tensei). Luật "meme luôn là ảnh gốc" KHÔNG áp cho đoạn 2D (GPT chuyển meme sang nét anime, giữ đúng mặt).
 🎞️ (anh 14/12) VIỆC DỞ: đoạn kết Final Part 2 — CHỜ ANH BẢO mới làm tiếp; làm TỪNG ĐOẠN ngắn, anh duyệt mới sang đoạn sau → `docs/notes/viec-do-14-12-fin2.md`. Xong thì xoá dòng này.
 🗿 (14–15/12) Gigachad Titan · Joninn kiểu Yasuo · Flower Cat + Flowery (Deltarune, đá hoa Jarona, Siêu Việt hoa nở) ĐÃ XONG. Còn chờ anh chốt: hạ dame Gigachad để thua Huh Cat không → `docs/notes/viec-do-14-12-gigachad-flower-joninn.md`. Anh chốt xong thì xoá dòng này.
 🎬 (anh 21/11) Rạp phim CHỈ còn Final Part 1; phim cũ gỡ, code để học ở `docs/mau-phim/` (README ở đó).
