@@ -218,6 +218,7 @@ Nguồn học keyframe (16/12): bình luận nhóm Nghiên AI anh gửi (key fra
 ## Text-to-video: chỉ nhân vật + nền, câu lệnh chi tiết (anh 17/12 tối, ĐANG THỬ)
 - Anh: "mấy model video mới nhất tụi nó xài text to vid là chủ yếu, dùng prompt GPT mô tả thật chi tiết các cách tấn công, xử lý các thứ là được, chứ vẽ nó bị bó hẹp và không ra được đâu".
 - Cách làm: ảnh vào CHỈ gồm mẫu nhân vật (ảnh gốc / mẫu chuẩn) + 1 ảnh nền trống. KHÔNG đưa key vẽ sẵn, không khung đầu–cuối.
+- 📌 (anh 17/12 tối, nói rõ) ẢNH MẪU = CHỈ những VẬT THỂ trong kịch bản cần ĐÚNG NGUYÊN BẢN (nhân vật meme, đạo cụ riêng như mảnh vỡ có mắt, xích, kiếm…, nền nếu phải khớp cảnh trước). Thứ gì không cần giống hệt (effect, đòn, đất đá, đám quỷ…) → TẢ BẰNG CHỮ, không đưa ảnh.
   Câu lệnh kể từng nhịp theo giây: ai đứng bên nào, lấy đà ra sao, đòn gì, chạm chỗ nào, phản ứng (văng, trượt, đỡ), effect (sóng chấn, bụi, mảnh vỡ), máy quay.
 - Cảnh thử đầu tiên anh gợi ý: Chill Guy vs Depressed (Pain) giao tranh lúc đầu (cảnh 1C). Báo giá + anh gật mới tạo.
 - Tiếng: giữ tiếng gốc của clip (luật 🔊 17/12 ở mục AI video).
