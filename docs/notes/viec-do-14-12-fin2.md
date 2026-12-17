@@ -1,5 +1,7 @@
 # Việc dở: Final Part 2, đoạn kết (cập nhật 14/12/2026)
 
+> 📺 (17/12) Trạng thái từng cảnh xem tab Studio trên Lab (`lab/studio.js doc`). Anh 17/12: các cảnh 1A–1E "tạm ổn"; 1F (laze) + 1G (Gigachad hoá Titan) làm lại bằng AI.
+
 ## Cách làm (anh chốt 14/12 chiều)
 - "làm từng phần 1 thôi, từng đoạn 1, chứ cả phim hơi khó, làm từng phần t thấy okê mới làm tiếp".
   → Mỗi lần CHỈ dựng 1 đoạn ngắn (~5–12s), xuất 1 file riêng, đưa anh xem. Anh OK mới sang đoạn sau. Không viết code trước cho cả cảnh.

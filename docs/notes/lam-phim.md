@@ -58,7 +58,8 @@ Mỗi cảnh combat viết 1 bảng (để trong `prompts/kich-ban/<tên>.md`), 
    Dùng cho lao, văng, bay, máy đẩy. Không đổi được dáng tay chân.
 > 🏆 (16/12 tối, Final 2 cảnh 2 Đ1) **QUY TRÌNH ĐÃ CHẠY RA 4/4 CLIP ĐẠT, KHÔNG LÀM LẠI:** ghép khung đầu SẠCH từ key có sẵn (không nhoè, không mảnh) → cho GPT vẽ khung CUỐI từ chính khung đầu (cùng góc, cùng cỡ) → Seedance 2 720p 4s
 >   → cắt lấy phần hay, đổi tốc độ, phóng nét Real-CUGAN ×2 → code đè impact / âm bản / sóng / mảnh / rung. Clip sau lấy khung cuối clip trước làm khung đầu thì nối liền. Chỉ đưa AI chỗ THÂN PHẢI CỬ ĐỘNG.
-> ⛔ (anh 16/12) CHỈ dùng **Seedance**, KHÔNG dùng MiniMax, kể cả thử nháp ("minimax chất lượng k ổn").
+> 🆕 (anh 17/12) Đang thử cách CHO AI TỰ DO (ảnh mẫu nhân vật + bối cảnh, không khung đầu, để AI tự cắt cảnh); ra đẹp thì các luật "1 clip = 1 cú cắt" / "chỉ 2–4 pha" bên dưới bỏ → `docs/notes/viec-do-17-12-kling-api.md` mục cuối.
+> ⛔ (anh 16/12) CHỈ dùng **Seedance** (17/12 anh cho thêm Kling), KHÔNG dùng MiniMax, kể cả thử nháp ("minimax chất lượng k ổn").
 > 🧪 (anh 16/12 "thử đi") **Kling 4.5 Preview 1080p 5s = 200 credit** (khung đầu + khung cuối, KHÔNG nhận ảnh mẫu; gửi `expectedCredits` đúng số đã báo). Thử 2 clip MÀN BIẾN THÂN (gầm → sóng xung kích → hoá Chaos):
 >   CẢ 2 ĐẠT ngay lần đầu, 1080p sẵn (không cần phóng nét), giữ đúng nét đen trắng + đỏ, khung cuối khớp đúng ảnh cuối → nối liền. Lỗi: ~1,8s đầu đứng im (cắt), 0,5s giữa clip mõm hếch lên đầu bé (cho chạy ×2 lướt qua).
 >   Biến thân / đổi hình dạng lớn → Kling tốt. Khung đầu cuối phải vẽ RÕ TAY (tham chiếu ảnh có bàn tay; ảnh bị xích che tay → GPT vẽ tay cụt).

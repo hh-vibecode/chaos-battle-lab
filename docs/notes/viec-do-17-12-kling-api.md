@@ -73,3 +73,10 @@ vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seeda
 - Nháp ở `out/review/kling-laze/` trên PC (+ Desktop). Khung đầu / cuối cảnh Gigachad + câu lệnh đã sẵn (`B_start.png`, `B_end.png`, `D:\tools\tmp\cbl-work\kling\B.txt`), CHƯA tạo clip.
 - Anh đã mua gói fal Starter $20 / tháng. 5 lượt free HappyWan / Nano Banana 3 (dùng trước 31/01/2027) CHỈ chạy trên web Playground / Sandbox, không qua API.
 - HappyWan qua API đang giảm 50% tới 14/01/2027: ~$0.05/s 720p, ~$0.10/s 1080p.
+
+## Cách mới: cho AI TỰ DO (anh 17/12 chiều: "mình mới là giới hạn của AI, cái mình vẽ ra làm nó bị bó buộc")
+- Anh chê clip laze Test 1: Friend bất động, không giống Friend, chưa đủ to.
+- Hướng mới: KHÔNG đưa khung đầu. Đưa **ảnh mẫu nhân vật + ảnh bối cảnh**, câu lệnh chỉ kể CHUYỆN GÌ XẢY RA, góc máy / cắt cảnh / chuyển động / hiệu ứng để AI tự quyết (chế độ reference-to-video).
+- Ảnh mẫu phải CHUẨN FORM NGUYÊN BẢN (đồ lại đúng dáng, chỉ đổi nét): `tools/anime2d/ref/fin2/mau_friend|mau_chill|mau_giga|mau_titan.webp` + nền `bg_city.webp`. Friend trùng 96% bóng ảnh gốc. Răng Friend = vài mảng RỜI, không phải hàm răng cưa.
+- Câu lệnh 1F: `prompts/kich-ban/fin2-1f-ai-tu-do.txt`. CHƯA tạo clip, chờ anh gật.
+- Model nhận ảnh mẫu (giá 17/12): Seedance 2 qua vidIQ (`ingredients`, tối đa 9 ảnh) 8s 720p = 240 credit · trên fal: HappyWan ~$0.10/s 720p, Kling 4 $0.157/s 720p, Seedance 2 Fast $0.2419/s 720p, Seedance 2 ~$0.30/s 720p. Kling 4.5 KHÔNG nhận ảnh mẫu.
