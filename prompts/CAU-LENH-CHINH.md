@@ -1,5 +1,7 @@
 # CÂU LỆNH CHÍNH vẽ key anime (anh Hải chốt 17/12/2026: "ảnh titan ok đó, note lại thành prompt chính, từ giờ áp full")
 
+> ⚠️ (anh 17/12 tối) DẠNG CUỐI = GIGACHAD KHỔNG LỒ CÓ DA, y mẫu Gigachad gốc (xám trắng đen, tóc vuốt, râu ngắn), cao hơn mây — KHÔNG phải người khổng lồ lột da đỏ. CHỈ QUÁ TRÌNH BIẾN giống titan: mọc từ XƯƠNG → CƠ → GÂN → phủ DA. Mẫu `mau_titan.webp` (đỏ lột da) + key `key1g_tach_gpt.webp` = SAI dạng cuối, chỉ dùng tham khảo giai đoạn đang mọc / bố cục xẻ tia.
+
 > ⚠️ (17/12 tối) Cách làm CHÍNH giờ là 1 clip AI trọn cảnh, KHÔNG vẽ key (checklist 🎬 đầu CLAUDE.md). File này CHỈ dùng khi anh bảo vẽ key. Bộ key GPT cảnh 1G bị anh chê "xấu, không ra chất" (nhạt, bệt) — vẽ key lại thì phải đậm như bộ triệu hồi `key1ef_*`.
 
 **Mẫu đạt:** `tools/anime2d/ref/fin2/key1g_tach_gpt.webp` (GPT 2 lượt, anh chốt 17/12: "áp prompt cho GPT, như ảnh 2 là ok") và `key1g_tach.webp` (Nano). Key mới phải cùng chất này, vẽ xong đặt cạnh mẫu so lại.
