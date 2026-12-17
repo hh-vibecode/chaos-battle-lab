@@ -846,7 +846,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     arabiccat: { key:'arabiccat', defaultName:'Arabic Cat', emoji:'🐱', color:'#ffb300', hp:1000, speed:5, size:45, skill:'' },
     doorbellchud: { key:'doorbellchud', defaultName:'Doorbell Chud', emoji:'🔔', color:'#90a4ae', hp:1000, speed:5, size:57, skill:'Đi đâu cũng vác theo cái chuông cửa treo lơ lửng trên đầu. Mò tới sát ai là ngước lên giật dây, chuông reng một cái đau một cái. Giật tới lần thứ 4 thì chuông chịu hết nổi, vỡ tan tành — còn mỗi sợi dây trong tay, thế là quật dây tới tấp từ xa, nhanh hơn hẳn nhưng mỗi phát nhẹ hơn.' },
     scootercat: { key:'scootercat', defaultName:'Scooter Cat', emoji:'🛵', color:'#ff7043', hp:1000, speed:5, size:47.5, skill:'Phóng xe máy vòng vòng khắp sàn. Cứ lao tới sát góc sàn là nghiêng xe drift một vòng cung thật gắt quay đầu ra giữa sân, ai đứng trên đường cua là bị tông hất văng, còn đường cua để lại thảm than hồng tí tách ai đạp phải cũng bén lửa. Bị đánh tụt nửa máu là bật Gas Gas Gas lên, vít ga phóng nhanh hẳn.' },
-    normallarry: { key:'normallarry', defaultName:'Normal Larry - Kindest One in the Multiverse', emoji:'📺', color:'#d8cbb3', hp:1000, speed:5, size:44, skill:'Larry trong phim Larry TV: áo choàng ngủ, ôm bỏng ngô, cầm điều khiển, đi lại như meme thường. ĐÁNH THƯỜNG VOL+: mỗi ~1.2s bấm 1 nút, 3 vạch sóng tín hiệu ))) toả từ Larry về phía địch, thanh âm lượng 6 nút dưới chân địch — nấc 1 mỗi nút 6 dame, đủ 6 nút sang nấc 2 (66/nút), đủ 6 nút nữa sang nấc 3 (666/nút, MAX VOLUME hất văng). ĐIỀU KHIỂN 4s/lần, xoay kênh: PAUSE (địch đứng hình 2s) · REWIND (CHỈ 1 LẦN / trận, từ lần bấm thứ 3 trở đi khi đã đủ 3s lịch sử: tua ngược cả sân 3s ở tốc độ ×1.3, 2 con đi lùi, đạn / quân rút về, buff / stack / hồi chiêu + máu Larry về mốc 3s trước, MÁU ĐỊCH GIỮ NGUYÊN, lớp VHS + chữ ◀◀ REWIND trên sàn, tiếng tua băng; lúc tua hẹn giờ của Larry đứng yên) · MUTE (địch câm 3s, không ra chiêu, cả sân im 0.5s) · BIẾN THÂN (anh 16/12: không chuyển kênh nữa — bấm nút là Larry bẹo hình bẹo dạng rồi nặn thành 1 meme MÀU ĐEN trong 1.5s, tên trên HUD xáo chữ thành tên meme đó; đánh 4s rồi bẹo hình nặn lại thành Larry 0.8s. Bể: Mlem, Morse Code, Spider, Clapping, Scared Dog, Vampire, Friend, Giant Friend, Maxwell). THUA không vỡ: dừng 1 máu, điều khiển to bấm nút nguồn, TV tắt đen màn hình.' },
+    normallarry: { key:'normallarry', defaultName:'Normal Larry - Kindest One in the Multiverse', emoji:'📺', color:'#d8cbb3', hp:1000, speed:5, size:44, skill:'Larry trong phim Larry TV: áo choàng ngủ, ôm bỏng ngô, cầm điều khiển, đi lại như meme thường. ĐÁNH THƯỜNG VOL+: mỗi ~1.2s bấm 1 nút, 3 vạch sóng tín hiệu ))) toả từ Larry về phía địch, thanh âm lượng 6 nút dưới chân địch — nấc 1 mỗi nút 6 dame, đủ 6 nút sang nấc 2 (66/nút), đủ 6 nút nữa sang nấc 3 (666/nút, MAX VOLUME hất văng). ĐIỀU KHIỂN 4s/lần, xoay kênh: PAUSE (địch đứng hình 2s) · REWIND (CHỈ 1 LẦN / trận, từ lần bấm thứ 3 trở đi khi đã đủ 3s lịch sử: tua ngược cả sân 3s ở tốc độ ×1.3, 2 con đi lùi, đạn / quân rút về, buff / stack / hồi chiêu + máu Larry về mốc 3s trước, MÁU ĐỊCH GIỮ NGUYÊN, lớp VHS + chữ ◀◀ REWIND trên sàn, tiếng tua băng; lúc tua hẹn giờ của Larry đứng yên) · MUTE (địch câm 3s, không ra chiêu, cả sân im 0.5s) · BIẾN THÂN (anh 16/12: không chuyển kênh nữa — bấm nút là Larry bẹo hình bẹo dạng rồi nặn thành 1 meme MÀU ĐEN trong 1.5s, tên trên HUD xáo chữ thành tên meme đó; đánh 5s rồi bẹo hình nặn lại thành Larry 0.8s. Bể: Mlem, Morse Code, Spider, Clapping, Scared Dog, Vampire, Friend, Giant Friend, Maxwell). THUA không vỡ: dừng 1 máu, điều khiển to bấm nút nguồn, TV tắt đen màn hình.' },
     samuraicheems: { key:'samuraicheems', defaultName:'Samurai Cheems - The Exiled', emoji:'⚔️', color:'#29b6f6', hp:1000, speed:5, size:53.24, skill:'Lãng khách nón lá áo choàng. Đòn thường là 1 nhát ĐÂM THẲNG (60 dmg). Đâm trúng 2 lần thì kiếm quấn gió sáng lên → nhát kế tiếp tung LỐC XOÁY bay thẳng ("Hasagi!", 90 dmg), cuốn địch tung lên rồi rơi xuống, choáng 1s. Cứ 7s được vạch kiếm dựng 1 TƯỜNG GIÓ chặn sạch đạn bay tới. Địch còn ≤150 máu: lướt ra sau lưng, "Omae wa mou shindeiru", tra kiếm vào vỏ — địch bị chém DỌC làm đôi, cả mặt sàn dưới chân cũng bị xẻ đôi.' },
     morsecat: { key:'morsecat', defaultName:'Morse Code Cat', emoji:'📡', color:'#66bb6a', hp:1000, speed:5, size:45, skill:'Khởi động gõ 3 chữ cái lẻ, sau đó gõ từng từ của các câu gợi ý bằng mã Morse (SUS CAT IS IMPOSTER, FRIEND WILL KILL ALL… — bảng gõ hiện trên đầu, các từ ghép dần thành câu). Gõ tới đâu bắn dấu đó tới đó (chấm 10, gạch 20 dame); gõ xong cả chữ/từ thì bắn luôn chữ đó (30 dame). Mỗi dấu Morse (chấm/gạch) gõ xong tốc gõ +3% vĩnh viễn (cộng dồn).' },
 };
@@ -11823,7 +11823,7 @@ const FE_BOOM=[], FE_BOOMV=[];   // 📱 (anh 01/12 tối "màn dọc full chứ
 const _feBoomVert=()=>(_viewH||H)>(_viewW||W);
 function _feBoomLoad(){ const L=_feBoomVert()?FE_BOOMV:FE_BOOM, P=_feBoomVert()?'FE_BOOMV_':'FE_BOOM_'; if(!L.length) for(let i=0;i<FE_BOOM_N;i++){ const im=new Image(); im._noMask=true; im.src='assets/img/friendeldritch/'+P+String(i).padStart(2,'0')+'.webp'; L.push(im); } }
 function _feMouth(f,tg){ const a=tg?Math.atan2(tg.y-f.y,tg.x-f.x):0; return {x:f.x+Math.cos(a)*f.size*(1+0.32*FE_BALL_K), y:f.y-f.size*0.1+Math.sin(a)*f.size*(0.5+0.2*FE_BALL_K), a}; }   // trước mặt, không che mặt
-function _feBombStart(f,foes){ if(typeof cbCine!=='undefined' && cbCine) return false; if(f._nlHost) return false;   // 📺 Larry hoá tạm 4s: không tụ bom (cảnh dài)   // 🌑 đang Chibaku: không tụ bom
+function _feBombStart(f,foes){ if(typeof cbCine!=='undefined' && cbCine) return false; if(f._nlHost) return false;   // 📺 Larry hoá tạm 5s: không tụ bom (cảnh dài)   // 🌑 đang Chibaku: không tụ bom
   let tg=f.enemy&&!f.enemy.dead?f.enemy:null; if(!tg){ let bd=1e9; for(const u of foes){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d<bd){ bd=d; tg=u; } } }
   if(!tg) return false; _feBoomLoad(); f._feBomb={ph:'pre',t:0,tg,x:0,y:0,tx:tg.x,ty:tg.y}; playPrioritySample('fe_roar',1.6,1,1.2); return true; }   // 🔊 gầm ngắn lúc biến form 3 (tiếng tích tụ phát lúc BẮT ĐẦU tụ — anh 01/12 tối: trước kia phát sớm, chìm dưới màn vỡ kính)
 function _feBombTick(f,foes){ const B=f._feBomb; if(B.ph==='chg'){ if(B._tk===tick) return; B._tk=tick; }   // ⏱️ (09/12) pha tụ đếm ĐÚNG 1 nhịp / tick (hàm bị gọi thêm ở vài nhịp → trước kia nhanh ×1.2, 5s chỉ còn 4.2s)
@@ -14436,20 +14436,20 @@ function _btcSquash(f){ const B=f._btc; if(!B || !(B.sq>0)) return [1,1]; const 
 //  · ĐÁNH THƯỜNG = VOL+ (anh 07/12): ~1.2s chĩa điều khiển bấm 1 nút → SÓNG TÍN HIỆU ))) toả từ người Larry về phía địch (anh 07/12: "kiểu signal, làm đơn giản thôi") — 3 vạch cung màu nấc, thanh âm lượng 6 nút DƯỚI CHÂN địch.
 //    Nấc 1: mỗi nút 6 dame → đủ 6 nút sang nấc 2 (66 / nút) → đủ 6 nút sang nấc 3 (666 / nút = MAX VOLUME).
 //  · ĐIỀU KHIỂN 4s / lần, xoay vòng 4 kênh: PAUSE (địch đứng hình 2s) · REWIND (anh 07/12: TUA NGƯỢC THẬT 3s, đúng tốc độ thật — cả sân chạy lùi: 2 con đi lùi, đạn / quân rút về, máu + hồi chiêu về mốc 3s trước; chỉ VOL+ và hẹn giờ điều khiển của Larry giữ nguyên)
-//    · MUTE (địch câm 3s: chỉ đi lại, không ra chiêu; cả sân im 0.5s) · VS (HUD đổi thành "<meme> VS <địch>", Larry hoá 1 meme đánh mạnh trong 4s, nạp sẵn 15 stack).
+//    · MUTE (địch câm 3s: chỉ đi lại, không ra chiêu; cả sân im 0.5s) · VS (HUD đổi thành "<meme> VS <địch>", Larry hoá 1 meme đánh mạnh trong 5s, nạp sẵn 15 stack).
 //    Mỗi lần bấm: tiếng bấm + chữ OSD góc màn. Chớp màn TV (co thành vạch → bung) CHỈ khi biến thân / về Larry (anh 07/12). PAUSE: meme địch phủ nhiễu nhẹ.
 //  · THUA: không vỡ — dừng ở 1 máu, điều khiển to hiện ra bấm nút nguồn, TV tắt (co vạch → chấm → đen) → hết trận.
 const NL_TPS=60*GAME_SPEED*TIME_SCALE, _nlS=s=>Math.round(s*NL_TPS);
 const NL_VOL_T=_nlS(1.2), NL_VOL_FIRST=_nlS(1.0), NL_VOL_N=6, NL_VOL_DMG=[6,66,666], NL_SIG_GO=_nlS(0.2), NL_SIG_GAP=_nlS(0.05), NL_SIG_T=_nlS(0.2)+2*_nlS(0.05)+2;   // sóng tín hiệu ))) : cung đầu 0.2s chạm địch, 3 cung cách nhau 0.05s
 const NL_REM_T=_nlS(4), NL_CRT_T=_nlS(0.34), NL_OSD_T=_nlS(1.0);
-const NL_PAUSE_T=_nlS(2), NL_MUTE_T=_nlS(3), NL_HUSH_T=_nlS(0.5), NL_REW_BACK=_nlS(3), NL_VS_T=_nlS(4);
+const NL_PAUSE_T=_nlS(2), NL_MUTE_T=_nlS(3), NL_HUSH_T=_nlS(0.5), NL_REW_BACK=_nlS(3), NL_VS_T=_nlS(5);
 const NL_OFF_RISE=_nlS(0.35), NL_OFF_PRESS=_nlS(0.5), NL_OFF_SQ=_nlS(0.68), NL_OFF_DOT=_nlS(0.86), NL_OFF_FADE=_nlS(1.1), NL_OFF_END=_nlS(1.35);
 // 📺 VS: meme Larry có thể hoá thành (ô phụ 120+, không đụng ô Summoner 40+). (anh 16/12) = MỌI MEME MÀU ĐEN trừ Larry (Evil Larry):
 //    đo độ tối ảnh avatar + soát mắt: Mlem · Morse Code · Spider · Clapping · Scared Dog · Vampire · Friend · Giant Friend · Maxwell (Stalin / Catvader chỉ áo đen → không tính).
-//    Hoá: bấm nút → BẸO HÌNH BẸO DẠNG rồi NẶN thành meme đó trong 1.5s (tên HUD xáo chữ thành tên mới) — KHÔNG chuyển kênh nữa. Hết 4s: bẹo → nặn lại thành Larry 0.8s.
+//    Hoá: bấm nút → BẸO HÌNH BẸO DẠNG rồi NẶN thành meme đó trong 1.5s (tên HUD xáo chữ thành tên mới) — KHÔNG chuyển kênh nữa. Hết 5s: bẹo → nặn lại thành Larry 0.8s.
 const NL_POOL=['mlemcat','morsecat','spidercat','clappingcat','scareddog','vampirecat','friend','friendeldritch','maxwell'], NL_SLOT0=120, NL_PICKS=2;
 const NL_MORPH_T=_nlS(1.5), NL_UNMORPH_T=_nlS(0.8);
-const NL_CH=[{k:'pause',ch:2,lb:'PAUSE'},{k:'vs',ch:3,lb:'VS'},{k:'rewind',ch:4,lb:'REWIND'},{k:'mute',ch:5,lb:'MUTE'}];   // VS ra sớm (lần bấm 2): hoá meme 4s đẩy cú 666 về ~20–22s video · REWIND sau đó = lật kèo cuối trận
+const NL_CH=[{k:'pause',ch:2,lb:'PAUSE'},{k:'vs',ch:3,lb:'VS'},{k:'rewind',ch:4,lb:'REWIND'},{k:'mute',ch:5,lb:'MUTE'}];   // VS ra sớm (lần bấm 2): hoá meme 5s đẩy cú 666 về ~20–22s video · REWIND sau đó = lật kèo cuối trận
 const NL_LED=[0.879,0.567];   // đèn hồng ngoại đầu điều khiển trên ảnh avatar (đo trên ảnh ghép 395×420)
 const NL_REMOTE_IMG=new Image();   // điều khiển to lúc tắt TV (ảnh gốc của phim Larry TV) — chỉ nạp khi trận có Larry
 const NL_COL=['#3dff5a','#ffd84a','#ff3b30'];
@@ -14548,7 +14548,7 @@ function _nlRewPlay(){ _nlRewAcc+=GAME_SPEED*TIME_SCALE*NL_REW_SPD;
   while(_nlRewAcc>=1 && nlRew){ _nlRewAcc-=1; nlRew.t++; const S=nlHist.pop(); if(S){ _nlRewApply(S); for(const [o,h,tr] of nlRew.keep){ o.hp=h; o._hpTrail=tr; } }
     if(nlCrt && ++nlCrt.t>=NL_CRT_T) nlCrt=null; if(nlOsd && ++nlOsd.t>=NL_OSD_T) nlOsd=null;
     if(!nlHist.length){ nlRew=null; _nlRewAcc=0; playSample('ltv_click',0.9); } } }
-// VS: Larry hoá 1 meme đánh mạnh 4s (máu dùng chung), nạp sẵn 15 stack
+// VS: Larry hoá 1 meme đánh mạnh 5s (anh 17/12: 4s → 5s) (máu dùng chung), nạp sẵn 15 stack
 function _nlStack(m){ const k=m.type;
   if(k==='screamcat'){ m._scMax=150; m._scPop=18; }
   else if(k==='ricardo') m.ricardoDameBuff=150;
@@ -14608,12 +14608,12 @@ function _nlRevert(m,morph){ const L=m._nlHost; if(!L) return null; const i=figh
   L.x=m.x; L.y=m.y; L.vx=0; L.vy=0; L.stun=0; L.hp=Math.max(1,Math.min(L.maxHp,Math.round(m.hp))); L._hpTrail=m._hpTrail; L._nlAway=null; L._nlMorph=null;
   m._nlHost=null; m.dead=true; if(i>=0) fighters[i]=L; _nlCleanup(m); const N=_nlSt(L); N.rem=NL_REM_T;
   const A=avatarImgs[m.slotIdx], B=avatarImgs[L.slotIdx], sc=c=>((CHAR_DEFS[c]||{}).size||44);
-  if(morph && A && A.complete && A.naturalWidth && B && B.complete && B.naturalWidth){   // 🫠 hết 4s: bẹo hình rồi nặn lại thành Larry (0.8s), tên HUD xáo về "Normal Larry"
+  if(morph && A && A.complete && A.naturalWidth && B && B.complete && B.naturalWidth){   // 🫠 hết 5s: bẹo hình rồi nặn lại thành Larry (0.8s), tên HUD xáo về "Normal Larry"
     const nB=_nameParts((L._nlOv && (L._nlOv.has ? L._nlOv.v : roster[picks[L.slotIdx]]) || {}).name||L.name||'').main;
     L._nlMorph={t:0, T:NL_UNMORPH_T, dir:'out', A, B, kA:sc(m.type)/sc('normallarry'), kB:1, nA:_nameParts(m.name||'').main, nB}; playSample('nl_unmorph',0.9); }
   else _nlHudBack(L);
   return L; }
-// 🧹 meme do Larry hoá bị gỡ khỏi sân (hết 4s) mà không qua đường chết thật → dọn đồ của nó còn sót
+// 🧹 meme do Larry hoá bị gỡ khỏi sân (hết 5s) mà không qua đường chết thật → dọn đồ của nó còn sót
 function _nlCleanup(m){ for(let i=scaredGhosts.length-1;i>=0;i--) if(scaredGhosts[i].owner===m){ spawnParticles(scaredGhosts[i].x,scaredGhosts[i].y,'#9575cd',10); scaredGhosts.splice(i,1); }   // 👻 2 con ma Scared Dog
   if(frSeq && frSeq.owner===m) frSeq=null; }   // 🌑 Friend đang luồn bóng đêm
 function _nlHudBack(L){ const o=L._nlOv; if(!o) return; L._nlOv=null; const so=L.slotIdx; if(o.has) _slotCharOverride[so]=o.v; else delete _slotCharOverride[so]; }
@@ -14633,7 +14633,7 @@ function _nlWorldTick(){
   if(nlCrt && ++nlCrt.t>=NL_CRT_T) nlCrt=null;
   if(nlOsd && ++nlOsd.t>=NL_OSD_T) nlOsd=null;
   for(const m of fighters){ if(!m._nlHost || m.dead) continue;
-    if(--m._nlT<=0 || !fighters.some(o=>o.team!==m.team && !o.dead)){   // hết 4s (hoặc địch đã gục) → bấm về kênh Larry
+    if(--m._nlT<=0 || !fighters.some(o=>o.team!==m.team && !o.dead)){   // hết 5s (hoặc địch đã gục) → bấm về kênh Larry
       if(_nlRevert(m,fighters.some(o=>o.team!==m.team && !o.dead))) playSample('ltv_click',1.0); } }   // (hết địch: về Larry ngay để kết trận, không bẹo)   // (anh 16/12) bấm nút là bẹo hình về Larry — không chuyển kênh
   if(nlOff) _nlOffTick(); }
 // ── VẼ (thế giới) ──
@@ -17774,7 +17774,7 @@ const CHAR_BLURB = {
   jotarocat: "Star Platinum, the purple stand cat, punches anything that gets close (ORA!). Every 6s: STAR PLATINUM: THE WORLD - time stops, Jotaro Cat skips frames to behind you and punches (150), and you only fly when time moves again. Every 3rd time stop: yare yare daze, then an ORA ORA rush on the beat (300). If that kills you, you get punched through the arena wall.",
   chiyochichi: "Swims like in a pool, head first, kicking off the walls, then stops and whips you from mid range with an arm that stretches like a noodle (40). Every now and then it says “Hellooo everynyan... how are you?” while swimming. Under 20% HP: I WISH I WERE A BIRD - OH MY GOD faces, flies sky-high, hangs there, then crashes down like a meteor (300), cracking the floor, and is left with 1 HP.",
   wizardcat: "Casts a random small spell every 2.2s, each with its own magic circle: FIRE shoots a big fireball (95), WATER fires 3 ice shards in a fan (20 each, 25% slow for 2s), EARTH pulls rock shards off the floor into one big boulder and fires it (115, knockback). Every small spell leaves an element orb at its feet. Two orbs fuse into a BIG spell for that pair: Earth+Earth YOU SHALL NOT PASS (a bottomless chasm from the wizard to the far edge, blocks everyone for the rest of the match, once per match) · Fire+Fire EXPLOSION (300) · Water+Water tsunami (200, sweeps foes to the wall, heals its own side 100 as it passes) · Fire+Water BOILING BUBBLE (traps the foe in a water bubble, lifts it, the water boils for 1.6s then the bubble bursts for 210) · Fire+Earth meteor (270) · Water+Earth mud floods the whole arena for 6s, enemies 25% slower.",
-  normallarry: "Wears a bathrobe and points the remote. VOL+ every second (6, then 66, then 666 per notch). Every 4s it changes the channel: PAUSE, MUTE, warp and squish itself into a black meme for 4s, or one REWIND per match (from the 3rd press) that sends everything back 3s except the damage already dealt. When it loses, it just turns the TV off.",
+  normallarry: "Wears a bathrobe and points the remote. VOL+ every second (6, then 66, then 666 per notch). Every 4s it changes the channel: PAUSE, MUTE, warp and squish itself into a black meme for 5s, or one REWIND per match (from the 3rd press) that sends everything back 3s except the damage already dealt. When it loses, it just turns the TV off.",
   bruceleecat: "Plays its whole kung fu clip on loop, with the original Bruce Lee shouts. No normal attacks: every punch in the clip (7 per loop) is a real strike, the whole body lunges into the nearest enemy. COMBO: in one loop, the nth strike that lands deals 10, and every strike after it deals 30 more (10, 40, 70 … up to 190), so the more hits connect, the harder it gets. The combo resets when the clip loops. Every punch fires a black ink brush stream. The last punch of the loop is the WATAAA! finisher that sends the enemy flying. At the end of the clip it flexes and roars, standing still and healing 3 × 60 HP.",
   summonercat: "No attacks. Every 6s (first at 3s) its book glows, ancient runes fly out and a magic circle opens on the floor, sized to what comes through: a hero meme from the Lore climbs out, a real meme with its own skills and damage but only 200 HP. Up to 3 at a time; they vanish if Summoner Cat falls.",
   shieldcat: "Pokes with a red sword. Every 4s it raises its shield and screams one of three screams from the clip: while screaming the shield blocks ALL damage and every blocked hit adds a sword under its feet. Then SHIELD BASH: charges in for 60/80/100 (by scream length) +30 per blocked hit, with knockback and a short stun. Below 30% HP, once: SHIELD ARMY, five Shield Cats line up at the edge, scream together and charge across the whole arena (150, knockback, stun).",
@@ -26624,7 +26624,7 @@ class Fighter {
           this._mwPhase='reveal'; this._mwRevealTimer=18; // 0.3s dừng lại chọn
           this._mwRollN=(this._mwRollN||0)+1;
           const _dnOK=!this._mwDnUsed && _dnTargets(this).length;   // 📓 sổ Death Note: ĐÚNG 1 LẦN MỖI TRẬN (và còn địch chưa bị ghi tên)
-          const _mwPool=_mwKeys.filter(k=>(k!=='deathnote' || (_dnOK && !this._nlHost)) && (k!=='excalibur' || (!this._mwXcUsed && !this._nlHost)));   // 📺 Larry hoá tạm 4s: không ra sổ / Excalibur (chuỗi dài)
+          const _mwPool=_mwKeys.filter(k=>(k!=='deathnote' || (_dnOK && !this._nlHost)) && (k!=='excalibur' || (!this._mwXcUsed && !this._nlHost)));   // 📺 Larry hoá tạm 5s: không ra sổ / Excalibur (chuỗi dài)
           this._mwItem=_mwPickItem(this,_mwPool);   // 🎲 (anh 07/12) mọi món ngẫu nhiên đều nhau — bỏ luật 50% ra sổ ở lượt 1–2
           if(this._mwItem==='deathnote') this._mwDnUsed=true;
           if(this._mwItem==='excalibur') this._mwXcUsed=true;
@@ -33107,7 +33107,7 @@ function loop(){
       _jyWorldTick();   // ⚔️ lốc / tường gió / bị cuốn tung (Joninn)
       _fwTick();        // 🌼 Flowery: đi trên phần tên · thả hoa từ trên tên · 4s nhảy xuống đá hoa 1 lần
       _bounceFighters(); // 💥 không cho các char đè/xuyên qua nhau (tách sát điểm chạm + nảy nhẹ)
-      _nlWorldTick();    // 📺 chấm hồng ngoại · chuyển kênh · hết 4s hoá meme → về Larry · tắt TV
+      _nlWorldTick();    // 📺 chấm hồng ngoại · chuyển kênh · hết 5s hoá meme → về Larry · tắt TV
       _cxWorldTick();    // 💻 bản sao treo hình Cat.exe chặn địch như tường + gói dame nổ dồn
       _smnWorldTick();   // 📖 vòng mở → quân trồi lên · quân của Summoner chết theo chủ
       _mwlWorldTick();   // 🦉 địch ngẩn ngơ bị kéo về · lông vũ, nốt nhạc
