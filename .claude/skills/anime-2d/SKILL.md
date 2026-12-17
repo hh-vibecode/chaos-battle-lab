@@ -5,7 +5,7 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 1
 
 # Phim anime 2D (chuẩn style MADHOUSE — anh chốt 16/12/2026)
 
-> 🎬 (CHỐT 17/12 tối, anh: "như kia t thấy ổn" — THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 clip KLING 4.5 ~10s trọn cảnh: KHUNG ĐẦU GPT vẽ nhân vật ĐÚNG MẪU đặt lên nền (đếm tay chân; mẫu nhân vật anime phải được anh DUYỆT ẢNH TRƯỚC), câu lệnh tả kỹ góc máy / zoom từng nhịp, KHÔNG ghi tên nhân vật / phim nổi tiếng (fal chặn), nháp 480p rồi tự phóng 4K bằng Real-ESRGAN anime, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+> 🎬 (CHỐT 17/12 tối — THAY các luật cũ bên dưới nếu ngược) Storyboard + keyframe như cũ (key = GPT vẽ nhân vật ĐÚNG MẪU đặt lên nền, anh duyệt ảnh), nhưng KHÔNG lấp bằng code / 1 clip dài: mỗi cảnh nhỏ = 1 clip KLING 4.5 ngắn 3–5s từ key đầu → key cuối, rồi ghép lại. Câu lệnh tả kỹ góc máy / zoom, KHÔNG ghi tên nhân vật / phim nổi tiếng (fal chặn), nháp 480p rồi tự phóng 4K Real-ESRGAN anime, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md.
 
 
 > 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
