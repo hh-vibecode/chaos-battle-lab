@@ -2899,6 +2899,28 @@
    "t": 35.7,
    "src": "render",
    "at": "2026-12-16T02:38:32.213Z"
+  },
+  {
+   "title": "Chiyo-chichi vs Poor Dog - Meme Battle",
+   "k": "chiyo chichi vs poor dog meme battle",
+   "win": [
+    "poordog"
+   ],
+   "seed": 7,
+   "t": 25.7,
+   "src": "render",
+   "at": "2026-12-17T01:59:21.718Z"
+  },
+  {
+   "title": "Normal Larry vs Friend - Meme Battle",
+   "k": "normal larry vs friend meme battle",
+   "win": [
+    "friend"
+   ],
+   "seed": 5,
+   "t": 38.6,
+   "src": "render",
+   "at": "2026-12-17T02:03:44.124Z"
   }
  ]
 }
