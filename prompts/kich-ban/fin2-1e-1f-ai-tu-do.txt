@@ -54,3 +54,17 @@ Story:
 4. White flash, silence, smoke drifts away. The Titan still stands, but only HALF of his body and HALF of his face are left, the edge glows like burning paper, no blood. He looks back at Chill Guy and still smiles. Then he crumbles into ash and blows away in the wind.
 
 Only one Titan, he is Gigachad himself. Two arms, two legs. No text, no other characters, no 3D look.
+
+=== CLIP 3 bản KLING 4.5 (chờ anh gật): khung đầu = BẢNG MẪU ghép sẵn (tools/anime2d/ref/fin2/bang_mau_1g.webp), cắt bỏ 0,3s đầu ===
+Story: @image_1 is NOT a shot, it is a reference sheet: the Titan, Gigachad, Chill Guy, the ruined city and the laser. Use it only to know how they look. Leave it immediately and show the real scene. You choose the camera angles.
+
+0-0.3s: the reference sheet, still.
+0.3s hard cut. 0.3-2.5s: In the ruined city under the red storm sky a gigantic horizontal laser races straight toward small Chill Guy, whose arms are pulled apart by two iron chains. Gigachad runs in, plants himself in front of him and faces the laser.
+2.5s hard cut. 5-8.5s: Very wide side view. The Titan stands on the LEFT, SUPER COLOSSAL, head above the clouds, buildings only reach his ankles, leaning forward. There is only ONE laser and it comes from the RIGHT. He holds BOTH HANDS STRAIGHT OUT IN FRONT OF HIS CHEST, palms toward the laser, like stopping a train. The laser smashes into his palms and is torn apart into two streams that bend around him like a V, one passing in front of him, one behind him, and carve the city. His feet plough backward. Tiny Chill Guy stands safe behind his heels.
+8.5s hard cut. 8.5-12s: White flash, then silence and drifting smoke. Close on the Titan: the whole LEFT HALF of his body and the LEFT HALF of his face are GONE, we see the red sky through the empty space, the torn edge glows like burning paper, no blood. The remaining half of his face looks back at Chill Guy and gently smiles. He crumbles into black ash that the wind carries away.
+
+Look: 2D hand-drawn TV anime, thick bold ink outlines, flat cel shading with hard two-tone shadows, high contrast palette of blood red, black and hot magenta, smear frames and speed lines on fast moves, effects drawn as flat graphic shapes with ink outlines, normal real-time speed, no 3D render, no photoreal textures.
+
+Rules: Same faces and designs as in @image_1, no redesign. Gigachad stays strictly black, white and grey. The Titan is Gigachad himself, red skinless muscle with pale tendons, same hair and beard, two arms, two legs; once he transforms, the small Gigachad is gone. Chill Guy keeps tan fur, grey sweater, blue jeans, red sneakers. The laser keeps a white core and magenta edges.
+
+Avoid: two lasers, laser coming from both sides, showing the reference sheet again, grey background, split screen, text, subtitles, logos, 3D render, photorealism, extra characters, extra limbs, morphing faces.
