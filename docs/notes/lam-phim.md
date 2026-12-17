@@ -83,7 +83,7 @@ Mỗi cảnh combat viết 1 bảng (để trong `prompts/kich-ban/<tên>.md`), 
      5. Chỉ dùng cho 2–4 pha cao trào mỗi tập, không làm cả phim bằng AI.
    - ⚠️ Credit theo TÀI KHOẢN vidIQ đang nối với Claude: 16/12 có lúc phiên nối nhầm tài khoản khác (gói 150) — trước khi tạo, `vidiq_balance` xem đúng tài khoản (gói 2000) chưa.
    - Ra clip → soát từng khung (mặt, đổi bên, tay người) → chỉ lấy đoạn đạt, phần lỗi cắt bỏ / thay bằng key tĩnh.
-   - Impact frame + tiếng: TỰ LÀM ở hậu kỳ (AI hay bỏ impact frame, tiếng AI không phải tiếng của kênh).
+   - Impact frame: TỰ LÀM ở hậu kỳ nếu AI bỏ sót. 🔊 (anh 17/12, THAY luật cũ "tiếng tự làm") TIẾNG: DÙNG LUÔN TIẾNG CÓ SẴN CỦA CLIP AI (HappyWan / Kling / Seedance ra kèm tiếng) — anh: "âm m lồng chán lắm, không thể như nó được". KHÔNG tự lồng SFX đè lên; chỉ cân to nhỏ, cắt nối cho khớp. Clip AI không có tiếng mới tự làm.
 
 ### Vì sao phải keyframe trước rồi mới AI (bài học test 16/12, Gojo Cat vs Pain Cat 5s)
 Chỉ đưa ảnh mẫu + câu lệnh tả cả pha = AI TỰ biên đạo:
@@ -178,6 +178,7 @@ Cảnh mới ưu tiên Python (nhanh, nhẹ RAM, không trình duyệt ngầm); 
 - ⚡ Nhịp dồn dập (02/12) — áp mọi Short / cutscene / phim cắt ra Short: sự kiện ≤2s, cắt bỏ lấy đà (không ngước trời / pan chậm), mỗi cảnh chuyển động 1–1.5s,
   dồn dập ≠ cắt vụn AMV (mỗi shot đọc trọn 1 pha). Phim KHÔNG thêm thanh máu. Chi tiết `nhip-don-dap-kenh.md`.
 - Phim DÀI 16:9: nhịp anime TV — shot TB 1.3–1.8s, nhanh – chậm đan xen, lặng 0.3–0.7s trước cú quyết định, giữ hậu quả. Short: lặng ≤0.2s.
+- 🔊 (anh 17/12) Cảnh làm bằng CLIP AI → giữ nguyên tiếng của clip (xem mục AI video), các dòng dưới chỉ áp cho cảnh dựng bằng code.
 - Tiếng: mỗi cú 1 tiếng đúng chất (3 lớp đầu / thân / đuôi cho cú nặng, nhãn '+'), không lặp 1 file, vút nhỏ đặt TRƯỚC cú, tiếng sớm 1–2 khung so với hình, ≤9 tiếng / 10s,
   không mượn tiếng signature của meme khác, cảnh giống nhau khác nhân vật thì khác tiếng (14/12).
 - KHÔNG lồng giọng (19/11, 11/12). Nhạc: có nhịp; Final Part 2 KHÔNG nhạc nền (anh tự lồng CapCut).
@@ -212,3 +213,12 @@ Cảnh mới ưu tiên Python (nhanh, nhẹ RAM, không trình duyệt ngầm); 
 Nguồn học keyframe (16/12): bình luận nhóm Nghiên AI anh gửi (key frame / storyboard 6–12 khung cho 10s) ·
 [kanzenshuu — quy trình làm anime](https://kanzenshuu.com/animation-production/process) · [Clip Studio — Inbetweening basics](https://tips.clip-studio.com/en-us/articles/954) ·
 [screenweaver — AI anime pipeline: key drawings = first/last frame](https://www.screenweaver.ai/blog/ai-anime-production-pipeline) · [ai-video-producer-skill — keyframe-first vs video-first](https://github.com/zysilm/ai-video-producer-skill).
+
+
+## Text-to-video: chỉ nhân vật + nền, câu lệnh chi tiết (anh 17/12 tối, ĐANG THỬ)
+- Anh: "mấy model video mới nhất tụi nó xài text to vid là chủ yếu, dùng prompt GPT mô tả thật chi tiết các cách tấn công, xử lý các thứ là được, chứ vẽ nó bị bó hẹp và không ra được đâu".
+- Cách làm: ảnh vào CHỈ gồm mẫu nhân vật (ảnh gốc / mẫu chuẩn) + 1 ảnh nền trống. KHÔNG đưa key vẽ sẵn, không khung đầu–cuối.
+  Câu lệnh kể từng nhịp theo giây: ai đứng bên nào, lấy đà ra sao, đòn gì, chạm chỗ nào, phản ứng (văng, trượt, đỡ), effect (sóng chấn, bụi, mảnh vỡ), máy quay.
+- Cảnh thử đầu tiên anh gợi ý: Chill Guy vs Depressed (Pain) giao tranh lúc đầu (cảnh 1C). Báo giá + anh gật mới tạo.
+- Tiếng: giữ tiếng gốc của clip (luật 🔊 17/12 ở mục AI video).
+- Kết quả thử ghi vào đây: được thì thành cách làm chính cho cảnh đánh, key vẽ chỉ còn dùng khi model không hiểu.

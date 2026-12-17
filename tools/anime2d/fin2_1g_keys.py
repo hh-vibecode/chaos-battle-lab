@@ -26,7 +26,7 @@ def ref(n):
 
 D = {'mau_giga': "GIGACHAD: muscular man, bare chest, short dark swept hair, short beard, strong jaw, dark trousers, black boots, strictly black, white and grey even in red light.",
      'mau_titan': "THE TITAN: the same man as a skinless giant hundreds of meters tall, dark blood red raw muscle, a few wide pale tendon bands, short brown hair and beard, two arms, two legs. Hot white steam always pours off him. Hips always hidden by steam or shadow.",
-     'chill': "CHILL GUY: small cartoon dog, tan head, big black nose, two ears, grey sweater, pale blue jeans, red sneakers, both arms stretched wide by two long iron chains."}
+     'chill': "CHILL GUY: small cartoon dog, tan head, big black nose, two ears, grey sweater, pale blue jeans, red sneakers, both arms stretched wide by two long iron chains. His face is ALWAYS calm and relaxed: half-lidded sleepy eyes, a small closed-mouth smirk, no teeth, never angry, never shouting."}
 BEAM = " THE BEAM: one gigantic energy beam as thick as a city block, white-hot core with pale lavender, long torn black ink streaks, blood red edge, simple shock rings. Never pink or magenta."
 g, t, c = 'mau_giga', 'mau_titan', 'chill'
 
@@ -48,7 +48,7 @@ J = {
 '13': ([t], "IMPACT, side view, dynamic tilt: the beam from the RIGHT slams into the Titan's two straight arms at the left. At his palms the light is crushed into a vertical burning white disc, splashes of white fire curl up and down around his hands, two shock rings tear the clouds and the roofs away. He is pushed back, shoulders low, head between the arms. City and ruins far below are lit white on one side, slabs in the foreground." + BEAM, "both arms straight, the disc of light at the palms is violent, nothing passes through his hands."),
 '14': ([t], "MACRO CLOSE-UP from behind his hands: two gigantic trembling hands side by side as dark red silhouettes against pure white light, blades of light break through between the fingers toward the camera, the edges of the fingers burn and turn into flat grey ash flakes flying at us, steam.", "fingers are big clear shapes, light blades between them."),
 '15': ([t], "EXTREME CLOSE-UP of the lower half of the Titan's face in profile facing right: beard, clenched teeth, and the corner of the mouth pulls up into a small confident grin. White light burns on the edge of the nose and lip, steam escapes between the teeth, ash flakes pass by, red sky behind.", "the grin is calm and proud."),
-'16': ([c], "EXTREME CLOSE-UP of Chill Guy's face in three-quarter view turned to the right and looking up, big black nose in the foreground, the eye wide open: in the eye we see the small reflection of a giant figure with stretched arms against white light. One side of the face is white from the light, the other side in deep warm shadow, one blurred chain crosses the foreground.", "his eye with the reflection is the focus, quiet awe."),
+'16': ([c], "EXTREME CLOSE-UP of Chill Guy's face in three-quarter view turned to the right and looking up, his face calm and unbothered, half-lidded relaxed eye, a tiny closed-mouth smirk, no teeth: in the eye we see the small reflection of a giant figure with stretched arms against white light. One side of the face is white from the light, the other side in deep warm shadow, one blurred chain crosses the foreground.", "his eye with the reflection is the focus, quiet awe."),
 '18': ([t, c], "ground level from low behind tiny Chill Guy: he stands in the lower centre-left, chained, looking up. In front of him the two gigantic heels and calves of the Titan rise like two towers out of the top of the frame. On the far left and far right two colossal walls of white beam roar past toward the camera and rip the buildings away, slabs fly outward. Only the dark wedge of street between the heels is calm and untouched, with floating dust." + BEAM, "the contrast: hell on both sides, silence in the middle. Legs visible only up to the knees."),
 }
 ZOOM = {'01', '03', '04', '05', '07', '09', '11', '14', '15', '16'}
@@ -73,7 +73,7 @@ def A(k):  # câu lệnh LƯỢT 1 (bản 17/12 chiều, sau khi anh sửa luậ
 # LƯỢT 2: theo prompts/CAU-LENH-CHINH.md mục B + C (câu Titan + khói chép từ mẫu đạt)
 CF = {g: "GIGACHAD exactly like his image: strictly black, white and grey even in red light, short dark swept hair, short beard. One flat grey shadow tone, one light tone, thin white rim light, only the few muscle lines that matter, no hatching.",
       t: "THE GIANT must be the skinless giant of his image, dark blood red raw muscle, not a naked man with skin. One flat dark red shadow tone over most of the body, one brighter red tone on the lit side, thin white rim light. Only a few wide pale tendon bands, no thin muscle fibers, no web of lines. His body is boiling hot: thick white-grey steam bursts off him in big simple rolling masses with soft edges and only two flat tones. Hips hidden by steam or shadow.",
-      c: "CHILL GUY exactly like his image: tan dog head, big black nose, two tall ears, grey sweater, pale blue jeans, red sneakers, iron chains wrapped around his body and legs like his image, both arms stretched wide to the sides and held by two taut iron chains."}
+      c: "CHILL GUY exactly like his image: tan dog head, big black nose, two tall ears, grey sweater, pale blue jeans, red sneakers, iron chains wrapped around his body and legs like his image, both arms stretched wide to the sides and held by two taut iron chains. His face is calm and relaxed like his image: half-lidded sleepy eyes, small closed-mouth smirk, no teeth showing, not angry, his fur stays tan, not orange."}
 FIX = {'00': "THE BEAM: whiter core with soft pale lavender inside, a few sharp torn black ink streaks, soft blood red edge glow. The buildings it swallows break into big dark clean pieces.",
        '01': "The road bursts in a few big slabs, not many small chips.",
        '02': "Chill Guy's arms are stretched wide to the left and right, pulled by the two taut chains. The wall of beam light is larger and whiter.",
@@ -83,7 +83,10 @@ FIX = {'00': "THE BEAM: whiter core with soft pale lavender inside, a few sharp 
        '07': "From the wrist up to the middle knuckles dark red muscle strands wrap the bones, the last two segments of every finger are still bare pale bone, five fingers. The building is purple concrete.",
        '09': "Left half dark red muscle with beard, right half clean pale skull, one white light in the eye socket.",
        '11': "Five toes.",
-       '12': "Each palm has five correct fingers, thumbs pointing toward the middle."}
+       '12': "Each palm has five correct fingers, thumbs pointing toward the middle.",
+       '13': "BOTH of his arms are clearly visible, both stretched straight forward side by side, the two open hands together at the burning white disc. Remove the long spiral ribbon of steam.",
+       '16': "His eye is calm and half-lidded, the reflection of the giant with stretched arms is clear inside it.",
+       '18': "Chill Guy stands in the calm dark wedge of street between the two heels, small, looking up, face calm."}
 def B(k):
     chars, _, fx = J[k]
     n = [CF[x] for x in chars] + [fx + ' ' + FIX.get(k, ''),
