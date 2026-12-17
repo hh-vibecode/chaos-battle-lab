@@ -43,3 +43,25 @@ Nguồn: fal.ai llms.txt ở trên · https://kie.ai/pricing · https://www.inre
 ## Bổ sung 17/12 (Mac)
 - Đã có skill `kling-prompt` (câu lệnh + quy trình + mẫu Chaos vs Pain Cat) — phiên Windows đọc skill đó trước khi viết câu lệnh.
 - Còn chờ anh chốt: đoạn đánh dùng nét hắc ám nền lược giản (Madhouse) hay nét chiếu rạp nền đẹp như video mẫu Pokémon → HỎI anh trước khi vẽ khung.
+
+## Windows 17/12: đã xong bước 1 + 2
+- Key đã lưu ở `D:\tools\fal-key.txt`, `--check` chạy được. Công cụ: `tools/x/kling.js` (cách dùng ở đầu file; mặc định chỉ in giá, `--go` mới tạo, mặc định nháp 480p, chặn $3 / lần).
+- Mới chạy phần không tốn tiền (`--check`, in giá). CHƯA tạo clip thật nào → phần gửi / chờ / tải video chưa được thử.
+
+## Giá Seedance và Kling (tra 17/12/2026, ảnh → video, $/giây trên fal.ai)
+| Model | 480p | 720p | 1080p | 4K | 12s bản 1080p |
+|---|---|---|---|---|---|
+| **Kling 4.5 Preview** | 0.049 (nháp) | — | **0.197** | — | $2.36 (+ nháp $0.59) |
+| **Kling 4** | — | 0.157 | 0.235 | 0.549 | $2.82 |
+| Kling 4 Flash | — | 0.094 | — | — | — |
+| **Seedance 2.5** | 0.2205 (có nháp) | 0.473 | 1.164 | 1.84 | $13.97 (+ nháp $2.65) |
+| Seedance 2.5 Flash | 0.1345 | 0.3024 | — | — | — |
+| Seedance 2.0 | 0.1406 | 0.3024 | 0.7484 | 1.5552 | $8.98 |
+| Seedance 2.0 Fast | — | 0.2419 | — | — | — |
+
+vidIQ, clip 5s: Kling 4.5 1080p = 200 credit · Seedance 2.5 720p = 190 · Seedance 2 720p = 150 · Seedance 2 Fast 720p = 125.
+
+**Kling 4 đáng thử cho cảnh đánh theo keyframe** (4.5 Preview chỉ nhận khung đầu + cuối):
+- `kling/v4/image-to-video`: `middle_image_urls` (tối đa 8 key giữa) · `multi_prompt` (câu lệnh + số giây riêng từng cảnh) · 3–30s · tới 4K. Không có nháp 480p.
+- `kling/v4/reference-to-video`: thêm tối đa 10 ảnh mẫu + 7 nhân vật (`elements`) → có thể giữ mặt meme qua các cú cắt. Cùng giá.
+- Chưa thử trên meme của mình, `kling.js` chưa hỗ trợ Kling 4.
