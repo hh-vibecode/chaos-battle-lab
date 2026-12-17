@@ -1,17 +1,14 @@
 # Chaos Battle Lab — luật làm việc (bản gọn 16/11/2026)
 
-## 🎬 CHECK TRƯỚC KHI LÀM PHIM (anh 17/12: cứ đụng tới phim / cảnh / key / clip AI là đọc lại 10 dòng này)
-⭐ **LUÔN ĐỌC `prompts/CAU-LENH-CHINH.md` + MỞ ẢNH `tools/anime2d/ref/fin2/key1g_tach_gpt.webp` TRƯỚC KHI VẼ BẤT KỲ KEY NÀO** — vẽ bằng GPT, LUÔN 2 LƯỢT (vẽ → sửa) (anh chốt 17/12, áp cho MỌI key anime): THÂN nhân vật ÍT NÉT (mảng tối + viền sáng); BỐI CẢNH phải GIÀU, có chiều sâu + tiền cảnh như bộ triệu hồi `key1ef_*`; cảnh lớn 12–18 key, RỘNG xen ZOOM. ⛔ Thừa nét, dày đặc = trông AI = vẽ lại. ⛔ Nền trống trơn, ít khung, toàn góc rộng = lười = vẽ lại.
-1. **MỞ MẪU TRƯỚC KHI VẼ:** `node ../meme-anime-lab/lab/canh-key.js <lo-dien | trieu-hoi | tu-chieu | ban-tia | do-tia | pha-huy | hau-qua | doi-mat | danh | bien-than>` → mở ảnh mẫu ra XEM BẰNG MẮT → khai `studio.js hoc`.
-2. **Duyệt trước:** kịch bản → bảng key → anh gật mới dựng. Làm từng đoạn 5–12s, anh OK mới sang đoạn sau.
-3. **Key táo bạo:** góc cực đoan, có tiền cảnh, giấu trước lộ sau, mỗi key 1 ý. ⛔ Đứng giữa nhìn chính diện, phẳng.
-4. **Nhân vật:** đúng form gốc, luôn cử động. Khổng lồ phải có nhà / người làm thước đo.
-5. **Cảnh lớn:** lộ 1 chi tiết → bóng → toàn thân. Chiêu lớn: co lại → lặng → bùng → đứng yên nhìn hậu quả.
-6. **Đánh nhau:** 1 shot trọn 1 pha (lấy đà → ra đòn → CHẠM, khựng → phản ứng), giữ bên trái / phải, nhìn là biết ai đánh ai. ⛔ Cắt vụn.
-7. **Effect thật lực:** âm bản → lõi trắng → sóng chấn → mảnh vỡ sát máy → đất, nhà chịu hậu quả. Nền lược giản, tông trùng cảnh phim. Nét Madhouse.
-8. **Nhịp + tiếng:** Short có sự kiện mỗi ≤2s; phim dài shot TB 1.3–1.8s. Mỗi cú 1 tiếng đúng chất. Không lồng giọng, chữ chỉ có tên chiêu. 🔊 (anh 17/12) Cảnh CLIP AI → DÙNG LUÔN TIẾNG CỦA CLIP, không tự lồng SFX đè ("âm m lồng chán lắm").
-9. **Clip AI:** hỏi anh + báo giá TRƯỚC, anh gật mới tạo, mỗi lần 1 clip. Làm hay ĐỔI gì (model, bản model, cách đưa ảnh, độ dài, độ nét) cũng phải XÁC NHẬN LẠI với anh, không tự đổi. Anh nói "Kling" = Kling 4.5. ⭐ KIỂU LÀM CHUẨN (anh nhắc lại 17/12) = như clip triệu hồi 1E: 1 CLIP 10s HappyWan TRỌN CẢNH, đưa ảnh mẫu nhân vật + khung cuối clip trước, câu lệnh kể diễn biến theo thứ tự, AI tự nối. "NẮN" cảnh khó = đưa THÊM key chủ chốt làm ảnh mẫu trong cùng clip đó, ⛔ KHÔNG chẻ cảnh ra nhiều clip ngắn khung đầu–cuối trừ khi anh bảo. Vướng thì tự tìm phương án (việc miễn phí làm luôn), trình anh chốt. 🆕 (anh 17/12 tối, ĐANG THỬ) Model video mới chủ yếu TEXT-TO-VIDEO: ảnh mẫu CHỈ cho vật thể cần ĐÚNG NGUYÊN BẢN trong kịch bản (nhân vật, đạo cụ riêng, nền khớp cảnh trước), còn lại tả bằng chữ; câu lệnh viết THẬT CHI TIẾT từng đòn / cách tấn công / phản ứng / effect; KHÔNG đưa key vẽ sẵn ("vẽ nó bị bó hẹp, không ra được"). Cảnh thử đầu: Chill vs Depressed (Pain) giao tranh 1C → `docs/notes/lam-phim.md` mục "Text-to-video".
-10. **Xong:** soát từng khung → đẩy tab Studio ngay (`meme-anime-lab/lab/studio.js`; anh chỉ xem, bàn trong chat) → anh khen / chê / gửi mẫu thì thêm thẻ vào `playbook/canh-key.json` NGAY.
+## 🎬 CHECK TRƯỚC KHI LÀM PHIM (chốt lại 17/12 tối — THAY mọi luật cũ về vẽ key / khung đầu / tự lồng tiếng; chỗ nào khác ghi ngược lại là CŨ)
+1. **Mỗi cảnh = 1 CLIP AI TRỌN CẢNH** (~10s), model TỰ dựng góc máy / cắt cảnh. Mẫu đạt anh duyệt: clip triệu hồi 1E (Studio `f2-1e` clip; anh: "storyboard của nó đẹp hơn m rất nhiều").
+2. **Ảnh đưa model CHỈ gồm** vật thể cần ĐÚNG NGUYÊN BẢN: mẫu nhân vật, đạo cụ riêng, + khung cuối clip trước để nối. ⛔ KHÔNG đưa key vẽ sẵn, KHÔNG vẽ bảng key bắt anh duyệt trước ("vẽ nó bị bó hẹp"). Vẽ key GPT (`prompts/CAU-LENH-CHINH.md`) CHỈ khi anh bảo.
+3. **Câu lệnh do GPT viết** (`codex exec -i <ảnh> … < /dev/null`): cho GPT xem ảnh mẫu nhân vật + ảnh tham khảo anh gửi (hiệu ứng, cảnh anime, clip đạt) → GPT tả lại bằng chữ thật chi tiết. Câu lệnh phải DẠY model: 6 key / đòn (thủ thế · lấy đà · smear · CHẠM đứng hình + khung âm bản · theo đà · phản ứng), nhịp vẽ 1/1 · 1/2 · 1/3, tương phản nhịp (nhanh → khựng slow-mo → bùng), thước đo cỡ, cảm xúc nhân vật. Kling: khuôn skill `kling-prompt` (Story → Beats có giây + hard cut → Look → Rules → Avoid).
+4. **Style luôn MADHOUSE** (One Punch Man mùa 1): nét mảnh chắc, mảng phẳng lớn, ít nét trên thân, tương phản cao đen / đỏ máu / tím; ghi rõ chữ "Madhouse" trong câu lệnh.
+5. **Đánh nhau:** giữ trục trái / phải, mỗi pha đọc trọn (lấy đà → CHẠM → phản ứng), effect thật lực (âm bản → lõi trắng → sóng chấn → mảnh sát máy → đất chịu hậu quả). Khổng lồ luôn có nhà / người làm thước đo.
+6. **Tiếng:** GIỮ TIẾNG CỦA CLIP AI, không lồng SFX đè ("âm m lồng chán lắm"); chỉ cân mức + cắt nối (`tools/anime2d/tieng_ai.py` cho cảnh ghép từ nhiều clip). Không lồng giọng, chữ chỉ tên chiêu.
+7. **Model + tiền:** báo giá, anh gật mới tạo, mỗi lần 1 clip; đổi model / độ dài / độ nét phải hỏi lại. "Kling" = Kling 4.5 (chỉ nhận khung đầu / cuối, KHÔNG nhận ảnh mẫu nhân vật → nhân vật tả bằng chữ). vidIQ: Seedance / HappyWan (anh 17/12: tiêu hết credit vidIQ trước); việc khác dùng fal (`tools/x/kling.js`, khoá `~/.config/chaos-battle-lab/fal-key.txt`).
+8. **Xong:** soát từng khung → chép ngay ra `Desktop/Meme Battles/Final 2 - canh <X> (…).mp4` + đẩy Studio (`meme-anime-lab/lab/studio.js`) → anh khen / chê thì thêm thẻ `meme-anime-lab/playbook/canh-key.json` ngay.
 Chi tiết khi cần: `docs/notes/lam-phim.md` (gốc) · skill `anime-2d`, `dung-phim`, `kling-prompt` · `meme-anime-lab/playbook/luat.md` · Final Part 2: `prompts/kich-ban/fin2-canh.json`, key mẫu đạt `tools/anime2d/ref/fin2/key1ef_01…11.webp`.
 
 ## Việc khác + việc dở
@@ -25,7 +22,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 ✂️ (02/12) VIỆC DỞ: cắt lại đuôi video (bỏ đoạn con thắng đứng im, Lore cắt ngay lúc hé lộ), CTA đã tắt → `docs/notes/toi-uu-cuoi-video.md`. Làm xong thì sửa dòng này.
 🎺 (10/12) VIỆC DỞ: meme mới Robbie Rotten (We Are Number One, đánh theo lời bài) — ảnh + nhạc + js/robbierotten.js xong, CHƯA móc vào game.js / chưa chạy thử → `docs/notes/viec-do-10-12-robbie.md`. Xong thì xoá dòng này.
 🪟 (14/12) VIỆC DỞ cho phiên WINDOWS (Mac không có token Release): Ver 1024 đổi tiếng fin1f3 + fin1c6 (tele) → `film-video.js fin1f3 fin1c6` rồi `edit-phim.js tools/x/edit/fin1full.json` + `meme-anime-lab/lab/day-len.js` cho Lab online. (Bản 4K CapCut trên Mac đã thay tiếng rồi.) Xong thì xoá dòng này.
-🆕 (anh 17/12 tối, GIAO MAC) VIỆC DỞ cảnh 1F + 1G: vẽ nốt 18 key bằng GPT 2 lượt (anh chốt GPT, không Nano; 13 key đã có lượt 1, vẽ lại 08 + 10, còn 13–16, 18) → anh duyệt → 1 clip HappyWan 10s trọn cảnh. Làm ĐÚNG THỨ TỰ trong `docs/notes/viec-do-17-12-key-1g.md` (công cụ `tools/anime2d/fin2_1g_keys.py`). Clip / phim vừa ra → chép NGAY vào `Desktop/Meme Battles/`. Xong thì xoá dòng này.
+🆕 (anh 17/12 tối) VIỆC DỞ cảnh 1F + 1G = 1 CLIP Kling 4.5 trọn cảnh theo checklist 🎬 đầu file (BỎ việc vẽ 18 key). Câu lệnh: `prompts/kich-ban/fin2-1fg-ai.md`. Mac cần khoá fal mới chạy được. Xong thì xoá dòng này.
 ⚔️ (anh 10/12) KÈO ĐỊNH MỆNH = cảnh đối đầu RIÊNG khi 2 meme cụ thể gặp nhau (vd Depressed × Giant Friend: Chibaku → Giant Friend phá phong ấn → Kamui hút đi) → `docs/notes/keo-dinh-menh.md` (luật + danh sách + cách thêm).
 🎌 (anh 14/12; 16/12 đổi khuôn) MỌI ĐOẠN 2D = nét MADHOUSE (khuôn One Punch Man mùa 1; dạng hắc ám kiểu Gon nổi điên HxH 2011), MÔI TRƯỜNG LƯỢC GIẢN TỐI ĐA để dồn vào 2 nhân vật + effect. FINAL PART 2 = ANIME 2D VẼ TAY TRỘN với phim dựng kiểu cũ: pha cao trào cắt hẳn sang 2D (qua impact frame / loé trắng), rồi quay về. ⛔ (anh 14/12 tối, sửa 17/12) CẢNH 1A–1D = ẢNH GỐC kiểu cũ; từ 1E (Depressed triệu hồi Friend) chuyển hẳn sang anime. Chuẩn style + câu lệnh GPT + bộ dựng: skill `anime-2d` (`tools/anime2d/`, mẫu Pain Cat Shinra Tensei). Luật "meme luôn là ảnh gốc" KHÔNG áp cho đoạn 2D (GPT chuyển meme sang nét anime, giữ đúng mặt).
 🎞️ (anh 14/12) VIỆC DỞ: đoạn kết Final Part 2 — CHỜ ANH BẢO mới làm tiếp; làm TỪNG ĐOẠN ngắn, anh duyệt mới sang đoạn sau → `docs/notes/viec-do-14-12-fin2.md`. Xong thì xoá dòng này.
@@ -120,7 +117,7 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - ⛔ MEME LUÔN LÀ ẢNH GỐC. Ưu tiên ảnh gốc + chuyển động code + VFX + cắt góc; chỉ vẽ tư thế mới cho cảnh giao tranh tay chân. Cần đổi 1 chi tiết thì sửa đúng 1 chỗ trên ảnh gốc.
 - Vẽ GPT (skill `ve-anh-gpt`): chỉ đổi góc nhìn / tư thế, giữ chất ảnh gốc (upscale trung thành trước, rồi lấy ảnh đó làm --ref; "same photographic meme texture, NOT 3D, NOT plastic"). KHÔNG cho GPT vẽ lại meme trong khung cảnh.
 - 🐕 Buff Doge to GẤP 3 meme thường; chỉ dùng ảnh gốc (rageAvatarUrl) + Haki của game. Ảnh Buff Doge vẽ lại tư thế đã bị anh chê "không giống nguyên tác" → không vẽ lại.
-- ⛔ PHIM / VIDEO (mọi phiên làm phim, video — KHÔNG áp cho game; anh nhắc 20/11, đã lỡ vi phạm: để GPT vẽ dính trăng / mưa / sét vào nền) MỌI THỨ CHUYỂN ĐỘNG — VFX + môi trường (mây, mưa, sương, sét, lửa, ánh đèn, nến, khói, dơi, trăng đổi màu…)
+- ⛔ PHIM / VIDEO DỰNG BẰNG CODE (KHÔNG áp cho cảnh làm bằng clip AI — clip AI tự vẽ mọi chuyển động, xem 🎬 đầu file) (mọi phiên làm phim, video — KHÔNG áp cho game; anh nhắc 20/11, đã lỡ vi phạm: để GPT vẽ dính trăng / mưa / sét vào nền) MỌI THỨ CHUYỂN ĐỘNG — VFX + môi trường (mây, mưa, sương, sét, lửa, ánh đèn, nến, khói, dơi, trăng đổi màu…)
   — Claude TỰ LÀM bằng code. GPT chỉ vẽ LỚP SAU / vật CỐ ĐỊNH (kiến trúc, trời để xanh lá tách ra, đạo cụ đứng yên).
 - ⛔ (anh 17/11) ChatGPT CHỈ dùng để: (1) vẽ khung LAYER DƯỚI CÙNG (nền khung cảnh), hoặc (2) vẽ hộ ASSET ĐƠN LẺ (1 vật / 1 tấm đồ vật). KHÔNG lạm dụng cho cả cảnh / hiệu ứng.
   Có dùng thì câu lệnh phải hạn chế TỐI ĐA nét vẽ AI + chi tiết dư thừa + quá đà: "simple, flat, minimal detail, clean shapes, hand-drawn anime cel, NOT AI art, no extra details, no glow, no texture noise, no clutter".
@@ -129,11 +126,11 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - PHIM: nhân vật hoà vào cảnh · đo toạ độ chi tiết ảnh · không VFX vòng tròn toả → `docs/notes/lam-phim.md` mục 3a.
 
 ## 🎬 Phim (dọn 16/12 — mọi luật dựng / nhịp / tiếng / soát phim nằm ở `docs/notes/lam-phim.md`)
-- Kịch bản (skill `viet-kich-ban`) → BẢNG KEYFRAME / phân cảnh → anh duyệt → mới vẽ + dựng. Dựng TỪNG ĐOẠN 5–12s, anh OK mới sang đoạn sau. Đòn nào cũng có phản ứng.
+- Kịch bản (skill `viet-kich-ban`) → mỗi cảnh 1 clip AI trọn cảnh theo checklist 🎬 đầu file (không vẽ key trước). Dựng TỪNG ĐOẠN 5–12s, anh OK mới sang đoạn sau. Đòn nào cũng có phản ứng.
 - Không giới hạn thời lượng (số anh nói là xấp xỉ). Video mẫu dài: hỏi anh mốc phút, không tự dò cả video.
-- Chữ trên màn hình CHỈ TÊN CHIÊU; KHÔNG lồng giọng. Mọi thứ chuyển động = code, GPT chỉ vẽ nền / vật đứng yên / key nhân vật.
+- Chữ trên màn hình CHỈ TÊN CHIÊU; KHÔNG lồng giọng. Cảnh clip AI: AI vẽ hết chuyển động; cảnh dựng code: chuyển động = code.
 - 4K không "căng" (cấm `shadowBlur` / filter trong vòng lặp từng phần tử, đo khung nặng nhất ≤ ~0.5 s/khung) — anh 24/11, máy từng sập 2 lần.
-- AI video (vidIQ Seedance / MiniMax) chỉ để LẤP KHUNG GIỮA 2 keyframe; HỎI anh + báo số credit trước mỗi lần tạo.
+- AI video = cách làm CHÍNH (1 clip trọn cảnh, checklist 🎬 đầu file); HỎI anh + báo số credit trước mỗi lần tạo.
 
 ## 🎥 Xuất video
 - 🎞️ (anh 23/11 — lỗi NGUY HIỂM NHẤT: xem phim Chill Guy tới giây 7 là treo cả máy) APP KHÔNG VẼ PHIM TRỰC TIẾP NỮA: rạp phim CHỈ phát video xuất sẵn.

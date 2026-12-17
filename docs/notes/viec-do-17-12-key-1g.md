@@ -1,5 +1,7 @@
 # Việc dở 17/12 tối — 18 KEY cảnh 1G (Final Part 2), giao phiên MAC làm nốt
 
+> ⛔ (anh 17/12 tối) BỎ VIỆC NÀY: anh chê bộ key GPT "xấu, không ra chất", chốt làm 1F + 1G bằng 1 clip Kling 4.5 trọn cảnh, chỉ đưa mẫu nhân vật (câu lệnh `prompts/kich-ban/fin2-1fg-ai.md`). File này chỉ còn là LỊCH SỬ.
+
 > Phiên Windows 17/12 bị ngắt giữa chừng (hết hạn mức tuần) → anh bảo "note lại hết, còn gì để Mac làm nốt, chỉ nó làm đầy đủ".
 > Mọi thứ cần dùng ĐÃ Ở TRONG REPO (trước đó nằm ở ổ nháp PC `D:\tools\tmp\cbl-work\g2`, Mac không thấy → đã chép vào, xoá nháp).
 

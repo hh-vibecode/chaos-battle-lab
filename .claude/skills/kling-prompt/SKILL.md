@@ -5,12 +5,13 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 
 # Kling 4.5 — câu lệnh cảnh đánh anime (học 17/12/2026)
 
-> ⭐⭐ (anh 17/12) VẼ KEY ANIME: đọc `prompts/CAU-LENH-CHINH.md` + mở mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp` TRƯỚC. Ít nét, nền trống, đếm rõ số nét; hình dày đặc = trông AI = vẽ lại.
+> 🎬 (CHỐT 17/12 tối, THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 CLIP AI TRỌN CẢNH, ảnh đưa model CHỈ là mẫu nhân vật / đạo cụ cần đúng nguyên bản (+ khung cuối clip trước), KHÔNG vẽ key trước, câu lệnh do GPT xem ảnh mẫu rồi viết (dạy 6 key / đòn + nhịp 1/1·1/2·1/3), style Madhouse, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT / khung đầu–cuối bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+
 
 > Anh 17/12: AI giờ làm HIỆU ỨNG (nổ, lửa, nước, sóng xung kích) đẹp + mượt hơn code mình dán lên → cảnh làm bằng Kling thì
 > **để Kling vẽ hiệu ứng trong cảnh**. Code chỉ bổ sung thứ AI không làm được (khớp tiếng đúng khung, chữ tên chiêu) — và chỉ khi cần.
 > Luật cũ "mọi thứ chuyển động trong phim = code" KHÔNG áp cho cảnh làm bằng Kling.
-> Vẫn giữ: bảng keyframe / phân cảnh anh duyệt trước (`docs/notes/lam-phim.md`), không lồng giọng, tiếng do mình lồng.
+> Vẫn giữ: không lồng giọng. TIẾNG: giữ tiếng của clip (anh 17/12), không tự lồng đè.
 
 ## 0. Bài học từ video mẫu (Greninja vs Charizard, 230s, full AI)
 
@@ -21,7 +22,7 @@ Bóc bằng skill `xem-video` (`--cut 0.42`): **141 cảnh, trung bình 1,6s / c
 4. **Hiệu ứng TO, phủ gần kín khung**, vẽ phẳng có nét (lửa, phi tiêu nước, lốc, vòm nổ, bờm lửa) — hiệu ứng là nhân vật chính của khung.
 5. **Cắt theo nhịp nhạc** (nhịp rơi 0,3–0,5s một lần trong cảnh).
 6. Khác biệt của mình: Pokémon AI THUỘC LÒNG (gõ chữ là ra đúng). Meme của mình (Chill Guy, Pain Cat, Chaos…) AI KHÔNG biết →
-   **cảnh nào cũng phải có KHUNG ĐẦU** GPT vẽ giữ mặt (skill `anime-2d` / `ve-anh-gpt`); câu lệnh tả HÀNH ĐỘNG, không tả lại mặt.
+   Kling 4.5 KHÔNG nhận ảnh mẫu nhân vật → tả nhân vật thật kỹ bằng chữ trong Rules; khung đầu chỉ dùng khi nối tiếp clip trước (khung cuối clip trước). (17/12 tối: BỎ luật "cảnh nào cũng phải có khung đầu GPT vẽ".)
 
 ## 1. Hai cách giữ liền mạch
 

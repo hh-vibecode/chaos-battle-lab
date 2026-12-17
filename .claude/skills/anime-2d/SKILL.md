@@ -5,7 +5,8 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 1
 
 # Phim anime 2D (chuẩn style MADHOUSE — anh chốt 16/12/2026)
 
-> ⭐⭐ (anh 17/12 "note thành cái quan trọng luôn đọc") CÂU LỆNH VẼ KEY = `prompts/CAU-LENH-CHINH.md`, mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp`. Nó THAY đuôi STY và câu lệnh ở mục 3 (STY cũ làm thừa nét, trông AI).
+> 🎬 (CHỐT 17/12 tối, THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 CLIP AI TRỌN CẢNH, ảnh đưa model CHỈ là mẫu nhân vật / đạo cụ cần đúng nguyên bản (+ khung cuối clip trước), KHÔNG vẽ key trước, câu lệnh do GPT xem ảnh mẫu rồi viết (dạy 6 key / đòn + nhịp 1/1·1/2·1/3), style Madhouse, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT / khung đầu–cuối bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+
 
 > 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
 

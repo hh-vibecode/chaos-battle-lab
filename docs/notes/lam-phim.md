@@ -1,6 +1,7 @@
 # LOGIC LÀM PHIM — bản gọn (anh giao 16/12/2026: "xử lại 1 lần logic làm phim, clear phần k cần, học mới, keyframe cho combat")
 
-> ⭐⭐ (anh 17/12) VẼ KEY ANIME: đọc `prompts/CAU-LENH-CHINH.md` + mở mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp` TRƯỚC. Ít nét, nền trống, đếm rõ số nét; hình dày đặc = trông AI = vẽ lại.
+> 🎬 (CHỐT 17/12 tối, THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 CLIP AI TRỌN CẢNH, ảnh đưa model CHỈ là mẫu nhân vật / đạo cụ cần đúng nguyên bản (+ khung cuối clip trước), KHÔNG vẽ key trước, câu lệnh do GPT xem ảnh mẫu rồi viết (dạy 6 key / đòn + nhịp 1/1·1/2·1/3), style Madhouse, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT / khung đầu–cuối bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+
 
 Đây là FILE GỐC duy nhất cho mọi việc làm phim / cutscene / đoạn anime. Đọc file này TRƯỚC, rồi mới mở skill chi tiết ở mục 5.
 Luật cũ trong CLAUDE.md / skill `dung-phim` đã gom về đây; dòng nào bỏ hay thay có ghi ở mục 4 (anh muốn giữ lại thì bảo).

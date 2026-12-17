@@ -1,11 +1,12 @@
 ---
 name: dung-phim
-description: Quy trình DỰNG PHIM / CẢNH COMBAT — cảnh đánh làm theo BẢNG KEYFRAME (6 key / đòn, anh duyệt trước) rồi lấp khung giữa bằng giữ key / code / AI video; bộ khung CINE-KIT (js/cine-kit.js) cho phim cũ + 14 mẹo đòn có lực, mẹo anime TV, tiếng cảnh đánh, bảng tự soát. Dùng khi anh yêu cầu phim / cảnh đánh / cutscene mới hoặc sửa phim cũ.
+description: Quy trình DỰNG PHIM / CẢNH COMBAT — cảnh anime / đánh nhau = 1 CLIP AI TRỌN CẢNH (chỉ đưa mẫu nhân vật, câu lệnh GPT viết dạy 6 key / đòn; chốt 17/12); bảng keyframe + lấp khung giữa chỉ khi anh bảo vẽ key / cảnh dựng code; bộ khung CINE-KIT (js/cine-kit.js) cho phim cũ + 14 mẹo đòn có lực, mẹo anime TV, tiếng cảnh đánh, bảng tự soát. Dùng khi anh yêu cầu phim / cảnh đánh / cutscene mới hoặc sửa phim cũ.
 ---
 
 # Dựng phim — ĐỌC `docs/notes/lam-phim.md` TRƯỚC (file gốc, dọn 16/12/2026)
 
-> ⭐⭐ (anh 17/12) VẼ KEY ANIME: đọc `prompts/CAU-LENH-CHINH.md` + mở mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp` TRƯỚC. Ít nét, nền trống, đếm rõ số nét; hình dày đặc = trông AI = vẽ lại.
+> 🎬 (CHỐT 17/12 tối, THAY các luật cũ bên dưới nếu ngược) Cảnh anime / combat = 1 CLIP AI TRỌN CẢNH, ảnh đưa model CHỈ là mẫu nhân vật / đạo cụ cần đúng nguyên bản (+ khung cuối clip trước), KHÔNG vẽ key trước, câu lệnh do GPT xem ảnh mẫu rồi viết (dạy 6 key / đòn + nhịp 1/1·1/2·1/3), style Madhouse, GIỮ TIẾNG CỦA CLIP. Chi tiết: checklist 🎬 đầu CLAUDE.md. Bảng keyframe / vẽ key GPT / khung đầu–cuối bên dưới CHỈ dùng khi anh bảo vẽ key hoặc cảnh dựng bằng code.
+
 
 > 🎴 (anh 17/12) TRƯỚC KHI VẼ KEY: tra `node ../meme-anime-lab/lab/canh-key.js <tình huống>` và MỞ ẢNH MẪU trong thẻ (lam-phim.md mục 0, Bước 0).
 
