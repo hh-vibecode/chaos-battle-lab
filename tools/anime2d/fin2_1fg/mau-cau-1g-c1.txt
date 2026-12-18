@@ -1,0 +1,16 @@
+@image_1 is the first frame. One continuous anime action sequence of 10 seconds with hard cuts, tense and powerful, the camera always moving. SCREEN DIRECTION: the black monster and its beam are far NORTH at the end of the long ruined avenue; the beam comes down the avenue toward the chained dog. In every shot the beam light comes from that direction.
+
+0.0–2.0s: exactly the camera of @image_1 — low, behind the chained dog (we see his back, chains pulling both arms out to the sides). The muscular man slides in from the right on his boots, a long dust trail behind him, and stops right ON the centre line a few metres AHEAD of the dog, between the dog and the oncoming beam. As he stops, his right boot SLAMS down; the asphalt cracks, camera shake. He stands with his back to the dog, calm, facing the beam wall rushing down the avenue.
+2.0–3.5s: hard cut, camera lying on the asphalt: extreme close-up of his black boot planted on the cracked road, spider-web cracks spreading, small debris jumping, the harsh white beam light flooding from far ahead and throwing long shadows toward the camera.
+3.5–5.0s: hard cut, extreme close-up of ONE of his eyes, front view: calm, cold, half-lidded; the reflection of the beam in his iris grows brighter and bigger; his hair whips in the pressure wind. He does not blink.
+5.0–7.0s: hard cut, medium close-up, front three-quarter view (the beam is behind the camera, only its white light hits his face): he calmly raises his clenched fist to his mouth and sets his teeth against the side of it — a determined transformation ritual gesture, no blood. His eyes stay calm.
+7.0–8.5s: hard cut, extreme high angle looking straight down over the ruined avenue (north at the top of the frame): his tiny figure stands in the middle of the road, the beam's light flooding in from the top edge; suddenly a gigantic column of GOLDEN-YELLOW lightning strikes down exactly on him.
+8.5–10.0s: the lightning impact: one blinding golden-white flash frame, branching golden bolts, rings of dust blasting outward across the rooftops, the whole spot swallowed by golden light and white steam.
+
+CHARACTERS (copy exactly from @image_1, never redesign them):
+- The dog: tan head, long blunt snout, big black nose, two tall upright ears, light grey knit sweater, pale blue rolled-up jeans, red and white sneakers, tall slim body; heavy iron chains wrap his body and pull both arms out to the sides. He stays chained in place the whole time.
+- The muscular man: very muscular, bare chest, short dark swept-back hair, short dark beard, strong jaw, dark jeans, black boots; strictly black, white and grey colours; always calm.
+Only these two characters. The black monster stays far away and tiny at the end of the avenue.
+THE BEAM: blinding white core, pale lavender inside, long black ink streaks, blood-red glowing edge, as wide as a city block. Never pink, never blue.
+
+LOOK: 2D hand-drawn Japanese TV action anime, bold black ink outlines, flat cel shading with hard two-tone shadows, big solid black masses, effects drawn as flat graphic shapes with ink outlines, smear frames and speed lines on fast moves, impact frames, normal real-time speed. Palette: blood-red sky with black clouds, dark purple ruined city, black, white; golden yellow only for the lightning. No 3D render, no photoreal texture, no text.
