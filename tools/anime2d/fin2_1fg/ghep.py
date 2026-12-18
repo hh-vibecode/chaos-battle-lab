@@ -35,8 +35,23 @@ for canh in sys.argv[1:]:
                         '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', o], check=True)
         parts.append(o); print(f'{so}: {a:.2f}–{b:.2f}s ({b - a:.2f}s) · {n}')
     lst = f'{tmp}/list.txt'; open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
-    so0 = K[0]['so'][:2]; out = f'{DESK}/Final 2 - canh {so0} (ghep nhap 480p).mp4'
+    so0 = K[0]['so'][:2]; out = f'{D}/ghep/Final 2 - canh {so0} (ghep nhap 480p).mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out], check=True)
     print(f'✅ {out} ({dur(out):.2f}s)')
     subprocess.run(['node', LAB, 'dua', canh, 'video', out, '--ten', 'Video cả cảnh (ghép nháp 480p)', '--ghi', f'{len(parts)} đoạn ghép, giữ tiếng từng clip'], cwd=ROOT, capture_output=True)
     print('↑ Lab', canh, 'video')
+
+# 🎞️ FULL 1E → 1F → 1G ra Desktop, rồi XOÁ clip lẻ trên Desktop (anh 18/12 "xong full thì xoá hết mấy cái lẻ tẻ")
+import glob
+E = f'{D}/clip/1e-goc.mp4'; e2 = f'{D}/ghep/1e.mp4'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-to', '9.950', '-i', E, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-vf', 'scale=848:480,setsar=1,fps=24', '-map', '0:v', '-map', '1:a', '-shortest',
+                '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', e2], check=True)
+parts = [e2] + [f'{D}/ghep/Final 2 - canh {x} (ghep nhap 480p).mp4' for x in ('1F', '1G')]
+if all(os.path.exists(x) for x in parts):
+    lst = f'{D}/ghep/full.txt'; open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    full = f'{DESK}/Final 2 - canh 1E-1G full (ghep nhap 480p).mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', full], check=True)
+    print(f'✅ FULL {full} ({dur(full):.2f}s)')
+    subprocess.run(['node', LAB, 'dua', 'f2-1g', 'video', full, '--ten', 'Full 1E → 1G (ghép nháp 480p)', '--ghi', '1E + 1F + 1G nối liền'], cwd=ROOT, capture_output=True)
+    for f in glob.glob(f'{DESK}/Final 2 - canh 1[FG]-*.mp4'): os.remove(f)
+    print('🧹 đã xoá clip lẻ 1F / 1G trên Desktop')
