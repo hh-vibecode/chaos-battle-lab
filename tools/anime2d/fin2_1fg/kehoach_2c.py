@@ -45,6 +45,12 @@ PH['C1'] = dict(ten='Đấm bay lên trời → dậm đất bật theo → comb
 8.0–9.0s: hard cut, wide high angle. ACTION: impact: a whole district of ruins shatters outward in a giant ring, a dome of dust, debris flying at the camera, a huge crater left. CAMERA: violent shake.
 9.0–10.0s: hard cut, high angle looking down into the smoking crater. ACTION: the cat lies on his back at the bottom of the crater, cloak torn, broken and exhausted, his chest heaving as he pants heavily, weak purple eyes half-open; dust drifts down. CAMERA: slow push in, hold.""",
   snd="SOUND: glass shatter + heavy uppercut at 0s; ground stomp + rock crack + launch whoosh at 1s; elbow body blow at 2s; rapid-fire heavy punch impacts at 3s; wind rush at 4.5s; huge kick impact + air burst at 5.5s; rising meteor roar at 6.5s; massive explosion + rumble at 8s; settling debris and heavy panting breaths at 9s.")
+PH['C1b'] = dict(ten='Nối khung cuối C1: mèo thở dốc dưới hố → Chaos từ trời đáp mạnh xuống miệng hố → đứng nhìn xuống (anh: Chill hạ xuống rồi Chud mới đánh lén)', giay=5, dau=None, noi=True,
+  hai="the cat lies at the bottom of the crater; the beast lands on the crater rim to the EAST (screen-right) and ends standing there with his back to the camera, looking down at the cat.",
+  lock=[BEAST, CAT], beats="""0.0–2.0s: continuing exactly from @image_1: closer on the cat lying on his back at the bottom of the smoking crater, cloak torn, his chest heaving hard as he pants heavily, exhausted, weak purple eyes half-open, dust drifting down. CAMERA: slow push in.
+2.0–3.5s: hard cut, wide low angle from inside the crater. ACTION: a black shape drops out of the grey sky at huge speed and the beast lands on the crater rim in a heavy crouch; the ground cracks, a ring of dust bursts out, rubble jumps. CAMERA: violent shake on landing.
+3.5–5.0s: hard cut, wide shot from behind the beast. ACTION: he slowly stands up tall on the rim, his back to the camera, mane flowing, both arms hanging at his sides, looking down at the cat in the crater; red streaks fall. CAMERA: still, hold.""",
+  snd="SOUND: heavy ragged panting and settling dust at 0s; rising whistle of a falling body at 2s; huge landing impact + rock crack at 2.5s; low wind and falling grit at 3.5s.")
 PH['C2'] = dict(ten='Xích bắn ra từ 2 tay áo → Chaos quay lại chộp → giật Chud bay lên → quật đáp mạnh chỗ khác (anh: 5s là vừa)', giay=5, dau='dau-c2',
   hai="the man with the chains is on a rooftop to the WEST (screen-left), the beast stands in the street to the EAST (screen-right) at the edge of a crater.",
   lock=[BEAST, CHUD], beats="""0.0–1.0s: exactly @image_1, instantly moving: the two iron chains shoot out of the man's sleeves and lash across the ruins; the camera rides right behind the chain tips as they zoom straight at the beast's back. CAMERA: fast tracking zoom.
@@ -76,6 +82,12 @@ PH['C1']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: nắm đ
 8.0–9.0s: cắt, toàn cảnh góc cao. Va chạm: cả một vùng phế tích vỡ toác thành vòng tròn khổng lồ, vòm bụi, mảnh vỡ bay thẳng vào máy, để lại hố lớn. MÁY: rung mạnh.
 9.0–10.0s: cắt, góc cao nhìn xuống hố đang bốc khói. Mèo nằm ngửa dưới đáy hố, áo choàng rách, tơi tả kiệt sức, ngực phập phồng thở dốc, mắt tím yếu ớt hé mở; bụi lắng xuống. MÁY: đẩy chậm vào, giữ."""
 PH['C1']['vi_tieng'] = "TIẾNG: vỡ kính + cú móc nặng 0s; dậm đất + đá nứt + vút lên 1s; cú chỏ vào thân 2s; tràng cú đấm nặng dồn dập 3s; gió rít 4.5s; cú đá cực mạnh + nổ không khí 5.5s; tiếng gầm sao băng dâng lên 6.5s; nổ lớn + rền 8s; đá lắng + tiếng thở dốc nặng nề 9s."
+PH['C1b']['vi_nv'] = ['BEAST', 'CAT']
+PH['C1b']['vi_map'] = "BẢN ĐỒ: mèo nằm dưới đáy hố; Chaos đáp xuống miệng hố phía ĐÔNG (bên phải), cuối cùng đứng đó quay lưng về máy, nhìn xuống mèo."
+PH['C1b']['vi'] = """0.0–2.0s: nối liền @image_1 (khung cuối C1): cận hơn mèo nằm ngửa dưới đáy hố đang bốc khói, áo choàng rách, ngực phập phồng thở dốc nặng nề, kiệt sức, mắt tím yếu ớt hé mở, bụi rơi. MÁY: đẩy chậm vào.
+2.0–3.5s: cắt, toàn cảnh góc thấp từ trong hố. Một bóng đen lao từ trời xám xuống cực nhanh, Chaos đáp mạnh lên miệng hố tư thế khuỵu; đất nứt, vòng bụi toả, đá nảy lên. MÁY: rung mạnh lúc đáp.
+3.5–5.0s: cắt, toàn cảnh sau lưng Chaos. Hắn từ từ đứng thẳng trên miệng hố, quay lưng về máy, bờm bay, 2 tay buông thõng, nhìn xuống mèo dưới hố; vệt đỏ rơi. MÁY: đứng yên, giữ."""
+PH['C1b']['vi_tieng'] = "TIẾNG: thở dốc đứt quãng + bụi lắng 0s; tiếng rít vật rơi 2s; đáp đất cực mạnh + đá nứt 2.5s; gió nhẹ + sạn rơi 3.5s."
 PH['C2']['vi_nv'] = ['BEAST', 'CHUD']
 PH['C2']['vi_map'] = "BẢN ĐỒ: Chud trên mái nhà phía TÂY (bên trái), Chaos đứng dưới phố phía ĐÔNG (bên phải) bên miệng hố."
 PH['C2']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: 2 sợi xích bắn ra từ 2 ống tay áo Chud, quất qua phế tích; máy bám ngay sau 2 đầu xích lao thẳng vào lưng Chaos. MÁY: bám theo + zoom nhanh.
@@ -94,9 +106,10 @@ for k, p in PH.items():
     vi = (VI_CHUNG + p['vi_map'] + "\n\n[KHOÁ NHÂN VẬT] (chép đúng @image_1, không vẽ lại)\n" + "\n".join(VI_NV[x] for x in p['vi_nv'])
           + "\nBỐI CẢNH: phố đổ nát, nhà bê tông vỡ, đá vụn, bụi, trời xám nhạt. Chỉ 2 nhân vật này.\n\n[KỊCH BẢN THEO GIÂY]\n" + p['vi'] + "\n\n[TIẾNG & LOẠI TRỪ]\n" + p['vi_tieng'] + " " + VI_TIENG + "\n")
     open(f'{D}/{k}.vi.txt', 'w', encoding='utf-8').write(vi)
-    row = {'so': f'2C-{k}', 'ten': p['ten'], 'giay': p['giay'], 'nhip': 'nhịp 24 hình/giây', 'keys': [p['dau']],
-           'model': 'Kling 4.5 · nháp 480p · chỉ ảnh đầu', 'usd': round(p['giay'] * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'xong' if k in XONG else 'cho',
+    row = {'so': f'2C-{k}', 'ten': p['ten'], 'giay': p['giay'], 'nhip': 'nhịp 24 hình/giây', 'keys': [p['dau']] if p.get('dau') else [],
+           'model': 'Kling 4.5 · nháp 480p · ' + ('nối khung cuối đoạn trước' if p.get('noi') else 'chỉ ảnh đầu'), 'usd': round(p['giay'] * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'xong' if k in XONG else 'cho',
            'ghi': 'Nối tiếp 2B: manga đen trắng, chỉ tím + đỏ. ≤2 nhân vật. Không ảnh cuối, Kling tự diễn.'}
+    if p.get('noi'): row['noi'] = True
     if k in XONG or os.path.exists(f'{D}/{k}.mp4'): row['video'] = f'clip-{k.lower()}'
     kh.append(row)
 json.dump(kh, open(os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-2c.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
