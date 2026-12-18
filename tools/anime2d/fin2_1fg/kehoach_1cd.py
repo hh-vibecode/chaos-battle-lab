@@ -7,7 +7,7 @@ D = os.path.join(ROOT, 'out', 'fin2-1fg', '1cd'); MAX = 4900
 
 LOOK = ("2D hand-drawn Japanese TV action anime at 24 fps, hard cuts, 16:9. LOOK: bold black ink outlines, big flat shapes, hard two-tone cel shadows, large solid blacks, few lines on bodies. "
         "LIGHT: blood-red sky with dark torn clouds, purple-black ruined concrete, one low yellow sun, thin yellow rim light.\n"
-        "MOTION: real weight and inertia; body leads, clothes and dust follow; smear frames on fast moves; a tiny freeze on every heavy contact. Everything at high speed, no standing still, no slow walk.\n"
+        "MOTION: real weight and inertia; body leads, clothes and dust follow; smear frames on fast moves; a tiny freeze on every heavy contact. High speed, no standing still.\n"
         "CAMERA: low, tilted, close to the action, never a flat symmetric side view with both standing. ")
 DOG = ("- THE TAN DOG: tall cartoon dog-man, long blunt muzzle with one big solid black nose at its tip, two upright rounded ears, calm half-lidded eyes, tiny smirk even while fighting, light grey ribbed sweater, "
        "pale blue jeans with rolled cuffs, red and white sneakers. TWO arms. He fights only with fists, kicks and speed: NO aura, NO energy, NO glow.")
@@ -15,48 +15,60 @@ CAT = ("- THE CALICO CAT: fluffy calico cat standing upright, orange, brown and 
        "TWO ears, TWO paws. Same face in every close-up.")
 MAN = ("- THE MAN IN BLACK: short neat black hair, long black coat with red lining and red clouds outlined in white, black trousers, sandals, both fists on a thick rusty iron chain. ALWAYS seen from behind or as a dark silhouette; his face is never shown.")
 EXC = ("Sound effects only. No background music, no music, no voice, no dialogue, no singing.\n"
-       "EXCLUDE: 3D, photoreal texture, glossy bloom, text, subtitles, extra characters, extra limbs, face change, shock rings, magic circles, energy beams, blood.")
+       "EXCLUDE: 3D, photoreal texture, glossy bloom, text, subtitles, extra characters, extra limbs, face change, magic circles, energy beams, glowing aura, blood.")
 
 # nhịp: (từ, đến, "việc xảy ra" VN, "máy" VN, câu EN)
 P = {
- 'f2-1c': dict(so='1C', ten='Chill đấu Depressed', dau='c1-c.png', hoc='danh-1,danh-2,danh-3,lao-chop-ky-uc', lock=[DOG, CAT],
-  map="the dog comes from the LEFT and always attacks toward the RIGHT; the cat is on the RIGHT. Ruined straight avenue, sun low at its far end.",
+ # bản 2 (anh 18/12: "depress cũng cần thể hiện chiêu thức, nó là Pain cơ mà, làm lên 15s") — chiêu Pain: đẩy, hút, que đen, nhấc đất đá. Chiêu đẩy thường, KHÔNG phải cú lớn (để dành 4B/5D).
+ 'f2-1c': dict(so='1C', ten='Chill đấu Depressed', dau='c1-c.png', hoc='danh-1,danh-2,danh-3,lao-chop-ky-uc', lock=[DOG, CAT + " POWER: he bends gravity with an open paw, shown only as warped air with a thin lavender edge, and flying rubble; he also fights with short black metal rods."],
+  map="the dog attacks from the LEFT toward the RIGHT; the cat is on the RIGHT. Ruined straight avenue, low sun.",
   nhip=[
-   (0.0, 1.0, "Chill lao thẳng tới, nắm đấm to dần choán khung. Mắt Depressed mở bừng.", "Qua vai Depressed, đẩy nhanh vào nắm đấm",
-    "exactly @image_1, already moving at full speed. ACTION: the dog flies at the cat, his fist swelling until it nearly fills the frame; the cat's ringed eye snaps wide open. CAMERA: fast push toward the fist. FX: road chips and wind streaks."),
-   (1.0, 2.0, "Depressed nghiêng đầu né sát ria. Sức gió cú đấm xé toạc bức tường phía sau.", "Cận mặt, lia theo nắm đấm",
-    "hard cut, tilted close-up. ACTION: the cat whips his head aside, the fist passes a hair from his whiskers; the wind of the punch tears a ruined wall apart behind him. CAMERA: whip pan following the fist. FX: fur blown flat, concrete bursting outward."),
-   (2.0, 3.5, "Đấm, đá liên hoàn. Depressed đỡ, gạt, lùi từng bước, đường nứt dưới chân.", "Máy thấp vòng nhanh quanh hai bên",
-    "hard cut, low medium shot. ACTION: the dog unleashes a relentless flurry of punches and a spinning kick, too fast to follow; the cat parries with forearms and swirling cloak, forced back, feet gouging the road. CAMERA: fast low arc around them, staying on the same side. FX: smears, white sparks on each block, dust."),
-   (3.5, 4.8, "Depressed phản đòn, vuốt chém ngang người Chill. Chỉ là tàn ảnh, Chill đã ở sau lưng.", "Cận vuốt, rồi hất máy ra sau lưng",
-    "hard cut, close-up. ACTION: the cat strikes back, his claws slash straight through the dog's chest, but it is only a flat AFTERIMAGE that breaks into ink strokes; the real dog is already behind his shoulder, smirking, fist cocked. CAMERA: snap pan from the claws to the dog. FX: three white claw lines, dissolving ink."),
-   (4.8, 6.0, "Cú đấm trúng thẳng má Depressed. Loé đen trắng, khựng lại, mặt méo đi.", "Cận cực sát điểm chạm, rung mạnh",
-    "hard cut, extreme close-up. ACTION: the dog's solid fist sinks into the cat's cheek, the face squashes around the knuckles; one black-and-white inverted impact frame, a short freeze, then full force releases. CAMERA: locked on the contact, violent shake on release. FX: thick radial ink speed lines, saliva drops."),
-   (6.0, 7.3, "Depressed văng xa, xuyên qua toà nhà đổ, cày xuống mặt đường.", "Toàn cảnh xa, máy đuổi theo",
-    "hard cut, wide tilted shot. ACTION: the cat is launched to the RIGHT like a bullet, smashes through a ruined building and ploughs a long trench into the road. CAMERA: fast tracking along his flight. FX: collapsing concrete, a dust wall rolling at the lens."),
-   (7.3, 8.7, "Chill không cho thở: giậm vỡ mặt đường, bật vọt lên trời đuổi theo, vung cú đấm lớn.", "Sát đất ngước lên",
-    "hard cut, camera on the ground. ACTION: the dog's sneaker stamps the road, it shatters, and he shoots up into the red sky toward the RIGHT in under half a second, body twisted, right fist pulled far back for a huge blow. CAMERA: whip tilt up. FX: slabs thrown up past the lens."),
-   (8.7, 10.0, "Giữa trời, xích sắt phóng vào khung, quấn chặt cổ tay Chill.", "Cận nắm đấm, khựng ngay khi xích siết",
-    "hard cut, mid-air close shot of the dog swinging his fist. ACTION: a thick rusty iron chain shoots in from the LOWER RIGHT edge and coils tight around his right wrist; the punch stops dead, his brow lifts. CAMERA: flying with him, stops with the jolt. FX: sparks and rust flakes. End on his face and the chained fist, both clear."),
+   (0.0, 1.0, "Chill lao thẳng tới, nắm đấm to dần choán khung.", "Qua vai Depressed, đẩy nhanh vào nắm đấm",
+    "exactly @image_1, already at full speed: the dog flies in, his fist swelling until it nearly fills the frame. CAMERA: fast push toward the fist."),
+   (1.0, 2.2, "CHIÊU ĐẨY: Depressed giơ một tay. Nắm đấm khựng ngay trước lòng bàn tay, rồi Chill bị thổi bay.", "Cận bàn tay và nắm đấm, giật lùi",
+    "hard cut, tilted close-up. The cat calmly lifts one open paw, palm toward the fist: it stops dead a hair away, air warps, then an invisible blast hurls the dog back to the LEFT and peels the road open. CAMERA: freeze, then violent jerk back."),
+   (2.2, 3.2, "Chill lộn một vòng, cắm chân phanh lại, cười nhếch.", "Thấp, lùi theo",
+    "hard cut, low shot. The dog flips once, lands, sneakers gouging two trenches, looks up with a tiny smirk. CAMERA: sliding back with him."),
+   (3.2, 4.4, "CHIÊU HÚT: Depressed xoè tay, Chill bị giật bổng khỏi đất bay về phía mình. Que đen trượt ra khỏi tay áo.", "Chạy theo Chill rồi tới que đen",
+    "hard cut. The cat opens his other paw and pulls: the dog is ripped off the ground and dragged through the air toward him with loose rubble; a black rod slides out of the cat's sleeve, aimed at him. CAMERA: rushing along with the dog."),
+   (4.4, 5.6, "Que đen đâm xuyên người Chill, nhưng chỉ là tàn ảnh. Chill đã ở sau lưng.", "Cận que đen, hất máy ra sau",
+    "hard cut, close-up. The rod stabs straight through the dog, but it is a flat AFTERIMAGE that breaks into ink strokes; the real dog is already behind the cat's shoulder. CAMERA: snap pan to him."),
+   (5.6, 7.0, "Áp sát: đấm đá dồn dập, Depressed múa hai que đen đỡ, que gãy vụn.", "Máy thấp vòng nhanh quanh hai bên",
+    "hard cut, low medium shot. A relentless exchange too fast to follow: the dog's fists and spinning kicks against two black rods, parries, dodges, until the rods shatter. CAMERA: fast low arc. FX: smears, white sparks."),
+   (7.0, 8.4, "NHẤC ĐẤT TRỜI: Depressed bay lên, hai tay nâng. Mặt đường và cả toà nhà bị nhổ khỏi đất, ném xuống Chill.", "Sát đất ngước lên, toàn cảnh rộng",
+    "hard cut, wide shot from the ground. The cat floats up, cloak spread, raising both paws: road slabs and whole ruined buildings tear loose, rise around him, then hurtle down at the dog. CAMERA: low, tilting up."),
+   (8.4, 9.8, "Chill chạy, nhảy trên từng tảng đá đang rơi, đấm vỡ toà nhà, xuyên thẳng tới.", "Đuổi sát sau lưng Chill",
+    "hard cut. The dog sprints and leaps from falling slab to slab, punches straight through a building and bursts out of the dust right before the cat. CAMERA: chasing close behind him, debris whipping past the lens."),
+   (9.8, 11.0, "CÚ ĐẤM TRÚNG MÁ: loé đen trắng, khựng lại, mặt Depressed méo đi.", "Cận cực sát điểm chạm, rung mạnh",
+    "hard cut, extreme close-up. His solid fist sinks into the cat's cheek, the face squashes around the knuckles; one black-and-white inverted impact frame, a short freeze, then the force releases. CAMERA: locked, then violent shake. FX: radial ink lines."),
+   (11.0, 12.2, "Depressed văng xa, xuyên toà nhà đổ, cày xuống mặt đường.", "Toàn cảnh, đuổi theo",
+    "hard cut, wide tilted shot. The cat is shot to the RIGHT like a bullet, through a ruined building, ploughing a long trench. CAMERA: fast tracking. FX: dust wall."),
+   (12.2, 13.4, "Chill giậm vỡ đường, bật lên trời đuổi theo, vung cú đấm lớn.", "Sát đất ngước lên",
+    "hard cut, camera on the ground. The dog's sneaker shatters the road and he shoots up into the red sky toward the RIGHT in under half a second, right fist pulled far back. CAMERA: whip tilt up."),
+   (13.4, 15.0, "Xích sắt phóng từ dưới lên quấn cổ chân, giật Chill rơi thẳng xuống, đập thủng mặt đường.", "Cận cổ chân, rồi rơi theo tới đất",
+    "hard cut, mid-air. A thick rusty iron chain shoots up from the LOWER LEFT, coils around his ankle and yanks; he is ripped out of the sky and slams into the road, slabs jump, dust swallows the frame. CAMERA: plunging with him. No person holding the chain is seen."),
   ],
-  snd="SOUND: wind roar and whoosh at 0s; whip-crack miss and wall burst at 1s; rapid dry blows at 2s; claw slash then sudden hush at 3.5s; one huge deep punch at 4.8s; concrete crashes at 6s; ground blast at 7.3s; rattling chain and hard metal clank at 8.7s."),
- 'f2-1d': dict(so='1D', ten='Chill bị xích', dau='d1-c.png', hoc='danh-1,danh-3', lock=[DOG, MAN],
-  map="the dog is up in the air on the LEFT; the man stands on the road on the RIGHT; the chain always runs from the man's two fists to the dog's right wrist. Ruined straight avenue, low sun.",
+  snd="SOUND: whoosh; deep air blast at 1.8s; skidding; low reverse suck at 3.2s; metal stab then hush at 4.6s; rapid blows and clanging rods; earth tearing and rumbling at 7s; concrete bursts; one huge punch at 9.8s; crashes; ground blast; rattling chain, iron clank, heavy slam at 14.4s."),
+ # bản 2 (anh 18/12): Chill đứng dậy → định lao → 2 chân bị xích → xích bò lên trói khắp người → Chud ở xa giữ 2 xích, quay lưng về máy. Kết nối vào 1E (máy ở sau tay Chill, mèo trước mặt trời).
+ 'f2-1d': dict(so='1D', ten='Chill bị xích', dau='d2-a.png', hoc='danh-1,lo-1', lock=[DOG, MAN.replace("both fists on a thick rusty iron chain", "one thick rusty iron chain in EACH fist")],
+  map="the dog faces RIGHT toward the sun; the two chains run from his ankles back to the LEFT, far down the avenue, to the man. Only the last shot looks along the avenue from behind the man.",
   nhip=[
-   (0.0, 1.0, "Xích căng thẳng như thanh thép. Cả người Chill giật ngược giữa không trung.", "Nghiêng, giật mạnh theo xích",
-    "exactly @image_1, instantly moving. ACTION: the chain snaps straight as a steel bar, the dog's whole body is yanked to a stop in mid-air, legs and sweater swing past him. CAMERA: hard jolt along the chain. FX: rust bursting off the links."),
-   (1.0, 2.0, "Cận cổ tay: mắt xích siết, nắm đấm run lên cố giằng.", "Cận cực sát, rung nhẹ",
-    "hard cut, extreme close-up of the wrist. ACTION: the links grind tighter into the grey sleeve, his solid fist trembles as he pulls against it. CAMERA: tiny shake, slow push. FX: small orange sparks between the links."),
-   (2.0, 3.5, "Máy lao dọc sợi xích xuống đất: Chud ghì xích, chân cắm nứt mặt đường.", "Chạy dọc xích, dừng thấp sau lưng Chud",
-    "hard cut. CAMERA: races down along the taut chain from the sky to the road and stops low behind the man. ACTION: seen strictly from behind, he leans back with legs braced wide, both fists locked on the chain, the road cracking under his sandals, coat whipping. FX: dust blown from his feet."),
-   (3.5, 4.7, "Chud xoay người, quật xích qua vai. Chill bị kéo tuột khỏi bầu trời.", "Từ sau lưng Chud, hất theo đường xích",
-    "hard cut, behind the man. ACTION: he twists his whole body and heaves the chain over his shoulder; far above, the dog is ripped out of the sky and swung down in a wide arc. CAMERA: whip pan following the arc. FX: the chain drawn as one thick black smear."),
-   (4.7, 6.0, "Chill đập xuống đường. Mặt đường sụp thành hố, bụi đá ập vào máy.", "Sát đất, rung mạnh",
-    "hard cut, camera on the road. ACTION: the dog slams down back first, the avenue caves in under him, slabs tilt up, nearby ruins shake and drop pieces. One black-and-white impact frame on contact. CAMERA: violent shake. FX: dust wall and stones flying past the lens."),
-   (6.0, 8.0, "Bụi tan: Chill quỳ một gối, tay bị xích giơ lên trước máy, ngẩng mắt nhìn. Xích vẫn căng.", "Thấp, nắm đấm bị xích ở tiền cảnh, đẩy chậm",
-    "hard cut, low angle, his chained right fist large in the foreground. ACTION: dust drifts off; the dog, on one knee, pulls the fist up against the chain, links creaking, and slowly lifts his calm eyes toward the sun; the chain stays taut to the RIGHT edge. CAMERA: slow push in. FX: drifting dust and falling pebbles."),
+   (0.0, 1.5, "Bụi tan. Chill chống tay đứng dậy khỏi hố, phủi áo, vẫn tỉnh bơ.", "Thấp, đẩy chậm, bụi trôi qua máy",
+    "exactly @image_1, instantly moving: dust rolls off, pebbles fall, the dog pushes himself up to his feet and flicks dust off his sweater, unbothered. CAMERA: low slow push in."),
+   (1.5, 2.6, "Chill khuỵu gối lấy đà, phóng vọt đi.", "Sát đất, bên cạnh giày",
+    "hard cut, camera by his shoes. He drops into a sprint stance and explodes forward to the RIGHT, the road cracking behind him. CAMERA: whip pan after him. FX: dust burst, speed lines."),
+   (2.6, 3.8, "Khựng! Hai chân bị giật ngược, Chill chúi người, chống tay xuống đường.", "Giật dừng đột ngột",
+    "hard cut, side low angle. Both chains snap straight: his two legs are jerked back at once, his body whips forward and he catches himself on both hands. CAMERA: stops dead with the jolt, shake. FX: rust bursting off the links."),
+   (3.8, 5.0, "Chill ngoái xuống: mỗi cổ chân một sợi xích. Mày nhướn lên.", "Cận hai cổ chân, hất lên mặt",
+    "hard cut, close-up of both ankles, each wrapped by its own chain, links grinding; tilt up to his face looking down at them, one brow slowly lifting. CAMERA: quick tilt up."),
+   (5.0, 7.2, "Xích sống dậy, bò như rắn: quấn chân, siết bụng, trói hai tay, vòng qua ngực và vai.", "Cận chạy dọc theo xích đang bò lên",
+    "hard cut, series of tight close shots. The chains come alive and crawl up him like snakes: around the legs, the waist, the chest, pinning both arms and wrists, over the shoulders, each loop biting into the sweater. CAMERA: spiralling up his body with the moving links."),
+   (7.2, 8.4, "Chill gồng hết sức, mắt xích kêu răng rắc nhưng không đứt.", "Cận mặt và nắm đấm, rung",
+    "hard cut, tilted close shot. Bound from shoulders to ankles, he strains, fists trembling, links creak and spark but hold; his calm smile fades. CAMERA: trembling, slow push."),
+   (8.4, 10.0, "Máy bay ngược dọc hai sợi xích, rất xa: Chud đứng quay lưng về máy, mỗi tay ghì một sợi. Chill bé xíu trước mặt trời.", "Lùi thật nhanh theo xích, dừng sau lưng Chud",
+    "hard cut. CAMERA: flies backwards very fast along the two taut chains, far down the avenue, and stops low behind the man. ACTION: strictly FROM BEHIND, dark silhouette on the right third, legs braced, one chain in each fist, coat whipping; far away the bound dog is tiny before the low sun."),
   ],
-  snd="SOUND: hard metal clank and cloth snap at 0s; grinding creaking iron at 1s; fast rattling along the chain then cracking asphalt at 2s; deep whoosh at 3.5s; huge ground impact and rubble at 4.7s; falling pebbles, low wind and creaking chain at 6s."),
+  snd="SOUND: falling pebbles, dust hiss; launch blast at 1.6s; double iron clank and jolt at 2.6s; slow grinding links; fast slithering rattle tightening at 5s; creaking metal at 7.2s; rushing chain rattle, then wind and coat flapping at 9s."),
 }
 
 LAB = os.path.join(ROOT, '..', 'meme-anime-lab')
@@ -77,9 +89,9 @@ if __name__ == '__main__':
               + "\n\n[CHARACTER LOCK] (copy exactly from @image_1; only these two characters)\n" + '\n'.join(p['lock'])
               + "\n\n[TIMESTAMPED CHOREOGRAPHY]\n" + '\n'.join(f"{a:.1f}–{b:.1f}s: {e}" for a, b, _, _, e in p['nhip'])
               + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + ' ' + EXC + '\n')
-        print(p['so'], len(en), 'ký tự ·', len(p['nhip']), 'nhịp /', giay, 's · $%.2f' % (giay * .049)); assert len(en) <= MAX, 'quá dài'
+        print(p['so'], len(en), 'ký tự ·', len(p['nhip']), 'nhịp /', giay, 's · $%.2f' % (giay * .049 + 1e-9)); assert len(en) <= MAX, 'quá dài'
         open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en)
-        row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': ['dau-moi'], 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049, 2), 'tt': 'cho', 'cau_en': en,
+        row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': ['dau-moi'], 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049 + 1e-9, 2), 'tt': 'cho', 'cau_en': en,
                'tl': [{'tu': a, 'den': b, 'ke': k, 'may': m} for a, b, k, m, _ in p['nhip']]}
         if os.path.exists(f"{D}/{p['so']}.mp4"): row.update(video='clip-moi', tt='dang')
         f = f"{D}/{p['so']}.lab.json"; json.dump([row], open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

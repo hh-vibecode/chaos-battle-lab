@@ -42,5 +42,5 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 
 ## 5. 1C + 1D bằng Kling (18/12 khuya) — CHỜ ANH DUYỆT TIMELINE + TIỀN
 - Kế hoạch + câu lệnh: `python3 tools/anime2d/fin2_1fg/kehoach_1cd.py` (thêm `--anh` = đưa cả ảnh đầu lên Lab). Ảnh đầu: `tools/anime2d/ref/fin2/khung_dau_1c_moi.webp`, `khung_dau_1d_moi.webp`.
-- 1C 10s / 8 nhịp ($0.49), kết bằng xích quấn cổ tay → khớp ảnh đầu 1D. 1D 8s / 6 nhịp ($0.39), kết bằng nắm đấm bị xích ở tiền cảnh → khớp khung mở 1E (`key1ef_01`). Chud luôn quay lưng.
+- (bản 2 theo ý anh) 1C 15s / 12 nhịp ($0.74): Depressed tung chiêu Pain (đẩy, hút, que đen, nhấc đất đá), kết bằng xích quấn cổ chân giật Chill rơi xuống. 1D 10s / 7 nhịp ($0.49): đứng dậy → định lao → 2 chân bị xích → xích bò trói khắp người → Chud ở xa giữ 2 xích, quay lưng; nối vào khung mở 1E (`key1ef_01`).
 - Anh đã duyệt: 1A, 1B, 3B, đoạn bó hoa (4B), nhạc cả 4.
