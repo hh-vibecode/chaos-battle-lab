@@ -143,8 +143,8 @@ P.append(dict(so='C3', ten='Tầm vóc: chú chó giữa hai chân, đưa tay ch
       "TIẾNG: tiếng tia gầm to dần suốt clip; xích lách cách ở 1s; mặt đường toác dưới gót ở 3s; gió áp suất rít từ 5s; khói phụt từ hai tay ở 8s."),
 ))
 # ---------------- C4: đỡ tia ----------------
-P.append(dict(so='C4', ten='Đỡ tia: xẻ đôi, dang tay, ánh sáng nuốt trọn', giay=10, anh='mg-34', video='clip-thu', tt='cho', nv=['to'],
- ghi="Ảnh đầu n34 (sửa từ khung Titan anh duyệt 17/12): người khổng lồ quay lưng về máy, tia chưa chạm, rõ nét → đạt. 1 nhân vật + tia. Dựa clip thử 8s (đã sống động) + luật màu tia + luôn quay lưng + ánh sáng nuốt trọn người rồi mới hết.",
+P.append(dict(so='C4', ten='Đỡ tia: xẻ đôi, dang tay, ánh sáng nuốt trọn', giay=10, anh='mg-34', tt='cho', nv=['to'],
+ ghi="Ảnh đầu n34 (sửa từ khung Titan anh duyệt 17/12): người khổng lồ quay lưng về máy, tia chưa chạm, rõ nét → đạt. 1 nhân vật + tia. Dựa clip thử 8s trên Lab (mục 'Clip thử đỡ tia 8s', đã sống động) + luật màu tia + luôn quay lưng + ánh sáng nuốt trọn người rồi mới hết.",
  mood=('fast, overwhelming, powerful', 'nhanh, áp đảo, mạnh'), acc=('no other accent colour', 'không màu nhấn khác'),
  light=(LIGHT_EN, LIGHT_VI), mp=(MAP_SOLO_EN, MAP_SOLO_VI),
  only=("Only this one character, always with his BACK to the camera.", "Chỉ 1 nhân vật này, luôn QUAY LƯNG về máy."),
