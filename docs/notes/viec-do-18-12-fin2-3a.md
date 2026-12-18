@@ -46,3 +46,10 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Anh đã duyệt: 1A, 1B, 3B, đoạn bó hoa (4B), nhạc cả 4.
 - (khuya) **1C anh duyệt**: `out/fin2-1fg/1cd/1C.mp4` (Mac), Desktop + Lab. 1D bị `content_policy_violation` 2 lần (Kling 4.5) → tách 1D-1 (4 nhịp đầu) + 1D-2 (xích bò + gồng + Chud, ảnh đầu `khung_dau_1d2.webp`). 1D-2 vẫn bị chặn thì hỏi anh đổi model cho riêng đoạn đó (vd HappyWan, đã dùng cho 1E).
 - (khuya) **1D anh duyệt**: `1D.mp4` 9,46s = 1D-1 khung 0–100 + 110–120 (bỏ 0,37s máy lướt ngang hông) + 1D-2 từ khung 6. 1D-2 theo ý anh: xích 2 phía khoá 2 tay, Chud lộ nửa mặt (ảnh cuối `chud_nua_mat.webp`). Bản gốc trên R2 `fin2-1fg/1cd/`.
+
+## 6. GHÉP NỬA ĐẦU 1A → 3B + LÊN 4K (anh 18/12 khuya: "tạo folder riêng trong battle cho final 2, ghép hoàn thiện nửa đầu và phóng toàn bộ lên 4K, bản nhẹ, xong clear hết cảnh lẻ")
+- Danh sách cảnh: `out/fin2-4k/canh.json` (tên, nguồn, hệ màu, cảnh giấy thì kèm module). Chạy lại được khi bị ngắt:
+  `python3 tools/anime2d/len_4k.py out/fin2-4k/canh.json` (hình) → `tieng_ghep.py canh.json tieng.m4a` (tiếng, mỗi cảnh −16 LUFS) → `soat_4k.py canh.json` (so từng khung với nguồn).
+- Cảnh giấy vẽ thẳng 4K bằng code; cảnh AI phóng `realesr-animevideov3` (nhẹ, ~1,1 s/khung). 4.851 khung = 202,125s.
+- 1E: bản đúng là clip HappyWan (`clip/1e-goc.mp4`), KHÔNG phải bản dựng code 12s. Clip này CÂM từ lúc tạo → tiếng hiệu ứng làm bằng `fin2_1fg/tieng_1e.py` (anh chưa nghe).
+- Bản gốc từng cảnh cất trên R2: `fin2-1fg/ghep/`, `fin2-1fg/1cd/`, `fin2-1fg/goc-le/` (1A, 1B, 3B, 4B bó hoa, 1E có tiếng), `studio/goc/f2-2b/video-v2.mp4`.
