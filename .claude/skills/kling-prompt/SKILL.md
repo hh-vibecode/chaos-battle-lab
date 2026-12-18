@@ -13,6 +13,9 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 > Luật cũ "mọi thứ chuyển động trong phim = code" KHÔNG áp cho cảnh làm bằng Kling.
 > Vẫn giữ: không lồng giọng. TIẾNG: giữ tiếng của clip (anh 17/12), không tự lồng đè.
 
+## 0a. (anh 18/12) Học video Astra + Kling "manga → anime" → `docs/notes/hoc-manga-kling-18-12.md`
+Mẫu đưa Kling = DẢI MANGA 3 ô (nền đen trắng, nhân vật tô đúng màu) = 3 nhịp; xen khung chi tiết / đơn giản; combat 24 hình/giây, di chuyển on 2s / on 3s lúc dựng.
+
 ## 0. Bài học từ video mẫu (Greninja vs Charizard, 230s, full AI)
 
 Bóc bằng skill `xem-video` (`--cut 0.42`): **141 cảnh, trung bình 1,6s / cảnh** (giữa 1,2s, dài nhất 8s).
