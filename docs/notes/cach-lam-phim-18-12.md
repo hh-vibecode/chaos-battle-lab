@@ -11,6 +11,11 @@ Mẫu đạt: `tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt` (câu lệnh) + ảnh �
 5. **LÀM TỪNG CÁI MỘT:** tạo 1 lần → soát khung → Desktop + Lab → BÁO ANH, anh OK mới làm lần sau (anh 18/12 "làm từng cái 1, t ok m được làm tiếp").
 6. Xong cả cảnh → ghép full (`tools/anime2d/fin2_1fg/ghep.py`) → Desktop + Lab → xoá clip lẻ trên Desktop.
 
+## 1b. Anh nói thêm 18/12 (làm theo đúng thế)
+- "Các cảnh xử lý TỪNG PHẦN thôi" — mỗi lần tạo 1 phần, không dồn.
+- "Xong cái nào t OK lại lấy KHUNG CUỐI CÓ NHÂN VẬT làm tiếp" — khung cuối hay là trắng xoá / khói → chọn khung gần cuối CÒN THẤY nhân vật: `kling.js --noi-tu <clip> --noi-tai <giây>` (lấy khung nét nhất quanh giây đó, in giây cắt clip trước để ghép khớp).
+- "Hoặc là cảnh mới thì lấy khung đầu tự vẽ ra" — sang cảnh mới / góc mới / dạng mới → vẽ khung đầu bằng GPT.
+
 ## 2. Khuôn câu lệnh (tiếng Anh gửi Kling; KHÔNG tên nhân vật / phim nổi tiếng — fal chặn)
 ```
 @image_1 is the first frame. One continuous anime action sequence of <N> seconds with hard cuts, <tense / powerful…>, the camera always moving.

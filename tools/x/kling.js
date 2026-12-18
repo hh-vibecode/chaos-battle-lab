@@ -7,6 +7,7 @@
 //        mặc định bản Flash 720p $0.094/s (3–20s); --v4 = Kling 4 đầy đủ 720p $0.157/s (3–30s). Không có nháp 480p, không có lượt free.
 //   node tools/x/kling.js --noi-tu truoc.mp4 --end b.png --prompt "…" --dur 4 --out out/kling/y.mp4 [--go]   -> (anh 18/12) NỐI TIẾP cảnh trước:
 //        máy soi 0.8s cuối clip trước, lấy khung RÕ NÉT nhất (ưu tiên khung muộn), phóng nét Real-ESRGAN anime → làm khung đầu (lưu <out>-dau.png, xem được trước khi tốn tiền),
+//        [--noi-tai 8.5] = lấy khung quanh giây đó thay vì cuối clip (anh 18/12: lấy khung cuối CÓ NHÂN VẬT, không lấy khung trắng xoá / khói)
 //        tự thêm câu "nối tiếp trực tiếp cảnh trước" vào đầu câu lệnh, in GIÂY CẮT clip trước để lúc ghép khớp đúng khung. Kling 4.5 trên fal KHÔNG có nút kéo dài video → nối bằng khung cuối.
 //   node tools/x/kling.js --from-draft <draft_id> --out x.mp4 [--go] -> nâng nháp lên 1080p (số giây lấy trong sổ, hoặc --dur)
 //   node tools/x/kling.js --resume <request_id> --out x.mp4         -> lấy lại clip ĐÃ TRẢ TIỀN (mất mạng / tắt máy giữa chừng), không tạo mới
@@ -65,18 +66,18 @@ function image(f) {
 const { execFileSync } = require('child_process');
 const winFF = n => `D:/tools/ffmpeg/${n}.exe`, FF = fs.existsSync(winFF('ffmpeg')) ? winFF('ffmpeg') : 'ffmpeg', FP = fs.existsSync(winFF('ffprobe')) ? winFF('ffprobe') : 'ffprobe';
 const ESR = ['D:/tools/realesrgan/realesrgan-ncnn-vulkan.exe', path.join(os.homedir(), 'tools/realesrgan/realesrgan-ncnn-vulkan')].find(x => fs.existsSync(x));
-function khungNoi(clip, outPng) {
+function khungNoi(clip, outPng, at) {
   if (!fs.existsSync(clip)) die('không thấy clip trước ' + clip);
   const pr = JSON.parse(execFileSync(FP, ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,r_frame_rate,nb_frames:format=duration', '-of', 'json', clip]).toString());
   const st = pr.streams[0], [a, b] = st.r_frame_rate.split('/').map(Number), fps = a / (b || 1), dur = +pr.format.duration;
-  const win = Math.min(0.8, dur), t0 = Math.max(0, dur - win), W = 480, H = Math.round(W * st.height / st.width / 2) * 2;
-  const raw = execFileSync(FF, ['-v', 'error', '-ss', t0.toFixed(3), '-i', clip, '-vf', `scale=${W}:${H},format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 256 * 1024 ** 2 });
+  const win = at != null ? 0.5 : Math.min(0.8, dur), t0 = at != null ? Math.max(0, Math.min(dur - 0.05, at) - 0.25) : Math.max(0, dur - win), W = 480, H = Math.round(W * st.height / st.width / 2) * 2;
+  const raw = execFileSync(FF, ['-v', 'error', '-ss', t0.toFixed(3), '-t', win.toFixed(3), '-i', clip, '-vf', `scale=${W}:${H},format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 256 * 1024 ** 2 });
   const n = Math.floor(raw.length / (W * H)); if (!n) die('không đọc được khung cuối của ' + clip);
   const sc = [];   // độ nét = phương sai Laplacian (khung nhoè chuyển động → thấp)
   for (let k = 0; k < n; k++) { const o = k * W * H; let s = 0, s2 = 0, c = 0;
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = o + y * W + x, l = 4 * raw[i] - raw[i - 1] - raw[i + 1] - raw[i - W] - raw[i + W]; s += l; s2 += l * l; c++; }
     sc.push(s2 / c - (s / c) ** 2); }
-  const mx = Math.max(...sc); let k = n - 1; while (sc[k] < mx * 0.85) k--;   // khung MUỘN nhất mà vẫn nét ≥ 85% khung nét nhất
+  const mx = Math.max(...sc); let k = n - 1; if (at != null) k = sc.indexOf(mx); else while (sc[k] < mx * 0.85) k--;   // khung MUỘN nhất mà vẫn nét ≥ 85% khung nét nhất · --noi-tai: khung nét nhất quanh mốc anh / Claude chọn (có nhân vật)
   const t = t0 + k / fps, bo = n - 1 - k;
   const tmp = outPng.replace(/\.png$/, '-goc.png');
   execFileSync(FF, ['-v', 'error', '-y', '-ss', t.toFixed(3), '-i', clip, '-frames:v', '1', tmp]);
@@ -148,7 +149,7 @@ async function waitAndSave(row, out) {
     if (has('noi-tu')) {
       if (opt('start') || opt('refs')) die('--noi-tu tự lấy khung đầu từ clip trước → bỏ --start / --refs');
       const png = path.resolve(out).replace(/\.mp4$/i, '') + '-dau.png'; fs.mkdirSync(path.dirname(png), { recursive: true });
-      noi = { clip: opt('noi-tu') || die('thiếu đường dẫn clip trước sau --noi-tu'), png, ...khungNoi(opt('noi-tu'), png) };
+      noi = { clip: opt('noi-tu') || die('thiếu đường dẫn clip trước sau --noi-tu'), png, ...khungNoi(opt('noi-tu'), png, opt('noi-tai') != null ? +opt('noi-tai') : null) };
       argv.push('--start', png);
       if (!opt('end')) console.log('   ⚠️ chưa có --end: nên nạp key cuối có ĐỦ nhân vật để Kling không tự bịa');
       if (!/continuation/i.test(prompt)) prompt = 'This is the direct continuation of the previous shot. @image_1 is the LAST FRAME of that shot: start from exactly this moment, with the same characters, same place, same light and same camera, no cut at the start.\n\n' + prompt;
