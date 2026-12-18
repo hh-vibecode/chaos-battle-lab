@@ -53,3 +53,6 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Cảnh giấy vẽ thẳng 4K bằng code; cảnh AI phóng `realesr-animevideov3` (nhẹ, ~1,1 s/khung). 4.851 khung = 202,125s.
 - 1E: bản đúng là clip HappyWan (`clip/1e-goc.mp4`), KHÔNG phải bản dựng code 12s. Clip này CÂM từ lúc tạo → tiếng hiệu ứng làm bằng `fin2_1fg/tieng_1e.py` (anh chưa nghe).
 - Bản gốc từng cảnh cất trên R2: `fin2-1fg/ghep/`, `fin2-1fg/1cd/`, `fin2-1fg/goc-le/` (1A, 1B, 3B, 4B bó hoa, 1E có tiếng), `studio/goc/f2-2b/video-v2.mp4`.
+- ✅ (19/12 rạng sáng) XONG: `Desktop/Meme Battles/Final 2/` có hình 4K (không tiếng, 1,29 GB) + tiếng `.m4a` + bản xem nhanh 720p + đoạn bó hoa 4B (chưa ghép) + nhạc hộp nhạc. 83 video cảnh lẻ trên Mac đã xoá sau khi đối chiếu mã băm với R2.
+- Làm lại / thêm cảnh: chép `tools/anime2d/fin2_1fg/canh_nua_dau.json` ra `out/fin2-4k/canh.json`, tải từng nguồn theo khoá `r2` về đúng đường dẫn `nguon`, thêm cảnh mới vào cuối danh sách. Ghép nửa sau: làm danh sách riêng rồi nối 2 file hình (cùng thông số, chép thẳng được).
+- Bẫy đã gặp: nét mực cảnh giấy phải nhân theo cỡ hình (`giay.py` `_n`), 1080p phóng ×2 chậm gấp 5 lần 480p ×4, thành phố xa 3A khung 241–288 phải dùng `realesrgan-x4plus` (~25 s / khung).

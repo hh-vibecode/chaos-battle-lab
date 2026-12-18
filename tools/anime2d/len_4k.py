@@ -45,8 +45,13 @@ def canh_ai(c, lam, n, xong):
             cho_ram(); v, r = f'{goc}/v{i}', f'{goc}/r{i}'; t0 = time.time()
             for lan in (1, 2):
                 for d in (v, r): shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
-                for k in range(a, b): os.link(f'{goc}/g/{k:05d}.png', f'{v}/{k-a:04d}.png')
-                try: subprocess.run(['./realesrgan-ncnn-vulkan', '-i', os.path.abspath(v), '-o', os.path.abspath(r), '-n', 'realesr-animevideov3', '-s', phong, '-f', 'png'], cwd=RS, check=True, timeout=1200, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                day = {k for x, y in c.get('day', []) for k in range(x, y + 1)}      # 'day': [[đầu, cuối]] = cú máy chi tiết li ti (thành phố xa): bản nhẹ ra vân mê cung → realesrgan-x4plus
+                try:
+                    for mo_hinh, K in (('realesr-animevideov3', [k for k in range(a, b) if k not in day]), ('realesrgan-x4plus', [k for k in range(a, b) if k in day])):
+                        if not K: continue
+                        shutil.rmtree(v); os.makedirs(v)
+                        for k in K: os.link(f'{goc}/g/{k:05d}.png', f'{v}/{k-a:04d}.png')
+                        subprocess.run(['./realesrgan-ncnn-vulkan', '-i', os.path.abspath(v), '-o', os.path.abspath(r), '-n', mo_hinh, '-s', '4' if 'x4' in mo_hinh else phong, '-f', 'png'], cwd=RS, check=True, timeout=2400, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e: print('  phóng lỗi:', type(e).__name__, flush=True)
                 if len(os.listdir(r)) == b - a: break
             else: raise SystemExit(f'{s} khúc {i}: phóng hỏng 2 lần')
@@ -86,5 +91,5 @@ if __name__ == '__main__':
         print(f"{time.strftime('%H:%M')} {s} +{k} khung {giay:.0f}s | {co+moi}/{tong} | còn ~{tl/moi*(tong-co-moi)/60:.0f} phút | RAM trống {ram()} MB", flush=True)
     for c in C: (canh_giay if c.get('giay') else canh_ai)(c, lam, c['n'], xong)
     ds = lam + '/ds.txt'; open(ds, 'w').write(''.join(f"file '{os.path.abspath(lam)}/{c['ten']}-{i:02d}.mp4'\n" for c in C for i in range(len(khuc(c['n'])))))
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', ds, '-c', 'copy', '-bsf:v', 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0', '-movflags', '+faststart', cf['ra']], check=True, timeout=900)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', ds, '-c', 'copy', '-bsf:v', 'setts=pts=round(PTS/512)*512:dts=round(DTS/512)*512,h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0', '-movflags', '+faststart', cf['ra']], check=True, timeout=900)
     print('XONG HÌNH', cf['ra'], dem(cf['ra']), '/', tong, flush=True)

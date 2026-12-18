@@ -1,0 +1,89 @@
+{
+ "lam": "out/fin2-4k/khuc",
+ "ra": "out/fin2-4k/hinh.mp4",
+ "canh": [
+  {
+   "ten": "1A",
+   "nguon": "out/fin2-4k/nguon/1A.mp4",
+   "mau": "bt601",
+   "giay": "canh_fin2_1a_giay",
+   "r2": "fin2-1fg/goc-le/1A-san-khau-giay.mp4"
+  },
+  {
+   "ten": "1B",
+   "nguon": "out/fin2-4k/nguon/1B.mp4",
+   "mau": "bt601",
+   "giay": "canh_fin2_1b_giay",
+   "r2": "fin2-1fg/goc-le/1B-san-khau-giay.mp4"
+  },
+  {
+   "ten": "1C",
+   "nguon": "out/fin2-4k/nguon/1C.mp4",
+   "mau": "bt709",
+   "r2": "fin2-1fg/1cd/1C.mp4"
+  },
+  {
+   "ten": "1D",
+   "nguon": "out/fin2-4k/nguon/1D.mp4",
+   "mau": "bt709",
+   "r2": "fin2-1fg/1cd/1D.mp4"
+  },
+  {
+   "ten": "1E",
+   "nguon": "out/fin2-4k/nguon/1E.mp4",
+   "mau": "bt709",
+   "r2": "fin2-1fg/goc-le/1E-co-tieng.mp4"
+  },
+  {
+   "ten": "1F",
+   "nguon": "out/fin2-4k/nguon/1F.mp4",
+   "mau": "bt709",
+   "r2": "fin2-1fg/ghep/Final 2 - canh 1F (ghep nhap 480p).mp4"
+  },
+  {
+   "ten": "1G",
+   "nguon": "out/fin2-4k/nguon/1G.mp4",
+   "mau": "bt709",
+   "n": 918,
+   "r2": "fin2-1fg/ghep/Final 2 - canh 1G (ghep nhap 480p).mp4"
+  },
+  {
+   "ten": "2A",
+   "nguon": "out/fin2-4k/nguon/2A.mp4",
+   "mau": "bt709",
+   "r2": "fin2-1fg/ghep/Final 2 - canh 2A (ghep nhap 480p).mp4"
+  },
+  {
+   "ten": "2B",
+   "nguon": "out/fin2-4k/nguon/2B.mp4",
+   "mau": "bt601",
+   "r2": "studio/goc/f2-2b/video-v2.mp4"
+  },
+  {
+   "ten": "2C",
+   "nguon": "out/fin2-4k/nguon/2C.mp4",
+   "mau": "bt709",
+   "n": 462,
+   "r2": "fin2-1fg/ghep/Final 2 - canh 2C (ghep nhap 480p).mp4"
+  },
+  {
+   "ten": "3A",
+   "nguon": "out/fin2-4k/nguon/3A.mp4",
+   "mau": "bt601",
+   "day": [
+    [
+     241,
+     288
+    ]
+   ],
+   "r2": "fin2-1fg/ghep/Final 2 - canh 3A (ghep nhap 480p).mp4"
+  },
+  {
+   "ten": "3B",
+   "nguon": "out/fin2-4k/nguon/3B.mp4",
+   "mau": "bt601",
+   "giay": "canh_fin2_3b_giay",
+   "r2": "fin2-1fg/goc-le/3B-san-khau-giay.mp4"
+  }
+ ]
+}
