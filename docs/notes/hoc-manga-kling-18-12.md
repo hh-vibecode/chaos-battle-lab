@@ -24,9 +24,8 @@ Clip Kling ra mượt 24 khung/giây đều → mình TỰ đổi nhịp lúc d�
 - Cách làm: cắt clip theo đoạn → đoạn chậm `-vf "fps=12,fps=24"` (on 2s) / `fps=8,fps=24` (on 3s) → nối lại; KHÔNG đụng track tiếng.
 - Ghi nhịp vào bảng storyboard: mỗi cảnh nhỏ 1 cột "nhịp" (1s / 2s / 3s).
 
-## Áp vào luồng phim của mình (Final Part 2 trở đi)
-- **Key / mẫu đưa Kling = DẢI MANGA có màu nhân vật** (thay ảnh "nhân vật đặt lên nền" kiểu cũ): GPT vẽ 1 dải 3 ô nét manga mực đen, chấm tram, vạch tốc độ,
-  NỀN + vật để đen trắng, CHỈ nhân vật (và màu nhấn hiệu ứng) được tô đúng màu mẫu nhân vật. 3 ô = 3 nhịp của cảnh nhỏ, xen 1 ô chi tiết + 1 ô đơn giản.
-- Vẫn giữ: nhân vật nào xuất hiện thì phải có trong dải (không Kling bịa mặt) · soát tay chân · anh duyệt ảnh trước khi chạy clip · báo giá từng clip.
-- ⚠️ Chưa thử: Kling trên fal có chịu dùng cả dải 3 ô làm khung đầu rồi tự chuyển sang anime màu không (họ chạy trên Higgsfield). Thử 1 clip nháp 480p ~5s ($0.25) với anh trước,
-  không được thì dùng từng ô làm key đầu / key cuối (`--start ô1 --end ô3`) như cũ.
+## Áp vào luồng phim của mình (anh chốt 18/12: "nhịp như qua t bảo, 2–5s/cảnh, nạp 2 ảnh có đầy đủ nhân vật là được")
+- KHÔNG bê cách dải 3 ô của họ. Giữ luồng cũ: mỗi cảnh nhỏ = 1 clip Kling **2–5s**, nạp **2 ảnh key (đầu + cuối) có ĐỦ nhân vật** của cảnh (`--start --end`).
+- Học của họ 2 thứ: ① key vẽ **NÉT MANGA** (mực đen, chấm tram, vạch tốc độ; nền + vật đen trắng, CHỈ nhân vật + màu nhấn hiệu ứng tô đúng màu mẫu) → Kling chuyển sang anime màu;
+  ② **xen cảnh chi tiết / cảnh đơn giản** + 1 bối cảnh, 1 màu nhấn cả trận. Cộng nhịp hình (mục FPS trên).
+- Vẫn giữ: soát tay chân · anh duyệt ảnh trước khi chạy clip · báo giá từng clip.
