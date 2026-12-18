@@ -39,3 +39,8 @@ Tải về Mac (bash): `mkdir -p out/fin2-1fg && for k in $(node tools/x/r2.js l
 
 ## 4. Tiền
 Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = $1.03). Sổ Mac tính riêng — cộng cả 2 khi báo anh. Không có clip nào đang chạy dở trên fal.
+
+## 5. 1C + 1D bằng Kling (18/12 khuya) — CHỜ ANH DUYỆT TIMELINE + TIỀN
+- Kế hoạch + câu lệnh: `python3 tools/anime2d/fin2_1fg/kehoach_1cd.py` (thêm `--anh` = đưa cả ảnh đầu lên Lab). Ảnh đầu: `tools/anime2d/ref/fin2/khung_dau_1c_moi.webp`, `khung_dau_1d_moi.webp`.
+- 1C 10s / 8 nhịp ($0.49), kết bằng xích quấn cổ tay → khớp ảnh đầu 1D. 1D 8s / 6 nhịp ($0.39), kết bằng nắm đấm bị xích ở tiền cảnh → khớp khung mở 1E (`key1ef_01`). Chud luôn quay lưng.
+- Anh đã duyệt: 1A, 1B, 3B, đoạn bó hoa (4B), nhạc cả 4.
