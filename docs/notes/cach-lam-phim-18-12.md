@@ -97,4 +97,7 @@ Trước mỗi lần viết câu lệnh / vẽ khung: ĐỌC mục này.
 | 18/12 | Lab hiện 1 clip 3 lần, ảnh đầu lặp sang ô ảnh cuối | Kế hoạch khai video vào `keys`, trang luôn vẽ đủ đầu → cuối → clip | `keys` CHỈ là ảnh nạp vào model; video để ở `video`. Trang Lab đã sửa (1 ảnh = chỉ ảnh đầu) |
 | 18/12 | Câu lệnh "sơ sài" | Phần chung chiếm ~½ trong giới hạn 5000 ký tự của fal | Nén phần chung, mỗi nhịp 300–400 ký tự (mục 2) |
 | 18/12 | Cảnh 1 nhân vật vẫn nhắc quái + chó trong BẢN ĐỒ | Dùng chung 1 dòng bản đồ cho mọi phần | Bản đồ chỉ nhắc nhân vật CÓ trong lần tạo đó |
-
+| 18/12 | Chuỗi lệnh `&&` dài: 1 bước lỗi (câu lệnh vượt 4700 ký tự) làm các bước sau KHÔNG chạy mà vẫn commit | Gộp nhiều việc khác nhau vào 1 chuỗi | Việc khác nhau = lệnh riêng; xem kết quả từng bước trước khi commit |
+| 18/12 | 1F-2: tia đi quá chậm (anh chê) | Câu lệnh "đầu tia quét dọc phố" trong 2.5s → Kling cho tia bò chậm qua khung cả nhịp | Tia / đòn bắn: ghi rõ TỐC ĐỘ bằng thời gian ("crosses the whole frame in under half a second", speed lines, smear, whip pan) rồi mới tả hậu quả phía sau; không để 1 vật bay hết cả nhịp dài |
+| 18/12 | 1F-2 tụ lực lại lần 2 dù 1F-1 đã tụ xong → chậm | Không xem clip trước đã làm tới đâu | Clip nối tiếp: bắt đầu ĐÚNG hành động tiếp theo (đã tụ thì BẮN ngay ở giây 0, ghi "NO build-up"); sau cú lấy đà mọi khung là tốc độ cao, nhịp 1–1.5s |
+| 18/12 | Viết câu lệnh bắn tia mà KHÔNG tra kho cảnh key (`ban-tia`, `do-tia` — anh đã gửi rất nhiều mẫu tia) | Bỏ bước 1 của checklist 🎬 | LUÔN chạy `canh-key.js <loại>` trước khi viết câu lệnh, chép đúng ý thẻ (vd ban-1 nón NGANG khổng lồ, ban-2 tia bắn thẳng vào máy → trắng 2–3 khung) |
