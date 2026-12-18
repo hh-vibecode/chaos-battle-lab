@@ -57,3 +57,4 @@ Câu lệnh: `tools/anime2d/fin2_1fg/kehoach_1g_v3.py` → `out/fin2-1fg/c1g/v3/
 - **C4 đỡ tia** — ảnh đầu = khung cuối clip C2 (chạy SAU C2), giữa clip qua khung n34 anh duyệt (đẩy tay), ảnh cuối = n33 (anh: "c4 lấy ảnh đỡ tách đôi làm cuối"):
   `kling.js --noi-tu out/fin2-1fg/1g-moi/C2.mp4 --end out/fin2-1fg/key2/n33.png --prompt-file out/fin2-1fg/c1g/v3/C4.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C4.mp4 --go`
 - Đã loại: ảnh cuối C4 GPT tự vẽ (anh: "chán, có khung chắn sẵn rồi") → luôn dùng khung chắn anh đã duyệt. C3 tầm vóc bỏ. Ảnh cuối C2 bỏ.
+- ✅ ĐÃ CHẠY 18/12 tối (tháng $3.38/$20): `out/fin2-1fg/1g-moi/C2.mp4` (biến thân, đẹp; mặt giây 7–8 hơi lệch mẫu) + `C4.mp4` (đỡ tia, kết n33; lỗi: tia tới là quả cầu đỏ, loé sáng ôm người chưa đủ, tay cận mảnh). Cả 2 trên Lab f2-1g + Desktop. CHỜ ANH DUYỆT → ghép 1G = C1 + C2 + C4.
