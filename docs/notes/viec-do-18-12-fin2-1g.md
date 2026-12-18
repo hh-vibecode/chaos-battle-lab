@@ -42,3 +42,5 @@ Luật mới anh dặn: ảnh nạp vào thể hiện rõ style + nhân vật c�
 - C4 tầm vóc: chó giữa hai chân, đưa tay chắn (người khổng lồ + chó) — ảnh đầu n23 CÒN Friend to ở cuối đường → GPT sửa bỏ Friend trước khi chạy.
 - C5 đỡ tia, xẻ đôi, ánh sáng nuốt trọn (1 nhân vật + tia) — ảnh đầu n34. Đạt.
 Clip phần 2 cũ trên fal (mục 1) vẫn lấy về được miễn phí để so.
+
+**Bản 2 (anh 18/12 tối):** GỘP C2 + C3 thành 1 phần BIẾN THÂN 15s ($0.73, ảnh đầu n20, 8 nhịp: xương đứng dậy → bóp mái nhà → sợi đỏ ở sọ → cơ bò lên → người cơ → da tràn → mặt → người khổng lồ đứng thẳng) — anh chốt 15s hay 10s. Còn 4 phần: C1 (cũ, OK) · C2 biến thân · C3 tầm vóc (n23 cần bỏ Friend) · C4 đỡ tia. Câu lệnh nén phần chung, nhịp chi tiết hơn (anh chê sơ sài). Mới tạo 3 phần ≈ $1.71.
