@@ -89,7 +89,7 @@ P.append(dict(so='C4', ten='Đỡ tia (anh bỏ C3, C2 sang thẳng C4): quay v�
   "3.0–4.0s: hard cut, close-up of his two open palms from behind, fingers spread. ACTION: the beam SLAMS into them with crushing weight, fingers bending back, wrists buckling: one inverted black-and-white impact frame, a shockwave ring blasts through the clouds. CAMERA: hit-stop, then violent shake.",
   "4.0–5.0s: hard cut, low behind his heels. ACTION: he is shoved back: his boots slide carving deep furrows, the asphalt ripping up in slabs; his knees bend, every back muscle bulging and trembling, veins swelling. CAMERA: violent shake, tilt up.",
   "5.0–6.5s: hard cut, over the chained dog's shoulder, tiny between the giant's heels. ACTION: blinding light pours around the giant's silhouette; the dog stays in his shadow, ears blown back. CAMERA: push in.",
-  "6.5–8.0s: hard cut, extreme close-up of the colossus's face in profile. ACTION: light burning his skin white, teeth gritted, a vein throbbing on his temple, eyes narrowed but still cold, sweat turning to steam. CAMERA: fast push in, shaking.",
+  "6.5–8.0s: hard cut, extreme close-up of the colossus's face in profile. ACTION: light burning his skin white, teeth gritted, a vein throbbing on his temple, eyes narrowed but still cold. CAMERA: fast push in, shaking.",
   "8.0–10.0s: hard cut, high aerial from behind him. ACTION: with a last heave he pushes forward and the beam RIPS IN TWO at his palms, the two halves tearing past both his sides and carving burning trenches through the city; the glare at his palms FLARES and wraps around his whole body in light, as if it cannot be held back. Ends exactly as @image_2. CAMERA: violent shake, then hold.",
  ],
  vi=[
@@ -143,7 +143,7 @@ def build(p, lang):
     t = (glob(lang, p['mood'][i], p['light'][i], p['mp'][i], p['cuoi'] is not None) + "\n" + head + "\n" + "\n".join(C[k][i] for k in p['nv']) + "\n" + p['only'][i] + "\n" + SET[i] + "\n" + p['fx'][i] + "\n\n"
          + ("[TIMESTAMPED CHOREOGRAPHY]\n" if lang == 'en' else "[KỊCH BẢN THEO GIÂY]\n") + "\n".join(p[lang]) + "\n\n"
          + ("[SOUND & EXCLUSION]\n" if lang == 'en' else "[TIẾNG & LOẠI TRỪ]\n") + p['snd'][i]
-         + (" Sound effects only. No music, no voice, no dialogue.\n" if lang == 'en' else " Chỉ tiếng hiệu ứng. Không nhạc, không giọng, không thoại.\n") + EXC[i] + "\n")
+         + (" Sound effects only. No background music, no music, no voice, no dialogue, no singing.\n" if lang == 'en' else " Chỉ tiếng hiệu ứng. Không nhạc, không giọng, không thoại.\n") + EXC[i] + "\n")
     return t
 
 kh = [{'so': 'C1', 'ten': 'Chắn đường + cắn tay + sét (anh đã OK)', 'giay': 10, 'nhip': 'nhịp 24 hình/giây', 'keys': ['mg-10'], 'video': 'clip-c1',
