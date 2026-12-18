@@ -14,7 +14,7 @@ Phần 2 — kịch bản: "Chill ấn hoa vào trán Depressed, sự thật tr�
   press  2.5s   CẬN mặt Depressed (nằm ngửa, nhìn từ trên xuống, mắt lim dim, bị thương): hoa trên trán TAN thành ánh sáng, các vệt sáng hút VÀO trán
   open   1.25s  CẮT CỨNG: mắt MỞ BỪNG (ảnh GPT sửa đúng mắt), máy giật vào + rung, vạch tập trung kiểu manga
   flood  1.5s   vân sáng toả từ trán ra khắp mặt, máy đẩy vào mắt → TRẮNG XOÁ (nối 3C: ký ức Friend hiện ra từ màu trắng)
-  (ảnh: assets/img/cine/FIN_3B_DP_CAN1 / _CAN2; mèo nằm bị thương FIN_3B_DP_NAM vẽ từ mẫu anime mau_dep)
+  (ảnh: assets/img/cine/FIN_3B_DP_CAN1 / _CAN2; mèo nằm FIN_3B_DP_NAM: cả 3 vẽ từ ảnh meme GỐC, không phải nét anime)
 Bố cục: Depressed TRÁI nằm ngửa (đầu bên phải, gần Chill), Chill PHẢI nhìn trái (ảnh gốc Chill quay trái).
 
     python3 tools/anime2d/canh_fin2_3b.py out/fin2_3b.mp4
@@ -28,8 +28,8 @@ PINK = (255, 170, 205); LIGHT = (255, 236, 226); RIB = (255, 214, 232)
 
 # ---------- diễn viên (ảnh gốc) ----------
 CH = S('chillguy', 'red')                                            # Chill ảnh thường, quay trái (về phía Depressed)
-DP = S('cine:FIN_3B_DP_NAM.png', 'red', maxh=700)                    # nằm NGỬA kiểu anime (mẫu mau_dep), đầu bên phải, mặt nhìn lên trời
-DP_FACE = (.80, .20)                                                 # trán (giữa 2 tai) — hoa đáp đây, vẫn thấy mắt
+DP = S('cine:FIN_3B_DP_NAM.png', 'red', maxh=700)                    # DÁNG nằm kiểu anime, HÌNH vẽ từ ảnh meme gốc (avatar depressedcat), đầu bên phải, mặt nhìn lên trời
+DP_FACE = (0.813, 0.221)                                             # trán (vệt cam giữa 2 tai) — hoa đáp đây
 CH_UP = S('cine:FIN_3B_CHILL_UP.png', 'red')                         # giơ 1 tay ngửa lòng bàn tay lên trời
 CH_DROP = S('cine:FIN_3B_CHILL_DROP.png', 'red')                     # cúi người, tay đưa ra phía trái thả hoa
 def _palm(spr):   # lòng bàn tay giơ lên = điểm cao nhất trong 25% bề ngang bên trái (tỉ lệ fx, fy)
@@ -211,7 +211,7 @@ def s_give(t, f):
 
 # ---------- PHẦN 2: cận mặt — sự thật tràn vào ----------
 def _plate(n): return cover(Image.open(os.path.join(CINE, n)).convert('RGB'), 1.0)
-CAN1, CAN2 = _plate('FIN_3B_DP_CAN1.png'), _plate('FIN_3B_DP_CAN2.png')   # cận mặt nằm ngửa: mắt lim dim / mắt mở bừng
+CAN1, CAN2 = _plate('FIN_3B_DP_CAN1.webp'), _plate('FIN_3B_DP_CAN2.webp')   # cận mặt nằm ngửa: mắt lim dim / mắt mở bừng
 FH1, FH2 = (.50, .20), (.50, .21)                                         # trán (tỉ lệ ảnh) — chỗ hoa nằm
 GOLD = (255, 238, 214)
 

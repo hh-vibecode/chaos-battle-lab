@@ -73,7 +73,7 @@ def s_tha(t, f):
 # slide 5–6: cận mặt lim dim → BẬT mắt mở to → trắng (nối 3C)
 def s_can(t, f): return xong(cam(CAN1, 1.06, .5, .42), t)
 def s_mo(t, f):
-    img = xong(cam(CAN2, 1.06 * pop(t, k=.07), .5, .44), t)
+    img = xong(cam(CAN2, 1.06 * pop(t, k=.07), .5, .42), t)
     return white(img, (0, .35, .7, 1)[min(3, max(0, int((t - 33) // 3)))]) if t >= 33 else img
 
 FN = dict(goi=s_goi, troi=s_troi, hung=s_hung, tha=s_tha, can=s_can, mo=s_mo)
