@@ -134,7 +134,7 @@ P.append(dict(so='C5', ten='Tay cháy tan dần → tia chạm người, nổ lo
       "TIẾNG: tia gầm ở 0s; tiếng cháy xèo xèo, lách tách + tro vụn ở 1s; tiếng gầm dâng ở 2.5s; bỗng lặng ù ở 3.5s; nổ cực lớn trầm sâu ở 4.5s; sóng xung kích rền xa dần ở 5.5s; gió + xích lách cách ở 6.5s; gần như im lặng, tro rơi, gió nhẹ ở 8s."),
 ))
 
-XONG = {'C2', 'C4'}  # clip đã chạy, anh duyệt 18/12
+XONG = {'C2', 'C4', 'C5'}  # clip đã chạy, anh duyệt 18/12
 
 def build(p, lang):
     i = 0 if lang == 'en' else 1
