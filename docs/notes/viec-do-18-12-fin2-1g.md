@@ -58,3 +58,6 @@ Câu lệnh: `tools/anime2d/fin2_1fg/kehoach_1g_v3.py` → `out/fin2-1fg/c1g/v3/
   `kling.js --noi-tu out/fin2-1fg/1g-moi/C2.mp4 --end out/fin2-1fg/key2/n33.png --prompt-file out/fin2-1fg/c1g/v3/C4.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C4.mp4 --go`
 - Đã loại: ảnh cuối C4 GPT tự vẽ (anh: "chán, có khung chắn sẵn rồi") → luôn dùng khung chắn anh đã duyệt. C3 tầm vóc bỏ. Ảnh cuối C2 bỏ.
 - ✅ ĐÃ CHẠY 18/12 tối (tháng $3.38/$20): `out/fin2-1fg/1g-moi/C2.mp4` (biến thân, đẹp; mặt giây 7–8 hơi lệch mẫu) + `C4.mp4` (đỡ tia, kết n33; lỗi: tia tới là quả cầu đỏ, loé sáng ôm người chưa đủ, tay cận mảnh). Cả 2 trên Lab f2-1g + Desktop. CHỜ ANH DUYỆT → ghép 1G = C1 + C2 + C4.
+- C4 ANH DUYỆT 18/12 ("ok rồi"). Anh thêm **C5** (khép cảnh 1G, sau đó sang cảnh hoá Chaos): từ khung tia xẻ đôi → cận tay cháy tróc da → cơ → xương → tro, tan dần → tia chạm ngực, nổ loé sáng → vòm sáng quét thành phố → khói cuộn qua chú chó → khói tan, chỉ còn hố trống, người khổng lồ biến mất, giữ khung lặng. Ảnh đầu = khung cuối C4, KHÔNG ảnh cuối. Câu lệnh trong `kehoach_1g_v3.py` (đã lên Lab). Chờ anh gật để chạy ($0.49):
+  `kling.js --noi-tu out/fin2-1fg/1g-moi/C4.mp4 --prompt-file out/fin2-1fg/c1g/v3/C5.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C5.mp4 --go`
+  Xong C5 → ghép 1G = C1 + C2 + C4 + C5.

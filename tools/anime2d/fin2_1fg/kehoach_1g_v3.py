@@ -106,6 +106,36 @@ P.append(dict(so='C4', ten='Đỡ tia (anh bỏ C3, C2 sang thẳng C4): quay v�
       "TIẾNG: hơi nước xì + tiếng gầm từ phía bắc dâng lên ở 0s; hai cú bốt dậm cực nặng ở 1s; cú trầm cực nặng + nứt chát ở 3s; bốt nghiến mặt đường ở 4s; gió rít ở 5s; cơ gồng + xương kêu răng rắc ở 4s; tiếng gầm lên đỉnh, rồi tiếng rít xé khi tia bị chẻ + loé chói ở 8s, nhà sập."),
 ))
 
+P.append(dict(so='C5', ten='Tay cháy tan dần → tia chạm người, nổ loé sáng → khói tan, người khổng lồ biến mất', dau=None, cuoi=None, video='clip-c5', nv=['to', 'dog'],
+ ghi='Anh 18/12: "làm thêm c5: từ đỡ tách chéo đến zoom tay bị đốt cháy biến mất dần, chạm vào người giga thì nổ tung loé sáng, rồi khi tan khói thì tan biến. Là xong hết cảnh, đến cảnh hoá Chaos". Ảnh đầu = khung cuối clip C4 (--noi-tu), KHÔNG ảnh cuối (Kling tự diễn). Kết theo thẻ hau-1: chậm - nhanh - chậm, giữ khung đứng yên nhìn hậu quả.',
+ mood=('overwhelming, tragic, then dead silent', 'áp đảo, bi tráng, rồi lặng ngắt'), light=GLARE, mp=MAP2,
+ only=('Only these two characters. The colossus is destroyed in this clip and is NOT there at the end.', 'Chỉ 2 nhân vật này. Người khổng lồ bị huỷ trong clip này và KHÔNG còn ở cuối.'), fx=BEAM,
+ en=[
+  "0.0–1.0s: exactly @image_1, the beam split at his palms. NO pause: the beam presses harder, it is a colossal horizontal cone, never a ball; his palms start to glow and smoke. CAMERA: hard shake.",
+  "1.0–2.5s: hard cut, extreme close-up of his huge thick fingers and palm from the side, as big as a building. ACTION: the grey skin burns away layer by layer: skin peels to red muscle, muscle to white bone, then the fingers crumble into glowing ash and vanish, flakes streaming backward in the light. CAMERA: slow push in.",
+  "2.5–3.5s: hard cut, behind his shoulder. ACTION: his forearms dissolve into ash up to the elbows; the beam is no longer split and pushes straight through toward his chest. CAMERA: whip push in.",
+  "3.5–4.5s: hard cut, extreme close-up of his face in profile (short dark hair, short beard). ACTION: still calm, he does not look away, the white light filling his face. CAMERA: slow push in, the only still moment.",
+  "4.5–5.5s: hard cut, wide from behind. ACTION: the beam touches his chest and his whole body ERUPTS in a blinding explosion: two pure white frames, then a dome of white light swallows the avenue. CAMERA: hit-stop, violent shake.",
+  "5.5–6.5s: hard cut, extreme high aerial over the ruined city. ACTION: a gigantic dome of light and a shockwave ring sweep across the city, clouds blasted away. CAMERA: shake, slow rise.",
+  "6.5–8.0s: hard cut, low behind the small chained dog. ACTION: a wall of smoke and steam rolls past him, ash and embers flying, the chains rattling. CAMERA: shake fading.",
+  "8.0–10.0s: hard cut, the same low angle, total stillness. ACTION: the smoke slowly thins: where the colossus stood there is only an empty smoking crater across the avenue, ash flakes drifting down; nothing of him remains. The dog stands alone, chained, staring. CAMERA: completely still, hold.",
+ ],
+ vi=[
+  "0.0–1.0s: đúng @image_1, tia xẻ đôi tại lòng bàn tay. KHÔNG dừng: tia ép mạnh hơn, là hình nón ngang khổng lồ, không bao giờ là quả cầu; lòng bàn tay bắt đầu đỏ rực và bốc khói. MÁY: rung mạnh.",
+  "1.0–2.5s: cắt, cực cận ngón tay to dày + lòng bàn tay nhìn ngang, to như toà nhà. HÀNH ĐỘNG: da xám cháy tróc từng lớp: da bong lộ cơ đỏ, cơ cháy lộ xương trắng, rồi ngón tay vỡ vụn thành tro rực và tan biến, tàn tro bay ngược trong ánh sáng. MÁY: đẩy chậm vào.",
+  "2.5–3.5s: cắt, sau vai anh. HÀNH ĐỘNG: hai cẳng tay tan thành tro tới khuỷu; tia hết bị xẻ, xuyên thẳng về phía ngực anh. MÁY: đẩy vụt vào.",
+  "3.5–4.5s: cắt, cực cận mặt nhìn nghiêng (tóc đen ngắn, râu ngắn). HÀNH ĐỘNG: vẫn bình thản, không quay đi, ánh trắng tràn kín mặt. MÁY: đẩy chậm, khoảnh khắc lặng duy nhất.",
+  "4.5–5.5s: cắt, toàn cảnh sau lưng. HÀNH ĐỘNG: tia chạm ngực, cả người anh NỔ TUNG loé sáng chói: 2 khung trắng tinh, rồi vòm sáng trắng nuốt cả đại lộ. MÁY: khựng, rung dữ dội.",
+  "5.5–6.5s: cắt, trên cao cực xa nhìn xuống thành phố. HÀNH ĐỘNG: vòm sáng khổng lồ + vòng xung kích quét qua thành phố, mây bị thổi tung. MÁY: rung, nâng chậm.",
+  "6.5–8.0s: cắt, thấp sau lưng chú chó bị xích bé nhỏ. HÀNH ĐỘNG: bức tường khói + hơi nước cuộn qua nó, tro và tàn lửa bay, xích lách cách. MÁY: rung tắt dần.",
+  "8.0–10.0s: cắt, cùng góc thấp, tĩnh lặng hoàn toàn. HÀNH ĐỘNG: khói mỏng dần: chỗ người khổng lồ đứng chỉ còn hố trống bốc khói ngang đại lộ, tro rơi lả tả; không còn gì của anh. Chú chó đứng một mình, bị xích, nhìn trân trối. MÁY: đứng yên hẳn, giữ.",
+ ],
+ snd=("SOUND: the beam's roar at 0s; sizzling, crackling burn and crumbling ash at 1s; the roar surging at 2.5s; a sudden muffled hush at 3.5s; a colossal explosion with deep bass at 4.5s; the shockwave rumble rolling away at 5.5s; wind and rattling chains at 6.5s; near silence with falling ash and a faint wind at 8s.",
+      "TIẾNG: tia gầm ở 0s; tiếng cháy xèo xèo, lách tách + tro vụn ở 1s; tiếng gầm dâng ở 2.5s; bỗng lặng ù ở 3.5s; nổ cực lớn trầm sâu ở 4.5s; sóng xung kích rền xa dần ở 5.5s; gió + xích lách cách ở 6.5s; gần như im lặng, tro rơi, gió nhẹ ở 8s."),
+))
+
+XONG = {'C2', 'C4'}  # clip đã chạy, anh duyệt 18/12
+
 def build(p, lang):
     i = 0 if lang == 'en' else 1
     head = ("[CHARACTER LOCK] (copy exactly from the two images, never redesign, same design in every shot)" if lang == 'en'
@@ -126,6 +156,6 @@ for p in P:
     open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en)
     open(f"{D}/{p['so']}.vi.txt", 'w', encoding='utf-8').write(vi)
     kh.append({'so': p['so'], 'ten': p['ten'], 'giay': GIAY, 'nhip': 'nhịp 24 hình/giây', 'keys': [x for x in (p['dau'], p['cuoi']) if x], **({'noi': True} if p['dau'] is None else {}),
-               'model': 'Kling 4.5 · nháp 480p · ' + ('ảnh đầu + ảnh cuối' if p['cuoi'] else 'chỉ ảnh đầu'), 'usd': round(GIAY * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'cho', 'ghi': p['ghi']})
+               'model': 'Kling 4.5 · nháp 480p · ' + ('ảnh đầu + ảnh cuối' if p['cuoi'] else 'chỉ ảnh đầu'), 'usd': round(GIAY * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'xong' if p['so'] in XONG else 'cho', 'ghi': p['ghi'], **({'video': p['video']} if p['so'] in XONG else {})})
 json.dump(kh, open(os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-1g_v3.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('2 phần mới:', round(2 * GIAY * 0.049, 2), 'USD')
+print('C5 mới:', round(1 * GIAY * 0.049, 2), 'USD')
