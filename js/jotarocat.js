@@ -25,7 +25,7 @@ const JT = { FIRST: 40, CALL: 47,   // hô "Star Platinum: The World!" (giọng 
   //   → TELE sau lưng địch 212 · ORA liên thanh 233–398 (2.75s, từ nhấn +173; 13 cú dame theo nốt móc đơn) · 398–414 Stand rút tay gồng, im tiếng · cú cuối 414 (+354) · đứng hình 0.65s · chạy lại 476
   U_YARE: 26, U_MUS: 60, U_C0: 20, U_C1: 70, U_STAR: 77, U_RISE: 86, U_D0: 116, U_D1: 123, U_R0: 144, U_STEP: 3600 / 139.7 / 4, U_N: 13, U_RE: 309, U_FIN: 325, U_RS: 364, U_END: 387,
   // (anh 18/12) yare xong → Stand hiện 1 LẦN trong 1 khung 86–116 (0.5s), BỎ cắt 3 + khung âm bản nhấp nháy · nhạc jt_theme đã cắt bỏ 1.48s đầu → nhấn +173 / +354 cũ giờ ở +84 / +265 = ORA 144 / cú cuối 325
-  U_DMG: 10, U_FIN_DMG: 70, U_KB: 70, FLY_SPD: 42, FLY_OUT: 0.12, FLY_T: 40, FLY_SPIN: 0.17, HOPS: 15,   // chiêu cuối tổng 13×10 + 70 = 200 · bay ra ngoài (anh 18/12): VỤT NHƯ ĐẠN ×3 tốc cũ, lộn vòng, vẫn khống chế cứng (không chiêu, ảnh động đứng 1 khung), KHÔNG vỡ viền, qua mép sân 0.12 bề ngang là xong
+  U_DMG: 10, U_FIN_DMG: 70, U_KB: 70, FLY_SPD: 28, FLY_OUT: 0.2, FLY_T: 50, FLY_SPIN: 0.17, HOPS: 15,   // chiêu cuối tổng 13×10 + 70 = 200 · bay ra ngoài (anh 18/12): VỤT NHANH ×2 tốc cũ, lộn vòng, vẫn khống chế cứng (không chiêu, ảnh động đứng 1 khung), PHÁ VỠ viền rồi bay tiếp không khựng, qua mép sân 0.2 bề ngang là xong
   CAM_Z: 0.6, CAM_AFTER: 30 };   // máy lùi lúc địch bay ra ngoài · giữ thêm 0.5s sau khi vỡ
 const JT_IMG = {};
 for (const [k, s] of [['stand', 'JT_STAND'], ['atk', 'JT_STAND_ATK'], ['arm', 'JT_ARM'], ['cs', 'JT_CINE_SIDE'], ['cf', 'JT_CINE_FRONT'], ['cg', 'JT_CINE_STAND']]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/jotarocat/' + s + '.webp'; JT_IMG[k] = im; }
@@ -144,7 +144,11 @@ function _jtWorldTick() {
   // địch bị đấm bay ra ngoài sân (chết lúc thời gian chạy lại)
   for (const o of fighters) { const F = o._jtFly; if (!F) continue; F.t++; const u = _jtU();
     F.x += F.vx; F.y += F.vy; F.rot += F.sp; o.x = F.x; o.y = F.y; o.vx = 0; o.vy = 0; o.stun = Math.max(o.stun || 0, 2);
-    jtFx.push({ k: 'ghost', o, x: F.x, y: F.y, r: F.rot, t: 0, T: 7 });   // (anh 18/12) văng NHANH NHƯ ĐẠN, bay thẳng ra ngoài, KHÔNG vỡ viền: bóng mờ mỗi tick thành vệt
+    jtFx.push({ k: 'ghost', o, x: F.x, y: F.y, r: F.rot, t: 0, T: 7 });   // (anh 18/12) văng NHANH NHƯ ĐẠN, PHÁ VỠ viền sân rồi bay tiếp luôn (không khựng, không giảm tốc): bóng mờ mỗi tick thành vệt
+    const out = o.x < 0 ? 'l' : o.x > W ? 'r' : o.y < 0 ? 't' : o.y > H ? 'b' : null;
+    if (out && !F.br) { F.br = true; const N = typeof GC_EDGE_N !== 'undefined' ? GC_EDGE_N : 10, hz = out === 't' || out === 'b', L = hz ? W : H, al = hz ? o.x : o.y, i0 = Math.max(0, Math.min(N - 1, Math.floor(al / (L / N))));
+      if (typeof _gcEdgeBreak === 'function') for (const i of [i0 - 1, i0, i0 + 1]) if (i >= 0 && i < N) _gcEdgeBreak(out, i, F.src || o, i !== i0);
+      addShake(14, 16); playSample('se_wall_break', 0.9, 0.6); }
     if (F.t > JT.FLY_T || o.x < -W * JT.FLY_OUT || o.x > W * (1 + JT.FLY_OUT) || o.y < -W * JT.FLY_OUT || o.y > H + W * JT.FLY_OUT) { o._jtFlyEnd = tick; o._jtFly = null; o._jtKill = false; if (!o.dead) { if (typeof _susEject === 'function') _susEject(o, F.src); else o.takeDamage(o.hp + 1, F.src); } } }
   for (const f of fighters) if (f.type === 'jotarocat' && !f.dead) _jtStandStep(f);
   for (let i = jtFx.length - 1; i >= 0; i--) { const p = jtFx[i];
