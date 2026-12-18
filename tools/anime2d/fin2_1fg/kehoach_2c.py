@@ -26,7 +26,7 @@ BEAST = ("- THE BEAST: a huge black furry monster with TWO arms (both always vis
          "Twice the cat's height. Silent and calm, a slight grin.")
 CAT = ("- THE CAT: a grey striped tabby cat drawn in greyscale, half-closed tired eyes that glow PURPLE with ringed pupils, long black high-collared cloak with red clouds "
        "and a red seam, small paws. Same face in every close-up.")
-CHUD = ("- THE MAN WITH THE CHAIN: a young man with short spiky dark hair and thin rectangular glasses, gritted teeth, long black high-collared cloak with red clouds "
+CHUD = ("- THE MAN WITH THE CHAIN: a young man with exactly the face in @image_1: short spiky dark hair, thick angry eyebrows, thin rectangular glasses, squarish jaw, gritted teeth, long black high-collared cloak with red clouds "
         "over a dark t-shirt, dark baggy trousers, sandals; he holds a long heavy iron chain.")
 SET = "SETTING: a ruined city street of smashed concrete buildings, rubble, dust, pale grey sky. Only these two characters."
 EXC_SND = "Sound effects only. No background music, no music, no voice, no dialogue, no singing."
@@ -47,11 +47,11 @@ PH['C1'] = dict(ten='Đấm bay lên trời → dậm đất bật theo → comb
   snd="SOUND: glass shatter + heavy uppercut at 0s; ground stomp + rock crack + launch whoosh at 1s; elbow body blow at 2s; rapid-fire heavy punch impacts at 3s; wind rush at 4.5s; huge kick impact + air burst at 5.5s; rising meteor roar at 6.5s; massive explosion + rumble at 8s; settling debris and heavy panting breaths at 9s.")
 PH['C2'] = dict(ten='Xích từ xa lao tới → Chaos quay lại chộp → giật Chud bay lên → quật đáp mạnh chỗ khác', giay=8, dau='dau-c2',
   hai="the man with the chain is on a rooftop to the WEST (screen-left), the beast stands in the street to the EAST (screen-right) at the edge of a crater.",
-  lock=[BEAST, CHUD], beats="""0.0–1.0s: exactly @image_1, instantly moving: the man finishes hurling the heavy iron chain; it whips out across the ruins toward the beast. CAMERA: fast push forward.
+  lock=[BEAST, CHUD], beats="""0.0–1.0s: exactly @image_1, instantly moving: gripping the heavy iron chain in BOTH fists, the man whips it out across the ruins toward the beast; he never lets go of his end. CAMERA: fast push forward.
 1.0–2.0s: hard cut. ACTION: the camera rides right behind the chain tip as it zooms low over the rubble straight at the beast's back, in under one second. CAMERA: fast tracking zoom.
 2.0–3.0s: hard cut, close-up of the beast's head from behind. ACTION: one pointed ear twitches, his glowing white eye slides toward the sound. CAMERA: still.
 3.0–4.0s: hard cut, medium shot. ACTION: he spins around and catches the chain in one clawed hand an instant before it hits, the chain snaps tight, sparks. CAMERA: whip pan, freeze 2 frames on the catch.
-4.0–5.0s: hard cut, close-up of the man on the rooftop. ACTION: his glasses glint, his face goes pale, his feet slide on the edge as the chain jerks. CAMERA: shake.
+4.0–5.0s: hard cut, close-up of the man on the rooftop. ACTION: still gripping the chain in both fists, his glasses glint, his face goes pale, his feet slide on the edge as the chain jerks. CAMERA: shake.
 5.0–6.0s: hard cut, wide side view. ACTION: the beast yanks the chain once; the man is ripped off the rooftop and flies high into the air on the end of the chain, flailing, in under half a second. CAMERA: whip tilt up.
 6.0–8.0s: hard cut, wide low angle. ACTION: the beast swings him in a huge arc over his head and slams him down hard in another spot far away; a massive impact, a column of dust and rubble, the ground cracks; the chain falls slack. CAMERA: follows the arc, violent shake, then hold.""",
   snd="SOUND: chain whipping through air at 0s; chain rattle rushing past at 1s; soft ear flick at 2s; sharp chain catch + clank at 3s; metal strain + feet scraping at 4s; violent chain yank + whoosh at 5s; heavy ground slam + concrete burst at 6s, chain dropping at 7s.")
@@ -81,11 +81,11 @@ PH['C1']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: nắm đ
 PH['C1']['vi_tieng'] = "TIẾNG: vỡ kính + cú móc nặng 0s; dậm đất + đá nứt + vút lên 1s; cú chỏ vào thân 2s; tràng cú đấm nặng dồn dập 3s; gió rít 4.5s; cú đá cực mạnh + nổ không khí 5.5s; tiếng gầm sao băng dâng lên 6.5s; nổ lớn + rền 8s; đá lắng + tiếng thở dốc nặng nề 9s."
 PH['C2']['vi_nv'] = ['BEAST', 'CHUD']
 PH['C2']['vi_map'] = "BẢN ĐỒ: Chud trên mái nhà phía TÂY (bên trái), Chaos đứng dưới phố phía ĐÔNG (bên phải) bên miệng hố."
-PH['C2']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: Chud vừa vung xong xích sắt nặng, xích quất vút qua phế tích về phía Chaos. MÁY: đẩy nhanh tới.
+PH['C2']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: Chud nắm chặt xích sắt nặng bằng CẢ HAI TAY, quất vút qua phế tích về phía Chaos; không bao giờ buông đầu xích của mình. MÁY: đẩy nhanh tới.
 1.0–2.0s: cắt. Máy bám ngay sau đầu xích khi nó lao sát trên đống đổ nát, thẳng vào lưng Chaos, trong chưa tới 1 giây. MÁY: bám theo + zoom nhanh.
 2.0–3.0s: cắt, cận đầu Chaos từ phía sau. Một tai nhọn giật khẽ, mắt trắng phát sáng liếc về phía tiếng động. MÁY: đứng.
 3.0–4.0s: cắt, trung cảnh. Chaos xoay người chộp gọn đầu xích bằng một tay vuốt ngay trước khi trúng, xích căng phựt, toé lửa. MÁY: lia vụt, khựng 2 khung lúc chộp.
-4.0–5.0s: cắt, cận Chud trên mái nhà. Kính loé sáng, mặt tái đi, chân trượt trên mép mái khi xích giật. MÁY: rung.
+4.0–5.0s: cắt, cận Chud trên mái nhà. Hai tay vẫn nắm chặt xích, kính loé sáng, mặt tái đi, chân trượt trên mép mái khi xích giật. MÁY: rung.
 5.0–6.0s: cắt, toàn cảnh ngang. Chaos giật xích một cái; Chud bị lôi bật khỏi mái nhà, bay vút lên trời ở đầu xích, chới với, trong chưa tới nửa giây. MÁY: hất lên.
 6.0–8.0s: cắt, toàn cảnh góc thấp. Chaos quay Chud thành vòng cung lớn qua đầu rồi quật đáp mạnh xuống một chỗ khác ở xa; va chạm cực mạnh, cột bụi đá, mặt đất nứt; xích rơi chùng xuống. MÁY: theo vòng cung, rung mạnh, rồi giữ."""
 PH['C2']['vi_tieng'] = "TIẾNG: xích quất gió 0s; xích rít lướt qua 1s; tai giật khẽ 2s; chộp xích + tiếng kim loại 3s; xích căng + chân trượt 4s; giật xích mạnh + vút 5s; quật xuống đất cực mạnh + bê tông vỡ 6s, xích rơi 7s."
