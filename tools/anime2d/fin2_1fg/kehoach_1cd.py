@@ -93,7 +93,7 @@ if __name__ == '__main__':
         open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en)
         row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': ['dau-moi'], 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049 + 1e-9, 2), 'tt': 'cho', 'cau_en': en,
                'tl': [{'tu': a, 'den': b, 'ke': k, 'may': m} for a, b, k, m, _ in p['nhip']]}
-        if os.path.exists(f"{D}/{p['so']}.mp4"): row.update(video='clip-moi', tt='dang')
+        if os.path.exists(f"{D}/{p['so']}.mp4"): row.update(video='clip-moi')
         f = f"{D}/{p['so']}.lab.json"; json.dump([row], open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         if '--thu' in sys.argv: continue
         lab('hoc', canh, p['hoc'])
