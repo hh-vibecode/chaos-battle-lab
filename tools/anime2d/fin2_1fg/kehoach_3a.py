@@ -18,7 +18,7 @@ def glob(giay, hai, mood):
             "MOTION & CAMERA: real weight, gravity and inertia; dust, pebbles and debris react to the force. No morphing, same designs in every shot.\n"
             f"MAP: {hai}\n\n")
 
-BEAST = ("- THE BEAST: a huge black furry monster with TWO arms (both always visible), wild black mane with white ink highlights, long blunt dog snout, tall pointed ears, "
+BEAST = ("- THE BEAST: a huge black furry monster with TWO arms (both always visible), wild black mane with white ink highlights, a WOLF-LIKE head with a LONG STRAIGHT NARROW MUZZLE ending in a black nose (NO horns, NO tusks, NOT a boar or pig), two tall upright pointed ears, "
          "small glowing WHITE eyes, a pale rope-like coil around his neck, torn white shirt shreds on his chest, massive muscles, black clawed hands, torn jeans, worn sneakers.")
 CAT = ("- THE CAT: a grey striped tabby cat drawn in greyscale, battered and exhausted, half-open eyes that glow PURPLE with ringed pupils, torn long black high-collared cloak "
        "with red clouds. Same face in every close-up.")
@@ -29,7 +29,7 @@ EXC = "EXCLUDE: no colour except purple and red, no 3D, no photoreal texture, no
 VI_CHUNG = ("[ĐỊNH HƯỚNG HÌNH ẢNH] @image_1 là khung đầu, theo đúng nét và nhân vật. Anime 2D vẽ tay kiểu TV Nhật, cắt cảnh, 16:9. Manga ĐEN TRẮNG như @image_1: tô xám phẳng, "
             "viền mực đậm, mảng đen lớn, trời xám nhạt, ít nét trên thân. Chỉ 2 màu: TÍM (chỉ ở mắt mèo) và ĐỎ (mây áo choàng, vệt đỏ rơi, sét đỏ mảnh trong aura đen). "
             "Mắt Chaos luôn TRẮNG, không bao giờ tím.\nCHUYỂN ĐỘNG & MÁY: có sức nặng, trọng lực, quán tính; bụi, sỏi, mảnh vỡ phản ứng theo lực. Không biến dạng.\n")
-VI_NV = ("- CHAOS (con thú): quái thú lông đen khổng lồ, LUÔN ĐỦ 2 TAY, bờm đen ánh trắng, mõm chó dài tù, tai nhọn cao, mắt TRẮNG phát sáng, vòng dây thừng quanh cổ, "
+VI_NV = ("- CHAOS (con thú): quái thú lông đen khổng lồ, LUÔN ĐỦ 2 TAY, bờm đen ánh trắng, đầu SÓI mõm dài thẳng hẹp chóp mũi đen (KHÔNG sừng, KHÔNG nanh heo, không phải heo rừng), 2 tai nhọn dựng cao, mắt TRẮNG phát sáng, vòng dây thừng quanh cổ, "
          "mảnh áo trắng rách trên ngực, cơ bắp cuồn cuộn, tay vuốt đen, jean rách, giày cũ.\n"
          "- DEPRESSED (con mèo): mèo mướp xám tô xám, tơi tả kiệt sức, mắt hé phát sáng TÍM con ngươi vòng tròn, áo choàng đen cổ cao mây đỏ rách. Cận mặt giữ đúng mặt.\n"
          "BỐI CẢNH: đáy và miệng một hố khổng lồ giữa thành phố đổ nát, đá vụn, bụi, trời xám nhạt. Chỉ 2 nhân vật này.")
@@ -43,7 +43,7 @@ FR = ("- THE THREE FRIENDS exactly as in @image_1: the orange-tan dog-headed man
 VI_FR = "- BA NGƯỜI BẠN đúng @image_1: Chill đầu chó cam vàng áo len xám; mèo trắng thanh lịch mắt xanh, môi đỏ, nơ xanh lớn; Depressed mèo mướp áo hoodie sáng màu, mắt thường, KHÔNG áo choàng."
 
 PH = {}
-PH['3A1'] = dict(ten='Mắt Chaos ánh bóng mèo nằm → nhảy vọt lên trời → tích lực vào tay → lao xuống (khung truyện đen trắng vẽ tay) → sát trúng thì loé trắng', giay=8, dau='dau-3a1',
+PH['3A1'] = dict(ten='(BẢN CŨ — chỉ GIỮ 0–1.5s cận mắt; từ 1.5s thay bằng 3A1b + 3A1c vì Chaos bị vẽ thành heo rừng) Mắt Chaos ánh bóng mèo nằm → nhảy vọt lên trời → tích lực vào tay → lao xuống (khung truyện đen trắng vẽ tay) → sát trúng thì loé trắng', giay=8, dau='dau-3a1',
   mood="cold and final, a silent wind-up, then a plunging finishing blow", lock=[BEAST, CAT], set=SET,
   hai="the cat lies at the bottom of the crater; the beast starts on the crater rim, leaps straight up into the sky and dives straight down onto the cat.",
   beats="""0.0–1.5s: exactly @image_1, instantly moving: extreme close-up of the beast's glowing white eye; in it, a tiny reflection of the cat lying broken at the bottom of the crater; the eye slowly narrows. CAMERA: slow push in.
@@ -59,6 +59,36 @@ PH['3A1'] = dict(ten='Mắt Chaos ánh bóng mèo nằm → nhảy vọt lên tr
 4.5–7.0s: cắt, cú lao xuống vẽ thành KHUNG TRUYỆN ĐEN TRẮNG VẼ TAY THÔ: nét cọ mực phác, tram dày, đường tốc độ đậm, viền khung truyện trượt qua. Chaos lao thẳng xuống, nắm đấm đi trước, cắt nhanh giữa các khung: nắm đấm, đôi mắt, mèo bên dưới gần dần. MÁY: lao theo.
 7.0–8.0s: cắt, cận cực sát từ góc nhìn của mèo. Nắm đấm sắp chạm, lấp kín khung, rồi tất cả loé trắng. MÁY: đứng.""",
   vi_tieng="TIẾNG: gió nhẹ + nhịp tim khe khẽ 0s; đất nổ + vút lên 1.5s; aura rền trầm + sét đỏ lách tách 3s; gió gào dâng lên khi lao xuống 4.5s; im bặt, chỉ còn tiếng ù cao nhẹ 7s.")
+# 3A1b / 3A1c không thấy mắt mèo → bỏ TÍM khỏi bảng màu (sổ lỗi 2C-C2: Kling gán màu nhấn cho nhân vật đang cận)
+NOPU = ("BLACK-AND-WHITE manga look exactly like @image_1: greyscale flat cel shading, bold black ink outlines, big solid black masses, pale grey sky, few lines on bodies. "
+        "The ONLY colour is BLOOD-RED (thin red lightning in the black aura, a few thin red streaks). NO purple anywhere in this clip. Never add other colours. The beast's eyes are always plain glowing WHITE.")
+VINOPU = "Manga ĐEN TRẮNG như @image_1: tô xám phẳng, viền mực đậm, mảng đen lớn, trời xám nhạt. Chỉ 1 màu ĐỎ (sét đỏ mảnh trong aura, vài vệt đỏ). KHÔNG có tím trong clip này. Mắt Chaos luôn TRẮNG."
+PH['3A1b'] = dict(ten='Trên trời: Chaos (SÓI) gồng tích lực vào nắm đấm, mây toạc thành vòng xoáy → lật đầu xuống → phóng thẳng xuống hố (nối sau 0–1.5s cận mắt của 3A1 cũ)', giay=5, dau='dau-3a1b',
+  mood="overwhelming, menacing build-up of power, then an explosive launch", lock=[BEAST], set="SETTING: high in a pale grey sky torn into a ring-shaped cloud vortex; far below, a huge crater in a ruined city. Only the beast is seen (the cat is only a tiny far figure in the crater).",
+  color=NOPU, vi_color=VINOPU,
+  hai="the beast is high in the sky right above the crater; the cat lies at the bottom of the crater far below; the beast will dive straight down.",
+  beats="""0.0–2.8s: exactly @image_1, instantly moving, a REAL HEAVY CHARGE: his whole body tenses and coils, the right fist drawn even further back; the black aura spirals in from the torn cloud ring and pours into the fist faster and faster, thin red lightning lashing around the knuckles, the fist swells; heavy shock rings pulse out from the fist, the cloud vortex spins and tears wider, dust and rubble far below are sucked up into the sky. CAMERA: close to him, a slow heavy orbit, the whole frame trembles with every pulse.
+2.8–3.6s: hard cut, close-up of his wolf head in three-quarter profile (long straight muzzle, black nose): the white eyes narrow, the fangs bare; he flips head-down toward the crater. CAMERA: snap zoom in.
+3.6–5.0s: hard cut, wide side view. ACTION: he kicks off the air and SHOOTS straight down fist-first, crossing the whole frame in under half a second, a white sonic ring bursts in the sky behind him with a black aura trail, the cloud vortex collapses into his wake. CAMERA: whip pan down.""",
+  snd="SOUND: a deep growing rumble and crackling red lightning at 0s, a heavy pulsing thump with each shock ring; a sharp hiss at 2.8s; a sonic boom and a tearing whoosh at 3.6s.",
+  vi_map="BẢN ĐỒ: Chaos trên trời ngay phía trên hố; mèo nằm dưới đáy hố rất xa bên dưới; Chaos sẽ lao thẳng xuống.", vi_nv=VI_NV.split("\n")[0] + "\nBỐI CẢNH: trên cao giữa trời xám toạc thành vòng xoáy mây; xa bên dưới là hố khổng lồ giữa thành phố đổ nát. Chỉ thấy Chaos (mèo chỉ là chấm nhỏ xa dưới hố).",
+  vi="""0.0–2.8s: đúng @image_1, chuyển động ngay, TÍCH LỰC NẶNG THẬT: cả thân gồng cứng, co lại, nắm đấm phải kéo ra sau thêm nữa; aura đen xoáy vào từ vòng mây toạc, dồn vào nắm đấm mỗi lúc một nhanh, sét đỏ quất quanh khớp tay, nắm đấm phình lên; từng vòng chấn động nặng bật ra từ nắm đấm, vòng xoáy mây quay và toạc rộng thêm, bụi đá xa bên dưới bị hút ngược lên trời. MÁY: sát Chaos, xoay chậm nặng nề quanh, cả khung rung theo mỗi nhịp.
+2.8–3.6s: cắt, cận đầu sói nghiêng 3/4 (mõm dài thẳng, mũi đen): mắt trắng nheo lại, nhe nanh; lật người chúi đầu xuống hố. MÁY: zoom giật vào.
+3.6–5.0s: cắt, toàn cảnh ngang. Đạp vào không khí, PHÓNG thẳng xuống, nắm đấm đi trước, vượt hết khung trong chưa tới nửa giây, vòng nổ âm thanh trắng bùng trên trời phía sau kèm vệt aura đen, vòng xoáy mây sụp theo. MÁY: lia giật xuống.""",
+  vi_tieng="TIẾNG: rền trầm lớn dần + sét đỏ lách tách 0s, mỗi vòng chấn động một tiếng thịch nặng; tiếng rít 2.8s; nổ âm thanh + vút xé gió 3.6s.")
+PH['3A1c'] = dict(ten='Lao xuống: CẮT CHỚP QUA LẠI góc nhìn mèo dưới hố (nắm đấm lao tới, mỗi lần to hơn) ↔ cận mặt sói, nhanh dần → nắm đấm phủ kín → LOÉ TRẮNG (ký ức chèn đúng chỗ loé)', giay=5, dau='dau-3a1c',
+  mood="unbearable tension, rapid-fire cutting faster and faster", lock=[BEAST], set="SETTING: the sky above the crater, rough black-and-white hand-drawn manga panels. The cat is NEVER shown: we only see through his eyes.",
+  color=NOPU.replace("pale grey sky, few lines on bodies.", "rough hand-drawn manga panels: sketchy brush ink, heavy screentone, thick speed lines, panel borders."), vi_color=VINOPU.replace("trời xám nhạt.", "khung truyện vẽ tay thô: nét cọ mực phác, tram dày, đường tốc độ đậm, viền khung."),
+  hai="the beast dives straight down from the sky; the cat lies on his back at the bottom of the crater looking straight up at him (POV shots look straight up).",
+  beats="""0.0–1.0s: exactly @image_1, instantly moving: the wind tears at his mane, speed lines stream upward past him, the fist ahead crackles with red lightning. CAMERA: shaking, plunging with him.
+1.0–4.4s: RAPID HARD CUTS ALTERNATING, faster and faster: (A) POV of the cat lying in the crater looking straight up: the giant black fist wrapped in black aura and red lightning rushing down at the camera, BIGGER and CLOSER every time we come back to it; (B) close-up of the beast's face diving (same wolf head: long straight muzzle, glowing white eyes, bared fangs, mane whipped back). The first cuts last about half a second, then each cut is shorter than the last; every cut is instantly readable, all in rough black-and-white manga panel style.
+4.4–5.0s: hard cut, the last POV: the fist fills the entire frame, then everything flashes PURE WHITE and stays white. CAMERA: still.""",
+  snd="SOUND: roaring wind and a heartbeat thumping faster and faster; a sharp whoosh on every cut, rising in pitch; at 4.4s sudden total silence with a soft high ring.",
+  vi_map="BẢN ĐỒ: Chaos lao thẳng từ trời xuống; mèo nằm ngửa dưới đáy hố nhìn thẳng lên (cảnh góc nhìn mèo = nhìn thẳng lên trời).", vi_nv=VI_NV.split("\n")[0] + "\nBỐI CẢNH: bầu trời trên hố, khung truyện đen trắng vẽ tay thô. KHÔNG BAO GIỜ thấy mèo: chỉ nhìn qua mắt nó.",
+  vi="""0.0–1.0s: đúng @image_1, chuyển động ngay: gió xé bờm, đường tốc độ chạy ngược lên, nắm đấm phía trước lách tách sét đỏ. MÁY: rung, lao theo.
+1.0–4.4s: CẮT CHỚP QUA LẠI, nhanh dần: (A) góc nhìn của mèo nằm dưới hố nhìn thẳng lên: nắm đấm đen khổng lồ quấn aura đen + sét đỏ lao thẳng về máy, mỗi lần quay lại TO và GẦN hơn; (B) cận mặt Chaos đang lao (đúng đầu sói: mõm dài thẳng, mắt trắng phát sáng, nhe nanh, bờm hất ngược). Mấy lần cắt đầu khoảng nửa giây, sau đó mỗi lần ngắn hơn lần trước; lần nào cũng nhìn rõ, toàn bộ theo kiểu khung truyện đen trắng vẽ tay.
+4.4–5.0s: cắt, góc nhìn mèo lần cuối: nắm đấm phủ kín khung, rồi tất cả LOÉ TRẮNG và giữ trắng. MÁY: đứng.""",
+  vi_tieng="TIẾNG: gió gào + nhịp tim đập nhanh dần; mỗi lần cắt một tiếng vút cao dần; 4.4s im bặt, chỉ còn tiếng ù cao nhẹ.")
 # 3AKU: anh 18/12 "ký ức chớp qua thôi, không cần 2s, phức tạp ra" → KHÔNG tạo clip; lúc ghép chèn ẢNH TĨNH out/fin2-1fg/3a/ku-l1.png ~0.5s giữa 2 loé trắng (hạt phim nhẹ).
 PH['3A2'] = dict(ten='Vụ nổ: từ trắng xoá → vòm nổ bùng ra từ hố → sóng bụi chạy tới chân trời', giay=5, dau='dau-3a2no',
   mood="a world-shaking blast", lock=[], set="SETTING: a huge ruined city seen from far above. No characters visible.",
@@ -118,6 +148,7 @@ json.dump(kh, open(KH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # Tự đẩy kế hoạch lên Lab (chỉ các phần đã có ảnh đầu trên Lab: truyền tên phần qua tham số, vd `kehoach_3a.py 3A1`).
 chon = sys.argv[1:] or list(PH)
 json.dump([r for r in kh if r['so'] in chon], open(KH + '.lab.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-r = subprocess.run([r'D:\Microsoft VS Code\Code.exe', 'lab/studio.js', 'kehoach', CANH, KH + '.lab.json'], cwd=os.path.join(ROOT, '..', 'meme-anime-lab'),
+NODE = [r'D:\Microsoft VS Code\Code.exe'] if os.name == 'nt' else ['node']
+r = subprocess.run(NODE + ['lab/studio.js', 'kehoach', CANH, KH + '.lab.json'], cwd=os.path.join(ROOT, '..', 'meme-anime-lab'),
                    env={**os.environ, 'ELECTRON_RUN_AS_NODE': '1'}, capture_output=True, text=True, encoding='utf-8', errors='replace')
 print('Lab:', (r.stdout + r.stderr).strip().splitlines()[-1:] or r.returncode)
