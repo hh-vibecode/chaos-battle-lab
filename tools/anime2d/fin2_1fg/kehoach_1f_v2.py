@@ -61,7 +61,7 @@ open(f'{D}/1F.en.txt', 'w', encoding='utf-8').write(EN)
 open(f'{D}/1F.vi.txt', 'w', encoding='utf-8').write(VI)
 kh = [{'so': '1F-1', 'ten': 'Friend nén năng lượng (giữ clip cũ)', 'giay': 3, 'nhip': 'nhịp 12 hình/giây (on 2s)', 'keys': [], 'video': 'clip-01',
        'model': 'Kling 4.5 · nháp 480p', 'usd': 0.15, 'cau': 'Clip cũ anh giữ lại. Khung cuối của nó làm ảnh đầu cho 1F-2.', 'cau_en': '', 'tt': 'xong'},
-      {'so': '1F-2', 'ten': 'Bắn tia liền 1 clip: bắn → quét phố → lao về phía Chill', 'giay': GIAY, 'nhip': 'nhịp 24 hình/giây', 'keys': ['dau-1f2', 'cuoi-1f2'],
+      {'so': '1F-2', 'ten': 'Bắn tia liền 1 clip: bắn → quét phố → lao về phía Chill', 'giay': GIAY, 'nhip': 'nhịp 24 hình/giây', 'keys': ['dau-1f2', 'cuoi-1f2'], 'video': 'clip-1f2',
        'model': 'Kling 4.5 · nháp 480p · ảnh đầu + ảnh cuối', 'usd': round(GIAY * 0.049, 2), 'cau': VI, 'cau_en': EN, 'tt': 'cho',
        'ghi': 'Ảnh đầu = khung cuối clip 1F-1 (máy tự lấy khung nét + phóng). Ảnh cuối = Chill bị xích đứng nhìn về bên trái (phía quái), KHÔNG vẽ tia — câu lệnh chỉ nói tia lao về phía nó (anh 18/12 tối). 2 nhân vật: Friend + Chill.'}]
 json.dump(kh, open(os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-1f_v2.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -68,6 +68,14 @@ Luật viết từng khối:
 - Tả hướng tia / ánh sáng trong câu SCREEN DIRECTION giữ được logic góc qua các cú cắt.
 - Clip thử đỡ tia 8s (ảnh đầu = khung tia chưa chạm): Kling tự thêm cận bàn tay + vòng xung kích + góc ngước — sống động hơn hẳn cách khoá 2 ảnh; màu tia hơi ngả hồng → ghi rõ màu ở dòng EFFECT (khối CHARACTER LOCK).
 
+## 3b. VÌ SAO KEY SAU 1E TỆ DẦN (anh hỏi 18/12 tối: "1E nhiều khung cinematic vãi, mấy cái sau ngày càng tệ") — tự soát, KHÔNG lặp lại
+1. Bỏ bước tra kho cảnh key (`canh-key.js` + mở ảnh mẫu) trước khi vẽ → quên luật key táo bạo (góc cực đoan, tiền cảnh, giấu trước lộ sau, 1 ý / khung, cấm đứng giữa chính diện).
+2. Lấy key YẾU của bộ sau (n06, n17…) làm ảnh mẫu nét → chép của chép, chất tụt dần. ⛔ Ảnh mẫu nét LUÔN là `key1ef_*` gần tình huống nhất + mẫu nhân vật, KHÔNG lấy key n nào.
+3. Hiểu sai "ảnh đầu rõ nhân vật" thành "toàn thân, đứng giữa đường" → khung chính diện đối xứng = phẳng, trông AI. "Rõ nhân vật" = cận mặt / cận mắt / bóng khổng lồ như 1E.
+4. Câu lệnh kê quá nhiều đồ (nhà 3 lớp, sét phân nhánh, đá, bụi) + "nét manga chấm tram" → GPT lấp kín, dày nét. 1E = mảng phẳng lớn, rất ít nét, 1 điểm nhấn sáng.
+5. Ảnh đầu bị dùng để "khai báo" nhân vật + bối cảnh thay vì là 1 khung có góc máy.
+Anh chốt 18/12 tối: **khung đầu / khung cuối phải CINEMATIC, không AI.** Mẫu làm lại đạt hướng: ảnh cuối 1F-2 cận mặt Chill kiểu `key1ef_09` (máy nghiêng, nửa mặt cháy sáng, xích mờ tiền cảnh).
+
 ## 4. Ảnh đầu (GPT, `tools/x/gpt-image.sh`)
 - Nét manga TÔ MÀU ĐỦ theo bảng màu phim (key đen trắng làm clip ngả đen trắng — thử 1F-1).
 - Bản đồ + góc máy: `docs/notes/goc-may.md`. Mỗi ảnh ghi "ONLY these characters appear… Nobody else".
