@@ -123,3 +123,8 @@ What happens, in order:
 
 Only one monster, only one beam coming in, only one Titan. After the transformation there is no small Gigachad anymore. No text, no other characters, no 3D look.
 ```
+
+## Claude tự bấm HappyWan free trên web fal (Mac, 18/12)
+- Phiên VSCode không thấy công cụ Chrome → chạy phiên phụ: `claude -p --chrome --model opus --allowedTools "ToolSearch,mcp__claude-in-chrome__…" < lenh.txt` (câu lệnh đưa qua stdin). Lần đầu chạy `--chrome` tự tạo cầu nối (NativeMessagingHosts).
+- Trang `https://fal.ai/dashboard/create/video?model=happy-wan`: ô "Start frame" (tải file lên, không có ô dán link), Prompt, Length 10s, Resolution 480p, Sound on. CHƯA đăng nhập thì nút ghi giá (~$0.70), đăng nhập mới thấy "Free · N left". ⛔ Nút không ghi "Free" → không bấm.
+- Chrome trên Mac có extension Claude ở 2 hồ sơ (Profile 1, Profile 12): fal phải đăng nhập ĐÚNG hồ sơ đang nối.
