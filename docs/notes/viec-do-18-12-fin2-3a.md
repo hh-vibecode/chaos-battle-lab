@@ -1,0 +1,31 @@
+# VIỆC DỞ 18/12 tối (Windows → phiên MAC làm tiếp): Final Part 2 — tới cảnh 3A
+
+Đọc trước: CLAUDE.md mục 🎬 đầu file · `docs/notes/cach-lam-phim-18-12.md` (mục 6 SỔ LỖI — đọc trước mỗi ảnh / câu lệnh) · `docs/notes/goc-may.md`.
+Quy trình với anh: chuẩn bị 1 phần (ảnh đầu + câu lệnh Việt + Anh) → đẩy lên Lab Studio → anh duyệt → chạy clip (báo giá) → soát → Desktop + Lab → anh duyệt → phần tiếp → ghép cảnh.
+
+## 1. Tình trạng trên Lab (Studio, `studio.js doc`)
+- 1A → 2C: **xong** (anh duyệt hết). Bản ghép nháp 480p từng cảnh có trên Lab + R2 `fin2-1fg/ghep/`.
+- **3A "Cú đấm cuối": ĐÃ CHẠY + GHÉP, CHỜ ANH DUYỆT** (Lab f2-3a mục `ghep`, Desktop Windows `Meme Battles/Final 2 - canh 3A (ghep nhap 480p).mp4`, 21.25s).
+  - 3A1 8s (ảnh đầu `dau-3a1-l2.png` mắt Chaos ánh bóng mèo) → nhảy → tích lực → lao xuống theo khung manga đen trắng → loé trắng. Cắt ở 7.47s (trắng bắt đầu 7.34s).
+  - Ký ức chớp 0.5s = ẢNH TĨNH `ku-l1.png` (3 người bạn ở bàn ăn, màu ấm, hạt phim, lặng tiếng) kẹp giữa 2 hình trắng — anh: "chớp qua thôi", không tạo clip.
+  - 3A2 5s (ảnh đầu `dau-3a2no-l1.png`) vụ nổ → vòng sóng ra chân trời → tường bụi.
+  - 3A3 8s (ảnh đầu `dau-3a3-l1.png`, ẢNH CUỐI `kb05.png`) khói tan → nắm đấm lệch cạnh đầu mèo → cận mặt mèo mắt tím → nứt đỏ → nửa xa sụp thành vực → lông đen vỡ như tro, về Chill thường CÓ MÀU.
+  - Câu lệnh: `tools/anime2d/fin2_1fg/kehoach_3a.py` (chạy là ra `out/fin2-1fg/3a/3A*.en/.vi.txt` + đẩy kế hoạch lên Lab). Ghép: `tools/anime2d/fin2_1fg/ghep_3a.sh` (biến T1 / T3 / KU).
+  - Điểm em đã báo anh để soát: khung manga lao xuống 3A1 khá tối (2 khung đen kín nắm đấm); 3A3 đổi đen trắng → màu nhanh (~0.5s).
+  - Anh duyệt → `studio.js tt f2-3a xong` + `duyet`, xoá clip lẻ 3A trên Desktop nếu có (hiện chỉ có bản ghép). Anh chê → sửa đúng phần đó (chỉ chạy lại clip bị chê, báo giá trước).
+- 3B trở đi: **chưa làm**.
+
+## 2. Việc tiếp theo: 3B "Bông hoa của Flower Cat" (`prompts/kich-ban/fin2-canh.json`)
+Kịch bản: Chill tắt nộ, giơ tay lên trời → Flower Cat hiện ra, một đoá hoa rơi xuống tay → Chill ấn hoa vào trán Depressed, sự thật tràn vào đầu nó.
+- 3A3 đã kết bằng Chill dạng thường CÓ MÀU (KB05, vực đã mở bên trái) → 3B nối tiếp: ảnh đầu có thể lấy khung cuối 3A3 (`kling.js --noi-tu out/fin2-1fg/3a/3A3.mp4`) nếu chuẩn; Flower Cat là NHÂN VẬT MỚI trong đoạn anime → phải vẽ ảnh đầu có sẵn Flower Cat (luật: nhân vật mới chưa có trong ảnh đầu thì Kling bịa mặt), mặt chép theo ảnh gốc meme.
+- ❓ HỎI ANH trước khi vẽ: từ 3B quay về phim CÓ MÀU hẳn (hết dạng Chaos đen trắng) hay vẫn giữ manga đen trắng + 1 màu nhấn? (3A3 kết có màu.)
+- Sau đó 3C "Friend đứng sau tất cả" (chuỗi hồi tưởng: cột điện, giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud) → 4A … 6E.
+
+## 3. Nguyên liệu trên R2 (Mac không có `out/` của Windows)
+Bucket kho-vfx, thư mục `fin2-1fg/`: ngoài các thư mục cũ (`mau/ key2/ clip/ c1g/ cau/ thu2/`) đã đẩy thêm 18/12 tối:
+`1f-moi/ 1g-moi/ 2a/ 2c/ 3a/ ghep/` + `kh_f2-*.json`. Trong `3a/`: clip 3A1–3A3, ảnh đầu, `ku-l1.png`, `kb05.png`, `ep0/` (ảnh mẫu tập 0 + `wife.png`), `ref-*.png`.
+Mẫu nhân vật dạng Chaos / Chud / Depressed: `2c/mau_chaos.png`, `mau_chud.png`, `mau_dep.png`.
+Tải về Mac (bash): `mkdir -p out/fin2-1fg && for k in $(node tools/x/r2.js ls fin2-1fg/ | awk '{print $2}'); do mkdir -p "out/$(dirname $k)"; [ -f "out/$k" ] || curl -s -o "out/$k" "$(node tools/x/r2.js url $k | tail -1)"; done`
+
+## 4. Tiền
+Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = $1.03). Sổ Mac tính riêng — cộng cả 2 khi báo anh. Không có clip nào đang chạy dở trên fal.
