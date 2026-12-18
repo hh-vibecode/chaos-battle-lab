@@ -4,7 +4,7 @@
 #   python3 chay-clip.py              -> mọi đoạn chưa có clip
 #   python3 chay-clip.py 1G-3 1G-4    -> chỉ các đoạn này (làm lại = tạo bản mới)
 import json, os, subprocess, sys, shutil
-ROOT = '/Users/hoanghai/Projects/chaos-battle-lab'; D = ROOT + '/out/fin2-1fg'; LAB = '/Users/hoanghai/Projects/meme-anime-lab/lab/studio.js'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))   # Mac + Windows; D = ROOT + '/out/fin2-1fg'; LAB = next((x for x in [os.path.join(ROOT, '..', d, 'lab', 'studio.js') for d in ('meme-anime-lab', '#meme-anime-lab')] if os.path.exists(x)), 'meme-anime-lab/lab/studio.js')
 DESK = os.path.expanduser('~/Desktop/Meme Battles')
 CANH = ['f2-1f', 'f2-1g']
 def run(a, **k): return subprocess.run(a, cwd=ROOT, capture_output=True, text=True, **k)

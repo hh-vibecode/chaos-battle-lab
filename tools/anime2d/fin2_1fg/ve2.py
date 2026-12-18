@@ -3,7 +3,7 @@
 #   python3 ve2.py            -> vẽ mọi key chưa có (3 ảnh song song, key cuối chờ key đầu cùng đoạn)
 #   python3 ve2.py n04 n05    -> vẽ lại đúng các key này
 import os, sys, subprocess, time, threading
-ROOT = '/Users/hoanghai/Projects/chaos-battle-lab'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))   # Mac + Windows
 D = ROOT + '/out/fin2-1fg'; O = D + '/key2'; M = D + '/mau'; K = D + '/key'
 os.makedirs(O, exist_ok=True)
 COL = D + '/clip/1f-1-dau.png'        # khung cuối clip 1E = chuẩn màu

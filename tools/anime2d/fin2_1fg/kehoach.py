@@ -1,5 +1,5 @@
 import json, os
-D = os.path.dirname(os.path.abspath(__file__))
+D = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')), 'out', 'fin2-1fg')   # nháp ở out/fin2-1fg
 LOOK = ("LOOK: 2D hand-drawn Japanese TV action anime: bold black ink outlines, flat cel shading with hard two-tone shadows, big solid black masses, very few lines on bodies, "
         "effects drawn as flat graphic shapes with ink outlines, smear frames and speed lines on fast moves, normal real-time speed. Colour palette only black, dark purple, blood red and white "
         "(golden yellow only for the lightning). Keep exactly the characters, poses, proportions, colours and composition of the key images. No 3D render, no photoreal texture, no text, no letters.")

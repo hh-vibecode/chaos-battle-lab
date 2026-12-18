@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /Users/hoanghai/Projects/chaos-battle-lab
+cd "$(dirname "$0")/../../.."
 O=out/fin2-1fg/mau; R=tools/anime2d/ref/fin2; M=out/review/mau-nv
 MANGA="Style: Japanese seinen action MANGA character model sheet, hand-inked: bold brush ink outlines with varying line weight, crisp hatching and cross-hatching in the shadows, screentone dot shading, solid black fills, high contrast, real pen-and-ink texture, drawn like a printed manga page. Plain flat white background, nothing else. Full body, standing, three-quarter view, centred, whole figure visible from head to feet with margin. Count the limbs: exactly two arms and two legs. No text, no labels, no speech bubbles, no panel borders, no extra characters, no 3D, no photo texture."
 SPOT="COLOUR RULE: the drawing is black-and-white manga ink, but the character's own colours are laid as flat clean spot-colour fills over the ink, exactly the colours of image 1 — nothing else gets colour."

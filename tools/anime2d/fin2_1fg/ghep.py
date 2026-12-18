@@ -6,7 +6,7 @@
 #   - nối lại, giữ tiếng của từng clip → Desktop + Lab (mục video)
 #   python3 ghep.py f2-1g [f2-1f]
 import json, os, subprocess, sys
-ROOT = '/Users/hoanghai/Projects/chaos-battle-lab'; D = ROOT + '/out/fin2-1fg'; LAB = '/Users/hoanghai/Projects/meme-anime-lab/lab/studio.js'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))   # Mac + Windows; D = ROOT + '/out/fin2-1fg'; LAB = next((x for x in [os.path.join(ROOT, '..', d, 'lab', 'studio.js') for d in ('meme-anime-lab', '#meme-anime-lab')] if os.path.exists(x)), 'meme-anime-lab/lab/studio.js')
 DESK = os.path.expanduser('~/Desktop/Meme Battles')
 CAT = {'1F-1': (0.0, 2.0), '1G-2': (0.2, 2.2)}   # cắt tay: 1F-1 bỏ khúc cuối ngả manga đen trắng (clip thử key đen trắng)
 LOG = json.load(open(ROOT + '/out/kling-log.json'))
