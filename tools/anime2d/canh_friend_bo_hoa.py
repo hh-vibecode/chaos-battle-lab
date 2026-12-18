@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""STORY "Friend" — cảnh BÓ HOA DƯỚI CỬA SỔ (dựng lại Lore 2 tập 0 / 1). Sân khấu nằm trong miệng Friend: Friend bao trùm phía trên, MỌI THỨ trên sân treo bằng dây của nó.
+"""STORY "Friend" — 1 đoạn trong cảnh 4B: BÓ HOA DƯỚI CỬA SỔ (dựng lại Lore 2 tập 0 / 1). Sân khấu nằm trong miệng Friend: Friend bao trùm phía trên, MỌI THỨ trên sân treo bằng dây của nó.
   răng mở, sân trống → trăng, cột đèn, căn nhà lần lượt được THẢ DÂY xuống → tay giật dây dắt Depressed ôm hoa tới dưới nhà → dây kéo, đèn cửa sổ bật
   → cận cửa sổ: 2 cái bóng bị dây kéo sát vào nhau (thật ra chỉ là rối) → Depressed gục, buông bó hoa → cảnh bị giật dây cất hết, nó còn 1 mình, mắt Friend liếc xuống → răng khép"""
 from giay import *

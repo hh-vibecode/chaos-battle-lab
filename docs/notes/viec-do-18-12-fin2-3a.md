@@ -26,9 +26,9 @@ Quy trình với anh: chuẩn bị 1 phần (ảnh đầu + câu lệnh Việt +
 - 3A: anh duyệt ("hoàn thiện r").
 
 ## 2. 3B + 3C = SÂN KHẤU GIẤY (skill `san-khau-giay`)
-- 3B "Bông hoa của Flower Cat": `tools/anime2d/canh_fin2_3b_giay.py`, bộ `hoa`, 18s → chờ anh duyệt.
-- 3C "Friend đứng sau tất cả", đoạn 1 = bó hoa dưới cửa sổ (Lore 2 tập 0 / 1): `tools/anime2d/canh_friend_bo_hoa.py`, bộ `friend_pho`, 14s → chờ anh duyệt.
-- Còn lại của 3C: cột điện, giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud. Mỗi lore 1 bộ sân, làm từng đoạn, anh duyệt mới sang đoạn sau.
+- 3B "Bông hoa của Flower Cat": `tools/anime2d/canh_fin2_3b_giay.py`, bộ `hoa`, 18s → ✅ anh duyệt.
+- Đoạn "bó hoa dưới cửa sổ" (Lore 2 tập 0 / 1): `tools/anime2d/canh_friend_bo_hoa.py`, bộ `friend_pho`, 14s → ✅ anh duyệt. ⚠️ Anh: "3C đang bị nhầm, phải ghép vào 1 đoạn trong 4B" → là 1 đoạn ký ức của **4B** "Mọi người nhớ ra" (Lab `f2-4b` mục `doan-bo-hoa`).
+- 3C "Friend đứng sau tất cả" (chưa làm): cột điện, giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud. Mỗi lore 1 bộ sân, làm từng đoạn, anh duyệt mới sang đoạn sau.
 - Sau đó 4A … 6E (`prompts/kich-ban/fin2-canh.json`).
 
 ## 3. Nguyên liệu trên R2 (Mac không có `out/` của Windows)

@@ -38,8 +38,8 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 | Bộ | Lore | Khung · màn | Cảnh mẫu |
 |---|---|---|---|
 | `hoa` | Bông hoa của Flower Cat (3B) | 2 mèo gác cột, hoa héo · rèm đỏ rách | `canh_fin2_3b_giay.py` |
-| `friend` | Friend đứng sau tất cả (3C) | thân Friend ôm sân, mắt liếc theo · hàm răng | (nền phố đổ nát + cây) |
-| `friend_pho` | cùng bộ Friend, cảnh phố | như trên | `canh_friend_bo_hoa.py` |
+| `friend` | Friend đứng sau tất cả | thân Friend ôm sân, mắt liếc theo · hàm răng | (nền phố đổ nát + cây) |
+| `friend_pho` | cùng bộ Friend, cảnh phố (đoạn bó hoa trong 4B) | như trên | `canh_friend_bo_hoa.py` |
 
 ## Lỗi đã gặp
 - Dây không chạm bàn tay: tính theo bề rộng THẬT của ảnh tay (`h × rộng / cao`), soát lúc nhân vật đứng yên lẫn lúc đi.
