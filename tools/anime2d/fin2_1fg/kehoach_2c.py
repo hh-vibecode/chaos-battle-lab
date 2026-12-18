@@ -26,7 +26,7 @@ BEAST = ("- THE BEAST: a huge black furry monster with TWO arms (both always vis
          "Twice the cat's height. Silent and calm, a slight grin.")
 CAT = ("- THE CAT: a grey striped tabby cat drawn in greyscale, half-closed tired eyes that glow PURPLE with ringed pupils, long black high-collared cloak with red clouds "
        "and a red seam, small paws. Same face in every close-up.")
-CHUD = ("- THE MAN WITH THE CHAINS: a stocky adult man with exactly the face in @image_1, NOT a generic anime face: round chubby face, very thick heavy black eyebrows, small eyes, short neat dark hair, thin rectangular glasses, a furious frown, long black high-collared cloak with red clouds "
+CHUD = ("- THE MAN WITH THE CHAINS: a stocky adult man, ALWAYS seen from behind exactly as in @image_1 - we never see his face: short neat dark hair, the back of his head, thick neck, thin glasses arms over the ears, long black high-collared cloak with red clouds "
         "over a dark printed t-shirt, dark baggy trousers, sandals; two heavy iron chains shoot out from inside his wide cloak sleeves.")
 SET = "SETTING: a ruined city street of smashed concrete buildings, rubble, dust, pale grey sky. Only these two characters."
 EXC_SND = "Sound effects only. No background music, no music, no voice, no dialogue, no singing."
@@ -45,16 +45,13 @@ PH['C1'] = dict(ten='Đấm bay lên trời → dậm đất bật theo → comb
 8.0–9.0s: hard cut, wide high angle. ACTION: impact: a whole district of ruins shatters outward in a giant ring, a dome of dust, debris flying at the camera, a huge crater left. CAMERA: violent shake.
 9.0–10.0s: hard cut, high angle looking down into the smoking crater. ACTION: the cat lies on his back at the bottom of the crater, cloak torn, broken and exhausted, his chest heaving as he pants heavily, weak purple eyes half-open; dust drifts down. CAMERA: slow push in, hold.""",
   snd="SOUND: glass shatter + heavy uppercut at 0s; ground stomp + rock crack + launch whoosh at 1s; elbow body blow at 2s; rapid-fire heavy punch impacts at 3s; wind rush at 4.5s; huge kick impact + air burst at 5.5s; rising meteor roar at 6.5s; massive explosion + rumble at 8s; settling debris and heavy panting breaths at 9s.")
-PH['C2'] = dict(ten='Xích từ xa lao tới → Chaos quay lại chộp → giật Chud bay lên → quật đáp mạnh chỗ khác', giay=8, dau='dau-c2',
-  hai="the man with the chain is on a rooftop to the WEST (screen-left), the beast stands in the street to the EAST (screen-right) at the edge of a crater.",
-  lock=[BEAST, CHUD], beats="""0.0–1.0s: exactly @image_1, instantly moving: the two iron chains shoot out of the man's sleeves and lash across the ruins toward the beast; the chains stay anchored inside his sleeves. CAMERA: fast push forward.
-1.0–2.0s: hard cut. ACTION: the camera rides right behind the chain tips as they zoom low over the rubble straight at the beast's back, in under one second. CAMERA: fast tracking zoom.
-2.0–3.0s: hard cut, close-up of the beast's head from behind. ACTION: one pointed ear twitches, his glowing white eye slides toward the sound. CAMERA: still.
-3.0–4.0s: hard cut, medium shot. ACTION: he spins around and catches both chains in one clawed hand an instant before they hit, the chains snap tight, sparks. CAMERA: whip pan, freeze 2 frames on the catch.
-4.0–5.0s: hard cut, close-up of the man on the rooftop. ACTION: the chains from his sleeves pull taut, his glasses glint, his chubby face goes pale, his feet slide on the edge as the chains jerk his arms forward. CAMERA: shake.
-5.0–6.0s: hard cut, wide side view. ACTION: the beast yanks the chains once; the man is ripped off the rooftop by his sleeves and flies high into the air on the end of the chains, flailing, in under half a second. CAMERA: whip tilt up.
-6.0–8.0s: hard cut, wide low angle. ACTION: the beast swings him in a huge arc over his head and slams him down hard in another spot far away; a massive impact, a column of dust and rubble, the ground cracks; the chains fall slack. CAMERA: follows the arc, violent shake, then hold.""",
-  snd="SOUND: chain whipping through air at 0s; chain rattle rushing past at 1s; soft ear flick at 2s; sharp chain catch + clank at 3s; metal strain + feet scraping at 4s; violent chain yank + whoosh at 5s; heavy ground slam + concrete burst at 6s, chain dropping at 7s.")
+PH['C2'] = dict(ten='Xích bắn ra từ 2 tay áo → Chaos quay lại chộp → giật Chud bay lên → quật đáp mạnh chỗ khác (anh: 5s là vừa)', giay=5, dau='dau-c2',
+  hai="the man with the chains is on a rooftop to the WEST (screen-left), the beast stands in the street to the EAST (screen-right) at the edge of a crater.",
+  lock=[BEAST, CHUD], beats="""0.0–1.0s: exactly @image_1, instantly moving: the two iron chains shoot out of the man's sleeves and lash across the ruins; the camera rides right behind the chain tips as they zoom straight at the beast's back. CAMERA: fast tracking zoom.
+1.0–2.0s: hard cut, medium shot. ACTION: the beast's pointed ear twitches, he spins around and catches both chains in one clawed hand an instant before they hit; the chains snap tight, sparks. CAMERA: whip pan, freeze 2 frames on the catch.
+2.0–3.0s: hard cut, medium shot of the man on the rooftop from behind, his face never shown. ACTION: the chains jerk both his arms forward, his feet scrape the edge and he is ripped off the rooftop by his sleeves, flying up into the air. CAMERA: shake, tilt up.
+3.0–5.0s: hard cut, wide low angle. ACTION: the beast swings him in a huge arc over his head, the man only a small tumbling dark silhouette in a flapping cloak, face never shown, and slams him down hard in another spot far away; a massive impact, a column of dust and rubble, the ground cracks; the chains fall slack. CAMERA: follows the arc, violent shake, then hold.""",
+  snd="SOUND: chains whipping through the air at 0s; sharp chain catch + clank at 1s; metal strain + violent yank whoosh at 2s; heavy ground slam + concrete burst at 3s, chains dropping at 4.5s.")
 
 
 # Bản tiếng Việt cho anh duyệt trên Lab (cùng nhịp với bản tiếng Anh gửi model).
@@ -65,7 +62,7 @@ VI_CHUNG = ("[ĐỊNH HƯỚNG HÌNH ẢNH] @image_1 là khung đầu, theo đú
 VI_NV = {'BEAST': "- CHAOS (con thú): quái thú lông đen khổng lồ, LUÔN ĐỦ 2 TAY, bờm đen tung ngược có ánh trắng, mõm chó dài tù, tai nhọn cao, mắt trắng phát sáng, "
                   "vòng dây thừng nhạt quanh cổ, mảnh áo trắng rách trên ngực, cơ bắp cuồn cuộn, tay vuốt đen, jean rách, giày thể thao cũ. Cao gấp đôi mèo, lặng lẽ, nhếch mép.",
          'CAT': "- DEPRESSED (con mèo): mèo mướp xám tô xám, mắt lờ đờ phát sáng TÍM con ngươi vòng tròn, áo choàng đen cổ cao mây đỏ, đường may đỏ, tay nhỏ. Cận mặt giữ đúng mặt.",
-         'CHUD': "- CHUD: người đàn ông đậm người, mặt ĐÚNG @image_1, không phải mặt anime chung chung: mặt tròn bầu, lông mày đen rất rậm, mắt nhỏ, tóc ngắn gọn, kính chữ nhật mảnh, cau có giận dữ; áo choàng đen cổ cao mây đỏ ngoài áo thun in hình, quần rộng tối, dép; 2 sợi xích sắt bắn ra từ 2 ống tay áo."}
+         'CHUD': "- CHUD: người đàn ông đậm người, LUÔN nhìn từ SAU LƯNG như @image_1, không bao giờ thấy mặt (anh: nghiêng hẳn nhìn sau đầu thôi): tóc ngắn gọn, gáy, cổ dày, gọng kính vắt tai; áo choàng đen cổ cao mây đỏ ngoài áo thun in hình, quần rộng tối, dép; 2 sợi xích sắt bắn ra từ 2 ống tay áo."}
 VI_TIENG = "Chỉ tiếng hiệu ứng. Không nhạc nền, không nhạc, không giọng, không thoại, không hát.\nLOẠI TRỪ: không màu nào ngoài tím và đỏ, không 3D, không ảnh thật, không chữ, không phụ đề, không bong bóng thoại, không thêm nhân vật, không đổi mặt."
 PH['C1']['vi_nv'] = ['BEAST', 'CAT']
 PH['C1']['vi_map'] = "BẢN ĐỒ: mèo ở TÂY (bên trái), Chaos ở ĐÔNG (bên phải); trên trời Chaos luôn ở TRÊN hoặc vây quanh mèo."
@@ -81,14 +78,11 @@ PH['C1']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: nắm đ
 PH['C1']['vi_tieng'] = "TIẾNG: vỡ kính + cú móc nặng 0s; dậm đất + đá nứt + vút lên 1s; cú chỏ vào thân 2s; tràng cú đấm nặng dồn dập 3s; gió rít 4.5s; cú đá cực mạnh + nổ không khí 5.5s; tiếng gầm sao băng dâng lên 6.5s; nổ lớn + rền 8s; đá lắng + tiếng thở dốc nặng nề 9s."
 PH['C2']['vi_nv'] = ['BEAST', 'CHUD']
 PH['C2']['vi_map'] = "BẢN ĐỒ: Chud trên mái nhà phía TÂY (bên trái), Chaos đứng dưới phố phía ĐÔNG (bên phải) bên miệng hố."
-PH['C2']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: hai sợi xích sắt bắn ra từ 2 ống tay áo Chud, quất vút qua phế tích về phía Chaos; gốc xích nằm trong tay áo. MÁY: đẩy nhanh tới.
-1.0–2.0s: cắt. Máy bám ngay sau 2 đầu xích khi chúng lao sát trên đống đổ nát, thẳng vào lưng Chaos, trong chưa tới 1 giây. MÁY: bám theo + zoom nhanh.
-2.0–3.0s: cắt, cận đầu Chaos từ phía sau. Một tai nhọn giật khẽ, mắt trắng phát sáng liếc về phía tiếng động. MÁY: đứng.
-3.0–4.0s: cắt, trung cảnh. Chaos xoay người chộp gọn cả 2 đầu xích bằng một tay vuốt ngay trước khi trúng, xích căng phựt, toé lửa. MÁY: lia vụt, khựng 2 khung lúc chộp.
-4.0–5.0s: cắt, cận Chud trên mái nhà. Xích từ tay áo căng thẳng, kính loé sáng, khuôn mặt bầu tái đi, chân trượt trên mép mái khi xích giật hai tay về phía trước. MÁY: rung.
-5.0–6.0s: cắt, toàn cảnh ngang. Chaos giật xích một cái; Chud bị lôi bật khỏi mái nhà theo 2 ống tay áo, bay vút lên trời ở đầu xích, chới với, trong chưa tới nửa giây. MÁY: hất lên.
-6.0–8.0s: cắt, toàn cảnh góc thấp. Chaos quay Chud thành vòng cung lớn qua đầu rồi quật đáp mạnh xuống một chỗ khác ở xa; va chạm cực mạnh, cột bụi đá, mặt đất nứt; xích rơi chùng xuống. MÁY: theo vòng cung, rung mạnh, rồi giữ."""
-PH['C2']['vi_tieng'] = "TIẾNG: xích quất gió 0s; xích rít lướt qua 1s; tai giật khẽ 2s; chộp xích + tiếng kim loại 3s; xích căng + chân trượt 4s; giật xích mạnh + vút 5s; quật xuống đất cực mạnh + bê tông vỡ 6s, xích rơi 7s."
+PH['C2']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: 2 sợi xích bắn ra từ 2 ống tay áo Chud, quất qua phế tích; máy bám ngay sau 2 đầu xích lao thẳng vào lưng Chaos. MÁY: bám theo + zoom nhanh.
+1.0–2.0s: cắt, trung cảnh. Tai nhọn của Chaos giật, hắn xoay người chộp gọn cả 2 đầu xích bằng một tay vuốt ngay trước khi trúng; xích căng phựt, toé lửa. MÁY: lia vụt, khựng 2 khung lúc chộp.
+2.0–3.0s: cắt, trung cảnh Chud trên mái nhà nhìn từ SAU LƯNG, không thấy mặt. Xích giật hai tay về trước, chân trượt mép mái, Chud bị lôi bật khỏi mái nhà theo 2 ống tay áo, bay vút lên. MÁY: rung, hất lên.
+3.0–5.0s: cắt, toàn cảnh góc thấp. Chaos quay Chud thành vòng cung lớn qua đầu (Chud chỉ là bóng người nhỏ quay cuồng, áo choàng phần phật, không thấy mặt) rồi quật đáp mạnh xuống một chỗ khác ở xa; va chạm cực mạnh, cột bụi đá, mặt đất nứt; xích rơi chùng. MÁY: theo vòng cung, rung mạnh, rồi giữ."""
+PH['C2']['vi_tieng'] = "TIẾNG: xích quất gió 0s; chộp xích + tiếng kim loại 1s; xích căng + giật mạnh vút 2s; quật xuống đất cực mạnh + bê tông vỡ 3s, xích rơi 4.5s."
 
 kh = []
 for k, p in PH.items():
