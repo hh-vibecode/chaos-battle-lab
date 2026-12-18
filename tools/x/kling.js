@@ -5,6 +5,9 @@
 //        mặc định NHÁP 480p; --hd = 1080p thẳng
 //   node tools/x/kling.js --refs a.png,b.png,… --prompt-file p.txt --dur 12 --out x.mp4 [--v4] [--go]   -> KLING 4 nhận ẢNH MẪU (tối đa 10, trong câu lệnh gọi @Image1, @Image2…), AI tự chọn góc máy.
 //        mặc định bản Flash 720p $0.094/s (3–20s); --v4 = Kling 4 đầy đủ 720p $0.157/s (3–30s). Không có nháp 480p, không có lượt free.
+//   node tools/x/kling.js --noi-tu truoc.mp4 --end b.png --prompt "…" --dur 4 --out out/kling/y.mp4 [--go]   -> (anh 18/12) NỐI TIẾP cảnh trước:
+//        máy soi 0.8s cuối clip trước, lấy khung RÕ NÉT nhất (ưu tiên khung muộn), phóng nét Real-ESRGAN anime → làm khung đầu (lưu <out>-dau.png, xem được trước khi tốn tiền),
+//        tự thêm câu "nối tiếp trực tiếp cảnh trước" vào đầu câu lệnh, in GIÂY CẮT clip trước để lúc ghép khớp đúng khung. Kling 4.5 trên fal KHÔNG có nút kéo dài video → nối bằng khung cuối.
 //   node tools/x/kling.js --from-draft <draft_id> --out x.mp4 [--go] -> nâng nháp lên 1080p (số giây lấy trong sổ, hoặc --dur)
 //   node tools/x/kling.js --resume <request_id> --out x.mp4         -> lấy lại clip ĐÃ TRẢ TIỀN (mất mạng / tắt máy giữa chừng), không tạo mới
 //   node tools/x/kling.js --log                                     -> sổ các lần tạo + tổng tiền
@@ -58,6 +61,37 @@ function image(f) {
   return `data:${mime};base64,${b.toString('base64')}`;
 }
 
+// 🔗 NỐI TIẾP: khung cuối rõ nét của clip trước → ảnh đầu clip mới
+const { execFileSync } = require('child_process');
+const winFF = n => `D:/tools/ffmpeg/${n}.exe`, FF = fs.existsSync(winFF('ffmpeg')) ? winFF('ffmpeg') : 'ffmpeg', FP = fs.existsSync(winFF('ffprobe')) ? winFF('ffprobe') : 'ffprobe';
+const ESR = ['D:/tools/realesrgan/realesrgan-ncnn-vulkan.exe', path.join(os.homedir(), 'tools/realesrgan/realesrgan-ncnn-vulkan')].find(x => fs.existsSync(x));
+function khungNoi(clip, outPng) {
+  if (!fs.existsSync(clip)) die('không thấy clip trước ' + clip);
+  const pr = JSON.parse(execFileSync(FP, ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,r_frame_rate,nb_frames:format=duration', '-of', 'json', clip]).toString());
+  const st = pr.streams[0], [a, b] = st.r_frame_rate.split('/').map(Number), fps = a / (b || 1), dur = +pr.format.duration;
+  const win = Math.min(0.8, dur), t0 = Math.max(0, dur - win), W = 480, H = Math.round(W * st.height / st.width / 2) * 2;
+  const raw = execFileSync(FF, ['-v', 'error', '-ss', t0.toFixed(3), '-i', clip, '-vf', `scale=${W}:${H},format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 256 * 1024 ** 2 });
+  const n = Math.floor(raw.length / (W * H)); if (!n) die('không đọc được khung cuối của ' + clip);
+  const sc = [];   // độ nét = phương sai Laplacian (khung nhoè chuyển động → thấp)
+  for (let k = 0; k < n; k++) { const o = k * W * H; let s = 0, s2 = 0, c = 0;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = o + y * W + x, l = 4 * raw[i] - raw[i - 1] - raw[i + 1] - raw[i - W] - raw[i + W]; s += l; s2 += l * l; c++; }
+    sc.push(s2 / c - (s / c) ** 2); }
+  const mx = Math.max(...sc); let k = n - 1; while (sc[k] < mx * 0.85) k--;   // khung MUỘN nhất mà vẫn nét ≥ 85% khung nét nhất
+  const t = t0 + k / fps, bo = n - 1 - k;
+  const tmp = outPng.replace(/\.png$/, '-goc.png');
+  execFileSync(FF, ['-v', 'error', '-y', '-ss', t.toFixed(3), '-i', clip, '-frames:v', '1', tmp]);
+  let src = tmp, esr = '';
+  if (ESR && st.width < 1280) { const up = outPng.replace(/\.png$/, '-x4.png');
+    execFileSync(ESR, ['-i', tmp, '-o', up, '-n', 'realesrgan-x4plus-anime', '-s', '4'], { cwd: path.dirname(ESR), stdio: 'ignore' }); src = up; esr = ' · phóng nét Real-ESRGAN anime ×4'; }
+  else if (st.width < 1280) esr = ' · ⚠️ máy không có Real-ESRGAN → chỉ phóng thường';
+  execFileSync(FF, ['-v', 'error', '-y', '-i', src, '-vf', 'scale=1920:-2:flags=lanczos', outPng]);
+  for (const f of [tmp, outPng.replace(/\.png$/, '-x4.png')]) if (f !== outPng && fs.existsSync(f)) fs.unlinkSync(f);
+  console.log(`🔗 nối từ ${path.basename(clip)} (${st.width}×${st.height}, ${dur.toFixed(2)}s): khung ${t.toFixed(3)}s · độ nét ${Math.round(sc[k])} / cao nhất ${Math.round(mx)}${esr}`);
+  console.log(`   khung đầu → ${outPng}`);
+  console.log(bo ? `   ✂️ lúc ghép: CẮT clip trước tại ${t.toFixed(3)}s (bỏ ${bo} khung cuối nhoè) để nối khít` : '   ✂️ lúc ghép: dùng clip trước tới hết (khung cuối đã nét)');
+  return { t: +t.toFixed(3), bo };
+}
+
 async function waitAndSave(row, out) {
   // Địa chỉ hỏi trạng thái do fal trả về lúc gửi; không có thì ghép theo mã model
   const base = `https://queue.fal.run/${row.model}/requests/${row.request_id}`;
@@ -103,14 +137,23 @@ async function waitAndSave(row, out) {
     const id = opt('resume') || die('thiếu request_id');
     return waitAndSave(readLog().find(x => x.request_id === id) || die('không thấy request này trong sổ out/kling-log.json'), out);
   }
-  let model, input, dur, res;
+  let model, input, dur, res, noi = null;
   if (has('from-draft')) {
     const id = opt('from-draft') || die('thiếu draft_id'), old = readLog().find(x => x.draft_id === id);
     dur = +(opt('dur') || (old && old.dur) || die('nháp không có trong sổ → thêm --dur để tính giá'));
     model = D2V; res = '1080p'; input = { draft_id: id };
   } else {
-    const prompt = opt('prompt-file') ? fs.readFileSync(opt('prompt-file'), 'utf8').trim() : opt('prompt');
+    let prompt = opt('prompt-file') ? fs.readFileSync(opt('prompt-file'), 'utf8').trim() : opt('prompt');
     if (!prompt) die('thiếu --prompt hoặc --prompt-file');
+    if (has('noi-tu')) {
+      if (opt('start') || opt('refs')) die('--noi-tu tự lấy khung đầu từ clip trước → bỏ --start / --refs');
+      const png = path.resolve(out).replace(/\.mp4$/i, '') + '-dau.png'; fs.mkdirSync(path.dirname(png), { recursive: true });
+      noi = { clip: opt('noi-tu') || die('thiếu đường dẫn clip trước sau --noi-tu'), png, ...khungNoi(opt('noi-tu'), png) };
+      argv.push('--start', png);
+      if (!opt('end')) console.log('   ⚠️ chưa có --end: nên nạp key cuối có ĐỦ nhân vật để Kling không tự bịa');
+      if (!/continuation/i.test(prompt)) prompt = 'This is the direct continuation of the previous shot. @image_1 is the LAST FRAME of that shot: start from exactly this moment, with the same characters, same place, same light and same camera, no cut at the start.\n\n' + prompt;
+      if (prompt.length > 5000) die(`câu lệnh (đã thêm câu nối) ${prompt.length} ký tự, quá 5000`);
+    }
     if (prompt.length > 5000) die(`câu lệnh ${prompt.length} ký tự, quá 5000`);
     const refs = opt('refs') ? opt('refs').split(',') : null; if (refs && (refs.length > 10 || opt('start') || opt('end'))) die('--refs: tối đa 10 ảnh, không đi cùng --start / --end');
     if (!refs && !opt('start') && !opt('end')) die('thiếu --start (Kling không biết mặt meme → luôn phải có khung đầu)');
@@ -133,7 +176,7 @@ async function waitAndSave(row, out) {
 
   const q = await call(`https://queue.fal.run/${model}`, 'POST', input);   // không tự gửi lại khi lỗi: tránh trả tiền 2 lần
   const row = { request_id: q.request_id, ngay: gioVN(Date.now()), model, res, dur, usd, trang_thai: 'đang chạy', out, status_url: q.status_url, response_url: q.response_url,
-    prompt: input.prompt || null, start: opt('start'), end: opt('end'), tu_nhap: input.draft_id || null };
+    prompt: input.prompt || null, start: opt('start'), end: opt('end'), tu_nhap: input.draft_id || null, ...(noi ? { noi_tu: noi.clip, noi_cat: noi.t } : {}) };
   saveLog(row); console.log('đã gửi, mã ' + q.request_id);
   await waitAndSave(row, out);
 })().catch(e => { console.log('❌ ' + e.message); process.exit(1); });

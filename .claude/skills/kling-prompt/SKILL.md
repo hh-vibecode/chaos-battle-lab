@@ -32,6 +32,7 @@ Bóc bằng skill `xem-video` (`--cut 0.42`): **141 cảnh, trung bình 1,6s / c
 **A. NHIỀU CẢNH TRONG 1 LẦN TẠO (ưu tiên).** Kling 4.5 cắt cảnh đúng mốc giây ghi trong câu lệnh ("3s hard cut") và tự giữ nhân vật
 giống nhau qua các cú cắt trong cùng lần tạo. → 1 lần tạo 10–15s = 3–6 cảnh ngắn, 1 khung đầu có CẢ 2 nhân vật.
 **B. NỐI NHIỀU LẦN TẠO.** Khung cuối lần trước làm khung đầu lần sau (`start_image_url`), cùng khối Look + Rules y hệt.
+   → (anh 18/12) dùng `tools/x/kling.js --noi-tu <clip trước.mp4> --end <key cuối> …`: tự lấy khung cuối RÕ NÉT, phóng Real-ESRGAN, thêm câu nối, in giây cắt clip trước. Kling 4.5 fal KHÔNG có nút kéo dài video.
 Dùng khi cần đổi bối cảnh / dạng nhân vật (vd biến thân) hoặc lần A bị trôi.
 ⚠️ Đừng tạo 1 cảnh liền 30–45s: càng dài càng trôi mặt, mất tay; chỗ máy chuyển hướng hay vỡ.
 
