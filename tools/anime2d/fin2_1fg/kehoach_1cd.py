@@ -62,13 +62,13 @@ P = {
    (3.8, 5.0, "Chill ngoái xuống: mỗi cổ chân một sợi xích. Mày nhướn lên.", "Cận hai cổ chân, hất lên mặt",
     "hard cut, close-up of both ankles, each wrapped by its own chain, links grinding; tilt up to his face looking down at them, one brow slowly lifting. CAMERA: quick tilt up."),
    (5.0, 7.2, "Xích sống dậy, bò như rắn: quấn chân, siết bụng, trói hai tay, vòng qua ngực và vai.", "Cận chạy dọc theo xích đang bò lên",
-    "hard cut, series of tight close shots. The chains come alive and crawl up him like snakes: around the legs, the waist, the chest, pinning both arms and wrists, over the shoulders, each loop biting into the sweater. CAMERA: spiralling up his body with the moving links."),
+    "hard cut, quick close shots. The chains come alive and climb him like iron vines: loop after loop stacks around the jeans, the grey sweater, the sleeves and the shoulders, until he is wrapped in rusty iron like a cocoon, only his head, fists and sneakers free. CAMERA: spiralling upward with the moving links."),
    (7.2, 8.4, "Chill gồng hết sức, mắt xích kêu răng rắc nhưng không đứt.", "Cận mặt và nắm đấm, rung",
-    "hard cut, tilted close shot. Bound from shoulders to ankles, he strains, fists trembling, links creak and spark but hold; his calm smile fades. CAMERA: trembling, slow push."),
+    "hard cut, tilted close shot. He flexes with all his power, the iron links spark and groan but do not break; his smirk turns serious, eyes sharp. CAMERA: slight shake, slow push."),
    (8.4, 10.0, "Máy bay ngược dọc hai sợi xích, rất xa: Chud đứng quay lưng về máy, mỗi tay ghì một sợi. Chill bé xíu trước mặt trời.", "Lùi thật nhanh theo xích, dừng sau lưng Chud",
-    "hard cut. CAMERA: flies backwards very fast along the two taut chains, far down the avenue, and stops low behind the man. ACTION: strictly FROM BEHIND, dark silhouette on the right third, legs braced, one chain in each fist, coat whipping; far away the bound dog is tiny before the low sun."),
+    "hard cut. CAMERA: flies backwards very fast along the two taut chains, far down the avenue, and stops low behind the man. ACTION: strictly FROM BEHIND, dark silhouette on the right third, legs braced, one chain in each fist, coat whipping; far away the chain-wrapped dog is tiny before the low sun."),
   ],
-  snd="SOUND: falling pebbles, dust hiss; launch blast at 1.6s; double iron clank and jolt at 2.6s; slow grinding links; fast slithering rattle tightening at 5s; creaking metal at 7.2s; rushing chain rattle, then wind and coat flapping at 9s."),
+  snd="SOUND: falling pebbles, dust hiss; launch blast at 1.6s; double iron clank and jolt at 2.6s; slow grinding links; fast rattling chains at 5s; groaning metal at 7.2s; rushing chain rattle, then wind and coat flapping at 9s."),
 }
 
 LAB = os.path.join(ROOT, '..', 'meme-anime-lab')
