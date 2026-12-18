@@ -76,6 +76,16 @@ Luật viết từng khối:
 5. Ảnh đầu bị dùng để "khai báo" nhân vật + bối cảnh thay vì là 1 khung có góc máy.
 Anh chốt 18/12 tối: **khung đầu / khung cuối phải CINEMATIC, không AI.** Mẫu làm lại đạt hướng: ảnh cuối 1F-2 cận mặt Chill kiểu `key1ef_09` (máy nghiêng, nửa mặt cháy sáng, xích mờ tiền cảnh).
 
+## 3c. MẪU ĐẠT: 1F-2 bản 2 (anh 18/12: "t luv it", "xuất sắc", "đấy chính là cái t muốn") — cảnh đánh / bắn sau này LÀM Y NHƯ VẬY
+Clip `out/fin2-1fg/1f-moi/1F-2b.mp4` (R2 + Lab f2-1f clip-1f2 bản 2), tờ khung `tools/anime2d/ref/fin2/mau_1f2_duyet.webp`, câu lệnh `tools/anime2d/fin2_1fg/kehoach_1f_v2.py`, thẻ kho `ban-3`. Cái làm nên khác biệt so với bản 1:
+1. **Tra kho thẻ TRƯỚC khi viết** (`canh-key.js ban-tia do-tia`), mỗi nhịp chép đúng ý 1 thẻ (ban-1 nón ngang, ban-2 bắn thẳng vào máy → trắng, che-1f: qua vai nạn nhân).
+2. **Ảnh đầu = khung cuối clip trước** (`--noi-tu`) + **ảnh cuối = CẬN MẶT cinematic** (góc nghiêng, dutch, tiền cảnh xích) — không phải dáng đứng giữa khung.
+3. **8 nhịp × 1–1.5s, hard cut**, mỗi nhịp 1 hành động + 1 chuyển động máy; xen cảnh TO (quái, tia, nổ) với CẬN (xích, giày, mặt).
+4. **Tốc độ ghi bằng thời gian** ("crosses the whole frame in under half a second", whip pan, "everything at high speed"), "NO build-up" vì clip trước đã tụ.
+5. **Tỉ lệ ghi bằng thước đo** ("ruined buildings reach only its ankles", "never side profile"), chỉ 2 nhân vật, bản đồ chỉ nhắc 2 nhân vật đó.
+6. 4 khối, phần chung nén gọn, mỗi nhịp 300–400 ký tự, tổng ~4300 ký tự. Tiếng theo từng mốc giây.
+Còn sót (anh vẫn duyệt): quả cầu phập phồng ~1.2s đầu, khung đường trống ở 2.5s, viền tia hơi đỏ — xem sổ lỗi mục 6; lúc ghép có thể cắt 2 chỗ đầu.
+
 ## 4. Ảnh đầu (GPT, `tools/x/gpt-image.sh`)
 - Nét manga TÔ MÀU ĐỦ theo bảng màu phim (key đen trắng làm clip ngả đen trắng — thử 1F-1).
 - Bản đồ + góc máy: `docs/notes/goc-may.md`. Mỗi ảnh ghi "ONLY these characters appear… Nobody else".
