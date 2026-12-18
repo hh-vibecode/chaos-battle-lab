@@ -13,6 +13,12 @@ Quy trình với anh: chuẩn bị 1 phần (ảnh đầu + câu lệnh Việt +
   - Câu lệnh: `tools/anime2d/fin2_1fg/kehoach_3a.py` (chạy là ra `out/fin2-1fg/3a/3A*.en/.vi.txt` + đẩy kế hoạch lên Lab). Ghép: `tools/anime2d/fin2_1fg/ghep_3a.sh` (biến T1 / T3 / KU).
   - Điểm em đã báo anh để soát: khung manga lao xuống 3A1 khá tối (2 khung đen kín nắm đấm); 3A3 đổi đen trắng → màu nhanh (~0.5s).
   - Anh duyệt → `studio.js tt f2-3a xong` + `duyet`, xoá clip lẻ 3A trên Desktop nếu có (hiện chỉ có bản ghép). Anh chê → sửa đúng phần đó (chỉ chạy lại clip bị chê, báo giá trước).
+- ⛔ **ANH CHÊ 3A1 (18/12 tối) → LÀM LẠI 3A1 TRÊN MAC** (3A2, 3A3, ký ức giữ nguyên, anh chưa chê):
+  1. Chaos bị vẽ thành **con heo rừng** (sừng cong, nanh, mõm bè — xem khung 3–4.5s, 5–6s của `3a/3A1.mp4`) thay vì **SÓI** như từ 2B/2C. Mẫu đúng: `2c/mau_chaos.png` + clip 2C.
+  2. Đoạn **tích lực trên không phải trông LỰC hơn** (hiện 3.0–4.5s: bóng nhỏ giữa mây, quầng đen mỏng).
+  Hướng sửa (sổ lỗi dòng mới nhất): ảnh đầu cận mắt không thấy thân → Kling bịa dạng. Đề xuất TÁCH: (a) giữ 0–1.5s cận mắt của clip cũ (dùng lại, không chạy lại);
+  (b) VẼ ẢNH ĐẦU MỚI (GPT, ref `2c/mau_chaos.png`): con sói đen giữa trời, toàn thân, kéo nắm đấm phải ra sau, quầng đen + sét đỏ cuộn vào nắm đấm, mây toạc thành vòng xoáy, hố + mèo nhỏ xíu phía dưới → chạy clip mới ~8s: tích lực ≥2.5s (máy gần, quỹ đạo quanh, không khí rung) → lao xuống bằng khung manga → nắm đấm sát → loé trắng.
+  Sửa khoá BEAST trong `kehoach_3a.py`: "WOLF-like beast: long narrow wolf muzzle, NO horns, NO tusks, NOT a boar or pig". Đưa ảnh + câu lệnh lên Lab cho anh duyệt TRƯỚC khi chạy (~$0.39 / 8s). Xong ghép lại bằng `ghep_3a.sh` (sửa nguồn 3A1).
 - 3B trở đi: **chưa làm**.
 
 ## 2. Việc tiếp theo: 3B "Bông hoa của Flower Cat" (`prompts/kich-ban/fin2-canh.json`)
