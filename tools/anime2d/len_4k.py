@@ -65,7 +65,7 @@ def canh_giay(c, lam, n, xong):
     if not con: return
     from multiprocessing import Pool
     os.environ['A2D_4K'] = '1'
-    with Pool(int(os.environ.get('LUONG', 3)), initializer=_mo, initargs=(c['giay'],)) as P:
+    with Pool(int(os.environ.get('LUONG', 5)), initializer=_mo, initargs=(c['giay'],)) as P:
         for i, a, b in con:
             cho_ram(); t0 = time.time(); ra = f'{lam}/{s}-{i:02d}.mp4'; t = ra + '.tam.mp4'
             p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-vf', f'scale={RA709}', *NEN, t], stdin=subprocess.PIPE)
@@ -86,5 +86,5 @@ if __name__ == '__main__':
         print(f"{time.strftime('%H:%M')} {s} +{k} khung {giay:.0f}s | {co+moi}/{tong} | còn ~{tl/moi*(tong-co-moi)/60:.0f} phút | RAM trống {ram()} MB", flush=True)
     for c in C: (canh_giay if c.get('giay') else canh_ai)(c, lam, c['n'], xong)
     ds = lam + '/ds.txt'; open(ds, 'w').write(''.join(f"file '{os.path.abspath(lam)}/{c['ten']}-{i:02d}.mp4'\n" for c in C for i in range(len(khuc(c['n'])))))
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', ds, '-c', 'copy', '-movflags', '+faststart', cf['ra']], check=True, timeout=900)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', ds, '-c', 'copy', '-bsf:v', 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0', '-movflags', '+faststart', cf['ra']], check=True, timeout=900)
     print('XONG HÌNH', cf['ra'], dem(cf['ra']), '/', tong, flush=True)

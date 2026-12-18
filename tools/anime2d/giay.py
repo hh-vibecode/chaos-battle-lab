@@ -15,15 +15,16 @@ def rung(f, seed, k=1.0): return float(rng(seed * 97 + q(f, 6)).uniform(-k, k)) 
 
 # ---------------- miếng giấy cắt ----------------
 _P = {}
+_n = lambda r: 2 * px(r) + 1     # cỡ bộ lọc theo độ phân giải: 720p giữ nguyên 3 / 5, 4K thành 7 / 13 (không thì nét mực 4K mỏng đi 3 lần)
 def cat(im, h, vien=5):
     """hình -> miếng giấy cao h, viền ngà quanh mép + sợi mực mảnh. KHÔNG đụng màu bên trong. Sợi râu / vụn mảnh ngoài mép bị kéo cắt bỏ."""
     k = (id(im), round(h), vien)
     if k in _P: return _P[k]
     s = h / im.height; sp = im.resize((max(2, round(im.width * s)), max(2, round(h))), Image.NEAREST if s > 1.6 and im.height < 200 else Image.LANCZOS); m = px(vien); p = m + px(4)
     a = Image.new('L', (sp.width + 2 * p, sp.height + 2 * p), 0); a.paste(sp.getchannel('A').point(lambda v: 255 if v > 110 else 0), (p, p))
-    if vien: a = a.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
-    big = a.filter(ImageFilter.GaussianBlur(max(.6, m * .55))).point(lambda v: 255 if v > 14 else 0); ngoai = big.filter(ImageFilter.MaxFilter(3))
-    o = Image.new('RGBA', a.size, MUC + (0,)); o.putalpha(ngoai.filter(ImageFilter.GaussianBlur(.8))); inn = big.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7))
+    if vien: a = a.filter(ImageFilter.MinFilter(_n(2))).filter(ImageFilter.MaxFilter(_n(2)))
+    big = a.filter(ImageFilter.GaussianBlur(max(.6, m * .55))).point(lambda v: 255 if v > 14 else 0); ngoai = big.filter(ImageFilter.MaxFilter(_n(1)))
+    o = Image.new('RGBA', a.size, MUC + (0,)); o.putalpha(ngoai.filter(ImageFilter.GaussianBlur(.8 * U))); inn = big.filter(ImageFilter.MinFilter(_n(1))).filter(ImageFilter.GaussianBlur(.7 * U))
     o.paste(Image.new('RGBA', a.size, GIAY + (255,)), (0, 0), inn); l = Image.new('RGBA', a.size, (0, 0, 0, 0)); l.paste(sp, (p, p))
     l.putalpha(Image.fromarray(np.minimum(np.asarray(l.getchannel('A')), np.asarray(inn)))); o.alpha_composite(l); _P[k] = (o, p); return _P[k]
 def bong(base, al, x, y, dx, dy, r, k):
