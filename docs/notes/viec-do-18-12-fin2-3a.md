@@ -25,10 +25,10 @@ Quy trình với anh: chuẩn bị 1 phần (ảnh đầu + câu lệnh Việt +
   Sói giữ đúng suốt 2 clip. Ghép lại: `T1=<1.5 + độ dài 3A1b + 3.75> bash ghep_3a.sh` (script tự nhận 3A1b/3A1c, chạy được Mac) → bản 2 anh chê NỐI NGƯỢC (toàn cảnh lao sát hố rồi lại quay lên cắt chớp); anh chốt: "xài 3A1b với 1 đoạn nhỏ của 1c thôi, phần đầu 1c k cần" → **bản 4** (`SEG` trong ghep_3a.sh: 3A1 0–1.5 · 3A1b 0–4.875 · 3A1c 2.25–3.75) = 21.6s, Lab `ghep` bản 4 + Desktop Mac. **CHỜ ANH DUYỆT.** Tiền: sổ Mac $6.03 (+$0.49), Windows $6.37.
 - 3A: anh duyệt ("hoàn thiện r").
 
-## 2. 3B + 3C = SÂN KHẤU GIẤY (skill `san-khau-giay`)
-- 3B "Bông hoa của Flower Cat": `tools/anime2d/canh_fin2_3b_giay.py`, bộ `hoa`, 18s → ✅ anh duyệt.
-- Đoạn "bó hoa dưới cửa sổ" (Lore 2 tập 0 / 1): `tools/anime2d/canh_friend_bo_hoa.py`, bộ `friend_pho`, 14s → ✅ anh duyệt. ⚠️ Anh: "3C đang bị nhầm, phải ghép vào 1 đoạn trong 4B" → là 1 đoạn ký ức của **4B** "Mọi người nhớ ra" (Lab `f2-4b` mục `doan-bo-hoa`).
-- 3C "Friend đứng sau tất cả" (chưa làm): cột điện, giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud. Mỗi lore 1 bộ sân, làm từng đoạn, anh duyệt mới sang đoạn sau.
+## 2. KỊCH GIẤY (skill `san-khau-giay`)
+- 1A, 1B LÀM LẠI (anh 18/12: "1a 1b sửa lại thành dạng kịch giấy này luôn, nhạc bi tráng", "vẫn kiểu hộp thiếc"): `canh_fin2_1a_giay.py` + `canh_fin2_1b_giay.py`, bộ `chien`, 15s + 15s, nhạc tự phối `assets/audio/nhac_chien.m4a` → chờ anh duyệt. Duyệt rồi mới bỏ bản cũ `canh_fin2_1a.py` / `1b.py` (soát file nào còn import trước).
+- 3B: `canh_fin2_3b_giay.py`, bộ `hoa`, 18s → ✅ hình duyệt; nhạc thử Gone Beyond chờ anh nghe.
+- ⛔ KHÔNG CÓ 3C (anh 18/12). Chuỗi "Friend giật dây" gộp vào **4B "Mọi người nhớ ra"**: đoạn bó hoa dưới cửa sổ `canh_friend_bo_hoa.py` (14s) ✅ hình duyệt, nhạc thử Come Play with Me; còn lại: cột điện (đã vẽ `friend/cot-dien`), giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud. Mỗi lore 1 sân, làm từng đoạn.
 - Sau đó 4A … 6E (`prompts/kich-ban/fin2-canh.json`).
 
 ## 3. Nguyên liệu trên R2 (Mac không có `out/` của Windows)

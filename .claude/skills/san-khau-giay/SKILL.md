@@ -10,7 +10,7 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 2. **Mỗi lore = 1 story = 1 bộ sân riêng** theo chủ đề lore đó: khung + màn + trời vẽ riêng (Friend: sân nằm trong miệng nó, màn là hàm răng). Cảnh khác trong cùng lore dùng lại bộ đó, chỉ đổi lớp cảnh.
 3. **Không khí**: giấy cũ, mực xước, gothic u ám, ngà / nâu / than + chút đỏ máu. Chỉ mượn không khí của dòng game sinh tồn nét mực; KHÔNG chép nhân vật, đồ vật, và không ghi tên game vào câu lệnh.
 4. **Ngô nghê, đơn giản**: nhịp 1/3 cho nhân vật, 1/2 cho vật rơi / màn. Mỗi lúc 1 việc xảy ra. Không quầng sáng, vạch manga, rung máy, hạt bay. Máy đứng yên; muốn cận thì CẮT sang 1 cảnh giấy to hơn.
-5. Không lồng giọng, không nhạc nền, không chữ. Chỉ tiếng sân khấu: giấy sột, dây căng, gỗ cạch.
+5. Không lồng giọng, không chữ. Tiếng = NHẠC HỘP NHẠC + gothic (anh 18/12; cảnh trận = bi tráng, vẫn hộp nhạc) + tiếng sân khấu: giấy sột, dây căng, gỗ cạch. Xem mục Nhạc.
 6. Làm xong 1 cảnh → Lab + Desktop + chèn ảnh vào chat → **chờ anh duyệt** rồi mới sang cảnh sau.
 
 ## Cách làm 1 cảnh
@@ -38,8 +38,13 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 | Bộ | Lore | Khung · màn | Cảnh mẫu |
 |---|---|---|---|
 | `hoa` | Bông hoa của Flower Cat (3B) | 2 mèo gác cột, hoa héo · rèm đỏ rách | `canh_fin2_3b_giay.py` |
+| `chien` | Trận cuối hai phe (1A, 1B) | giáo gãy, khiên mũ vỡ, vương miện nứt, 2 con quạ · màn cờ trận rách | `canh_fin2_1a_giay.py`, `canh_fin2_1b_giay.py` |
 | `friend` | Friend đứng sau tất cả | thân Friend ôm sân, mắt liếc theo · hàm răng | (nền phố đổ nát + cây) |
 | `friend_pho` | cùng bộ Friend, cảnh phố (đoạn bó hoa trong 4B) | như trên | `canh_friend_bo_hoa.py` |
+
+## Nhạc
+- **Tự phối** (không bản quyền, khớp hình từng phách): `tools/anime2d/nhac_hop.py` — hộp thiếc + đàn ống + dây trầm + trống + chuông. Nhịp 96: 1 phách = 15 khung, 1 ô = 60 khung → đặt mốc cảnh theo ô nhịp. Bài mới = thêm 1 hàm như `chien()`, dùng giai điệu hết bản quyền (đang dùng Dies Irae). Hộp nhạc phải nổi trên đàn ống / trống.
+- **Có sẵn**: Kevin MacLeod, incompetech.com (miễn phí, BẮT BUỘC ghi nguồn trong mô tả video; danh mục `https://incompetech.com/music/royalty-free/pieces.json`, lọc chữ "Music Box" / "Celesta"). Đang gắn thử: 3B = Gone Beyond (từ 60s), đoạn bó hoa 4B = Come Play with Me (từ 12s). Chọn đoạn bằng `clap-score.py --win 10 --hop 5`.
 
 ## Lỗi đã gặp
 - Dây không chạm bàn tay: tính theo bề rộng THẬT của ảnh tay (`h × rộng / cao`), soát lúc nhân vật đứng yên lẫn lúc đi.
@@ -49,5 +54,7 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 - Điểm tay: tìm trong đúng vùng thân có tay, không lấy điểm trái nhất cả ảnh (từng dính hoa vào mũi Chill). Vật rơi thì đích phải thấp hơn điểm thả.
 - Ảnh Friend dính viền xanh lá → `bo_vien_xanh(im)`.
 - Con mắt / chi tiết động nằm trên khung: vẽ đè lên bản sao `San.khung` (mẫu `khung(dx, dy)`), không vẽ lại cả khung.
+- `cat()` nhớ miếng giấy theo `id(im)`: KHÔNG đưa ảnh tạm (vừa xoay / resize trong hàm vẽ) vào `dat()`, sẽ ra nhầm hình của ảnh khác; cắt từ ảnh gốc trước rồi mới xoay (mẫu `giua()` trong `canh_fin2_1b_giay.py`).
+- Hai phe ùa vào nhau: tính mép xa nhất của từng hàng, đừng để vượt qua giữa sân.
 - Vẽ GPT báo "model is not supported": `gpt-image.sh` tự thử lại bằng `gpt-6-luna` (đổi bằng biến `CODEX_MODEL`).
 - Script chạy nhiều luồng: đọc tham số lệnh trong `if __name__ == '__main__'`, không thì tiến trình con chết rồi tự bật lại mãi.

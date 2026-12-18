@@ -63,16 +63,17 @@ def do(n):
     return _A[n]
 
 # ---------------- BỘ SÂN (mỗi lore 1 bộ) ----------------
-# thu: mượn khung / trời / màn của bộ khác (cùng lore, cảnh khác). lop / truoc: (đồ, x giữa, chân y, cao | None, rộng | None, trôi, màu nhân, lật). o = ô mở (x0,y0,x1,y1) tỉ lệ màn. man: 'vai' = màn vải 2 bên · 'rang' = hàm răng trên + dưới
+# len: kéo tấm trời lên (đưa chân trời cao hơn). thu: mượn khung / trời / màn của bộ khác (cùng lore, cảnh khác). lop / truoc: (đồ, x giữa, chân y, cao | None, rộng | None, trôi, màu nhân, lật). o = ô mở (x0,y0,x1,y1) tỉ lệ màn. man: 'vai' = màn vải 2 bên · 'rang' = hàm răng trên + dưới
 X, D1, D2 = None, (.60, .55, .55), (.86, .78, .76)
 BO = {
  'hoa': dict(o=(.085, .20, .915, .92), man='vai', lop=[('chung/trang', .66, .52, .30, X, .9, (.74, .69, .65), 0), ('chung/pho', .5, .80, X, .88, .6, D1, 0), ('chung/dat', .5, .985, X, .92, .3, D2, 0)], truoc=[('chung/gai', .5, .955, X, .90, -.5, (.55, .5, .5), 0)]),
  'friend': dict(o=(.14, .28, .86, .915), man='rang', lop=[('chung/pho', .5, .80, X, .80, .6, (.60, .50, .50), 0), ('chung/cay', .24, .84, .50, X, .4, D1, 0), ('chung/dat', .5, .985, X, .86, .3, D2, 0)], truoc=[('chung/gai', .5, .965, X, .80, -.5, (.5, .42, .42), 0)]),
+ 'chien': dict(o=(.15, .20, .85, .93), man='vai', len=.17, sang=1.15, lop=[('chung/dat', .5, 1.0, X, .86, .3, (.95, .84, .78), 0)], truoc=[('chien/giao', .5, .995, X, .78, -.5, (.62, .56, .54), 0)]),
  'friend_pho': dict(thu='friend', o=(.14, .28, .86, .915), man='rang', lop=[('chung/pho', .5, .80, X, .80, .6, (.46, .40, .42), 0), ('chung/dat', .5, .985, X, .86, .3, D2, 0)], truoc=[('chung/gai', .5, .985, X, .80, -.5, (.5, .42, .42), 0)]),
 }
 class San:
     def __init__(s, bo):
-        b = BO[bo]; s.o = b['o']; s.kieu = b['man']; bo = b.get('thu', bo); d = os.path.join(G, bo)
+        b = BO[bo]; s.len = b.get('len', 0); s.o = b['o']; s.kieu = b['man']; bo = b.get('thu', bo); d = os.path.join(G, bo)
         s.khung = Image.open(os.path.join(d, 'khung.webp')).convert('RGBA').resize((W, H), Image.LANCZOS); x0, y0, x1, y1 = s.o
         t = Image.open(os.path.join(d, 'troi.webp')).convert('RGB'); w = W * (x1 - x0 + .08); s.troi = toi(t.resize((round(w), round(w * t.height / t.width)), Image.LANCZOS), b.get('sang', 1.45))
         def mo(l):
@@ -88,7 +89,7 @@ class San:
             x, y = W * cx - im.width / 2 + troi_ * tr, H * by - im.height; bong(base, im.getchannel('A'), x, y, 7, 5, 7, .6); base.paste(im, (round(x), round(y)), im)
     def ve(s, f, dv, mo=1.0, toi_=0.0, sau=None):
         """1 khung. dv(base) vẽ nhân vật · sau(base) vẽ thứ đứng SAU lớp đất (nhô lên) · mo = màn mở 0..1 · toi_ = hạ đèn 0..1"""
-        x0, y0, x1, y1 = s.o; t = math.sin(f / FPS * .45) * px(5); base = Image.new('RGB', (W, H), (12, 8, 8)); base.paste(s.troi, (round(W * (x0 + x1) / 2 - s.troi.width / 2 - t), round(H * y0 - px(24))))
+        x0, y0, x1, y1 = s.o; t = math.sin(f / FPS * .45) * px(5); base = Image.new('RGB', (W, H), (12, 8, 8)); base.paste(s.troi, (round(W * (x0 + x1) / 2 - s.troi.width / 2 - t), round(H * (y0 - s.len) - px(24))))
         if sau: s._lop(base, s.lop[:-1], t, f); sau(base); s._lop(base, s.lop[-1:], t, f)
         else: s._lop(base, s.lop, t, f)
         dv(base); s._lop(base, s.truoc, t, f)
