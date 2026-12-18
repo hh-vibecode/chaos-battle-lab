@@ -10,6 +10,11 @@ Phần 1 — anh 18/12 chốt: "vẽ thêm đi, vẽ giữ nguyên bản, vẽ t
   catch  2.0s   cận Chill góc thấp: đoá hoa chao xuống ĐÁP VÀO LÒNG BÀN TAY, loé nhỏ
   give   3.0s   về toàn cảnh shot 1: Chill CÚI NGƯỜI đưa tay ra trên mặt Depressed, thả hoa → hoa rơi xuống MẶT nó, loé sáng, giữ
   (đã thử + bỏ: dáng skill1 giơ nắm đấm = trông như BAY; dải sáng vòng cung dẫn hoa = anh muốn Chill cầm hoa thả bằng tay)
+Phần 2 — kịch bản: "Chill ấn hoa vào trán Depressed, sự thật tràn vào đầu nó" (anh 18/12: "cho con mèo trông bị thương 1 tí, và cảnh sau luôn")
+  press  2.5s   CẬN mặt Depressed (nằm ngửa, nhìn từ trên xuống, mắt lim dim, bị thương): hoa trên trán TAN thành ánh sáng, các vệt sáng hút VÀO trán
+  open   1.25s  CẮT CỨNG: mắt MỞ BỪNG (ảnh GPT sửa đúng mắt), máy giật vào + rung, vạch tập trung kiểu manga
+  flood  1.5s   vân sáng toả từ trán ra khắp mặt, máy đẩy vào mắt → TRẮNG XOÁ (nối 3C: ký ức Friend hiện ra từ màu trắng)
+  (ảnh: assets/img/cine/FIN_3B_DP_CAN1 / _CAN2; mèo nằm bị thương FIN_3B_DP_NAM vẽ từ mẫu anime mau_dep)
 Bố cục: Depressed TRÁI nằm ngửa (đầu bên phải, gần Chill), Chill PHẢI nhìn trái (ảnh gốc Chill quay trái).
 
     python3 tools/anime2d/canh_fin2_3b.py out/fin2_3b.mp4
@@ -17,7 +22,7 @@ Bố cục: Depressed TRÁI nằm ngửa (đầu bên phải, gần Chill), Chil
 """
 from canh_fin2_1a import *
 
-SH = Shots([('call', 60), ('sky', 72), ('drop', 29), ('catch', 48), ('give', 72)])
+SH = Shots([('call', 60), ('sky', 72), ('drop', 29), ('catch', 48), ('give', 72), ('press', 60), ('open', 30), ('flood', 36)])
 SEC = lambda n: SH.start[n] / FPS
 PINK = (255, 170, 205); LIGHT = (255, 236, 226); RIB = (255, 214, 232)
 
@@ -204,7 +209,82 @@ def s_give(t, f):
     img = petals(img, f, 10, 0, W, -H * .2, H * .9, seed=17, sz=7)
     return cin(img, f, dark=.5)
 
-FN = dict(call=s_call, sky=s_sky, drop=s_drop, catch=s_catch, give=s_give)
+# ---------- PHẦN 2: cận mặt — sự thật tràn vào ----------
+def _plate(n): return cover(Image.open(os.path.join(CINE, n)).convert('RGB'), 1.0)
+CAN1, CAN2 = _plate('FIN_3B_DP_CAN1.png'), _plate('FIN_3B_DP_CAN2.png')   # cận mặt nằm ngửa: mắt lim dim / mắt mở bừng
+FH1, FH2 = (.50, .20), (.50, .21)                                         # trán (tỉ lệ ảnh) — chỗ hoa nằm
+GOLD = (255, 238, 214)
+
+def _screen(img, lay, col, k):
+    a = np.asarray(img).astype(np.float32); m = np.asarray(lay).astype(np.float32)[..., None] / 255 * k
+    return Image.fromarray((255 - (255 - a) * (1 - m * np.array(col, np.float32) / 255)).clip(0, 255).astype(np.uint8))
+
+def inflow(img, f, cx, cy, k, R, n=16, seed=61):
+    """các vệt sáng chạy từ ngoài VÀO điểm (cx,cy) — ánh sáng của hoa thấm vào đầu"""
+    if k <= 0: return img
+    r = rng(seed); lay = Image.new('L', (W, H), 0); d = ImageDraw.Draw(lay); g = on2(f)
+    for i in range(n):
+        a = i * 2 * math.pi / n + r.uniform(-.2, .2); ph = r.uniform(0, 1); sp = r.uniform(.035, .055)
+        q = (ph + g * sp) % 1; rr = R * (1 - q) ** 1.3 + px(6); L = R * .28 * (1 - q * .5)
+        wob = .25 * math.sin(q * 5 + ph * 6)
+        p0 = (cx + math.cos(a + wob) * (rr + L), cy + math.sin(a + wob) * (rr + L)); p1 = (cx + math.cos(a) * rr, cy + math.sin(a) * rr)
+        d.line([p0, p1], fill=int(255 * min(1, q * 3)), width=px(5))
+    img = _screen(img, lay.filter(ImageFilter.GaussianBlur(px(5))), GOLD, k)
+    return _screen(img, lay.filter(ImageFilter.GaussianBlur(px(1))), (255, 255, 255), k * .9)
+
+def veins(img, f, cx, cy, k, R, n=11, seed=71):
+    """vân sáng gãy khúc toả từ trán ra khắp mặt (sự thật lan khắp đầu)"""
+    if k <= 0: return img
+    r = rng(seed); lay = Image.new('L', (W, H), 0); d = ImageDraw.Draw(lay)
+    for i in range(n):
+        a = i * 2 * math.pi / n + r.uniform(-.25, .25); pts = [(cx, cy)]; x, y = cx, cy; seg = R / 7
+        for j in range(int(7 * k) + 1):
+            a += r.uniform(-.5, .5); x += math.cos(a) * seg; y += math.sin(a) * seg; pts.append((x, y))
+        d.line(pts, fill=255, width=px(4), joint='curve')
+    img = _screen(img, lay.filter(ImageFilter.GaussianBlur(px(7))), GOLD, .9)
+    return _screen(img, lay.filter(ImageFilter.GaussianBlur(px(1.2))), (255, 255, 255), 1.0)
+
+def focus_lines(img, f, k, cx=None, cy=None, n=64, seed=81):
+    """vạch tập trung kiểu manga (nêm mực mảnh từ mép vào, đổi mỗi 2 nhịp)"""
+    if k <= 0: return img
+    cx = W / 2 if cx is None else cx; cy = H / 2 if cy is None else cy
+    r = rng(seed + on2(f)); lay = Image.new('L', (W, H), 0); d = ImageDraw.Draw(lay); R = math.hypot(W, H)
+    for i in range(n):
+        a = r.uniform(0, 2 * math.pi); ri = r.uniform(.36, .52) * H; wd = r.uniform(.004, .012)
+        d.polygon([(cx + math.cos(a) * ri, cy + math.sin(a) * ri), (cx + math.cos(a - wd) * R, cy + math.sin(a - wd) * R), (cx + math.cos(a + wd) * R, cy + math.sin(a + wd) * R)], fill=255)
+    a = np.asarray(img).astype(np.float32); m = np.asarray(lay).astype(np.float32)[..., None] / 255 * k * .85
+    return Image.fromarray((a * (1 - m) + np.array((18, 8, 16), np.float32) * m).clip(0, 255).astype(np.uint8))
+
+def s_press(t, f):
+    img = cam(CAN1, 1.04 + .07 * ease_io(t / 60), .5, .40)
+    x, y = M(*FH1); fh = H * .16
+    u = clamp01((t - 16) / 32)                                                               # hoa tan dần
+    img = glow_soft(img, x, y, fh * (.8 + 1.4 * u), (255, 222, 236), .32 + .4 * u)
+    if u < 1: stamp(img, FL, x, y + fh * .5 * (1 - .3 * u), fh * (1 - .3 * u), alpha=1 - u)
+    img = inflow(img, f, x, y, clamp01((t - 10) / 14) * (1 - clamp01((t - 54) / 6) * .5), H * .55)
+    img = glow_soft(img, x, y, fh * .35, (255, 255, 255), .5 * u)
+    img = petals(img, f, 7, 0, W, -H * .2, H, seed=23, sz=9)
+    return cin(img, f, dark=.45)
+
+def s_open(t, f):
+    j = rng(97 + on2(f)); sh = .012 * (1 - clamp01(t / 10))                                   # rung giật khi mắt mở
+    img = cam(CAN2, 1.16 - .1 * ease_out(clamp01(t / 5)), .5 + j.uniform(-sh, sh), .44 + j.uniform(-sh, sh))
+    x, y = M(*FH2)
+    img = glow_soft(img, x, y, H * .09, GOLD, .55)
+    img = focus_lines(img, f, 1 - .55 * clamp01((t - 8) / 22), cy=H * .52)
+    img = cin(img, f, dark=.4)
+    return white(img, .85 * (1 - clamp01(t / 3)))                                            # loé trắng 2 nhịp lúc cắt
+
+def s_flood(t, f):
+    u = t / 36
+    img = cam(CAN2, 1.06 + .55 * ease_in(u), .5, .44 - .04 * ease_in(u))
+    x, y = M(*FH2)
+    img = veins(img, f, x, y, ease_out(clamp01(u * 1.5)), H * (.35 + .5 * u))
+    img = glow_soft(img, x, y, H * (.1 + .3 * u), (255, 255, 255), .6)
+    img = cin(img, f, dark=.4)
+    return white(img, ease_in(clamp01((t - 14) / 20)))                                        # trắng xoá → 3C
+
+FN = dict(call=s_call, sky=s_sky, drop=s_drop, catch=s_catch, give=s_give, press=s_press, open=s_open, flood=s_flood)
 def frame(f):
     n, t, T, u = SH.at(f); return FN[n](t, f)
 
@@ -217,6 +297,12 @@ CUES = [   # tiếng hiệu ứng nhẹ, không giọng; heal_one = tiếng hồ
     ('heal_one', CATCH, .6, {}),
     ('l2p_shimmer', SEC('give') + 14 / FPS, .45, {'len': 1.0, 'fout': .3}),
     ('heal_one', LAND, .95, {}),
+    # phần 2
+    ('l2p_shimmer', SEC('press') + .5, .5, {'len': 1.8, 'fout': .4}),
+    ('l2p_riser', SEC('open') - 2.3, .45, {'ss': .7, 'fin': .5}),
+    ('se_impact_stop', SEC('open'), .9, {}),
+    ('cine_heart', SEC('open') + .2, .8, {'len': 1.3, 'fout': .3}),
+    ('l2p_riser', SEC('flood'), .55, {'len': 1.5, 'fout': .1}),
 ]
 
 if __name__ == '__main__':
