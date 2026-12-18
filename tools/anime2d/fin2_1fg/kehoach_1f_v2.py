@@ -17,7 +17,7 @@ MAP: the monster stands far NORTH at the end of a long straight ruined avenue an
 - THE CHAINED DOG: orange-tan head, long blunt snout, big black nose tip, two tall upright ears, angry frown, light grey knit sweater, pale blue rolled-up jeans, red and white sneakers, tall slim body; iron chains wrap him and pull both arms out to the sides. Chained in place.
 Only these two characters.
 SETTING: one long straight ruined avenue with white centre dashes, broken purple buildings on both sides, cracked asphalt, rubble.
-THE BEAM: blinding white core, pale lavender inside, black ink streaks, blood-red glowing edge, as wide as a city block. Never pink, never blue.
+THE BEAM: pure white core, very pale cool lavender inside, black ink streaks, blood-red only as a thin outer edge, as wide as a city block. No magenta, no pink, no blue.
 
 [TIMESTAMPED CHOREOGRAPHY]
 0.0–1.5s: exactly @image_1, close on the monster's face, then everything moves: its huge black body heaves and leans forward over the city, the black clouds behind it start to spiral, pieces of rubble lift off the ground and are sucked toward the point of light between its two grins, which trembles and swells into a ball, purple-white sparks crawling over its body. CAMERA: push in and tilt down toward the light, slight shake.
@@ -42,7 +42,7 @@ BẢN ĐỒ: con quái đứng xa phía BẮC cuối một đại lộ dài th�
 - CHÚ CHÓ BỊ XÍCH: đầu cam vàng, mõm dài tù, chóp mũi đen to, hai tai dựng cao, mặt cau có, áo len xám nhạt, jean xanh nhạt xắn gấu, giày đỏ trắng, dáng cao gầy; xích sắt quấn người kéo dang hai tay. Bị xích đứng yên.
 Chỉ 2 nhân vật này.
 BỐI CẢNH: đại lộ dài thẳng đổ nát, vạch giữa trắng, nhà tím vỡ hai bên, mặt đường nứt, gạch đá.
-TIA: lõi trắng chói, trong tím oải hương nhạt, vệt mực đen, viền đỏ máu phát sáng, rộng cả dãy phố. Không hồng, không xanh.
+TIA: lõi trắng tinh, trong tím oải hương lạnh rất nhạt, vệt mực đen, đỏ máu CHỈ là viền mảnh ngoài cùng, rộng cả dãy phố. Không hồng sen, không hồng, không xanh.
 
 [KỊCH BẢN THEO GIÂY]
 0.0–1.5s: đúng @image_1, cận mặt con quái, rồi mọi thứ chuyển động: thân đen khổng lồ phập phồng, chồm tới trên thành phố, mây đen phía sau bắt đầu xoáy, gạch đá bị nhấc khỏi mặt đất và hút về điểm sáng giữa hai hàm răng; điểm sáng run lên, phình thành quả cầu, tia lửa trắng tím bò khắp thân. MÁY: đẩy vào + chúi xuống điểm sáng, rung nhẹ.
