@@ -56,6 +56,40 @@ PH['C2'] = dict(ten='Xích từ xa lao tới → Chaos quay lại chộp → gi�
 6.0–8.0s: hard cut, wide low angle. ACTION: the beast swings him in a huge arc over his head and slams him down hard in another spot far away; a massive impact, a column of dust and rubble, the ground cracks; the chain falls slack. CAMERA: follows the arc, violent shake, then hold.""",
   snd="SOUND: chain whipping through air at 0s; chain rattle rushing past at 1s; soft ear flick at 2s; sharp chain catch + clank at 3s; metal strain + feet scraping at 4s; violent chain yank + whoosh at 5s; heavy ground slam + concrete burst at 6s, chain dropping at 7s.")
 
+
+# Bản tiếng Việt cho anh duyệt trên Lab (cùng nhịp với bản tiếng Anh gửi model).
+VI_CHUNG = ("[ĐỊNH HƯỚNG HÌNH ẢNH] @image_1 là khung đầu, theo đúng nét và nhân vật. Anime 2D vẽ tay kiểu TV Nhật, cắt cảnh, trận đánh một chiều, tốc độ cao, "
+            "không lấy đà, 16:9. Manga ĐEN TRẮNG như @image_1: tô xám phẳng, viền mực đậm, mảng đen lớn, trời xám nhạt mây trắng dải phẳng. Chỉ 2 màu: TÍM (mắt + phép "
+            "của mèo) và ĐỎ (mây trên áo choàng, vệt đỏ rơi như mưa, viền đỏ mảnh ở loé va chạm).\nCHUYỂN ĐỘNG & MÁY: có sức nặng, quán tính; mỗi cú trúng khựng 2 khung "
+            "+ loé trắng viền đỏ + rung máy; vệt nhoè, đường tốc độ, bóng mờ; bụi đá phản ứng theo từng cú. Không biến dạng, giữ nguyên tạo hình.\n")
+VI_NV = {'BEAST': "- CHAOS (con thú): quái thú lông đen khổng lồ, LUÔN ĐỦ 2 TAY, bờm đen tung ngược có ánh trắng, mõm chó dài tù, tai nhọn cao, mắt trắng phát sáng, "
+                  "vòng dây thừng nhạt quanh cổ, mảnh áo trắng rách trên ngực, cơ bắp cuồn cuộn, tay vuốt đen, jean rách, giày thể thao cũ. Cao gấp đôi mèo, lặng lẽ, nhếch mép.",
+         'CAT': "- DEPRESSED (con mèo): mèo mướp xám tô xám, mắt lờ đờ phát sáng TÍM con ngươi vòng tròn, áo choàng đen cổ cao mây đỏ, đường may đỏ, tay nhỏ. Cận mặt giữ đúng mặt.",
+         'CHUD': "- CHUD (người cầm xích): thanh niên tóc ngắn dựng, kính chữ nhật mảnh, nghiến răng, áo choàng đen cổ cao mây đỏ ngoài áo thun tối, quần rộng tối, dép; cầm xích sắt dài nặng."}
+VI_TIENG = "Chỉ tiếng hiệu ứng. Không nhạc nền, không nhạc, không giọng, không thoại, không hát.\nLOẠI TRỪ: không màu nào ngoài tím và đỏ, không 3D, không ảnh thật, không chữ, không phụ đề, không bong bóng thoại, không thêm nhân vật, không đổi mặt."
+PH['C1']['vi_nv'] = ['BEAST', 'CAT']
+PH['C1']['vi_map'] = "BẢN ĐỒ: mèo ở TÂY (bên trái), Chaos ở ĐÔNG (bên phải); trên trời Chaos luôn ở TRÊN hoặc vây quanh mèo."
+PH['C1']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: nắm đấm đang giơ của Chaos nện xuyên vòng tím, rồi cú móc dưới cằm hất mèo bay vút thẳng lên trời như viên đạn; vòng tím vỡ thành mảnh, sóng bụi toả vòng. MÁY: rung mạnh, lia lên nhanh.
+1.0–2.0s: cắt, toàn cảnh góc rất thấp. Mèo vút lên trời kéo theo bụi; bên dưới Chaos dậm đất, mặt đường sụt thành hố nứt, bật lên đuổi theo trong chưa tới nửa giây. MÁY: đứng, rồi hất lên.
+2.0–3.0s: cắt, trung cảnh trên không. Chaos ĐÃ ở cạnh mèo trước khi mèo kịp phản ứng, thúc chỏ vào bụng, vệt bóng đen. MÁY: rung.
+3.0–4.5s: cắt, trên không, 1 cảnh liền xoay quanh mèo. Chaos chớp quanh mèo thành các vệt bóng đen, đánh dồn dập liên tục từ mọi hướng (trái, phải, trên, dưới, sau), mỗi cú loé trắng viền đỏ; mèo bị quăng quật như búp bê, không kịp phản ứng, mắt tím mở to. MÁY: xoay nhanh quanh.
+4.5–5.5s: cắt, cận mặt mèo, mắt trợn, há miệng; sau lưng và PHÍA TRÊN, bóng đen của Chaos vọt lên trên nền trời, một chân giơ cao. MÁY: đẩy nhẹ vào.
+5.5–6.5s: cắt, cảnh ngang trên trời. Cú đá bổ thẳng xuống: gót Chaos nện ngang cả thân mèo; loé âm bản đen trắng 2 khung, vết nứt đỏ, không khí nổ vòng. MÁY: rung mạnh.
+6.5–8.0s: cắt, toàn cảnh từ rất xa bên dưới. Mèo rơi thẳng xuống như sao băng, vệt sáng trắng viền đỏ mảnh + khói đen phía sau, lao về thành phố đổ nát. MÁY: đứng, đường tốc độ.
+8.0–9.0s: cắt, toàn cảnh góc cao. Va chạm: cả một vùng phế tích vỡ toác thành vòng tròn khổng lồ, vòm bụi, mảnh vỡ bay thẳng vào máy, để lại hố lớn. MÁY: rung mạnh.
+9.0–10.0s: cắt, góc cao nhìn xuống hố đang bốc khói. Mèo nằm ngửa dưới đáy hố, áo choàng rách, tơi tả kiệt sức, ngực phập phồng thở dốc, mắt tím yếu ớt hé mở; bụi lắng xuống. MÁY: đẩy chậm vào, giữ."""
+PH['C1']['vi_tieng'] = "TIẾNG: vỡ kính + cú móc nặng 0s; dậm đất + đá nứt + vút lên 1s; cú chỏ vào thân 2s; tràng cú đấm nặng dồn dập 3s; gió rít 4.5s; cú đá cực mạnh + nổ không khí 5.5s; tiếng gầm sao băng dâng lên 6.5s; nổ lớn + rền 8s; đá lắng + tiếng thở dốc nặng nề 9s."
+PH['C2']['vi_nv'] = ['BEAST', 'CHUD']
+PH['C2']['vi_map'] = "BẢN ĐỒ: Chud trên mái nhà phía TÂY (bên trái), Chaos đứng dưới phố phía ĐÔNG (bên phải) bên miệng hố."
+PH['C2']['vi'] = """0.0–1.0s: đúng @image_1, chuyển động ngay: Chud vừa vung xong xích sắt nặng, xích quất vút qua phế tích về phía Chaos. MÁY: đẩy nhanh tới.
+1.0–2.0s: cắt. Máy bám ngay sau đầu xích khi nó lao sát trên đống đổ nát, thẳng vào lưng Chaos, trong chưa tới 1 giây. MÁY: bám theo + zoom nhanh.
+2.0–3.0s: cắt, cận đầu Chaos từ phía sau. Một tai nhọn giật khẽ, mắt trắng phát sáng liếc về phía tiếng động. MÁY: đứng.
+3.0–4.0s: cắt, trung cảnh. Chaos xoay người chộp gọn đầu xích bằng một tay vuốt ngay trước khi trúng, xích căng phựt, toé lửa. MÁY: lia vụt, khựng 2 khung lúc chộp.
+4.0–5.0s: cắt, cận Chud trên mái nhà. Kính loé sáng, mặt tái đi, chân trượt trên mép mái khi xích giật. MÁY: rung.
+5.0–6.0s: cắt, toàn cảnh ngang. Chaos giật xích một cái; Chud bị lôi bật khỏi mái nhà, bay vút lên trời ở đầu xích, chới với, trong chưa tới nửa giây. MÁY: hất lên.
+6.0–8.0s: cắt, toàn cảnh góc thấp. Chaos quay Chud thành vòng cung lớn qua đầu rồi quật đáp mạnh xuống một chỗ khác ở xa; va chạm cực mạnh, cột bụi đá, mặt đất nứt; xích rơi chùng xuống. MÁY: theo vòng cung, rung mạnh, rồi giữ."""
+PH['C2']['vi_tieng'] = "TIẾNG: xích quất gió 0s; xích rít lướt qua 1s; tai giật khẽ 2s; chộp xích + tiếng kim loại 3s; xích căng + chân trượt 4s; giật xích mạnh + vút 5s; quật xuống đất cực mạnh + bê tông vỡ 6s, xích rơi 7s."
+
 kh = []
 for k, p in PH.items():
     en = (glob(p['giay'], p['hai']) + "[CHARACTER LOCK] (copy exactly from @image_1, never redesign)\n" + "\n".join(p['lock']) + "\n" + SET + "\n\n"
@@ -63,9 +97,19 @@ for k, p in PH.items():
     print(k, len(en))
     assert len(en) <= MAX, f'{k} quá dài {len(en)}'
     open(f'{D}/{k}.en.txt', 'w', encoding='utf-8').write(en)
+    vi = (VI_CHUNG + p['vi_map'] + "\n\n[KHOÁ NHÂN VẬT] (chép đúng @image_1, không vẽ lại)\n" + "\n".join(VI_NV[x] for x in p['vi_nv'])
+          + "\nBỐI CẢNH: phố đổ nát, nhà bê tông vỡ, đá vụn, bụi, trời xám nhạt. Chỉ 2 nhân vật này.\n\n[KỊCH BẢN THEO GIÂY]\n" + p['vi'] + "\n\n[TIẾNG & LOẠI TRỪ]\n" + p['vi_tieng'] + " " + VI_TIENG + "\n")
+    open(f'{D}/{k}.vi.txt', 'w', encoding='utf-8').write(vi)
     row = {'so': f'2C-{k}', 'ten': p['ten'], 'giay': p['giay'], 'nhip': 'nhịp 24 hình/giây', 'keys': [p['dau']],
-           'model': 'Kling 4.5 · nháp 480p · chỉ ảnh đầu', 'usd': round(p['giay'] * 0.049, 2), 'cau_en': en, 'tt': 'xong' if k in XONG else 'cho',
+           'model': 'Kling 4.5 · nháp 480p · chỉ ảnh đầu', 'usd': round(p['giay'] * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'xong' if k in XONG else 'cho',
            'ghi': 'Nối tiếp 2B: manga đen trắng, chỉ tím + đỏ. ≤2 nhân vật. Không ảnh cuối, Kling tự diễn.'}
     if k in XONG: row['video'] = f'clip-{k.lower()}'
     kh.append(row)
 json.dump(kh, open(os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-2c.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+# Tự đẩy kế hoạch (câu lệnh tiếng Việt + tiếng Anh) lên Lab mỗi lần chạy — anh 18/12: "sao cứ quên đẩy promt lên lab".
+import subprocess
+LAB = os.path.join(ROOT, '..', 'meme-anime-lab')
+r = subprocess.run([r'D:\Microsoft VS Code\Code.exe', 'lab/studio.js', 'kehoach', 'f2-2c', os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-2c.json')],
+                   cwd=LAB, env={**os.environ, 'ELECTRON_RUN_AS_NODE': '1'}, capture_output=True, text=True, encoding='utf-8', errors='replace')
+print('Lab:', (r.stdout + r.stderr).strip().splitlines()[-1:] or r.returncode)
