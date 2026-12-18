@@ -8,6 +8,8 @@ Mẫu đạt: `tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt` (câu lệnh) + ảnh �
 2. **Câu lệnh TẢ THẬT CHI TIẾT** (anh: "phải bảo GPT mô tả thật chi tiết mới chuẩn được"): viết theo 4 KHỐI cố định (mục 2): GLOBAL VISUAL DIRECTION → CHARACTER LOCK → TIMESTAMPED CHOREOGRAPHY (mốc giây, mỗi nhịp 1 đòn + 1 chuyển động máy, "hard cut" giữa các cảnh) → SOUND & EXCLUSION.
 3. **Bắt đầu từ khung đầu, nối bằng khung cuối:** lần tạo sau lấy KHUNG CUỐI clip trước làm ảnh đầu (`tools/x/kling.js --noi-tu <clip trước>`: tự chọn khung nét + phóng Real-ESRGAN) — NẾU khung đó chuẩn. Không chuẩn (mờ, sai mặt, nhân vật mới chưa có) → vẽ khung đầu mới bằng GPT.
 4. **Ảnh đầu phải có ĐỦ nhân vật / dạng nhân vật xuất hiện trong lần tạo đó.** Nhân vật mới hoặc DẠNG MỚI (biến thân xương → cơ → da) = lần tạo mới với ảnh đầu có sẵn dạng đó — không thì Kling tự bịa (lỗi 1G 17/12).
+4b. **(anh 18/12 tối) ẢNH NẠP VÀO PHẢI THỂ HIỆN RÕ STYLE ART + CÁC NHÂN VẬT MUỐN KLING BÁM THEO:** nhìn ảnh đầu là thấy đúng nét vẽ phim (mực đậm, mảng phẳng, bảng màu) VÀ thấy rõ mặt / dáng / màu của từng nhân vật trong lần tạo đó (không chỉ thấy lưng, bóng đen, góc khuất, hay bé xíu mờ). Ảnh đầu không đạt → vẽ ảnh đầu mới bằng GPT, không nạp đại.
+4c. **(anh 18/12 tối) MỖI CẢNH XUYÊN SUỐT CHỈ TẬP TRUNG 2 NHÂN VẬT** để tránh lỗi: 1 lần tạo tối đa 2 nhân vật chính (hiệu ứng như tia / sét không tính, nhân vật thứ 3 chỉ được là bóng rất xa hoặc không có). Cần nhân vật thứ 3 → tách sang lần tạo khác.
 5. **LÀM TỪNG CÁI MỘT:** tạo 1 lần → soát khung → Desktop + Lab → BÁO ANH, anh OK mới làm lần sau (anh 18/12 "làm từng cái 1, t ok m được làm tiếp").
 6. Xong cả cảnh → ghép full (`tools/anime2d/fin2_1fg/ghep.py`) → Desktop + Lab → xoá clip lẻ trên Desktop.
 
@@ -18,20 +20,23 @@ Mẫu đạt: `tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt` (câu lệnh) + ảnh �
 
 ## 2. Khuôn câu lệnh — 4 KHỐI CỐ ĐỊNH (chỉnh 18/12 tối theo công thức "Timestamped Action Script" anh gửi; tiếng Anh gửi Kling; KHÔNG tên nhân vật / phim / meme / studio nổi tiếng — fal chặn 422)
 Nguồn: ảnh chụp "Thông tin tổng quan do AI tạo" anh gửi 18/12 (GPT-6.3 Astra viết câu lệnh cho Kling 4.5; trích từ bài Facebook / OrcaRouter / DomoAI — chưa kiểm chứng độc lập). Claude đóng vai "GPT viết câu lệnh đạo diễn" đó.
-Khác khuôn 1G-c1 cũ: (a) CHARACTER LOCK lên ĐẦU thay vì cuối, + nhắc lại ngắn trong cảnh có nhân vật đó; (b) mỗi nhịp đúng 1 đòn / va chạm + 1 chuyển động máy; (c) thêm khối SOUND & EXCLUSION ở cuối (trước đây không có → Kling tự chọn tiếng, có khi chèn nhạc).
+Bổ sung cùng tối (ảnh chụp lần 2, form 5 khối [STYLE & VISUAL] · [CHARACTERS & ENVIRONMENT] · [CAMERA & CONTINUITY] · [TIMELINE SEQUENCE] · [AUDIO & SFX] + mẹo chống "ảo"): đã gộp vào khuôn dưới — thêm dòng ENVIRONMENT, dòng CAMERA & CONTINUITY, từ khoá vật lý, cung 4 pha của 1 phần.
+Khác khuôn 1G-c1 cũ: (a) CHARACTER LOCK lên ĐẦU thay vì cuối, + nhắc lại ngắn trong cảnh có nhân vật đó; (b) mỗi nhịp đúng 1 đòn / va chạm + 1 chuyển động máy; (c) thêm khối SOUND & EXCLUSION ở cuối (trước đây không có → Kling tự chọn tiếng, có khi chèn nhạc); (d) tả BỐI CẢNH cố định + luật máy chung + từ khoá vật lý.
 
 ```
 [GLOBAL VISUAL DIRECTION]
 @image_1 is the first frame. One continuous <N>-second 2D hand-drawn Japanese TV action anime sequence with hard cuts, <tense / powerful…>, 16:9.
 LOOK: bold black ink outlines, flat cel shading with hard two-tone shadows, big solid black masses, effects drawn as flat graphic shapes with ink outlines, smear frames and speed lines on fast moves, sakuga-style choreography. Palette: <bảng màu phim>; <màu nhấn hiệu ứng duy nhất>.
 LIGHT: <nguồn sáng chính + hướng, giữ trong MỌI cảnh>.
-MOTION: real weight and inertia — bodies take a wind-up before a hit, gravity pulls debris down, every impact has a short hit-stop and camera shake; normal real-time speed.
+MOTION: weighty impacts with real inertia — an anticipation frame (wind-up) before every hit, follow-through after it, a short hit-stop on contact, gravity pulls debris down, dust and debris dispersion on every impact; normal real-time speed, slight slow-motion only on the decisive hit.
+CAMERA & CONTINUITY: the camera is always moving; handheld shake on impact, whip pans or hard cuts between beats, orbit around the fighters during exchanges; no morphing, characters keep the same design in every shot.
 SCREEN DIRECTION: <bản đồ: ai ở đâu (bắc = trái màn hình khi cảnh ngang), tia / di chuyển đi hướng nào>.
 
 [CHARACTER LOCK] (copy exactly from @image_1, never redesign them, same face and outfit in every shot)
 - <TÊN GỌI CỐ ĐỊNH, vd "the muscular man">: <dáng, mặt, tóc, màu, quần áo, vũ khí, đặc điểm; trạng thái suốt cảnh>
 - <nhân vật B …>
 Only these characters. <ai ở xa / không xuất hiện>
+ENVIRONMENT: <bối cảnh cố định cả clip: nơi chốn, đồ vật lớn làm thước đo, thời tiết, giờ; thứ gì vỡ / nứt được>.
 EFFECT: <tia / sét / hào quang: màu, hình, cỡ>. <màu cấm, vd Never pink, never blue>.
 
 [TIMESTAMPED CHOREOGRAPHY]
@@ -48,6 +53,8 @@ Luật viết từng khối:
 - **CHARACTER LOCK** đặt TRƯỚC kịch bản; mỗi nhân vật 1 TÊN GỌI CỐ ĐỊNH dùng y hệt trong mọi cảnh (không lúc "the man" lúc "the fighter"). Cảnh CẬN MẶT / đánh nhanh → nhắc lại 2–3 đặc điểm nhận diện ngay trong dòng cảnh đó (chữa lỗi mặt trôi 1G-c1 giây 5–7 — vẫn kèm luật ảnh đầu ở mục 3).
 - **CHOREOGRAPHY**: mỗi nhịp = 1 đòn / 1 va chạm + 1 chuyển động máy, ghi tách ACTION / CAMERA / FX. Nhồi 2 hành động vào 1 nhịp → Kling bỏ bớt hoặc trộn. Nhịp combat 1.5–3s (1G-c1 nhịp 1.5–2s vẫn ra đúng), nhịp lộ diện / giữ hậu quả tới 5s; không nhịp nào < 1.5s.
 - **SOUND & EXCLUSION**: Kling 4.5 tự tạo tiếng stereo đi kèm và mình GIỮ tiếng clip (mục CLAUDE.md 🎬-7) → khối này chính là chỗ điều khiển tiếng phim: kể tiếng đúng chất từng cú (luật "mỗi cú 1 tiếng đúng chất"), LUÔN "No music, no voice, no dialogue" (không lồng giọng; nhạc anh tự lồng). Loại trừ chỉ vài từ khoá ngắn ở cuối — thân câu lệnh vẫn TẢ CÁI MUỐN THẤY (fal không có ô câu lệnh phủ định riêng).
+- **Cung 4 pha của 1 phần** (form mẫu, dùng làm khung khi chia nhịp, không bắt buộc đủ 4): ① mở đầu / tiếp cận (toàn hoặc trung cảnh, cho biết ai ở đâu) → ② trao đòn (chuỗi đấm / đỡ / né / phản, máy xoay quanh) → ③ cao trào (tụ lực, cú quyết định, môi trường vỡ, chậm nhẹ lúc chạm) → ④ hậu chấn (bị đẩy lùi, khói bụi tan, giữ đúng tạo hình). Khớp luật cũ "co lại → lặng → bùng → đứng nhìn hậu quả".
+- **Mẹo chống "ảo" trong form mẫu, đối chiếu cách mình:** nháp 480p trước = mình đã làm (lên 4K bằng Real-ESRGAN, không nâng 1080p trên fal). "Chia đoạn 5–15s + khoá First + Last Frame để giữ mặt" = cách anh ĐÃ BỎ 18/12 ("chán đời, phải nắn") → KHÔNG dùng; chỉ khi một phần bị trôi mặt nặng mới HỎI anh có thử thêm khung cuối cho riêng phần đó không. "Astra sửa khung hỏng sau khi render" = GPT sửa ảnh đầu / khung nối, đúng luồng mình.
 - Độ dài: Kling 4.5 làm được tới 45s / lần, câu lệnh dài tới ~16.000 token → câu lệnh dài, chi tiết là đúng hướng. NHƯNG quy trình anh chốt vẫn là **từng phần 8–10s, anh OK mới làm tiếp** — muốn thử 1 lần dài hơn (15–20s) thì HỎI anh + báo giá trước, không tự đổi.
 
 ## 3. Bài học từ 1G-c1 (18/12)

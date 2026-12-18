@@ -32,3 +32,13 @@ Công cụ: `tools/anime2d/fin2_1fg/` (ve2.py vẽ key · kehoach.py · chay-cli
 
 ## 4. Tiền
 Tháng 12 đã tiêu ~$5.54 / $20 (sổ Mac). Mỗi phần 10s nháp 480p ≈ $0.49.
+
+## 5. (18/12 tối, Windows) 1G LÀM LẠI THEO KHUNG 4 KHỐI — đã lên Lab f2-1g, CHỜ ANH SOÁT câu lệnh tiếng Việt
+Luật mới anh dặn: ảnh nạp vào thể hiện rõ style + nhân vật cần bám · mỗi lần tạo tối đa 2 nhân vật. Câu lệnh sinh bằng `tools/anime2d/fin2_1fg/kehoach_1g_v2.py`
+(ra `out/fin2-1fg/c1g/v2/C*.vi.txt` + `.en.txt` + `kh_f2-1g_v2.json`, đẩy Lab bằng `studio.js kehoach f2-1g`). 5 phần × 10s × $0.49:
+- C1 chắn + cắn tay + sét (người cơ bắp + chó) — clip cũ anh đã OK; câu lệnh mới chỉ dùng nếu làm lại để sửa mặt trôi → khi đó phải vẽ ảnh đầu mới (n10 không thấy mặt Gigachad).
+- C2 bộ xương → mọc cơ (1 nhân vật) — ảnh đầu n20 (thay n18 chỉ thấy tay). Đạt.
+- C3 cơ → phủ da, thành người khổng lồ (1 nhân vật) — ảnh đầu n21, hoặc khung cuối C2 nếu chuẩn. Đạt.
+- C4 tầm vóc: chó giữa hai chân, đưa tay chắn (người khổng lồ + chó) — ảnh đầu n23 CÒN Friend to ở cuối đường → GPT sửa bỏ Friend trước khi chạy.
+- C5 đỡ tia, xẻ đôi, ánh sáng nuốt trọn (1 nhân vật + tia) — ảnh đầu n34. Đạt.
+Clip phần 2 cũ trên fal (mục 1) vẫn lấy về được miễn phí để so.
