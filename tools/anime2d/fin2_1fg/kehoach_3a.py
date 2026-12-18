@@ -2,8 +2,9 @@
 # chèn lúc dựng, không phải Kling] → trắng xoá → nổ lan tới chân trời → khói tan: nắm đấm cắm NGAY CẠNH đầu Depressed, nửa mặt đất bên kia sập thành vực).
 # Làm như 2C: mỗi phần 1 clip Kling 4.5, ≤2 nhân vật, ảnh đầu GPT, không ảnh cuối, KHÔNG ghi số đòn, mắt Chaos luôn TRẮNG, chỉ tiếng effect.
 # Chất nối tiếp 2B / 2C: manga đen trắng, chỉ TÍM (mắt mèo) + ĐỎ (mây áo choàng, vệt đỏ, sét đỏ trong aura).
-#   3A1  gồng → nắm đấm rơi chậm → trắng xoá → nổ lan tới chân trời (10s)
-#   3A2  khói tan nhìn thẳng từ trên: nắm đấm cắm cạnh đầu mèo → trễ 1 nhịp nửa bên kia sập thành vực (6s)
+#   (anh 18/12 đổi) 3A1 mắt Chaos ánh bóng mèo → nhảy lên → tích lực → lao xuống (khung truyện đen trắng vẽ tay) → loé trắng (8s)
+#   3AKU ký ức: 3 người bạn cười nói ở bàn ăn, Depressed không mặc áo Akatsuki (4s) · 3A2 vụ nổ (5s)
+#   3A3 khói tan: đấm lệch → nửa đất sập vực → Chaos tan về Chill dạng thường, màu trở lại (8s, ảnh cuối KB05)
 import json, os, sys, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 D = os.path.join(ROOT, 'out', 'fin2-1fg', '3a'); os.makedirs(D, exist_ok=True)
@@ -34,52 +35,81 @@ VI_NV = ("- CHAOS (con thú): quái thú lông đen khổng lồ, LUÔN ĐỦ 2 
          "BỐI CẢNH: đáy và miệng một hố khổng lồ giữa thành phố đổ nát, đá vụn, bụi, trời xám nhạt. Chỉ 2 nhân vật này.")
 VI_TIENG = "Chỉ tiếng hiệu ứng. Không nhạc nền, không nhạc, không giọng, không thoại, không hát.\nLOẠI TRỪ: không màu nào ngoài tím và đỏ, không 3D, không ảnh thật, không chữ, không phụ đề, không thêm nhân vật, không đổi mặt."
 
+CHILL = ("- THE DOG-HEADED MAN (normal form, only at the very end): tall, orange-tan dog head, long blunt snout with a big black nose tip, two tall upright ears, calm half-lidded eyes, "
+         "light grey knit sweater, pale blue rolled-up jeans, red and white sneakers.")
+VI_CHILL = "- CHILL (dạng thường, chỉ ở cuối): người đầu chó cam vàng, mõm dài tù chóp mũi đen to, hai tai dựng cao, mắt lim dim bình thản, áo len xám nhạt, jean xanh nhạt xắn gấu, giày đỏ trắng."
+FR = ("- THE THREE FRIENDS exactly as in @image_1: the orange-tan dog-headed man in a light grey sweater; the elegant WHITE female cat with blue eyeshadow, red lips and a big blue bow; "
+      "the grey-and-orange striped tabby cat in a casual light hoodie, normal eyes, no cloak.")
+VI_FR = "- BA NGƯỜI BẠN đúng @image_1: Chill đầu chó cam vàng áo len xám; mèo trắng thanh lịch mắt xanh, môi đỏ, nơ xanh lớn; Depressed mèo mướp áo hoodie sáng màu, mắt thường, KHÔNG áo choàng."
+
 PH = {}
-PH['3A1'] = dict(ten='Gồng cú kết liễu → mọi tiếng tắt → nắm đấm rơi rất chậm → trắng xoá → nổ lan tới chân trời (flashback ảnh cũ chèn lúc dựng, ngay trước trắng xoá)',
-  giay=10, dau='dau-3a1', mood="heavy, silent and final, then a world-shaking blast",
-  hai="the cat lies at the bottom of the crater; the beast stands above him astride the crater rim, his fist raised high over the cat.",
-  beats="""0.0–1.5s: exactly @image_1, instantly moving: the black aura around the beast surges up like black flames with thin red lightning, pebbles and dust float upward, the air trembles. CAMERA: slow push up toward the raised fist.
-1.5–3.0s: hard cut, close-up of the raised fist. ACTION: the huge black fist clenches tighter, the aura coils around the forearm like black fire, knuckles creak, red lightning crawls over it. CAMERA: still, faint tremble.
-3.0–4.0s: hard cut, extreme close-up of the beast's face from below. ACTION: his glowing white eyes narrow, no grin now, cold and final. CAMERA: still.
-4.0–6.0s: hard cut, the cat's point of view from the crater floor looking straight up. ACTION: the fist comes down in extreme slow motion, growing until it fills the whole frame, floating dust hanging in the air. CAMERA: completely still.
-6.0–6.5s: hard cut. ACTION: the whole frame goes pure white.
-6.5–10.0s: hard cut, super wide aerial view of the ruined city. ACTION: a gigantic white-and-black explosion dome bursts out of the crater, a ring shockwave of dust races across the whole city to the horizon, ruined buildings are blown flat in a widening ring, thin red lightning inside the dust. CAMERA: still, slow pull back.""",
-  snd="SOUND: deep rumbling aura and crackling red lightning at 0s; knuckles creaking at 1.5s; then everything goes silent from 3s, only a faint slow heartbeat; total silence at 6s; one massive explosion boom at 6.5s followed by a long rolling rumble and wind.",
-  vi_map="BẢN ĐỒ: mèo nằm dưới đáy hố; Chaos đứng trên miệng hố ngay phía trên, nắm đấm giơ cao trên đầu mèo.",
-  vi="""0.0–1.5s: đúng @image_1, chuyển động ngay: aura đen quanh Chaos bốc lên như lửa đen có sét đỏ mảnh, sỏi và bụi bay ngược lên, không khí rung lên. MÁY: đẩy chậm lên phía nắm đấm.
-1.5–3.0s: cắt, cận nắm đấm đang giơ. Nắm đấm đen khổng lồ siết chặt hơn, aura cuộn quanh cẳng tay như lửa đen, khớp tay kêu răng rắc, sét đỏ bò trên đó. MÁY: đứng, rung khẽ.
-3.0–4.0s: cắt, cận cực sát mặt Chaos từ dưới lên. Mắt trắng nheo lại, không còn nhếch mép, lạnh lùng dứt khoát. MÁY: đứng.
-4.0–6.0s: cắt, góc nhìn của mèo từ đáy hố nhìn thẳng lên. Nắm đấm giáng xuống CỰC CHẬM, to dần tới khi lấp kín khung, bụi lơ lửng đứng yên. MÁY: đứng yên hẳn.
-(lúc dựng: chèn flashback ảnh cũ Ep 0–1, hạt phim, mỗi hình ~0,3s: 3 đứa quen nhau → cười đùa → mèo trắng → đêm cửa sổ → máu)
-6.0–6.5s: cắt. Toàn khung trắng xoá.
-6.5–10.0s: cắt, toàn cảnh siêu rộng từ trên cao. Vòm nổ trắng đen khổng lồ bùng lên từ hố, vòng sóng bụi chạy qua cả thành phố tới chân trời, nhà đổ nát bị thổi rạp theo vòng lan rộng, sét đỏ mảnh trong bụi. MÁY: đứng, lùi chậm ra.""",
-  vi_tieng="TIẾNG: aura rền trầm + sét đỏ lách tách 0s; khớp tay răng rắc 1.5s; từ 3s mọi tiếng tắt, chỉ còn nhịp tim chậm khe khẽ; im lặng tuyệt đối 6s; một tiếng nổ cực lớn 6.5s rồi tiếng rền cuộn dài + gió.")
-PH['3A2'] = dict(ten='Khói tan, nhìn thẳng từ trên: nắm đấm cắm ngay cạnh đầu mèo → trễ 1 nhịp, nửa mặt đất bên kia sập thành vực',
-  giay=6, dau='dau-3a2', mood="still and stunned after the blast",
-  hai="straight top-down view: the cat lies on his back in the middle; the beast kneels on the right with his fist buried in the ground just left of the cat's head; the abyss opens on the far left.",
-  beats="""0.0–2.0s: exactly @image_1, instantly moving: thick smoke and dust slowly clear from the top-down view, revealing the beast's black fist buried deep in the cracked ground right beside the cat's head; the cat lies frozen, untouched. CAMERA: slow pull up.
+PH['3A1'] = dict(ten='Mắt Chaos ánh bóng mèo nằm → nhảy vọt lên trời → tích lực vào tay → lao xuống (khung truyện đen trắng vẽ tay) → sát trúng thì loé trắng', giay=8, dau='dau-3a1',
+  mood="cold and final, a silent wind-up, then a plunging finishing blow", lock=[BEAST, CAT], set=SET,
+  hai="the cat lies at the bottom of the crater; the beast starts on the crater rim, leaps straight up into the sky and dives straight down onto the cat.",
+  beats="""0.0–1.5s: exactly @image_1, instantly moving: extreme close-up of the beast's glowing white eye; in it, a tiny reflection of the cat lying broken at the bottom of the crater; the eye slowly narrows. CAMERA: slow push in.
+1.5–3.0s: hard cut, wide low angle. ACTION: the beast crouches on the crater rim and leaps straight up into the sky in under half a second, the rim cracks into a ring, rubble blasts up. CAMERA: whip tilt up.
+3.0–4.5s: hard cut, high in the grey sky, his silhouette against the clouds. ACTION: he pulls his right fist back; the black aura with thin red lightning swirls in and gathers into the fist, which swells with power. CAMERA: slow orbit, the air trembles.
+4.5–7.0s: hard cut, the dive drawn as ROUGH BLACK-AND-WHITE HAND-DRAWN MANGA PANELS: sketchy brush ink, heavy screentone, thick speed lines, panel borders sliding past. ACTION: he plunges straight down fist first toward the cat, quick cuts between panels: the fist, his eyes, the cat growing closer below. CAMERA: plunging with him.
+7.0–8.0s: hard cut, extreme close-up from the cat's view. ACTION: the fist is almost touching, filling the whole frame, then everything flashes pure white. CAMERA: still.""",
+  snd="SOUND: low wind and a faint heartbeat at 0s; ground blast + launch whoosh at 1.5s; deep rumbling aura and crackling red lightning at 3s; rising roar of wind while diving at 4.5s; sudden total silence with a soft high ring at 7s.",
+  vi_map="BẢN ĐỒ: mèo nằm dưới đáy hố; Chaos bắt đầu trên miệng hố, nhảy thẳng lên trời rồi lao thẳng xuống mèo.", vi_nv=VI_NV,
+  vi="""0.0–1.5s: đúng @image_1, chuyển động ngay: cận cực sát mắt trắng phát sáng của Chaos; trong mắt có bóng nhỏ của mèo nằm tơi tả dưới đáy hố; mắt từ từ nheo lại. MÁY: đẩy chậm vào.
+1.5–3.0s: cắt, toàn cảnh góc thấp. Chaos khuỵu trên miệng hố rồi nhảy vọt thẳng lên trời trong chưa tới nửa giây, miệng hố nứt thành vòng, đá bắn tung. MÁY: hất lên.
+3.0–4.5s: cắt, trên cao giữa trời xám, bóng Chaos trên nền mây. Kéo nắm đấm phải ra sau; aura đen có sét đỏ cuộn vào, dồn hết vào nắm đấm, nắm đấm phình lên đầy lực. MÁY: xoay chậm quanh, không khí rung.
+4.5–7.0s: cắt, cú lao xuống vẽ thành KHUNG TRUYỆN ĐEN TRẮNG VẼ TAY THÔ: nét cọ mực phác, tram dày, đường tốc độ đậm, viền khung truyện trượt qua. Chaos lao thẳng xuống, nắm đấm đi trước, cắt nhanh giữa các khung: nắm đấm, đôi mắt, mèo bên dưới gần dần. MÁY: lao theo.
+7.0–8.0s: cắt, cận cực sát từ góc nhìn của mèo. Nắm đấm sắp chạm, lấp kín khung, rồi tất cả loé trắng. MÁY: đứng.""",
+  vi_tieng="TIẾNG: gió nhẹ + nhịp tim khe khẽ 0s; đất nổ + vút lên 1.5s; aura rền trầm + sét đỏ lách tách 3s; gió gào dâng lên khi lao xuống 4.5s; im bặt, chỉ còn tiếng ù cao nhẹ 7s.")
+# 3AKU: anh 18/12 "ký ức chớp qua thôi, không cần 2s, phức tạp ra" → KHÔNG tạo clip; lúc ghép chèn ẢNH TĨNH out/fin2-1fg/3a/ku-l1.png ~0.5s giữa 2 loé trắng (hạt phim nhẹ).
+PH['3A2'] = dict(ten='Vụ nổ: từ trắng xoá → vòm nổ bùng ra từ hố → sóng bụi chạy tới chân trời', giay=5, dau='dau-3a2no',
+  mood="a world-shaking blast", lock=[], set="SETTING: a huge ruined city seen from far above. No characters visible.",
+  hai="the crater is at the centre of the ruined city; the shockwave spreads out in every direction.",
+  beats="""0.0–1.5s: exactly @image_1, instantly moving: a blinding white core bursts out of the crater and swells into a gigantic white-and-black explosion dome, thin red lightning inside. CAMERA: violent shake.
+1.5–3.5s: hard cut, super wide aerial view. ACTION: a ring shockwave of dust races across the whole ruined city to the horizon, buildings blown flat one after another in the widening ring. CAMERA: still, slow pull back.
+3.5–5.0s: hard cut, low angle far from the centre. ACTION: a towering wall of dust and debris rolls toward the camera and swallows the frame. CAMERA: shake.""",
+  snd="SOUND: one massive explosion boom at 0s, a long rolling rumble at 1.5s, a roaring wind wall at 3.5s.",
+  vi_map="BẢN ĐỒ: hố nằm giữa thành phố đổ nát; sóng nổ lan ra mọi hướng.", vi_nv="Không thấy nhân vật nào.",
+  vi="""0.0–1.5s: đúng @image_1, chuyển động ngay: lõi trắng chói bùng ra từ hố, phình thành vòm nổ trắng đen khổng lồ, sét đỏ mảnh bên trong. MÁY: rung mạnh.
+1.5–3.5s: cắt, toàn cảnh siêu rộng từ trên cao. Vòng sóng bụi chạy qua cả thành phố tới chân trời, nhà đổ nát bị thổi rạp lần lượt theo vòng lan rộng. MÁY: đứng, lùi chậm ra.
+3.5–5.0s: cắt, góc thấp ở xa tâm nổ. Bức tường bụi và mảnh vỡ cuộn về phía máy, nuốt trọn khung hình. MÁY: rung.""",
+  vi_tieng="TIẾNG: một tiếng nổ cực lớn 0s, tiếng rền cuộn dài 1.5s, tường gió gầm 3.5s.")
+PH['3A3'] = dict(ten='Khói tan nhìn thẳng từ trên: Chaos đấm LỆCH, nắm đấm cắm cạnh đầu mèo → nửa đất bên kia sập thành vực → lông đen tan biến, Chill trở lại dạng thường (ảnh cuối = KB05)', giay=8, dau='dau-3a3', cuoi='kb05',
+  mood="stunned stillness after the blast, then the rage fades", lock=[BEAST, CAT, CHILL], set=SET,
+  color="Starts BLACK-AND-WHITE like @image_1 and ends in soft full COLOUR exactly like the final image: the colour flows back into the world as the rage fades.",
+  hai="straight top-down view: the cat lies on his back in the middle, the beast kneels on the right with his fist buried in the ground just left of the cat's head; the abyss opens on the far left.",
+  beats="""0.0–2.0s: exactly @image_1, instantly moving: thick smoke and dust slowly clear from the top-down view, revealing the beast's black fist buried deep in the ground right BESIDE the cat's head: he missed on purpose; the cat lies frozen, untouched. CAMERA: slow pull up.
 2.0–3.5s: hard cut, close-up of the cat's face on the ground. ACTION: his purple eyes are wide and trembling, the huge black fist just beside his cheek, grit trickling down. CAMERA: still.
-3.5–6.0s: hard cut, wide top-down view again. ACTION: one beat late, cracks race out from the fist and the whole half of the ground on the far side of the fist breaks away and collapses into a bottomless black abyss, slabs tumbling into the dark; the side with the cat stays. CAMERA: completely still, hold.""",
-  snd="SOUND: wind and settling dust at 0s; trickling grit and a shaky breath-less silence at 2s; deep cracking at 3.5s, then a huge rumbling collapse falling away into the depths at 4s.",
-  vi_map="BẢN ĐỒ: nhìn thẳng từ trên xuống: mèo nằm ngửa ở giữa; Chaos quỳ bên phải, nắm đấm cắm xuống đất ngay bên trái đầu mèo; vực mở ra ở phía xa bên trái.",
-  vi="""0.0–2.0s: đúng @image_1, chuyển động ngay: khói bụi dày tan dần trong góc nhìn từ trên, lộ ra nắm đấm đen của Chaos cắm sâu xuống đất nứt ngay cạnh đầu mèo; mèo nằm đơ, không hề bị chạm. MÁY: kéo chậm lên.
-2.0–3.5s: cắt, cận mặt mèo trên mặt đất. Mắt tím mở to run run, nắm đấm đen khổng lồ ngay sát má, sạn đất lăn xuống. MÁY: đứng.
-3.5–6.0s: cắt, toàn cảnh nhìn thẳng từ trên. Trễ 1 nhịp, vết nứt chạy ra từ nắm đấm, cả nửa mặt đất phía bên kia nắm đấm gãy rời, sập xuống vực đen sâu không đáy, từng tảng đá rơi vào bóng tối; nửa có mèo vẫn còn. MÁY: đứng yên hẳn, giữ.""",
-  vi_tieng="TIẾNG: gió + bụi lắng 0s; sạn lăn + im lặng run rẩy 2s; tiếng nứt trầm 3.5s, rồi tiếng sập rền dội xuống vực sâu 4s.")
+3.5–5.5s: hard cut, top-down view again. ACTION: one beat late, cracks race out from the fist and the whole far side of the ground breaks away and collapses into a bottomless black abyss, slabs tumbling into the dark; the side with the cat stays. CAMERA: completely still.
+5.5–8.0s: same top-down view. ACTION: the beast's black fur, mane and aura crumble away like black ash and ink flakes carried off by the wind, colour slowly flows back into everything, and he becomes the normal dog-headed man kneeling beside the cat with his fist on the ground, exactly the final image. CAMERA: still, hold.""",
+  snd="SOUND: wind and settling dust at 0s; trickling grit at 2s; deep cracking at 3.5s, then a huge rumbling collapse into the depths at 4s; a soft wind carrying ash away and a calm quiet at 5.5s.",
+  vi_map="BẢN ĐỒ: nhìn thẳng từ trên xuống: mèo nằm ngửa ở giữa, Chaos quỳ bên phải, nắm đấm cắm xuống đất ngay bên trái đầu mèo; vực mở ra phía xa bên trái.", vi_nv=VI_NV + "\n" + VI_CHILL,
+  vi="""0.0–2.0s: đúng @image_1, chuyển động ngay: khói bụi dày tan dần trong góc nhìn từ trên, lộ ra nắm đấm đen của Chaos cắm sâu xuống đất NGAY CẠNH đầu mèo: đấm lệch có chủ ý; mèo nằm đơ, không hề bị chạm. MÁY: kéo chậm lên.
+2.0–3.5s: cắt, cận mặt mèo trên mặt đất. Mắt tím mở to run run, nắm đấm đen khổng lồ sát má, sạn đất lăn xuống. MÁY: đứng.
+3.5–5.5s: cắt, lại nhìn từ trên. Trễ 1 nhịp, vết nứt chạy ra từ nắm đấm, cả nửa mặt đất phía xa gãy rời sập xuống vực đen sâu không đáy, từng tảng rơi vào bóng tối; nửa có mèo vẫn còn. MÁY: đứng yên hẳn.
+5.5–8.0s: cùng góc từ trên. Lông đen, bờm và aura của Chaos vỡ vụn như tro mực đen bị gió cuốn đi, màu sắc từ từ trở lại khắp nơi, Chaos trở về Chill dạng thường quỳ cạnh mèo, nắm đấm vẫn trên đất, đúng ảnh cuối (KB05). MÁY: đứng, giữ.""",
+  vi_tieng="TIẾNG: gió + bụi lắng 0s; sạn lăn 2s; tiếng nứt trầm 3.5s rồi tiếng sập rền dội xuống vực 4s; gió nhẹ cuốn tro đi, lặng yên 5.5s.",
+  vi_color="Bắt đầu ĐEN TRẮNG như @image_1, kết thúc có MÀU mềm đúng ảnh cuối: màu trở lại khi cơn nộ tắt.")
 
 kh = []
 for k, p in PH.items():
-    en = (glob(p['giay'], p['hai'], p['mood']) + "[CHARACTER LOCK] (copy exactly from @image_1, never redesign)\n" + BEAST + "\n" + CAT + "\n" + SET + "\n\n"
-          + "[TIMESTAMPED CHOREOGRAPHY]\n" + p['beats'] + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + " " + EXC_SND + "\n" + EXC + "\n")
-    vi = (VI_CHUNG + p['vi_map'] + "\n\n[KHOÁ NHÂN VẬT] (chép đúng @image_1, không vẽ lại)\n" + VI_NV + "\n\n[KỊCH BẢN THEO GIÂY]\n" + p['vi']
+    g = glob(p['giay'], p['hai'], p['mood'])
+    if p.get('color'):   # thay câu "BLACK-AND-WHITE manga look..." bằng chỉ dẫn màu riêng
+        i = g.index('BLACK-AND-WHITE'); j = g.index('MOTION & CAMERA')
+        g = g[:i] + p['color'] + '\n' + g[j:]
+    lock = p['lock'] if p['lock'] is not None else [FR]
+    en = (g + "[CHARACTER LOCK] (copy exactly from @image_1, never redesign)\n" + ("\n".join(lock) + "\n" if lock else "") + p['set'] + "\n\n"
+          + "[TIMESTAMPED CHOREOGRAPHY]\n" + p['beats'] + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + " " + EXC_SND + "\n"
+          + (EXC if not p.get('color') else EXC.replace('no colour except purple and red, ', '')) + "\n")
+    vc = VI_CHUNG if not p.get('vi_color') else VI_CHUNG.replace(VI_CHUNG[VI_CHUNG.index('Manga ĐEN TRẮNG'):VI_CHUNG.index('\nCHUYỂN ĐỘNG')], p['vi_color'])
+    vi = (vc + p['vi_map'] + "\n\n[KHOÁ NHÂN VẬT] (chép đúng @image_1, không vẽ lại)\n" + p['vi_nv'] + "\n\n[KỊCH BẢN THEO GIÂY]\n" + p['vi']
           + "\n\n[TIẾNG & LOẠI TRỪ]\n" + p['vi_tieng'] + " " + VI_TIENG + "\n")
     print(k, len(en))
     assert len(en) <= MAX, f'{k} quá dài {len(en)}'
     open(f'{D}/{k}.en.txt', 'w', encoding='utf-8').write(en)
     open(f'{D}/{k}.vi.txt', 'w', encoding='utf-8').write(vi)
-    row = {'so': k, 'ten': p['ten'], 'giay': p['giay'], 'nhip': 'nhịp 24 hình/giây', 'keys': [p['dau']],
-           'model': 'Kling 4.5 · nháp 480p · chỉ ảnh đầu', 'usd': round(p['giay'] * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'cho',
-           'ghi': 'Nối tiếp 2C: manga đen trắng, chỉ tím + đỏ. 2 nhân vật. Không ảnh cuối. Không ghi số đòn.'}
+    keys = [p['dau']] + ([p['cuoi']] if p.get('cuoi') else [])
+    row = {'so': k, 'ten': p['ten'], 'giay': p['giay'], 'nhip': 'nhịp 24 hình/giây', 'keys': keys,
+           'model': 'Kling 4.5 · nháp 480p · ' + ('ảnh đầu + ảnh cuối' if p.get('cuoi') else 'chỉ ảnh đầu'), 'usd': round(p['giay'] * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'cho',
+           'ghi': 'Không ghi số đòn. Mắt Chaos trắng.'}
     if os.path.exists(f'{D}/{k}.mp4'): row['video'] = f'clip-{k.lower()}'
     kh.append(row)
 KH = os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-3a.json')
