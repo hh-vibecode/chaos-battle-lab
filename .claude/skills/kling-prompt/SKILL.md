@@ -13,6 +13,8 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 > Luật cũ "mọi thứ chuyển động trong phim = code" KHÔNG áp cho cảnh làm bằng Kling.
 > Vẫn giữ: không lồng giọng. TIẾNG: giữ tiếng của clip (anh 17/12), không tự lồng đè.
 
+## 0b. (anh 18/12) GÓC MÁY: đọc `docs/notes/goc-may.md` TRƯỚC khi viết key / câu lệnh (bản đồ cảnh, trục 180°, ánh sáng theo hướng, tầm vóc khổng lồ, khuôn câu lệnh key).
+
 ## 0a. (anh 18/12) Học video Astra + Kling "manga → anime" → `docs/notes/hoc-manga-kling-18-12.md`
 Mỗi cảnh 2–5s, nạp 2 ảnh key (đầu + cuối) có ĐỦ nhân vật, vẽ NÉT MANGA (nền đen trắng, nhân vật tô đúng màu) — KHÔNG đưa dải 3 ô; xen cảnh chi tiết / đơn giản; combat 24 hình/giây, di chuyển on 2s / on 3s lúc dựng.
 
