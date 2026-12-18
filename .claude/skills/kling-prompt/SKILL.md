@@ -5,7 +5,7 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 
 # Kling 4.5 — câu lệnh cảnh đánh anime (học 17/12/2026)
 
-> 🎬 (CHỐT 18/12 — THAY mọi cách cũ bên dưới) Mỗi lần tạo Kling 4.5 8–10s CHỈ ẢNH ĐẦU (không ảnh cuối), câu lệnh tả thật chi tiết: SCREEN DIRECTION + danh sách cảnh có mốc giây + CHARACTERS + LOOK; nối lần sau bằng khung cuối (`--noi-tu`) nếu chuẩn, nhân vật / dạng mới thì vẽ ảnh đầu mới; làm từng lần một, anh OK mới làm tiếp. Khuôn + bài học: `docs/notes/cach-lam-phim-18-12.md`.
+> 🎬 (CHỐT 18/12 — THAY mọi cách cũ bên dưới) Mỗi lần tạo Kling 4.5 8–10s CHỈ ẢNH ĐẦU (không ảnh cuối), câu lệnh tả thật chi tiết theo 4 KHỐI (18/12 tối): [GLOBAL VISUAL DIRECTION] + [CHARACTER LOCK] (đặt đầu) + [TIMESTAMPED CHOREOGRAPHY] (mỗi nhịp 1 đòn + 1 chuyển động máy) + [SOUND & EXCLUSION] (tiếng từng cú, No music / voice); nối lần sau bằng khung cuối (`--noi-tu`) nếu chuẩn, nhân vật / dạng mới thì vẽ ảnh đầu mới; làm từng lần một, anh OK mới làm tiếp. Khuôn + bài học: `docs/notes/cach-lam-phim-18-12.md`.
 
 
 > Anh 17/12: AI giờ làm HIỆU ỨNG (nổ, lửa, nước, sóng xung kích) đẹp + mượt hơn code mình dán lên → cảnh làm bằng Kling thì

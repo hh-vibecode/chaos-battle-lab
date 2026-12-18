@@ -37,3 +37,7 @@ Clip Kling ra mượt 24 khung/giây đều → mình TỰ đổi nhịp lúc d�
 - Khung đầu mang toàn bộ chất vẽ → câu lệnh chỉ lo chuyển động. Khung cuối khi cần chốt tư thế. Không có ô câu lệnh phủ định → tả cái muốn thấy. Nháp 480p 10–15s đầu trước, ưng mới chạy đủ.
 - Khác mình: nhân vật của họ do AI bịa nên AI vẽ lại dễ; meme của mình AI không biết → nhân vật nào xuất hiện phải có trong khung đầu / cuối (bài học 1G 17/12). Anh chốt 18/12 vẫn làm đoạn 2–5s, 2 ảnh.
 Nguồn: x.com/axultan/status/2132538020817711615 · x.com/adilinthewild/status/2132317680632009024 · x.com/caesarscales/status/2132531580912468047 · kubeez.com/topics/kling-4-5-prompt-guide · vidguy.ai/blog/how-to-make-ai-anime-with-kling-4-5
+
+## Bổ sung 18/12 tối — công thức câu lệnh 4 khối (anh gửi ảnh chụp "tổng quan do AI tạo")
+GPT-6.3 Astra viết câu lệnh Kling 4.5 theo 4 khối: [GLOBAL VISUAL DIRECTION] · [CHARACTER LOCK] · [TIMESTAMPED CHOREOGRAPHY] (nhịp 2–5s, 1 đòn + 1 chuyển động máy) · [SOUND & EXCLUSION] (Kling tự ra tiếng stereo; chốt tiếng + "No music" + từ khoá loại trừ). Kling 4.5 tới 45s / lần, câu lệnh tới ~16.000 token.
+Đã đưa vào khuôn của mình: `docs/notes/cach-lam-phim-18-12.md` mục 2.

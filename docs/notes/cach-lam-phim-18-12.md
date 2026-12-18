@@ -5,7 +5,7 @@ Mẫu đạt: `tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt` (câu lệnh) + ảnh �
 
 ## 1. Nguyên tắc
 1. **Mỗi lần tạo Kling 4.5 dài 8–10s, CHỈ nạp ẢNH ĐẦU, KHÔNG ảnh cuối** → Kling tự diễn: tự cắt cảnh, đẩy máy, impact frame, hiệu ứng. Đây là chỗ khác biệt lớn nhất.
-2. **Câu lệnh TẢ THẬT CHI TIẾT** (anh: "phải bảo GPT mô tả thật chi tiết mới chuẩn được"): danh sách cảnh có MỐC GIÂY, mỗi cảnh ghi đủ cỡ cảnh + góc máy + chuyển động máy + hành động + hiệu ứng + ánh sáng, "hard cut" giữa các cảnh.
+2. **Câu lệnh TẢ THẬT CHI TIẾT** (anh: "phải bảo GPT mô tả thật chi tiết mới chuẩn được"): viết theo 4 KHỐI cố định (mục 2): GLOBAL VISUAL DIRECTION → CHARACTER LOCK → TIMESTAMPED CHOREOGRAPHY (mốc giây, mỗi nhịp 1 đòn + 1 chuyển động máy, "hard cut" giữa các cảnh) → SOUND & EXCLUSION.
 3. **Bắt đầu từ khung đầu, nối bằng khung cuối:** lần tạo sau lấy KHUNG CUỐI clip trước làm ảnh đầu (`tools/x/kling.js --noi-tu <clip trước>`: tự chọn khung nét + phóng Real-ESRGAN) — NẾU khung đó chuẩn. Không chuẩn (mờ, sai mặt, nhân vật mới chưa có) → vẽ khung đầu mới bằng GPT.
 4. **Ảnh đầu phải có ĐỦ nhân vật / dạng nhân vật xuất hiện trong lần tạo đó.** Nhân vật mới hoặc DẠNG MỚI (biến thân xương → cơ → da) = lần tạo mới với ảnh đầu có sẵn dạng đó — không thì Kling tự bịa (lỗi 1G 17/12).
 5. **LÀM TỪNG CÁI MỘT:** tạo 1 lần → soát khung → Desktop + Lab → BÁO ANH, anh OK mới làm lần sau (anh 18/12 "làm từng cái 1, t ok m được làm tiếp").
@@ -16,28 +16,46 @@ Mẫu đạt: `tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt` (câu lệnh) + ảnh �
 - "Xong cái nào t OK lại lấy KHUNG CUỐI CÓ NHÂN VẬT làm tiếp" — khung cuối hay là trắng xoá / khói → chọn khung gần cuối CÒN THẤY nhân vật: `kling.js --noi-tu <clip> --noi-tai <giây>` (lấy khung nét nhất quanh giây đó, in giây cắt clip trước để ghép khớp).
 - "Hoặc là cảnh mới thì lấy khung đầu tự vẽ ra" — sang cảnh mới / góc mới / dạng mới → vẽ khung đầu bằng GPT.
 
-## 2. Khuôn câu lệnh (tiếng Anh gửi Kling; KHÔNG tên nhân vật / phim nổi tiếng — fal chặn)
+## 2. Khuôn câu lệnh — 4 KHỐI CỐ ĐỊNH (chỉnh 18/12 tối theo công thức "Timestamped Action Script" anh gửi; tiếng Anh gửi Kling; KHÔNG tên nhân vật / phim / meme / studio nổi tiếng — fal chặn 422)
+Nguồn: ảnh chụp "Thông tin tổng quan do AI tạo" anh gửi 18/12 (GPT-6.3 Astra viết câu lệnh cho Kling 4.5; trích từ bài Facebook / OrcaRouter / DomoAI — chưa kiểm chứng độc lập). Claude đóng vai "GPT viết câu lệnh đạo diễn" đó.
+Khác khuôn 1G-c1 cũ: (a) CHARACTER LOCK lên ĐẦU thay vì cuối, + nhắc lại ngắn trong cảnh có nhân vật đó; (b) mỗi nhịp đúng 1 đòn / va chạm + 1 chuyển động máy; (c) thêm khối SOUND & EXCLUSION ở cuối (trước đây không có → Kling tự chọn tiếng, có khi chèn nhạc).
+
 ```
-@image_1 is the first frame. One continuous anime action sequence of <N> seconds with hard cuts, <tense / powerful…>, the camera always moving.
-SCREEN DIRECTION: <bản đồ: ai ở đâu, tia / di chuyển đi hướng nào; ánh sáng đến từ đâu trong MỌI cảnh>.
+[GLOBAL VISUAL DIRECTION]
+@image_1 is the first frame. One continuous <N>-second 2D hand-drawn Japanese TV action anime sequence with hard cuts, <tense / powerful…>, 16:9.
+LOOK: bold black ink outlines, flat cel shading with hard two-tone shadows, big solid black masses, effects drawn as flat graphic shapes with ink outlines, smear frames and speed lines on fast moves, sakuga-style choreography. Palette: <bảng màu phim>; <màu nhấn hiệu ứng duy nhất>.
+LIGHT: <nguồn sáng chính + hướng, giữ trong MỌI cảnh>.
+MOTION: real weight and inertia — bodies take a wind-up before a hit, gravity pulls debris down, every impact has a short hit-stop and camera shake; normal real-time speed.
+SCREEN DIRECTION: <bản đồ: ai ở đâu (bắc = trái màn hình khi cảnh ngang), tia / di chuyển đi hướng nào>.
 
-0.0–2.0s: exactly the camera of @image_1 — <tả lại khung đầu>. <hành động 1>, <kết thúc thế nào>.
-2.0–3.5s: hard cut, <cỡ cảnh + góc>: <hành động>, <hiệu ứng>, <ánh sáng>.
-…  (mỗi cảnh 1–2s, cộng đủ N giây; cú lớn có "one inverted black-and-white impact frame", "shockwave ring", "camera shake")
-
-CHARACTERS (copy exactly from @image_1, never redesign them):
-- <nhân vật A: hình dáng, màu, quần áo, đặc điểm; trạng thái suốt cảnh (vd bị xích)>
+[CHARACTER LOCK] (copy exactly from @image_1, never redesign them, same face and outfit in every shot)
+- <TÊN GỌI CỐ ĐỊNH, vd "the muscular man">: <dáng, mặt, tóc, màu, quần áo, vũ khí, đặc điểm; trạng thái suốt cảnh>
 - <nhân vật B …>
 Only these characters. <ai ở xa / không xuất hiện>
-THE BEAM / EFFECT: <màu, hình> Never pink, never blue.
-LOOK: 2D hand-drawn Japanese TV action anime, bold black ink outlines, flat cel shading with hard two-tone shadows, big solid black masses, effects drawn as flat graphic shapes with ink outlines, smear frames and speed lines on fast moves, impact frames, normal real-time speed. Palette: <bảng màu phim>. No 3D render, no photoreal texture, no text.
+EFFECT: <tia / sét / hào quang: màu, hình, cỡ>. <màu cấm, vd Never pink, never blue>.
+
+[TIMESTAMPED CHOREOGRAPHY]
+0.0–2.0s: exactly the camera of @image_1 — <tả lại khung đầu>. ACTION: <1 hành động / 1 va chạm>. CAMERA: <1 chuyển động máy>.
+2.0–4.0s: hard cut, <cỡ cảnh + góc>. ACTION: <the muscular man (same face, short dark beard)> <…>. CAMERA: <…>. FX: <hiệu ứng + ánh sáng>.
+…  (cộng đủ N giây; cú lớn: "one inverted black-and-white impact frame", "shockwave ring", "camera shake")
+
+[SOUND & EXCLUSION]
+SOUND: <tiếng theo cảnh, vd heavy boot stomp and asphalt crack at 1.8s, howling pressure wind, deep thunder crack on the lightning>. Sound effects only. No music, no voice, no dialogue, no singing.
+EXCLUDE: no 3D render, no photoreal texture, no text, no subtitles, no extra characters, no face change.
 ```
+Luật viết từng khối:
+- **GLOBAL** = thứ đúng cho CẢ clip (nét, bảng màu, ánh sáng, chất chuyển động, bản đồ). Không tả hành động ở đây.
+- **CHARACTER LOCK** đặt TRƯỚC kịch bản; mỗi nhân vật 1 TÊN GỌI CỐ ĐỊNH dùng y hệt trong mọi cảnh (không lúc "the man" lúc "the fighter"). Cảnh CẬN MẶT / đánh nhanh → nhắc lại 2–3 đặc điểm nhận diện ngay trong dòng cảnh đó (chữa lỗi mặt trôi 1G-c1 giây 5–7 — vẫn kèm luật ảnh đầu ở mục 3).
+- **CHOREOGRAPHY**: mỗi nhịp = 1 đòn / 1 va chạm + 1 chuyển động máy, ghi tách ACTION / CAMERA / FX. Nhồi 2 hành động vào 1 nhịp → Kling bỏ bớt hoặc trộn. Nhịp combat 1.5–3s (1G-c1 nhịp 1.5–2s vẫn ra đúng), nhịp lộ diện / giữ hậu quả tới 5s; không nhịp nào < 1.5s.
+- **SOUND & EXCLUSION**: Kling 4.5 tự tạo tiếng stereo đi kèm và mình GIỮ tiếng clip (mục CLAUDE.md 🎬-7) → khối này chính là chỗ điều khiển tiếng phim: kể tiếng đúng chất từng cú (luật "mỗi cú 1 tiếng đúng chất"), LUÔN "No music, no voice, no dialogue" (không lồng giọng; nhạc anh tự lồng). Loại trừ chỉ vài từ khoá ngắn ở cuối — thân câu lệnh vẫn TẢ CÁI MUỐN THẤY (fal không có ô câu lệnh phủ định riêng).
+- Độ dài: Kling 4.5 làm được tới 45s / lần, câu lệnh dài tới ~16.000 token → câu lệnh dài, chi tiết là đúng hướng. NHƯNG quy trình anh chốt vẫn là **từng phần 8–10s, anh OK mới làm tiếp** — muốn thử 1 lần dài hơn (15–20s) thì HỎI anh + báo giá trước, không tự đổi.
 
 ## 3. Bài học từ 1G-c1 (18/12)
 - Kling làm đúng thứ tự 6 cảnh trong 10s, máy động, có cắt cảnh → anh khen "ok hơn".
-- ⚠️ CẬN MẶT mà ảnh đầu là toàn cảnh → MẶT TRÔI (Gigachad thành người khác, già, cười). Cảnh cận mặt quan trọng → cho vào lần tạo có ẢNH ĐẦU là cận mặt đúng mẫu, hoặc để cận mặt ở đầu lần tạo.
+- ⚠️ CẬN MẶT mà ảnh đầu là toàn cảnh → MẶT TRÔI (Gigachad thành người khác, già, cười). Cảnh cận mặt quan trọng → cho vào lần tạo có ẢNH ĐẦU là cận mặt đúng mẫu, hoặc để cận mặt ở đầu lần tạo. Khuôn 4 khối (18/12 tối) thêm: CHARACTER LOCK lên đầu + nhắc lại đặc điểm mặt ngay trong dòng cảnh cận — chưa thử, phần sau soát xem mặt còn trôi không.
+- Câu lệnh 1G-c1 không có khối tiếng → tiếng do Kling tự chọn. Từ phần sau có khối SOUND & EXCLUSION, nghe so lại.
 - Tả hướng tia / ánh sáng trong câu SCREEN DIRECTION giữ được logic góc qua các cú cắt.
-- Clip thử đỡ tia 8s (ảnh đầu = khung tia chưa chạm): Kling tự thêm cận bàn tay + vòng xung kích + góc ngước — sống động hơn hẳn cách khoá 2 ảnh; màu tia hơi ngả hồng → ghi rõ màu trong khối THE BEAM.
+- Clip thử đỡ tia 8s (ảnh đầu = khung tia chưa chạm): Kling tự thêm cận bàn tay + vòng xung kích + góc ngước — sống động hơn hẳn cách khoá 2 ảnh; màu tia hơi ngả hồng → ghi rõ màu ở dòng EFFECT (khối CHARACTER LOCK).
 
 ## 4. Ảnh đầu (GPT, `tools/x/gpt-image.sh`)
 - Nét manga TÔ MÀU ĐỦ theo bảng màu phim (key đen trắng làm clip ngả đen trắng — thử 1F-1).
