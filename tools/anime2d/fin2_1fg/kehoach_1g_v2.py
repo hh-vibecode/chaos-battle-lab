@@ -35,7 +35,7 @@ EXC_VI = "LOẠI TRỪ: không 3D, không ảnh thật, không chữ, không ph�
 C_EN = {
  'dog': "- THE CHAINED DOG: orange-tan head, long blunt snout, big black nose tip, two tall upright ears, angry frown, light grey knit sweater, pale blue rolled-up jeans, red and white sneakers, tall slim body; iron chains wrap him and pull both arms out to the sides. Chained in place the whole time.",
  'man': "- THE MUSCULAR MAN: bare muscular chest, short dark swept-back hair, short dark beard, square jaw, calm cold eyes, dark grey jeans, black boots; only black, white and grey; always calm.",
- 'bien': "- THE GIANT (one man transforming, three stages in this order): 1) THE SKELETON: white bones taller than the buildings, hugely wide shoulders, small skull that keeps short dark swept-back hair and a short dark beard. "
+ 'bien': "- THE GIANT (one man transforming, in this order): 0) THE MAN at human size: bare muscular chest, short dark swept-back hair, short dark beard, dark grey jeans, black boots. 1) THE SKELETON: white bones taller than the buildings, hugely wide shoulders, small skull that keeps short dark swept-back hair and a short dark beard. "
          "2) THE MUSCLE GIANT: red skinless muscle bundles with pale cream tendon bands, swollen shoulders, chest and arms, same small head. "
          "3) THE COLOSSUS: grey skin in black-and-white ink, taller than the clouds, hugely swollen back, shoulders, chest and arms, small head with the man's calm face, short dark hair and beard, dark grey jeans, black boots. White steam pours off him in every stage.",
  'to': "- THE COLOSSUS: taller than the clouds, hugely swollen back, shoulders, chest and arms, small head with short dark swept-back hair and short dark beard, grey skin in black-and-white ink, dark grey jeans, black boots, white steam pouring off his shoulders. Never red, never skinless.",
@@ -43,15 +43,15 @@ C_EN = {
 C_VI = {
  'dog': "- CHÚ CHÓ BỊ XÍCH: đầu cam vàng, mõm dài tù, chóp mũi đen to, hai tai dựng cao, mặt cau có, áo len xám nhạt, jean xanh nhạt xắn gấu, giày đỏ trắng, dáng cao gầy; xích sắt quấn người kéo dang hai tay. Bị xích đứng yên suốt cảnh.",
  'man': "- NGƯỜI CƠ BẮP: cởi trần cơ bắp, tóc đen ngắn vuốt ngược, râu đen ngắn, hàm vuông, mắt bình thản lạnh, jean xám đậm, bốt đen; chỉ đen, trắng, xám; luôn bình thản.",
- 'bien': "- NGƯỜI KHỔNG LỒ (một người đang biến thân, 3 dạng theo đúng thứ tự): 1) BỘ XƯƠNG: xương trắng cao hơn nhà, vai cực rộng, sọ nhỏ vẫn còn tóc đen vuốt ngược + râu ngắn. "
+ 'bien': "- NGƯỜI KHỔNG LỒ (một người đang biến thân, theo đúng thứ tự): 0) NGƯỜI CƠ BẮP cỡ người thật: cởi trần, tóc đen ngắn vuốt ngược, râu ngắn, jean xám đậm, bốt đen. 1) BỘ XƯƠNG: xương trắng cao hơn nhà, vai cực rộng, sọ nhỏ vẫn còn tóc đen vuốt ngược + râu ngắn. "
          "2) NGƯỜI CƠ: bó cơ đỏ không da, dải gân kem, vai / ngực / tay phình, cùng cái đầu nhỏ. "
          "3) NGƯỜI KHỔNG LỒ: da xám vẽ mực đen trắng, cao hơn mây, lưng / vai / ngực / tay phình cực to, đầu nhỏ đúng mặt bình thản của người cơ bắp, tóc + râu đen ngắn, jean xám đậm, bốt đen. Khói trắng phụt ra ở cả 3 dạng.",
  'to': "- NGƯỜI KHỔNG LỒ: cao hơn mây, lưng / vai / ngực / tay phình cực to, đầu nhỏ tóc đen vuốt ngược + râu ngắn, da xám vẽ mực đen trắng, jean xám đậm, bốt đen, khói trắng bốc từ vai. Không bao giờ đỏ, không mất da.",
 }
-def lock(lang, keys, only, extra=''):
+def lock(lang, keys, only, extra='', nobeam=False):
     C, S, B = (C_EN, SET_EN, BEAM_EN) if lang == 'en' else (C_VI, SET_VI, BEAM_VI)
     head = "[CHARACTER LOCK] (copy exactly from @image_1, never redesign, same face and outfit in every shot)" if lang == 'en' else "[KHOÁ NHÂN VẬT] (chép đúng @image_1, không vẽ lại, cùng mặt cùng đồ mọi cảnh)"
-    return head + "\n" + "\n".join(C[k] for k in keys) + f"\n{only}\n{S}\n{B}" + (f"\n{extra}" if extra else '') + "\n"
+    return head + "\n" + "\n".join(C[k] for k in keys) + f"\n{only}\n{S}" + ('' if nobeam else f"\n{B}") + (f"\n{extra}" if extra else '') + "\n"
 
 MAP_FULL_EN = "the black monster is a tiny silhouette far NORTH at the end of the avenue and its beam travels SOUTH; the man stands mid-avenue; the chained dog is SOUTH behind him. Side views: north = screen-left."
 MAP_FULL_VI = "con quái đen chỉ là bóng bé xíu xa phía BẮC cuối đại lộ, tia đi về NAM; người đứng giữa đại lộ; chú chó bị xích ở phía NAM sau lưng anh. Cảnh ngang: bắc = bên trái."
@@ -87,35 +87,38 @@ P.append(dict(so='C1', ten='Chắn đường + cắn tay + sét', giay=10, anh='
  snd=("SOUND: boot skid on gravel, then a heavy stomp and asphalt crack at 1.8s; low rumble of the approaching beam throughout; howling pressure wind on the eye; electric crackle at 7s; deafening thunder crack with heavy bass at 8.5s.",
       "TIẾNG: bốt trượt trên sỏi, rồi đạp ầm + nứt đường ở 1.8s; tiếng tia ầm ì đang tới suốt clip; gió áp suất rít ở cận mắt; lách tách điện ở 7s; sét nổ đinh tai, trầm nặng ở 8.5s."),
 ))
-# ---------------- C2: biến thân (gộp C2 + C3 cũ) ----------------
-P.append(dict(so='C2', ten='Biến thân: bộ xương → cơ → da, thành người khổng lồ', giay=15, anh='mg-20', tt='cho', nv=['bien'],
- ghi="GỘP C2 + C3 cũ (anh 18/12). 15s cho đủ 3 dạng (10s thì phải bỏ bớt nhịp) — anh chốt độ dài. Ảnh đầu n20: rõ bộ xương, đầu còn tóc + râu, đúng nét. Dạng cơ / dạng da Kling phải tự vẽ theo khối KHOÁ NHÂN VẬT (mẫu: n21, n22).",
- mood=('heavy, monstrous, awe-inspiring', 'nặng nề, quái dị, choáng ngợp'), acc=('red only for the muscle', 'đỏ chỉ cho bó cơ'),
- light=("the white-lavender glare of the beam from the north end of the avenue in every shot, plus the white steam glowing around the giant.", "mọi cảnh sáng bằng ánh trắng tím nhạt của tia từ đầu bắc đại lộ, thêm khói trắng sáng quanh người khổng lồ."),
+# ---------------- C2: biến thân (gộp C2 + C3 cũ; anh 18/12 tối: tả chuẩn biến thân kiểu "titan" — từ người nhỏ, xương bung ra cùng hơi nước; mẫu GIF Ymir tách 16 khung ở out/review/f2-1g-4khoi/aot/) ----------------
+P.append(dict(so='C2', ten='Biến thân kiểu titan: người nhỏ → xương bung ra → cơ → da → người khổng lồ', giay=15, anh='mg-20', tt='cho', nv=['bien'],
+ ghi="GỘP C2 + C3 cũ, tả theo GIF mẫu anh gửi (Ymir): loé trắng → trong ánh vàng sợi xương + gân bắn ra như cáp xoắn từ người nhỏ → bộ xương phình to lao về phía máy → cơ đan theo xương → mặt → cận mắt. 15s ($0.73) — anh chốt độ dài. ẢNH ĐẦU PHẢI VẼ MỚI (Lab đang tạm gắn n20): người cơ bắp cỡ người thật, rõ mặt, đứng giữa đại lộ trong cột sét vàng (n20 bộ xương to không còn đúng vì phải bắt đầu từ người nhỏ).",
+ mood=('explosive, monstrous, awe-inspiring', 'bùng nổ, quái dị, choáng ngợp'),
+ acc=('during the transformation everything is bathed in blinding golden-orange light with embers', 'lúc biến thân mọi thứ chìm trong ánh vàng cam chói có tàn lửa'),
+ light=("blinding golden-white light from the transformation itself, then the white-lavender glare of the beam from the north once the steam clears.",
+        "ánh vàng trắng chói từ chính cú biến thân, khi hơi nước tan thì là ánh trắng tím nhạt của tia từ phía bắc."),
  mp=(MAP_SOLO_EN, MAP_SOLO_VI),
- only=("Only this one character. The chained dog and the monster are not in this sequence.", "Chỉ 1 nhân vật này. Chú chó và con quái không có trong lần này."),
+ only=("Only this one character, always the same man. The dog and the monster are not in this sequence.", "Chỉ 1 nhân vật này, luôn là cùng một người. Chú chó và con quái không có trong lần này."),
  en=[
-  "0.0–2.0s: exactly @image_1, the skeleton half-crouched in a column of white steam among ruined buildings. ACTION: the ribcage heaves, it pushes itself up, vertebrae clicking one by one as the spine straightens, steam rolling off the bones in thick waves. CAMERA: slow low push-in, a broken lamppost sliding past in the foreground.",
-  "2.0–4.0s: hard cut, rooftop level, a ruined building filling the lower frame. ACTION: the bony right hand rises high, fingers spread, its shadow falling over the roof, then SLAMS down and closes, crushing the top floor: concrete slabs burst outward, rebar bends, chunks rain onto the street. CAMERA: low at the roof edge, hit-stop and hard shake on contact.",
-  "4.0–5.5s: hard cut, close-up of the skull, three-quarter front, hair and beard still on it. ACTION: the jaw clenches, teeth grinding; thin red fibres shoot out of the cheekbones and neck and lash around the bones like wires. CAMERA: slow push in to the eye sockets, a white glint deep inside.",
-  "5.5–8.0s: hard cut, worm's-eye full body from between the feet. ACTION: thick red muscle bundles and pale cream tendon bands crawl up from the feet and snap tight over shins, thighs, pelvis, ribs and arms, each swelling as it lands, steam blasting from the gaps. CAMERA: continuous tilt up from feet to chest, a small shake each time a muscle snaps on.",
-  "8.0–10.0s: hard cut, medium side view (north screen-left). ACTION: muscle seals over chest and face, he is now THE MUSCLE GIANT, hunched, shoulders bulging, breathing like a furnace, steam pouring off. CAMERA: slow orbit left to right.",
-  "10.0–12.0s: hard cut, close-up of the huge red forearm and fist. ACTION: grey skin floods up from the wrist over the muscle like spilled ink, the fist clenches until the knuckles crack, the skin racing to the shoulder. CAMERA: tracks along the arm.",
-  "12.0–13.5s: hard cut, medium close-up of the face, three-quarter front. ACTION: the last red disappears under the skin, it is the calm face of the muscular man (short dark swept-back hair, short dark beard, square jaw); his eyes open, cold. CAMERA: slow push in, hold on the eyes.",
-  "13.5–15.0s: hard cut, extreme worm's-eye from the street. ACTION: THE COLOSSUS stands upright, steam clearing to show dark grey jeans and black boots, buildings only reaching his ankles, black cloud crossing his chest. CAMERA: slow tilt up, then hold.",
+  "0.0–1.0s: exactly @image_1, the muscular man at human size mid-avenue inside the golden lightning, teeth against his fist. ACTION: a blinding white-gold flash swallows him, only his small dark silhouette visible in the light. CAMERA: hard shake, slight push in.",
+  "1.0–3.0s: hard cut, inside the golden light, embers and red flesh shards flying past the lens. ACTION: thin white bone strands and red sinew cords shoot out of his small body in every direction like twisting cables; a skull and spine many times his size assemble around him and he vanishes inside its neck; lightning crackles along the strands. CAMERA: fast push in.",
+  "3.0–5.0s: hard cut, same golden light. ACTION: the skeleton swells toward the camera at terrifying speed, glowing eye sockets, giant bony hands reaching past the lens; red muscle strands knit along the bones from the core outward; short dark hair and beard sprout on the skull. CAMERA: pulls back fast to keep it in frame.",
+  "5.0–7.0s: hard cut, outside, street level far away. ACTION: a gigantic dome of white steam and golden light erupts mid-avenue, a shockwave ring flattening the rubble and shaking every building; inside it a silhouette rises taller than the rooftops. CAMERA: low, hard shake, a wall of steam rushing at the lens.",
+  "7.0–9.0s: hard cut, rooftop level. ACTION: a half-muscled bony hand bursts out of the steam, rises, then SLAMS down and crushes the top floor of a building, slabs bursting, rebar bending. CAMERA: low at the roof edge, hit-stop and shake.",
+  "9.0–11.0s: hard cut, worm's-eye through thinning steam. ACTION: red muscle bundles and pale cream tendon bands snap tight over the whole body, then grey skin floods up from the feet like spilled ink, dark grey jeans and black boots forming. CAMERA: continuous tilt up.",
+  "11.0–13.0s: hard cut, push in on the face. ACTION: skin seals the last red on the face: the calm face of the same man (short dark swept-back hair, short dark beard, square jaw), steam pouring from his mouth. CAMERA: push in to an extreme close-up of his eyes opening, cold.",
+  "13.0–15.0s: hard cut, extreme worm's-eye from the street. ACTION: THE COLOSSUS stands upright as the steam clears, buildings only to his ankles, black cloud crossing his chest. CAMERA: slow tilt up, hold.",
  ],
  vi=[
-  "0.0–2.0s: đúng @image_1, bộ xương khom trong cột khói trắng giữa nhà đổ nát. HÀNH ĐỘNG: lồng ngực phập phồng, nó chống người đứng dậy, đốt sống kêu tách từng đốt khi cột sống duỗi thẳng, khói cuộn khỏi xương thành từng đợt dày. MÁY: đẩy chậm từ thấp, cột đèn gãy lướt qua tiền cảnh.",
-  "2.0–4.0s: cắt, ngang mái nhà, toà nhà đổ nát chiếm nửa dưới khung. HÀNH ĐỘNG: bàn tay xương phải nhấc cao, ngón xoè, bóng đổ trùm mái nhà, rồi ĐẬP xuống bóp nát tầng trên cùng: tấm bê tông bung ra, thép uốn cong, mảnh vỡ rơi xuống đường. MÁY: thấp ở mép mái, khựng + rung mạnh lúc chạm.",
-  "4.0–5.5s: cắt, cận hộp sọ chéo 3/4 trước, vẫn còn tóc + râu. HÀNH ĐỘNG: hàm nghiến, răng nghiến kèn kẹt; sợi đỏ mảnh bắn ra từ gò má và cổ, quất quấn quanh xương như dây thép. MÁY: đẩy chậm vào hốc mắt, một ánh trắng loé sâu bên trong.",
-  "5.5–8.0s: cắt, góc ngước toàn thân từ giữa hai bàn chân. HÀNH ĐỘNG: bó cơ đỏ dày và dải gân kem bò từ chân lên, bật căng phủ ống chân, đùi, hông, sườn, tay, mỗi bó phình lên khi bám vào, khói phụt từ khe hở. MÁY: lia liền từ chân lên ngực, rung nhẹ mỗi lần một bó cơ bật vào.",
-  "8.0–10.0s: cắt, trung cảnh nhìn ngang (bắc bên trái). HÀNH ĐỘNG: cơ khép kín ngực và mặt, anh thành NGƯỜI CƠ, khom người, vai u lên, thở như lò lửa, khói trào ra. MÁY: xoay chậm từ trái sang phải.",
-  "10.0–12.0s: cắt, cận cẳng tay + nắm đấm đỏ khổng lồ. HÀNH ĐỘNG: da xám tràn từ cổ tay lên phủ cơ như mực đổ loang, nắm đấm siết tới mức khớp tay kêu rắc, da chạy lên tới vai. MÁY: chạy dọc cánh tay.",
-  "12.0–13.5s: cắt, cận trung khuôn mặt chéo 3/4 trước. HÀNH ĐỘNG: chút đỏ cuối cùng biến mất dưới da, đúng khuôn mặt bình thản của người cơ bắp (tóc đen vuốt ngược, râu ngắn, hàm vuông); mắt mở ra, lạnh. MÁY: đẩy chậm vào, giữ trên đôi mắt.",
-  "13.5–15.0s: cắt, góc ngước cực thấp từ mặt đường. HÀNH ĐỘNG: NGƯỜI KHỔNG LỒ đứng thẳng, khói tan lộ jean xám đậm + bốt đen, nhà chỉ tới mắt cá, mây đen cắt ngang ngực. MÁY: lia chậm lên rồi giữ.",
+  "0.0–1.0s: đúng @image_1, người cơ bắp cỡ người thật đứng giữa đại lộ trong cột sét vàng, răng cắn vào nắm tay. HÀNH ĐỘNG: một khung loé trắng vàng chói nuốt lấy anh, chỉ còn bóng đen nhỏ của anh trong ánh sáng. MÁY: rung mạnh, đẩy nhẹ vào.",
+  "1.0–3.0s: cắt, bên trong ánh vàng, tàn lửa và mảnh thịt đỏ bay qua ống kính. HÀNH ĐỘNG: sợi xương trắng mảnh và dây gân đỏ bắn ra từ người nhỏ của anh về mọi hướng như dây cáp xoắn; hộp sọ + cột sống to gấp nhiều lần anh ráp lại quanh anh, anh biến vào trong gáy nó; sét lách tách chạy dọc các sợi. MÁY: đẩy nhanh vào.",
+  "3.0–5.0s: cắt, vẫn trong ánh vàng. HÀNH ĐỘNG: bộ xương phình to lao về phía máy với tốc độ đáng sợ, hốc mắt phát sáng, bàn tay xương khổng lồ vươn qua ống kính; sợi cơ đỏ đan dọc xương từ lõi ra ngoài; tóc đen ngắn + râu mọc trên sọ. MÁY: lùi nhanh để giữ trong khung.",
+  "5.0–7.0s: cắt, bên ngoài, ngang mặt đường từ xa. HÀNH ĐỘNG: một vòm hơi nước trắng + ánh vàng khổng lồ bùng lên giữa đại lộ, vòng xung kích quét phẳng gạch đá, mọi toà nhà rung; bên trong một bóng người dâng lên cao hơn mái nhà. MÁY: thấp, rung mạnh, bức tường hơi nước lao vào ống kính.",
+  "7.0–9.0s: cắt, ngang mái nhà. HÀNH ĐỘNG: bàn tay xương đã phủ nửa cơ phá khỏi hơi nước, nhấc lên rồi ĐẬP xuống bóp nát tầng trên cùng một toà nhà, tấm bê tông bung, thép uốn cong. MÁY: thấp ở mép mái, khựng + rung.",
+  "9.0–11.0s: cắt, góc ngước xuyên qua hơi nước đang tan. HÀNH ĐỘNG: bó cơ đỏ + dải gân kem bật căng phủ kín người, rồi da xám tràn từ chân lên như mực loang, jean xám đậm + bốt đen hiện ra. MÁY: lia liền lên.",
+  "11.0–13.0s: cắt, đẩy vào mặt. HÀNH ĐỘNG: da phủ nốt chỗ đỏ cuối trên mặt: đúng khuôn mặt bình thản của người đó (tóc đen vuốt ngược, râu ngắn, hàm vuông), hơi nước phụt từ miệng. MÁY: đẩy vào cực cận đôi mắt mở ra, lạnh.",
+  "13.0–15.0s: cắt, góc ngước cực thấp từ mặt đường. HÀNH ĐỘNG: NGƯỜI KHỔNG LỒ đứng thẳng khi hơi nước tan, nhà chỉ tới mắt cá, mây đen cắt ngang ngực. MÁY: lia chậm lên, giữ.",
  ],
- snd=("SOUND: deep steam hiss throughout; bones clicking and grinding; concrete crushing with heavy bass at 3s; wet stretching and snapping of muscle from 5.5s; furnace breathing at 9s; a knuckle crack at 11s; wind roaring at 14s.",
-      "TIẾNG: khói rít trầm suốt clip; xương kêu tách, nghiến; bê tông vỡ + trầm nặng ở 3s; cơ kéo căng, bật ướt từ 5.5s; thở như lò lửa ở 9s; khớp tay rắc ở 11s; gió gầm ở 14s."),
+ snd=("SOUND: a deafening thunder crack at 0s; crackling electricity and whipping cables 1–3s; bones cracking and growing; a huge deep steam explosion with bass shockwave at 5s; concrete crushing at 8s; wet muscle snapping; a long steam exhale at 12s; wind at 14s.",
+      "TIẾNG: sét nổ đinh tai ở 0s; điện lách tách + tiếng cáp quất 1–3s; xương nứt rắc và lớn lên; hơi nước nổ trầm cực lớn + sóng xung kích ở 5s; bê tông vỡ ở 8s; cơ bật ướt; hơi nước thở ra dài ở 12s; gió ở 14s."),
+ nobeam=True,
 ))
 # ---------------- C3: tầm vóc ----------------
 P.append(dict(so='C3', ten='Tầm vóc: chú chó giữa hai chân, đưa tay chắn', giay=10, anh='mg-23', tt='cho', nv=['to', 'dog'],
@@ -165,9 +168,9 @@ P.append(dict(so='C4', ten='Đỡ tia: xẻ đôi, dang tay, ánh sáng nuốt t
 
 kh = []
 for p in P:
-    en = (glob_en(p['giay'], p['mood'][0], p['acc'][0], p['light'][0], p['mp'][0]) + "\n" + lock('en', p['nv'], p['only'][0], p.get('fx', ('', ''))[0])
+    en = (glob_en(p['giay'], p['mood'][0], p['acc'][0], p['light'][0], p['mp'][0]) + "\n" + lock('en', p['nv'], p['only'][0], p.get('fx', ('', ''))[0], p.get('nobeam', False))
           + "\n[TIMESTAMPED CHOREOGRAPHY]\n" + "\n".join(p['en']) + "\n\n[SOUND & EXCLUSION]\n" + p['snd'][0] + " Sound effects only. No music, no voice, no dialogue.\n" + EXC_EN + "\n")
-    vi = (glob_vi(p['giay'], p['mood'][1], p['acc'][1], p['light'][1], p['mp'][1]) + "\n" + lock('vi', p['nv'], p['only'][1], p.get('fx', ('', ''))[1])
+    vi = (glob_vi(p['giay'], p['mood'][1], p['acc'][1], p['light'][1], p['mp'][1]) + "\n" + lock('vi', p['nv'], p['only'][1], p.get('fx', ('', ''))[1], p.get('nobeam', False))
           + "\n[KỊCH BẢN THEO GIÂY]\n" + "\n".join(p['vi']) + "\n\n[TIẾNG & LOẠI TRỪ]\n" + p['snd'][1] + " Chỉ tiếng hiệu ứng. Không nhạc, không giọng, không thoại.\n" + EXC_VI + "\n")
     tl = sum(len(x) for x in p['en'])
     print(f"{p['so']}: EN {len(en)} ký tự (kịch bản {tl} = {tl * 100 // len(en)}%) · {p['giay']}s")

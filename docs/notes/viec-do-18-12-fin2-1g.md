@@ -44,3 +44,7 @@ Luật mới anh dặn: ảnh nạp vào thể hiện rõ style + nhân vật c�
 Clip phần 2 cũ trên fal (mục 1) vẫn lấy về được miễn phí để so.
 
 **Bản 2 (anh 18/12 tối):** GỘP C2 + C3 thành 1 phần BIẾN THÂN 15s ($0.73, ảnh đầu n20, 8 nhịp: xương đứng dậy → bóp mái nhà → sợi đỏ ở sọ → cơ bò lên → người cơ → da tràn → mặt → người khổng lồ đứng thẳng) — anh chốt 15s hay 10s. Còn 4 phần: C1 (cũ, OK) · C2 biến thân · C3 tầm vóc (n23 cần bỏ Friend) · C4 đỡ tia. Câu lệnh nén phần chung, nhịp chi tiết hơn (anh chê sơ sài). Mới tạo 3 phần ≈ $1.71.
+
+**Bản 3 (anh 18/12 tối):** C2 viết lại kiểu biến thân titan theo GIF anh gửi (người nhỏ → xương bung ra cùng hơi nước → cơ → da). ẢNH ĐẦU C2 CẦN VẼ MỚI: người cơ bắp cỡ người thật rõ mặt, đứng giữa đại lộ trong cột sét vàng (Lab tạm gắn n20).
+**1F làm lại:** Lab f2-1f chỉ giữ clip 1F-1, còn lại đã clear (key / clip cũ vẫn ở R2 `fin2-1fg/`). Phần bắn tia = 1 clip 1F-2 10s ($0.49): ảnh đầu = khung cuối 1F-1 (2.99s), ảnh cuối = Chill nhìn sang trái về phía ánh tia, không vẽ tia (GPT 2 lượt, `out/fin2-1fg/1f-moi/cuoi-l2.png`; tai thứ 2 còn khuất). Câu lệnh `tools/anime2d/fin2_1fg/kehoach_1f_v2.py`. Lệnh chạy khi anh gật:
+`kling.js --noi-tu out/fin2-1fg/clip/1F-1-lab.mp4 --end out/fin2-1fg/1f-moi/cuoi-l2.png --prompt-file out/fin2-1fg/1f-moi/1F.en.txt --dur 10 --out out/fin2-1fg/1f-moi/1F-2.mp4 --go`. Windows chưa có Real-ESRGAN → khung đầu chỉ phóng thường.
