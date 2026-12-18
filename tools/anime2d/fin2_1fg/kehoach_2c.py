@@ -103,7 +103,7 @@ for k, p in PH.items():
     row = {'so': f'2C-{k}', 'ten': p['ten'], 'giay': p['giay'], 'nhip': 'nhịp 24 hình/giây', 'keys': [p['dau']],
            'model': 'Kling 4.5 · nháp 480p · chỉ ảnh đầu', 'usd': round(p['giay'] * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'xong' if k in XONG else 'cho',
            'ghi': 'Nối tiếp 2B: manga đen trắng, chỉ tím + đỏ. ≤2 nhân vật. Không ảnh cuối, Kling tự diễn.'}
-    if k in XONG: row['video'] = f'clip-{k.lower()}'
+    if k in XONG or os.path.exists(f'{D}/{k}.mp4'): row['video'] = f'clip-{k.lower()}'
     kh.append(row)
 json.dump(kh, open(os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-2c.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
