@@ -77,10 +77,23 @@ _lui = lambda L, t: [(round(a - t, 2), round(b - t, 2), *c) for a, b, *c in L]
 P['f2-1d/1'] = {**_d, 'so': '1D-1', 'ten': 'Đứng dậy, phát hiện hai chân bị xích', 'nhip': _n[:4], 'lock': [DOG],
   'map': "the dog faces RIGHT toward the sun; the two chains run from his ankles back to the LEFT, out of frame.",
   'snd': "SOUND: falling pebbles, dust hiss; launch blast at 1.6s; double iron clank and jolt at 2.6s; slow grinding links at 4s."}
-_x = _lui(_n[4:], 5.0)
-_x[0] = (*_x[0][:4], "exactly @image_1, instantly moving: the raised chain strikes like a cobra; loop after loop of rusty iron climbs around the jeans, sweater, sleeves and shoulders while he stands tall, until only his head, fists and sneakers are free. CAMERA: spiralling upward with the moving links.")
-P['f2-1d/2'] = {**_d, 'so': '1D-2', 'ten': 'Xích bò khắp người, lộ Chud', 'dau': 'd3-a.png', 'nhip': _x,
-  'snd': "SOUND: fast rattling chains from 0s; groaning metal at 2.2s; rushing chain rattle at 3.4s, then wind and coat flapping."}
+# 1D-2 bản anh đổi (18/12 khuya): "xích từ 2 phía khác văng ra quấn vào 2 tay cố định nó tại chỗ, Chud lộ nửa mặt trong bóng tối" (đoạn xích trói khắp người bị bộ lọc hiểu nhầm).
+# Mặt Chud: ẢNH CUỐI đồ thẳng từ mặt gốc FIN_AKA_CHUD.png → Kling không được tự bịa mặt.
+CHUD = ("- THE MAN IN BLACK (copy @image_2 exactly): tired middle-aged man, round heavy face, soft wide jaw, very thick straight black eyebrows, thin rectangular glasses, drooping mouth, stubble, short neat dark hair, high black collar with red lining. "
+        "Half of his face always stays in solid black shadow. He never speaks, his mouth stays closed.")
+P['f2-1d/2'] = {**_d, 'so': '1D-2', 'ten': 'Xích khoá hai tay, Chud lộ nửa mặt', 'dau': 'e-dau2.png', 'cuoi': 'ch-c.png', 'lock': [DOG, CHUD],
+  'map': "the dog is LEFT of centre facing RIGHT; one chain comes from the upper LEFT, the other from the RIGHT. The man appears only in the last shot.",
+  'nhip': [
+   (0.0, 1.0, "Hai sợi xích từ hai phía phóng tới như lao móc, quấn chặt hai cẳng tay Chill.", "Bay theo đầu xích, khựng khi chạm",
+    "exactly @image_1, instantly moving: both chains shoot in like harpoons from opposite sides and snap around his two forearms in the same instant. CAMERA: rushing with the chain, hard stop on contact. FX: sparks, rust flakes."),
+   (1.0, 2.1, "Xích căng về hai hướng, ghim Chill đứng nguyên một chỗ. Giày cày xuống đường.", "Thấp, nghiêng, giật theo xích",
+    "hard cut, low tilted three-quarter shot. Both chains snap straight as steel bars toward opposite sides, one arm pulled up high, the other down low; he plants his sneakers and is held on the spot. CAMERA: jolt, shake. FX: dust ring, road cracking under his shoes."),
+   (2.1, 3.2, "Chill giằng mạnh, xích rung bần bật nhưng không nhúc nhích. Nụ cười tắt, mắt sắc lại.", "Cận mặt và nắm đấm, đẩy vào",
+    "hard cut, tilted close-up of his face beside one chained fist. He pulls back with all his power, the links spark and ring but do not move; his smirk disappears, his eyes turn sharp toward the RIGHT. CAMERA: fast push in."),
+   (3.2, 5.0, "Máy lao dọc sợi xích vào bóng tối. Ánh đỏ quét qua: nửa khuôn mặt Chud hiện ra, tay ghì xích, kính loé.", "Lao dọc xích, dừng ở cận mặt Chud",
+    "hard cut, the camera races along the chain into pure black darkness and stops. A hard red light slides in and reveals half of the man's face and his fist gripping the chain, a thin glint runs across one lens; he is perfectly still, only the chain trembles. Ends exactly as @image_2."),
+  ],
+  'snd': "SOUND: two chains whistling through the air, double iron clank at 0.6s; hard metal jolt at 1s; ringing links at 2.1s; fast rattle along the chain at 3.2s, then near silence with one low creak at 4.2s."}
 
 LAB = os.path.join(ROOT, '..', 'meme-anime-lab')
 NODE = [r'D:\Microsoft VS Code\Code.exe'] if os.name == 'nt' else ['node']
@@ -106,12 +119,13 @@ if __name__ == '__main__':
               + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + ' ' + EXC + '\n')
         print(p['so'], len(en), 'ký tự ·', len(p['nhip']), 'nhịp /', giay, 's · $%.2f' % (giay * .049 + 1e-9)); assert len(en) <= MAX, 'quá dài'
         open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en)
-        row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': [muc], 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049 + 1e-9, 2), 'tt': 'cho', 'cau_en': en,
+        row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': [muc] + ([muc.replace('dau', 'cuoi')] if p.get('cuoi') else []), 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049 + 1e-9, 2), 'tt': 'cho', 'cau_en': en,
                'tl': [{'tu': a, 'den': b, 'ke': k, 'may': m} for a, b, k, m, _ in p['nhip']]}
         if os.path.exists(f"{D}/{p['so']}.mp4"): row.update(video='clip-' + muc[4:])
         rows.append(row)
         if '--thu' not in sys.argv:
             lab('hoc', canh, p['hoc'])
             if p['so'] in anh: lab('dua', canh, muc, f"{D}/{p['dau']}", '--ten', 'Khung đầu ' + p['so'])
+            if p['so'] in anh and p.get('cuoi'): lab('dua', canh, muc.replace('dau', 'cuoi'), f"{D}/{p['cuoi']}", '--ten', 'Khung cuối ' + p['so'])
       if '--thu' in sys.argv: continue
       f = f"{D}/{canh}.lab.json"; json.dump(rows, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); lab('kehoach', canh, f)
