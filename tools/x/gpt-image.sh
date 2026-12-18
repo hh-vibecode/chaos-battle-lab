@@ -68,7 +68,10 @@ Requirements:
 
 t0=$(date +%s)
 # Codex tự lưu ảnh vào ~/.codex/generated_images/<session id>/ (Windows chạy chế độ chỉ đọc → không bắt nó ghi file) → lấy ảnh mới nhất ở đó
-"$codex" exec --skip-git-repo-check -s workspace-write -c model_reasoning_effort="$effort" -C "$(topath "$workdir")" "$full_prompt" ${img_args[@]+"${img_args[@]}"} </dev/null >"$log" 2>&1 || true
+ve() { "$codex" exec --skip-git-repo-check -s workspace-write "$@" -c model_reasoning_effort="$effort" -C "$(topath "$workdir")" "$full_prompt" ${img_args[@]+"${img_args[@]}"} </dev/null >"$log" 2>&1 || true; }
+ve
+# (18/12) Codex tự đổi model mặc định sang loại gói ChatGPT không dùng được → vẽ lại bằng model chạy được (đổi bằng CODEX_MODEL)
+if grep -q "model is not supported" "$log"; then ve -m "${CODEX_MODEL:-gpt-6-luna}"; fi
 sid="$(grep -m1 -oE 'session id: [0-9a-f-]+' "$log" | sed 's/session id: //' || true)"
 gen="$codex_home_u/generated_images/$sid"
 img=""; [[ -n "$sid" && -d "$gen" ]] && img="$(ls -t "$gen"/*.png 2>/dev/null | head -n 1 || true)"

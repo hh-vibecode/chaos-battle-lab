@@ -1,0 +1,53 @@
+---
+name: san-khau-giay
+description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN của phim (anh chốt 18/12/2026, thay kiểu slide và clip AI cho phần kể chuyện). Nhân vật = ảnh meme gốc cắt giấy có viền, diễn như rối trên sân khấu giấy nét mực gothic u ám, nhịp 1/2–1/3, dựng bằng code, không tốn tiền. Mỗi lore = 1 story riêng = 1 bộ sân riêng theo chủ đề lore đó. Dùng khi làm cảnh cốt truyện, hồi tưởng, lore, hoặc anh nói "sân khấu giấy", "kể chuyện", "diễn hoạt giấy", "dựng sân cho lore …". KHÔNG dùng cho combat (combat = Kling, skill kling-prompt).
+---
+
+# Sân khấu giấy tối
+
+## Luật (lời anh 18/12)
+1. **Meme giữ NGUYÊN BẢN**: lấy từ `assets/avatars/<meme>`, không nét anime. Thiếu dáng → GPT vẽ dáng mới TỪ ảnh gốc (chất ảnh chụp, đúng mặt); dáng mượn anime được, hình thì không. Không dùng `FIN_DP_CROUCH`.
+2. **Mỗi lore = 1 story = 1 bộ sân riêng** theo chủ đề lore đó: khung + màn + trời vẽ riêng (Friend: sân nằm trong miệng nó, màn là hàm răng). Cảnh khác trong cùng lore dùng lại bộ đó, chỉ đổi lớp cảnh.
+3. **Không khí**: giấy cũ, mực xước, gothic u ám, ngà / nâu / than + chút đỏ máu. Chỉ mượn không khí của dòng game sinh tồn nét mực; KHÔNG chép nhân vật, đồ vật, và không ghi tên game vào câu lệnh.
+4. **Ngô nghê, đơn giản**: nhịp 1/3 cho nhân vật, 1/2 cho vật rơi / màn. Mỗi lúc 1 việc xảy ra. Không quầng sáng, vạch manga, rung máy, hạt bay. Máy đứng yên; muốn cận thì CẮT sang 1 cảnh giấy to hơn.
+5. Không lồng giọng, không nhạc nền, không chữ. Chỉ tiếng sân khấu: giấy sột, dây căng, gỗ cạch.
+6. Làm xong 1 cảnh → Lab + Desktop + chèn ảnh vào chat → **chờ anh duyệt** rồi mới sang cảnh sau.
+
+## Cách làm 1 cảnh
+1. **Đọc truyện gốc** trước khi nghĩ: lore đã đăng có code ở `docs/mau-phim/cine-*.js` (ai đứng đâu, đạo cụ gì, sự thật là gì).
+2. **Bộ sân**: có rồi thì dùng lại (bảng dưới). Chưa có → vẽ 3 tấm bằng `tools/anime2d/giay_ve.sh`:
+   `… <bộ>/khung "<khung mang hình chủ đề lore>" khung [ảnh meme]` · `… <bộ>/troi "The painted BACKDROP sheet: …" nen` · màn: `<bộ>/man` (1 nửa rèm đứng) hoặc `<bộ>/rang` (1 hàng ngang).
+   Thêm 1 mục vào `BO` trong `tools/anime2d/giay.py`; số `o=` (ô mở) script in sẵn.
+3. **Đồ vật**: xem `assets/img/giay/chung/` trước (phố, đất, gai, cây, mây, trăng, cột đèn), thiếu mới vẽ. Vật cần lộ thứ phía sau (cửa sổ) → bảo GPT khoét lỗ cho nền xanh hiện qua.
+4. **Viết cảnh**: chép khuôn `tools/anime2d/canh_friend_bo_hoa.py` (1 bảng mốc `T`, 1 hàm `frame(f)`, 1 danh sách `CUES`).
+5. **Soát** (~5s): `python3 tools/anime2d/soat_khung.py <module> out/review/giay/<tên>.jpg 20 60 …` rồi MỞ xem.
+6. **Xuất** (~35s / 14s phim): `cd tools/anime2d && LUONG=4 python3 xuat_nhanh.py <module> ../../out/…/<tên>.mp4`.
+
+## Hàm trong `giay.py`
+| Hàm | Việc |
+|---|---|
+| `San('bộ').ve(f, dv, mo, toi_, sau)` | vẽ 1 khung; `dv(b)` nhân vật, `sau(b)` thứ nhô lên sau lớp đất, `mo` màn mở 0–1, `toi_` hạ đèn |
+| `dat(b, im, cx, by, h, rot, sx, sy, vien, xa)` | đặt 1 miếng giấy, chân tại (cx, by); tự thêm viền ngà + bóng |
+| `day(b, x0, y0, x1, y1)` | dây rối |
+| `buoc(g, T, x0, x1)` | đi nhún kiểu rối → x, độ nhún, góc nghiêng |
+| `tha(g, T, y0, y1)` | thả từ trên xuống bằng dây, nảy nhẹ |
+| `lat(t, cũ, mới)` | lật giấy để đổi dáng (12 nhịp) |
+| `q(f, 3)` / `rung(f, seed, k)` | giữ nhịp 1/3 / nét tay xê dịch nhẹ |
+
+## Bộ sân đã có
+| Bộ | Lore | Khung · màn | Cảnh mẫu |
+|---|---|---|---|
+| `hoa` | Bông hoa của Flower Cat (3B) | 2 mèo gác cột, hoa héo · rèm đỏ rách | `canh_fin2_3b_giay.py` |
+| `friend` | Friend đứng sau tất cả (3C) | thân Friend ôm sân, mắt liếc theo · hàm răng | (nền phố đổ nát + cây) |
+| `friend_pho` | cùng bộ Friend, cảnh phố | như trên | `canh_friend_bo_hoa.py` |
+
+## Lỗi đã gặp
+- Dây không chạm bàn tay: tính theo bề rộng THẬT của ảnh tay (`h × rộng / cao`), soát lúc nhân vật đứng yên lẫn lúc đi.
+- Vật ở rìa sân bị tối (đèn sân khấu): nhân vật cận ở rìa → `toi(im, 1.3–1.5)`; đừng tăng đèn chung quá 1.02 (da Chill ngả vàng).
+- Bụi gai trước sân che chân / vật rơi: chân nhân vật ≤ `H*.90`, vật nằm đất cao hơn một chút.
+- Ảnh gốc bị cắt cụt (tai, mép ghế) lộ ra khi làm BÓNG ĐEN: nối thêm trên lớp bóng (`noi()` trong cảnh bó hoa).
+- Điểm tay: tìm trong đúng vùng thân có tay, không lấy điểm trái nhất cả ảnh (từng dính hoa vào mũi Chill). Vật rơi thì đích phải thấp hơn điểm thả.
+- Ảnh Friend dính viền xanh lá → `bo_vien_xanh(im)`.
+- Con mắt / chi tiết động nằm trên khung: vẽ đè lên bản sao `San.khung` (mẫu `khung(dx, dy)`), không vẽ lại cả khung.
+- Vẽ GPT báo "model is not supported": `gpt-image.sh` tự thử lại bằng `gpt-6-luna` (đổi bằng biến `CODEX_MODEL`).
+- Script chạy nhiều luồng: đọc tham số lệnh trong `if __name__ == '__main__'`, không thì tiến trình con chết rồi tự bật lại mãi.

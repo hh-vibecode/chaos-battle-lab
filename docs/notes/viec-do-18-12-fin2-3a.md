@@ -23,13 +23,13 @@ Quy trình với anh: chuẩn bị 1 phần (ảnh đầu + câu lệnh Việt +
   Sửa khoá BEAST trong `kehoach_3a.py`: "WOLF-like beast: long narrow wolf muzzle, NO horns, NO tusks, NOT a boar or pig". Đưa ảnh + câu lệnh lên Lab cho anh duyệt TRƯỚC khi chạy (~$0.39 / 8s). Xong ghép lại bằng `ghep_3a.sh` (sửa nguồn 3A1).
 - ✅ (Mac 18/12 tối) 3A1 ĐÃ LÀM LẠI theo hướng trên, anh gật chạy: giữ 0–1.5s cận mắt cũ + **3A1b** 5s (ảnh đầu `dau-3a1b-l1.png`: sói tích lực giữa trời → cận mặt → phóng xuống, vòng nổ âm thanh) + **3A1c** 5s (ảnh đầu `dau-3a1c-l2.png`: cắt chớp góc nhìn mèo ↔ mặt sói, nắm đấm phủ kín, trắng từ 3.71s; dùng tới 3.75s).
   Sói giữ đúng suốt 2 clip. Ghép lại: `T1=<1.5 + độ dài 3A1b + 3.75> bash ghep_3a.sh` (script tự nhận 3A1b/3A1c, chạy được Mac) → bản 2 anh chê NỐI NGƯỢC (toàn cảnh lao sát hố rồi lại quay lên cắt chớp); anh chốt: "xài 3A1b với 1 đoạn nhỏ của 1c thôi, phần đầu 1c k cần" → **bản 4** (`SEG` trong ghep_3a.sh: 3A1 0–1.5 · 3A1b 0–4.875 · 3A1c 2.25–3.75) = 21.6s, Lab `ghep` bản 4 + Desktop Mac. **CHỜ ANH DUYỆT.** Tiền: sổ Mac $6.03 (+$0.49), Windows $6.37.
-- 3B trở đi: **chưa làm**.
+- 3A: anh duyệt ("hoàn thiện r").
 
-## 2. Việc tiếp theo: 3B "Bông hoa của Flower Cat" (`prompts/kich-ban/fin2-canh.json`)
-Kịch bản: Chill tắt nộ, giơ tay lên trời → Flower Cat hiện ra, một đoá hoa rơi xuống tay → Chill ấn hoa vào trán Depressed, sự thật tràn vào đầu nó.
-- 3A3 đã kết bằng Chill dạng thường CÓ MÀU (KB05, vực đã mở bên trái) → 3B nối tiếp: ảnh đầu có thể lấy khung cuối 3A3 (`kling.js --noi-tu out/fin2-1fg/3a/3A3.mp4`) nếu chuẩn; Flower Cat là NHÂN VẬT MỚI trong đoạn anime → phải vẽ ảnh đầu có sẵn Flower Cat (luật: nhân vật mới chưa có trong ảnh đầu thì Kling bịa mặt), mặt chép theo ảnh gốc meme.
-- ❓ HỎI ANH trước khi vẽ: từ 3B quay về phim CÓ MÀU hẳn (hết dạng Chaos đen trắng) hay vẫn giữ manga đen trắng + 1 màu nhấn? (3A3 kết có màu.)
-- Sau đó 3C "Friend đứng sau tất cả" (chuỗi hồi tưởng: cột điện, giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud) → 4A … 6E.
+## 2. 3B + 3C = SÂN KHẤU GIẤY (skill `san-khau-giay`)
+- 3B "Bông hoa của Flower Cat": `tools/anime2d/canh_fin2_3b_giay.py`, bộ `hoa`, 18s → chờ anh duyệt.
+- 3C "Friend đứng sau tất cả", đoạn 1 = bó hoa dưới cửa sổ (Lore 2 tập 0 / 1): `tools/anime2d/canh_friend_bo_hoa.py`, bộ `friend_pho`, 14s → chờ anh duyệt.
+- Còn lại của 3C: cột điện, giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud. Mỗi lore 1 bộ sân, làm từng đoạn, anh duyệt mới sang đoạn sau.
+- Sau đó 4A … 6E (`prompts/kich-ban/fin2-canh.json`).
 
 ## 3. Nguyên liệu trên R2 (Mac không có `out/` của Windows)
 Bucket kho-vfx, thư mục `fin2-1fg/`: ngoài các thư mục cũ (`mau/ key2/ clip/ c1g/ cau/ thu2/`) đã đẩy thêm 18/12 tối:
