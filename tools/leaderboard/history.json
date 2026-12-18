@@ -2921,6 +2921,17 @@
    "t": 38.6,
    "src": "render",
    "at": "2026-12-17T02:03:44.124Z"
+  },
+  {
+   "title": "Jotaro Cat vs Flower Cat",
+   "k": "jotaro cat vs flower cat",
+   "win": [
+    "jotarocat"
+   ],
+   "seed": 7,
+   "t": 29.5,
+   "src": "render",
+   "at": "2026-12-18T02:50:21.089Z"
   }
  ]
 }
