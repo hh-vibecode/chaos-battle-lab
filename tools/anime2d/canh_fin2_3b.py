@@ -2,26 +2,35 @@
 """
 Final Part 2 · cảnh 3B "Bông hoa của Flower Cat" (KIỂU CŨ: ảnh meme GỐC, code lo máy / ánh sáng / hoa) — nối sau 3A (anime).
 Anh 18/12: cảnh KỂ CHUYỆN không đánh nhau → dựng code, ảnh meme gốc; "code m yếu dựng animation → cố làm DỄ HIỂU, góc cam ổn, đỡ khó chịu nhất".
-Phần 1 (anh: "chill giơ tay lên, flower hiện trên trời, đoá hoa rơi xuống" → sửa: "xài ảnh normal của nó, làm kiểu gì cho cảm thấy nó DẪN DẮT hoa rơi xuống depressed"):
-  call   2.5s   toàn cảnh ngang tầm: Depressed nằm (trái) ngước nhìn, Chill ảnh THƯỜNG (phải) → cột sáng dịu toả từ Chill lên trời, trời hé mở
-  sky    3.0s   ngước lên trời: mây mở vùng sáng, Flower Cat hiện dần, 1 tia sáng mảnh từ dưới đất nối lên (lời gọi của Chill)
-  drop   1.2s   cận Flower Cat: đoá hoa rời khỏi đầu, rơi khỏi khung
-  guide  3.5s   lại ĐÚNG góc toàn cảnh shot 1: dải sáng từ Chill vươn ra, đoá hoa men theo dải sáng chao xuống, đáp lên TRÁN Depressed; Chill hơi nghiêng về phía nó
-  (dáng skill1 giơ nắm đấm đã thử: nhìn như đang BAY → bỏ)
-Bố cục: Depressed TRÁI nhìn phải-lên, Chill PHẢI nhìn trái (ảnh gốc Chill quay trái). Trời trên đầu cả 2.
+Phần 1 — anh 18/12 chốt: "vẽ thêm đi, vẽ giữ nguyên bản, vẽ từ chill guy giơ tay, hoa rơi vào tay, rồi thả vào depressed đang nằm ngửa mặt"
+  (tư thế mới GPT vẽ giữ nét gốc: assets/img/cine/FIN_3B_CHILL_UP / _CHILL_DROP / _DP_NAM)
+  call   2.5s   toàn cảnh: Depressed NẰM NGỬA (trái, đầu phía Chill), Chill (phải) → GIƠ TAY ngửa lòng bàn tay lên trời, cột sáng từ tay lên, trời hé mở
+  sky    3.0s   ngước lên trời: mây mở vùng sáng, Flower Cat hiện dần, tia sáng mảnh từ dưới đất nối lên
+  drop   1.2s   cận Flower Cat: bông hoa sáng lên, nhả 1 đoá rơi xuống
+  catch  2.0s   cận Chill góc thấp: đoá hoa chao xuống ĐÁP VÀO LÒNG BÀN TAY, loé nhỏ
+  give   3.0s   về toàn cảnh shot 1: Chill CÚI NGƯỜI đưa tay ra trên mặt Depressed, thả hoa → hoa rơi xuống MẶT nó, loé sáng, giữ
+  (đã thử + bỏ: dáng skill1 giơ nắm đấm = trông như BAY; dải sáng vòng cung dẫn hoa = anh muốn Chill cầm hoa thả bằng tay)
+Bố cục: Depressed TRÁI nằm ngửa (đầu bên phải, gần Chill), Chill PHẢI nhìn trái (ảnh gốc Chill quay trái).
 
     python3 tools/anime2d/canh_fin2_3b.py out/fin2_3b.mp4
     python3 tools/anime2d/canh_fin2_3b.py x f=10,60,100      (chụp khung soát)
 """
 from canh_fin2_1a import *
 
-SH = Shots([('call', 60), ('sky', 72), ('drop', 29), ('guide', 84)])
+SH = Shots([('call', 60), ('sky', 72), ('drop', 29), ('catch', 48), ('give', 72)])
 SEC = lambda n: SH.start[n] / FPS
 PINK = (255, 170, 205); LIGHT = (255, 236, 226); RIB = (255, 214, 232)
 
 # ---------- diễn viên (ảnh gốc) ----------
 CH = S('chillguy', 'red')                                            # Chill ảnh thường, quay trái (về phía Depressed)
-DP = S('cine:FIN_DP_CROUCH.png', 'red')                              # nằm, ngước nhìn lên bên phải
+DP = S('cine:FIN_3B_DP_NAM.png', 'red', maxh=500)                    # nằm NGỬA, đầu bên phải, mặt nhìn lên trời
+CH_UP = S('cine:FIN_3B_CHILL_UP.png', 'red')                         # giơ 1 tay ngửa lòng bàn tay lên trời
+CH_DROP = S('cine:FIN_3B_CHILL_DROP.png', 'red')                     # cúi người, tay đưa ra phía trái thả hoa
+def _palm(spr):   # lòng bàn tay giơ lên = điểm cao nhất trong 25% bề ngang bên trái (tỉ lệ fx, fy)
+    a = np.asarray(spr.getchannel('A')) > 80; w = spr.width; cols = a[:, :int(w * .25)]
+    ys, xs = np.where(cols); y0 = ys.min(); sel = ys < y0 + spr.height * .03
+    return xs[sel].mean() / w, (y0 + spr.height * .015) / spr.height
+UP_PALM = _palm(CH_UP); DROP_TIP = tip(CH_DROP, 'left')
 
 _FCSRC = Image.open(os.path.join(AVA, 'flowercat', 'attackAvatarUrl.webp')).convert('RGBA')
 _FCSRC = _FCSRC.crop(_FCSRC.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
@@ -85,29 +94,35 @@ def ribbon(img, p0, p1, p2, u_end, f, k=1.0):
         d.ellipse([q[0] - s, q[1] - s, q[0] + s, q[1] + s], fill=(255, 250, 252))
     return img
 
-# ---------- toàn cảnh chung (shot call + guide: CÙNG GÓC để người xem không lạc) ----------
-CH_X, DP_X, GY = .68, .30, .82   # toạ độ màn (tỉ lệ): chân Chill / Depressed, mặt đất
-HCH, HDP = .60, .30
+# ---------- toàn cảnh chung (shot call + give: CÙNG GÓC để người xem không lạc) ----------
+CH_X, DP_X, GY = .70, .34, .84   # toạ độ màn (tỉ lệ): chân Chill / tâm Depressed, mặt đất
+HCH, HDP = .58, .17              # cao Chill thường / cao Depressed nằm (tỉ lệ khung)
 def wide(f, s):
     img = stage2('ground', s=s, fx=.5, fy=.60, f=f)
-    gy = H * GY
-    ground_shadow(img, W * DP_X, gy, H * .2, .55); stamp(img, DP, W * DP_X, gy + H * .01, H * HDP)
+    gy = H * GY; w = H * HDP * DP.width / DP.height
+    ground_shadow(img, W * DP_X, gy, w * .5, .55); stamp(img, DP, W * DP_X, gy + H * .01, H * HDP)
     return img, gy
-def chill(img, gy, lean=0.0):
-    ground_shadow(img, W * CH_X, gy, H * .12, .6); return stamp(img, CH, W * CH_X, gy, H * HCH, rot=lean)
-def forehead(gy):   # trán Depressed trên ảnh FIN_DP_CROUCH (đầu ở góc trên phải của ảnh)
-    w = H * HDP * DP.width / DP.height; return W * DP_X + w * .26, gy + H * .01 - H * HDP * .80
+def face(gy):   # giữa mặt Depressed (nằm ngửa, đầu ở mép phải ảnh) trên màn
+    w = H * HDP * DP.width / DP.height; return W * DP_X + w * .45, gy + H * .01 - H * HDP * .82
+def put_chill(img, gy, spr, hmul, x=None):
+    ground_shadow(img, W * (x or CH_X), gy, H * .12, .6); return stamp(img, spr, W * (x or CH_X), gy, H * HCH * hmul)
+UP_H = 1.17                      # ảnh giơ tay cao hơn ảnh thường (tay vượt đầu)
+def palm_xy(gy, hmul=UP_H, x=None):
+    h = H * HCH * hmul; w = h * CH_UP.width / CH_UP.height
+    return W * (x or CH_X) - w / 2 + UP_PALM[0] * w, gy - h + UP_PALM[1] * h
 
-# ---------- shot 1: lời gọi ----------
+# ---------- shot 1: giơ tay gọi ----------
 def s_call(t, f):
     u = t / 60
     img, gy = wide(f, 1.5 + .06 * ease_io(u))
-    k = ease_io(clamp01((t - 8) / 36))
-    img = glow_soft(img, W * CH_X, gy - H * HCH * .55, H * .22, LIGHT, .35 * k)            # Chill toả sáng dịu
-    img = beam(img, W * CH_X, -H * .1, gy - H * HCH * .8, px(46), RIB, .8 * k)           # cột sáng lên trời
-    img = glow_soft(img, W * .55, -H * .08, H * .6, LIGHT, .55 * k)                       # trời hé mở
-    img = chill(img, gy)
-    if k > 0: img = petals(img, f, int(8 * k), 0, W, -H * .1, H * .7, seed=7)
+    if t < 14: img = put_chill(img, gy, CH, 1.0)
+    else:
+        img = put_chill(img, gy, CH_UP, UP_H)
+        k = ease_io(clamp01((t - 16) / 30)); px_, py_ = palm_xy(gy)
+        img = glow_soft(img, px_, py_, H * .06, LIGHT, .6 * k)
+        img = beam(img, px_, -H * .1, py_, px(40), RIB, .8 * k)                               # cột sáng từ lòng bàn tay lên trời
+        img = glow_soft(img, W * .62, -H * .08, H * .6, LIGHT, .55 * k)                       # trời hé mở
+        if k > 0: img = petals(img, f, int(8 * k), 0, W, -H * .1, H * .7, seed=7)
     return cin(img, f, dark=.5)
 
 # ---------- shot 2: Flower Cat hiện trên trời ----------
@@ -150,42 +165,53 @@ def s_drop(t, f):
     img = petals(img, f, 12, 0, W, -H * .2, H, seed=11, sz=7)
     return cin(img, f, dark=.38)
 
-# ---------- shot 4: Chill dẫn hoa xuống Depressed ----------
-# MỘT dải sáng vòng cung liền từ Chill tới Depressed: vươn từ ngực Chill lên đỉnh vòng → hoa rơi vào đỉnh → men theo vòng xuống trán Depressed
-def s_guide(t, f):
+# ---------- shot 4: hoa đáp vào lòng bàn tay ----------
+def s_catch(t, f):
+    u = clamp01(t / 34)
+    img = stage2('low', s=1.2, fx=.55, fy=.55, f=f)
+    img = glow_soft(img, W * .45, H * .02, H * .75, LIGHT, .6)
+    gy = H * 1.30; hm = 1.75; cx = .56                                                       # góc thấp, cận thân trên Chill
+    img = put_chill(img, gy, CH_UP, hm * UP_H, x=cx)
+    px_, py_ = palm_xy(gy, hm * UP_H, x=cx); fh = H * .10
+    fy = -fh + (py_ - fh * .55 + fh) * ease_out(u); fx = px_ + px(60) * math.sin(u * 4.5) * (1 - u)
+    img = glow_soft(img, fx, fy, fh * (1.0 + .5 * (u >= 1)), (255, 220, 235), .45 + .3 * (u >= 1))
+    stamp(img, FL, fx, fy + fh * .5, fh, rot=18 * math.sin(u * 5) * (1 - u))
+    if 34 <= t < 42: img = hit_spark(img, f, fx, fy, px(44), t - 34, col=(255, 236, 244), ink=(150, 70, 110))
+    img = petals(img, f, 10, 0, W, -H * .2, H, seed=13, sz=8)
+    return cin(img, f, dark=.45)
+
+# ---------- shot 5: Chill cúi xuống thả hoa lên mặt Depressed ----------
+DROP_H = .86                     # ảnh cúi người thấp hơn ảnh thường
+def s_give(t, f):
     img, gy = wide(f, 1.62)
-    tgt = forehead(gy); src = (W * CH_X - H * HCH * .08, gy - H * HCH * .62)               # ngực / cổ áo Chill
-    apex = (W * .52, H * .14)
-    A = (src, (src[0], apex[1]), apex); B = (apex, (tgt[0], apex[1]), tgt)                 # 2 nửa vòng, tiếp tuyến ngang ở đỉnh -> liền 1 đường
-    fade = 1 - .75 * clamp01((t - 70) / 14)
-    ua = ease_io(clamp01(t / 20)); img = ribbon(img, *A, ua, f, fade)
-    fu = ease_io(clamp01((t - 30) / 40)); ub = max(fu, ease_io(clamp01((t - 24) / 30)) * .35)
-    img = ribbon(img, *B, ub, f, fade)
-    lean = 5 * ease_io(clamp01(t / 20)) * (1 - .3 * clamp01((t - 70) / 14))
-    img = chill(img, gy, lean)
-    fh = H * .085
-    if t < 30:   # hoa rơi thẳng từ trên xuống đỉnh vòng
-        v = ease_out(clamp01((t - 6) / 24)); fx, fy = apex[0] + px(24) * math.sin(t * .25) * (1 - v), -fh * 2 + (apex[1] + fh * 2) * v
-    else: fx, fy = bez(*B, fu)
-    if fu >= 1: fy = tgt[1] - fh * .15
-    if t >= 6:
-        img = glow_soft(img, fx, fy, fh * (1.1 + .6 * (fu >= 1)), (255, 220, 235), .5 + .3 * (fu >= 1))
-        stamp(img, FL, fx, fy + fh * .5, fh, rot=16 * math.sin(t * .2) * (1 - fu))
-    if 70 <= t < 78: img = hit_spark(img, f, fx, fy, px(46), t - 70, col=(255, 236, 244), ink=(150, 70, 110))
-    img = petals(img, f, 10, 0, W, -H * .2, H * .9, seed=13, sz=7)
+    tgt = face(gy)
+    x = CH_X - .06                                                                           # bước lại gần 1 chút
+    img = put_chill(img, gy, CH_DROP, DROP_H, x=x)
+    h = H * HCH * DROP_H; w = h * CH_DROP.width / CH_DROP.height
+    hx, hy = W * x - w / 2 + DROP_TIP[0] * w, gy - h + DROP_TIP[1] * h                       # đầu ngón tay
+    fh = H * .07
+    rel = 14; u = ease_in(clamp01((t - rel) / 22))                                            # giữ trên tay 0.6s rồi thả
+    fx = hx + (tgt[0] - hx) * u + px(18) * math.sin(u * 6) * (1 - u); fy = hy + fh * .2 + (tgt[1] - hy) * u
+    land = t >= rel + 22
+    img = glow_soft(img, fx, fy, fh * (1.1 + .3 * land), (255, 220, 235), .45 - .15 * land)   # đáp xong dịu lại, không loá mặt
+    stamp(img, FL, fx, fy + fh * .5, fh * (1 - .2 * land), rot=14 * math.sin(u * 5) * (1 - u))
+    if rel + 22 <= t < rel + 30: img = hit_spark(img, f, fx, fy, px(50), t - rel - 22, col=(255, 236, 244), ink=(150, 70, 110))
+    img = petals(img, f, 10, 0, W, -H * .2, H * .9, seed=17, sz=7)
     return cin(img, f, dark=.5)
 
-FN = dict(call=s_call, sky=s_sky, drop=s_drop, guide=s_guide)
+FN = dict(call=s_call, sky=s_sky, drop=s_drop, catch=s_catch, give=s_give)
 def frame(f):
     n, t, T, u = SH.at(f); return FN[n](t, f)
 
-LAND = SEC('guide') + 70 / FPS   # giây hoa chạm trán Depressed
-CUES = [   # tiếng hiệu ứng nhẹ, không giọng; tele_magic là tiếng RIÊNG của Chill (đỉnh 0.48s = lúc tới nơi)
+CATCH = SEC('catch') + 34 / FPS   # giây hoa đáp vào tay
+LAND = SEC('give') + 36 / FPS    # giây hoa chạm mặt Depressed
+CUES = [   # tiếng hiệu ứng nhẹ, không giọng; heal_one = tiếng hồi máu chung (Undertale, hợp chất Flowery)
     ('l2p_shimmer', 0.3, .55, {'fin': .3}),
     ('l2p_chime', SEC('sky') + .4, .7, {'len': 3.0, 'fout': .7}),
     ('l2p_shimmer', SEC('drop'), .45, {'len': 1.2, 'fout': .3}),
-    ('tele_magic', LAND - .48, .8, {}),
-    ('heal_one', LAND, .9, {}),
+    ('heal_one', CATCH, .6, {}),
+    ('l2p_shimmer', SEC('give') + 14 / FPS, .45, {'len': 1.0, 'fout': .3}),
+    ('heal_one', LAND, .95, {}),
 ]
 
 if __name__ == '__main__':
