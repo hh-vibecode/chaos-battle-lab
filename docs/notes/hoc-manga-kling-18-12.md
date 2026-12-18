@@ -29,3 +29,11 @@ Clip Kling ra mượt 24 khung/giây đều → mình TỰ đổi nhịp lúc d�
 - Học của họ 2 thứ: ① key vẽ **NÉT MANGA** (mực đen, chấm tram, vạch tốc độ; nền + vật đen trắng, CHỈ nhân vật + màu nhấn hiệu ứng tô đúng màu mẫu) → Kling chuyển sang anime màu;
   ② **xen cảnh chi tiết / cảnh đơn giản** + 1 bối cảnh, 1 màu nhấn cả trận. Cộng nhịp hình (mục FPS trên).
 - Vẫn giữ: soát tay chân · anh duyệt ảnh trước khi chạy clip · báo giá từng clip.
+
+## Họ làm thế nào — tìm hiểu thêm 18/12 (bài đăng X / Threads / blog Higgsfield, phần lớn là quảng bá, chưa ai kiểm chứng độc lập)
+- **Higgsfield** = nền tảng web làm video / ảnh AI, gom nhiều model (Kling, Veo…) + bộ điều khiển máy quay; có **plugin cho ChatGPT** → GPT tự gọi máy vẽ / Kling của Higgsfield. Kling 4.5 Preview lên Higgsfield 14/12.
+- **GPT-6.3 Astra** đóng vai đạo diễn + người viết câu lệnh: 1 câu kiểu "dùng plugin Higgsfield vẽ trận manga giữa A và B rồi animate bằng Kling" → GPT tự vẽ trang manga (nhân vật TỰ BỊA, chưa có ai mẫu sẵn) → tự viết câu lệnh Kling → ~6 phút ra clip.
+- **Kling 4.5 chạy DÀI**: 1 lần tạo tới 45s, ~10 cảnh có mốc giây ("Shot 1, 0–6s, wide…; Shot 2, 6–12s, close-up…"), mỗi cảnh 1 hành động + 1 chuyển động máy; Kling giữ nhân vật không méo qua các cú cắt TRONG CÙNG 1 lần tạo.
+- Khung đầu mang toàn bộ chất vẽ → câu lệnh chỉ lo chuyển động. Khung cuối khi cần chốt tư thế. Không có ô câu lệnh phủ định → tả cái muốn thấy. Nháp 480p 10–15s đầu trước, ưng mới chạy đủ.
+- Khác mình: nhân vật của họ do AI bịa nên AI vẽ lại dễ; meme của mình AI không biết → nhân vật nào xuất hiện phải có trong khung đầu / cuối (bài học 1G 17/12). Anh chốt 18/12 vẫn làm đoạn 2–5s, 2 ảnh.
+Nguồn: x.com/axultan/status/2132538020817711615 · x.com/adilinthewild/status/2132317680632009024 · x.com/caesarscales/status/2132531580912468047 · kubeez.com/topics/kling-4-5-prompt-guide · vidguy.ai/blog/how-to-make-ai-anime-with-kling-4-5
