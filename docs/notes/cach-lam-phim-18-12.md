@@ -84,3 +84,17 @@ Anh chốt 18/12 tối: **khung đầu / khung cuối phải CINEMATIC, không A
 
 ## 5. Tiền (fal, nháp 480p $0.049/s)
 10s ≈ $0.49 / lần. Báo giá trong tin nhắn trước mỗi lần; clip tốn tiền phải được anh gật (memory feedback-clip-ai-hoi-rieng).
+
+## 6. SỔ LỖI — làm tới đâu lỗi tới đâu GHI NGAY (anh 18/12 tối: "để sau không bao giờ mắc lại nữa")
+Trước mỗi lần viết câu lệnh / vẽ khung: ĐỌC mục này.
+| Ngày | Lỗi | Vì sao | Từ giờ làm |
+|---|---|---|---|
+| 18/12 | 1F-2: Friend ra như con thú 4–5 chân nhìn ngang, bé ngang nhà | Kling CHỈ có ảnh đầu + cuối; góc nào không có trong ảnh nó tự vẽ theo CHỮ. Câu lệnh ghi "wide side view" + tả thân chép từ key cũ n02/n03 (dáng ngang như thú) | Tả nhân vật theo dáng trong key anh DUYỆT (`key1ef_*`), không theo key cũ. Nhân vật khổng lồ: luôn ghi cỡ + vật làm thước đo ("buildings reach only its ankles") + góc ngước, CẤM "side view / profile" cho quái |
+| 18/12 | 1F-2: 1.5s đầu cứng, giống ảnh tĩnh | Nhịp nối tiếp chỉ ghi "đẩy máy chậm, quả cầu phình" | Nhịp đầu (nhất là nối từ khung cuối clip trước): ngay lập tức cho THÂN + MÔI TRƯỜNG + MÁY cùng chuyển động (thân phập phồng / chồm, mây xoáy, đá bị hút, máy đẩy + chúi) |
+| 18/12 | Tia ngả hồng sen dù ghi "never pink" | Kling thiên hồng với "lavender + blood-red edge" | Thử ghi "pure white core, very pale cool lavender, no magenta" + nói đỏ chỉ ở MÉP mảnh; soát màu tia mỗi clip |
+| 18/12 | Khung đầu / cuối đứng giữa, chính diện, đối xứng (Chill dang tay, Gigachad trong sét) | Hiểu sai "rõ nhân vật" = toàn thân giữa khung; bỏ tra `canh-key.js`; lấy key yếu làm mẫu | Xem mục 3b. Khung đầu / cuối = CINEMATIC kiểu 1E: cận mặt / mắt, máy nghiêng, tiền cảnh, nửa sáng nửa tối |
+| 18/12 | n23: thấy LƯNG người khổng lồ mà mũi bốt chĩa về máy; tư thế chắn gượng | GPT vẽ sai chiều chân, em không soát chiều chân / tay so với hướng thân | Soát ảnh: hướng mặt, mũi chân, bàn tay khớp với hướng thân. Tư thế chắn phải có lực thật (một chân trước một chân sau, nghiêng người vào lực), không đứng dạng chân đối xứng |
+| 18/12 | Lab hiện 1 clip 3 lần, ảnh đầu lặp sang ô ảnh cuối | Kế hoạch khai video vào `keys`, trang luôn vẽ đủ đầu → cuối → clip | `keys` CHỈ là ảnh nạp vào model; video để ở `video`. Trang Lab đã sửa (1 ảnh = chỉ ảnh đầu) |
+| 18/12 | Câu lệnh "sơ sài" | Phần chung chiếm ~½ trong giới hạn 5000 ký tự của fal | Nén phần chung, mỗi nhịp 300–400 ký tự (mục 2) |
+| 18/12 | Cảnh 1 nhân vật vẫn nhắc quái + chó trong BẢN ĐỒ | Dùng chung 1 dòng bản đồ cho mọi phần | Bản đồ chỉ nhắc nhân vật CÓ trong lần tạo đó |
+
