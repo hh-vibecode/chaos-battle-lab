@@ -23,14 +23,18 @@ PINK = (255, 170, 205); LIGHT = (255, 236, 226); RIB = (255, 214, 232)
 
 # ---------- diễn viên (ảnh gốc) ----------
 CH = S('chillguy', 'red')                                            # Chill ảnh thường, quay trái (về phía Depressed)
-DP = S('cine:FIN_3B_DP_NAM.png', 'red', maxh=500)                    # nằm NGỬA, đầu bên phải, mặt nhìn lên trời
+DP = S('cine:FIN_3B_DP_NAM.png', 'red', maxh=700)                    # nằm NGỬA kiểu anime (mẫu mau_dep), đầu bên phải, mặt nhìn lên trời
+DP_FACE = (.80, .20)                                                 # trán (giữa 2 tai) — hoa đáp đây, vẫn thấy mắt
 CH_UP = S('cine:FIN_3B_CHILL_UP.png', 'red')                         # giơ 1 tay ngửa lòng bàn tay lên trời
 CH_DROP = S('cine:FIN_3B_CHILL_DROP.png', 'red')                     # cúi người, tay đưa ra phía trái thả hoa
 def _palm(spr):   # lòng bàn tay giơ lên = điểm cao nhất trong 25% bề ngang bên trái (tỉ lệ fx, fy)
     a = np.asarray(spr.getchannel('A')) > 80; w = spr.width; cols = a[:, :int(w * .25)]
     ys, xs = np.where(cols); y0 = ys.min(); sel = ys < y0 + spr.height * .03
     return xs[sel].mean() / w, (y0 + spr.height * .015) / spr.height
-UP_PALM = _palm(CH_UP); DROP_TIP = tip(CH_DROP, 'left')
+def _hand(spr):   # đầu ngón tay đưa ra = điểm trái nhất trong nửa dưới thân (điểm trái nhất cả ảnh là MŨI — đã lỗi)
+    a = np.asarray(spr.getchannel('A')) > 80; h = spr.height; r0, r1 = int(h * .45), int(h * .85)
+    ys, xs = np.where(a[r0:r1]); i = xs.argmin(); return xs[i] / spr.width, (ys[i] + r0) / h
+UP_PALM = _palm(CH_UP); DROP_TIP = _hand(CH_DROP)
 
 _FCSRC = Image.open(os.path.join(AVA, 'flowercat', 'attackAvatarUrl.webp')).convert('RGBA')
 _FCSRC = _FCSRC.crop(_FCSRC.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
@@ -95,15 +99,16 @@ def ribbon(img, p0, p1, p2, u_end, f, k=1.0):
     return img
 
 # ---------- toàn cảnh chung (shot call + give: CÙNG GÓC để người xem không lạc) ----------
-CH_X, DP_X, GY = .70, .34, .84   # toạ độ màn (tỉ lệ): chân Chill / tâm Depressed, mặt đất
-HCH, HDP = .58, .17              # cao Chill thường / cao Depressed nằm (tỉ lệ khung)
+CH_X, DP_X, GY, DGY = .64, .27, .84, .93   # toạ độ màn (tỉ lệ): chân Chill / tâm Depressed / đất chỗ Chill / đất chỗ Depressed (gần máy hơn → đầu nó THẤP hơn tay Chill, hoa rơi xuống chứ không bay ngược lên)
+HCH, HDP = .58, .30              # cao Chill thường / cao Depressed nằm (tỉ lệ khung)
 def wide(f, s):
     img = stage2('ground', s=s, fx=.5, fy=.60, f=f)
-    gy = H * GY; w = H * HDP * DP.width / DP.height
-    ground_shadow(img, W * DP_X, gy, w * .5, .55); stamp(img, DP, W * DP_X, gy + H * .01, H * HDP)
+    gy = H * GY; dg = H * DGY; w = H * HDP * DP.width / DP.height
+    ground_shadow(img, W * DP_X, dg, w * .5, .55); stamp(img, DP, W * DP_X, dg + H * .01, H * HDP)
     return img, gy
 def face(gy):   # giữa mặt Depressed (nằm ngửa, đầu ở mép phải ảnh) trên màn
-    w = H * HDP * DP.width / DP.height; return W * DP_X + w * .45, gy + H * .01 - H * HDP * .82
+    h = H * HDP; w = h * DP.width / DP.height
+    return W * DP_X + (DP_FACE[0] - .5) * w, H * DGY + H * .01 - h * (1 - DP_FACE[1])
 def put_chill(img, gy, spr, hmul, x=None):
     ground_shadow(img, W * (x or CH_X), gy, H * .12, .6); return stamp(img, spr, W * (x or CH_X), gy, H * HCH * hmul)
 UP_H = 1.17                      # ảnh giơ tay cao hơn ảnh thường (tay vượt đầu)
@@ -181,7 +186,7 @@ def s_catch(t, f):
     return cin(img, f, dark=.45)
 
 # ---------- shot 5: Chill cúi xuống thả hoa lên mặt Depressed ----------
-DROP_H = .86                     # ảnh cúi người thấp hơn ảnh thường
+DROP_H = .95                     # ảnh cúi người thấp hơn ảnh thường
 def s_give(t, f):
     img, gy = wide(f, 1.62)
     tgt = face(gy)
@@ -194,7 +199,7 @@ def s_give(t, f):
     fx = hx + (tgt[0] - hx) * u + px(18) * math.sin(u * 6) * (1 - u); fy = hy + fh * .2 + (tgt[1] - hy) * u
     land = t >= rel + 22
     img = glow_soft(img, fx, fy, fh * (1.1 + .3 * land), (255, 220, 235), .45 - .15 * land)   # đáp xong dịu lại, không loá mặt
-    stamp(img, FL, fx, fy + fh * .5, fh * (1 - .2 * land), rot=14 * math.sin(u * 5) * (1 - u))
+    stamp(img, FL, fx, fy + fh * .5, fh * (1 - .35 * land), rot=14 * math.sin(u * 5) * (1 - u))
     if rel + 22 <= t < rel + 30: img = hit_spark(img, f, fx, fy, px(50), t - rel - 22, col=(255, 236, 244), ink=(150, 70, 110))
     img = petals(img, f, 10, 0, W, -H * .2, H * .9, seed=17, sz=7)
     return cin(img, f, dark=.5)
