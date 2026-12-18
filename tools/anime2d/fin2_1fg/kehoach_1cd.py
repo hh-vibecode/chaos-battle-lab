@@ -71,6 +71,17 @@ P = {
   snd="SOUND: falling pebbles, dust hiss; launch blast at 1.6s; double iron clank and jolt at 2.6s; slow grinding links; fast rattling chains at 5s; groaning metal at 7.2s; rushing chain rattle, then wind and coat flapping at 9s."),
 }
 
+# (18/12 khuya) 1D nguyên 10s bị fal chặn nội dung 2 lần → tách 2 lần tạo, cùng timeline: D1 = 4 nhịp đầu, D2 = xích bò + gồng + Chud (ảnh đầu riêng, Chill đứng hiên ngang).
+_d = P.pop('f2-1d'); _n = _d['nhip']
+_lui = lambda L, t: [(round(a - t, 2), round(b - t, 2), *c) for a, b, *c in L]
+P['f2-1d/1'] = {**_d, 'so': '1D-1', 'ten': 'Đứng dậy, phát hiện hai chân bị xích', 'nhip': _n[:4], 'lock': [DOG],
+  'map': "the dog faces RIGHT toward the sun; the two chains run from his ankles back to the LEFT, out of frame.",
+  'snd': "SOUND: falling pebbles, dust hiss; launch blast at 1.6s; double iron clank and jolt at 2.6s; slow grinding links at 4s."}
+_x = _lui(_n[4:], 5.0)
+_x[0] = (*_x[0][:4], "exactly @image_1, instantly moving: the raised chain strikes like a cobra; loop after loop of rusty iron climbs around the jeans, sweater, sleeves and shoulders while he stands tall, until only his head, fists and sneakers are free. CAMERA: spiralling upward with the moving links.")
+P['f2-1d/2'] = {**_d, 'so': '1D-2', 'ten': 'Xích bò khắp người, lộ Chud', 'dau': 'd3-a.png', 'nhip': _x,
+  'snd': "SOUND: fast rattling chains from 0s; groaning metal at 2.2s; rushing chain rattle at 3.4s, then wind and coat flapping."}
+
 LAB = os.path.join(ROOT, '..', 'meme-anime-lab')
 NODE = [r'D:\Microsoft VS Code\Code.exe'] if os.name == 'nt' else ['node']
 def lab(*a):
@@ -82,20 +93,25 @@ def lab(*a):
 
 if __name__ == '__main__':
     import sys
-    for canh, p in P.items():
-        giay = p['nhip'][-1][1]
+    import itertools
+    anh = sys.argv[sys.argv.index('--anh') + 1].split(',') if '--anh' in sys.argv else []   # --anh 1C,1D-2 = đưa ảnh đầu của các phần đó
+    for canh, nhom in itertools.groupby(P.items(), lambda kv: kv[0].split('/')[0]):
+      rows = []
+      for ma, p in nhom:
+        giay = p['nhip'][-1][1]; muc = 'dau-' + (ma.split('/') + ['moi'])[1] if '/' in ma else 'dau-moi'
         assert all(a[1] == b[0] for a, b in zip(p['nhip'], p['nhip'][1:])), 'mốc giây hở'
         en = (f"[GLOBAL VISUAL DIRECTION]\n@image_1 is the first frame: follow its exact art style, colours and characters. {giay:g}-second " + LOOK + "\nSCREEN DIRECTION: " + p['map']
-              + "\n\n[CHARACTER LOCK] (copy exactly from @image_1; only these two characters)\n" + '\n'.join(p['lock'])
+              + "\n\n[CHARACTER LOCK] (copy exactly from @image_1; nobody else appears)\n" + '\n'.join(p['lock'])
               + "\n\n[TIMESTAMPED CHOREOGRAPHY]\n" + '\n'.join(f"{a:.1f}–{b:.1f}s: {e}" for a, b, _, _, e in p['nhip'])
               + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + ' ' + EXC + '\n')
         print(p['so'], len(en), 'ký tự ·', len(p['nhip']), 'nhịp /', giay, 's · $%.2f' % (giay * .049 + 1e-9)); assert len(en) <= MAX, 'quá dài'
         open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en)
-        row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': ['dau-moi'], 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049 + 1e-9, 2), 'tt': 'cho', 'cau_en': en,
+        row = {'so': p['so'], 'ten': p['ten'], 'giay': giay, 'keys': [muc], 'model': 'Kling 4.5 · nháp 480p', 'usd': round(giay * .049 + 1e-9, 2), 'tt': 'cho', 'cau_en': en,
                'tl': [{'tu': a, 'den': b, 'ke': k, 'may': m} for a, b, k, m, _ in p['nhip']]}
-        if os.path.exists(f"{D}/{p['so']}.mp4"): row.update(video='clip-moi')
-        f = f"{D}/{p['so']}.lab.json"; json.dump([row], open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        if '--thu' in sys.argv: continue
-        lab('hoc', canh, p['hoc'])
-        if '--anh' in sys.argv: lab('dua', canh, 'dau-moi', f"{D}/{p['dau']}", '--ten', 'Khung đầu ' + p['so'])
-        lab('kehoach', canh, f)
+        if os.path.exists(f"{D}/{p['so']}.mp4"): row.update(video='clip-' + muc[4:])
+        rows.append(row)
+        if '--thu' not in sys.argv:
+            lab('hoc', canh, p['hoc'])
+            if p['so'] in anh: lab('dua', canh, muc, f"{D}/{p['dau']}", '--ten', 'Khung đầu ' + p['so'])
+      if '--thu' in sys.argv: continue
+      f = f"{D}/{canh}.lab.json"; json.dump(rows, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); lab('kehoach', canh, f)
