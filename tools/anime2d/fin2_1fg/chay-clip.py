@@ -14,7 +14,7 @@ for canh in CANH:
     for i, s in enumerate(K):
         so = s['so']; out = f"{D}/clip/{so.lower()}.mp4"
         if want and so not in want: continue
-        if not want and (s.get('video') or os.path.exists(out)): continue
+        if not want and s.get('video'): continue
         dur = max(3, int(s['giay'])); end = f"{D}/key2/n{s['keys'][-1][3:]}.png"
         a = ['node', 'tools/x/kling.js', '--end', end, '--prompt-file', f'{D}/cau/{so}.txt', '--dur', str(dur), '--out', out, '--go']
         if s.get('noi') and i > 0:
@@ -24,10 +24,12 @@ for canh in CANH:
         elif s.get('noi'):
             print('⏭️ ', so, 'nối từ cảnh trước — đã làm tay', flush=True); continue
         else: a[2:2] = ['--start', f"{D}/key2/n{s['keys'][0][3:]}.png"]
-        print(f'▶️ {so} ({dur}s, ${dur * 0.049:.2f})', flush=True)
-        r = run(a)
-        open(f'{D}/clip/{so.lower()}.log', 'w').write(r.stdout + r.stderr)
-        if not os.path.exists(out): print('❌', so, (r.stdout + r.stderr)[-400:], flush=True); sys.exit(1)
+        if os.path.exists(out) and not want: print(f'↪️ {so} đã có clip, chỉ đưa Desktop + Lab', flush=True)
+        else:
+            print(f'▶️ {so} ({dur}s, ${dur * 0.049:.2f})', flush=True)
+            r = run(a)
+            open(f'{D}/clip/{so.lower()}.log', 'w').write(r.stdout + r.stderr)
+        if not os.path.exists(out): print('❌', so, open(f'{D}/clip/{so.lower()}.log').read()[-400:], flush=True); sys.exit(1)
         shutil.copy(out, f'{DESK}/Final 2 - canh {so} (Kling 4.5 nhap 480p).mp4')
         mid = 'clip-%02d' % (i + 1)
         run(['node', LAB, 'dua', canh, mid, out, '--ten', f'Clip {so}', '--ghi', f'Kling 4.5 · nháp 480p {dur}s' + (f' · dựng cắt còn {s["giay"]}s' if dur != int(s['giay']) else ''), '--usd', f'{dur * 0.049:.2f}'])
