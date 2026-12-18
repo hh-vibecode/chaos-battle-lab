@@ -21,7 +21,7 @@ def glob(giay, hai):
             "afterimages; debris and dust react to every hit. No morphing, same designs in every shot.\n"
             f"MAP: {hai} Side views keep this axis.\n\n")
 
-BEAST = ("- THE BEAST: a huge black furry monster, wild black mane flowing back with white ink highlights, long blunt dog snout, tall pointed ears, small glowing white eyes, "
+BEAST = ("- THE BEAST: a huge black furry monster with TWO arms (both always visible), wild black mane flowing back with white ink highlights, long blunt dog snout, tall pointed ears, small glowing white eyes, "
          "a pale rope-like coil around his neck, torn white shirt shreds on his chest, massive muscles, black clawed hands, torn jeans, worn sneakers. "
          "Twice the cat's height. Silent and calm, a slight grin.")
 CAT = ("- THE CAT: a grey striped tabby cat drawn in greyscale, half-closed tired eyes that glow PURPLE with ringed pupils, long black high-collared cloak with red clouds "
