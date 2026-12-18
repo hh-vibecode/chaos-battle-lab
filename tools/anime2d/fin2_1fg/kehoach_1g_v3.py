@@ -7,17 +7,17 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 D = os.path.join(ROOT, 'out', 'fin2-1fg', 'c1g', 'v3'); os.makedirs(D, exist_ok=True)
 GIAY, MAX = 10, 4700   # --noi-tu tự thêm câu nối → chừa chỗ dưới 5000
 
-def glob(lang, mood, light, mp):
+def glob(lang, mood, light, mp, hai=True):
     if lang == 'en':
-        return ("[GLOBAL VISUAL DIRECTION]\n"
-            f"@image_1 is the first frame and @image_2 is the last frame: follow their exact art style and characters. {GIAY}-second 2D hand-drawn Japanese TV action anime, hard cuts, {mood}, everything at high speed, 16:9. "
+        return ("[GLOBAL VISUAL DIRECTION]\n" +
+            (f"@image_1 is the first frame and @image_2 is the last frame: follow their exact art style and characters. " if hai else "@image_1 is the first frame: follow its exact art style and characters. ") + f"{GIAY}-second 2D hand-drawn Japanese TV action anime, hard cuts, {mood}, everything at high speed, 16:9. "
             "Bold black ink outlines, flat two-tone cel shading, big solid black masses, few lines on bodies, flat inked effects, smear frames and speed lines, sakuga timing. "
             "Palette: blood-red sky, black clouds, dark purple ruins, black, white and grey.\n"
             f"LIGHT: {light}\n"
             "MOTION & CAMERA: weighty, recoil and follow-through, hit-stop and handheld shake on impact, debris falls with gravity, dust bursts everywhere; real-time speed. The camera is always moving. No morphing, same character design in every shot.\n"
             f"MAP: {mp}\n")
-    return ("[ĐỊNH HƯỚNG HÌNH ẢNH]\n"
-        f"@image_1 là khung đầu, @image_2 là khung cuối: theo đúng nét vẽ và nhân vật trong 2 ảnh. Anime hành động 2D vẽ tay kiểu TV Nhật {GIAY} giây, có cắt cảnh, {mood}, mọi thứ tốc độ cao, 16:9. "
+    return ("[ĐỊNH HƯỚNG HÌNH ẢNH]\n" +
+        (f"@image_1 là khung đầu, @image_2 là khung cuối: theo đúng nét vẽ và nhân vật trong 2 ảnh. " if hai else "@image_1 là khung đầu: theo đúng nét vẽ và nhân vật trong ảnh. ") + f"Anime hành động 2D vẽ tay kiểu TV Nhật {GIAY} giây, có cắt cảnh, {mood}, mọi thứ tốc độ cao, 16:9. "
         "Viền mực đen đậm, tô phẳng bóng 2 tông, mảng đen lớn, ít nét trên thân, hiệu ứng mảng phẳng có viền mực, khung nhoè + vạch tốc độ, nhịp sakuga. "
         "Bảng màu: trời đỏ máu, mây đen, phế tích tím sẫm, đen, trắng, xám.\n"
         f"ÁNH SÁNG: {light}\n"
@@ -27,10 +27,10 @@ def glob(lang, mood, light, mp):
 C = {
  'bien': ("- THE MAN, transforming in this order: 0) human size: bare muscular chest, short dark swept-back hair, short dark beard, square jaw, calm cold eyes, dark grey jeans, black boots. "
           "1) a white SKELETON many times his size, hugely wide shoulders, small skull keeping the short dark hair and beard, glowing eye sockets. 2) red skinless muscle bundles with pale cream tendon bands. "
-          "3) THE COLOSSUS exactly as @image_2. White steam pours off him in every stage.",
+          "3) THE COLOSSUS: taller than the clouds, swollen shoulders, chest and arms, long legs, head one eighth of his height, the man's calm face, grey ink skin, dark grey jeans, black boots. Steam pours off him in every stage.",
           "- NGƯỜI ĐÀN ÔNG, biến thân đúng thứ tự: 0) cỡ người thật: cởi trần cơ bắp, tóc đen ngắn vuốt ngược, râu đen ngắn, hàm vuông, mắt bình thản lạnh, jean xám đậm, bốt đen. "
           "1) BỘ XƯƠNG trắng to gấp nhiều lần anh, vai cực rộng, sọ nhỏ vẫn giữ tóc + râu đen ngắn, hốc mắt phát sáng. 2) bó cơ đỏ không da, dải gân kem. "
-          "3) NGƯỜI KHỔNG LỒ đúng như @image_2. Khói trắng phụt ra ở mọi dạng."),
+          "3) NGƯỜI KHỔNG LỒ: cao hơn mây, vai / ngực / tay phình cực to, eo thon, chân dài khoẻ, đầu khoảng 1/8 chiều cao với mặt bình thản của người đó, tóc + râu đen ngắn, da xám vẽ mực đen trắng, jean xám đậm, bốt đen. Khói trắng phụt ra ở mọi dạng."),
  'to': ("- THE COLOSSUS: the same man grown taller than the clouds: hugely swollen back, shoulders, chest and arms, comparatively small head with short dark swept-back hair, short dark beard, square jaw, calm cold eyes, grey skin in black-and-white ink, dark grey jeans, black boots, white steam off his shoulders. Always gigantic: ruined buildings reach only his knees. Never red, never skinless.",
         "- NGƯỜI KHỔNG LỒ: cùng người đó cao hơn mây: lưng / vai / ngực / tay phình cực to, đầu nhỏ hơn hẳn, tóc đen ngắn vuốt ngược, râu đen ngắn, hàm vuông, mắt bình thản lạnh, da xám vẽ mực đen trắng, jean xám đậm, bốt đen, khói trắng bốc từ vai. Luôn khổng lồ: nhà đổ chỉ tới đầu gối. Không bao giờ đỏ, không mất da."),
  'dog': ("- THE CHAINED DOG: orange-tan head, long blunt snout, big black nose tip, two tall upright ears, angry frown, light grey knit sweater, pale blue rolled-up jeans, red and white sneakers, tall slim body; iron chains pull both arms out to the sides. Chained in place, tiny next to the colossus.",
@@ -48,8 +48,8 @@ GLARE = ("the white-lavender glare from the north end of the avenue lights every
          "ánh trắng tím nhạt từ đầu bắc đại lộ rọi mọi cảnh, viền sáng trên mép người anh.")
 
 P = []
-P.append(dict(so='C2', ten='Biến thân kiểu titan: hơi nước bùng → xương bắn ra → cơ → da → người khổng lồ trồi lên', dau='dau-c2', cuoi='cuoi-c2', video='clip-c2', nv=['bien'],
- ghi='Anh 18/12: "c2 mô tả chuẩn biến thân là được" → cả 10s chỉ biến thân, đúng thứ tự GIF titan anh gửi. Ảnh đầu = khung cuối clip C1 (cột sét + hơi nước nhìn từ trên cao, máy tự lấy). Ảnh cuối = góc giun, góc nhà đổ tiền cảnh làm thước đo, người khổng lồ trồi lên từ cột hơi nước. 1 nhân vật. Theo GIF titan anh gửi + cách 1F-2.',
+P.append(dict(so='C2', ten='Biến thân kiểu titan: hơi nước bùng → xương bắn ra → cơ → da → người khổng lồ trồi lên', dau='dau-c2', cuoi=None, video='clip-c2', nv=['bien'],
+ ghi='Anh 18/12: "c2 mô tả chuẩn biến thân là được" → cả 10s chỉ biến thân, đúng thứ tự GIF titan anh gửi. Anh 18/12: "c2 cho ảnh đầu và mô tả thôi, còn lại cho Kling tự xử lý" → CHỈ ảnh đầu = khung cuối clip C1 (cột sét + hơi nước nhìn từ trên cao, máy tự lấy), KHÔNG ảnh cuối. 1 nhân vật. Theo GIF titan anh gửi + cách 1F-2.',
  mood=('explosive, monstrous, awe-inspiring', 'bùng nổ, quái dị, choáng ngợp'),
  light=('blinding golden-white light from the transformation, golden lightning, white steam glowing.', 'ánh vàng trắng chói từ cú biến thân, sét vàng kim, hơi nước trắng phát sáng.'),
  mp=('the man stands mid-avenue where the lightning struck, the chained dog a few metres south of him. Side views: north = screen-left.', 'người đứng giữa đại lộ đúng chỗ sét đánh, chú chó bị xích cách vài mét phía nam. Cảnh ngang: bắc = bên trái.'),
@@ -63,7 +63,7 @@ P.append(dict(so='C2', ten='Biến thân kiểu titan: hơi nước bùng → x�
   "4.5–5.5s: hard cut, street level, far. ACTION: a dome of white steam and golden light explodes mid-avenue, a shockwave ring flattens the rubble; inside it the silhouette rises taller than every rooftop. CAMERA: hard shake, a wall of steam rushes at the lens.",
   "5.5–7.0s: hard cut, close tracking shot along the chest and arm. ACTION: the red muscle swells dense, pale tendon bands snap tight, then grey skin floods over it from the feet up like spilled ink, dark grey jeans and black boots forming, steam bursting from every seam. CAMERA: whip pan along the body.",
   "7.0–8.0s: hard cut, push in on the face. ACTION: skin seals the last red on the face: the calm face of the same man (short dark swept-back hair, short dark beard, square jaw); his eyes snap open, cold, steam pouring from his mouth. CAMERA: fast push into an extreme close-up of the eyes.",
-  "8.0–10.0s: hard cut, extreme worm's-eye from the street, a broken building corner huge in the foreground. ACTION: THE COLOSSUS rises out of the steam column, buildings only to his knees, last golden bolts crackling, he looks down calmly. Ends exactly as @image_2. CAMERA: slow tilt up.",
+  "8.0–10.0s: hard cut, extreme worm's-eye from the street, a broken building corner huge in the foreground. ACTION: THE COLOSSUS stands up out of the steam column among the ruined buildings, 8-floor buildings beside him reach only his knees, last golden bolts crackling, he turns three-quarters and looks down calmly. CAMERA: slow tilt up, hold.",
  ],
  vi=[
   "0.0–1.0s: đúng @image_1, trên cao nhìn xuống chỗ sét vừa đánh. KHÔNG dừng: loé trắng vàng chói; hơi nước BÙNG thẳng lên thành cột khổng lồ, ánh vàng bên trong. MÁY: khựng, rung dữ dội.",
@@ -73,44 +73,44 @@ P.append(dict(so='C2', ten='Biến thân kiểu titan: hơi nước bùng → x�
   "4.5–5.5s: cắt, ngang mặt đường, xa. HÀNH ĐỘNG: vòm hơi nước trắng + ánh vàng nổ bung giữa đại lộ, vòng xung kích quét phẳng gạch đá; bên trong bóng người dâng lên cao hơn mọi mái nhà. MÁY: rung mạnh, bức tường hơi nước lao vào ống kính.",
   "5.5–7.0s: cắt, máy bám sát dọc ngực và cánh tay. HÀNH ĐỘNG: cơ đỏ phình đặc lại, dải gân kem bật căng, rồi da xám tràn từ chân lên như mực loang, jean xám đậm + bốt đen hiện ra, hơi nước phụt từ mọi đường nối. MÁY: lia vụt dọc thân.",
   "7.0–8.0s: cắt, đẩy vào mặt. HÀNH ĐỘNG: da phủ nốt chỗ đỏ cuối trên mặt: đúng khuôn mặt bình thản của người đó (tóc đen vuốt ngược, râu ngắn, hàm vuông); mắt mở phắt, lạnh, hơi nước phụt từ miệng. MÁY: đẩy nhanh vào cực cận đôi mắt.",
-  "8.0–10.0s: cắt, góc giun cực thấp từ mặt đường, góc nhà đổ to ở tiền cảnh. HÀNH ĐỘNG: NGƯỜI KHỔNG LỒ trồi lên khỏi cột hơi nước, nhà chỉ tới đầu gối, sét vàng cuối cùng lách tách, anh bình thản nhìn xuống. Kết đúng @image_2. MÁY: lia chậm lên.",
+  "8.0–10.0s: cắt, góc giun cực thấp từ mặt đường, góc nhà đổ to ở tiền cảnh. HÀNH ĐỘNG: NGƯỜI KHỔNG LỒ đứng dậy khỏi cột hơi nước giữa phố đổ nát, nhà 8 tầng cạnh anh chỉ tới đầu gối, dải mây đen dưới vai, sét vàng cuối cùng lách tách, anh xoay chéo 3/4 bình thản nhìn xuống. MÁY: lia chậm lên, giữ.",
  ],
  snd=('SOUND: a deafening flash crack and steam blast with heavy bass at 0s; whipping cables at 1s; bones snapping together and cracking at 2s; a deep explosion and shockwave at 4.5s; wet muscle snapping and steam hissing at 5.5s; a long steam exhale at 7s; thunder rumble at 8s.',
       'TIẾNG: tiếng loé nổ chát + hơi nước bùng trầm nặng ở 0s; cáp quất ở 1s; xương ráp phập + nứt rắc ở 2s; nổ trầm + sóng xung kích ở 4.5s; cơ bật ướt + hơi nước xì ở 5.5s; hơi nước thở ra dài ở 7s; sấm rền ở 8s.'),
 ))
-P.append(dict(so='C4', ten='Đỡ tia (anh bỏ C3, C2 sang thẳng C4): quay về phía tia → đưa tay chắn (n34) → tia đập, xẻ đôi (n33) → dang tay, ánh sáng nuốt trọn (n35)', dau='cuoi-c2', cuoi='mg-35', video='clip-c4', nv=['to', 'dog'],
- ghi='Anh 18/12: bỏ C3, C2 sang thẳng C4. Ảnh đầu = ảnh cuối C2 (anh OK). Giữa clip đi qua 2 khung chắn anh duyệt: n34 (hai lòng bàn tay đẩy về phía tia đang tới) và n33 (tia xẻ đôi tại lòng bàn tay). Ảnh cuối = n35 (dang tay, ánh sáng nuốt trọn — anh dặn nuốt trọn rồi mới hết cảnh). 2 nhân vật (tia không tính).',
+P.append(dict(so='C4', ten='Đỡ tia (anh bỏ C3, C2 sang thẳng C4): quay về phía tia → đẩy tay (n34) → tia đập vào tay → kết đúng khung tia xẻ đôi (n33)', dau=None, cuoi='mg-33', video='clip-c4', nv=['to', 'dog'],
+ ghi='Anh 18/12: bỏ C3, C2 sang thẳng C4; "c4 lấy ảnh đỡ tách đôi làm cuối". Ảnh đầu = khung cuối clip C2 (chạy C2 xong mới có, --noi-tu). Giữa clip đi qua khung n34 anh duyệt (hai lòng bàn tay đẩy về phía tia đang tới). Ảnh cuối = n33 (khung chắn anh duyệt 17/12: tia xẻ đôi tại lòng bàn tay). 2 nhân vật (tia không tính).',
  mood=('fast, overwhelming, powerful', 'nhanh, áp đảo, mạnh'), light=GLARE, mp=MAP2,
  only=('Only these two characters.', 'Chỉ 2 nhân vật này.'), fx=BEAM,
  en=[
   "0.0–1.0s: exactly @image_1. NO pause: the colossus snaps his head north; at the far end of the avenue a white point swells into the beam racing toward him. CAMERA: whip push in.",
-  "1.0–2.0s: hard cut, high aerial from behind his shoulders, the ruined city below. ACTION: he plants his boots wide and thrusts both huge open palms toward the incoming beam, steam streaming off his back. CAMERA: fast push down over his shoulder.",
-  "2.0–3.0s: hard cut, close-up of his two open palms from behind, fingers spread. ACTION: the beam SLAMS into them, fingers bending back: one inverted black-and-white impact frame, a shockwave ring blasts through the clouds. CAMERA: hit-stop, then violent shake.",
-  "3.0–4.0s: hard cut, high aerial from behind him. ACTION: the beam splits in two at his palms; two rivers of light tear past both his sides and carve burning trenches through the city, buildings peeling away. CAMERA: whip pan, shake.",
+  "1.0–2.0s: hard cut, ground level. ACTION: his huge black boots plant wide across the avenue, the asphalt craters under each heel, chunks and dust jump. CAMERA: hit-stop, shake.",
+  "2.0–3.0s: hard cut, high aerial from behind his shoulders, the ruined city below. ACTION: he thrusts both huge open palms toward the incoming beam, steam streaming off his back. CAMERA: fast push down over his shoulder.",
+  "3.0–4.0s: hard cut, close-up of his two open palms from behind, fingers spread. ACTION: the beam SLAMS into them, fingers bending back: one inverted black-and-white impact frame, a shockwave ring blasts through the clouds. CAMERA: hit-stop, then violent shake.",
   "4.0–5.0s: hard cut, low behind his heels. ACTION: his boots slide back carving deep furrows in the asphalt, then dig in and stop. CAMERA: shake, tilt up.",
-  "5.0–6.5s: hard cut, over the chained dog's shoulder, tiny between the giant's heels. ACTION: the two rivers of light roar past both sides of him; he stays untouched in the giant's shadow, ears blown back. CAMERA: push in.",
+  "5.0–6.5s: hard cut, over the chained dog's shoulder, tiny between the giant's heels. ACTION: blinding light pours around the giant's silhouette toward him; he stays in the giant's shadow, ears blown back. CAMERA: push in.",
   "6.5–8.0s: hard cut, extreme close-up of the colossus's face in profile. ACTION: light burning his skin white, jaw clenched, calm cold eyes, sparks and steam blasting. CAMERA: fast push in.",
-  "8.0–10.0s: hard cut, wide from behind him. ACTION: he spreads both arms wide and takes the full force; the light swells and swallows everything into white, only his dark silhouette with arms spread and drifting debris remain. Ends exactly as @image_2. CAMERA: slow pull back, hold.",
+  "8.0–10.0s: hard cut, high aerial from behind him. ACTION: he pushes forward and the beam RIPS IN TWO at his palms; the two halves tear past both his sides and carve two burning trenches through the city, debris flying. Ends exactly as @image_2. CAMERA: violent shake, then hold.",
  ],
  vi=[
   "0.0–1.0s: đúng @image_1. KHÔNG dừng: người khổng lồ quay phắt đầu về phía bắc; cuối đại lộ một điểm trắng phình thành tia lao về phía anh. MÁY: đẩy vụt vào.",
-  "1.0–2.0s: cắt, trên cao sau vai anh, thành phố đổ nát bên dưới. HÀNH ĐỘNG: anh đặt hai bốt rộng ra, đẩy thẳng hai lòng bàn tay khổng lồ về phía tia đang lao tới, hơi nước chảy khỏi lưng. MÁY: đẩy nhanh xuống qua vai.",
-  "2.0–3.0s: cắt, cận hai lòng bàn tay nhìn từ sau, ngón xoè. HÀNH ĐỘNG: tia ĐẬP vào, ngón tay bị đẩy ngửa: 1 khung âm bản đen trắng, vòng xung kích nổ xuyên mây. MÁY: khựng, rồi rung dữ dội.",
-  "3.0–4.0s: cắt, trên cao sau lưng anh. HÀNH ĐỘNG: tia xẻ đôi tại lòng bàn tay; hai dòng sáng sượt qua hai bên anh, cày hai rãnh cháy xuyên thành phố, nhà bong ra. MÁY: lia vụt, rung.",
+  "1.0–2.0s: cắt, sát mặt đường. HÀNH ĐỘNG: hai bốt đen khổng lồ cắm rộng ngang đại lộ, mặt đường lõm hố dưới mỗi gót, mảng nhựa + bụi nảy lên. MÁY: khựng, rung.",
+  "2.0–3.0s: cắt, trên cao sau vai anh, thành phố đổ nát bên dưới. HÀNH ĐỘNG: anh đẩy thẳng hai lòng bàn tay khổng lồ về phía tia đang lao tới, hơi nước chảy khỏi lưng. MÁY: đẩy nhanh xuống qua vai.",
+  "3.0–4.0s: cắt, cận hai lòng bàn tay nhìn từ sau, ngón xoè. HÀNH ĐỘNG: tia ĐẬP vào, ngón tay bị đẩy ngửa: 1 khung âm bản đen trắng, vòng xung kích nổ xuyên mây. MÁY: khựng, rồi rung dữ dội.",
   "4.0–5.0s: cắt, thấp sau gót chân. HÀNH ĐỘNG: hai bốt trượt lùi cày rãnh sâu trên mặt đường, rồi ghìm lại, dừng. MÁY: rung, lia lên.",
-  "5.0–6.5s: cắt, qua vai chú chó bị xích bé xíu giữa hai gót người khổng lồ. HÀNH ĐỘNG: hai dòng sáng gầm qua hai bên nó; nó vẫn nguyên vẹn trong bóng người khổng lồ, tai bị thổi ngược. MÁY: đẩy vào.",
+  "5.0–6.5s: cắt, qua vai chú chó bị xích bé xíu giữa hai gót người khổng lồ. HÀNH ĐỘNG: ánh sáng chói tràn quanh bóng người khổng lồ về phía nó; nó vẫn nằm trong bóng anh, tai bị thổi ngược. MÁY: đẩy vào.",
   "6.5–8.0s: cắt, cực cận mặt người khổng lồ nhìn nghiêng. HÀNH ĐỘNG: ánh sáng đốt trắng da, hàm siết, mắt bình thản lạnh, tia lửa + hơi nước phụt. MÁY: đẩy nhanh vào.",
-  "8.0–10.0s: cắt, toàn cảnh sau lưng. HÀNH ĐỘNG: anh dang rộng hai tay đỡ trọn; ánh sáng phình lên nuốt tất cả thành màu trắng, chỉ còn bóng đen anh dang tay và mảnh vụn trôi. Kết đúng @image_2. MÁY: lùi chậm, giữ.",
+  "8.0–10.0s: cắt, trên cao sau lưng anh. HÀNH ĐỘNG: anh đẩy tới và tia RÁCH ĐÔI tại lòng bàn tay; hai nửa sượt qua hai bên anh, cày hai rãnh cháy xuyên thành phố, mảnh vỡ bay. Kết đúng @image_2. MÁY: rung dữ dội, rồi giữ.",
  ],
- snd=("SOUND: steam hiss and a rising roar from the north at 0s; boots stomping at 1s; a massive bass impact with a sharp crack at 2s; tearing hiss of the split beam from 3s, buildings collapsing; boots grinding asphalt at 4s; howling wind at 5s; the roar peaking at 8s, then a ringing white silence at 9.5s.",
-      "TIẾNG: hơi nước xì + tiếng gầm từ phía bắc dâng lên ở 0s; bốt dậm ở 1s; cú trầm cực nặng + nứt chát ở 2s; tiếng rít xé của tia bị chẻ từ 3s, nhà sập; bốt nghiến mặt đường ở 4s; gió rít ở 5s; tiếng gầm lên đỉnh ở 8s, rồi lặng ù trắng ở 9.5s."),
+ snd=("SOUND: steam hiss and a rising roar from the north at 0s; two colossal boot stomps at 1s; a massive bass impact with a sharp crack at 3s; boots grinding asphalt at 4s; howling wind at 5s; the roar peaking, then a tearing hiss as the beam splits at 8s, buildings collapsing.",
+      "TIẾNG: hơi nước xì + tiếng gầm từ phía bắc dâng lên ở 0s; hai cú bốt dậm cực nặng ở 1s; cú trầm cực nặng + nứt chát ở 3s; bốt nghiến mặt đường ở 4s; gió rít ở 5s; tiếng gầm lên đỉnh, rồi tiếng rít xé khi tia bị chẻ ở 8s, nhà sập."),
 ))
 
 def build(p, lang):
     i = 0 if lang == 'en' else 1
     head = ("[CHARACTER LOCK] (copy exactly from the two images, never redesign, same design in every shot)" if lang == 'en'
             else "[KHOÁ NHÂN VẬT] (chép đúng 2 ảnh, không vẽ lại, giữ nguyên tạo hình mọi cảnh)")
-    t = (glob(lang, p['mood'][i], p['light'][i], p['mp'][i]) + "\n" + head + "\n" + "\n".join(C[k][i] for k in p['nv']) + "\n" + p['only'][i] + "\n" + SET[i] + "\n" + p['fx'][i] + "\n\n"
+    t = (glob(lang, p['mood'][i], p['light'][i], p['mp'][i], p['cuoi'] is not None) + "\n" + head + "\n" + "\n".join(C[k][i] for k in p['nv']) + "\n" + p['only'][i] + "\n" + SET[i] + "\n" + p['fx'][i] + "\n\n"
          + ("[TIMESTAMPED CHOREOGRAPHY]\n" if lang == 'en' else "[KỊCH BẢN THEO GIÂY]\n") + "\n".join(p[lang]) + "\n\n"
          + ("[SOUND & EXCLUSION]\n" if lang == 'en' else "[TIẾNG & LOẠI TRỪ]\n") + p['snd'][i]
          + (" Sound effects only. No music, no voice, no dialogue.\n" if lang == 'en' else " Chỉ tiếng hiệu ứng. Không nhạc, không giọng, không thoại.\n") + EXC[i] + "\n")
@@ -125,7 +125,7 @@ for p in P:
     assert len(p['en']) == len(p['vi']) == 8
     open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en)
     open(f"{D}/{p['so']}.vi.txt", 'w', encoding='utf-8').write(vi)
-    kh.append({'so': p['so'], 'ten': p['ten'], 'giay': GIAY, 'nhip': 'nhịp 24 hình/giây', 'keys': [p['dau'], p['cuoi']],
-               'model': 'Kling 4.5 · nháp 480p · ảnh đầu + ảnh cuối', 'usd': round(GIAY * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'cho', 'ghi': p['ghi']})
+    kh.append({'so': p['so'], 'ten': p['ten'], 'giay': GIAY, 'nhip': 'nhịp 24 hình/giây', 'keys': [x for x in (p['dau'], p['cuoi']) if x], **({'noi': True} if p['dau'] is None else {}),
+               'model': 'Kling 4.5 · nháp 480p · ' + ('ảnh đầu + ảnh cuối' if p['cuoi'] else 'chỉ ảnh đầu'), 'usd': round(GIAY * 0.049, 2), 'cau': vi, 'cau_en': en, 'tt': 'cho', 'ghi': p['ghi']})
 json.dump(kh, open(os.path.join(ROOT, 'out', 'fin2-1fg', 'kh_f2-1g_v3.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('2 phần mới:', round(2 * GIAY * 0.049, 2), 'USD')

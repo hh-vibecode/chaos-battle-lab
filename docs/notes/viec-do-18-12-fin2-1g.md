@@ -52,8 +52,8 @@ Clip phần 2 cũ trên fal (mục 1) vẫn lấy về được miễn phí đ�
 
 ## 6. (18/12 tối) 1G BẢN 3 — làm Y NHƯ 1F-2 bản 2 (note cach-lam-phim mục 3c). Anh: "xử lý mấy cái sau theo cái t vừa khen, dựng xong t duyệt", "bỏ C3, C2 sang C4 luôn", "c2 c4 ảnh ok rồi", "c2 mô tả chuẩn biến thân là được"
 Câu lệnh: `tools/anime2d/fin2_1fg/kehoach_1g_v3.py` → `out/fin2-1fg/c1g/v3/C2|C4.en/.vi.txt` + `kh_f2-1g_v3.json` (đã lên Lab f2-1g). Còn 3 phần: C1 (xong) · C2 biến thân · C4 đỡ tia. Mỗi phần 10s nháp 480p $0.49 → $0.98.
-- **C2 biến thân titan** (chỉ biến thân, đúng thứ tự GIF): ảnh đầu = khung cuối clip C1 (`--noi-tu`), ảnh cuối `out/fin2-1fg/1g-moi/c2-cuoi-l1.png` (Lab cuoi-c2, anh OK; bản l2 lệch 3/4 cũng có, anh chưa xem).
-  `kling.js --noi-tu out/fin2-1fg/c1g/c1.mp4 --end out/fin2-1fg/1g-moi/c2-cuoi-l1.png --prompt-file out/fin2-1fg/c1g/v3/C2.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C2.mp4 --go`
-- **C4 đỡ tia**: ảnh đầu = ảnh cuối C2 (clip kết đúng ảnh đó, bản GPT nét hơn), giữa clip đi qua 2 khung chắn anh duyệt n34 (đẩy tay) + n33 (xẻ đôi), ảnh cuối n35 (dang tay, ánh sáng nuốt trọn).
-  `kling.js --start out/fin2-1fg/1g-moi/c2-cuoi-l1.png --end out/fin2-1fg/key2/n35.png --prompt-file out/fin2-1fg/c1g/v3/C4.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C4.mp4 --go`
-- Đã loại: ảnh cuối C4 GPT tự vẽ (bắt chéo tay, tia trái mà quay mặt phải, anh: "chán, có khung chắn sẵn rồi") → luôn dùng khung chắn anh đã duyệt. C3 tầm vóc bỏ.
+- **C2 biến thân titan** (anh: "c2 cho ảnh đầu và mô tả thôi, còn lại cho Kling tự xử lý") — CHỈ ảnh đầu = khung cuối clip C1, KHÔNG ảnh cuối (ảnh cuối GPT 3 lượt đều sai tỉ lệ / góc → bỏ):
+  `kling.js --noi-tu out/fin2-1fg/c1g/c1.mp4 --prompt-file out/fin2-1fg/c1g/v3/C2.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C2.mp4 --go`
+- **C4 đỡ tia** — ảnh đầu = khung cuối clip C2 (chạy SAU C2), giữa clip qua khung n34 anh duyệt (đẩy tay), ảnh cuối = n33 (anh: "c4 lấy ảnh đỡ tách đôi làm cuối"):
+  `kling.js --noi-tu out/fin2-1fg/1g-moi/C2.mp4 --end out/fin2-1fg/key2/n33.png --prompt-file out/fin2-1fg/c1g/v3/C4.en.txt --dur 10 --out out/fin2-1fg/1g-moi/C4.mp4 --go`
+- Đã loại: ảnh cuối C4 GPT tự vẽ (anh: "chán, có khung chắn sẵn rồi") → luôn dùng khung chắn anh đã duyệt. C3 tầm vóc bỏ. Ảnh cuối C2 bỏ.
