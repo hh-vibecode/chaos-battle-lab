@@ -102,7 +102,8 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - ✅ Bản nối cả phần 6 (2 phút 57, đủ clip): `python3 tools/anime2d/fin2_1fg/noi_6.py` (điểm cắt nằm trong `CAT`) → `out/fin2-1fg/phan/phan-6.mp4` + R2 cùng đường dẫn + Lab thẻ `f2-6` + Desktop.
 - ⛔ (anh 19/12 khuya) BỎ HẲN số sức mạnh trên đầu Boxing Cat, cả ∞ — không chèn vào bản nối lẫn bản 4K (công cụ `so_manh.py` đã xoá, còn trong git 1 bản cũ).
 - ✅ 6C-1b (cú đấm nhìn từ sau lưng, tích lực tay SAU) + 6C-2b (quả cầu nứt, Friend thoát ra nửa người, 5s) xong, đạt; `noi_6.py` đã chèn cả hai. Cả phần 6 = 2 phút 52 giây, CHỜ ANH XEM.
-  Điểm cắt anh chốt: 6B-4 chỉ tới vệt vàng (2,9s) rồi cắt sang 6C-1b · 6C-2 bỏ 5s đầu · 6C-1 chỉ lấy 1,5–3,0s. Tất cả nằm trong `CAT` của `noi_6.py`.
+  Điểm cắt anh chốt (19/12 khuya, chỉ bằng ảnh chụp thanh tua): 6B-4 tới vệt vàng (2,9s) → 6C-1 1,67–4,79s → 6C-1b 4,08–5,63s (cắt khi khói trắng phủ kín, cú chạm chỉ hiện 1 lần) → 6C-2 4,5–11,5s → 6C-2b từ 0,5s. Tất cả trong `CAT` của `noi_6.py`, tiếng nổ ngân qua chỗ cắt = `DUOI`. Cả phần 6 = 2 phút 48,5, CHỜ ANH DUYỆT LẠI.
+- 🎬 Anh 19/12 khuya: **after credit đã duyệt; anh duyệt lại phần 6 xong thì GHÉP FULL + 4K luôn** (không cần hỏi nữa). 2B mới dùng bản `canh-2b`.
 - ✅ (anh 19/12 khuya) CẢNH KỂ CHUYỆN có giọng đọc nhanh thêm 15%, hình + giọng + phụ đề cùng tua: `SH, frame, TUA = nhanh(SH, frame)` cuối 4 file 1A, 1B, 5A, 6E-0 (`giay.py`); `giay-sub/` đã là bản nhanh (13,0 · 17,1 · 20,0 · 22,0 giây). File giọng `giong/` giữ tốc độ gốc, đừng tua thêm lần nữa.
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
 - Lúc dựng: 6A-8 chỉ lấy 2 giây đầu.
@@ -114,6 +115,6 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Anh duyệt xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
 
 ## 11. AFTER CREDIT 3s sau THE END (anh 19/12 khuya, chốt lần 3: "xài mình khung này thôi, làm thành chuyển động cho sinh động, 3s thôi")
-- 1 clip Kling `AC` 3s ($0,15), chỉ khung đầu `out/fin2-1fg/ac/e2d.png` (4 con quay lưng nhìn 3 cổng). Kế hoạch `tools/anime2d/fin2_1fg/kehoach_ac.py` → `out/fin2-1fg/ac/AC.mp4`, R2 `fin2-1fg/ac/`, Lab `f2-7`. CHỜ anh xem clip.
+- 1 clip Kling `AC` 3s ($0,15), chỉ khung đầu `out/fin2-1fg/ac/e2d.png` (4 con quay lưng nhìn 3 cổng). Kế hoạch `tools/anime2d/fin2_1fg/kehoach_ac.py` → `out/fin2-1fg/ac/AC.mp4`, R2 `fin2-1fg/ac/`, Lab `f2-7`. ✅ ANH DUYỆT.
 - BỎ: bản 15s zoom từng cổng. Khung cận đã vẽ (`e3e` rồng, `e4b` đỏ, `e5c` vàng) để dành. 4 con chỉ đứng yên, không gồng sức mạnh.
 - ⛔ LUẬT (anh): 4 con này là GOD, KHÔNG được đứng trong chiến trường Final 2. Đã rà 19/12: 1A, 1B, 5A, phần 6 không có con nào. Chỉ hiện từ trên trời đúng kịch bản anh: Flower Cat trên mây (3B), Bread Cat trên mây rót năng lượng (5D-1); ký ức 4B là Supreme GIẢ.
