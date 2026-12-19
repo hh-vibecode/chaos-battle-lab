@@ -101,7 +101,8 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - ✅ 6C-4: lần 1 bị fal chặn 422, câu lệnh viết lại 6s hiền hơn chạy qua, đạt ($0,29).
 - ✅ Bản nối cả phần 6 (2 phút 57, đủ clip): `python3 tools/anime2d/fin2_1fg/noi_6.py` (điểm cắt nằm trong `CAT`) → `out/fin2-1fg/phan/phan-6.mp4` + R2 cùng đường dẫn + Lab thẻ `f2-6` + Desktop.
 - Số sức mạnh: `tools/anime2d/so_manh.py <clip> vào.mp4 ra.mp4`, vị trí ở `so_manh.json` (6B-1 → 6C-1).
-- Tuỳ anh: 6C-1, 6C-2 thân mèo chưa có aura, làm lại ~$0,88.
+- ⏳ (19/12 khuya, anh chê) 2 CLIP MỚI chờ anh gật: **6C-1b** (6s, $0,29: nhìn từ sau lưng, tích lực tay sau → móc lên) + **6C-2b** (5s, $0,25: ngoài vũ trụ quả cầu nứt, Friend thoát ra nửa người; khung đầu `6/6C-2b.png`, khung cuối = `6/6C-3e.png`). Lệnh: `python3 tools/anime2d/fin2_1fg/chay6.py 6C-1b,6C-2b`.
+  Thứ tự nối mới: 6B-4 → 6C-1b 0–1,6 → 6C-1 1,5–3,0 (dòng sáng trên chiến trường) → 6C-1b 1,6–6 → 6C-2 4,5–12 → 6C-2b → 6C-3 → 6C-4. Số ∞ chuyển sang 6C-1b từ giây 2,8 (thêm mục trong `so_manh.py` + `so_manh.json`).
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
 - Lúc dựng: 6A-8 chỉ lấy 2 giây đầu; số sức mạnh trên đầu Boxing Cat chèn bằng code (tăng dần → ∞ cuối 6C-1).
 
