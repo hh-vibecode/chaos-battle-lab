@@ -1,5 +1,5 @@
 # Cảnh 4A + 4B + 4C (anh 19/12). Thứ tự: 4A giấy (Pain chìa mảnh, Friend hiện sau lưng) → 4A-1 xúc tu đâm, cuốn mảnh, biến mất, Chill nằm lại → 4A-2 Pain ôm bạn hét
-#   → 4B giấy (xích ký ức nứt, mỗi con 1 cảnh động 2s, zoom vào mắt Chud) → 4C-0 cả chiến trường ngước lên, mỗi con 1 chỗ → 4C-1 Friend cười, nổ aura → 4C-2 hấp thụ mảnh cuối, biến thân → 4C-3 áp lực, xúc tu giáng, đen màn.
+#   → 4B giấy (xích ký ức nứt, mỗi con 1 cảnh động 2s, zoom vào mắt Chud, 2 khung meme ngước lên) → 4C-1 Friend cười, nổ aura → 4C-2 hấp thụ mảnh cuối, biến thân → 4C-3 áp lực, xúc tu giáng, đen màn.
 # Chạy: python3 tools/anime2d/fin2_1fg/kehoach_4.py [--thu] [--anh 4A-1,4C-2,…|het]   (--thu = chỉ in + ghi câu lệnh, không đẩy Lab)
 # Tạo clip (CHỈ khi anh gật): node tools/x/kling.js --start <dau> [--end <cuoi>] --prompt-file out/fin2-1fg/4/<số>.en.txt --dur <giây> --out out/fin2-1fg/4/<số>.mp4 --go
 import itertools, json, os, sys
@@ -45,13 +45,9 @@ P = {
    (6.75, 8.75, "Ninja Cat: làng đổ nát cháy âm ỉ, gia tộc nằm rạp. Lùi ra: nó đứng trên cột điện trước làng nhìn vào, Friend cười sau khói.", "Cảnh động 2 giây, lùi máy"),
    (8.75, 10.75, "Mlem bé nằm trong nôi, xúc tu Friend cuốn lấy lôi đi, bố mẹ với theo không kịp.", "Cảnh động 2 giây, quét ngang sang"),
    (10.75, 12.75, "Chud: cảnh sát còng tay áp giải vào xe, Friend đã ngồi sẵn ghế lái.", "Cảnh động 2 giây"),
-   (12.75, 14.25, "Zoom thẳng vào mắt Chud, trong con ngươi mở ra cảnh anime cả chiến trường ngước lên trời.", "Zoom một mạch, con ngươi nở đầy màn → vào thẳng 4C-0")]),
- 'f2-4c/0': dict(so='4C-0', ten='Cả chiến trường dừng lại, ngước lên trời', dau='4c/dau-4c00-chon.png', lock=["- THE FIGHTERS: about twenty small meme animals and one ordinary man with glasses, each ALONE at their own separate spot on the battlefield, exactly as in @image_1: same faces, colours, costumes, props, places. Blank neutral everyday faces, mouths closed, heads tilted up. They never walk, never gather, never talk, nobody enters or leaves."],
-  map="one single continuous high shot looking down over the battlefield, exactly the view of @image_1; the sky is behind the camera.",
-  nhip=[
-   (0.0, 1.8, "Đánh nhau dừng hẳn. Mỗi con đứng yên tại chỗ của mình, mặt tỉnh bơ, ngước lên trời. Chỉ có áo, lông, khói bay.", "Trên cao, trôi chậm ngang chiến trường", "exactly @image_1, instantly moving: everyone stays at their own spot looking up, only blinking; fur, capes, coats and ribbons flutter in the wind, thin smoke and paper ash drift across, small pebbles roll. CAMERA: one slow smooth aerial drift to the right, no cut."),
-   (1.8, 4.0, "Bóng đen hai tai khổng lồ của Friend trùm dần qua mặt đất, nuốt từng con vào tối.", "Nâng lên chậm, không cắt", "same continuous shot: one enormous black two-eared shadow slides over the ground from the top of the frame and swallows the fighters one after another into darkness, eyes still looking up; the wind grows, dust is pulled upward. CAMERA: keeps drifting and slowly rises, no cut.")],
-  snd="SOUND: the noise of battle cuts off at 0s; soft wind, cloth flapping, a few pebbles; a very deep rumble growing from 1.8s."),
+   (12.75, 14.0, "Zoom thẳng vào mắt Chud, trong con ngươi mở ra chiến trường.", "Zoom một mạch, con ngươi nở đầy màn"),
+   (14.0, 15.75, "Lướt nhanh 2 khung: Buff Doge, Cheems, OIA Cat → Samurai, This Is Fine, Catvader. Mỗi con một chỗ, khựng lại rồi ngước lên trời.", "Mỗi khung gần 1 giây, quét ngang"),
+   (15.75, 16.65, "Vừa ngước lên thì khung chớp qua lại giấy ↔ anime, vào thẳng 4C-1.", "Chớp qua lại")]),
  'f2-4c/1': dict(so='4C-1', ten='Friend trên trời bật cười, nổ aura', dau='4c/dau-4c0c.png', lock=[Q4, SHADE, SHARD],
   map="the four are scattered far apart across the lower part of the frame and look up to the UPPER RIGHT, where the shadow leans out of the torn clouds.",
   nhip=[

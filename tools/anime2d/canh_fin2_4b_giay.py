@@ -1,20 +1,22 @@
 # -*- coding: utf-8 -*-
 """Final Part 2 · 4B "Xích ký ức nứt vỡ" — FULL KỊCH GIẤY (anh 19/12: "4b làm full kịch, dựng trên nền kịch hết, bọn nó đều không mặc đồ akatsuki, các cảnh hoài niệm chỉ tầm 2s, là cảnh động, cài cắm đủ tình tiết là đủ hiểu. Mấy nhân vật phụ làm kiểu bóng đen mặc đồ phù hợp, không mặt").
-Nối sau 4A, sang 4C. 342 khung = 14.25s, mỗi ký ức 48 khung = 2s:
+Nối sau 4A, sang 4C. 400 khung = 16.7s, mỗi ký ức 48 khung = 2s:
   xich  cả bọn (không áo mây đỏ) đứng tối om sau 1 sợi xích, xích nứt theo phách rồi đứt tung
   vad   núi lửa: tấm Supreme giả đẩy Grumpy xuống dung nham, lật lên thì lộ Friend, Catvader trồi dậy
   bat   gốc Batman: hẻm tối, bố mẹ (bóng đen mũ chóp / váy dạ hội) lần lượt gục, chuỗi ngọc trai đứt văng, bầy dơi bay qua
   lang  làng ninja đổ nát cháy âm ỉ, gia tộc nằm rạp → lùi máy: Ninja Cat đứng trên cột điện trước làng nhìn vào, Friend cười sau khói
   noi   bé Mlem trong nôi bị xúc tu Friend cuốn lôi đi, bố mẹ (bóng đen) với theo
   chud  cảnh sát (bóng đen) áp giải Chud vào xe, Friend ngồi sẵn ghế lái
-  mat   zoom thẳng vào mắt Chud → trong con ngươi mở ra cảnh anime đông đủ meme ngước lên trời (khung đầu 4C-0)"""
+  mat   zoom thẳng vào mắt Chud → trong con ngươi mở ra sân chiến trường giấy (sân 1A)
+  nhin1, nhin2   lướt nhanh 2 khung, mỗi khung 3 meme mỗi con 1 chỗ, đang đứng thì ngước lên trời
+  chop  vừa ngước lên thì chớp giấy ↔ anime, kết đúng ở khung đầu 4C-1"""
 import canh_friend_bo_hoa as bh, canh_friend_cot_dien as cd
 from giay import *
 import giay
 XF = lambda lop, truoc=(): dict(thu='friend', o=(.14, .28, .86, .915), man='rang', lop=lop, truoc=list(truoc)); _d = ('chung/dat', .5, .985, None, .86, .3, (.86, .78, .76), 0); _g = ('chung/gai', .5, .985, None, .80, -.5, (.5, .42, .42), 0)
 giay.BO.update(friend_nui=XF([('friend/nui-lua', .5, .945, None, .82, .3, (1.0, .92, .9), 0)]), friend_lang=XF([('friend/lang-nat', .56, .845, None, .60, .5, (1.0, .86, .80), 0), _d], [_g]), friend_hem=XF([('chung/pho', .5, .80, None, .80, .6, (.24, .22, .28), 0), _d], [_g]), friend_noi=XF([('chung/pho', .5, .80, None, .80, .6, (.34, .30, .34), 0), _d], [_g]))
 SAN = {k: San(k) for k in ('friend_nui', 'friend_hem', 'friend_lang', 'friend_noi', 'friend_pho')}
-SH = Shots([('xich', 66), ('vad', 48), ('bat', 48), ('lang', 48), ('noi', 48), ('chud', 48), ('mat', 36)]); NHO = ('vad', 'bat', 'lang', 'noi', 'chud')
+SH = Shots([('xich', 66), ('vad', 48), ('bat', 48), ('lang', 48), ('noi', 48), ('chud', 48), ('mat', 30), ('nhin1', 22), ('nhin2', 20), ('chop', 22)]); NHO = ('vad', 'bat', 'lang', 'noi', 'chud')
 A = lambda n, **k: S(n, 'none', maxh=900, **k)
 TAY, TAY_ = bh.TAY, bh.flip_tay; FR, FRO = cd.FR, cd.doi_mat(flip(bo_vien_xanh(S('avatars/friend/skill1AvatarUrl.webp', 'none', maxh=900))))
 SUP, GRU, VAD = A('supremearbiter'), flip(A('grumpycat')), A('avatars/catvader/introAvatarUrl.webp'); NJ, ML, MLM, CHUD = A('ninjacat'), toi(A('mlemcat'), 1.5), toi(A('avatars/mlemcat/attackAvatarUrl.webp'), 1.5), toi(A('doorbellchud'), 1.35)
@@ -179,13 +181,32 @@ def mat(f):
         ox, oy = XX - WX / 2, YX - HX; kl = LO.width / WX; m = LO.transform((W, H), Image.AFFINE, (kl / Z, 0, (vx - ox) * kl, 0, kl / Z, (vy - oy) * kl), Image.BILINEAR).filter(ImageFilter.GaussianBlur(px(1.5))); im.paste(l, (0, 0), m.point(lambda v: int(v * clamp01((Z - 1.6) / 1.2))))
     r = R0 * Z; X, Y = (PX_ - vx) * Z, (PY_ - vy) * Z
     if r > px(7):                                                                    # con ngươi: cảnh anime thu nhỏ nằm gọn bên trong, lớn dần theo máy
-        a = khung_dau('khung_dau_4c0'); z = min(1, 2.15 * r / H); w, h = max(2, round(W * z)), max(2, round(H * z)); ax, ay = (X, Y) if z < 1 else (W / 2, H / 2); l = Image.new('RGB', (W, H), (8, 4, 6)); l.paste(a.resize((w, h), Image.BILINEAR) if z < 1 else a, (round(ax - w / 2), round(ay - h / 2))); m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([X - r, Y - r, X + r, Y + r], fill=255); m = m.filter(ImageFilter.GaussianBlur(min(px(7), r * .08))).point(lambda v: int(v * clamp01((r - px(7)) / px(16)))); im.paste(l, (0, 0), m)
-    return im if f < 30 else khung_dau('khung_dau_4c0')
+        a = nhin1(0); z = min(1, 2.15 * r / H); w, h = max(2, round(W * z)), max(2, round(H * z)); ax, ay = (X, Y) if z < 1 else (W / 2, H / 2); l = Image.new('RGB', (W, H), (8, 4, 6)); l.paste(a.resize((w, h), Image.BILINEAR) if z < 1 else a, (round(ax - w / 2), round(ay - h / 2))); m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([X - r, Y - r, X + r, Y + r], fill=255); m = m.filter(ImageFilter.GaussianBlur(min(px(7), r * .08))).point(lambda v: int(v * clamp01((r - px(7)) / px(16)))); im.paste(l, (0, 0), m)
+    return im if f < 30 else nhin1(0)
+# ---- 2 khung lướt nhanh trên sân chiến trường 1A: mỗi khung 3 meme, mỗi con 1 chỗ, đang đánh thì khựng rồi ngước lên (anh 19/12: "2 ảnh, mỗi ảnh 2-3 con nhìn lên là được, lúc bọn nó nhìn lên mới chuyển sang anime") ----
+G_ = lambda k, c=1.0, fl=False: toi(S(k, 'none', maxh=900, **({'fl': True} if fl else {})) if '/' in k else (lambda m: flip(m) if fl else m)(good(k, 'none')), c)
+SAN['chien'] = San('chien'); VACH = toi(do('chien/vach'), 1.12)
+N1 = [('mom', None, .70, .985, .40, 1), ('r', G_('uiacat', 1.15), .70, .615, .20, 1), ('r', G_('cheems', 1.1, True), .525, .80, .165, 1), ('r', G_('avatars/doge/rageAvatarUrl.webp'), .315, .95, .52, 1)]
+N2 = [('r', G_('finedog', 1.15), .485, .80, .15, 1), ('mom', None, .30, .985, .36, 1), ('r', G_('samuraicheems', 1.15), .30, .668, .22, 1), ('r', G_('avatars/catvader/avatarUrl.webp', 1.3), .67, 1.02, .48, -1)]
+NGUOC = 8                                                                             # nhịp ngước lên trong mỗi khung
+def nhin_(L, f, sd):
+    u = clamp01(q(f - NGUOC, 2) / 4); bat_ = u + .25 * math.sin(clamp01(q(f - NGUOC, 2) / 10) * math.pi) * (u >= 1)
+    def dv(b):
+        for k, (loai, im, x, y, h, p) in enumerate(L):
+            if loai == 'mom': dat(b, VACH, W * x, H * y, H * h, vien=3, xa=12); continue
+            dat(b, im, W * x, H * y - H * .010 * math.sin(u * math.pi), H * h, rot=p * (-5 * (1 - u) + 17 * bat_) + rung(f, sd + k, .5), vien=3, xa=12)
+    return SAN['chien'].ve(f, dv, mo=1)
+nhin1, nhin2 = (lambda f: nhin_(N1, f, 70)), (lambda f: nhin_(N2, f, 80))
 def luot(a, b, p):                                                                    # máy quét ngang: sân này trượt đi, sân kia trượt vào, nhoè theo hướng quét
     o = np.concatenate([np.asarray(a), np.asarray(b)], 1).astype(np.float32); x = round(W * p); k = max(1, round(W * .07 * math.sin(p * math.pi))); c = np.cumsum(np.pad(o, ((0, 0), (k, k), (0, 0)), mode='edge'), 1); m = (c[:, 2 * k:] - c[:, :-2 * k]) / (2 * k); return Image.fromarray(m[:, x:x + W].clip(0, 255).astype(np.uint8))
 VE = 4                                                                                # nửa cú quét: 4 khung mỗi bên chỗ nối
 def frame(f):
-    n, t, _, _ = SH.at(f); g = lambda n, t: globals()[n](t); L = ('xich',) + NHO + ('mat',); i = L.index(n); dai = {a: (SH.start[L[k + 1]] if k + 1 < len(L) else SH.total) - SH.start[a] for k, a in enumerate(L)}
+    n, t, _, _ = SH.at(f)
+    if n == 'chop': return chop(nhin2(20 + t), khung_dau('khung_dau_4c1'), t)          # vừa ngước lên → chớp giấy ↔ anime → vào thẳng 4C-1
+    if n == 'nhin1' and t >= 22 - VE: return luot(nhin1(t), nhin2(0), ease_io((t - 22 + VE + .5) / (2 * VE)))
+    if n == 'nhin2' and t < VE: return luot(nhin1(21), nhin2(t), ease_io((t + VE + .5) / (2 * VE)))
+    if n[:4] == 'nhin': return globals()[n](t)
+    g = lambda n, t: globals()[n](t); L = ('xich',) + NHO + ('mat',); i = L.index(n); dai = {a: (SH.start[L[k + 1]] if k + 1 < len(L) else SH.total) - SH.start[a] for k, a in enumerate(L)}
     if i < len(L) - 2 and t >= dai[n] - VE: return luot(g(n, t), g(L[i + 1], 0), ease_io((t - dai[n] + VE + .5) / (2 * VE)))
     if 0 < i < len(L) - 1 and t < VE: return luot(g(L[i - 1], dai[L[i - 1]] - 1), g(n, t), ease_io((t + VE + .5) / (2 * VE)))
     return g(n, t)
@@ -197,5 +218,6 @@ CUES = ([(NHAC, s_('vad', 0), 2.7, {'ss': 39.25, 'len': 10.4, 'fin': .1, 'fout':
     + J('bat', ('se_impact_stop', 17, .7, {'len': .3, 'fout': .15}), ('se_impact_stop', 25, .7, {'len': .3, 'fout': .15}), ('l2p_chime', 18, .5, {'len': 1.0, 'fout': .4}), ('lb_swish', 28, .35, {}), ('lb_swish', 34, .3, {})) \
     + J('lang', ('l2p_whoosh', 4, .4, {'len': 1.4, 'fout': .5}), ('ltv_click', 28, .4, {})) + J('noi', ('se_whoosh_fast', 5, .7, {}), ('ny_boing', 13, .4, {'len': .6, 'fout': .3}), ('lb_swish', 17, .6, {}), ('ltv_click', 24, .3, {}), ('ltv_click', 32, .25, {})) \
     + J('chud', ('l2p_chime', 1, .3, {'len': .3, 'fout': .15}), ('ltv_click', 9, .5, {}), ('ltv_click', 18, .5, {}), ('se_impact_stop', 25, .9, {'len': .4, 'fout': .2}), ('l2p_chime', 30, .3, {'len': .3, 'fout': .15})) \
-    + J('mat', ('l2p_whoosh', 0, .7, {'len': 1.3, 'fout': .3}), ('l2p_sub', 22, 1.0, {'len': .58, 'fout': .2}))
+    + J('mat', ('l2p_whoosh', 0, .7, {'len': 1.3, 'fout': .3}), ('l2p_sub', 22, .8, {'len': .58, 'fout': .2})) \
+    + J('nhin1', ('lb_swish', NGUOC, .5, {}), ('se_whoosh_fast', 18, .6, {})) + J('nhin2', ('lb_swish', NGUOC, .5, {}), ('l2p_rumble', 4, .6, {'len': 1.5, 'fout': .4})) + J('chop', ('se_impact_stop', 0, .8, {})) + chop_tieng(s_('chop', 0))
 if __name__ == '__main__': run('fin2_4b_giay', SH, frame, CUES)
