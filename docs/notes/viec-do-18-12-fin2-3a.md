@@ -69,7 +69,10 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Cảnh ngước lên (anh 19/12, bỏ khung đông meme 4C-0): chỉ là cảnh cắt lướt nhanh, dùng LẠI code + rối giấy có sẵn, không vẽ ảnh mới, không chạy Kling; lúc tụi nó ngước lên mới chuyển sang anime. MỖI CON 1 CHỖ, không tụ lại; mặt BÌNH THƯỜNG như meme gốc, không nghiêm trọng / há miệng; KHÔNG có Gigachad (đã tan thành tro ở 2A, tới 6D mới sống lại).
 - 🧹 Đã xoá file lẻ phần 4 trên Desktop + `out/` (gốc ở R2 `fin2-1fg/4/`, đã so mã băm; cảnh giấy dựng lại bằng code). Danh sách ghép nửa sau: `tools/anime2d/fin2_1fg/canh_nua_sau.json`. Khung chuẩn + bảng mẫu nhân vật giữ ở `tools/anime2d/ref/fin2/` (`friend_dang_that_4c2`, `bang_mau_meme_a/b`, `mau_bat_ninja`…).
 
-## 8. 5A (anh 19/12) — CHƯA LÀM, CHỜ ANH BÀN KỊCH BẢN
-- 5A = KỊCH GIẤY dạng KỂ CHUYỆN. Các phần kịch anh sẽ bàn lại: kịch bản, GIỌNG ĐỌC (voice), PHỤ ĐỀ (sub). ⛔ Không tự viết kịch bản / lồng giọng / thêm chữ trước khi anh bàn.
-- Ngân sách Kling tháng 12 còn khoảng $3.9 cho 5B–6E.
-- (anh 19/12) 5B, 5C, 5D = ANIME (Kling). 5A kết bằng cả bọn lao đi → `chop()` giấy ↔ anime → mở 5B bằng cảnh ĐUỔI BẮT.
+## 8. PHẦN 5 (anh 19/12: "làm hết đi, làm bình thường, tiền không lo, hết anh nạp") — ĐỦ KỊCH + ẢNH + TIMELINE, CHỜ ANH DUYỆT 1 THỂ rồi mới chạy Kling
+- Lời anh: 5A cứ làm, GIỌNG ĐỌC + PHỤ ĐỀ anh lồng sau (không thuộc việc Claude) · "5A nhớ có khung 3 ngày sau" · "mở đầu khung rộng ra, thể hiện chiến trường khốc liệt" · "combat cần chia nhiều đấy, vì nhiều chiêu thức" · "trình bày hết ra t duyệt 1 thể cả phần 5" · thêm cảnh: bị nhốt, Friend nện xúc tu khắp nơi quét đất đá về phía mọi người, Clap vỗ tay dịch chuyển né liên tục tới tận trời cao, vỗ tay đổi chỗ Doge, rồi mới mở cảnh Doge.
+- **5A** = `tools/anime2d/canh_fin2_5a_giay.py` (552 khung = 23s, nhạc `nhac_hop.py tan`), đã xuất; kết bằng chớp vào `khung_dau_5b1`.
+- **12 clip Kling** (bản nháp, giá in bởi `kehoach_5.py --thu`): 5B-1 đuổi bắt · 5B-2 khúc cây, lộ đồ trận · 5B-3 Clap vỗ tay · 5B-4 Ninja phong ấn, Friend nổi điên quét đất đá · 5B-5 Clap dịch chuyển lên trời · 5C-1 Doge haki rơi · 5C-2 cú nện · 5D-1 nhận năng lượng Bread Cat · 5D-2 Depressed giơ 2 tay toàn lực kéo trăng (thật nhiều hiệu ứng, xen khung NGOÀI VŨ TRỤ) · 5D-3 lao liền từ vũ trụ về hành tinh, thiên thạch rơi · 5D-4 bọc thành quả cầu · 5D-5 Depressed quỵ xuống. Kế hoạch + câu lệnh: `tools/anime2d/fin2_1fg/kehoach_5.py`; ảnh `out/fin2-1fg/5/` (bản `_m` = đề mở).
+- ⭐ Anh 19/12: khung đầu là ĐỀ MỞ (trước khi ra đòn, sạch hiệu ứng), KHÔNG ảnh cuối, tả bằng chữ (`cach-lam-phim-18-12.md` mục 4f). Nhân vật mới hiện ra thì cắt sang clip mới.
+- Trong 5A + 5B Ninja, Mlem KHÔNG mặc áo mây đỏ nữa; Depressed vẫn mặc, quấn băng trán (giữ tới hết 5D).
+- Tháng 12 đã tiêu khoảng $16.1, trần tự đặt $20: 12 clip là vượt trần → chạy kèm `--thang 30`.

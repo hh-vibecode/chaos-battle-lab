@@ -73,4 +73,23 @@ def chien(dai=False):
     for k in range(7): b.dat(k * .11, R.normal(0, 1, 500) * np.exp(-np.arange(500) / 60) * .10, .2, .1)    # lên dây cót
     return b, 35 if dai else 30
 def chien_1b(): return chien(True)                                # bản cho 1B: thêm 2 ô (2 mỏm đá · bật nhảy), dồn trống rồi tắt ở cú chạm = khung 450 của 1B
+def tan():
+    """5A "3 ngày sau" (23s, 1 ô = 60 khung): 0 chuông + gió · 1–3 hộp nhạc một mình, chậm (toàn cảnh tan hoang) · 4–6.4 dịu (Mlem níu áo) · 6.5–8 đàn ống dâng (cả bọn tập hợp) · 8–8.8 trống dồn rồi TẮT ở phách 35 (chớp sang anime)"""
+    b = Ban(23)
+    for k in range(7): b.dat(k * .11, R.normal(0, 1, 500) * np.exp(-np.arange(500) / 60) * .10, .2, .1)
+    b.dat(0, chuong(hz('D3'), .5), 0, .6); b.dat(16, chuong(hz('D3'), .18), 0, .6)
+    GD = [(4, 'F5', 2), (6, 'E5', 2), (8, 'F5', 2), (10, 'D5', 2), (12, 'E5', 1.5), (13.5, 'C5', .5), (14, 'D5', 2), (16, 'Bb5', 1.5), (17.5, 'A5', .5), (18, 'F5', 2), (20, 'C6', 1.5), (21.5, 'Bb5', .5), (22, 'A5', 2), (24, 'G5', 1.5), (25.5, 'F5', .5),
+          (26, 'D5', 1), (27, 'F5', 1), (28, 'A5', 1), (29, 'D6', 1), (30, 'C#6', 1), (31, 'E6', 1), (32, 'F6', .5), (32.5, 'E6', .5), (33, 'D6', .5), (33.5, 'E6', .5), (34, 'F6', .5), (34.5, 'G6', .5)]
+    for p, n, _ in GD:
+        b.dat(p + R.normal(0, .008), hop(hz(n), .56), .12, .5)
+        if p >= 26: b.dat(p + .012, hop(hz(n) / 2, .34), -.2, .35)
+    H_ = [(4, 'Dm', 4), (8, 'Dm', 4), (12, 'A', 4), (16, 'Bb', 4), (20, 'F', 4), (24, 'Gm', 2), (26, 'Dm', 2), (28, 'Bb', 2), (30, 'A', 2), (32, 'Dm', 3)]
+    for p0, h, L in H_:
+        goc, hop3, rai = HA[h]; rai = rai.split(); b.dat(p0, dayt(hz(goc), L * PH, .42 if p0 < 26 else .85), -.1, .35)
+        for k in range(int(L * (1 if p0 < 16 else 2 if p0 < 28 else 4))):
+            d = 1 if p0 < 16 else .5 if p0 < 28 else .25; b.dat(p0 + k * d + R.normal(0, .008), hop(hz(rai[k % 4]), .20), -.3 + .2 * (k % 4), .5)
+        if p0 >= 26:
+            for n in hop3.split(): b.dat(p0, ong(hz(n), L * PH, .20), 0, .4)
+    for p, v in [(26, .5), (28, .6), (29.5, .35), (30, .7), (31, .5), (31.5, .5)] + [(32 + k / 4, .35 + .06 * k) for k in range(12)]: b.dat(p, trong(v * .5), 0, .35)
+    return b, 23
 if __name__ == '__main__': b, g = globals()[sys.argv[1]](); b.xuat(sys.argv[2], g); print(sys.argv[2], g, 's')

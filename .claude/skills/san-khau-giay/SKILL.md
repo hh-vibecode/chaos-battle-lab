@@ -64,3 +64,6 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 ## Nối sang anime = CHỚP QUA LẠI (anh 19/12)
 Đoạn giấy nào nối sang clip anime thì kết bằng `chop()` + `chop_tieng()` trong `giay.py`: khung giấy ↔ khung đầu clip anime, xen bản in 2 màu, 14–22 khung, kết đúng ở khung đầu clip. Ảnh khung đầu chép vào `tools/anime2d/ref/fin2/khung_dau_*.webp`. Mẫu: cuối `canh_fin2_1b_giay.py`, `canh_fin2_4a_giay.py`, `canh_fin2_4b_giay.py`.
 Ký ức nhiều nhân vật (4B, anh 19/12): mỗi con 1 CẢNH ĐỘNG ~2s cài đủ tình tiết để hiểu ngay, máy quét ngang (`luot`) sang con kế; nhân vật KHÔNG mặc đồ akatsuki; vai phụ = bóng đen mặc đồ phù hợp, không mặt (`friend/bong-*`). Nối sang anime còn cách thứ 2: zoom thẳng vào con ngươi, cảnh sau mở ra bên trong (`mat()` trong `canh_fin2_4b_giay.py`). Gốc xúc tu phải giấu sau thân Friend; khói có đáy phẳng thì dùng `cum()`.
+
+## KHUNG RỘNG lia ngang (anh 19/12, cảnh 5A)
+Muốn thấy cả chiến trường: khung sân khấu phóng ra mép (chỉ còn viền), thế giới rộng ~2.4 màn, nhiều lớp trôi lệch nhau: `rong()` trong `canh_fin2_5a_giay.py`. Đồ dùng lại được: `chien/do-nat` (phế tích dài), `chien/xuc-tu` (xúc tu đen cắm đất), `chien/da-vun`, `chien/troi-tro`, `chien/khoi-cot`, `chien/ba-ngay` (biển 3 DAYS LATER), `lua()` (lửa giấy), `rach()` (xé đôi con rối).
