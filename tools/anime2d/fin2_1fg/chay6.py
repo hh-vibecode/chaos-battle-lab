@@ -23,7 +23,7 @@ for so in THU_TU:
     k = nap(); key, p = next((a, b) for a, b in k.P.items() if b['so'] == so)
     canh, duoi = key.split('/'); out = f'{O}/{TM}/{so}.mp4'
     if os.path.exists(out): print(so, 'đã có, bỏ qua', flush=True); continue
-    if not p.get('noi'):
+    if not p.get('noi') and p['dau']:
         while not os.path.exists(f"{O}/{p['dau']}"):
             if CHO_PID and not song(CHO_PID): print('THIẾU khung', p['dau'], '→ DỪNG', flush=True); sys.exit(1)
             time.sleep(10)
@@ -31,7 +31,7 @@ for so in THU_TU:
     giay = p['nhip'][-1][1]; dur = str(int(round(giay)))
     cmd = ['node', 'tools/x/kling.js', '--prompt-file', f'{O}/{TM}/{so}.en.txt', '--dur', dur, '--out', out, '--thang', '30', '--go']
     if p.get('noi'): cmd[2:2] = ['--noi-tu', f"{O}/{TM}/{p['noi']}.mp4"]
-    else: cmd[2:2] = ['--start', f"{O}/{p['dau']}"]
+    elif p['dau']: cmd[2:2] = ['--start', f"{O}/{p['dau']}"]
     if p.get('cuoi') and not p.get('noi'): cmd[2:2] = ['--end', f"{O}/{p['cuoi']}"]
     print(time.strftime('%H:%M'), 'CHẠY', so, dur + 's', ' '.join(cmd[2:6]), flush=True)
     r = subprocess.run(cmd, capture_output=True, text=True)

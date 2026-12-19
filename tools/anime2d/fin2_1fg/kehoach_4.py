@@ -86,12 +86,12 @@ def chay():
                 row.update(model='Sân khấu giấy', usd=0, video=(mg := 'doan-' + duoi if duoi.startswith('giay') else 'doan-giay')); print(p['so'], len(N), 'nhịp /', giay, 's · miễn phí')
                 if not thu: dua(mg, p['giay'], 'Đoạn kịch ' + (p['so'] if mg != 'doan-giay' else p['so'][:2]))
             else:
-                en = (f"[GLOBAL VISUAL DIRECTION]\n@image_1 is the first frame" + (' and @image_2 the last frame' if p.get('cuoi') else '') + f": keep the CHARACTERS exactly as drawn there (faces, colours, outfits, proportions) and follow the art style; everything else (background, rocks, effects, camera, composition) is only a guide and may change freely to fit the action. {giay:g}-second " + p.get('look', LOOK) + "\nSCREEN DIRECTION: " + p['map'] + "\n\n[CHARACTER LOCK] (nobody else appears)\n" + '\n'.join(p['lock'])
+                en = (f"[GLOBAL VISUAL DIRECTION]\n" + ('The provided END image is the last frame, there is no start image' if not p['dau'] else '@image_1 is the first frame' + (' and @image_2 the last frame' if p.get('cuoi') else '')) + f": keep the CHARACTERS exactly as drawn there (faces, colours, outfits, proportions) and follow the art style; everything else (background, rocks, effects, camera, composition) is only a guide and may change freely to fit the action. {giay:g}-second " + p.get('look', LOOK) + "\nSCREEN DIRECTION: " + p['map'] + "\n\n[CHARACTER LOCK] (nobody else appears)\n" + '\n'.join(p['lock'])
                       + "\n\n[TIMESTAMPED CHOREOGRAPHY]\n" + '\n'.join(f"{n[0]:.1f}–{n[1]:.1f}s: {n[4]}" for n in N) + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + ' ' + EXC + '\n'); assert len(en) <= MAX, (p['so'], 'quá dài', len(en))
                 open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en); usd = round(giay * GIA + 1e-9, 2); tong += usd; print(p['so'], len(en), 'ký tự ·', len(N), 'nhịp /', giay, f's · ${usd:.2f}')
                 co = lambda f: f and os.path.exists(os.path.join(O, f))          # (19/12) chưa có khung (chờ khung cuối clip trước) → vẫn lên Lab, ghi 'chờ'
                 row.update(model='Kling 4.5 · nháp 480p', usd=usd, cau_en=en, keys=(['dau-' + duoi] if co(p['dau']) else []) + (['cuoi-' + duoi] if co(p.get('cuoi')) else []))
-                if not co(p['dau']): row['ten'] += ' · khung đầu: chờ clip trước xong'
+                if p['dau'] and not co(p['dau']): row['ten'] += ' · khung đầu: chờ clip trước xong'
                 if not thu and co(p['dau']): dua('dau-' + duoi, p['dau'], 'Khung đầu ' + p['so'])
                 if not thu and co(p.get('cuoi')): dua('cuoi-' + duoi, p['cuoi'], 'Khung cuối ' + p['so'])
                 clip = f"{D}/{p['so']}.mp4"                                      # clip Kling đã tạo: --clip 4A-1,… = đẩy bản mới; đã có file thì luôn gắn vào phân đoạn

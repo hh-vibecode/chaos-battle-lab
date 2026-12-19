@@ -101,13 +101,13 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - ✅ 6C-4: lần 1 bị fal chặn 422, câu lệnh viết lại 6s hiền hơn chạy qua, đạt ($0,29).
 - ✅ Bản nối cả phần 6 (2 phút 57, đủ clip): `python3 tools/anime2d/fin2_1fg/noi_6.py` (điểm cắt nằm trong `CAT`) → `out/fin2-1fg/phan/phan-6.mp4` + R2 cùng đường dẫn + Lab thẻ `f2-6` + Desktop.
 - ⛔ (anh 19/12 khuya) BỎ HẲN số sức mạnh trên đầu Boxing Cat, cả ∞ — không chèn vào bản nối lẫn bản 4K (công cụ `so_manh.py` đã xoá, còn trong git 1 bản cũ).
-- ✅ 6C-1b (cú đấm nhìn từ sau lưng, tích lực tay SAU) xong, đạt. ⏳ **6C-2b** (5s, $0,25: quả cầu nứt, Friend thoát ra nửa người) ANH ĐÃ GẬT, chưa chạy được vì fal hết tiền (403) → anh nạp xong: `python3 tools/anime2d/fin2_1fg/chay6.py 6C-2b` rồi `noi_6.py` (tự chèn vào giữa 6C-2 và 6C-3).
+- ✅ 6C-1b (cú đấm nhìn từ sau lưng, tích lực tay SAU) + 6C-2b (quả cầu nứt, Friend thoát ra nửa người, 5s) xong, đạt; `noi_6.py` đã chèn cả hai. Cả phần 6 = 2 phút 52 giây, CHỜ ANH XEM.
   Điểm cắt anh chốt: 6B-4 chỉ tới vệt vàng (2,9s) rồi cắt sang 6C-1b · 6C-2 bỏ 5s đầu · 6C-1 chỉ lấy 1,5–3,0s. Tất cả nằm trong `CAT` của `noi_6.py`.
 - ✅ (anh 19/12 khuya) CẢNH KỂ CHUYỆN có giọng đọc nhanh thêm 15%, hình + giọng + phụ đề cùng tua: `SH, frame, TUA = nhanh(SH, frame)` cuối 4 file 1A, 1B, 5A, 6E-0 (`giay.py`); `giay-sub/` đã là bản nhanh (13,0 · 17,1 · 20,0 · 22,0 giây). File giọng `giong/` giữ tốc độ gốc, đừng tua thêm lần nữa.
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
 - Lúc dựng: 6A-8 chỉ lấy 2 giây đầu.
 
-## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — CHỜ ANH DUYỆT 4 KHUNG + TIMELINE
-- Kế hoạch + câu lệnh: `tools/anime2d/fin2_1fg/kehoach_2b.py`. 3 clip, 27 giây, $1,32: 2B-1 Chill hoá Chaos 7s (mở có màu như cuối 2A, lúc đứt xích màu bị hút sạch thành đen trắng) · 2B-2 giẫm vỡ đất lấy đà, xuyên sóng đẩy, đấm vỡ khiên 10s · 2B-3 đánh văng xuyên 3 toà nhà 10s, KẾT ĐÚNG khung mở 2C (`2b/2c-dau.png`).
-- Khung trên R2 `fin2-1fg/2b/` (a1, a2, b1, c1). Anh gật thì chạy: `python3 tools/anime2d/fin2_1fg/chay6.py 2B-1,2B-2,2B-3 --kh kehoach_2b`.
+## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — CHỜ ANH GẬT 2 CLIP ($1,32)
+- Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_2b.py`. 2 clip, 27 giây: **2B-1** Chill hoá Chaos 7s (khung đầu `a3`: thấy rõ mắt TỨC GIẬN, có màu; đúng 1–1,5s đầu đổi hết sang đen trắng) · **2B-3** combat 20s 1 LẦN TẠO (anh: "để nó dài 20s luôn, còn lại mô tả prompt cho nó tự xử lý"; bỏ 2B-2): khung đầu = khung cuối 2B-1 (`a2`, vừa biến thân xong), khung cuối = khung mở 2C (`2c-dau`).
+- Khung trên R2 `fin2-1fg/2b/`. Anh gật thì chạy: `python3 tools/anime2d/fin2_1fg/chay6.py 2B-1,2B-3 --kh kehoach_2b`.
 - Xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
