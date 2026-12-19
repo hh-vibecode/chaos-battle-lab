@@ -15,3 +15,5 @@ if __name__ == '__main__':
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.5f}', '-i', N.F(n), '-t', f'{d:.5f}', '-vf', 'scale=1280:720:flags=lanczos,setsar=1,fps=24', '-af', af, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-video_track_timescale', '12288', '-c:a', 'aac', '-b:a', '192k', o], check=True)
     open(N.T + '/ds.txt', 'w').write(''.join(f"file '{o}'\n" for o in L))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', N.T + '/ds.txt', '-c', 'copy', '-movflags', '+faststart', ra], check=True); print('tổng', round(t, 2), ra)
+    import sys, time
+    if '--khong-day' not in sys.argv: N.day('f2-2b', ra, f'Nối lại {time.strftime("%H:%M %d/%m")} · {t:.0f}s')

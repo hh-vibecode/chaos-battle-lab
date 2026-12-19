@@ -118,3 +118,8 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - 1 clip Kling `AC` 3s ($0,15), chỉ khung đầu `out/fin2-1fg/ac/e2d.png` (4 con quay lưng nhìn 3 cổng). Kế hoạch `tools/anime2d/fin2_1fg/kehoach_ac.py` → `out/fin2-1fg/ac/AC.mp4`, R2 `fin2-1fg/ac/`, Lab `f2-7`. ✅ ANH DUYỆT.
 - BỎ: bản 15s zoom từng cổng. Khung cận đã vẽ (`e3e` rồng, `e4b` đỏ, `e5c` vàng) để dành. 4 con chỉ đứng yên, không gồng sức mạnh.
 - ⛔ LUẬT (anh): 4 con này là GOD, KHÔNG được đứng trong chiến trường Final 2. Đã rà 19/12: 1A, 1B, 5A, phần 6 không có con nào. Chỉ hiện từ trên trời đúng kịch bản anh: Flower Cat trên mây (3B), Bread Cat trên mây rót năng lượng (5D-1); ký ức 4B là Supreme GIẢ.
+
+## 12. Dọn Final Part 1 + Lab (anh 19/12 khuya)
+- Final 1 anh đã đăng → đã xoá video ở máy (`out/Final-Part-1`, `out/fin1-4k`, thumbnail, thư mục + dự án CapCut "Final Part 1 - tieng le") và trên Lab / R2 (`phim/fin1*`, `films.json`, tab Phim). Giữ: code phim (`js/film-fin1*.js`), intro kênh 4K `out/kenh-intro/`, bản cũ trên GitHub Releases, dự án CapCut "1212" (anh tự dựng, chờ anh bảo).
+- Lab: cảnh CHƯA xong giờ cũng hiện video nối trên cùng; có mục "🔴 Vừa sửa". Soát trang như anh thấy: `meme-anime-lab/lab/soat-trang.js`. `noi_6.py` / `noi_2b.py` nối xong tự đẩy Lab.
+- Tổng phim hiện tại ≈ 9 phút 34 (phần 1–6: 1:52 · 1:01 · 1:07 · 1:00 · 1:43 · 2:49, after credit 3s; chưa tính biển tên / credit nếu thêm).

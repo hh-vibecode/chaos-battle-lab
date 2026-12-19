@@ -19,9 +19,12 @@ def lam(x):
     vao = ['-ss', f'{a:.5f}', '-t', f'{b - a:.5f}', '-i', f]; loc = f'[0:v]scale=1280:720:flags=lanczos,setsar=1,fps=24[v];[0:a]{af}[a0]'; ra = '[a0]'
     if t in DUOI: g, tu, dai = DUOI[t]; vao += ['-ss', f'{tu:.5f}', '-t', str(dai), '-i', F(g)]; loc += f';[1:a]volume=2.0,alimiter=limit=0.84:level=disabled,afade=t=out:st=0:d={dai},aresample=48000,aformat=channel_layouts=stereo,apad[a1];[a0][a1]amix=2:normalize=0,alimiter=limit=0.9:level=disabled[a2]'; ra = '[a2]'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', *vao, '-filter_complex', loc, '-map', '[v]', '-map', ra, '-t', f'{b - a:.5f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-video_track_timescale', '12288', '-c:a', 'pcm_s16le', '-ar', '48000', o], check=True); return o
+def day(canh, f, ghi):   # (anh 19/12 "cái gì m sửa phải ở trên đó luôn") nối xong là tự lên Lab
+    r = subprocess.run(['node', 'lab/studio.js', 'dua', canh, 'video', f, '--ghi', ghi], cwd=G + '/../meme-anime-lab', capture_output=True, text=True); print('Lab', canh, '❌ ' + (r.stdout + r.stderr)[-200:] if r.returncode or '❌' in r.stdout else 'đã lên')
 if __name__ == '__main__':
     with ThreadPoolExecutor(4) as P: L = list(P.map(lam, enumerate(CAT)))
     open(T + '/ds.txt', 'w').write(''.join(f"file '{o}'\n" for o in L)); ra = O + '/phan/phan-6.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', T + '/ds.txt', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ra], check=True); t = 0
     for (n, a, b) in CAT: print(f'{t:7.2f}  {n}'); t += b - a
     print('tổng', t, ra)
+    if '--khong-day' not in sys.argv: day('f2-6', ra, 'Nối lại ' + __import__('time').strftime('%H:%M %d/%m') + f' · {int(t // 60)} phút {t % 60:.0f}')
