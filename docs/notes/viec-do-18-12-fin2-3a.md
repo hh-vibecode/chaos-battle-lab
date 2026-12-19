@@ -72,3 +72,4 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 ## 8. 5A (anh 19/12) — CHƯA LÀM, CHỜ ANH BÀN KỊCH BẢN
 - 5A = KỊCH GIẤY dạng KỂ CHUYỆN. Các phần kịch anh sẽ bàn lại: kịch bản, GIỌNG ĐỌC (voice), PHỤ ĐỀ (sub). ⛔ Không tự viết kịch bản / lồng giọng / thêm chữ trước khi anh bàn.
 - Ngân sách Kling tháng 12 còn khoảng $3.9 cho 5B–6E.
+- (anh 19/12) 5B, 5C, 5D = ANIME (Kling). 5A kết bằng cả bọn lao đi → `chop()` giấy ↔ anime → mở 5B bằng cảnh ĐUỔI BẮT.
