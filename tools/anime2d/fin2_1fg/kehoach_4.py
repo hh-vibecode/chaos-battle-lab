@@ -1,6 +1,6 @@
 # Cảnh 4A + 4B + 4C (anh 19/12). Thứ tự: 4A giấy (Pain chìa mảnh, Friend hiện sau lưng) → 4A-1 xúc tu đâm, cuốn mảnh, biến mất, Chill nằm lại → 4A-2 Pain ôm bạn hét
 #   → 4B giấy (xích ký ức nứt, mỗi con 1 cảnh động 2s, zoom vào mắt Chud, 2 khung meme ngước lên) → 4C-1 Friend cười, nổ aura → 4C-2 hấp thụ mảnh cuối, biến thân → 4C-3 áp lực, xúc tu giáng, đen màn.
-# Chạy: python3 tools/anime2d/fin2_1fg/kehoach_4.py [--thu] [--anh 4A-1,4C-2,…|het]   (--thu = chỉ in + ghi câu lệnh, không đẩy Lab)
+# Chạy: python3 tools/anime2d/fin2_1fg/kehoach_4.py [--thu] [--anh 4A-1,4C-2,…|het] [--clip 4A-1,…]   (--thu = chỉ in + ghi câu lệnh, không đẩy Lab)
 # Tạo clip (CHỈ khi anh gật): node tools/x/kling.js --start <dau> [--end <cuoi>] --prompt-file out/fin2-1fg/4/<số>.en.txt --dur <giây> --out out/fin2-1fg/4/<số>.mp4 --go
 import itertools, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +11,7 @@ EXC = ("Sound effects only. No background music, no music, no voice, no dialogue
 SHADE = ("- THE SHADOW: a colossal pitch-black cat-eared creature, two pointed ears, body one solid black mass with a thin red rim, NO eyes, only two crooked white toothy grins one above the other. Bigger than buildings. Long black tentacles grow from its body.")
 TRUE = ("- ITS TRUE FORM (copy @image_{n} exactly): shaggy spiky pure black fur like a giant cloak with jagged white outline strokes, two pointed ears, one round YELLOW eye on its left side and one round PINK eye, tiny pupils, one enormous thin crescent grin full of small white teeth.")
 SHARD = "- THE SHARD: a long dark violet crystal with one small yellow ring and one small pink ring on it, thin purple glow."
-Q4 = ("- THE FOUR (always seen from behind or three-quarter back, exactly as in @image_1): a man with short dark hair, a black cat in a smooth black mask, a tabby cat with a headband and a sword, a small fluffy black cat. All wear long black coats with red clouds. Each stands ALONE at their own spot far apart (man on the left rubble, masked cat on a rooftop edge, small cat in the empty road, headband cat on a utility pole at the right); they never gather. They only look up, they never fight.")
+Q4 = ("- THE FOUR (always seen from behind or three-quarter back, exactly as in @image_1): a man with short dark hair, an entirely black cat in a smooth black bat mask (no white on its face, black paws), a grey-brown striped tabby cat with a black headband and a sword, a small fluffy entirely black cat. All wear long black coats with red clouds. Each stands ALONE at their own spot far apart (man on the left rubble, masked cat on a rooftop edge, small cat in the empty road, headband cat on a utility pole at the right); they never gather. They only look up, they never fight.")
 P = {
  'f2-4a/giay': dict(so='4A (kịch)', ten='Pain nhận ra, chìa mảnh ghép cho Chill', giay='4a/4a-giay.mp4', nhip=[
    (0, 1.75, "Màn mở. Pain Cat gục đầu, Chill đứng cạnh.", "Sân khấu giấy, đứng yên"),
@@ -48,7 +48,7 @@ P = {
    (12.75, 14.0, "Zoom thẳng vào mắt Chud, trong con ngươi mở ra chiến trường.", "Zoom một mạch, con ngươi nở đầy màn"),
    (14.0, 15.75, "Lướt nhanh 2 khung: Buff Doge, Cheems, OIA Cat → Samurai, This Is Fine, Catvader. Mỗi con một chỗ, khựng lại rồi ngước lên trời.", "Mỗi khung gần 1 giây, quét ngang"),
    (15.75, 16.65, "Vừa ngước lên thì khung chớp qua lại giấy ↔ anime, vào thẳng 4C-1.", "Chớp qua lại")]),
- 'f2-4c/1': dict(so='4C-1', ten='Friend trên trời bật cười, nổ aura', dau='4c/dau-4c0c.png', lock=[Q4, SHADE, SHARD],
+ 'f2-4c/1': dict(so='4C-1', ten='Friend trên trời bật cười, nổ aura', dau='4c/dau-4c0d.png', lock=[Q4, SHADE, SHARD],
   map="the four are scattered far apart across the lower part of the frame and look up to the UPPER RIGHT, where the shadow leans out of the torn clouds.",
   nhip=[
    (0.0, 1.6, "Nhìn từ dưới lên: mỗi đứa một chỗ (Chud mỏm đá, Bat Cat nóc nhà, Mlem giữa đường, Ninja trên cột điện), Friend chồm ra khỏi mây.", "Sát đất ngước lên, trôi chậm", "exactly @image_1, instantly moving: coats and headband ribbons snap in the wind, clouds spiral, dust streams past, the shadow leans further down out of the sky. The four stand frozen, heads up. CAMERA: low, slow drift to the right."),
@@ -56,7 +56,7 @@ P = {
    (3.2, 4.6, "NỔ AURA: luồng khí đen viền đỏ bùng ra từ người nó, xé toạc mây thành một vòng khổng lồ.", "Toàn cảnh rất rộng, giật lùi", "hard cut, extreme wide shot over the ruined city: a black aura edged with jagged red lightning explodes out of the shadow, the clouds are blown open into one gigantic ring, rooftops tear off. CAMERA: jerks back, violent shake. FX: one inverted black-and-white frame at the burst."),
    (4.6, 6.0, "Sóng khí quật xuống đất, Chud giơ tay che mặt, áo bay ngược. Ánh đỏ từ khắp thành phố bị hút lên trời.", "Sau lưng Chud, đá bay qua máy", "hard cut, low behind the man alone on his rubble: the blast wave hits, his coat whips back, he braces and slides, one arm shielding his face, the others only tiny far-away figures at their own spots, debris flies past the lens; then thin red streams of light rise from the whole city and are sucked up toward the shadow. CAMERA: low behind him.")],
   snd="SOUND: howling wind, coats flapping; deep thunder-like pulsing rumble from 1.6s, beating like laughter; huge explosion at 3.2s; shockwave and debris; rising electric suction at 5s."),
- 'f2-4c/2': dict(so='4C-2', ten='Hấp thụ mảnh cuối, biến thân', dau='4c/dau-4c1.png', cuoi='4c/dau-4c2.png', lock=[SHADE, SHARD, TRUE.format(n=2)],
+ 'f2-4c/2': dict(so='4C-2', ten='Hấp thụ mảnh cuối, biến thân', dau='4c/dau-4c1.png', cuoi='4c/dau-4c2c.png', lock=[SHADE, SHARD, TRUE.format(n=2), "- AT THE VERY END ONLY: the four tiny figures in long black coats with red clouds standing far apart at the bottom, exactly as in @image_2. No other animals."],
   map="close on the shadow's chest and grins at first; the last shot shows the true form on the RIGHT in front of the blood-red moon.",
   nhip=[
    (0.0, 1.3, "Xúc tu ấn mảnh tím vào ngực Friend, mảnh chìm hẳn vào trong.", "Cận, chúi theo mảnh", "exactly @image_1, instantly moving: the tentacle drives the glowing shard into the black chest, it sinks in like into tar, the purple light swallowed. CAMERA: fast push toward the shard."),
@@ -65,17 +65,17 @@ P = {
    (4.0, 5.2, "Đen kịt. Con mắt vàng bật mở, rồi con mắt hồng.", "Cực cận, đứng yên", "hard cut to pure black. One round YELLOW eye snaps open, then one round PINK eye, tiny pupils shrink and look straight down at us. CAMERA: locked."),
    (5.2, 7.0, "Dạng tà ác thật sự đứng lên trước trăng máu, to hơn cả thành phố.", "Sát đất ngước lên, lùi ra", "hard cut, street level looking up: the true form rises to its full height, the crescent grin splitting across its face, tentacles curling up around the blood-red moon. Ends exactly as @image_2. CAMERA: slow pull back, tilted.")],
   snd="SOUND: wet thud and muffled chime at 0.6s; cracking like ice and electric suction at 1.3s; enormous explosion at 2.5s; sudden silence at 4s with two sharp clicks; a deep endless growl and distant thunder from 5.2s."),
- 'f2-4c/3': dict(so='4C-3', ten='Áp lực đè cả chiến trường, đen màn', dau='4c/dau-4c2.png', lock=[TRUE.format(n=1), "- THE SMALL SILHOUETTES: a few tiny cats and dogs at the bottom, always seen from behind as black shapes."],
-  map="the true form on the RIGHT towers over the ruined avenue; the small silhouettes are at the LOWER LEFT, backs to us.",
+ 'f2-4c/3': dict(so='4C-3', ten='Áp lực đè cả chiến trường, đen màn', dau='4c/dau-4c2c.png', lock=[TRUE.format(n=1), Q4.replace("(always seen from behind or three-quarter back, exactly as in @image_1)", "(always seen from behind, standing upright, exactly as in @image_1)").replace("man on the left rubble, masked cat on a rooftop edge, small cat in the empty road, headband cat on a utility pole at the right", "man on the left rubble, masked cat far left, small cat in the road, headband cat on the right rubble") + " No other animals, no dogs."],
+  map="the true form on the RIGHT towers over the ruined avenue; the four stand far apart along the bottom edge, backs to us.",
   nhip=[
    (0.0, 1.3, "Nó gầm, gai lông dựng ngược, vòng áp lực ép xuống cả con phố.", "Sát đất, rung", "exactly @image_1, instantly moving: the white jagged outlines flare, fur spikes stand up, tentacles thrash, the air bends and presses down on the street. CAMERA: low, trembling."),
-   (1.3, 2.7, "Mặt đường lún nứt, cả bọn bị ép quỵ xuống.", "Sau lưng, thấp", "hard cut, behind the small silhouettes: an invisible weight drops, the road sinks and cracks in a wide dent, all of them are forced down to the ground, pebbles pressed flat. CAMERA: drops with them."),
+   (1.3, 2.7, "Mặt đường lún nứt, cả bọn bị ép quỵ xuống.", "Sau lưng, thấp", "hard cut, low behind the man with the other three far away at their own spots: an invisible weight drops, the road sinks and cracks in a wide dent, each of them is forced down onto one knee where they stand, pebbles pressed flat. CAMERA: drops with them."),
    (2.7, 3.9, "Một xúc tu khổng lồ giương cao che mất trăng máu.", "Hất ngước lên", "hard cut, looking straight up: one colossal black tentacle rises and blots out the blood-red moon, its shadow falling over us. CAMERA: whip tilt up, then still."),
    (3.9, 5.0, "Xúc tu giáng thẳng vào máy. ĐEN MÀN.", "Đòn đập vào ống kính", "it slams straight down INTO the camera in under half a second, speed lines, the frame is swallowed by solid black and stays black until the end.")],
   snd="SOUND: distorted giant roar; crushing low pressure hum and cracking asphalt at 1.3s; everything goes quiet at 2.7s; a falling whoosh, one colossal slam at 4.2s, then silence."),
 }
 def chay():
-    thu = '--thu' in sys.argv; anh = sys.argv[sys.argv.index('--anh') + 1].split(',') if '--anh' in sys.argv else []; tong = 0
+    thu = '--thu' in sys.argv; anh = sys.argv[sys.argv.index('--anh') + 1].split(',') if '--anh' in sys.argv else []; tong = 0; CLIP = sys.argv[sys.argv.index('--clip') + 1].split(',') if '--clip' in sys.argv else []
     for canh, nhom in itertools.groupby(P.items(), lambda kv: kv[0].split('/')[0]):
         rows = []
         if not thu: lab('hoc', canh, 'lo-1,danh-1,ban-3,bien-1')
@@ -91,6 +91,10 @@ def chay():
                 open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en); usd = round(giay * GIA + 1e-9, 2); tong += usd; print(p['so'], len(en), 'ký tự ·', len(N), 'nhịp /', giay, f's · ${usd:.2f}')
                 row.update(model='Kling 4.5 · nháp 480p', usd=usd, cau_en=en, keys=['dau-' + duoi] + (['cuoi-' + duoi] if p.get('cuoi') else []))
                 if not thu: dua('dau-' + duoi, p['dau'], 'Khung đầu ' + p['so']); p.get('cuoi') and dua('cuoi-' + duoi, p['cuoi'], 'Khung cuối ' + p['so'])
+                clip = f"{D}/{p['so']}.mp4"                                      # clip Kling đã tạo: --clip 4A-1,… = đẩy bản mới; đã có file thì luôn gắn vào phân đoạn
+                if os.path.exists(clip):
+                    row['video'] = 'doan-' + duoi
+                    if not thu and p['so'] in CLIP: lab('dua', canh, 'doan-' + duoi, clip, '--ten', 'Clip ' + p['so'], '--ghi', 'Kling 4.5 · nháp 480p', '--usd', str(usd))
             rows.append(row)
         if not thu: f = f'{D}/{canh}.lab.json'; json.dump(rows, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); lab('kehoach', canh, f)
     print(f'Tổng Kling: ${tong:.2f}')
