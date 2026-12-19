@@ -60,3 +60,7 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 - Hai phe ùa vào nhau: tính mép xa nhất của từng hàng, đừng để vượt qua giữa sân.
 - Vẽ GPT báo "model is not supported": `gpt-image.sh` tự thử lại bằng `gpt-6-luna` (đổi bằng biến `CODEX_MODEL`).
 - Script chạy nhiều luồng: đọc tham số lệnh trong `if __name__ == '__main__'`, không thì tiến trình con chết rồi tự bật lại mãi.
+
+## Nối sang anime = CHỚP QUA LẠI (anh 19/12)
+Đoạn giấy nào nối sang clip anime thì kết bằng `chop()` + `chop_tieng()` trong `giay.py`: khung giấy ↔ khung đầu clip anime, xen bản in 2 màu, 14–22 khung, kết đúng ở khung đầu clip. Ảnh khung đầu chép vào `tools/anime2d/ref/fin2/khung_dau_*.webp`. Mẫu: cuối `canh_fin2_1b_giay.py`, `canh_fin2_4a_giay.py`, `canh_fin2_4b_giay.py`.
+Ký ức nhiều nhân vật (4B): mỗi con 1 KHUNG HÌNH ĐỘNG NHẸ 1,9s, máy quét ngang (`luot`) sang con kế, cuối cùng thu các tấm về cả nhóm bừng tỉnh.

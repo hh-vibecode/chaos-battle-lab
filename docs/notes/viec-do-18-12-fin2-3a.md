@@ -60,3 +60,9 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - ✅ (19/12 rạng sáng) XONG: `Desktop/Meme Battles/Final 2/` có hình 4K (không tiếng, 1,29 GB) + tiếng `.m4a` + bản xem nhanh 720p + đoạn bó hoa 4B (chưa ghép) + nhạc hộp nhạc. 83 video cảnh lẻ trên Mac đã xoá sau khi đối chiếu mã băm với R2.
 - Làm lại / thêm cảnh: chép `tools/anime2d/fin2_1fg/canh_nua_dau.json` ra `out/fin2-4k/canh.json`, tải từng nguồn theo khoá `r2` về đúng đường dẫn `nguon`, thêm cảnh mới vào cuối danh sách. Ghép nửa sau: làm danh sách riêng rồi nối 2 file hình (cùng thông số, chép thẳng được).
 - Bẫy đã gặp: nét mực cảnh giấy phải nhân theo cỡ hình (`giay.py` `_n`), 1080p phóng ×2 chậm gấp 5 lần 480p ×4, thành phố xa 3A khung 241–288 phải dùng `realesrgan-x4plus` (~25 s / khung).
+
+## 7. 4A · 4B · 4C (19/12 sáng) — ẢNH + TIMELINE đã lên Lab, CHỜ ANH DUYỆT
+- Thứ tự anh chốt: 4A giấy (Pain chìa mảnh, Friend hiện sau lưng) → 4A-1 xúc tu xuyên Chill, cuốn mảnh, biến mất, Chill nằm lại → 4A-2 Pain ôm bạn hét → 4B giấy (xích ký ức nứt, mỗi con 1 khung 1,9s, thu về cả nhóm bừng tỉnh) → 4C-1 tất cả ngước lên, Friend cười, nổ aura → 4C-2 hấp thụ mảnh, biến thân → 4C-3 áp lực, xúc tu giáng, đen màn.
+- Kế hoạch + câu lệnh: `tools/anime2d/fin2_1fg/kehoach_4.py` (5 clip Kling, 31s, $1.52). CHƯA chạy clip nào; đã tiêu tháng 12 khoảng $14.60 / $20. Ảnh đầu / cuối ở `out/fin2-1fg/4a`, `4c` (bản trên Lab: f2-4a, f2-4c).
+- Đã xong (miễn phí): `canh_fin2_4a_giay.py` 12s, `canh_fin2_4b_giay.py` 16,1s, 1B bản 3 (cuối chớp qua lại, 472 khung = 19,7s). File ở `Desktop/Meme Battles/Final 2/`. Lúc ghép full: dùng 1B 472 khung thay 1B cũ.
+- 4B có 5 ký ức: Catvader, Bat Cat (gốc Batman, anh chốt), Ninja, Mlem, Chud.

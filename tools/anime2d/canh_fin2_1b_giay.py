@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Final Part 2 · 1B "Ba cặp đấu nhanh" — KỊCH GIẤY (anh 18/12), cùng sân 'chien' + nửa sau bài nhac_chien (từ giây 15). 480 khung = 20s, mỗi cặp 2 ô nhịp (120 khung):
+"""Final Part 2 · 1B "Ba cặp đấu nhanh" — KỊCH GIẤY (anh 18/12), cùng sân 'chien' + nửa sau bài nhac_chien (từ giây 15). 472 khung = 19.7s, mỗi cặp 2 ô nhịp (120 khung):
   1. Berserk vụt qua, con quỷ giấy ĐỨT ĐÔI như bị cắt kéo · 2. Bat ném phi tiêu, Pop Cat "pop" thổi ngược, bung sao giấy, Bat bay khỏi sân · 3. Buff Doge tay Haki đấm, Catvader đỡ kiếm trượt lùi
-  4. (anh 19/12: "2 con đứng trên cao riêng, bên dưới mọi người đánh nhau, kiểu zoom, rồi lao vào nhau mới chuyển cảnh") khung 336: 2 mỏm đá trồi lên, Chill + Pain đứng trên, dưới chân hai phe đánh nhau · 366 máy zoom vào · 420 nhảy · 450 chạm giữa không trung → trắng (1C mở đúng thế này)
+  4. (anh 19/12: "2 con đứng trên cao riêng, bên dưới mọi người đánh nhau, kiểu zoom, rồi lao vào nhau mới chuyển cảnh") khung 336: 2 mỏm đá trồi lên, Chill + Pain đứng trên, dưới chân hai phe đánh nhau · 366 máy zoom vào · 420 nhảy · 450 chạm giữa không trung → chớp qua lại giấy ↔ khung đầu 1C (22 khung) → cắt thẳng sang 1C
   Phía sau: mỗi phách lại có lính giấy ĐỔ XUỐNG, cuối cảnh sân thưa hẳn (bi tráng)."""
 from canh_fin2_1a_giay import *
-SH = Shots([('b', 480)]); O = 60
+SH = Shots([('b', 472)]); O = 60
 BK, BR, POP0, POP1 = toi(S('avatars/berserkcat/attackAvatarUrl.webp', 'none', fl=True, maxh=900), 1.35), hinh('DM_brute'), nv('popcat'), S('avatars/popcat/attackAvatarUrl.webp', 'none', maxh=900)
 BAT, NEM, DG, VAD = hinh(BT), S('cine:FIN_F2_BAT_THROW.png', 'none', maxh=900), S('img/doge/DG_HAKI_P5.webp', 'none', maxh=1100), S('avatars/catvader/introAvatarUrl.webp', 'none', maxh=900)
 CG, CGJ = good('chillguy', 'none'), S('avatars/chillguy/skill1AvatarUrl.webp', 'none', fl=True, maxh=900)                      # đứng · bay người đấm (ảnh chiêu trong game)
@@ -102,12 +102,11 @@ def canh(f):
     im = SAN.ve(f, dv, mo=1, sau=sau); return im if o < 3 else zoom(im, t)
 def frame(f):
     if 300 <= f < 308: return in2mau(canh(302), (f - 300) // 4 == 1)
-    if 450 <= f < 462: return in2mau(canh(450), ((f - 450) // 4) % 2 == 1)
-    if f >= 462: return trang(canh(450), (f - 461) / 9)
+    if f >= 450: return chop(canh(450), khung_dau('khung_dau_1c_moi'), f - 450)      # chớp qua lại giấy ↔ khung đầu 1C rồi cắt thẳng
     im = canh(f)
     return trang(im, 1 - f / 8) if f < 8 else im
 CUES = [('nhac_chien_1b', 0, .72, {'ss': 15.0, 'len': 20.0}), ('se_whoosh_fast', s_(53), .5, {}), ('se_big_slash', s_(59), .65, {}), ('lb_swish', s_(108), .3, {}), ('lb_swish', s_(138), .4, {}), ('popcat', s_(166), 1.1, {}), ('se_impact_stop', s_(180), .7, {}), ('lb_swish', s_(228), .3, {}),
         ('se_whoosh_fast', s_(290), .45, {}), ('lightsaber_clash_06', s_(300), .6, {}), ('cine_deep_impact', s_(300), .5, {'len': 1.4, 'fout': .5}),
         ('lb_swish', s_(322), .4, {}), ('l2p_rumble', s_(336), .35, {'len': 1.6, 'fout': .8}), ('l2p_whoosh', s_(366), .22, {'len': 1.8, 'fout': .7})] + [('se_impact_stop', s_(346 + 17 * k), .22, {'len': .3, 'fout': .15}) for k in range(4)] + [('lightsaber_clash_06', s_(355), .16, {}), ('lightsaber_clash_06', s_(391), .12, {}),
-        ('se_whoosh_fast', s_(420), .6, {}), ('cine_deep_impact', s_(450), .6, {'len': 1.2, 'fout': .6}), ('se_impact_stop', s_(450), .8, {})]
+        ('se_whoosh_fast', s_(420), .6, {}), ('cine_deep_impact', s_(450), .6, {'len': 1.2, 'fout': .6}), ('se_impact_stop', s_(450), .8, {})] + chop_tieng(s_(450))
 if __name__ == '__main__': run('fin2_1b_giay', SH, frame, CUES)

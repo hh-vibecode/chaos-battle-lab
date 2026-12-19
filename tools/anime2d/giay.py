@@ -63,6 +63,30 @@ def do(n):
     if n not in _A: _A[n] = load(os.path.join(G, n + '.webp'))
     return _A[n]
 
+# ---------------- CHỚP QUA LẠI giấy ↔ anime (anh 19/12: "trước lúc chuyển cảnh anime cũng phải cho chớp qua lại tí cho mượt") ----------------
+CHOP = (('g2', 4), ('a2', 3), ('g', 3), ('a', 3), ('g2', 3), ('a', 6))                    # g = khung giấy, a = khung đầu clip anime, 2 = in 2 màu đen / đỏ. Mỗi nhịp ≥ 3 khung (ngắn hơn thành nháy loạn, chói mắt)
+def in_2mau(im, dao=0):
+    g = np.asarray(im.convert('L').filter(ImageFilter.GaussianBlur(px(1.2)))).astype(np.float32); m = (g > 62)[..., None]; a, b = ((188, 36, 30), (14, 9, 9)) if not dao else ((16, 10, 10), (232, 220, 196)); return Image.fromarray(np.where(m, a, b).astype(np.uint8))
+def khung_dau(ten):
+    """khung đầu của clip anime nối sau, ở tools/anime2d/ref/fin2"""
+    if ten not in _A: _A[ten] = Image.open(os.path.join(REPO, 'tools/anime2d/ref/fin2', ten + '.webp')).convert('RGB').resize((W, H), Image.LANCZOS)
+    return _A[ten]
+def chop(giay_, anime, k, L=CHOP):
+    """khung thứ k của đoạn chớp. Luôn KẾT ở khung anime đủ màu, đúng cỡ = khung đầu clip sau → cắt không thấy vết. Anime phóng nhẹ rồi thu dần về 1"""
+    tong = sum(n for _, n in L); i = k
+    for kieu, n in L:
+        if i < n: break
+        i -= n
+    else: kieu = 'a'
+    im = anime if kieu[0] == 'a' else giay_; z = 1 + .10 * (1 - clamp01((k + 1) / (tong - 2))) ** 1.5
+    if z > 1.002: w, h = W / z, H / z; im = im.crop((round((W - w) / 2), round((H - h) / 2), round((W + w) / 2), round((H + h) / 2))).resize((W, H), Image.BILINEAR)
+    return in_2mau(im, kieu == 'a2') if kieu[1:] else im
+def chop_tieng(t0, L=CHOP, v=.35):
+    """tiếng gõ khô đúng mỗi lần đổi hình"""
+    o, k = [], 0
+    for _, n in L: o.append(('se_impact_stop', t0 + k / FPS, v, {'len': .16, 'fout': .08})); k += n
+    return o[1:]
+
 # ---------------- BỘ SÂN (mỗi lore 1 bộ) ----------------
 # len: kéo tấm trời lên (đưa chân trời cao hơn). thu: mượn khung / trời / màn của bộ khác (cùng lore, cảnh khác). lop / truoc: (đồ, x giữa, chân y, cao | None, rộng | None, trôi, màu nhân, lật). o = ô mở (x0,y0,x1,y1) tỉ lệ màn. man: 'vai' = màn vải 2 bên · 'rang' = hàm răng trên + dưới
 X, D1, D2 = None, (.60, .55, .55), (.86, .78, .76)
