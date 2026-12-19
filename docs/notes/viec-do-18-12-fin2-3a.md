@@ -123,3 +123,11 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Final 1 anh đã đăng → đã xoá video ở máy (`out/Final-Part-1`, `out/fin1-4k`, thumbnail, thư mục + dự án CapCut "Final Part 1 - tieng le") và trên Lab / R2 (`phim/fin1*`, `films.json`, tab Phim). Giữ: code phim (`js/film-fin1*.js`), intro kênh 4K `out/kenh-intro/`, bản cũ trên GitHub Releases, dự án CapCut "1212" (anh tự dựng, chờ anh bảo).
 - Lab: cảnh CHƯA xong giờ cũng hiện video nối trên cùng; có mục "🔴 Vừa sửa". Soát trang như anh thấy: `meme-anime-lab/lab/soat-trang.js`. `noi_6.py` / `noi_2b.py` nối xong tự đẩy Lab.
 - Tổng phim hiện tại ≈ 9 phút 34 (phần 1–6: 1:52 · 1:01 · 1:07 · 1:00 · 1:43 · 2:49, after credit 3s; chưa tính biển tên / credit nếu thêm).
+
+## 13. ✅ BẢN CUỐI 4K + TIẾNG CHUẨN PHIM + DỰ ÁN CAPCUT (anh 19/12 khuya giao, xong 20/12 1h sáng)
+- Giao: `Desktop/Meme Battles/Final 2 - BAN CUOI 4K/` = 7 phần, mỗi phần 1 file hình 4K không tiếng + 1 file tiếng `.m4a` + bản cả phim 720p có tiếng + ghi nguồn nhạc. Dự án CapCut **"Final Part 2"** (7 phần xếp sẵn, tiếng nằm thẳng dưới hình, 24 hình/giây). Tổng 570 giây = 9 phút 30: 113,75 · 58,58 · 66,88 · 59,88 · 99,38 · 168,5 · 3,04. Anh tự ghép + chỉnh trong CapCut.
+- Danh sách DUY NHẤT từng đoạn (khung đầu, số khung): `PHAN` trong `tools/anime2d/fin2_1fg/phim_4k.py`. Làm lại: `phim_4k.py` (hình, ~2,5 tiếng, ngắt chạy lại là tiếp) → `tieng_phim.py [phần]` → `soat_tieng.py` → `giao_4k.py soat|xem|giao` → `tools/x/capcut-phim.py`. Đã dọn `khuc/`, `nguon/`, `cu-*`: muốn chạy lại thì tải `g-*.mp4` phần 4 từ R2 `fin2-1fg/4/`, cảnh giấy dựng lại bằng code; hình nửa đầu cắt từ file Phần 1–3 đã giao.
+- Chỉ đổi TIẾNG 1 phần: sửa mức trong `MUC` → `tieng_phim.py <phần>` → chép đè `.m4a` (tiếng sau chỉnh trên R2 `fin2-1fg/cuoi/`).
+- Chuẩn tiếng: cả phim −15 LUFS, đỉnh −1,5 dBTP; combat −14,5, cú lớn −13,5…−12,5, kịch giấy không lời −17, đoạn lắng −18…−21; giọng đọc −15, nhạc nền tự thấp hơn giọng ~11 LU lúc đọc; clip Kling gọt bớt trầm <115 Hz (trước dồn 60–75% sức vào đó).
+- Lỗi bắt được khi ghép: bản xem phần 2 cũ dính 2 giây cuối 1G + 12 khung 2B cũ (ranh giới đúng phần 1 / 2 là khung 2727, không phải 2679); bản xem phần 1 và 5 cũ còn 1A, 1B, 5A chưa có giọng. Bản cuối đúng hết.
+- Nhạc phải ghi nguồn: "Gone Beyond" (3B, 4A), "Come Play with Me" (bó hoa, cột điện, 4B), Kevin MacLeod CC BY 4.0.
