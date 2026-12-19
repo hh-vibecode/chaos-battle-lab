@@ -40,19 +40,20 @@ class Ban:
         y = np.tanh(y / np.abs(y).max() * 1.25) * .78; f = int(.05 * SR); y[-f:] *= np.linspace(1, 0, f)[:, None]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'aac', '-b:a', '160k', out], input=y.astype(np.float32).tobytes(), check=True)
 HA = {'Dm': ('D2', 'D3 F3 A3', 'D4 A4 F5 A4'), 'C': ('C2', 'C3 E3 G3', 'C4 G4 E5 G4'), 'Bb': ('Bb1', 'D3 F3 Bb3', 'D4 Bb4 F5 Bb4'), 'A': ('A1', 'C#3 E3 A3', 'C#4 A4 E5 A4'), 'Gm': ('G1', 'D3 G3 Bb3', 'D4 G4 D5 G4'), 'F': ('F2', 'C3 F3 A3', 'C4 F4 C5 F4')}
-def chien():
+def chien(dai=False):
     """12 ô: 0 hộp nhạc một mình · 1 Friend mọc lên (trầm) · 2–3 hai đạo quân ra · 4 xung phong · 5 dồn rồi TẮT ở phách 3.0 trước cú va · 6–11 ba cặp đấu · hết bằng chuông"""
-    b = Ban(30); O = 4                                             # Dies irae: F E F D | E C D D | F F G F E D C | E F E D
+    b = Ban(35 if dai else 30); O = 4                                             # Dies irae: F E F D | E C D D | F F G F E D C | E F E D
     GD = [(0, 'F5', 1), (1, 'E5', 1), (2, 'F5', 1), (3, 'D5', 1), (4, 'E5', 1), (5, 'C5', 1), (6, 'D5', 2), (8, 'F5', 1), (9, 'F5', .5), (9.5, 'G5', .5), (10, 'F5', .5), (10.5, 'E5', .5), (11, 'D5', 1), (12, 'D5', 1), (13, 'F5', .5), (13.5, 'G5', .5), (14, 'A5', 1.5), (15.5, 'G5', .5),
           (16, 'Bb5', 1), (17, 'A5', .5), (17.5, 'G5', .5), (18, 'A5', 1), (19, 'D6', 1), (20, 'C#6', 1), (21, 'E6', 1), (22, 'A5', .5), (22.5, 'C#6', .5),
           (24, 'D6', 1.5), (25.5, 'C6', .5), (26, 'D6', 1), (27, 'A5', 1), (28, 'C6', 1), (29, 'G5', 1), (30, 'E5', 1), (31, 'G5', 1), (32, 'Bb5', 1.5), (33.5, 'A5', .5), (34, 'Bb5', 1), (35, 'D6', 1), (36, 'A5', 1), (37, 'F5', 1), (38, 'C6', 1), (39, 'A5', 1),
           (40, 'Bb5', 1), (41, 'D6', 1), (42, 'G5', .5), (42.5, 'A5', .5), (43, 'Bb5', 1), (44, 'A5', 1), (45, 'E6', 1), (46, 'C#6', 1)]
+    if dai: GD += [(47, 'A5', 1), (48, 'F5', 1), (49, 'E5', 1), (50, 'F5', 1), (51, 'D5', 1), (52, 'D6', .5), (52.5, 'E6', .5), (53, 'F6', .5), (53.5, 'E6', .5)]
     for p, n, _ in GD:
         v = .50 if p < 8 else .62; b.dat(p + R.normal(0, .006), hop(hz(n), v), .15, .35)
         if p >= 16: b.dat(p + .012, hop(hz(n) / 2, .34), -.2, .3)
-    H_ = ['Dm', 'Dm', 'Dm', 'Bb', 'Gm', 'A', 'Dm', 'C', 'Bb', 'F', 'Gm', 'A']
+    H_ = ['Dm', 'Dm', 'Dm', 'Bb', 'Gm', 'A', 'Dm', 'C', 'Bb', 'F', 'Gm', 'A'] + ['Bb', 'A'] * dai
     for o, h in enumerate(H_):
-        goc, hop3, rai = HA[h]; L = 2.95 if o == 5 else 3.0 if o == 11 else 4; rai = rai.split()
+        goc, hop3, rai = HA[h]; L = 2.95 if o == 5 else 2.0 if o == 13 else 3.0 if o == 11 and not dai else 4; rai = rai.split()
         for k in range(8 if o < 4 else 16):                           # hộp nhạc rải
             p = k * (.5 if o < 4 else .25)
             if p < L and o > 0: b.dat(o * O + p + R.normal(0, .006), hop(hz(rai[k % 4]), .20 if o < 2 else .26), -.3 + .2 * (k % 4), .35)
@@ -63,12 +64,13 @@ def chien():
         if o in (2, 3): N = [(0, .7), (2, .5), (3.5, .3)]
         elif o == 4: N = [(0, .9), (.75, .4), (1, .7), (1.75, .4), (2, .9), (2.75, .4), (3, .7), (3.5, .5)]
         elif o == 5: N = [(k / 4, .35 + .05 * k) for k in range(11)] + [(3, 1.6)]
-        elif o >= 6: N = [(0, 1.1), (1, .4), (1.5, .4), (2, .8), (3, .4), (3.5, .5)] if o < 11 else [(0, 1.1), (1, .6), (2, .9), (3, 1.5)]
+        elif o >= 6: N = [(0, 1.1), (1, .4), (1.5, .4), (2, .8), (3, .4), (3.5, .5)] if o < 11 + 2 * dai else [(k / 4, .45 + .07 * k) for k in range(8)] + [(2, 1.7)] if dai else [(0, 1.1), (1, .6), (2, .9), (3, 1.5)]
         else: N = []
         for p, v in N: b.dat(o * O + p, trong(v * .5), 0, .35)
         if o in (1, 6, 7, 8, 10): b.dat(o * O, chuong(hz('D3' if o != 7 else 'C3'), .16 if o == 1 else .30), .1, .5)
-    b.dat(23, chuong(hz('D3'), .5), 0, .5); b.dat(47, chuong(hz('D3'), .5), 0, .5)
-    for n in ('D2', 'A2', 'D3'): b.dat(47, ong(hz(n), .8, .22), 0, .5)
+    b.dat(23, chuong(hz('D3'), .5), 0, .5); Z = 54 if dai else 47; b.dat(Z, chuong(hz('D3'), .5), 0, .5)
+    for n in ('D2', 'A2', 'D3'): b.dat(Z, ong(hz(n), .8, .22), 0, .5)
     for k in range(7): b.dat(k * .11, R.normal(0, 1, 500) * np.exp(-np.arange(500) / 60) * .10, .2, .1)    # lên dây cót
-    return b, 30
+    return b, 35 if dai else 30
+def chien_1b(): return chien(True)                                # bản cho 1B: thêm 2 ô (2 mỏm đá · bật nhảy), dồn trống rồi tắt ở cú chạm = khung 450 của 1B
 if __name__ == '__main__': b, g = globals()[sys.argv[1]](); b.xuat(sys.argv[2], g); print(sys.argv[2], g, 's')

@@ -31,6 +31,10 @@ Quy trình với anh: chuẩn bị 1 phần (ảnh đầu + câu lệnh Việt +
 - ⛔ KHÔNG CÓ 3C (anh 18/12). Chuỗi "Friend giật dây" gộp vào **4B "Mọi người nhớ ra"**: đoạn bó hoa dưới cửa sổ `canh_friend_bo_hoa.py` (14s) ✅ hình duyệt, nhạc thử Come Play with Me; còn lại: cột điện (đã vẽ `friend/cot-dien`), giả Supreme lừa Catvader, diệt gia tộc Ninja Cat, bắt cóc Mlem, gọi cảnh sát bắt Chud. Mỗi lore 1 sân, làm từng đoạn.
 - Sau đó 4A … 6E (`prompts/kich-ban/fin2-canh.json`).
 
+- ⭐ (anh 19/12 sáng, SỬA THỨ TỰ) **Bó hoa + cột điện KHÔNG thuộc 4B**: chúng là chân tướng của Depressed, nằm NGAY SAU 3B (ấn hoa → thức tỉnh → thấy sự thật). **4B = Friend điều khiển những người còn lại** (Supreme / Catvader, Ninja, Mlem, Chud) → mọi người thức tỉnh.
+- (19/12) 1B bản 2, 20s: đuôi mới = Chill + Pain đứng trên 2 mỏm đá, dưới là trận đánh, zoom vào, nhảy vào nhau → trắng → 1C. Nhạc `nhac_chien_1b.m4a`. Cột điện 13,25s `canh_friend_cot_dien.py`. Cả 2 chờ anh duyệt.
+- (anh 19/12) **KHÔNG ghép / xuất lại full giữa chừng**: làm hết các cảnh còn lại rồi ghép + lên 4K MỘT LẦN. Lúc đó: thay 1B, chèn bó hoa + cột điện sau 3B.
+
 ## 3. Nguyên liệu trên R2 (Mac không có `out/` của Windows)
 Bucket kho-vfx, thư mục `fin2-1fg/`: ngoài các thư mục cũ (`mau/ key2/ clip/ c1g/ cau/ thu2/`) đã đẩy thêm 18/12 tối:
 `1f-moi/ 1g-moi/ 2a/ 2c/ 3a/ ghep/` + `kh_f2-*.json`. Trong `3a/`: clip 3A1–3A3, ảnh đầu, `ku-l1.png`, `kb05.png`, `ep0/` (ảnh mẫu tập 0 + `wife.png`), `ref-*.png`.

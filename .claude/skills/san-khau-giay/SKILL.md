@@ -9,7 +9,7 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 1. **Meme giữ NGUYÊN BẢN**: lấy từ `assets/avatars/<meme>`, không nét anime. Thiếu dáng → GPT vẽ dáng mới TỪ ảnh gốc (chất ảnh chụp, đúng mặt); dáng mượn anime được, hình thì không. Không dùng `FIN_DP_CROUCH`.
 2. **Mỗi lore = 1 story = 1 bộ sân riêng** theo chủ đề lore đó: khung + màn + trời vẽ riêng (Friend: sân nằm trong miệng nó, màn là hàm răng). Cảnh khác trong cùng lore dùng lại bộ đó, chỉ đổi lớp cảnh.
 3. **Không khí**: giấy cũ, mực xước, gothic u ám, ngà / nâu / than + chút đỏ máu. Chỉ mượn không khí của dòng game sinh tồn nét mực; KHÔNG chép nhân vật, đồ vật, và không ghi tên game vào câu lệnh.
-4. **Ngô nghê, đơn giản**: nhịp 1/3 cho nhân vật, 1/2 cho vật rơi / màn. Mỗi lúc 1 việc xảy ra. Không quầng sáng, vạch manga, rung máy, hạt bay. Máy đứng yên; muốn cận thì CẮT sang 1 cảnh giấy to hơn.
+4. **Ngô nghê, đơn giản**: nhịp 1/3 cho nhân vật, 1/2 cho vật rơi / màn. Mỗi lúc 1 việc xảy ra. Không quầng sáng, vạch manga, rung máy, hạt bay. Máy đứng yên; muốn cận thì CẮT sang 1 cảnh giấy to hơn (ngoại lệ anh bảo 19/12: cuối 1B zoom vào 2 đứa trên mỏm đá, hàm `zoom` trong `canh_fin2_1b_giay.py`).
 5. Không lồng giọng, không chữ. Tiếng = NHẠC HỘP NHẠC + gothic (anh 18/12; cảnh trận = bi tráng, vẫn hộp nhạc) + tiếng sân khấu: giấy sột, dây căng, gỗ cạch. Xem mục Nhạc.
 6. Làm xong 1 cảnh → Lab + Desktop + chèn ảnh vào chat → **chờ anh duyệt** rồi mới sang cảnh sau.
 
@@ -40,13 +40,15 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 | `hoa` | Bông hoa của Flower Cat (3B) | 2 mèo gác cột, hoa héo · rèm đỏ rách | `canh_fin2_3b_giay.py` |
 | `chien` | Trận cuối hai phe (1A, 1B) | giáo gãy, khiên mũ vỡ, vương miện nứt, 2 con quạ · màn cờ trận rách | `canh_fin2_1a_giay.py`, `canh_fin2_1b_giay.py` |
 | `friend` | Friend đứng sau tất cả | thân Friend ôm sân, mắt liếc theo · hàm răng | (nền phố đổ nát + cây) |
-| `friend_pho` | cùng bộ Friend, cảnh phố (đoạn bó hoa trong 4B) | như trên | `canh_friend_bo_hoa.py` |
+| `friend_pho` | cùng bộ Friend, cảnh phố (bó hoa + cột điện = chân tướng của Depressed, NGAY SAU 3B) | như trên | `canh_friend_bo_hoa.py`, `canh_friend_cot_dien.py` |
 
 ## Nhạc
 - **Tự phối** (không bản quyền, khớp hình từng phách): `tools/anime2d/nhac_hop.py` — hộp thiếc + đàn ống + dây trầm + trống + chuông. Nhịp 96: 1 phách = 15 khung, 1 ô = 60 khung → đặt mốc cảnh theo ô nhịp. Bài mới = thêm 1 hàm như `chien()`, dùng giai điệu hết bản quyền (đang dùng Dies Irae). Hộp nhạc phải nổi trên đàn ống / trống.
-- **Có sẵn**: Kevin MacLeod, incompetech.com (miễn phí, BẮT BUỘC ghi nguồn trong mô tả video; danh mục `https://incompetech.com/music/royalty-free/pieces.json`, lọc chữ "Music Box" / "Celesta"). Đang gắn thử: 3B = Gone Beyond (từ 60s), đoạn bó hoa 4B = Come Play with Me (từ 12s). Chọn đoạn bằng `clap-score.py --win 10 --hop 5`.
+- **Có sẵn**: Kevin MacLeod, incompetech.com (miễn phí, BẮT BUỘC ghi nguồn trong mô tả video; danh mục `https://incompetech.com/music/royalty-free/pieces.json`, lọc chữ "Music Box" / "Celesta"). Đang gắn thử: 3B = Gone Beyond (từ 60s), đoạn bó hoa = Come Play with Me (từ 12s), cột điện nối tiếp từ 26s. Chọn đoạn bằng `clap-score.py --win 10 --hop 5`.
 
 ## Lỗi đã gặp
+- Lật ngang Friend thì mắt vàng / hồng đổi bên, ngược với mắt trên khung → `doi_mat()` (cảnh cột điện).
+- Dây mảnh bị `cat()` xén thành mẩu lơ lửng → `lien()` giữ phần dính liền thân (cảnh cột điện).
 - Dây không chạm bàn tay: tính theo bề rộng THẬT của ảnh tay (`h × rộng / cao`), soát lúc nhân vật đứng yên lẫn lúc đi.
 - Vật ở rìa sân bị tối (đèn sân khấu): nhân vật cận ở rìa → `toi(im, 1.3–1.5)`; đừng tăng đèn chung quá 1.02 (da Chill ngả vàng).
 - Bụi gai trước sân che chân / vật rơi: chân nhân vật ≤ `H*.90`, vật nằm đất cao hơn một chút.
