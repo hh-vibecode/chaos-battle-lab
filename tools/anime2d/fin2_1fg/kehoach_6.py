@@ -21,14 +21,14 @@ GIGA = "- THE MUSCULAR MAN: short quiff hair, short beard, strong jaw, bare musc
 GOJO = "- THE WHITE-HAIRED CAT: brown striped tabby standing upright, spiky white-lavender hair, black blindfold over its eyes, small calm smile, striped tail."
 P = {
  # ---------------- 6A: giữ không nổi ----------------
- 'f2-6a/1': dict(so='6A-1', ten='Quả cầu nứt, xúc tu đâm ra', dau='6/6A-1.png', lock=[PAIN + " Exhausted, on one knee.", CAU],
-  map="the calico cat kneels at the LEFT foreground, the sphere towers behind him at the RIGHT.",
+ 'f2-6a/1': dict(so='6A-1', ten='Quả cầu nứt, xúc tu đâm ra (Depressed quay lưng sẵn)', dau='6/6A-1b.png', lock=[PAIN + " Seen from behind: red clouds on the back of the cloak, bandage knot at the back of his head. Exhausted, on one knee.", CAU],
+  map="the calico cat kneels at the LOWER LEFT with his back to the camera, facing the sphere, which towers at the RIGHT, far bigger than the ruined buildings at its base. The camera stays on his side of the sphere.",
   nhip=[
-   (0.0, 2.0, "Depressed quỳ thở dốc, tưởng đã xong. Im lặng.", "Thấp, gần, gần như đứng yên", "exactly @image_1, instantly moving: he breathes heavily, shoulders rising and falling, the cloak stirs in the wind, dust drifts; quiet. CAMERA: almost still, slow push in."),
-   (2.0, 3.2, "RẮC. Một vết nứt chạy trên quả cầu sau lưng. Mắt nó mở to.", "Cận mắt Depressed", "hard cut, close-up: a loud crack behind him, his ringed eyes snap wide open, a thin red line runs from the corner of his mouth. CAMERA: sudden stop."),
-   (3.2, 5.0, "Cả quả cầu nứt toác, xúc tu đâm ra tua tủa khắp nơi.", "Toàn cảnh, ngước lên, rung", "hard cut, wide low angle: cracks race all over the colossal sphere and black tentacles burst out of it one after another in every direction, slabs raining down. CAMERA: shaking, thrown back."),
+   (0.0, 2.0, "Depressed quỳ thở dốc quay lưng về máy, tưởng đã xong. Im lặng.", "Thấp, sau lưng, gần như đứng yên", "exactly @image_1, instantly moving: seen from behind, he breathes heavily, shoulders rising and falling, the cloak stirs in the wind, dust drifts; quiet. CAMERA: almost still, slow push in over his shoulder."),
+   (2.0, 3.2, "RẮC. Một vết nứt chạy trên quả cầu. Tai nó dựng lên, đầu ngẩng phắt.", "Ngang vai, nghiêng 3/4 sau lưng", "hard cut, three-quarter view from behind his shoulder: a loud crack runs across the sphere, his ears snap up and his head jerks up. CAMERA: sudden stop."),
+   (3.2, 5.0, "Cả quả cầu nứt toác, xúc tu đâm ra tua tủa khắp nơi.", "Toàn cảnh, ngước lên, rung", "hard cut, wide low angle: cracks race all over the mountain-sized sphere and black tentacles burst out of it one after another in every direction, slabs raining down on the tiny ruins. CAMERA: shaking, thrown back."),
    (5.0, 6.4, "Qua khe nứt: con mắt vàng của Friend mở ra nhìn thẳng.", "Cận vào khe nứt", "hard cut, inside the widest crack: darkness, then one huge round yellow eye opens and stares straight at us. CAMERA: creeping in."),
-   (6.4, 8.0, "Depressed bật dậy, quay lại, dang hai tay gồng giữ quả cầu.", "Chạy vòng ra sau lưng nó", "hard cut, from behind him: he springs up, spins around and thrusts both arms toward the sphere, his cloak blown back, the falling slabs slow down in the air. CAMERA: swings around behind him.")],
+   (6.4, 8.0, "Depressed bật dậy, dang hai tay gồng giữ quả cầu (vẫn quay lưng về máy).", "Thấp, sau lưng nó", "hard cut, low behind him: he springs up and thrusts both arms toward the sphere, his cloak blown back, the falling slabs slow down in the air; keep him clearly in frame from behind until the last frame. CAMERA: low behind him, trembling.")],
   snd="SOUND: heavy breathing and wind; one sharp stone crack at 2s; splitting rock and wet whipping bursts from 3.2s; a low growl at 5s; a deep straining hum at 6.6s."),
  'f2-6a/2': dict(so='6A-2', ten='Gồng giữ, chân trượt lùi', dau='6/6A-2c.png', lock=[PAIN, NINJA, CAU + " Cracked, black tentacles pushing out."],
   map="the calico cat and the ninja cat are at the LEFT, side by side, pushing toward the sphere at the RIGHT.",
