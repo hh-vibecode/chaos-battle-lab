@@ -98,8 +98,8 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 ### 19/12 chiều tối — làm lại 6B + giọng đọc
 - 6B–6C bản có màu: 7/8 clip đã chạy; 6C-4 CHƯA chạy vì fal hết tiền (403). Anh chê 6B-2 "đi ngược, không có aura" → vẽ lại 4 khung đầu 6B (`6B-1g, 2h, 3h, 4h`), sửa câu lệnh: quả cầu luôn bên phải, mèo luôn đi về phía nó, aura ở mọi nhịp. Bản cũ trên máy: `6B-<n>_cu.mp4`.
 - ✅ (tối) 6B-1, 6B-2, 6B-3 chạy lại XONG, đã soi (đi về phía quả cầu, có aura). 6B-4 KHÔNG chạy lại: dùng clip cũ `6B-4_cu.mp4` giây 2–8.
-- ⏳ 6C-4 bị fal chặn 422 → đã viết lại câu lệnh 6s hiền hơn ($0,29), CHỜ anh gật: trước khi chạy `node tools/x/kling.js --bo 01a28e14-ad14-7800-94a3-3f17514572b4` (clip hỏng), rồi `python3 tools/anime2d/fin2_1fg/chay6.py 6C-4`.
-- ✅ Bản nối cả phần 6 (2 phút 54, 6C-4 tạm khung tĩnh 3s): `python3 tools/anime2d/fin2_1fg/noi_6.py` (điểm cắt nằm trong `CAT`) → `out/fin2-1fg/phan/phan-6.mp4` + R2 cùng đường dẫn + Lab thẻ `f2-6` + Desktop. Có clip 6C-4 thì chạy lại lệnh đó.
+- ✅ 6C-4: lần 1 bị fal chặn 422, câu lệnh viết lại 6s hiền hơn chạy qua, đạt ($0,29).
+- ✅ Bản nối cả phần 6 (2 phút 57, đủ clip): `python3 tools/anime2d/fin2_1fg/noi_6.py` (điểm cắt nằm trong `CAT`) → `out/fin2-1fg/phan/phan-6.mp4` + R2 cùng đường dẫn + Lab thẻ `f2-6` + Desktop.
 - Số sức mạnh: `tools/anime2d/so_manh.py <clip> vào.mp4 ra.mp4`, vị trí ở `so_manh.json` (6B-1 → 6C-1).
 - Tuỳ anh: 6C-1, 6C-2 thân mèo chưa có aura, làm lại ~$0,88.
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
