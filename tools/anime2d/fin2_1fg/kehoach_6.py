@@ -30,7 +30,7 @@ P = {
    (5.0, 6.4, "Qua khe nứt: con mắt vàng của Friend mở ra nhìn thẳng.", "Cận vào khe nứt", "hard cut, inside the widest crack: darkness, then one huge round yellow eye opens and stares straight at us. CAMERA: creeping in."),
    (6.4, 8.0, "Depressed bật dậy, dang hai tay gồng giữ quả cầu (vẫn quay lưng về máy).", "Thấp, sau lưng nó", "hard cut, low behind him: he springs up and thrusts both arms toward the sphere, his cloak blown back, the falling slabs slow down in the air; keep him clearly in frame from behind until the last frame. CAMERA: low behind him, trembling.")],
   snd="SOUND: heavy breathing and wind; one sharp stone crack at 2s; splitting rock and wet whipping bursts from 3.2s; a low growl at 5s; a deep straining hum at 6.6s."),
- 'f2-6a/2': dict(so='6A-2', ten='Gồng giữ, chân trượt lùi', dau='6/6A-2c.png', lock=[PAIN, NINJA, CAU + " Cracked, black tentacles pushing out."],
+ 'f2-6a/2': dict(so='6A-2', ten='Gồng giữ, chân trượt lùi', dau='6/6A-2d.png', lock=[PAIN, NINJA, CAU + " Cracked, black tentacles pushing out."],
   map="the calico cat and the ninja cat are at the LEFT, side by side, pushing toward the sphere at the RIGHT.",
   nhip=[
    (0.0, 1.6, "Depressed và Ninja đứng cạnh nhau, dồn hết sức đẩy ép quả cầu lại.", "Thấp, sau lưng, rung", "exactly @image_1, instantly moving: both push with all their strength, the carved seal on the ground lights up, the cracks close a little. CAMERA: low behind them, trembling."),
