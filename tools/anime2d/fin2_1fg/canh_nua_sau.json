@@ -1,0 +1,70 @@
+{
+ "ghi": "Nối SAU 3B trong canh_nua_dau.json; 1B phải dựng lại bằng canh_fin2_1b_giay (472 khung). Cảnh giấy dựng lại bằng code. Thêm 5A–6E vào cuối.",
+ "lam": "out/fin2-4k/khuc",
+ "ra": "out/fin2-4k/hinh-sau.mp4",
+ "canh": [
+  {
+   "ten": "3B-bo-hoa",
+   "nguon": "out/fin2-4k/nguon/3B-bo-hoa.mp4",
+   "mau": "bt601",
+   "giay": "canh_friend_bo_hoa"
+  },
+  {
+   "ten": "3B-cot-dien",
+   "nguon": "out/fin2-4k/nguon/3B-cot-dien.mp4",
+   "mau": "bt601",
+   "giay": "canh_friend_cot_dien"
+  },
+  {
+   "ten": "4A-kich",
+   "nguon": "out/fin2-4k/nguon/4A-kich.mp4",
+   "mau": "bt601",
+   "n": 288,
+   "giay": "canh_fin2_4a_giay",
+   "r2": "fin2-1fg/4/4a-giay.mp4"
+  },
+  {
+   "ten": "4A-1",
+   "nguon": "out/fin2-4k/nguon/4A-1.mp4",
+   "mau": "bt709",
+   "n": 193,
+   "r2": "fin2-1fg/4/4A-1.mp4"
+  },
+  {
+   "ten": "4A-2",
+   "nguon": "out/fin2-4k/nguon/4A-2.mp4",
+   "mau": "bt709",
+   "n": 121,
+   "r2": "fin2-1fg/4/4A-2.mp4"
+  },
+  {
+   "ten": "4B-kich",
+   "nguon": "out/fin2-4k/nguon/4B-kich.mp4",
+   "mau": "bt601",
+   "n": 400,
+   "giay": "canh_fin2_4b_giay",
+   "r2": "fin2-1fg/4/4b-giay.mp4"
+  },
+  {
+   "ten": "4C-1",
+   "nguon": "out/fin2-4k/nguon/4C-1.mp4",
+   "mau": "bt709",
+   "n": 145,
+   "r2": "fin2-1fg/4/4C-1.mp4"
+  },
+  {
+   "ten": "4C-2",
+   "nguon": "out/fin2-4k/nguon/4C-2.mp4",
+   "mau": "bt709",
+   "n": 169,
+   "r2": "fin2-1fg/4/4C-2.mp4"
+  },
+  {
+   "ten": "4C-3",
+   "nguon": "out/fin2-4k/nguon/4C-3.mp4",
+   "mau": "bt709",
+   "n": 121,
+   "r2": "fin2-1fg/4/4C-3.mp4"
+  }
+ ]
+}
