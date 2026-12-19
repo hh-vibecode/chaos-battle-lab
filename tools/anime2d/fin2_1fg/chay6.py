@@ -39,6 +39,7 @@ for so in THU_TU:
     usd = f'{round(giay * 0.049 + 1e-9, 2)}'
     r2 = subprocess.run(['node', 'lab/studio.js', 'dua', canh, 'doan-' + duoi, out, '--ten', 'Clip ' + so, '--ghi', 'Kling 4.5 · nháp 480p', '--usd', usd], cwd=L, capture_output=True, text=True)
     print('lab:', (r2.stdout + r2.stderr).strip()[-120:], flush=True)
+    subprocess.run(['python3', 'tools/anime2d/fin2_1fg/kehoach_6.py'], capture_output=True)   # gắn clip vào phân đoạn trên Lab (19/12: quên → anh không thấy clip)
     subprocess.run(['node', 'tools/x/r2.js', 'put', out, f'fin2-1fg/6/{so}.mp4'], capture_output=True)
     print(time.strftime('%H:%M'), 'XONG', so, flush=True)
 print('HẾT', flush=True)
