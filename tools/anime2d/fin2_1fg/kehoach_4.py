@@ -1,5 +1,5 @@
 # Cảnh 4A + 4B + 4C (anh 19/12). Thứ tự: 4A giấy (Pain chìa mảnh, Friend hiện sau lưng) → 4A-1 xúc tu đâm, cuốn mảnh, biến mất, Chill nằm lại → 4A-2 Pain ôm bạn hét
-#   → 4B giấy (xích ký ức nứt, mỗi con 1 khung 1.9s, thu về cả nhóm bừng tỉnh) → 4C-1 tất cả ngước lên, Friend cười, nổ aura → 4C-2 hấp thụ mảnh cuối, biến thân → 4C-3 áp lực, xúc tu giáng, đen màn.
+#   → 4B giấy (xích ký ức nứt, mỗi con 1 cảnh động 2s, zoom vào mắt Chud) → 4C-0 cả chiến trường ngước lên, mỗi con 1 chỗ → 4C-1 Friend cười, nổ aura → 4C-2 hấp thụ mảnh cuối, biến thân → 4C-3 áp lực, xúc tu giáng, đen màn.
 # Chạy: python3 tools/anime2d/fin2_1fg/kehoach_4.py [--thu] [--anh 4A-1,4C-2,…|het]   (--thu = chỉ in + ghi câu lệnh, không đẩy Lab)
 # Tạo clip (CHỈ khi anh gật): node tools/x/kling.js --start <dau> [--end <cuoi>] --prompt-file out/fin2-1fg/4/<số>.en.txt --dur <giây> --out out/fin2-1fg/4/<số>.mp4 --go
 import itertools, json, os, sys
@@ -11,7 +11,7 @@ EXC = ("Sound effects only. No background music, no music, no voice, no dialogue
 SHADE = ("- THE SHADOW: a colossal pitch-black cat-eared creature, two pointed ears, body one solid black mass with a thin red rim, NO eyes, only two crooked white toothy grins one above the other. Bigger than buildings. Long black tentacles grow from its body.")
 TRUE = ("- ITS TRUE FORM (copy @image_{n} exactly): shaggy spiky pure black fur like a giant cloak with jagged white outline strokes, two pointed ears, one round YELLOW eye on its left side and one round PINK eye, tiny pupils, one enormous thin crescent grin full of small white teeth.")
 SHARD = "- THE SHARD: a long dark violet crystal with one small yellow ring and one small pink ring on it, thin purple glow."
-Q4 = ("- THE FOUR (always seen from behind or three-quarter back, exactly as in @image_1): a man with short dark hair, a black cat in a smooth black mask, a tabby cat with a headband and a sword, a small fluffy black cat. All wear long black coats with red clouds. They only look up, they never fight.")
+Q4 = ("- THE FOUR (always seen from behind or three-quarter back, exactly as in @image_1): a man with short dark hair, a black cat in a smooth black mask, a tabby cat with a headband and a sword, a small fluffy black cat. All wear long black coats with red clouds. Each stands ALONE at their own spot far apart (man on the left rubble, masked cat on a rooftop edge, small cat in the empty road, headband cat on a utility pole at the right); they never gather. They only look up, they never fight.")
 P = {
  'f2-4a/giay': dict(so='4A (kịch)', ten='Pain nhận ra, chìa mảnh ghép cho Chill', giay='4a/4a-giay.mp4', nhip=[
    (0, 1.75, "Màn mở. Pain Cat gục đầu, Chill đứng cạnh.", "Sân khấu giấy, đứng yên"),
@@ -37,24 +37,28 @@ P = {
    (1.6, 3.0, "Tiếng hét thành sóng chấn: sỏi đá quanh hai đứa nhấc khỏi mặt đất, vết nứt lan ra.", "Rất thấp, sát đất", "hard cut, camera at ground level beside them. The force of the scream ripples outward: pebbles and slabs lift off the ground, cracks race toward the lens, dust blown flat. CAMERA: low, shaking."),
    (3.0, 5.0, "Máy vọt thẳng lên cao: hai đứa bé xíu giữa hố khổng lồ, mây đỏ xoáy lại.", "Từ trên cao, lùi nhanh lên trời", "hard cut to a straight top-down view flying upward fast: the two become a tiny dot in the middle of an enormous black crater, red clouds close in around the edges of the frame. CAMERA: rapid vertical pull up, slowing at the end.")],
   snd="SOUND: roaring wind rising like a howl; cracking stone and rattling pebbles at 1.6s; a deep low boom at 3s, wind fading into emptiness."),
- 'f2-4b/giay': dict(so='4B (kịch)', ten='Xích ký ức nứt vỡ, cả bọn bừng tỉnh', giay='4b/4b-giay.mp4', nhip=[
-   (0, 2.0, "Răng Friend mở ra. Cả bọn đứng tối om sau một sợi xích, xích nứt đỏ theo từng phách.", "Sân khấu trong miệng Friend, mắt Friend nhắm"),
+ 'f2-4b/giay': dict(so='4B (kịch)', ten='Xích ký ức nứt vỡ, từng con nhớ lại', giay='4b/4b-giay.mp4', nhip=[
+   (0, 2.0, "Cả bọn (không áo mây đỏ) đứng tối om sau một sợi xích, xích nứt đỏ theo từng phách.", "Sân khấu trong miệng Friend, mắt Friend nhắm"),
    (2.0, 2.75, "XÍCH ĐỨT TUNG. Mắt Friend bật mở.", "Loé trắng"),
-   (2.75, 4.6, "Catvader: Friend núp sau tấm Supreme giả, Grumpy rơi xuống dung nham.", "1 khung động nhẹ, máy quét ngang"),
-   (4.6, 6.5, "Bat Cat (gốc Batman): hẻm tối dưới ngọn đèn, bố mẹ nằm gục, ngọc trai văng, Friend cười phía sau.", "1 khung động nhẹ, máy quét ngang"),
-   (6.5, 8.4, "Ninja Cat: cả gia tộc đứt dây nằm rạp dưới trăng đỏ, còn lại một mình nó.", "1 khung động nhẹ, máy quét ngang"),
-   (8.4, 10.25, "Mlem Cat: hai bàn tay Friend nhấc bé Mlem khỏi nôi.", "1 khung động nhẹ, máy quét ngang"),
-   (10.25, 12.1, "Chud: Friend gọi điện, xe cảnh sát chở Chud đi.", "1 khung động nhẹ"),
-   (12.1, 13.4, "Năm tấm ký ức thu nhỏ, bay về đúng từng con.", "Thu ra toàn cảnh"),
-   (13.4, 15.2, "Ký ức dập vào đầu từng con: sáng bừng lên, cả nhóm bừng tỉnh.", "Loé trắng, đẩy vào cả nhóm"),
-   (15.2, 16.1, "Khung chớp qua lại giấy ↔ anime rồi vào thẳng 4C-1.", "Chớp qua lại")]),
- 'f2-4c/1': dict(so='4C-1', ten='Tất cả ngước lên trời, Friend bật cười', dau='4c/dau-4c0b.png', lock=[Q4, SHADE, SHARD],
-  map="the four stand on rubble at the LOWER LEFT and look up to the UPPER RIGHT, where the shadow leans out of the torn clouds.",
+   (2.75, 4.75, "Catvader: tấm Supreme giả đẩy Grumpy rơi xuống dung nham, lật ra là Friend, Catvader trồi lên.", "Cảnh động 2 giây, quét ngang sang"),
+   (4.75, 6.75, "Bat Cat (gốc Batman): hẻm tối, bố mẹ lần lượt gục, chuỗi ngọc trai đứt văng, bầy dơi bay qua, Friend cười phía sau.", "Cảnh động 2 giây, quét ngang sang"),
+   (6.75, 8.75, "Ninja Cat: làng đổ nát cháy âm ỉ, gia tộc nằm rạp. Lùi ra: nó đứng trên cột điện trước làng nhìn vào, Friend cười sau khói.", "Cảnh động 2 giây, lùi máy"),
+   (8.75, 10.75, "Mlem bé nằm trong nôi, xúc tu Friend cuốn lấy lôi đi, bố mẹ với theo không kịp.", "Cảnh động 2 giây, quét ngang sang"),
+   (10.75, 12.75, "Chud: cảnh sát còng tay áp giải vào xe, Friend đã ngồi sẵn ghế lái.", "Cảnh động 2 giây"),
+   (12.75, 14.25, "Zoom thẳng vào mắt Chud, trong con ngươi mở ra cảnh anime cả chiến trường ngước lên trời.", "Zoom một mạch, con ngươi nở đầy màn → vào thẳng 4C-0")]),
+ 'f2-4c/0': dict(so='4C-0', ten='Cả chiến trường dừng lại, ngước lên trời', dau='4c/dau-4c00-chon.png', lock=["- THE FIGHTERS: about twenty small meme animals and one ordinary man with glasses, each ALONE at their own separate spot on the battlefield, exactly as in @image_1: same faces, colours, costumes, props, places. Blank neutral everyday faces, mouths closed, heads tilted up. They never walk, never gather, never talk, nobody enters or leaves."],
+  map="one single continuous high shot looking down over the battlefield, exactly the view of @image_1; the sky is behind the camera.",
   nhip=[
-   (0.0, 1.6, "Cả bọn dừng hết lại, ngước nhìn trời. Áo choàng bay, mây xoáy, Friend chồm ra khỏi mây.", "Sát đất ngước lên, trôi chậm", "exactly @image_1, instantly moving: coats and headband ribbons snap in the wind, clouds spiral, dust streams past, the shadow leans further down out of the sky. The four stand frozen, heads up. CAMERA: low, slow drift to the right."),
+   (0.0, 1.8, "Đánh nhau dừng hẳn. Mỗi con đứng yên tại chỗ của mình, mặt tỉnh bơ, ngước lên trời. Chỉ có áo, lông, khói bay.", "Trên cao, trôi chậm ngang chiến trường", "exactly @image_1, instantly moving: everyone stays at their own spot looking up, only blinking; fur, capes, coats and ribbons flutter in the wind, thin smoke and paper ash drift across, small pebbles roll. CAMERA: one slow smooth aerial drift to the right, no cut."),
+   (1.8, 4.0, "Bóng đen hai tai khổng lồ của Friend trùm dần qua mặt đất, nuốt từng con vào tối.", "Nâng lên chậm, không cắt", "same continuous shot: one enormous black two-eared shadow slides over the ground from the top of the frame and swallows the fighters one after another into darkness, eyes still looking up; the wind grows, dust is pulled upward. CAMERA: keeps drifting and slowly rises, no cut.")],
+  snd="SOUND: the noise of battle cuts off at 0s; soft wind, cloth flapping, a few pebbles; a very deep rumble growing from 1.8s."),
+ 'f2-4c/1': dict(so='4C-1', ten='Friend trên trời bật cười, nổ aura', dau='4c/dau-4c0c.png', lock=[Q4, SHADE, SHARD],
+  map="the four are scattered far apart across the lower part of the frame and look up to the UPPER RIGHT, where the shadow leans out of the torn clouds.",
+  nhip=[
+   (0.0, 1.6, "Nhìn từ dưới lên: mỗi đứa một chỗ (Chud mỏm đá, Bat Cat nóc nhà, Mlem giữa đường, Ninja trên cột điện), Friend chồm ra khỏi mây.", "Sát đất ngước lên, trôi chậm", "exactly @image_1, instantly moving: coats and headband ribbons snap in the wind, clouds spiral, dust streams past, the shadow leans further down out of the sky. The four stand frozen, heads up. CAMERA: low, slow drift to the right."),
    (1.6, 3.2, "Friend bật cười tà ác: hai hàm răng ngoác rộng dần, cả thân rung lên.", "Cận hai nụ cười, nghiêng, rung", "hard cut, tilted close-up: the two white grins stretch wider and wider across pure blackness, the teeth open and shut, its whole body heaves with laughter, each heave shaking the clouds. CAMERA: creeping push in, shaking with every heave."),
    (3.2, 4.6, "NỔ AURA: luồng khí đen viền đỏ bùng ra từ người nó, xé toạc mây thành một vòng khổng lồ.", "Toàn cảnh rất rộng, giật lùi", "hard cut, extreme wide shot over the ruined city: a black aura edged with jagged red lightning explodes out of the shadow, the clouds are blown open into one gigantic ring, rooftops tear off. CAMERA: jerks back, violent shake. FX: one inverted black-and-white frame at the burst."),
-   (4.6, 6.0, "Sóng khí quật xuống đất, cả bọn giơ tay che mặt. Ánh đỏ từ khắp thành phố bị hút lên trời.", "Sau lưng cả bọn, đá bay qua máy", "hard cut, behind the four: the blast wave hits, coats whip back, they brace and slide, arms shielding their faces, debris flies past the lens; then thin red streams of light rise from the whole city and are sucked up toward the shadow. CAMERA: low behind them.")],
+   (4.6, 6.0, "Sóng khí quật xuống đất, Chud giơ tay che mặt, áo bay ngược. Ánh đỏ từ khắp thành phố bị hút lên trời.", "Sau lưng Chud, đá bay qua máy", "hard cut, low behind the man alone on his rubble: the blast wave hits, his coat whips back, he braces and slides, one arm shielding his face, the others only tiny far-away figures at their own spots, debris flies past the lens; then thin red streams of light rise from the whole city and are sucked up toward the shadow. CAMERA: low behind him.")],
   snd="SOUND: howling wind, coats flapping; deep thunder-like pulsing rumble from 1.6s, beating like laughter; huge explosion at 3.2s; shockwave and debris; rising electric suction at 5s."),
  'f2-4c/2': dict(so='4C-2', ten='Hấp thụ mảnh cuối, biến thân', dau='4c/dau-4c1.png', cuoi='4c/dau-4c2.png', lock=[SHADE, SHARD, TRUE.format(n=2)],
   map="close on the shadow's chest and grins at first; the last shot shows the true form on the RIGHT in front of the blood-red moon.",

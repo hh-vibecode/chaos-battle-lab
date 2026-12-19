@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Final Part 2 · 4B "Xích ký ức nứt vỡ" — KỊCH GIẤY (anh 19/12: "1 sợi xích trong ký ức nứt vỡ, tất cả thành viên Meowkatsuki thức tỉnh" · "ký ức mỗi con để 1 khung hình động nhẹ trong 1.5–2s, lướt qua từng con xong thu lại ảnh toàn bộ kiểu bừng tỉnh" · "Bat Cat giống nguồn gốc của Batman").
-Nối sau 4A (Pain ôm Chill hét), sang 4C (anime: tất cả ngước lên trời). 386 khung = 16.1s, nhạc 96 BPM, mỗi con 45 khung = 3 phách = 1.9s:
-  xich  cả bọn đứng tối om sau 1 sợi xích, xích nứt theo phách rồi đứt tung
-  vad   núi lửa: Friend nép sau tấm Supreme giả, Grumpy rơi xuống dung nham (→ Catvader)
-  bat   hẻm tối: bố mẹ Bat Cat nằm gục, ngọc trai văng, nụ cười Friend phía sau
-  lang  làng ninja: cả gia tộc đứt dây nằm rạp, Ninja Cat đứng một mình dưới trăng đỏ
-  noi   cái nôi: hai bàn tay nhấc bé Mlem đi
-  chud  Friend gọi điện, xe cảnh sát chở Chud đi
-  tinh  5 tấm ký ức thu nhỏ, dồn về từng con, dập vào đầu: sáng bừng, cùng ngẩng lên"""
+"""Final Part 2 · 4B "Xích ký ức nứt vỡ" — FULL KỊCH GIẤY (anh 19/12: "4b làm full kịch, dựng trên nền kịch hết, bọn nó đều không mặc đồ akatsuki, các cảnh hoài niệm chỉ tầm 2s, là cảnh động, cài cắm đủ tình tiết là đủ hiểu. Mấy nhân vật phụ làm kiểu bóng đen mặc đồ phù hợp, không mặt").
+Nối sau 4A, sang 4C. 342 khung = 14.25s, mỗi ký ức 48 khung = 2s:
+  xich  cả bọn (không áo mây đỏ) đứng tối om sau 1 sợi xích, xích nứt theo phách rồi đứt tung
+  vad   núi lửa: tấm Supreme giả đẩy Grumpy xuống dung nham, lật lên thì lộ Friend, Catvader trồi dậy
+  bat   gốc Batman: hẻm tối, bố mẹ (bóng đen mũ chóp / váy dạ hội) lần lượt gục, chuỗi ngọc trai đứt văng, bầy dơi bay qua
+  lang  làng ninja đổ nát cháy âm ỉ, gia tộc nằm rạp → lùi máy: Ninja Cat đứng trên cột điện trước làng nhìn vào, Friend cười sau khói
+  noi   bé Mlem trong nôi bị xúc tu Friend cuốn lôi đi, bố mẹ (bóng đen) với theo
+  chud  cảnh sát (bóng đen) áp giải Chud vào xe, Friend ngồi sẵn ghế lái
+  mat   zoom thẳng vào mắt Chud → trong con ngươi mở ra cảnh anime đông đủ meme ngước lên trời (khung đầu 4C-0)"""
 import canh_friend_bo_hoa as bh, canh_friend_cot_dien as cd
 from giay import *
 import giay
 XF = lambda lop, truoc=(): dict(thu='friend', o=(.14, .28, .86, .915), man='rang', lop=lop, truoc=list(truoc)); _d = ('chung/dat', .5, .985, None, .86, .3, (.86, .78, .76), 0); _g = ('chung/gai', .5, .985, None, .80, -.5, (.5, .42, .42), 0)
-giay.BO.update(friend_nui=XF([('friend/nui-lua', .5, .945, None, .82, .3, (1.0, .92, .9), 0)]), friend_lang=XF([('friend/lang', .5, .83, None, .70, .5, (.66, .58, .58), 0), _d], [_g]), friend_hem=XF([('chung/pho', .5, .80, None, .80, .6, (.24, .22, .28), 0), _d], [_g]), friend_noi=XF([('chung/pho', .5, .80, None, .80, .6, (.34, .30, .34), 0), _d], [_g]))
+giay.BO.update(friend_nui=XF([('friend/nui-lua', .5, .945, None, .82, .3, (1.0, .92, .9), 0)]), friend_lang=XF([('friend/lang-nat', .56, .845, None, .60, .5, (1.0, .86, .80), 0), _d], [_g]), friend_hem=XF([('chung/pho', .5, .80, None, .80, .6, (.24, .22, .28), 0), _d], [_g]), friend_noi=XF([('chung/pho', .5, .80, None, .80, .6, (.34, .30, .34), 0), _d], [_g]))
 SAN = {k: San(k) for k in ('friend_nui', 'friend_hem', 'friend_lang', 'friend_noi', 'friend_pho')}
-SH = Shots([('xich', 66), ('vad', 45), ('bat', 45), ('lang', 45), ('noi', 45), ('chud', 45), ('tinh', 95)]); NHO = ('vad', 'bat', 'lang', 'noi', 'chud')
+SH = Shots([('xich', 66), ('vad', 48), ('bat', 48), ('lang', 48), ('noi', 48), ('chud', 48), ('mat', 36)]); NHO = ('vad', 'bat', 'lang', 'noi', 'chud')
 A = lambda n, **k: S(n, 'none', maxh=900, **k)
 TAY, TAY_ = bh.TAY, bh.flip_tay; FR, FRO = cd.FR, cd.doi_mat(flip(bo_vien_xanh(S('avatars/friend/skill1AvatarUrl.webp', 'none', maxh=900))))
 SUP, GRU, VAD = A('supremearbiter'), flip(A('grumpycat')), A('avatars/catvader/introAvatarUrl.webp'); NJ, ML, MLM, CHUD = A('ninjacat'), toi(A('mlemcat'), 1.5), toi(A('avatars/mlemcat/attackAvatarUrl.webp'), 1.5), toi(A('doorbellchud'), 1.35)
@@ -57,90 +57,145 @@ def nutne(b, x, y, h, k):                                                       
     for j, (x0, hg) in enumerate(((0, 1), (.10, -1), (-.16, 1))):
         if k <= j * .3: continue
         u = clamp01((k - j * .3) / .4); P = [(x + h * (x0 + (.03 + .022 * (i * 5 % 4)) * (1 if i % 2 else -1) + .05 * i * hg / 6), y - h * .5 + h * i / 7 * u) for i in range(8)]; d.line(P, fill=(10, 5, 6), width=px(9), joint='curve'); d.line(P, fill=(240, 62, 44), width=px(3.5), joint='curve')
-HANG = [('cine:FIN_AKA_CHUD.png', .245, .40), ('cine:FIN_AKA_BAT.png', .375, .36), ('avatars/catvader/avatarUrl.webp', .5, .42), ('cine:FIN_AKA_NINJA.png', .63, .36), ('cine:FIN_AKA_MLEM.png', .76, .34)]; HG = [(toi(S(a, 'none', maxh=900), 1.25), x, h) for a, x, h in HANG]; HGT = [toi(a, .26) for a, _, _ in HG]
+HANG = [('doorbellchud', .245, .40, 1.45), ('batcat', .392, .36, 1.6), ('ninjacat', .632, .34, 1.1), ('mlemcat', .76, .29, 1.6), ('avatars/catvader/avatarUrl.webp', .51, .42, 1.25)]; HG = [(toi(A(a), c), x, h) for a, x, h, c in HANG]; HGT = [toi(a, .24) for a, _, _ in HG]   # không áo mây đỏ; Catvader vẽ cuối để che mép cắt ảnh Bat Cat
 def xich(f):
     s = SAN['friend_pho']; s.khung = cd.nham(2) if f < 48 else bh.khung(0, 11); nut = .4 * clamp01((f - 15) / 4) + .3 * clamp01((f - 30) / 4) + .3 * clamp01((f - 42) / 4); v = clamp01(q(f - 48, 2) / 18)
     def dv(b):
         for i, (im, x, h) in enumerate(HG): k = f >= 50 + 2 * i; dat(b, im if k else HGT[i], W * x, GY + H * .01 - (H * .02 * math.sin(clamp01((f - 50 - 2 * i) / 8) * math.pi) if k else 0), H * h, rot=rung(f, 60 + i, .4), vien=3, xa=10)
         xich_(b, f, nut, v)
     im = s.ve(f, dv, mo=ease_io(clamp01(q(f, 2) / 10))); return Image.blend(im, Image.new('RGB', im.size, (250, 240, 226)), .85 * (1 - (f - 48) / 3)) if 48 <= f < 51 else im
-# mỗi ký ức = 1 KHUNG HÌNH ĐỘNG NHẸ: mọi thứ đã ở đúng tư thế kể chuyện, chỉ đu đưa / trôi chậm
+# ---- đồ dùng chung cho ký ức ----
+BONG = {k: toi(do('friend/bong-' + k), 1.25) for k in ('bat-bo', 'bat-me', 'mlem-bo', 'mlem-me', 'canh-sat', 'ninja-nam')}
+FMAT = bo_vien_xanh(A('avatars/friend/skill4AvatarUrl.webp')); COT, DEN = cd.COT, do('chung/den'); BATN = toi(A('batcat'), 1.6)
+def cum(im):                                                                          # khói: úp thêm 1 nửa lật ngược dưới đáy cho thành cụm tròn, không lộ đáy cắt thẳng
+    w, h = im.size; o = Image.new('RGBA', (w, round(h * 1.5)), (0, 0, 0, 0)); d = ImageOps.mirror(ImageOps.flip(im)).resize((round(w * .92), round(h * .62))); o.paste(d, (round(w * .04), round(h * .86)), d); o.paste(im, (0, 0), im); return o
+KHOI = toi(cum(do('chien/khoi')), .55)
+def nga(b, im, x, y, h, f, t, huong=1, T=9):
+    """đứng treo dây tới nhịp t, rồi đứt dây đổ rạp"""
+    r = clamp01((q(f, 2) - t) / T)
+    if r <= 0: return treo(b, im, x, y, h, f, rot=rung(f, 3, .6))
+    dat(b, im, x + W * .02 * r * huong, y, h, rot=-84 * huong * ease_in(r), vien=3, xa=8); [day(b, x + e * h, TOP, x + e * h + W * .012 * math.sin(f * .3 + x), TOP + H * .12) for e in (-.2, .2)]
+def xt(b, P, r0, dau=0):
+    """xúc tu giấy đen viền đỏ chạy theo đường P (điểm màn hình), gốc to r0, thuôn dần"""
+    n = len(P); A_, B_ = [], []
+    for i, (x, y) in enumerate(P):
+        x0, y0 = P[max(0, i - 1)]; x1, y1 = P[min(n - 1, i + 1)]; dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy) + 1e-6; r = r0 * (1 - .72 * i / (n - 1)) if i < n - 1 or dau else 1; A_.append((x - dy / L * r, y + dx / L * r)); B_.append((x + dy / L * r, y - dx / L * r))
+    G_ = A_ + B_[::-1]; d = ImageDraw.Draw(b); d.polygon([(x + px(8), y + px(6)) for x, y in G_], fill=(8, 4, 5)); d.line(G_ + G_[:1], fill=(196, 40, 34), width=px(5), joint='curve'); d.polygon(G_, fill=(6, 4, 6))
+def cung(x0, y0, x1, y1, cong, n=16): return [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + cong * math.sin(i / n * math.pi)) for i in range(n + 1)]
+def lua(b, x, y, h, f, k):                                                            # ngọn lửa giấy 3 lớp, đổi dáng mỗi 3 nhịp
+    d = ImageDraw.Draw(b); g = q(f) / 3 + k * 7
+    for mau, z in (((176, 44, 26), 1.0), ((232, 112, 34), .68), ((250, 206, 96), .38)):
+        hh = h * z * (1 + .16 * math.sin(g * 2.1 + z * 3)); w = h * .34 * z; l = h * .12 * math.sin(g * 1.7 + z); d.polygon([(x - w, y), (x - w * .9, y - hh * .35), (x - w * .35, y - hh * .55), (x + l, y - hh), (x + w * .4, y - hh * .5), (x + w * .95, y - hh * .62), (x + w, y)], fill=mau)
+def doi_(b, x, y, z, f, k):                                                           # con dơi giấy vỗ cánh
+    v = .5 * math.sin(q(f, 2) * .9 + k); P = [(0, .25), (.25, .02), (.5, .12 - v), (1, -.25 - v), (.8, .22 - v * .5), (.5, .22 - v * .3), (.28, .42), (0, .62)]; G_ = [(x + a * z, y + c * z) for a, c in P] + [(x - a * z, y + c * z) for a, c in P[::-1]]; d = ImageDraw.Draw(b); d.polygon(G_, fill=(8, 6, 8)); d.line(G_ + G_[:1], fill=GIAY, width=px(1.6)); d.polygon([(x - .12 * z, y + .22 * z), (x - .10 * z, y + .02 * z), (x, y + .16 * z), (x + .10 * z, y + .02 * z), (x + .12 * z, y + .22 * z)], fill=(8, 6, 8))
+# ---- 5 ký ức, mỗi cái 48 khung, là CẢNH ĐỘNG ----
 def vad(f):
-    YL, YR = H * .755, H * .845; s = SAN['friend_nui']; s.khung = bh.khung(9, 10)
+    YL, YR = H * .755, H * .845; s = SAN['friend_nui']; s.khung = bh.khung(-9, 9) if f < 12 else bh.khung(9, 10)
     def dv(b):
-        u = f / 45; h = H * .33; x = W * .345; lech = W * (.012 + .030 * ease_io(u))
-        dat(b, FRO if (f // 8) % 2 else FR, x - lech - W * .045, YL, h * 1.06, rot=4 + rung(f, 4, .5), vien=3, xa=12)                          # Friend ló ra sau tấm mặt nạ
-        dat(b, SUP, x + lech, YL, h, rot=-4 - 3 * u, vien=4, xa=14); dat(b, TAY, x + lech + H * .02, YL - h * .98, H * .18, vien=3, xa=14)
-        [day(b, W * .675 + e * H * .2, TOP, W * .675 + e * H * .2 + W * .012 * math.sin(f * .15), TOP + H * (.10 + .05 * (e > 0))) for e in (-.3, .3)]
-        dat(b, GRU, W * .70, YR + H * (.02 + .05 * u), H * .30, rot=-32 - 7 * u, vien=3, xa=12)
+        lao = clamp01(q(f - 8, 2) / 5); ve = E(f, 17, 6, 2); x = W * (.31 + .225 * (lao - ve)); h = H * .32; nhac = H * .9 * clamp01(q(f - 21, 2) / 9) ** 2
+        for k in range(3): lua(b, W * (.60 + .075 * k), H * .905, H * (.05 + .02 * (k == 1)), f, k)
+        if f >= 15: dat(b, FRO if f >= 27 and (f // 5) % 2 else FR, x, YL, h * 1.02, rot=rung(f, 4, .5), vien=3, xa=12)
+        if f >= 29: u = ease_out(clamp01(q(f - 29, 2) / 11)); y = YR + H * .42 * (1 - u); vh = H * .37; [day(b, W * .67 + e * vh, TOP, W * .67 + e * vh * .8, y - vh * .55) for e in (-.24, .24)]; dat(b, VAD, W * .67, y, vh, vien=3, xa=12)
+        if f < 29: r = clamp01((q(f, 2) - 12) / 14); dat(b, GRU, W * (.665 + .02 * r), YR + H * .42 * r * r, H * .27, rot=-75 * r + rung(f, 3, .8), vien=3, xa=12)
+        if f < 31: Y = YL - nhac; dat(b, SUP, x, Y, h, rot=-7 * lao + 7 * ve, vien=4, xa=14); dat(b, TAY, x, Y - h * .98, H * .18, vien=3, xa=14)
     return s.ve(f, dv)
-BATN = toi(A('batcat'), 1.6); BOME = [toi(flip(A('batcat')), 1.9), toi(A('batcat'), 1.9)]; DEN = do('chung/den')
 def bat(f):
-    """gốc gác Batman: hẻm tối, bố mẹ gục dưới đèn, chuỗi ngọc trai đứt còn lăn, đứa bé đứng giữa"""
-    s = SAN['friend_hem']; s.khung = bh.khung(0, 11)
+    s = SAN['friend_hem']; s.khung = bh.khung(0, 10) if f < 10 else bh.khung(4, 11); hm = H * .34; XM = W * .605
     def dv(b):
-        u = f / 45; dat(b, FRO if (f // 8) % 2 else FR, W * .665, GY - H * .10, H * .46, rot=rung(f, 4, .4), vien=3, xa=14); dat(b, DEN, W * .235, GY, H * .50, vien=3, xa=10)
-        nam(b, BOME[0], W * .435, GY - H * .052, H * .28, f, -1); nam(b, BOME[1], W * .55, GY - H * .052, H * .26, f, 1, .16)
-        dat(b, BATN, W * .492, GY + H * .005, H * .24, rot=du(f, 1.2), vien=3, xa=10); d = ImageDraw.Draw(b)
-        for k in range(15): t = ease_out(clamp01((q(f, 2) + 14) / 60)); x = W * (.555 + ((k * 37 % 15) / 14 - .5) * .46 * t); y = GY + H * (-.040 + .013 * (k * 5 % 4)) - abs(math.sin(f * .16 + k * 1.9)) * H * .07 * (1 - t) ; r = px(7.5); d.ellipse([x - r + 2, y - r + 3, x + r + 2, y + r + 3], fill=(8, 5, 6)); d.ellipse([x - r, y - r, x + r, y + r], fill=(240, 232, 214), outline=MUC)
-    return s.ve(f, dv)
+        u = clamp01(q(f - 20, 2) / 8); tr = ease_out(clamp01(q(f - 3, 2) / 9)); dat(b, FRO if f >= 20 and (f // 5) % 2 else FR, W * .735, GY - H * .05 + H * .5 * (1 - tr), H * .50, rot=rung(f, 4, .4), vien=3, xa=14)
+        dat(b, DEN, W * .225, GY, H * .50, vien=3, xa=10); nga(b, BONG['bat-bo'], W * .385, GY - H * .03, H * .37, f, 11, 1 if 0 else -1); nga(b, BONG['bat-me'], XM, GY - H * .03, hm, f, 18, 1)
+        d = ImageDraw.Draw(b)
+        for k in range(17):                                                          # ngọc trai: vòng trên cổ mẹ → đứt, nảy trên đất
+            a = math.pi * (k / 16); X0, Y0 = XM + W * .017 * math.cos(a), GY - H * .03 - hm * .755 + H * .028 * math.sin(a); t = max(0, f - 18) / 26; X1 = W * (.49 + ((k * 37 % 17) / 16 - .5) * .52); Y1 = GY + H * (-.035 + .014 * (k * 5 % 4)); e = ease_out(clamp01(t)); x = X0 + (X1 - X0) * e; y = Y0 + (Y1 - Y0) * clamp01(t * 2.4) ** 2 - abs(math.sin(clamp01((t - .42) / .58) * math.pi * 2)) * H * .06 * (1 - clamp01(t)) * (t > .42); r = px(5.5 if t <= 0 else 7); d.ellipse([x - r + 2, y - r + 3, x + r + 2, y + r + 3], fill=(8, 5, 6)); d.ellipse([x - r, y - r, x + r, y + r], fill=(240, 232, 214), outline=MUC)
+        dat(b, BATN, W * .495, GY + H * .025 - H * .012 * u, H * .23, rot=rung(f, 3, 1.4) * (f > 12), sy=1 - .05 * u, vien=3, xa=10)
+        for k in range(7): t = (f - 27 - 1.6 * k) / 20; 0 < t < 1.2 and doi_(b, W * (.16 + .72 * t), H * (.62 - .30 * t - .05 * math.sin(t * 5 + k)) + H * .035 * (k % 3), H * (.040 + .012 * (k % 3)), f, k)
+    return s.ve(f, dv, toi_=.30 if f in (12, 13, 19, 20) else 0)
 def lang(f):
-    s = SAN['friend_lang']; s.khung = bh.khung(7, 10)
-    def sau(b): dat(b, FRO if (f // 8) % 2 else FR, W * .36, H * .83 - H * .02 * f / 45, H * .52, rot=rung(f, 4, .4), vien=3, xa=14)
+    s = SAN['friend_lang']; s.khung = bh.khung(0, 11) if f < 14 else bh.khung(-8, 8)
+    def sau(b):
+        dat(b, TRANGDO, W * .60, H * .52, H * .24, vien=3, xa=10); n = ease_out(clamp01(q(f - 20, 2) / 12))
+        if n > 0: giua(b, FMAT, W * .635, H * (.64 - .13 * n), H * .24, rot=rung(f, 4, 1), vien=3, xa=12)
+        for k in range(4): y = H * (.70 - .22 * (((f + 13 * k) % 60) / 60)); giua(b, KHOI, W * (.44 + .10 * k + .008 * math.sin(f * .1 + k)), y, H * (.07 + .02 * (k % 2)), rot=6 * math.sin(f * .08 + k), vien=0, xa=3)
     def dv(b):
-        dat(b, TRANGDO, W * .62, H * .51, H * .20, vien=3, xa=10)
-        for j, im in enumerate(TOC): nam(b, im, W * (.235 + .088 * j), GY - H * (.045 + .030 * (j % 2)), H * (.20 + .012 * (j % 2)), f, 1 if j % 2 else -1, .10 + .03 * (j % 3))
-        treo(b, NJ, W * .725, GY, H * .36, f, rot=du(f, 1.5))
-    return s.ve(f, dv, sau=sau)
+        for k, (x, h) in enumerate(((.43, .085), (.53, .06), (.665, .10), (.77, .07))): lua(b, W * x, H * .835, H * h, f, k)
+        dat(b, flip(BONG['ninja-nam']), W * .50, GY - H * .055, H * .075, vien=2, xa=6); dat(b, BONG['ninja-nam'], W * .665, GY - H * .005, H * .105, vien=3, xa=8)
+        hc = H * .44; yc = GY + H * .05; dat(b, COT, W * .298, yc, hc, vien=3, xa=14); dat(b, NJ, W * .300, yc - hc * .895, H * .205, rot=du(f, 1.6, T=24), vien=3, xa=12)
+    im = s.ve(f, dv, sau=sau); z = 1 + .75 * (1 - ease_io(clamp01(q(f - 8, 2) / 20)))          # mở ở cảnh đổ nát, lùi ra mới thấy Ninja trên cột
+    if z > 1.004: w, h = W / z, H / z; x, y = min(W - w, max(0, W * .62 - w / 2)), min(H - h, max(0, H * .74 - h / 2)); im = im.resize((W, H), Image.LANCZOS, box=(x, y, x + w, y + h))
+    return im
 def noi(f):
-    s = SAN['friend_noi']; s.khung = bh.khung(0, 8)
+    s = SAN['friend_noi']; s.khung = bh.khung(-8, 11) if f < 18 else bh.khung(6, 9)
     def dv(b):
-        u = f / 45; X, hn, hm = W * .5, H * .30, H * .25; nh = H * (.045 + .06 * ease_io(u)); ym = GY - hn * .50 - nh; hy = H * .455 - nh * .6
-        dat(b, NOI, X, GY, hn, rot=du(f, 5, T=30), vien=3, xa=12); [day(b, X + e * H * .8, hy - H * .01, X + e * hm * 1.1, ym - hm * .55) for e in (-.22, .22)]
-        dat(b, MLM if (f // 8) % 2 else ML, X, ym, hm, rot=du(f, 4, 1), vien=3, xa=10)
-        for d in (-1, 1): dat(b, TAY if d < 0 else TAY_, X + d * W * .105, hy + H * .02, H * .21, rot=d * 6, vien=3, xa=14)
+        k = q(f, 2); hn, hm = H * .28, H * .21; quan_ = clamp01((k - 5) / 8); keo = ease_in(clamp01((k - 15) / 25)); X0, Y0 = W * .455, GY - hn * .40; X = X0 + (W * .705 - X0) * keo; Y = Y0 + (H * .70 - Y0) * keo - H * .09 * math.sin(keo * math.pi); GX, GYY = W * .81, H * .71     # gốc xúc tu giấu sau thân Friend
+        ban = lambda: dat(b, FRO if f >= 12 else FR, W * .80, GY - H * .01, H * .50, rot=rung(f, 4, .5), vien=3, xa=14)
+        chay = E(f, 15, 14, 2); hop = abs(math.sin(k * .35)) * H * .015 * (15 <= f < 40); ph = rung(f, 8, 2) if f > 15 else 0
+        dat(b, BONG['mlem-bo'], W * (.245 + .085 * chay), GY - H * .035 - hop, H * .31, rot=-9 * chay + ph, vien=3, xa=10); dat(b, BONG['mlem-me'], W * (.285 + .075 * chay), GY - hop * .6, H * .235, rot=-7 * chay - ph, vien=3, xa=12)
+        cx, cy = X, Y - hm * .42
+        e = quan_; tay = [(-.03, -.13 * (1 - keo), -.02), (.05, .04, .14)]                        # 2 xúc tu: (lệch gốc, độ cong, chỗ bám trên người)
+        for d, c, by in tay: xt(b, cung(GX, GYY + H * d, GX + (cx + hm * .2 - GX) * e, GYY + H * d + (cy + hm * by - GYY - H * d) * e, H * c * e), H * .030, e >= 1)
+        ban(); dat(b, MLM if f % 8 < 4 else ML, X, Y, hm, rot=rung(f, 3, 2) * (f > 6) if e < 1 else -16 * keo + 7 * (1 if (f // 3) % 2 else -1), vien=3, xa=10)
+        if e >= 1: [xt(b, cung(cx + hm * .42, cy + hm * dy_, cx - hm * .40, cy + hm * (dy_ + .06), hm * .12), H * .017, 1) for dy_ in (.02, .17)]          # 2 vòng quấn trước bụng
+        ng = 9 * math.sin(max(0, k - 15) * .42) * math.exp(-max(0, k - 15) / 22) if f >= 15 else du(f, 2, T=24); dat(b, NOI, W * .455, GY, hn, rot=-ng, vien=3, xa=12)
     return s.ve(f, dv)
-def chud(f):
-    s = SAN['friend_pho']; s.khung = bh.khung(5, 10)
+# xe cảnh sát quay đầu sang phải: 2 ô cửa kính trong suốt (trái = ghế sau, phải = ghế lái)
+XEF = flip(XE)
+def lo_(im):
+    a = im.getchannel('A').point(lambda v: 255 if v > 110 else 0); a = ImageOps.expand(a, 1, 0); ImageDraw.floodfill(a, (0, 0), 255); return a.crop((1, 1, a.width - 1, a.height - 1)).point(lambda v: 255 - v)
+LO = lo_(XEF); _m = np.asarray(LO) > 0; _c = np.where(_m.sum(0) > XEF.height * .08)[0]; _g = np.where(np.diff(_c) > 3)[0]; CUA = []
+for _s in np.split(_c, _g + 1): _r = np.where(_m[:, _s[0]:_s[-1] + 1].any(1))[0]; len(_s) > XEF.width * .05 and CUA.append((_s[0] / XEF.width, _r[0] / XEF.height, (_s[-1] + 1) / XEF.width, (_r[-1] + 1) / XEF.height))
+CMAT = do('friend/chud-mat').convert('RGB'); NGUOI = (757, 438); HX, XX = H * .37, W * .615; WX = HX * XEF.width / XEF.height; YX = GY + H * .01
+def o_cua(i): x0, y0, x1, y1 = CUA[i]; return XX - WX / 2 + x0 * WX, YX - HX + y0 * HX, XX - WX / 2 + x1 * WX, YX - HX + y1 * HX
+def mat_o():                                                                          # khung ảnh mặt Chud đặt trong ô cửa sau (toạ độ màn)
+    x0, y0, x1, y1 = o_cua(0); w = (x1 - x0) * 1.02; h = w * CMAT.height / CMAT.width; cx, cy = (x0 + x1) / 2 + w * .02, (y0 + y1) / 2 + h * .07; return cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+def xe(b, f, trong):
+    """trong = Chud đã ngồi trong xe"""
+    nay = -H * .006 * ((f // 3) % 2) if 25 <= f < 34 else 0; l = Image.new('RGB', (W, H), (26, 18, 18))
+    if trong: x0, y0, x1, y1 = mat_o(); l.paste(CMAT.resize((round(x1 - x0), round(y1 - y0)), Image.LANCZOS), (round(x0), round(y0)))
+    x0, y0, x1, y1 = o_cua(1); h = (y1 - y0) * 1.16; fm = FMAT.resize((round(h * FMAT.width / FMAT.height), round(h)), Image.LANCZOS); l.paste(fm, (round((x0 + x1) / 2 - fm.width / 2 + rung(f, 4, 1.5)), round(y0 - h * .04 - H * .006 * ((f // 4) % 2) * (f > 24))), fm)
+    m = Image.new('L', (W, H), 0); lo = LO.resize((round(WX), round(HX)), Image.BILINEAR).filter(ImageFilter.MaxFilter(5)); m.paste(lo, (round(XX - WX / 2), round(YX - HX))); b.paste(l, (0, round(nay)), m); dat(b, XEF, XX, YX + nay, HX, vien=3, xa=14)
+    r = px(13); X, Y = XX, YX + nay - HX * .955
+    if (f // 4) % 2: d = ImageDraw.Draw(b); d.ellipse([X - r, Y - r, X + r, Y + r], fill=(252, 92, 66)); [d.polygon([(X + e * r * 1.5, Y - r * .4), (X + e * r * 3.4, Y - r * 1.1), (X + e * r * 3.4, Y + r * .3)], fill=(252, 150, 110)) for e in (-1, 1)]
+def chud(f, dong=None):
+    s = SAN['friend_pho']; s.khung = bh.khung(-9, 10) if f < 12 else bh.khung(2, 11)
     def dv(b):
-        hc = H * .36; hx = H * .29; xe = W * (.505 - .02 * f / 45); Y0 = GY - H * .006 * ((f // 5) % 2)
-        dat(b, NHAC_, W * .265, GY, H * .58, vien=3, xa=12); dat(b, FRO if (f // 8) % 2 else FR, W * .765, GY - H * .02, H * .38, rot=du(f, 1.5) - 3, vien=3, xa=12); dat(b, DT, W * .675, GY + H * .01, H * .15, rot=rung(f, 6, 2), vien=3, xa=10)
-        dat(b, CHUD, xe - W * .005, Y0 - hx * .40, hc * .86, rot=du(f, 2), vien=3, xa=8); dat(b, XE, xe, Y0 + H * .005, hx, vien=3, xa=14)
-        if (f // 6) % 2: r = px(11); X = xe + DX_XE * hx; Y = Y0 + H * .005 - hx * .955; ImageDraw.Draw(b).ellipse([X - r, Y - r, X + r, Y + r], fill=(250, 84, 60))
+        hc = H * .35; di = clamp01(q(f - 1) / 18); x = W * (.315 + .130 * di); nh, ng = (abs(math.sin(q(f) * math.pi / 9)) * H * .014, 3 * (1 if (f // 9) % 2 else -1)) if f < 19 else (0, 0); t = clamp01((q(f, 2) - 19) / 7)
+        dat(b, NHAC_, W * .235, GY, H * .55, vien=3, xa=12)
+        if 19 <= f < 26: dat(b, CHUD, x + (W * .525 - x) * t, GY - H * .13 * math.sin(t * math.pi) - H * .03 * t, hc * (1 - .22 * t), rot=-18 * t, vien=3, xa=8)
+        xe(b, f, f >= 26); xp = x - W * .085 if f < 19 else W * .36 + W * .0 * t; cs = H * .39
+        if f < 19:
+            dat(b, CHUD, x, GY - nh, hc, rot=-ng - 4, vien=3, xa=12); d = ImageDraw.Draw(b)                              # còng tay
+            for e in (-1, 1): X, Y = x + e * hc * .062, GY - nh - hc * .49; r = px(6.5); d.ellipse([X - r, Y - r * .8, X + r, Y + r * .8], outline=(206, 206, 210), width=px(2.6))
+            d.line([x - hc * .04, GY - nh - hc * .488, x + hc * .04, GY - nh - hc * .488], fill=(206, 206, 210), width=px(2.4))
+        dat(b, BONG['canh-sat'], xp, GY + H * .005 - nh * .8, cs, rot=ng * .7 - 3 * (19 <= f < 26), vien=3, xa=14)
     return s.ve(f, dv)
-DX_XE = .015
-# bừng tỉnh: 5 tấm ký ức (chụp từ chính 5 sân trên) thu nhỏ, dồn về từng con, dập vào đầu
-_T = {}
-def tam(n):
-    if n not in _T: o = SAN['friend_pho'].o; im = globals()[n](40); im = im.crop((round(W * o[0]), round(H * o[1]), round(W * o[2]), round(H * o[3]))).convert('RGBA'); _T[n] = im
-    return _T[n]
-CHU = dict(chud=0, bat=1, vad=2, lang=3, noi=4)                                        # ký ức nào của con nào trong HANG
-def tinh(f):
-    s = SAN['friend_pho']; DAP = 30; s.khung = bh.khung(0, 11) if f < DAP else bh.khung(0, 0); o = s.o; a = E(f, 0, 14, 2); z = ease_in(clamp01(q(f - 20, 2) / 10)); ng = E(f, 57, 10)
-    def dv(b):
-        for i, (im, x, h) in enumerate(HG): t = f - DAP - 2 * i; k = t >= 0; nh = math.sin(clamp01(t / 9) * math.pi) * H * .035 if k else 0; dat(b, im if k else HGT[i], W * x, GY + H * .01 - nh, H * h * (1 + .05 * (nh > 0)), rot=rung(f, 60 + i, .4) + (5 if x < .5 else -5 if x > .5 else 0) * -ng, sy=1 + .03 * ng, vien=3, xa=10)
-        for n, i in CHU.items():
-            if f >= DAP + 2 * i: continue
-            _, x, h = HG[i]; X1, Y1, h1 = W * x, H * .40, H * .145; X0, Y0, h0 = W * (o[0] + o[2]) / 2 + i * W * .74, H * (o[1] + o[3]) / 2, H * (o[3] - o[1]); X, Y, hh = X0 + (X1 - X0) * a, Y0 + (Y1 - Y0) * a, h0 + (h1 - h0) * a
-            zz = ease_in(clamp01(q(f - 20 - 2 * i, 2) / 10)); Y += (GY - H * h * .80 - Y) * zz; hh *= 1 - .75 * zz; giua(b, tam(n), X, Y, hh, rot=(i - 2) * -2.5 * a + rung(f, 70 + i, 1), vien=4, xa=14)
-    im = s.ve(f, dv); k = f - DAP - 8
-    if 0 <= k < 4: im = Image.blend(im, Image.new('RGB', im.size, (250, 240, 226)), .8 * (1 - k / 4))
-    c = 1 + .16 * ease_out(clamp01(k / 8)) + .12 * ease_io(clamp01(q(f - 57, 2) / 30)) if k >= 0 else 1
-    if c > 1: w, h = W / c, H / c; x, y = (W - w) / 2, (H - h) * .72; im = im.crop((round(x), round(y), round(x + w), round(y + h))).resize((W, H), Image.LANCZOS)
-    return chop(im, khung_dau('khung_dau_4c1'), f - 73) if f >= 73 else im               # chớp qua lại giấy ↔ khung đầu 4C-1
+def mat(f):
+    """zoom thẳng vào mắt Chud: sân → ô cửa xe → con ngươi → trong con ngươi là cảnh anime, nở ra đầy màn"""
+    g = min(f, 30); nen = chud(44 + 0 * f); x0, y0, x1, y1 = mat_o(); k = (x1 - x0) / CMAT.width; PX_, PY_ = x0 + NGUOI[0] * k, y0 + NGUOI[1] * k; R0 = 25 * k; ZM = math.hypot(W, H) * .52 / R0; u = g / 30; Z = math.exp(math.log(ZM) * (.55 * u * u + .45 * u)); e = 1 - (1 - clamp01(u * 2.2)) ** 2
+    cx, cy = W / 2 + (PX_ - W / 2) * e, H / 2 + (PY_ - H / 2) * e; cx, cy = (min(max(cx, W / 2 / Z), W - W / 2 / Z), min(max(cy, H / 2 / Z), H - H / 2 / Z)); vx, vy, vw, vh = cx - W / 2 / Z, cy - H / 2 / Z, W / Z, H / Z
+    im = nen.resize((W, H), Image.BICUBIC, box=(vx, vy, vx + vw, vy + vh)) if Z < 40 else Image.new('RGB', (W, H), (20, 12, 12))
+    if Z > 1.6:                                                                      # mặt nét cao chồng đúng chỗ trong ô cửa
+        bx = ((vx - x0) / k, (vy - y0) / k, (vx + vw - x0) / k, (vy + vh - y0) / k); L, T_, R_, B_ = max(0, bx[0]), max(0, bx[1]), min(CMAT.width, bx[2]), min(CMAT.height, bx[3]); sx = W / (bx[2] - bx[0]); mx0, my0, mx1, my1 = (round((L - bx[0]) * sx), round((T_ - bx[1]) * sx), round((R_ - bx[0]) * sx), round((B_ - bx[1]) * sx))
+        l = Image.new('RGB', (W, H), (26, 18, 18)); mx1 > mx0 and my1 > my0 and l.paste(toi(CMAT, .86).resize((mx1 - mx0, my1 - my0), Image.BICUBIC, box=(L, T_, R_, B_)), (mx0, my0))
+        ox, oy = XX - WX / 2, YX - HX; kl = LO.width / WX; m = LO.transform((W, H), Image.AFFINE, (kl / Z, 0, (vx - ox) * kl, 0, kl / Z, (vy - oy) * kl), Image.BILINEAR).filter(ImageFilter.GaussianBlur(px(1.5))); im.paste(l, (0, 0), m.point(lambda v: int(v * clamp01((Z - 1.6) / 1.2))))
+    r = R0 * Z; X, Y = (PX_ - vx) * Z, (PY_ - vy) * Z
+    if r > px(7):                                                                    # con ngươi: cảnh anime thu nhỏ nằm gọn bên trong, lớn dần theo máy
+        a = khung_dau('khung_dau_4c0'); z = min(1, 2.15 * r / H); w, h = max(2, round(W * z)), max(2, round(H * z)); ax, ay = (X, Y) if z < 1 else (W / 2, H / 2); l = Image.new('RGB', (W, H), (8, 4, 6)); l.paste(a.resize((w, h), Image.BILINEAR) if z < 1 else a, (round(ax - w / 2), round(ay - h / 2))); m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([X - r, Y - r, X + r, Y + r], fill=255); m = m.filter(ImageFilter.GaussianBlur(min(px(7), r * .08))).point(lambda v: int(v * clamp01((r - px(7)) / px(16)))); im.paste(l, (0, 0), m)
+    return im if f < 30 else khung_dau('khung_dau_4c0')
 def luot(a, b, p):                                                                    # máy quét ngang: sân này trượt đi, sân kia trượt vào, nhoè theo hướng quét
     o = np.concatenate([np.asarray(a), np.asarray(b)], 1).astype(np.float32); x = round(W * p); k = max(1, round(W * .07 * math.sin(p * math.pi))); c = np.cumsum(np.pad(o, ((0, 0), (k, k), (0, 0)), mode='edge'), 1); m = (c[:, 2 * k:] - c[:, :-2 * k]) / (2 * k); return Image.fromarray(m[:, x:x + W].clip(0, 255).astype(np.uint8))
 VE = 4                                                                                # nửa cú quét: 4 khung mỗi bên chỗ nối
 def frame(f):
-    n, t, _, _ = SH.at(f); g = lambda n, t: globals()[n](t); L = ('xich',) + NHO + ('tinh',); i = L.index(n); dai = {a: (SH.start[L[k + 1]] if k + 1 < len(L) else SH.total) - SH.start[a] for k, a in enumerate(L)}
+    n, t, _, _ = SH.at(f); g = lambda n, t: globals()[n](t); L = ('xich',) + NHO + ('mat',); i = L.index(n); dai = {a: (SH.start[L[k + 1]] if k + 1 < len(L) else SH.total) - SH.start[a] for k, a in enumerate(L)}
     if i < len(L) - 2 and t >= dai[n] - VE: return luot(g(n, t), g(L[i + 1], 0), ease_io((t - dai[n] + VE + .5) / (2 * VE)))
     if 0 < i < len(L) - 1 and t < VE: return luot(g(L[i - 1], dai[L[i - 1]] - 1), g(n, t), ease_io((t + VE + .5) / (2 * VE)))
     return g(n, t)
 s_ = lambda n, t: (SH.start[n] + t) / FPS; J = lambda n, *L: [(k, s_(n, t), v, o) for k, t, v, o in L]
 NHAC = os.path.join(REPO, 'out', 'nhac', 'Come Play with Me.mp3')
-CUES = ([(NHAC, s_('vad', 0), 2.7, {'ss': 39.25, 'len': 10.6, 'fin': .1, 'fout': .25})] if os.path.exists(NHAC) else []) + [(k, s_(n, -4), .6, {}) for n, k in zip(NHO, ('lb_swish', 'se_whoosh_fast') * 3)] \
+CUES = ([(NHAC, s_('vad', 0), 2.7, {'ss': 39.25, 'len': 10.4, 'fin': .1, 'fout': .25})] if os.path.exists(NHAC) else []) + [(k, s_(n, -4), .6, {}) for n, k in zip(NHO, ('lb_swish', 'se_whoosh_fast') * 3)] \
     + J('xich', ('l2p_sub', 0, .5, {'len': 2.0, 'fout': .4}), ('l2p_crack', 15, .5, {}), ('l2p_crack', 30, .7, {}), ('l2p_crack', 42, .8, {}), ('se_impact_stop', 48, 1.0, {}), ('l2p_shatter', 48, .8, {'len': 1.0, 'fout': .4}), ('l2p_chains', 50, .7, {'len': .9, 'fout': .3})) \
-    + J('vad', ('l2p_rumble', 4, .35, {'len': 1.4, 'fout': .4})) + J('bat', ('l2p_chime', 3, .5, {'len': 1.4, 'fout': .5}), ('ltv_click', 12, .25, {}), ('ltv_click', 24, .2, {})) + J('lang', ('l2p_whoosh', 2, .35, {'len': 1.6, 'fout': .6})) \
-    + J('noi', ('ltv_click', 8, .3, {}), ('ltv_click', 23, .3, {}), ('ny_boing', 14, .25, {'len': .6, 'fout': .3})) + J('chud', ('l2p_chime', 6, .35, {'len': .4, 'fout': .2}), ('l2p_chime', 21, .35, {'len': .4, 'fout': .2})) \
-    + J('tinh', ('lb_swish', 0, .6, {}), ('se_whoosh_fast', 22, .7, {}), *[('se_impact_stop', 30 + 2 * i, .45, {'len': .3, 'fout': .15}) for i in range(4)], ('l2p_sub', 38, 1.0, {'len': 2.1, 'fout': .7}), ('lb_swish', 57, .5, {})) + chop_tieng(s_('tinh', 73))
+    + J('vad', ('lb_swish', 8, .6, {}), ('se_impact_stop', 12, .8, {'len': .4, 'fout': .2}), ('lb_swish', 21, .4, {}), ('l2p_rumble', 29, .4, {'len': .8, 'fout': .3})) \
+    + J('bat', ('se_impact_stop', 17, .7, {'len': .3, 'fout': .15}), ('se_impact_stop', 25, .7, {'len': .3, 'fout': .15}), ('l2p_chime', 18, .5, {'len': 1.0, 'fout': .4}), ('lb_swish', 28, .35, {}), ('lb_swish', 34, .3, {})) \
+    + J('lang', ('l2p_whoosh', 4, .4, {'len': 1.4, 'fout': .5}), ('ltv_click', 28, .4, {})) + J('noi', ('se_whoosh_fast', 5, .7, {}), ('ny_boing', 13, .4, {'len': .6, 'fout': .3}), ('lb_swish', 17, .6, {}), ('ltv_click', 24, .3, {}), ('ltv_click', 32, .25, {})) \
+    + J('chud', ('l2p_chime', 1, .3, {'len': .3, 'fout': .15}), ('ltv_click', 9, .5, {}), ('ltv_click', 18, .5, {}), ('se_impact_stop', 25, .9, {'len': .4, 'fout': .2}), ('l2p_chime', 30, .3, {'len': .3, 'fout': .15})) \
+    + J('mat', ('l2p_whoosh', 0, .7, {'len': 1.3, 'fout': .3}), ('l2p_sub', 22, 1.0, {'len': .58, 'fout': .2}))
 if __name__ == '__main__': run('fin2_4b_giay', SH, frame, CUES)
