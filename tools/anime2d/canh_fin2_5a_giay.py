@@ -150,4 +150,8 @@ CUES = [('nhac_tan', 0, 1.0, {'len': 23.0}), ('lb_swish', s_(3), .5, {}), ('ltv_
         ('ltv_click', s_(B3 + 12), .35, {}), ('ltv_click', s_(B3 + 24), .35, {}), ('lb_swish', s_(B3 + 64), .5, {}), ('lb_swish', s_(B3 + 76), .4, {}), ('l2p_chime', s_(B3 + 94), .35, {'len': 1.5, 'fout': .6}), ('lb_swish', s_(B3 + 112), .4, {})] \
      + [('ltv_click', s_(B3 + t), .28, {}) for t in (38, 48, 58, 128, 138, 148)] + [('ltv_click', s_(B4 + t), .30, {}) for t in (8, 18, 28, 38)] \
      + [('ltv_click', s_(B4 + 50), .5, {}), ('lb_swish', s_(B4 + 60), .55, {}), ('l2p_rumble', s_(B4 + 80), .22, {'len': 1.6, 'fout': .5}), ('se_whoosh_fast', s_(B4 + 93), .9, {}), ('cine_deep_impact', s_(B4 + 95), .35, {'len': .6, 'fout': .3})] + chop_tieng((SH.total - 22) / FPS, CH5)
+# (anh 19/12 tối) giọng đọc tiếng Anh (Dota Voice) + phụ đề khớp từng câu
+SUBS_5A, GIONG = doc_giong([(74, 4, 'Three days later, nothing was left but ruins and the fallen.'),
+             (384, 5, 'Those still standing had one last chance to end it.')]); CUES += GIONG
+frame = phu_de(frame, SUBS_5A)
 if __name__ == '__main__': run('fin2_5a_giay', SH, frame, CUES)

@@ -10,7 +10,7 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 2. **Mỗi lore = 1 story = 1 bộ sân riêng** theo chủ đề lore đó: khung + màn + trời vẽ riêng (Friend: sân nằm trong miệng nó, màn là hàm răng). Cảnh khác trong cùng lore dùng lại bộ đó, chỉ đổi lớp cảnh.
 3. **Không khí**: giấy cũ, mực xước, gothic u ám, ngà / nâu / than + chút đỏ máu. Chỉ mượn không khí của dòng game sinh tồn nét mực; KHÔNG chép nhân vật, đồ vật, và không ghi tên game vào câu lệnh.
 4. **Ngô nghê, đơn giản**: nhịp 1/3 cho nhân vật, 1/2 cho vật rơi / màn. Mỗi lúc 1 việc xảy ra. Không quầng sáng, vạch manga, rung máy, hạt bay. Máy đứng yên; muốn cận thì CẮT sang 1 cảnh giấy to hơn (ngoại lệ anh bảo 19/12: cuối 1B zoom vào 2 đứa trên mỏm đá, hàm `zoom` trong `canh_fin2_1b_giay.py`).
-5. Không lồng giọng, không chữ. Tiếng = NHẠC HỘP NHẠC + gothic (anh 18/12; cảnh trận = bi tráng, vẫn hộp nhạc) + tiếng sân khấu: giấy sột, dây căng, gỗ cạch. Xem mục Nhạc.
+5. Không lồng giọng, không chữ — TRỪ câu dẫn chuyện chuyển tiếp anh bảo (19/12: 1A, 1B, 5A, cảnh kết 6E-0): giọng tiếng Anh Dota Voice + phụ đề, xem mục Giọng đọc. Tiếng = NHẠC HỘP NHẠC + gothic (anh 18/12; cảnh trận = bi tráng, vẫn hộp nhạc) + tiếng sân khấu: giấy sột, dây căng, gỗ cạch. Xem mục Nhạc.
 6. Làm xong 1 cảnh → Lab + Desktop + chèn ảnh vào chat → **chờ anh duyệt** rồi mới sang cảnh sau.
 
 ## Cách làm 1 cảnh
@@ -45,6 +45,12 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 ## Nhạc
 - **Tự phối** (không bản quyền, khớp hình từng phách): `tools/anime2d/nhac_hop.py` — hộp thiếc + đàn ống + dây trầm + trống + chuông. Nhịp 96: 1 phách = 15 khung, 1 ô = 60 khung → đặt mốc cảnh theo ô nhịp. Bài mới = thêm 1 hàm như `chien()`, dùng giai điệu hết bản quyền (đang dùng Dies Irae). Hộp nhạc phải nổi trên đàn ống / trống.
 - **Có sẵn**: Kevin MacLeod, incompetech.com (miễn phí, BẮT BUỘC ghi nguồn trong mô tả video; danh mục `https://incompetech.com/music/royalty-free/pieces.json`, lọc chữ "Music Box" / "Celesta"). Đang gắn thử: 3B = Gone Beyond (từ 60s), đoạn bó hoa = Come Play with Me (từ 12s), cột điện nối tiếp từ 26s. Chọn đoạn bằng `clap-score.py --win 10 --hop 5`.
+
+## Giọng đọc + phụ đề (anh 19/12)
+- Chữ: tiếng Anh, 1–3 câu ngắn mỗi cảnh, gửi anh duyệt (kèm nghĩa) TRƯỚC khi tạo giọng. Giọng = **Dota Voice** trong My Voices của tài khoản MiniMax của anh (minimax.io/audio/text-to-speech, speech-2.8-hd, 1 chữ cái = 1 credit).
+- Tạo 1 LƯỢT cho mọi câu, chèn `<#2#>` giữa các câu (giọng đều nhau) → tải WAV → `silencedetect=n=-40dB:d=0.35` ra mốc → cắt, +17 dB, lưu `tools/anime2d/giong/fin2_<số>.m4a`. Soát chữ bằng Whisper (`~/tools/clap-venv`, `openai/whisper-small.en`; bản base nghe nhầm "memes").
+- Phiên VS Code không có công cụ Chrome → gọi `claude --chrome --allowedTools "mcp__claude-in-chrome__…" -p "…"`; extension không thấy tab anh mở sẵn, phải mở tab mới. Dặn rõ: chỉ bấm Generate 1 lần, không mua / nâng gói.
+- Gắn: `SUBS, GIONG = doc_giong([(khung bắt đầu, số câu, 'chữ'[, khung tắt muộn nhất])]); CUES += GIONG; frame = phu_de(frame, SUBS)`. Phụ đề tự khớp độ dài câu, nhạc tự hạ lúc đọc (`a2d.mix`, cờ `giong`).
 
 ## Lỗi đã gặp
 - Lật ngang Friend thì mắt vàng / hồng đổi bên, ngược với mắt trên khung → `doi_mat()` (cảnh cột điện).

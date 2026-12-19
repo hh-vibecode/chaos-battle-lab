@@ -109,4 +109,7 @@ CUES = [('nhac_chien_1b', 0, .72, {'ss': 15.0, 'len': 20.0}), ('se_whoosh_fast',
         ('se_whoosh_fast', s_(290), .45, {}), ('lightsaber_clash_06', s_(300), .6, {}), ('cine_deep_impact', s_(300), .5, {'len': 1.4, 'fout': .5}),
         ('lb_swish', s_(322), .4, {}), ('l2p_rumble', s_(336), .35, {'len': 1.6, 'fout': .8}), ('l2p_whoosh', s_(366), .22, {'len': 1.8, 'fout': .7})] + [('se_impact_stop', s_(346 + 17 * k), .22, {'len': .3, 'fout': .15}) for k in range(4)] + [('lightsaber_clash_06', s_(355), .16, {}), ('lightsaber_clash_06', s_(391), .12, {}),
         ('se_whoosh_fast', s_(420), .6, {}), ('cine_deep_impact', s_(450), .6, {'len': 1.2, 'fout': .6}), ('se_impact_stop', s_(450), .8, {})] + chop_tieng(s_(450))
+# (anh 19/12 tối) giọng đọc tiếng Anh (Dota Voice) + phụ đề khớp từng câu
+SUBS_1B, GIONG = doc_giong([(312, 3, 'Above the chaos, the two strongest finally found each other.', 449)]); CUES += GIONG
+frame = phu_de(frame, SUBS_1B)
 if __name__ == '__main__': run('fin2_1b_giay', SH, frame, CUES)

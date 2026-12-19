@@ -405,7 +405,7 @@ def _afile(fn):
 
 def mix(video, cues, out, dur):
     """CUES = [(file trong assets/audio, giây bắt đầu, âm lượng, {'ss':cắt đầu,'len':dài,'fin':,'fout':})]"""
-    ff = ffmpeg(); args = [ff, '-y', '-loglevel', 'error', '-i', video]; fl = []; labs = []
+    ff = ffmpeg(); args = [ff, '-y', '-loglevel', 'error', '-i', video]; fl = []; labs = []; gio = []
     for i, (fn, at, vol, o) in enumerate(cues, 1):
         if o.get('ss'): args += ['-ss', str(o['ss'])]
         args += ['-i', _afile(fn)]
@@ -414,8 +414,11 @@ def mix(video, cues, out, dur):
         c += f'volume={vol}'
         if o.get('fin'): c += f',afade=t=in:d={o["fin"]}'
         if o.get('fout') and o.get('len'): c += f',afade=t=out:st={o["len"] - o["fout"]}:d={o["fout"]}'
-        ms = int(at * 1000); c += f',adelay={ms}|{ms}[a{i}]'; fl.append(c); labs.append(f'[a{i}]')
-    fl.append(''.join(labs) + f'amix=inputs={len(labs)}:normalize=0,alimiter=limit=0.95[a]')
+        ms = int(at * 1000); c += f',adelay={ms}|{ms}[a{i}]'; fl.append(c); (gio if o.get('giong') else labs).append(f'[a{i}]')
+    if gio:      # có giọng đọc ('giong': True): nhạc + tiếng sân khấu tự hạ xuống lúc đọc
+        fl.append(''.join(labs) + f'amix=inputs={len(labs)}:normalize=0[nen]'); fl.append(''.join(gio) + f'amix=inputs={len(gio)}:normalize=0,aformat=channel_layouts=stereo,asplit[g1][g2]'); fl.append('[g1]apad[gk]')
+        fl.append('[nen]aformat=channel_layouts=stereo[ns];[ns][gk]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=500[nh]'); fl.append('[nh][g2]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]')
+    else: fl.append(''.join(labs) + f'amix=inputs={len(labs)}:normalize=0,alimiter=limit=0.95[a]')
     args += ['-filter_complex', ';'.join(fl), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', str(dur), out]
     subprocess.run(args, check=True)
 

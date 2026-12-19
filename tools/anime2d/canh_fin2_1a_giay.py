@@ -68,4 +68,8 @@ def frame(f):
     im = canh(f); return trang(im, 1 - f / 12) if f < 12 else im
 s_ = lambda f: f / FPS
 CUES = [('nhac_chien', 0, 1.0, {'len': 15.0}), ('l2p_whoosh', s_(12), .18, {'len': 1.4, 'fout': .6}), ('l2p_rumble', s_(60), .22, {'len': 2.0, 'fout': .8})] + [('lb_swish', s_(t), .28, {}) for t in (120, 135, 150, 180, 195, 210)] + [('ltv_click', s_(240 + 15 * k), .4, {}) for k in range(4)] + [('se_impact_stop', s_(345), .9, {}), ('cine_deep_impact', s_(345), .55, {'len': .62, 'fout': .2})]
+# (anh 19/12 tối) giọng đọc tiếng Anh (Dota Voice) + phụ đề khớp từng câu
+SUBS_1A, GIONG = doc_giong([(52, 1, 'Behind every war in the meme world, there was always one smile.'),
+             (190, 2, 'Now both sides march into the last battle.')]); CUES += GIONG
+frame = phu_de(frame, SUBS_1A)
 if __name__ == '__main__': run('fin2_1a_giay', SH, frame, CUES)

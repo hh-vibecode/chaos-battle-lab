@@ -94,3 +94,10 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - (19/12 16:30) Chạy tuần tự bằng script nháp (đợi khung, nối `--noi-tu`, rút `<so>_kcuoi.png`, đẩy Lab `doan-N` + R2 `fin2-1fg/6/<so>.mp4`). Đã soát từng clip bằng tấm 12 khung. Làm lại 3 clip: 6B-1 (Kling vẽ thêm đồng xu vàng lạ) → 6B-2 nối lại theo (quả cầu lơ lửng có xúc tu, bỏ chuyện quả cầu nằm đất), 6D-2 (cận mặt bị cam → khung đầu cận mặt riêng `6/6D-2b.png`, không nối). Tổng sổ tháng $22,98 / trần $25.
 - Điểm anh cần nhìn: 6B-2 nhịp CLAP Kling vẽ 2 nắm tay đen cụng nhau (không phải 2 bàn tay vỗ); 6A-1 mắt Friend con ngươi dọc (nhỏ); 6C-3 mắt Friend loé màu 1 thoáng trong đoạn đen trắng.
 - Còn: màn giấy 6E (THE END) + bản nối "Cả phần 6" khi anh duyệt → rồi ghép full + 4K 1 lần.
+
+### 19/12 chiều tối — làm lại 6B + giọng đọc
+- 6B–6C bản có màu: 7/8 clip đã chạy; 6C-4 CHƯA chạy vì fal hết tiền (403). Anh chê 6B-2 "đi ngược, không có aura" → vẽ lại 4 khung đầu 6B (`6B-1g, 2h, 3h, 4h`), sửa câu lệnh: quả cầu luôn bên phải, mèo luôn đi về phía nó, aura ở mọi nhịp. Bản cũ trên máy: `6B-<n>_cu.mp4`.
+- CHỜ: anh nạp fal + gật chạy lại 6B-1…6B-4 ($1,28) và 6C-4 ($0,39). Lệnh: `python3 tools/anime2d/fin2_1fg/chay6.py 6B-1,6B-2,6B-3,6B-4,6C-4`.
+- Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
+- Lúc dựng: 6A-8 chỉ lấy 2 giây đầu; số sức mạnh trên đầu Boxing Cat chèn bằng code (tăng dần → ∞ cuối 6C-1).
+

@@ -83,8 +83,8 @@ def chay():
             duoi = ma.split('/')[1]; N = p['nhip']; giay = N[-1][1]; assert all(a[1] == b[0] for a, b in zip(N, N[1:])), 'mốc giây hở ' + p['so']
             row = dict(so=p['so'], ten=p['ten'], giay=giay, keys=[], tt='cho', tl=[{'tu': n[0], 'den': n[1], 'ke': n[2], 'may': n[3]} for n in N]); dua = lambda muc, f, ten: lab('dua', canh, muc, os.path.join(O, f), '--ten', ten) if p['so'] in anh or 'het' in anh else None
             if 'giay' in p:
-                row.update(model='Sân khấu giấy', usd=0, video='doan-giay'); print(p['so'], len(N), 'nhịp /', giay, 's · miễn phí')
-                if not thu: dua('doan-giay', p['giay'], 'Đoạn kịch ' + p['so'][:2])
+                row.update(model='Sân khấu giấy', usd=0, video=(mg := 'doan-' + duoi if duoi.startswith('giay') else 'doan-giay')); print(p['so'], len(N), 'nhịp /', giay, 's · miễn phí')
+                if not thu: dua(mg, p['giay'], 'Đoạn kịch ' + (p['so'] if mg != 'doan-giay' else p['so'][:2]))
             else:
                 en = (f"[GLOBAL VISUAL DIRECTION]\n@image_1 is the first frame" + (' and @image_2 the last frame' if p.get('cuoi') else '') + f": keep the CHARACTERS exactly as drawn there (faces, colours, outfits, proportions) and follow the art style; everything else (background, rocks, effects, camera, composition) is only a guide and may change freely to fit the action. {giay:g}-second " + p.get('look', LOOK) + "\nSCREEN DIRECTION: " + p['map'] + "\n\n[CHARACTER LOCK] (nobody else appears)\n" + '\n'.join(p['lock'])
                       + "\n\n[TIMESTAMPED CHOREOGRAPHY]\n" + '\n'.join(f"{n[0]:.1f}–{n[1]:.1f}s: {n[4]}" for n in N) + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + ' ' + EXC + '\n'); assert len(en) <= MAX, (p['so'], 'quá dài', len(en))

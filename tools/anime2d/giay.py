@@ -131,3 +131,36 @@ class San:
                 ImageDraw.Draw(base).rectangle([0, y + h - px(5), W, H * 2] if loi else [0, -H, W, y + px(5)], fill=(20, 15, 15))     # lợi đen phía sau hàm
         base = Image.fromarray((np.asarray(base).astype(np.float32) * (1 - s.sh * .68)).clip(0, 255).astype(np.uint8)); base.paste(s.khung, (0, 0), s.khung)
         n = rng(q(f) + 5).normal(0, 3.0, (H, W)).astype(np.float32)[..., None]; return Image.fromarray((np.asarray(base).astype(np.float32) * s.vig + n).clip(0, 255).astype(np.uint8))
+
+# ---------------- phụ đề dẫn chuyện (anh 19/12 tối: phần đầu, "3 ngày sau", cảnh kết; giọng đọc anh lồng sau) ----------------
+_FONT = '/System/Library/Fonts/Supplemental/Georgia Italic.ttf'
+_FC = {}
+def phu_de(frame_fn, subs, y=.962, co=.046, mo=8):
+    """bọc hàm frame: subs = [(khung đầu, khung cuối, 'câu')]. Chữ ngà viền mực, giữa dưới sân, hiện / tắt dần `mo` khung. Câu dài tự xuống 2 dòng."""
+    def f_(f):
+        im = frame_fn(f)
+        for a, b, t in subs:
+            if not (a <= f < b): continue
+            al = min(1.0, (f - a) / mo, (b - f) / mo); n = round(H * co)
+            fo = _FC.get(n) or _FC.setdefault(n, ImageFont.truetype(_FONT, n))
+            dong = [t] if fo.getlength(t) < W * .78 else None
+            if not dong:
+                w_ = t.split(); best = min(range(1, len(w_)), key=lambda i: abs(fo.getlength(' '.join(w_[:i])) - fo.getlength(' '.join(w_[i:]))))
+                dong = [' '.join(w_[:best]), ' '.join(w_[best:])]
+            im = im.convert('RGBA'); l = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(l); lh = n * 1.22
+            for i, s in enumerate(dong):
+                d.text((W / 2, H * y - (len(dong) - 1 - i) * lh), s, font=fo, anchor='ms', fill=GIAY + (255,), stroke_width=max(2, round(n * .12)), stroke_fill=MUC + (255,))
+            l.putalpha(l.getchannel('A').point(lambda v: int(v * al))); im.alpha_composite(l); im = im.convert('RGB')
+        return im
+    return f_
+
+def doc_giong(ds, vol=1.0):
+    """GIỌNG ĐỌC + PHỤ ĐỀ khớp nhau. ds = [(khung bắt đầu đọc, số câu, 'chữ'[, khung tắt chữ muộn nhất])] → (subs cho phu_de, cues cộng vào CUES). File giọng: giong/fin2_<số>.m4a (Dota Voice, MiniMax, anh 19/12)."""
+    import subprocess
+    subs, cues = [], []
+    for f0, so, chu, *het in ds:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giong', 'fin2_%02d.m4a' % so)
+        dai = float(subprocess.run([a2d.ffmpeg().replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+        subs.append((f0 - 4, min([round(f0 + dai * FPS) + 10] + het), chu)); cues.append((p, f0 / FPS, vol, {'giong': True}))
+    subs = [(x, min(y, subs[i + 1][0]) if i + 1 < len(subs) else y, t) for i, (x, y, t) in enumerate(subs)]      # hai câu sát nhau: câu trước tắt rồi câu sau mới hiện
+    return subs, cues
