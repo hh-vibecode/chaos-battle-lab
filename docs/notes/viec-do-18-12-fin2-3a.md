@@ -113,7 +113,7 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Phần 2 xem thử nối lại với 2B mới (61s): 2A 265 khung + 2B mới 739 khung (bỏ khung cuối, trùng khung mở 2C) + 2C ĐỦ 462 khung. Bản cũ cắt ranh giới phần 2 / 3 sớm 1,25s làm 2C hụt cú quật, dính sang đầu phần 3 → ranh giới đúng là 162.5s, đã sửa cả `phan-2`, `phan-3`.
 - Anh duyệt xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
 
-## 11. AFTER CREDIT 15s sau THE END (anh 19/12 khuya) — CHỜ ANH DUYỆT KHUNG + TIMELINE
-- Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_ac.py` (AC-1/2/3, 5s mỗi clip, $0,75). Khung `out/fin2-1fg/ac/e1…e5.png`, R2 `fin2-1fg/ac/`. Lab thẻ `f2-7`.
-- Nội dung: chiều không gian tận cùng → Supreme Cat + Bread Cat + Flower Cat + The Void dùng sức mạnh vũ trụ giữ 3 khe nứt · khe TRẮNG: xích đã đứt, nửa đầu rồng xương của Sans (`SX_BLASTER_HD`) ló ra · khe ĐỎ: cửa đã mở, bên trong có thế giới mang biểu tượng tam giác một mắt rực đỏ · khe VÀNG: còn xích, có thứ đập cửa liên tục → ổ khoá nứt → đen màn.
+## 11. AFTER CREDIT 15s sau THE END (anh 19/12 khuya, sửa lần 2) — CHỜ ANH DUYỆT KHUNG + TIMELINE
+- Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_ac.py`: 4 clip AC-1…4 (4 + 4 + 3 + 4 = 15s, $0,75). Khung `out/fin2-1fg/ac/`: `e1` (không gian xa) → `e2d` (4 con quay lưng nhìn 3 cổng) → `e3e` (cổng rồng) · `e4b` (cổng đỏ) · `e5c` (cổng vàng). R2 `fin2-1fg/ac/`, Lab `f2-7`. Anh gật thì chạy: `python3 tools/anime2d/fin2_1fg/chay6.py AC-1,AC-2,AC-3,AC-4 --kh kehoach_ac`.
+- Anh dặn lần 2: 4 con CHỈ ĐỨNG YÊN Ở XA nhìn 3 cổng (không gồng sức mạnh, không dây vàng) → zoom sát từng cổng; trước cổng KHÔNG có mèo bé. Cổng trắng = **3 đầu rồng xương** của Sans cố trồi ra, húc vào xích, xích còn giữ. Cổng đỏ, cổng vàng giữ nguyên hình cũ.
 - ⛔ LUẬT (anh): 4 con này là GOD, KHÔNG được đứng trong chiến trường Final 2. Đã rà 19/12: 1A, 1B, 5A, phần 6 không có con nào. Chỉ hiện từ trên trời đúng kịch bản anh: Flower Cat trên mây (3B), Bread Cat trên mây rót năng lượng (5D-1); ký ức 4B là Supreme GIẢ.
