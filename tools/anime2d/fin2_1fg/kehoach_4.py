@@ -86,7 +86,7 @@ def chay():
                 row.update(model='Sân khấu giấy', usd=0, video='doan-giay'); print(p['so'], len(N), 'nhịp /', giay, 's · miễn phí')
                 if not thu: dua('doan-giay', p['giay'], 'Đoạn kịch ' + p['so'][:2])
             else:
-                en = (f"[GLOBAL VISUAL DIRECTION]\n@image_1 is the first frame: follow its exact art style, colours and characters. {giay:g}-second " + LOOK + "\nSCREEN DIRECTION: " + p['map'] + "\n\n[CHARACTER LOCK] (nobody else appears)\n" + '\n'.join(p['lock'])
+                en = (f"[GLOBAL VISUAL DIRECTION]\n@image_1 is the first frame: follow its exact art style, colours and characters. {giay:g}-second " + p.get('look', LOOK) + "\nSCREEN DIRECTION: " + p['map'] + "\n\n[CHARACTER LOCK] (nobody else appears)\n" + '\n'.join(p['lock'])
                       + "\n\n[TIMESTAMPED CHOREOGRAPHY]\n" + '\n'.join(f"{n[0]:.1f}–{n[1]:.1f}s: {n[4]}" for n in N) + "\n\n[SOUND & EXCLUSION]\n" + p['snd'] + ' ' + EXC + '\n'); assert len(en) <= MAX, (p['so'], 'quá dài', len(en))
                 open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en); usd = round(giay * GIA + 1e-9, 2); tong += usd; print(p['so'], len(en), 'ký tự ·', len(N), 'nhịp /', giay, f's · ${usd:.2f}')
                 row.update(model='Kling 4.5 · nháp 480p', usd=usd, cau_en=en, keys=['dau-' + duoi] + (['cuoi-' + duoi] if p.get('cuoi') else []))
