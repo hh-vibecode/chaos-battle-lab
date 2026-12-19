@@ -1,4 +1,5 @@
 # Final Part 2 · Cảnh 2 — Chaos Chill Guy dùng 4 đoạn UNO No Mercy (anh dặn 14/12/2026)
+> 🆕 (anh 19/12) "KHÔNG CẦN DÙNG HẾT", mà là HỌC cách nó slow, vận lực, hiệu ứng xung quanh → đã đưa vào câu lệnh Kling 2B (`tools/anime2d/fin2_1fg/kehoach_2b.py`, biến `ART`), thay cách cắt khung / thay người bên dưới.
 
 ## Anh dặn (nguyên ý)
 - Đoạn Chill hoá **Chaos** (cảnh 2) phải **CHÊM ĐƯỢC CẢ 4 PHÂN ĐOẠN "UNO No Mercy"** trong Kho VFX của Lab.
