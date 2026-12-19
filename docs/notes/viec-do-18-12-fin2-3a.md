@@ -107,3 +107,7 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
 - Lúc dựng: 6A-8 chỉ lấy 2 giây đầu.
 
+## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — CHỜ ANH DUYỆT 4 KHUNG + TIMELINE
+- Kế hoạch + câu lệnh: `tools/anime2d/fin2_1fg/kehoach_2b.py`. 3 clip, 27 giây, $1,32: 2B-1 Chill hoá Chaos 7s (mở có màu như cuối 2A, lúc đứt xích màu bị hút sạch thành đen trắng) · 2B-2 giẫm vỡ đất lấy đà, xuyên sóng đẩy, đấm vỡ khiên 10s · 2B-3 đánh văng xuyên 3 toà nhà 10s, KẾT ĐÚNG khung mở 2C (`2b/2c-dau.png`).
+- Khung trên R2 `fin2-1fg/2b/` (a1, a2, b1, c1). Anh gật thì chạy: `python3 tools/anime2d/fin2_1fg/chay6.py 2B-1,2B-2,2B-3 --kh kehoach_2b`.
+- Xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
