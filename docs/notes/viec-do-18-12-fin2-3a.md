@@ -78,7 +78,7 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Tiền: sổ máy ghi tháng 12 đã tiêu $9.75 trước phần 5 (con số $16.1 ghi trước đây là SAI), 12 clip = $4.26.
 - ✅ Bản nối thử anh xem + duyệt: `out/fin2-1fg/phan/phan-5.mp4` (= Desktop `Final 2/5 - ca phan 5 noi lien (720p).mp4`, phần 1–4 cũng có bản `N - ca phan N noi lien (720p).mp4`), dựng bằng scratchpad `noi5.sh`. ĐIỂM CẮT (giây, dùng lại khi ghép 4K): 5A 0–23 · 5B-1 0–7.95 · 5B-2 0–5.0 · 5B-3 0–3.95 · 5B-4 0–9.7 · 5B-5 0–8.95 · 5C-1 0–4.95 · 5C-2 0–8.4 · 5D-1 0–6.95 · 5D-2 0–7.95 (giữ cú trăng vỡ chớp trắng) · 5D-3 1.6–7.8 (bỏ đoạn trăng còn nguyên khối) · 5D-4 0–7.6 · 5D-5 0–4.0. Tiếng clip Kling nâng ~6 dB cho ngang kịch giấy.
 - Clip gốc trên R2 `fin2-1fg/5/` (12 clip + `5a-giay.mp4`); bản sao xem ở Desktop `Final 2/5 - clip Kling (nhap)/`.
-- Lab: mỗi nhóm có thẻ "Phần N · Cả phần nối liền" (mã `f2-1`…`f2-5`, tự đứng đầu nhóm) mang video cả phần 720p (`out/fin2-1fg/phan/phan-N.mp4`). Anh 19/12: phần nào duyệt xong thì nối cả phần đưa lên đầu nhóm. Phần 1–3 cắt từ bản xem nhanh nửa đầu (ranh giới 111.625s và 161.25s; phần 1 còn 1B CŨ, bản cuối thay 1B mới), phần 3 thêm bó hoa + cột điện, phần 4 nối 7 đoạn từ R2.
+- Lab: mỗi nhóm có thẻ "Phần N · Cả phần nối liền" (mã `f2-1`…`f2-5`, tự đứng đầu nhóm) mang video cả phần 720p (`out/fin2-1fg/phan/phan-N.mp4`). Anh 19/12: phần nào duyệt xong thì nối cả phần đưa lên đầu nhóm. Phần 1–3 cắt từ bản xem nhanh nửa đầu (ranh giới 111.625s và 162.5s; phần 1 còn 1B CŨ, bản cuối thay 1B mới), phần 3 thêm bó hoa + cột điện, phần 4 nối 7 đoạn từ R2.
 - Lúc ghép nhớ: cắt ~1 giây cuối 5B-2 (khung từ trên xuống, trống, Friend trông nhỏ) · 5C-2 sau khi haki rút, chân Doge vẫn đen (Kling tưởng là quần), 3 giây cuối gần đứng yên → cắt ngắn · 5B-1 thừa 1 mặt trời vàng ở vài khung.
 
 ## 9. PHẦN 6 (anh 19/12: "làm xong chủ động build luôn kịch bản các thứ cho phần 6, t lên check cả 2 phần luôn") — ✅ ĐÃ CHẠY ĐỦ 20 CLIP KLING (19/12 chiều, anh: "làm full phần 6 đi t xem lại sau"), CHỜ ANH XEM TRÊN LAB
@@ -107,10 +107,11 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
 - Lúc dựng: 6A-8 chỉ lấy 2 giây đầu.
 
-## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — CHỜ ANH GẬT 5 CLIP ($1,51)
+## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — ĐÃ CHẠY ĐỦ 5 CLIP ($1,51), CHỜ ANH XEM BẢN NỐI
 - Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_2b.py`: **2B-1a/b** Chill hoá Chaos 9s (6 + 3, 2B-1b chỉ đơn giản là nó bước ra; khung đầu `a3` mắt TỨC GIẬN, có màu; 1–1,5s đầu đổi hết sang đen trắng; nối tại `kd` = khung cọ ác quỷ kiểu Gon nổi điên) · **2B-3a/b/c** combat 22s liền mạch (8 + 7 + 7), mở = khung cuối 2B-1b (`a2`), kết = khung mở 2C (`2c-dau`), nối qua 2 khung art `k1` (nắm đấm chạm khiên, thế giới chia đôi đen / trắng) và `k2` (lơ lửng trước mặt trời trắng). 3 cú chậm, 3 cú vụt + dư chấn đến muộn (anh dặn).
-- Khung trên R2 `fin2-1fg/2b/`. Anh gật thì chạy: `python3 tools/anime2d/fin2_1fg/chay6.py 2B-1a,2B-1b,2B-3a,2B-3b,2B-3c --kh kehoach_2b`.
-- Xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
+- Khung + clip trên R2 `fin2-1fg/2b/`. Nối: `python3 tools/anime2d/fin2_1fg/noi_2b.py` (điểm cắt trong `CAT`, bỏ 1 khung trùng đầu clip sau) → `out/fin2-1fg/phan/canh-2b.mp4` 30,83s (R2 cùng đường dẫn, Lab `f2-2b` bản 3, Desktop `2B moi`).
+- Phần 2 xem thử nối lại với 2B mới (61s): 2A 265 khung + 2B mới 739 khung (bỏ khung cuối, trùng khung mở 2C) + 2C ĐỦ 462 khung. Bản cũ cắt ranh giới phần 2 / 3 sớm 1,25s làm 2C hụt cú quật, dính sang đầu phần 3 → ranh giới đúng là 162.5s, đã sửa cả `phan-2`, `phan-3`.
+- Anh duyệt xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
 
 ## 11. AFTER CREDIT 15s sau THE END (anh 19/12 khuya) — CHỜ ANH DUYỆT KHUNG + TIMELINE
 - Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_ac.py` (AC-1/2/3, 5s mỗi clip, $0,75). Khung `out/fin2-1fg/ac/e1…e5.png`, R2 `fin2-1fg/ac/`. Lab thẻ `f2-7`.
