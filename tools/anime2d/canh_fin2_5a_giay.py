@@ -154,4 +154,5 @@ CUES = [('nhac_tan', 0, 1.0, {'len': 23.0}), ('lb_swish', s_(3), .5, {}), ('ltv_
 SUBS_5A, GIONG = doc_giong([(74, 4, 'Three days later, nothing was left but ruins and the fallen.'),
              (384, 5, 'Those still standing had one last chance to end it.')]); CUES += GIONG
 frame = phu_de(frame, SUBS_5A)
+SH, frame, TUA = nhanh(SH, frame)      # anh: cảnh kể chuyện nhanh thêm 15%, giọng nhanh theo
 if __name__ == '__main__': run('fin2_5a_giay', SH, frame, CUES)

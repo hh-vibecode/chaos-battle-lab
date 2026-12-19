@@ -154,6 +154,10 @@ def phu_de(frame_fn, subs, y=.962, co=.046, mo=8):
         return im
     return f_
 
+def nhanh(sh, frame_fn, k=1.15):
+    """TUA NHANH cả cảnh k lần (anh 19/12 khuya: cảnh kể chuyện có giọng đọc nhanh thêm 15%, hình + giọng khớp nhau). Đặt CUỐI file cảnh: SH, frame, TUA = nhanh(SH, frame). Mốc khung / CUES vẫn viết theo nhịp gốc; xuat_nhanh.py tua tiếng theo TUA (giữ tông)."""
+    n = round(sh.total / k); cuoi = sh.total - 1
+    return a2d.Shots([('tua', n)]), (lambda f: frame_fn(min(cuoi, round(f * k)))), k
 def doc_giong(ds, vol=1.0):
     """GIỌNG ĐỌC + PHỤ ĐỀ khớp nhau. ds = [(khung bắt đầu đọc, số câu, 'chữ'[, khung tắt chữ muộn nhất])] → (subs cho phu_de, cues cộng vào CUES). File giọng: giong/fin2_<số>.m4a (Dota Voice, MiniMax, anh 19/12)."""
     import subprocess

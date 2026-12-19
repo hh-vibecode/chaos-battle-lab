@@ -72,4 +72,5 @@ CUES = [('nhac_chien', 0, 1.0, {'len': 15.0}), ('l2p_whoosh', s_(12), .18, {'len
 SUBS_1A, GIONG = doc_giong([(52, 1, 'Behind every war in the meme world, there was always one smile.'),
              (190, 2, 'Now both sides march into the last battle.')]); CUES += GIONG
 frame = phu_de(frame, SUBS_1A)
+SH, frame, TUA = nhanh(SH, frame)      # anh: cảnh kể chuyện nhanh thêm 15%, giọng nhanh theo
 if __name__ == '__main__': run('fin2_1a_giay', SH, frame, CUES)

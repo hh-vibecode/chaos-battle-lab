@@ -16,5 +16,6 @@ if __name__ == '__main__':
         for b in P.imap(_ve, range(n), chunksize=4): p.stdin.write(b)
     p.stdin.close()
     if p.wait(): raise SystemExit('ffmpeg lỗi')
-    a2d.mix(raw, M_.CUES, out, n / a2d.FPS); os.remove(raw); tam = out[:-4] + '.dem.mp4'     # đệm tiếng cho dài bằng hình
-    subprocess.run([a2d.ffmpeg(), '-y', '-loglevel', 'error', '-i', out, '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t', str(n / a2d.FPS), tam], check=True); os.replace(tam, out); print('xong', out, n, 'khung')
+    k = getattr(M_, 'TUA', 1); a2d.mix(raw, M_.CUES, out, n * k / a2d.FPS);      # TUA (giay.nhanh): trộn theo nhịp gốc rồi tua tiếng, giữ tông
+    os.remove(raw); tam = out[:-4] + '.dem.mp4'     # đệm tiếng cho dài bằng hình
+    subprocess.run([a2d.ffmpeg(), '-y', '-loglevel', 'error', '-i', out, '-c:v', 'copy', '-af', (f'atempo={k},' if k != 1 else '') + 'apad', '-c:a', 'aac', '-b:a', '192k', '-t', str(n / a2d.FPS), tam], check=True); os.replace(tam, out); print('xong', out, n, 'khung')

@@ -73,4 +73,5 @@ SUBS_6E0, GIONG = doc_giong([(12, 6, 'In the end, after all the schemes, the bet
                              (274, 8, 'the memes finally banished Friend to another dimension.'), (398, 9, 'No one knows for how long.'),
                              (474, 10, 'But at least, they had bought themselves time to prepare.')]); CUES += GIONG
 frame = phu_de(frame, SUBS_6E0)
+SH, frame, TUA = nhanh(SH, frame)      # anh: cảnh kể chuyện nhanh thêm 15%, giọng nhanh theo
 if __name__ == '__main__': run('fin2_6e0_giay', SH, frame, CUES)

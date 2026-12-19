@@ -100,9 +100,10 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - ✅ (tối) 6B-1, 6B-2, 6B-3 chạy lại XONG, đã soi (đi về phía quả cầu, có aura). 6B-4 KHÔNG chạy lại: dùng clip cũ `6B-4_cu.mp4` giây 2–8 (đã cắt sẵn thành `6B-4.mp4` 6s, R2 + Lab).
 - ✅ 6C-4: lần 1 bị fal chặn 422, câu lệnh viết lại 6s hiền hơn chạy qua, đạt ($0,29).
 - ✅ Bản nối cả phần 6 (2 phút 57, đủ clip): `python3 tools/anime2d/fin2_1fg/noi_6.py` (điểm cắt nằm trong `CAT`) → `out/fin2-1fg/phan/phan-6.mp4` + R2 cùng đường dẫn + Lab thẻ `f2-6` + Desktop.
-- Số sức mạnh: `tools/anime2d/so_manh.py <clip> vào.mp4 ra.mp4`, vị trí ở `so_manh.json` (6B-1 → 6C-1).
-- ⏳ (19/12 khuya, anh chê) 2 CLIP MỚI chờ anh gật: **6C-1b** (6s, $0,29: nhìn từ sau lưng, tích lực tay sau → móc lên) + **6C-2b** (5s, $0,25: ngoài vũ trụ quả cầu nứt, Friend thoát ra nửa người; khung đầu `6/6C-2b.png`, khung cuối = `6/6C-3e.png`). Lệnh: `python3 tools/anime2d/fin2_1fg/chay6.py 6C-1b,6C-2b`.
-  Thứ tự nối mới: 6B-4 → 6C-1b 0–1,6 → 6C-1 1,5–3,0 (dòng sáng trên chiến trường) → 6C-1b 1,6–6 → 6C-2 4,5–12 → 6C-2b → 6C-3 → 6C-4. Số ∞ chuyển sang 6C-1b từ giây 2,8 (thêm mục trong `so_manh.py` + `so_manh.json`).
+- ⛔ (anh 19/12 khuya) BỎ HẲN số sức mạnh trên đầu Boxing Cat, cả ∞ — không chèn vào bản nối lẫn bản 4K (công cụ `so_manh.py` đã xoá, còn trong git 1 bản cũ).
+- ✅ 6C-1b (cú đấm nhìn từ sau lưng, tích lực tay SAU) xong, đạt. ⏳ **6C-2b** (5s, $0,25: quả cầu nứt, Friend thoát ra nửa người) ANH ĐÃ GẬT, chưa chạy được vì fal hết tiền (403) → anh nạp xong: `python3 tools/anime2d/fin2_1fg/chay6.py 6C-2b` rồi `noi_6.py` (tự chèn vào giữa 6C-2 và 6C-3).
+  Điểm cắt anh chốt: 6B-4 chỉ tới vệt vàng (2,9s) rồi cắt sang 6C-1b · 6C-2 bỏ 5s đầu · 6C-1 chỉ lấy 1,5–3,0s. Tất cả nằm trong `CAT` của `noi_6.py`.
+- ✅ (anh 19/12 khuya) CẢNH KỂ CHUYỆN có giọng đọc nhanh thêm 15%, hình + giọng + phụ đề cùng tua: `SH, frame, TUA = nhanh(SH, frame)` cuối 4 file 1A, 1B, 5A, 6E-0 (`giay.py`); `giay-sub/` đã là bản nhanh (13,0 · 17,1 · 20,0 · 22,0 giây). File giọng `giong/` giữ tốc độ gốc, đừng tua thêm lần nữa.
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
-- Lúc dựng: 6A-8 chỉ lấy 2 giây đầu; số sức mạnh trên đầu Boxing Cat chèn bằng code (tăng dần → ∞ cuối 6C-1).
+- Lúc dựng: 6A-8 chỉ lấy 2 giây đầu.
 

@@ -32,6 +32,7 @@ description: SÂN KHẤU GIẤY TỐI — cách làm MỌI CẢNH KỂ CHUYỆN 
 | `buoc(g, T, x0, x1)` | đi nhún kiểu rối → x, độ nhún, góc nghiêng |
 | `tha(g, T, y0, y1)` | thả từ trên xuống bằng dây, nảy nhẹ |
 | `lat(t, cũ, mới)` | lật giấy để đổi dáng (12 nhịp) |
+| `SH, frame, TUA = nhanh(SH, frame)` | (anh 19/12) cảnh có GIỌNG ĐỌC nhanh thêm 15%, hình + giọng + phụ đề cùng tua; đặt cuối file, mốc khung vẫn viết theo nhịp gốc |
 | `q(f, 3)` / `rung(f, seed, k)` | giữ nhịp 1/3 / nét tay xê dịch nhẹ |
 
 ## Bộ sân đã có
