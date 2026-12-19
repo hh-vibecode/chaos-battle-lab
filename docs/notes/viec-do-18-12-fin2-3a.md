@@ -107,7 +107,7 @@ Sổ Windows (`out/kling-log.json`): tháng 12 đã tiêu **$6.37 / $20** (3A = 
 - Giọng đọc + phụ đề tiếng Anh: XONG 1A, 1B, 5A và cảnh kịch kết mới `canh_fin2_6e0_giay.py` (ngay trước THE END). Bản xuất: `out/fin2-1fg/giay-sub/`. LÚC GHÉP CẢ PHIM dùng các bản này thay bản cũ.
 - Lúc dựng: 6A-8 chỉ lấy 2 giây đầu.
 
-## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — CHỜ ANH GẬT 5 CLIP ($1,56)
-- Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_2b.py`: **2B-1a/b** Chill hoá Chaos 10s (6 + 4; khung đầu `a3` mắt TỨC GIẬN, có màu; 1–1,5s đầu đổi hết sang đen trắng; nối tại `kd` = khung cọ ác quỷ kiểu Gon nổi điên) · **2B-3a/b/c** combat 22s liền mạch (8 + 7 + 7), mở = khung cuối 2B-1b (`a2`), kết = khung mở 2C (`2c-dau`), nối qua 2 khung art `k1` (nắm đấm chạm khiên, thế giới chia đôi đen / trắng) và `k2` (lơ lửng trước mặt trời trắng). 3 cú chậm, 3 cú vụt + dư chấn đến muộn (anh dặn).
+## 10. 2B LÀM LẠI bằng Kling (anh 19/12 khuya: bản cũ dựng model khác) — CHỜ ANH GẬT 5 CLIP ($1,51)
+- Kế hoạch: `tools/anime2d/fin2_1fg/kehoach_2b.py`: **2B-1a/b** Chill hoá Chaos 9s (6 + 3, 2B-1b chỉ đơn giản là nó bước ra; khung đầu `a3` mắt TỨC GIẬN, có màu; 1–1,5s đầu đổi hết sang đen trắng; nối tại `kd` = khung cọ ác quỷ kiểu Gon nổi điên) · **2B-3a/b/c** combat 22s liền mạch (8 + 7 + 7), mở = khung cuối 2B-1b (`a2`), kết = khung mở 2C (`2c-dau`), nối qua 2 khung art `k1` (nắm đấm chạm khiên, thế giới chia đôi đen / trắng) và `k2` (lơ lửng trước mặt trời trắng). 3 cú chậm, 3 cú vụt + dư chấn đến muộn (anh dặn).
 - Khung trên R2 `fin2-1fg/2b/`. Anh gật thì chạy: `python3 tools/anime2d/fin2_1fg/chay6.py 2B-1a,2B-1b,2B-3a,2B-3b,2B-3c --kh kehoach_2b`.
 - Xong: thay 2B trong `canh_nua_dau.json` + phóng 4K lại riêng 2B (cảnh cũ `studio/goc/f2-2b/video-v2.mp4`, 21s).
