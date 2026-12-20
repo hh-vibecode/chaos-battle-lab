@@ -91,7 +91,7 @@ def chay():
                 open(f"{D}/{p['so']}.en.txt", 'w', encoding='utf-8').write(en); usd = round(giay * GIA + 1e-9, 2); tong += usd; print(p['so'], len(en), 'ký tự ·', len(N), 'nhịp /', giay, f's · ${usd:.2f}')
                 co = lambda f: f and os.path.exists(os.path.join(O, f))          # (19/12) chưa có khung (chờ khung cuối clip trước) → vẫn lên Lab, ghi 'chờ'
                 row.update(model='Kling 4.5 · nháp 480p', usd=usd, cau_en=en, keys=(['dau-' + duoi] if co(p['dau']) else []) + (['cuoi-' + duoi] if co(p.get('cuoi')) else []))
-                if p['dau'] and not co(p['dau']): row['ten'] += ' · khung đầu: chờ clip trước xong'
+                if p['dau'] and not co(p['dau']): row['ten'] += ' · khung đầu: ' + p.get('cho', 'chờ clip trước xong')
                 if not thu and co(p['dau']): dua('dau-' + duoi, p['dau'], 'Khung đầu ' + p['so'])
                 if not thu and co(p.get('cuoi')): dua('cuoi-' + duoi, p['cuoi'], 'Khung cuối ' + p['so'])
                 clip = f"{D}/{p['so']}.mp4"                                      # clip Kling đã tạo: --clip 4A-1,… = đẩy bản mới; đã có file thì luôn gắn vào phân đoạn
