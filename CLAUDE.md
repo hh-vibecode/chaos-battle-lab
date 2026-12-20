@@ -20,6 +20,8 @@
 Mẫu đã chạy: cảnh 1C Kling v3 (`prompts/kich-ban/fin2-1c-t2v.md`). Đã thử và LOẠI 17/12: 1 clip AI dài tự làm chỉ với ảnh mẫu + nền (Seedance — nét phẳng, máy đứng; Kling chỉ tả chữ — sai mặt); bộ key GPT nhạt, bệt cảnh 1G cũ. Clip triệu hồi 1E (HappyWan) anh duyệt dùng trong phim.
 Chi tiết khi cần: `docs/notes/lam-phim.md` (gốc) · skill `anime-2d`, `dung-phim`, `kling-prompt` · `meme-anime-lab/playbook/luat.md` · Final Part 2: `prompts/kich-ban/fin2-canh.json`, key mẫu đạt `tools/anime2d/ref/fin2/key1ef_01…11.webp`.
 
+💸 (anh 20/12, nhắc nhiều lần) **CÁI GÌ LIÊN QUAN TỚI TIỀN PHẢI ĐƯỢC ANH DUYỆT RIÊNG** kèm giá, kể cả bản thử vài cent: clip Kling, ảnh fal (Nano Banana…), mọi API trả phí. Câu "làm đi", "vẽ test", "còn free không" KHÔNG phải cho phép trả tiền → báo giá, hỏi, DỪNG chờ.
+
 ## Việc khác + việc dở
 Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/notes/films.md` · mẫu comment YouTube: `docs/notes/youtube-comment.md` · funny tips từng meme cho mô tả video: `docs/notes/youtube-funny-tips.md` · luật gốc đầy đủ (ví dụ, lời anh dặn): `docs/notes/rules-full.md`.
 🍎 **Mac chưa cài luồng làm phim** (từ khi làm phim trên PC, Mac chỉ update game + nhân vật): phiên Mac đọc `docs/notes/luong-phim-blender.md` mục 2 rồi cài TRƯỚC khi làm phim. VFX nổ / khói / lửa lớn = mô phỏng Blender (`tools/blender/`, cùng file đó mục 4).
