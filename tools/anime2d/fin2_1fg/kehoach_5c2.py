@@ -10,9 +10,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kehoach_5 as k5
 k4 = k5.k4
 GIANT, DOGE = k5.GIANT, k5.DOGE
-JON = ("- THE SWORDSMAN DOG: a small slim shiba dog standing upright like a person, golden-orange fur, cream-white muzzle, cheeks and chest, small black nose, "
-       "calm half-closed sleepy eyes, mouth closed, face never changes. A wide conical pale-yellow woven straw hat tilted low over his eyes, a long dark blue-teal cloak "
-       "knotted under his chin, a brown belt, one katana in a black scabbard at his left hip. Two arms, two legs, a short curled tail. He is tiny next to the giant.")
+JON = ("- THE SWORDSMAN DOG (the chubby shiba from the model sheet): real dog anatomy, round pear-shaped chubby body, red-orange fur with a darker reddish patch on the shoulder, "
+       "cream-white muzzle, cheeks and chest, small black nose, small narrow sleepy squinting eyes and a tiny shy smirk, face never changes. A wide conical pale-yellow woven straw hat "
+       "sitting low, a long dark blue-teal cloak knotted under his chin, a brown belt, one katana in a black scabbard on his left side, a curled fluffy tail. He runs on all four legs "
+       "and rises onto his short hind legs only to draw and cut. Never a human body. He is tiny next to the giant.")
 WIND = " His wind is pale cyan-white, drawn as sharp swirling streaks, never pink."
 P = {
  'f2-5c2/3': dict(so='5C-3', ten='Friend quét bay Doge, bắn mưa xúc tu', dau='5/5C-3_dau.png', lock=[DOGE + " His legs are in tight glossy black trousers.", GIANT.replace('copy @image_1 exactly', 'exactly as in @image_1')],
@@ -26,7 +27,7 @@ P = {
    (6.6, 8.2, "Mưa xúc tu phóng ra, phủ kín bầu trời đỏ như mưa giáo đen.", "Toàn cảnh rất rộng, ngước lên", "hard cut, extreme wide sky: the tentacles launch all at once and arc across the red sky like a storm of black spears. CAMERA: tilt up, locked."),
    (8.2, 10.0, "Doge nằm ngửa trong đống đá, gượng ngẩng lên: cả bầu trời là xúc tu đang lao xuống.", "Sát đất sau vai Doge, nhìn lên", "hard cut, low behind the dog lying half up in the rubble at the RIGHT: he lifts his head, the whole sky above him is full of black spears diving down. Keep him in frame. CAMERA: still, then a tiny push.")],
   snd="SOUND: a low growl; a heavy whoosh at 1.3s; a huge body impact at 2.4s; rocks tumbling and a crash at 4s; a bristling hiss at 5s; a roaring storm of whooshes from 6.6s getting closer."),
- 'f2-5c2/4': dict(so='5C-4', ten='Joninn Cheems đáp xuống, tường gió chặn hết mưa xúc tu', dau='5/5C-4_dau.png', cho='chờ vẽ (GPT hết lượt)', lock=[JON + WIND, GIANT.replace('copy @image_1 exactly', 'exactly as in @image_1').replace(' long black tentacles.', ' long black tentacles. Far in the background on the LEFT.')],
+ 'f2-5c2/4': dict(so='5C-4', ten='Joninn Cheems đáp xuống, tường gió chặn hết mưa xúc tu (khung đầu này là bản DỰ PHÒNG: định lấy khung cuối 5C-3 rồi vẽ Cheems chèn vào)', dau='5/5C-4_dau.png', lock=[JON + WIND, GIANT.replace('copy @image_1 exactly', 'exactly as in @image_1').replace(' long black tentacles.', ' long black tentacles. Far in the background on the LEFT.')],
   map="seen from behind the swordsman: he is at the bottom centre with his back to us, the giant far away on the LEFT, the tentacle rain coming down from the UPPER LEFT. The wind wall stands between them.",
   nhip=[
    (0.0, 1.2, "Joninn vừa đáp xuống, quay lưng về máy, áo choàng còn tung; mưa xúc tu ập tới nơi.", "Thấp sau lưng Joninn, đẩy nhẹ", "exactly @image_1, instantly moving: his cloak is still settling from the landing, the black spears dive toward him from the upper left. CAMERA: low behind him, slight push in."),
