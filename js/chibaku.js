@@ -37,7 +37,7 @@ const _cbC = k => Math.max(0, Math.min(1, k));
 
 function _dpPickFin(f) { const w = typeof window !== 'undefined' ? window.DP_FIN : null; if (w === 'cb' || w === 'ps') return w;
   if (f && fighters.some(o => o.type === 'friendeldritch' && o.team !== f.team && !o.dead)) return 'cb';   // ⚔️ kèo định mệnh: gặp Giant Friend luôn Chibaku
-  if (f && fighters.some(o => o.type === 'chillguy' && o.team !== f.team && !o.dead)) return 'ps';   // ⚔️ kèo định mệnh (anh 20/12): gặp Chill Guy luôn Shinra (js/chilldp.js)
+  // if (f && fighters.some(o => o.type === 'chillguy' && o.team !== f.team && !o.dead)) return 'ps';   // (TẮT anh 20/12 tối)   // ⚔️ kèo định mệnh (anh 20/12): gặp Chill Guy luôn Shinra (js/chilldp.js)
   return Math.random() < 0.5 ? 'cb' : 'ps'; }
 function _dpFinGo(f) { if (f._dpFin === 'cb' && _cbStart(f)) return; _psStart(f); }
 

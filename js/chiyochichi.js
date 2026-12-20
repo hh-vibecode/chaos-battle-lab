@@ -100,7 +100,7 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   let edge = 0, ux = 0, uy = 0;
   if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y) || 1; edge = d - s - (e.size || 20); ux = (e.x - f.x) / d; uy = (e.y - f.y) / d; tx = e.x; ty = e.y;
     near = edge <= s * CY.ND_R * (B.near ? 1.25 : 0.75); f._lastFacingLeft = e.x < f.x;
-    if (B.rest > 0) { near = false; tx = f.x + Math.cos(B.hd) * W; ty = f.y + Math.sin(B.hd) * W; } }   // ⏸️ đang nghỉ 3s giữa 2 tràng tay mì: BƠI BÌNH THƯỜNG theo hướng đầu, tới cạnh thì lộn người đạp cạnh (anh 20/12: không lái ra giữa sân, không đứng im cạnh địch)   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
+    if (B.rest > 0) { near = false; tx = f.x + (f.x - e.x) * 4; ty = f.y + (f.y - e.y) * 4; } }   // ⏸️ (anh 20/12 tối) đang hồi chiêu: mục tiêu = phía XA địch (đạp cạnh / lái đầu đều nghiêng ra xa)   // ⏸️ đang nghỉ 3s giữa 2 tràng tay mì: BƠI BÌNH THƯỜNG theo hướng đầu, tới cạnh thì lộn người đạp cạnh (anh 20/12: không lái ra giữa sân, không đứng im cạnh địch)   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
   B.near = near;
   // ↩️ lộn người đạp cạnh
   if (B.turn) { const T = B.turn; T.t++; f.vx *= 0.82; f.vy *= 0.82;
@@ -123,6 +123,7 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   // lái đầu về phía muốn tới: chủ yếu lúc lướt, đang quạt tay thì lái ít
   const ph = (B.sw = (B.sw || 0) + 1) % CY.SW_P, want = Math.atan2(ty - f.y, tx - f.x);
   void want;   // 🏊 (anh 20/12) KHÔNG lái đầu: bơi thẳng theo hướng đang bơi, chỉ đổi hướng khi chạm cạnh / chạm vật thể (đạp chân bật đi) — như bơi lội thật
+  if (B.rest > 0 && e) B.hd += Math.max(-1, Math.min(1, _cyAng(B.hd, want) / 0.6)) * (ph < CY.SW_PWR ? 0.02 : 0.045);   // ⏸️ (anh 20/12 tối) ĐANG HỒI CHIÊU: có XU HƯỚNG bơi xa khỏi địch (lái đầu dần ra xa, chủ yếu lúc lướt)
   if (near) { B.sw = CY.SW_REC; f.vx *= 0.88; f.vy *= 0.88; if (edge > s * CY.ND_R * 0.6) { f.vx += ux * top * 0.07; f.vy += uy * top * 0.07; } }   // vào tầm trung: thôi sải, ĐỨNG THẲNG · địch lùi xa thì lướt nhẹ tới (vẫn đứng)
   else if (ph < CY.SW_PWR) { const k = CY.SW_THR * top * Math.sin(Math.PI * ph / CY.SW_PWR); f.vx += Math.cos(B.hd) * k; f.vy += Math.sin(B.hd) * k; }   // 💦 quạt tay: vọt tới theo hướng đầu
   f.vx *= CY.SW_DRAG; f.vy *= CY.SW_DRAG;

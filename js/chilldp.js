@@ -9,7 +9,8 @@
 //   4. Hết Shinra: 2 con lấy đà rồi LAO VÀO NHAU → va chạm loé trắng → tối màn → hết trận (hoà, bỏ ngỏ — anh chốt).
 // Móc vào game.js: _psStart (đánh dấu) · _psTick (đóng băng lúc khung nộ, giữ Chill 1 máu, hết Shinra → va chạm) · _psDrawUnder (sàn còn lại,
 //   aura, vòng chắn) · _psDraw (không cắt mảnh / bụi trong vùng được che) · màn hình cuối (_cgdScreen). Đồng hồ: ms theo performance.now như Shinra, va chạm theo tick.
-const CGD = { GUARD: 0.27, MOVE0: 1100, MOVE1: 3500, RAGE: 1200, GROW: 260, LH: 0.2, RB: 1.95, SLAB: 1.5, LIFT: 170, TILT: 55,   // vị trí chắn = tâm + hướng × 27% cạnh ngắn sân · lướt ra 1.1–3.5s · khung nộ 1.2s · tường aura bung 0.26s · nửa bề ngang mảng sàn bật = 20% cạnh ngắn sân · mép trước mảng sàn cách Chill 1.95 size · mảng sàn sâu 1.5 size · bật nghiêng lên trong 170ms tới 55° (dựng thẳng thì màn nhìn chéo chỉ thấy 1 vạch)
+const CGD = { ON: false,   // ⛔ (anh 20/12 tối: "thôi làm trận bình thường, không cần gì kì lạ") TẮT kèo — code giữ lại, bật lại = true + bỏ chú thích dòng chillguy trong _dpPickFin (chibaku.js)
+  GUARD: 0.27, MOVE0: 1100, MOVE1: 3500, RAGE: 1200, GROW: 260, LH: 0.2, RB: 1.95, SLAB: 1.5, LIFT: 170, TILT: 55,   // vị trí chắn = tâm + hướng × 27% cạnh ngắn sân · lướt ra 1.1–3.5s · khung nộ 1.2s · tường aura bung 0.26s · nửa bề ngang mảng sàn bật = 20% cạnh ngắn sân · mép trước mảng sàn cách Chill 1.95 size · mảng sàn sâu 1.5 size · bật nghiêng lên trong 170ms tới 55° (dựng thẳng thì màn nhìn chéo chỉ thấy 1 vạch)
   WIND: 26, FLY: 20, HOLD: 14, WHITE: 10, FADE: 40 };   // va chạm (tick): lấy đà · lao vào nhau · (sau chạm) giữ trắng · tối dần
 const CGD_IMG = new Image(); CGD_IMG.src = 'assets/avatars/chillguy/avatarUrl.webp';   // ảnh gốc y khung nộ Final 1 (mắt đo trên ảnh này)
 const CGD_EYES = [[0.54, 0.18], [0.673, 0.18]];
@@ -19,7 +20,7 @@ const _cgdSS = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k
 function _cgdReset() { cgdClash = null; cgdShield = null; }
 
 // kèo bật khi: Depressed tung Shinra, đúng 1 địch còn sống và là Chill Guy
-function _cgdMark(q) { const f = q.f, foes = fighters.filter(o => o.team !== f.team && !o.dead);
+function _cgdMark(q) { if (!CGD.ON) return; const f = q.f, foes = fighters.filter(o => o.team !== f.team && !o.dead);
   if (foes.length !== 1 || foes[0].type !== 'chillguy') return;
   const c = foes[0], cx = q.cx, cy = q.cy; let dx = c.x - cx, dy = c.y - cy, d = Math.hypot(dx, dy);
   if (d < 8) { dx = cx - f.x; dy = cy - f.y; d = Math.hypot(dx, dy) || 1; }   // Chill đứng ngay tâm → chắn phía đối diện Depressed
