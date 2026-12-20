@@ -3415,6 +3415,7 @@ const FFA_INK_COLORS  = ['#4fc3ff','#ff7676','#ffd426','#5ff08a','#6a1b9a','#007
 let _elRitT=0;                     // ⏳ đếm ngược NGHI LỄ HIẾN TẾ của Evil Larry (0 = không có)
 let _elEye=null;                   // 👁️ KẾT KHÁC: hiến tế xong mà vẫn còn kẻ sống sót (bọn có skill bất tử)
                                    //    → một CON MẮT khổng lồ mở ra giữa sàn, nhìn chằm chằm vào kẻ đó
+let _elSeize=null, _elAnimF=0;     // 🐙 (anh 20/12) pha XÚC TU tóm nạn nhân trước cú 6666 (xem _elSeizeStart) · bộ đếm khung cho nến lập loè
 let _elEyePend=null;               // ⏳ đã chốt sẽ mở mắt, nhưng ĐỢI nghi lễ xong + sàn sạch mới bắt đầu,
                                    //    tránh dồn hút mảnh vỡ + sao mờ + mở mắt vào cùng một lúc cho đỡ giật
 const EL_RIT_MAX=260;   // ~4.3s: 3s đầu hút mảnh vỡ vào tâm sao, phần còn lại mờ dần trả sàn về 0
@@ -15702,7 +15703,7 @@ function _shcDrawOver(){ const u=W/480;
 
 // 🛡️ (anh 12/12) MIỄN KHỐNG CHẾ chung (vd Wizard Cat lúc hô YOU SHALL NOT PASS): khống chế cứng không giữ được, chiêu tóm / nuốt bỏ qua
 function _ccImmune(f){ return !!(f && f._wzYsImm); }
-function _hardCC(f){ return !!f && !_ccImmune(f) && (((f._jtStopT||0)>0) || !!f._jtFly || !!f._xcPin || !!f._tgHeld || ((f._nlPauseT||0)>0) || ((f._nlRewT||0)>0) || !!f._nlOff || ((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0) || !!f._stvFly || !!f._cbHeld || !!f._wzBub || !!f._jyAir); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
+function _hardCC(f){ return !!f && !_ccImmune(f) && (((f._jtStopT||0)>0) || !!f._jtFly || !!f._xcPin || !!f._tgHeld || ((f._nlPauseT||0)>0) || ((f._nlRewT||0)>0) || !!f._nlOff || ((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0) || !!f._stvFly || !!f._cbHeld || !!f._wzBub || !!f._jyAir || !!f._elSeized); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
 const GK_POP_T=Math.round(0.35*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
 function _gkWorldTick(){
   for(const e of fighters){ const S=e._gkStuck; if(!S) continue; if(e.dead){ e._gkStuck=null; continue; }
@@ -18833,6 +18834,184 @@ function _elBuildPath(sz){
   for(let i=0;i<=N;i++){ const a=Math.PI/2 + (i/N)*Math.PI*2; path.push({x:cx+Math.cos(a)*rx, y:cy+Math.sin(a)*ry}); }
   return path;
 }
+// ===== 🕯️🐙 EVIL LARRY — NGHI LỄ HIẾN TẾ (anh 20/12: "nâng cấp vfx evil larry, tham khảo hiệu ứng hiến tế trong Cult of the Lamb") =====
+// Chỉ lấy TINH THẦN (vòng phép đỏ–đen, nến, thứ gì đó dưới đất lôi lễ vật xuống), hình tự vẽ bằng code, nét phẳng viền đỏ:
+//  ① đi qua đỉnh sao nào → NẾN ĐEN ở đỉnh đó bén lửa (5 nến)      ② vòng bao quanh: KHẮC CHỮ CỔ vào vệt máu (2 chữ / khe giữa 2 đỉnh)
+//  ③ vẽ xong: cả trận ĐỨNG HÌNH, dưới chân MỖI nạn nhân (kể cả Larry) mở HỐ ĐỎ, XÚC TU ĐEN trồi lên quấn chặt (0.73s)
+//  ④ GIẬT XUỐNG = 6666 · mảnh vỡ bị lôi tuột vào hố gần nhất · xúc tu rút về · hố khép lại khi sao mờ
+// Hoạt cảnh chạy theo KHUNG (gọi trong lớp vẽ sàn) nên vẫn chạy lúc battleFreezeTimer đóng băng update().
+// Không Math.random — lắc lư / lập loè băm theo số thứ tự (luật hiệu ứng nền).
+const EL_SEIZE_HIT=44;      // khung giật xuống (0.73s sau khi sao kín)
+// 5 xúc tu / nạn nhân: 3 SAU LƯNG (dài, uốn chữ S, vươn quá đầu rồi cuộn móc vào) · 2 PHÍA TRƯỚC (ngắn, chỉ quấn ngang HÔNG — không che mặt)
+//   a = góc chân xúc tu trên miệng hố · L = dài (× cỡ nạn nhân) · lean = ngả ra ngoài · turn = cuộn vào khi quấn · f = trước/sau
+const EL_TENTS=[
+  { a:Math.PI+0.55,   L:2.35, lean:0.50, turn:1.3, f:false, hk:1.0 },
+  { a:Math.PI*1.5,    L:2.65, lean:0.18, turn:1.0, f:false, hk:1.0 },
+  { a:Math.PI*2-0.55, L:2.35, lean:0.50, turn:1.3, f:false, hk:1.0 },
+  { a:Math.PI-0.45,   L:1.70, lean:0.30, turn:2.1, f:true,  hk:0.6 },
+  { a:0.45,           L:1.70, lean:0.30, turn:2.1, f:true,  hk:0.6 },
+];
+const EL_GLYPH_AT=(()=>{ const S=new Set(); for(let k=0;k<5;k++){ S.add(Math.round(8.8*k+2.9)); S.add(Math.round(8.8*k+5.9)); } return S; })();   // điểm vòng (0..44) nằm GIỮA 2 đỉnh sao, né đầu nhọn + nến
+function _elH(n){ const s=Math.sin(n*12.9898+78.233)*43758.5453; return s-Math.floor(s); }
+// 🔣 1 chữ cổ (tự chế: thân dọc + đầu + chân + ngạnh, băm theo vị trí) đóng dấu vào bitmap vệt — cùng 2 lớp màu nét máu.
+function _elGlyph(f, idx){
+  if(!_elTrailCache || !f._elPath) return;
+  const p=f._elPath[idx]; if(!p) return;
+  const cx=W/2, cy=H/2, k=0.84, gx=cx+(p.x-cx)*k, gy=cy+(p.y-cy)*k;
+  const s=Math.max(9, f.size*0.40), h=(n)=>_elH(idx*7.31+n);
+  const c=_elTrailCache.getContext('2d');
+  const path=()=>{ c.beginPath();
+    c.moveTo(0,-s); c.lineTo(0,s);
+    const t=(h(1)*3)|0;
+    if(t===0){ c.moveTo(-s*0.6,-s*0.4); c.lineTo(s*0.6,-s*0.4); }
+    else if(t===1){ c.moveTo(-s*0.55,-s*0.8); c.lineTo(0,-s*0.2); c.lineTo(s*0.55,-s*0.8); }
+    else { c.moveTo(s*0.42,-s*0.45); c.arc(0,-s*0.45,s*0.42,0,Math.PI*2); }
+    const b=(h(2)*3)|0;
+    if(b===0){ c.moveTo(-s*0.5,s*0.45); c.lineTo(s*0.5,s*0.45); }
+    else if(b===1){ c.moveTo(0,s*0.25); c.lineTo(s*0.6,s*0.75); }
+    else { c.moveTo(-s*0.5,s*0.95); c.lineTo(0,s*0.45); c.lineTo(s*0.5,s*0.95); }
+    if(h(3)<0.5){ c.moveTo(-s*0.75,s*0.05); c.lineTo(-s*0.3,s*0.05); } else { c.moveTo(s*0.3,-s*0.05); c.lineTo(s*0.75,-s*0.05); }
+  };
+  c.save(); c.scale(_ARENA_SS,_ARENA_SS); c.translate(gx,gy); c.rotate(Math.atan2(p.y-cy,p.x-cx)+Math.PI/2);
+  c.lineJoin='round'; c.lineCap='round';
+  path(); c.strokeStyle='#5b0000'; c.lineWidth=Math.max(3,s*0.30); c.stroke();
+  path(); c.strokeStyle='#c62828'; c.lineWidth=Math.max(1.3,s*0.12); c.stroke();
+  c.restore();
+}
+// 🕯️ 5 nến đen ở 5 đỉnh sao. fade: mờ theo sao cuối nghi lễ · flare: lửa bốc cao lúc xúc tu trồi.
+function _elCandles(lf, fade, flare){
+  const P=lf._elPath; if(!P || fade<=0.01) return;
+  const s=Math.max(1.1, lf.size/40*1.45), cx=W/2, cy=H/2;   // nến to hơn chút cho thấy trên điện thoại
+  if(!lf._elLitAt) lf._elLitAt=[];
+  ctx.save(); ctx.globalAlpha=fade;
+  for(let j=0;j<5;j++){
+    const p=P[j]; if(!p) continue;
+    const x=cx+(p.x-cx)*0.90, y=cy+(p.y-cy)*0.90+8*s;
+    const lit=lf._elDone || (lf._elIdx||0)>j;
+    if(lit && lf._elLitAt[j]==null) lf._elLitAt[j]=_elAnimF;
+    const ign=lit ? Math.min(1,(_elAnimF-lf._elLitAt[j])/8) : 0;               // bén lửa trong 8 khung
+    const pop=ign<1 ? 1+Math.sin(ign*Math.PI)*0.6 : 1;                          // phụt cao 1 nhịp lúc vừa bén
+    const fl=0.88+0.09*Math.sin(_elAnimF*0.31+j*1.7)+0.06*Math.sin(_elAnimF*0.83+j*2.3);
+    if(lit){   // vũng sáng đỏ hắt xuống sàn tối
+      const R=s*(26+flare*22)*fl*ign;
+      if(R>1){ const g=ctx.createRadialGradient(x,y,0,x,y,R);
+        g.addColorStop(0,'rgba(255,70,35,0.42)'); g.addColorStop(1,'rgba(110,0,0,0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fill(); }
+    }
+    const cw=7.5*s, ch=17*s;
+    ctx.fillStyle='#14060a'; ctx.strokeStyle='#8e0b0b'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.ellipse(x,y,cw*0.5,cw*0.22,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(x-cw/2,y-ch,cw,ch); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x-cw/2,y); ctx.lineTo(x-cw/2,y-ch); ctx.moveTo(x+cw/2,y); ctx.lineTo(x+cw/2,y-ch); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x,y-ch,cw*0.5,cw*0.22,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#8e0b0b'; ctx.beginPath(); ctx.ellipse(x-cw*0.22,y-ch+cw*0.55,cw*0.11,cw*0.4,0,0,Math.PI*2); ctx.fill();   // giọt sáp chảy
+    if(lit && ign>0){
+      const fh=s*11*(1+flare*0.9)*fl*pop*ign, fw=s*3.4*(1+flare*0.3), sw=Math.sin(_elAnimF*0.27+j*3.1)*s*1.6, by=y-ch-1;
+      const fire=(k,col)=>{ ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x-fw*k,by);
+        ctx.quadraticCurveTo(x-fw*k*1.05,by-fh*k*0.55,x+sw*k,by-fh*k); ctx.quadraticCurveTo(x+fw*k*1.05,by-fh*k*0.55,x+fw*k,by);
+        ctx.quadraticCurveTo(x,by+fw*k*0.5,x-fw*k,by); ctx.fill(); };
+      fire(1,'#e3261b'); fire(0.55,'#ffb43c');
+    }
+  }
+  ctx.restore();
+}
+// 🐙 bắt đầu pha xúc tu: chốt danh sách nạn nhân (quân triệu hồi TRƯỚC, fighters SAU — giữ đúng thứ tự ăn dame cũ) + chỗ mở hố
+function _elSeizeStart(by){
+  const vic=[];
+  for(const _arr of _hpSummonArrays()) for(const u of _arr) if(!u.dead && u.hp>0) vic.push(u);
+  for(const f of fighters) if(!f.dead) vic.push(f);
+  _elSeize={ t:0, by, vic:vic.map((u,i)=>{ const sz=Math.max(16,u.size||28); return { u, x:u.x, y:u.y+sz*1.0, s:sz, seed:i*37+11 }; }) };   // tâm hố = ngay dưới chân
+  for(const v of vic) v._elSeized=true;   // khống chế cứng → ảnh đứng 1 khung (_hardCC)
+  playSample('l2p_tentacle',0.85,EL_SEIZE_HIT/60+0.15);   // xúc tu trồi (tiếng riêng, chưa meme nào dùng) — ngắt ngay sau cú giật
+  battleFreezeTimer=Math.max(battleFreezeTimer,2);
+}
+// 💥 GIẬT XUỐNG: 6666 sát thương chuẩn cho mọi nạn nhân (như cũ) + mở pha hút mảnh vỡ
+function _elSacrifice(S){
+  _elRitT=EL_RIT_MAX;
+  addShake(20,30); koZoom=Math.max(koZoom,1);
+  arenaShock=Math.max(arenaShock||0,1);
+  for(const v of S.vic){ spawnParticles(v.x,v.y,'#b71c1c',10,false,true); spawnParticles(v.x,v.y,'#000000',6,false,true); }
+  floatTexts.push({x:W/2,y:H/2,text:'6666',color:'#b71c1c',life:90,huge:true});
+  playSample('larry_hit',1.0);   // 💥 tiếng nổ lúc cả sàn vỡ tan
+  for(const v of S.vic){ const u=v.u; u._elSeized=false; if(!u.dead && u.hp>0) u.takeDamage(6666, S.by, false, false, '', null, false, true); }
+  // 👁️ 6666 dame chuẩn mà VẪN còn kẻ đứng dậy (Chill Guy thoát chết, khiên King Cheems...) → thế lực tà ác không nhận
+  // được lễ vật, nên tự nó mở mắt ra giữa sàn nhìn thẳng vào kẻ dám sống sót. Chỉ là màn kết, KHÔNG gây dame.
+  const _elSurv=fighters.filter(f=>!f.dead);
+  if(_elSurv.length) _elEyePend={ target:_elSurv[0] };
+}
+// ⏱️ chạy MỖI KHUNG (lớp vẽ sàn) — giữ trận đứng hình tới cú giật
+function _elSeizeTick(){
+  const S=_elSeize; if(!S) return;
+  if(S.t<EL_SEIZE_HIT){ battleFreezeTimer=Math.max(battleFreezeTimer,2); for(const v of S.vic){ v.u.vx=0; v.u.vy=0; } }
+  S.t++;
+  if(S.t===EL_SEIZE_HIT) _elSacrifice(S);
+}
+function _elEaseBack(k){ const c=1.9; k=Math.max(0,Math.min(1,k)); return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2); }
+// độ mở hố: mở 10 khung đầu, khép khi sao mờ (70%→100% nghi lễ)
+function _elPitOpen(S){
+  let o=Math.min(1,S.t/10); o=1-Math.pow(1-o,3);
+  if(S.t>=EL_SEIZE_HIT && _elRitT>0){ const rp=1-_elRitT/EL_RIT_MAX; if(rp>0.62) o*=Math.max(0,1-(rp-0.62)/0.3); }
+  return o;
+}
+// 🐙 vẽ hố + xúc tu. front=false: hố + xúc tu SAU lưng (lớp sàn, dưới meme) · front=true: xúc tu TRƯỚC (đè lên meme, quấn ngang người)
+function _elTentDraw(front){
+  const S=_elSeize; if(!S) return;
+  const t=S.t, open=_elPitOpen(S);
+  const rise = t<EL_SEIZE_HIT ? _elEaseBack(t/20) : Math.max(0, 1-(t-EL_SEIZE_HIT)/16);
+  const curl = 1-Math.pow(1-Math.max(0,Math.min(1,(t-10)/26)),3);
+  const yank = t<EL_SEIZE_HIT ? Math.max(0,(t-(EL_SEIZE_HIT-6))/6) : 1;   // 6 khung cuối: siết chặt + rùn xuống
+  ctx.save();
+  for(const v of S.vic){
+    const rx=v.s*1.3*open, ry=rx*0.42;
+    if(!front && rx>0.5){
+      const g=ctx.createRadialGradient(v.x,v.y,0,v.x,v.y,rx*2.1);   // ánh đỏ hắt lên từ lòng hố
+      g.addColorStop(0,'rgba(210,25,15,0.40)'); g.addColorStop(1,'rgba(90,0,0,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx*2.1,ry*2.1,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#e0251b'; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx+3,ry+2,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#000000'; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx,ry,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#5b0000'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(v.x,v.y+ry*0.12,rx*0.78,ry*0.7,0,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+    }
+    if(rise<=0.01) continue;
+    for(let k=0;k<EL_TENTS.length;k++){
+      const T=EL_TENTS[k]; if(T.f!==front) continue;
+      const hj=_elH(v.seed+k), ang=T.a+(hj-0.5)*0.35;
+      const side=Math.abs(Math.cos(ang))<0.2 ? (hj<0.5?-1:1) : (Math.cos(ang)>=0 ? 1 : -1);
+      // chân xúc tu nằm TRONG miệng hố (không mọc ngoài rìa)
+      const bx=v.x+Math.cos(ang)*v.s*1.3*0.62, by=v.y+Math.sin(ang)*v.s*1.3*0.42*0.62+yank*v.s*0.10;
+      const L=v.s*T.L*(0.9+0.2*_elH(v.seed+k+11))*rise*(1-0.15*yank), N=16, seg=L/N;
+      const th0=-Math.PI/2+side*T.lean;
+      const turn=-side*T.turn*(curl+0.2*yank);
+      const hook=-side*(1.1+0.9*curl)*T.hk;                          // ĐẦU luôn cuộn móc (kể cả lúc mới trồi) → ra xúc tu, không ra gai
+      const wav=0.42*(1-0.7*curl), ph=_elAnimF*0.21+k*1.9+hj*6;  // uốn sóng chữ S, tắt dần khi quấn chặt
+      const pts=[]; let x=bx, y=by;
+      pts.push([x,y,th0]);
+      for(let i=1;i<=N;i++){
+        const q=i/N, th=th0+turn*Math.pow(q,1.4)+hook*Math.pow(q,3.2)+wav*Math.sin(q*Math.PI*1.6-ph)*q;
+        x+=Math.cos(th)*seg; y+=Math.sin(th)*seg; pts.push([x,y,th]);
+      }
+      const w0=v.s*(T.f?0.24:0.30)*(0.65+0.35*rise), Wd=i=>w0*Math.pow(1-i/N,0.55)+1.2;
+      const L1=[], R1=[];
+      for(let i=0;i<=N;i++){ const th=pts[i][2], w=Wd(i), nx=-Math.sin(th), ny=Math.cos(th);
+        L1.push([pts[i][0]+nx*w, pts[i][1]+ny*w]); R1.push([pts[i][0]-nx*w, pts[i][1]-ny*w]); }
+      const tip=pts[N], tw=Wd(N);
+      ctx.beginPath(); ctx.moveTo(L1[0][0],L1[0][1]);
+      for(let i=1;i<=N;i++) ctx.lineTo(L1[i][0],L1[i][1]);
+      ctx.arc(tip[0],tip[1],tw,tip[2]+Math.PI/2,tip[2]-Math.PI/2,true);   // đầu TRÒN
+      for(let i=N;i>=0;i--) ctx.lineTo(R1[i][0],R1[i][1]);
+      ctx.closePath();
+      ctx.fillStyle='#16060c'; ctx.fill();
+      ctx.lineJoin='round'; ctx.strokeStyle='#c62828'; ctx.lineWidth=2.4; ctx.stroke();
+      // giác hút đỏ dọc mặt trong (phía cuộn vào)
+      ctx.fillStyle='#ff5a4a';
+      const inner=side>0 ? R1 : L1;
+      for(let i=2;i<N-1;i+=2){
+        const sx=inner[i][0]*0.55+pts[i][0]*0.45, sy=inner[i][1]*0.55+pts[i][1]*0.45;
+        ctx.beginPath(); ctx.arc(sx,sy,Math.max(1.1,Wd(i)*0.24),0,Math.PI*2); ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+}
 // 🦟 Mosquito Violin: hiện dùng chính bản thu violin của nó làm bài kéo đàn. Muốn thay bài khác thì chỉ cần
 // nhúng file vào AUDIO_SAMPLES rồi đổi key ở đây, không phải sửa gì thêm.
 const MOSQUITO_SONGS = ['violin_sad','violin_1','violin_2','violin_3','violin_4','violin_5'];   // violin_5 = He's a Pirate (bản caribean.mp3 user gửi, thay bản Taylor Davis cũ)
@@ -21273,7 +21452,7 @@ function _camUpdate(){
   }
   // 😈 Nghi lễ / con mắt của Evil Larry: giữ khung ĐỨNG GIỮA SÀN. Khung ngắm thường bám theo người còn sống,
   // mà cả ngôi sao lẫn con mắt đều nằm ở tâm sàn → bám người là đẩy chúng ra khỏi khung hình.
-  if(_elRitT>0 || _elEye || _elEyePend){
+  if(_elRitT>0 || _elEye || _elEyePend || _elSeize){
     _camZ+=(1-_camZ)*0.06; _camX+=(W/2-_camX)*0.06; _camY+=(H/2-_camY)*0.06;
     return;
   }
@@ -27705,34 +27884,18 @@ class Fighter {
         if(!_tp){
           this._elDone=true;
           this._elBoom=42;   // ⭐ ngôi sao SÁNG BỪNG lên (xem chỗ vẽ vệt Larry)
-          _elRitT=EL_RIT_MAX; // ⏳ mở nghi lễ hiến tế: mảnh vỡ bị hút vào tâm sao rồi cả sàn trả về như cũ
-          // ⚡ SÉT ĐỎ giáng xuống ĐÚNG LÚC mọi người vỡ tan: 1 tia vào tâm sao + 1 tia vào từng nạn nhân
+          // ⚡ 1 tia sét đỏ vào TÂM SAO = vòng phép kích hoạt. 🐙 (anh 20/12, tham khảo nghi lễ hiến tế Cult of the Lamb)
+          // CHƯA nổ ngay: cả trận đứng hình ~0.75s, xúc tu đen trồi từ hố đỏ dưới chân MỌI nạn nhân quấn chặt rồi
+          // giật xuống — đúng lúc giật mới ăn 6666 (xem _elSeizeStart / _elSacrifice).
           _LIGHT_RED=true;
           _strikeLightning(W/2, H/2, 46);
-          // ⚡ NGHI LỄ HOÀN TẤT
-          addShake(20,30); koZoom=Math.max(koZoom,1);
-          arenaShock=Math.max(arenaShock||0,1);
-          spawnParticles(W/2,H/2,'#b71c1c',40,false,true);
-          spawnParticles(W/2,H/2,'#000000',24,false,true);
-          floatTexts.push({x:W/2,y:H/2,text:'6666',color:'#b71c1c',life:90,huge:true});
-          playSample('larry_hit',1.0);   // 💥 tiếng nổ lúc cả sàn vỡ tan
-          // quân triệu hồi TRƯỚC, fighters SAU — cùng lý do với cú hú Calm Dog (xem ghi chú ở đó)
-          const _victims=[];
-          for(const _arr of _hpSummonArrays()) for(const u of _arr) if(!u.dead && u.hp>0) _victims.push(u);
-          for(const f of fighters) if(!f.dead) _victims.push(f);
-          for(const v of _victims){ _strikeLightning(v.x, v.y, 40); v.takeDamage(6666, this, false, false, '', null, false, true); }
           _LIGHT_RED=false;
-          // 👁️ 6666 dame chuẩn mà VẪN còn kẻ đứng dậy (Chill Guy thoát chết, khiên King Cheems...) → thế lực tà ác
-          // không nhận được lễ vật, nên tự nó mở mắt ra giữa sàn nhìn thẳng vào kẻ dám sống sót. Chỉ là màn kết,
-          // KHÔNG gây dame và không đổi kết quả trận.
-          {
-            const _elSurv=fighters.filter(f=>!f.dead);
-            if(_elSurv.length) _elEyePend={ target:_elSurv[0] };
-          }
+          addShake(8,14);
+          _elSeizeStart(this);
         } else {
           _elStamp(this);   // đóng dấu đoạn vừa đi qua vào bitmap vệt (xem _elStamp)
           const _dx=_tp.x-this.x, _dy=_tp.y-this.y, _d=Math.hypot(_dx,_dy);
-          if(_d < Math.max(6, this.topSpeed*(this._elSpd||EL_SPD))){ this._elIdx++; }
+          if(_d < Math.max(6, this.topSpeed*(this._elSpd||EL_SPD))){ const _ri=this._elIdx++; if(_ri>=6 && EL_GLYPH_AT.has(_ri-6)) _elGlyph(this,_ri); }   // 🔣 qua điểm vòng nào thì khắc chữ cổ ở đó
         }
       }
     }
@@ -31402,7 +31565,7 @@ function startGame(skipVsIntro){
   document.getElementById('pauseOverlay').classList.remove('visible');
   stopAllBattleMusic();
   _gameTickAccum=0;
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeGaps=[]; jtFx=[]; jtStop=null; fdMarks.length=0; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; cyFx=[]; mxScars=[]; mxXcFx=[]; ivV=null; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; _wzReset(); _cbReset(); _gtReset(); _jyReset(); kfFx=[]; kfGhosts=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; fcBloom=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeGaps=[]; jtFx=[]; jtStop=null; fdMarks.length=0; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; cyFx=[]; mxScars=[]; mxXcFx=[]; ivV=null; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; _wzReset(); _cbReset(); _gtReset(); _jyReset(); kfFx=[]; kfGhosts=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; _elSeize=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; fcBloom=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   _matchStats=Array.from({length:8},()=>({dmg:0,hits:0,healed:0,attempted:0}));
   screenShake={x:0,y:0,dur:0,str:0}; afterImages=[]; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0; _camReset(); _hitRings=[];
   loop._koTimer=null; loop._resInit=false; loop._resT=null; loop._resClick=false; loop._rtDone=false; loop._statsT=0; loop._lbPrompted=false; loop._ctaText=null; loop._mechShown=false; loop._fanDone=false; loop._wcMeowDone=false;
@@ -31840,7 +32003,7 @@ function resetGame(){
   document.getElementById('pauseOverlay').classList.remove('visible');
   _gameTickAccum=0;
   stopAllBattleMusic();
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeGaps=[]; jtFx=[]; jtStop=null; fdMarks.length=0; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; cyFx=[]; mxScars=[]; mxXcFx=[]; ivV=null; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; _wzReset(); _cbReset(); _gtReset(); _jyReset(); kfFx=[]; kfGhosts=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; fcBloom=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeGaps=[]; jtFx=[]; jtStop=null; fdMarks.length=0; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; cyFx=[]; mxScars=[]; mxXcFx=[]; ivV=null; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; _wzReset(); _cbReset(); _gtReset(); _jyReset(); kfFx=[]; kfGhosts=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; _elSeize=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; fcBloom=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[];
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
   showVsWaitScreen();
 }
@@ -32203,6 +32366,8 @@ function loop(){
   // Đặt NGAY SAU nền sàn và TRƯỚC khi vẽ nhân vật: lớp tối chỉ được phủ lên SÀN, không được làm tối luôn các meme;
   // và vệt máu phải nằm dưới chân chứ không đè lên mặt ai.
   {
+    _elAnimF++;
+    _elSeizeTick();   // 🐙 pha xúc tu: giữ trận đứng hình tới cú giật 6666
     const _lf=fighters.find(f=>f.type==='evillarry' && f._elPath);
     if(_lf){
       const _lp=_lf._elPath.length-1;
@@ -32214,7 +32379,7 @@ function loop(){
         const _rp=1-_elRitT/EL_RIT_MAX;                    // 0→1
         if(_rp>0.7) _prog*= Math.max(0, 1-(_rp-0.7)/0.3);
         if(_elRitT<=0){
-          _elTrailCache=null; _lf._elPath=null;   // xoá sạch vệt + đường vẽ, trả sàn về 0
+          _elTrailCache=null; _lf._elPath=null; _elSeize=null;   // xoá sạch vệt + đường vẽ + hố, trả sàn về 0
           // 👁️ tới đây sàn đã sạch bong → giờ mới mở mắt, một mình một sân
           if(_elEyePend){
             _elEye={ t:0, max:EL_EYE_LIFE, target:_elEyePend.target, blink:0, nextBlink:80+Math.floor(Math.random()*70) };
@@ -32258,7 +32423,14 @@ function loop(){
           ctx.restore();
         }
       }
+      // 🕯️ 5 nến ở đỉnh sao (mờ cùng sao cuối nghi lễ) · lửa bốc cao lúc xúc tu trồi
+      if(_lf._elPath){
+        const _cFade=(_elRitT>0) ? Math.max(0, Math.min(1, _elRitT/(EL_RIT_MAX*0.3))) : 1;
+        const _cFl=_elSeize ? (_elSeize.t<EL_SEIZE_HIT ? Math.min(1,_elSeize.t/12) : Math.max(0,1-(_elSeize.t-EL_SEIZE_HIT)/40)) : 0;
+        _elCandles(_lf,_cFade,_cFl);
+      }
     }
+    _elTentDraw(false);   // 🐙 hố đỏ + xúc tu sau lưng nạn nhân (dưới meme)
   }
   // ===== 👁️ EVIL LARRY — KẾT "CON MẮT": mở ra giữa sàn, con ngươi bám theo kẻ còn sống =====
   _drawElEye();
@@ -32396,9 +32568,11 @@ function loop(){
   for(let i=deathShards.length-1;i>=0;i--){
     const sh=deathShards[i];
     if(_elRitT>0){
-      // 🕯️ NGHI LỄ HIẾN TẾ: mọi mảnh vỡ bị hút xoáy vào TÂM NGÔI SAO rồi biến mất ở đó
-      const _cx=W/2, _cy=H/2;
+      // 🕯️ NGHI LỄ HIẾN TẾ: mọi mảnh vỡ bị lôi tuột xuống HỐ XÚC TU gần nhất (không còn hố thì về TÂM NGÔI SAO), co lại rồi mất
+      let _cx=W/2, _cy=H/2, _ps=0;
+      if(_elSeize){ let _bd=1e12; for(const _v of _elSeize.vic){ const _d2=(_v.x-sh.x)**2+(_v.y-sh.y)**2; if(_d2<_bd){ _bd=_d2; _cx=_v.x; _cy=_v.y; _ps=_v.s; } } }
       const _dx=_cx-sh.x, _dy=_cy-sh.y, _dd=Math.hypot(_dx,_dy)||1;
+      sh._elSc=_ps ? Math.max(0.15, Math.min(1, _dd/(_ps*0.6))) : null;
       const _pull=0.22+ (1-_elRitT/EL_RIT_MAX)*1.9;       // hút chậm rồi mạnh dần — đủ 3s để nhìn rõ mảnh vỡ cuốn vào
       sh.vx=sh.vx*0.86 + (_dx/_dd)*_pull;
       sh.vy=sh.vy*0.86 + (_dy/_dd)*_pull;
@@ -32413,6 +32587,7 @@ function loop(){
     ctx.save();
     ctx.globalAlpha=alpha;
     ctx.translate(sh.x,sh.y); ctx.rotate(sh.rot);
+    if(_elRitT>0 && sh._elSc!=null && sh._elSc<1) ctx.scale(sh._elSc,sh._elSc);   // 🕳️ co lại khi tụt vào hố
     if(sh.img){
       // mảnh cắt ra từ chính ảnh meme
       ctx.drawImage(sh.img, sh.sx,sh.sy,sh.sw,sh.sh, -sh.sw/2,-sh.sh/2, sh.sw,sh.sh);
@@ -33131,6 +33306,7 @@ function loop(){
     }
     fighters.forEach(f=>f.draw());
   }
+  _elTentDraw(true);   // 🐙 Evil Larry: xúc tu phía trước quấn ngang người nạn nhân (trên meme)
   _btcDrawCats();      // 🐱 Wall Cat / Crazed Macho Cat
   _scEchoDrawOver();   // 🌋 Scream Cat: sóng chấn động + đá văng + tiếng vọng (trên meme)
   _cxHuhDraw();        // ❓ 3 dấu ? trên đầu đối thủ lúc Cat.exe rơi xuống vũ trụ
@@ -36980,7 +37156,7 @@ function loop(){
         // ⏳ nếu nghi lễ của Evil Larry còn đang chạy thì PHẢI quay tiếp cho hết: chuỗi kết trận chỉ dài 222 tick
         // mà nghi lễ dài 260 → dừng sớm là sàn đứng im ở trạng thái tối thui và ngôi sao còn nguyên.
         if(frRem && !frRem.rec && !frRem.done && loop._koTimer>=223 && !(saWin && saWin.t<260) && !(hmWin && hmWin.t<260) && _camActive()) _frRecStart();   // 🐈‍⬛ cảnh thắng xong → cổng hắc ám vơ mảnh Friend
-        if(loop._koTimer<=222 || (saWin && saWin.t<260) || (hmWin && hmWin.t<260) || (frRem && frRem.rec && !frRem.done) || _elRitT>0 || _elEye || _elEyePend || frEgg || _egExitActive() || (bcStarT!=null && tick-bcStarT<BC_STAR_T+720)){ animId=requestAnimationFrame(loop); return; }   // 🥚 cảnh chân thân: chạy mãi, sàn chìm trong đêm // 12 vỡ tan + 30 chờ + 180 (3s) zoom
+        if(loop._koTimer<=222 || (saWin && saWin.t<260) || (hmWin && hmWin.t<260) || (frRem && frRem.rec && !frRem.done) || _elRitT>0 || _elSeize || _elEye || _elEyePend || frEgg || _egExitActive() || (bcStarT!=null && tick-bcStarT<BC_STAR_T+720)){ animId=requestAnimationFrame(loop); return; }   // 🥚 cảnh chân thân: chạy mãi, sàn chìm trong đêm // 12 vỡ tan + 30 chờ + 180 (3s) zoom
       }
       // 🔇 hết zoom mới tắt nhạc. Gọi 2 lần cho chắc: nhạc loop riêng của vài nhân vật (Cough/Marmot/Maxwell/Nyan/
       // Mewing/Loading Cat...) tự play() lại được ngay trong update() của chính frame này.
@@ -38258,7 +38434,7 @@ function closeFan(){
   document.getElementById('mainMenuScreen').classList.add('active');
 }
 function _ffa3ClearArrays(){
-  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeGaps=[]; jtFx=[]; jtStop=null; fdMarks.length=0; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; cyFx=[]; mxScars=[]; mxXcFx=[]; ivV=null; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; _wzReset(); _cbReset(); _gtReset(); _jyReset(); kfFx=[]; kfGhosts=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; fcBloom=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
+  bhFarEat=0; bxQuake=[]; bxDeath=null; bxIsle=null; gcTitleBrk=null; gcEdgeBrk=[]; _gcEdgeSeg={}; _gcEdgeGaps=[]; jtFx=[]; jtStop=null; fdMarks.length=0; _gcEdgeBroken=null; pdPeels=[]; pdFx=[]; pdTexts=[]; njSmoke=[]; cyFx=[]; mxScars=[]; mxXcFx=[]; ivV=null; nlDots=[]; nlHist=[]; nlRew=null; _nlRewAcc=0; nlCrt=null; nlOsd=null; nlOff=null; nlBlack=false; nlFx=[]; nlHushUntil=-1; _nlClearOv(); mwlFx=[]; mwlSong=null; stvFx=[]; shcFx=[]; shcArmy=null; stvShots=[]; stvHoles=[]; stvPools=[]; stvBeacons=[]; smnFx=[]; smnCasts=[]; cxGhosts=[]; cxFx=[]; cxHuh=null; btcCats=[]; btcFx=[]; bbSum=[]; bbFx=[]; _wzReset(); _cbReset(); _gtReset(); _jyReset(); kfFx=[]; kfGhosts=[]; _btcStopAll(); gkPits=[]; gkSlabs=[]; gkFx=[]; sxBlasters=[]; sxFx=[]; sxTp=null; sxAsh=[]; sxShat=null; _sxBand=null; acFx=[]; ccKibs=[]; ccFx=[]; ccSpawnT=0; ccLastXY=null; snDream=null; snPops=[]; njKamui=[]; flBreaks=[]; mmFly=[]; mmWall=[]; mmFx=[]; gdQi=[]; gdBooms=[]; feWaves=[]; feClaws=[]; _feHellReset(); lbBalls=[]; lbFx=[]; bcToasts=[]; bcFx=[]; bcDark=0; bcPx=null; bcBangT=null; bcStarT=null; idMito=[]; fighters=[]; projectiles=[]; bombs=[]; floatTexts=[]; particles=[]; deathShards=[]; dcShards=[]; dcRageFx=[]; bxFx=[]; rcFx=[]; smFx=[]; egHitFx=[]; cvFx=[]; holyLasers=[]; holyFires=[]; hwParts=[]; ldBlood=[]; ldSplats=[]; ldMist=[]; rbBits=[]; ldSprayP=[]; arStoneBits=[]; arPoofs=[]; arDust=[]; sdFx=[]; sdBanner=null; mwPurple=null; mwHole=null; frRem=null; dpRainK=0; dpRipples=[]; dpWx={cloud:0, rain:0, storm:0, nextBolt:0, bolt:null, nextFlash:0, flash:null}; psCine=null; psAfter=null; psWipe=null; psShards=[]; psDust=[]; psCrater=null; mwBits=[]; mwShards=[]; mwKitkat=[]; scEcho=[]; hmShadows=[]; hmEyes=[]; _hmEyeCD=150; hmWisps=[]; _hmWispCD=120; saWin=null; saShatter=null; hmWin=null; saBolts=[]; smCine=null; smPre=null; _smPin=null; egAwaken=null; _smWater=null; if(typeof _mixGain!=='undefined' && _mixGain){ try{ _mixGain.gain.cancelScheduledValues(0); _mixGain.gain.value=1; }catch(e){} } scPuffs=[]; scEmbers=[]; sdActors=[]; sdProjs=[]; sdZzz=[]; _dlReset(); _wcRainReset(); _azReset(); _vbReset(); _rfReset(); _duoReset(); popRingFx=[]; batRangs=[]; clapFx=[]; evilSouls=[]; egWisps=[]; snowBursts=[]; _cdgQuake=0; _fkSuicideF=null; cnPans=[]; cnCooks=[]; cnTexts=[]; saxSquirtles=[]; saxWaves=[]; esgNotes=[]; fkPuffs=[]; fkWisps=[]; fkSkulls=[]; _fkDmgT=0; _fkSecT=0; _fkGasA=0; frSeq=null; frEgg=null; cdgDust=[]; scFires=[]; impactStars=[]; airCracks=[]; mlemSplashFx=[]; fireBursts=[]; emoDmgFx=[]; germanSoldiers=[]; battleFreezeTimer=0; blackHoles=[]; bananaPeels=[]; coughGerms=[]; coughBlobs=[]; droolPuddles=[]; _drlTrailCache=null; _drlBubbles=[]; alienUfos=[]; maxwellTnts=[]; dogeKnights=[]; mewingStatues=[]; scaredGhosts=[]; dawaeSwarm=[]; capybaraKnives=[]; cryCats=[]; dogeClones=[]; mspClones=[]; fanFx=[]; wgChickens=[]; wgFallItems=[]; wgDragon=null; wgTornado=null; _idFlashes=[]; mvPulses=[]; _elTrailCache=null; slapPortals=[]; uiaClones=[]; rrRollTexts=[]; fdSmoke=[]; _elRitT=0; _elEye=null; _elEyePend=null; _elSeize=null; kingLasers=[]; kingHealRings=[]; kingSummonFx=[]; dddComboFx=[]; musicNoteFx=[]; bongoRings=[]; stalinBlasts=[]; stalinCharges=[]; apples=[]; flowers=[]; flowerShatters=[]; flCos=null; fcBloom=null; flowerZoom=0; flowerSpotlight=0; flowerSeqT=0; flowerSeqFC=null; loadingArrows=[]; susSummons=[]; susExplosions=[]; susFx=[]; susDark=null; dogeFx=[]; susVoteT=0; susVotePhase=null; susVoteCat=null; susVoteTarget=null; swordSlashes=[]; holyBeams=[]; knifeBoomerangs=[]; heckerBolts=[]; yukiFish=[]; commanderSoldiers=[]; cmFx=[]; cmBul=[]; _cmKbL.clear(); batSwarm=[]; vfxAnims=[]; speedLines=[]; arenaShock=0; confetti=[]; koWinner=null; depressedOverlays=[]; rainbowTrails=[]; cars=[]; lightningBolts=[]; tick=0;
   screenShake={x:0,y:0,dur:0,str:0}; slowMoTimer=0; hitStopFrames=0; hitStopCD=0; koZoom=0;
 }
 function ffa3Start(){
