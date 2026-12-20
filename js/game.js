@@ -24796,7 +24796,7 @@ class Fighter {
     }
     if(this.type==='angrycat' && _acMove(this)) return;   // 😾 bám tường, trượt dọc theo địch
     if(this.type==='bibilabu' && this._bb && this._bb.cast){ this.vx=0; this.vy=0; return; }
-    if(this.type==='chiyochichi'){ _cySwim(this); return; }   // 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
+    if(this.type==='chiyochichi' && !(this._entryTimer>0)){ _cySwim(this); return; }   // (anh 20/12: đang nhập trận thì đứng như meme khác, không bơi vọt ra giữa sân) 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
     if(this.type==='wizardcat' && _wzBusy(this) && !(this._wz.big && this._wz.big.combo==='water+water')){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 🧙 đang niệm / hoà ngọc / phép to: đứng tại chỗ (vẫn trôi nốt đà bị đánh)   // 🐕🦊 đang làm dấu cáo: đứng yên
     if(this.type==='lebronsunshine' && (this._lbSun || this._lbMeme>0 || this._lbSpT>0)){ this.vx*=this._lbSpT>0?0.2:0; this.vy*=this._lbSpT>0?0.2:0; return; }   // 🏐 đang chài / đập bóng: đứng tại chỗ (vẫn bị hất được)   // ☀️ mặt trời ghim giữa sân · đang loé đứng yên
     if((this._arKbT||0)>0){ this.vx=0; this.vy=0; return; }   // 👊 đang bay văng: AI không được tự đi

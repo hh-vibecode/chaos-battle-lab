@@ -15,16 +15,15 @@ const CY = { FIRST: 50,
   ND_R: 2, ND_DMG: 25, ND_CD: 12, ND_N: 10, ND_REST: 180, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 tầm 3.1 → 2, tốc 2.5 → 5 nhưng mỗi tràng 10 quật rồi nghỉ 3s): tầm với = 2 × size (mép tới mép) · 25 dame mỗi quật (anh 20/12, trước 20) · tốc 5 (12 tick / quật, 2 tay THAY NHAU) · 10 quật / tràng · nghỉ 180 tick sau khi tay cuối rút về · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
   BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
-  SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.4, SW_DRAG: 0.985, SW_KICK: 1.1, SW_TURN: 16, SW_VMAX: 1.25 };   // (anh 20/12: tốc bơi NGANG meme đi bộ thường → quạt mạnh nhưng chặn trần SW_VMAX × top, đo ~2.9 px/tick vs Popcat 3.1) 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
+  SW_P: 72, SW_PWR: 22, SW_REC: 36, SW_THR: 0.028, SW_DRAG: 0.99, SW_KICK: 0.45, SW_TURN: 34, SW_VMAX: 0.7 };   // 🏊 (anh 20/12 khuya: "bơi chậm chậm chill chill, không lao vun vút" · chạm vật cản thì quay người lại bơi chậm rãi tiếp) sải chậm 1.2s, quạt nhẹ → tốc TB ≈ 0.5 × meme đi bộ (0.38–0.65, trần 0.7) · đạp nhẹ · lộn người chậm 0.57s. (trước: sải 0.8s, quạt 0.4, trần 1.25)
 const CY_ND_T = CY.ND_W + CY.ND_E + CY.ND_H + CY.ND_B;   // 22 tick ≈ 0.37s / 1 tay
 const CY_IMG = {};
-for (const [k, s] of [['body', 'CY_BODY'], ['armL', 'CY_ARM_L'], ['armR', 'CY_ARM_R'], ['close', 'CY_CLOSE'], ['omg', 'CY_OMG'], ['met', 'CY_FX_meteor']]) {
+for (const [k, s] of [['body', 'CY_BODY'], ['armL', 'CY_ARM_L'], ['armR', 'CY_ARM_R'], ['close', 'CY_CLOSE'], ['omg', 'CY_OMG']]) {
   const im = new Image(); im._noMask = true; im.src = 'assets/img/chiyochichi/' + s + '.webp'; CY_IMG[k] = im; }
 // vai trái / phải trên ảnh thân (điểm ảnh) · pad = lề 2 bên canvas cho tay dang ra (tools: tách tay theo mép thân, xem docs/notes/memes.md)
 const CY_RIG = { pad: 395, L: [89, 405], R: [533, 401], w: 626, h: 1100 };
 // 🍜 tay gốc đo trên ảnh (điểm ảnh 1100 cao): vai → đầu ngón tay buông dọc thân · chỗ tay CHUI vào thân (khuất sau thân) · rộng 40 · viền nâu 8.5 · màu
 const CY_ARMG = { L: { v: [-68, 375], in: [124, 442] }, R: { v: [72, 379], in: [500, 438] }, w: 40, ol: 8.5, fill: '#fddc5c', line: '#4f1f00', bow: 0.058 };
-const CY_MET = { n: 14, cols: 7, px: 448, hx: 0.78 };   // sheet vỏ lửa: đầu lửa ở 78% ngang ô (tools/blender/cy_meteor.py)
 let cyFx = [];   // vật thể thế giới: vạch tát · mảnh sàn văng · bụi · loé
 
 const _cyU = () => W / 480;
@@ -273,12 +272,26 @@ function _cyMeteorDraw(f) { f._cyWxf = ctx.getTransform();   // 🍜 phép biế
   const B = f._cy, U = B && B.ult; if (!U || f.dead) return;
   const T3 = CY.U_CLOSE + CY.U_CROUCH + CY.U_UP, T4 = T3 + CY.U_TOP, T5 = T4 + CY.U_DOWN;
   let a = 0; if (U.t > T4 - 14 && U.t <= T5) a = Math.min(1, (U.t - (T4 - 14)) / 14); else if (U.hit) a = Math.max(0, 1 - (U.t - T5) / 5);   // lửa bùng cuối lúc dừng trên đỉnh
-  if (a <= 0 || !_cyOk(CY_IMG.met)) return;
-  const S = CY_MET, i = Math.floor(tick / 2) % S.n, sxp = (i % S.cols) * S.px, syp = Math.floor(i / S.cols) * S.px;
-  const r0 = B.rot || 0, dir = r0 - Math.PI / 2, L = f.size * 6.2 * (0.6 + 0.4 * a);   // hướng bay = hướng đầu đang chúi: đầu = (sin r, −cos r)
-  const cx = f.x + Math.sin(r0) * f.size * 0.7, cy = f.y - Math.cos(r0) * f.size * 0.7;
+  if (a <= 0) return;
+  // 🔥 (anh 20/12 khuya: "tia lửa mượt hơn, không gãy" — sheet lửa nhọn đổi khung giật, nhìn gãy) VỎ LỬA VẼ BẰNG CODE: 1 khối lửa giọt nước liền mạch
+  //    (đầu tròn ôm đầu Chiyo → đuôi thon dài), mép gợn sóng CHẠY TRÔI về sau theo tick (mượt từng nhịp, không đổi khung), 3 lớp đỏ → cam → vàng trắng + vài đốm lửa bay ngược.
+  const s = f.size, r0 = B.rot || 0, dir = r0 - Math.PI / 2, ph = tick;
+  const kd = U.t > T4 ? Math.min(1, (U.t - T4) / CY.U_DOWN) : 0, Lt = s * (3.4 + 3.6 * Math.min(1, kd * 1.4)) * (0.55 + 0.45 * a);   // lao càng nhanh đuôi càng dài
+  const cx = f.x + Math.sin(r0) * s * 0.55, cy = f.y - Math.cos(r0) * s * 0.55, R = s * 0.92;
+  const flame = (sc, ls, sh) => { const r = R * sc, L = Lt * ls, n = 28;   // sc = độ to lớp · ls = độ dài lớp · sh = lệch pha gợn
+    const half = (t, sg) => r * Math.pow(1 - t, 0.85) * (1 + 0.14 * Math.sin(t * 8.5 - ph * 0.32 + sh + sg * 1.7) + 0.07 * Math.sin(t * 19 - ph * 0.55 + sh * 2 + sg));
+    ctx.beginPath(); ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);   // đầu tròn phía trước
+    for (let i = 0; i <= n; i++) { const t = i / n; ctx.lineTo(-L * t, half(t, 1)); }
+    for (let i = n; i >= 0; i--) { const t = i / n; ctx.lineTo(-L * t, -half(t, -1)); }
+    ctx.closePath(); return L; };
   ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.rotate(dir);
-  ctx.drawImage(CY_IMG.met, sxp, syp, S.px, S.px, -L * S.hx - f.size * 0.25, -L / 2, L, L);
+  for (const [sc, ls, sh, c0, c1, al] of [[1, 1, 0, '#ff3d17', 'rgba(255,61,23,0)', 0.88], [0.74, 0.78, 2.1, '#ff9416', 'rgba(255,148,22,0)', 0.95], [0.48, 0.52, 4.3, '#fff1a6', 'rgba(255,241,166,0)', 1]]) {
+    const L = Lt * ls, g = ctx.createLinearGradient(0, 0, -L, 0); g.addColorStop(0, c0); g.addColorStop(0.55, c0); g.addColorStop(1, c1);
+    ctx.globalAlpha = a * al; ctx.fillStyle = g; flame(sc, ls, sh); ctx.fill(); }
+  ctx.globalAlpha = a * 0.9; ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.ellipse(-R * 0.05, 0, R * 0.42, R * 0.3, 0, 0, Math.PI * 2); ctx.fill();   // lõi trắng nóng ở đầu
+  ctx.fillStyle = '#ffd35a';   // đốm lửa trôi ngược về đuôi (vị trí băm theo số thứ tự + tick, không Math.random)
+  for (let j = 0; j < 12; j++) { const sp = 0.018 + 0.014 * _skH(j * 2.3 + 1), t = ((ph * sp + _skH(j * 4.1 + 7)) % 1), x = -Lt * (0.15 + 0.95 * t), y = (_skH(j * 6.7 + 3) - 0.5) * R * 1.8 * (1 - t * 0.5);
+    ctx.globalAlpha = a * (1 - t) * 0.9; ctx.beginPath(); ctx.arc(x, y, s * (0.07 + 0.05 * _skH(j * 9.3)) * (1 - t * 0.6), 0, Math.PI * 2); ctx.fill(); }
   ctx.restore(); }
 
 // ───────── VẼ trên meme: vạch tát · mảnh sàn · bụi
