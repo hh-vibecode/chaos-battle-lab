@@ -30,3 +30,11 @@ text(c, 'SEAL HIM!', 960, 120, 160, grad=((255, 255, 255), (255, 70, 70)), font=
 c = canvas(); c.alpha_composite(pop(cover(load(C + 'friend_4k.png')), 1.1, 1.05)); band(c, 760, H); vignette(c, 0.2)
 text(c, 'LAST CHANCE', 1180, 975, 135, grad=((255, 240, 120), (255, 120, 0)), font=SHO); V.append(('C-last-chance', c))
 for n, c in V: save(c, os.path.join(OUT, n + '.jpg'), w=1920)
+
+# D · (anh 20/12 "1 ảnh zoom nó giơ tay chảy máu mắt, k cần tiêu đề") Pain giơ 2 tay, mắt Rinnegan chảy máu — Phần 6, 19.9s, phóng ~1.3×, KHÔNG chữ
+im = load(C + 'pb_19.9.png'); z = 1.3; cw, ch = round(im.width / z), round(im.height / z)
+cx, cy = 0.56 * im.width, 0.40 * im.height
+x0 = int(min(max(0, cx - cw / 2), im.width - cw)); y0 = int(min(max(0, cy - ch / 2), im.height - ch))
+big = pop(im.crop((x0, y0, x0 + cw, y0 + ch)).resize((3840, 2160), Image.LANCZOS), 1.1, 1.05)
+c = canvas(); c.alpha_composite(big.resize((W, H), Image.LANCZOS)); vignette(c, 0.18); save(c, os.path.join(OUT, 'D-pain-mau-mat.jpg'), w=1920)
+big.convert('RGB').save(os.path.join(OUT, 'D-pain-mau-mat-4K.jpg'), quality=95)
