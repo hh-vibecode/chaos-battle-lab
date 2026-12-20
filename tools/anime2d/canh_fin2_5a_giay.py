@@ -16,7 +16,7 @@ TRO = Image.open(os.path.join(G, 'chien/troi-tro.webp')).convert('RGB')
 def troi_tro(s, o):
     x0, y0, x1, y1 = o; w = round(W * (x1 - x0 + .08)); t = toi(TRO.resize((w, round(w * TRO.height / TRO.width)), Image.LANCZOS), 1.25); s.troi = t.crop((0, 0, w, round(H * .80)))
 SAN, KHEP = San('tan'), San('chien'); troi_tro(SAN, SAN.o); troi_tro(KHEP, KHEP.o); KHEP.len = 0
-SH = Shots([('bien', 60), ('rong', 180), ('niu', 150), ('bon', 90), ('lao', 72)]); CH5 = (('g2', 3), ('a2', 3), ('g', 3), ('a', 3), ('g2', 3), ('a', 7))
+SH = SH0 = Shots([('bien', 60), ('rong', 180), ('niu', 150), ('bon', 90), ('lao', 72)]); CH5 = (('g2', 3), ('a2', 3), ('g', 3), ('a', 3), ('g2', 3), ('a', 7))   # SH0: frame() đọc bản GỐC — nhanh() ở cuối file ghi đè SH (20/12: lỗi này làm bản 4K cả 20s chỉ còn cảnh tập hợp, mất chiến trường + Mlem)
 GY = H * .895
 PAIN, MLN, ML = A('cine:FIN_5A_PAIN_BANG.png'), toi(A('cine:FIN_5A_MLEM_NIU.png'), 1.45), toi(A('mlemcat'), 1.5)
 NJ, CL, CL2, DG = A('ninjacat'), toi(A('clappingcat'), 1.35), toi(A('avatars/clappingcat/skill1AvatarUrl.webp'), 1.35), A('avatars/doge/rageAvatarUrl.webp')
@@ -136,12 +136,12 @@ def bon(f):
     if tr > 0: a = np.asarray(im).astype(np.float32); k = .55 * tr * np.clip(1.15 - np.hypot(xx / W - .5, yy / H - .55) * 1.5, 0, 1)[..., None]; im = Image.fromarray((a * (1 + k * np.array((.34, .10, -.22), np.float32))).clip(0, 255).astype(np.uint8))
     return im
 def frame(f):
-    n, t, T_, u = SH.at(f)
+    n, t, T_, u = SH0.at(f)
     if n == 'bien': return bien(f)
     if n == 'rong': return rong(t)
     if n == 'niu': return niu(t)
     im = bon(t + (90 if n == 'lao' else 0))
-    if f >= SH.total - 22: im = chop(im, khung_dau('khung_dau_5b1'), f - (SH.total - 22), CH5)
+    if f >= SH0.total - 22: im = chop(im, khung_dau('khung_dau_5b1'), f - (SH0.total - 22), CH5)
     return im
 s_ = lambda t: t / FPS
 B2, B3, B4, B5 = 60, 240, 390, 480
