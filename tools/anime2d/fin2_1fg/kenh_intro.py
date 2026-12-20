@@ -179,10 +179,11 @@ def main():
         if k % 20 == 0: print('khung', k, flush=True)
     p.stdin.close(); p.wait()
     # ── tiếng: tiếng chính từng cảnh (nhỏ) + đập chữ + BÙM + vine boom kính + vút ra (lớp tiếng như intro kênh Final 1)
-    secs = []
-    for i, t in enumerate(CUT):
-        q, s = phan(t); secs.append((i * CK / FPS, f'{G}/out/fin2-4k/tieng-{q + 1}.wav' if os.path.exists(f'{G}/out/fin2-4k/tieng-{q + 1}.wav') else f'{DT}/{TEN[q]} - chi tieng.m4a', s, CK / FPS, 0.9))
-    q, s = phan(FIST); secs.append(((SLAM + 2) / FPS, f'{DT}/{TEN[q]} - chi tieng.m4a', s + 0.08, (BOOM - SLAM - 2) / FPS, 0.8))
+    secs = []   # (anh 20/12 tối: tiếng các cảnh đầu cắt vụn nghe LỘN XỘN → bỏ hết tiếng cảnh, chỉ giữ lớp tiếng đập / nổ / kính / vút; nhạc ghép riêng: Desktop/#Meme Battles/Final 2 - INTRO nhac thu/, cú drop của nhạc đặt đúng 1.667s = lúc chữ đập)
+    if False:
+        for i, t in enumerate(CUT):
+            q, s = phan(t); secs.append((i * CK / FPS, f'{G}/out/fin2-4k/tieng-{q + 1}.wav' if os.path.exists(f'{G}/out/fin2-4k/tieng-{q + 1}.wav') else f'{DT}/{TEN[q]} - chi tieng.m4a', s, CK / FPS, 0.9))
+        q, s = phan(FIST); secs.append(((SLAM + 2) / FPS, f'{DT}/{TEN[q]} - chi tieng.m4a', s + 0.08, (BOOM - SLAM - 2) / FPS, 0.8))
     sfx = [((SLAM) / FPS - .02, 'se_super_hit', 1.0), (SLAM / FPS, 'cine_deep_impact', 0.9), (BOOM / FPS - .02, 'kn_explode_crunch', 0.8),
            (GL1 / FPS - .087, 'vine_boom', 0.85), (GL1 / FPS + .05, 'ep3_shine', 0.5), (OUT / FPS - .25, 'l2p_whoosh', 0.8)]
     inp, fl = [], []
