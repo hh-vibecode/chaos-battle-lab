@@ -12,10 +12,10 @@
 //   tay xoay quanh vai (bơi) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const CY = { FIRST: 50,
-  ND_R: 2, ND_DMG: 20, ND_CD: 12, ND_N: 10, ND_REST: 180, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 tầm 3.1 → 2, tốc 2.5 → 5 nhưng mỗi tràng 10 quật rồi nghỉ 3s): tầm với = 2 × size (mép tới mép) · 20 dame mỗi quật · tốc 5 (12 tick / quật, 2 tay THAY NHAU) · 10 quật / tràng · nghỉ 180 tick sau khi tay cuối rút về · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
+  ND_R: 2, ND_DMG: 25, ND_CD: 12, ND_N: 10, ND_REST: 180, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 tầm 3.1 → 2, tốc 2.5 → 5 nhưng mỗi tràng 10 quật rồi nghỉ 3s): tầm với = 2 × size (mép tới mép) · 25 dame mỗi quật (anh 20/12, trước 20) · tốc 5 (12 tick / quật, 2 tay THAY NHAU) · 10 quật / tràng · nghỉ 180 tick sau khi tay cuối rút về · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
   BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
-  SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.22, SW_DRAG: 0.955, SW_KICK: 2.1, SW_TURN: 16 };   // 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
+  SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.4, SW_DRAG: 0.985, SW_KICK: 1.1, SW_TURN: 16, SW_VMAX: 1.25 };   // (anh 20/12: tốc bơi NGANG meme đi bộ thường → quạt mạnh nhưng chặn trần SW_VMAX × top, đo ~2.9 px/tick vs Popcat 3.1) 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
 const CY_ND_T = CY.ND_W + CY.ND_E + CY.ND_H + CY.ND_B;   // 22 tick ≈ 0.37s / 1 tay
 const CY_IMG = {};
 for (const [k, s] of [['body', 'CY_BODY'], ['armL', 'CY_ARM_L'], ['armR', 'CY_ARM_R'], ['close', 'CY_CLOSE'], ['omg', 'CY_OMG'], ['met', 'CY_FX_meteor']]) {
@@ -108,6 +108,7 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
     if (T.t === Math.round(CY.SW_TURN * 0.55)) { B.hd = T.a1; f.vx = Math.cos(T.a1) * top * CY.SW_KICK; f.vy = Math.sin(T.a1) * top * CY.SW_KICK; B.sw = CY.SW_REC; B.kick = 10;   // 🦶 đạp cạnh: bật đi
       _cyDust(f.x - Math.cos(T.a1) * s * 1.2, f.y - Math.sin(T.a1) * s * 1.2, 5, 0.8); }
     if (T.t >= CY.SW_TURN) B.turn = null;
+    { const sp = Math.hypot(f.vx, f.vy), vm = top * CY.SW_VMAX; if (sp > vm) { f.vx *= vm / sp; f.vy *= vm / sp; } }   // cú đạp cũng không vượt trần tốc bơi
     f.x += f.vx; f.y += f.vy; _cyClamp(f); return; }
   const hx = Math.cos(B.hd), hy = Math.sin(B.hd);
   // sắp đâm cạnh theo hướng đầu → bắt đầu lộn người (hướng mới = dội khỏi cạnh, lệch về phía địch)
@@ -115,13 +116,18 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   if (wall && !near) { const dt = hx * wall[0] + hy * wall[1], rx = hx - 2 * dt * wall[0], ry = hy - 2 * dt * wall[1], ta = Math.atan2(ty - f.y, tx - f.x);
     let a1 = Math.atan2(ry, rx); const toT = _cyAng(a1, ta); if (Math.cos(ta - Math.atan2(wall[1], wall[0])) > 0) a1 += toT * 0.6;   // địch ở phía trong sân → bẻ hướng về phía địch
     B.turn = { t: 0, a0: B.hd, a1 }; return; }
+  // 🦶 chạm VẬT THỂ (meme khác, quân triệu hồi) theo hướng đầu → lộn người, đạp chân vào nó, bơi hướng khác (anh 20/12)
+  if (!near) for (const o of [...fighters.filter(o => o !== f && !o.dead && o.hp > 0 && !(typeof _sdGone === 'function' && _sdGone(o))), ...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : [])]) {
+    const dx = f.x - o.x, dy = f.y - o.y, d = Math.hypot(dx, dy) || 1, nx = dx / d, ny = dy / d, dt = hx * nx + hy * ny;
+    if (d < s * 1.15 + (o.size || 20) && dt < -0.3) { B.turn = { t: 0, a0: B.hd, a1: Math.atan2(hy - 2 * dt * ny, hx - 2 * dt * nx) }; return; } }
   // lái đầu về phía muốn tới: chủ yếu lúc lướt, đang quạt tay thì lái ít
   const ph = (B.sw = (B.sw || 0) + 1) % CY.SW_P, want = Math.atan2(ty - f.y, tx - f.x);
-  B.hd += Math.max(-1, Math.min(1, _cyAng(B.hd, want) / 0.5)) * (ph < CY.SW_PWR ? 0.025 : 0.06);
+  void want;   // 🏊 (anh 20/12) KHÔNG lái đầu: bơi thẳng theo hướng đang bơi, chỉ đổi hướng khi chạm cạnh / chạm vật thể (đạp chân bật đi) — như bơi lội thật
   if (near) { B.sw = CY.SW_REC; f.vx *= 0.88; f.vy *= 0.88; if (edge > s * CY.ND_R * 0.6) { f.vx += ux * top * 0.07; f.vy += uy * top * 0.07; } }   // vào tầm trung: thôi sải, ĐỨNG THẲNG · địch lùi xa thì lướt nhẹ tới (vẫn đứng)
   else if (ph < CY.SW_PWR) { const k = CY.SW_THR * top * Math.sin(Math.PI * ph / CY.SW_PWR); f.vx += Math.cos(B.hd) * k; f.vy += Math.sin(B.hd) * k; }   // 💦 quạt tay: vọt tới theo hướng đầu
   f.vx *= CY.SW_DRAG; f.vy *= CY.SW_DRAG;
   { const sp = Math.hypot(f.vx, f.vy); if (sp > 0.01) { const va = Math.atan2(f.vy, f.vx), na = va + _cyAng(va, B.hd) * 0.08; f.vx = Math.cos(na) * sp; f.vy = Math.sin(na) * sp; } }   // nước ghì thân trôi theo hướng đầu
+  { const sp = Math.hypot(f.vx, f.vy), vm = top * CY.SW_VMAX; if (sp > vm) { f.vx *= vm / sp; f.vy *= vm / sp; } }   // 🏊 (anh 20/12) tốc bơi NGANG meme đi bộ thường: chặn trần cú vọt (trung bình ≈ tốc meme thường)
   if (B.kick > 0) B.kick--;
   f.x += f.vx; f.y += f.vy; _cyClamp(f); }
 // góc tay bơi (rad, 0 = buông dọc thân, π = duỗi thẳng qua đầu): lướt = duỗi qua đầu · quạt = quét mạnh xuống 2 bên · thu tay = đưa lên lại
