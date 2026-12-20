@@ -12,7 +12,7 @@
 //   tay xoay quanh vai (bơi) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const CY = { FIRST: 50,
-  ND_R: 2.2, ND_DMG: 20, ND_CD: 24, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 giảm tầm 3.1 → 2.2): tầm với = 2.2 × size (mép tới mép) · 20 dame mỗi quật · tốc 2.5 (24 tick / quật, 2 tay THAY NHAU) · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
+  ND_R: 1.87, ND_DMG: 20, ND_CD: 15, ND_N: 10, ND_REST: 180, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 giảm tầm 3.1 → 2.2 → 1.87 (thêm 15%), tốc 2.5 → 4 nhưng mỗi tràng 10 quật rồi nghỉ 3s): tầm với = 1.87 × size (mép tới mép) · 20 dame mỗi quật · tốc 4 (15 tick / quật, 2 tay THAY NHAU) · 10 quật / tràng · nghỉ 180 tick sau khi tay cuối rút về · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
   BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
   SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.22, SW_DRAG: 0.955, SW_KICK: 2.1, SW_TURN: 16 };   // 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
@@ -31,7 +31,7 @@ const _cyU = () => W / 480;
 const _cyOk = im => !!(im && im.complete && im.naturalWidth);
 const _cyEO = k => { k = Math.max(0, Math.min(1, k)); return 1 - (1 - k) * (1 - k); };
 const _cyIO = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
-function _cyS(f) { return f._cy || (f._cy = { cd: CY.FIRST, dcd: CY.BIG_FIRST, nds: [], nside: 'L', ult: null, ultDone: false, rot: 0, sw: 0, aL: 0.12, aR: 0.12, hiT: 0 }); }
+function _cyS(f) { return f._cy || (f._cy = { cd: CY.FIRST, dcd: CY.BIG_FIRST, nw: 0, rest: 0, nds: [], nside: 'L', ult: null, ultDone: false, rot: 0, sw: 0, aL: 0.12, aR: 0.12, hiT: 0 }); }
 function _cyFoeOk(o, f) { return o && o.team !== f.team && !o.dead && o.hp > 0 && !(typeof _sdGone === 'function' && _sdGone(o)); }
 function _cyFoes(f) { return [...fighters.filter(o => _cyFoeOk(o, f)), ...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : [])]; }
 function _cyTarget(f) { let e = null, bd = 1e9; for (const o of _cyFoes(f)) { const d = Math.hypot(o.x - f.x, o.y - f.y) + (fighters.includes(o) ? 0 : 400); if (d < bd) { bd = d; e = o; } } return e; }
@@ -60,14 +60,14 @@ function _cyTick(f) { const B = _cyS(f);
   if ((f._introLock || 0) > 0) return false;
   const hard = (typeof _hardCC === 'function' && _hardCC(f)) || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0), cc = hard || (f.stun || 0) > 0;
   if (!B.ultDone && f.hp > 0 && f.hp < (f.maxHp || 1000) * CY.ULT_K && !cc && !(typeof koWinner !== 'undefined' && koWinner) && _cyTarget(f)) { _cyUltStart(f, B); return true; }
-  if (B.cd > 0) B.cd--; if (B.dcd > 0) B.dcd--;
+  if (B.cd > 0) B.cd--; if (B.dcd > 0) B.dcd--; if (B.rest > 0) B.rest--;
   if (B.hiT > 0 && --B.hiT === 0) B.hiAu2 = playSample('cy_howareyou', 0.95);   // "…how are you?" nối sau "Hellooo everynyan"
   if (hard) return false;   // ⛔ khống chế CỨNG: tay mì đang vươn thì ĐỨNG IM (B.nd.t không chạy → hình không đổi), hết khống chế mới chạy tiếp
   if (cc) { for (const N of B.nds) N.miss = true; _cyNdStep(f, B); return false; }   // 💫 choáng thường: tay mì hỏng đòn (không dame), vẫn rút về chứ không đơ giữa chừng
   _cyNdStep(f, B);
   const e = _cyTarget(f); if (!e) return false;
   if (B.dcd <= 0) { B.dcd = CY.BIG_CD; if (f.hp > (f.maxHp || 1000) * (CY.ULT_K + 0.12)) { B.hiAu = playSample('cy_hello', 0.95); B.hiT = 162; } }   // gần ngưỡng chiêu cuối thì thôi nói (không lẫn vào cảnh thiên thạch)   // 🗣️ thỉnh thoảng vừa bơi vừa nói "Hellooo everynyan… how are you?"
-  if (B.cd <= 0 && !B.turn && (B.pair === 1 || (B.near && _cyReach(f, e) <= f.size * CY.ND_R * 0.95))) _cyNdStart(f, B, e);   // vào ĐÚNG tầm mới quất · luôn quất CẶP 2 tay (tay 1 → tay 2), đứng yên thì quất liên tục
+  if (B.cd <= 0 && !(B.rest > 0) && !B.turn && (B.pair === 1 || (B.near && _cyReach(f, e) <= f.size * CY.ND_R * 0.95))) _cyNdStart(f, B, e);   // vào ĐÚNG tầm mới quất · luôn quất CẶP 2 tay (tay 1 → tay 2), đứng yên thì quất liên tục
   return false; }
 
 // 🍜 TAY MÌ — logic (vẽ ở _cyNoodleUnder). Điểm chạm = mép địch phía Chiyo, kẹp trong tầm với; trúng rồi thì KHOÁ điểm chạm (địch văng đi, tay rút về từ chỗ đó)
@@ -77,6 +77,7 @@ function _cyNdAim(f, N) { const e = N.e; if (!e || e.dead || e.hp <= 0) return;
 function _cyNdStart(f, B, e) { const side = B.nside || 'L'; B.nside = side === 'L' ? 'R' : 'L';
   const arc = B.pair === 1 ? -1 : 1; B.pair = B.pair === 1 ? 0 : 1;   // 2 tay quất từ 2 HƯỚNG: tay 1 vòng PHÍA TRÊN, tay 2 vòng PHÍA DƯỚI
   const N = { side, arc, t: 0, e, hit: false, a0: (side === 'L' ? B.aL : B.aR) ?? 0.15 }; _cyNdAim(f, N); B.nds.push(N); B.cd = CY.ND_CD;
+  if (++B.nw >= CY.ND_N) { B.nw = 0; B.rest = CY_ND_T + CY.ND_REST; }   // ⏸️ (anh 20/12) đủ 10 quật (5 cặp) → nghỉ 3s tính từ lúc tay cuối rút về
   playSample('cy_stretch', 0.5, 0.3); }
 function _cyNdStep(f, B) { if (!B.nds.length) return; f.vx *= 0.6; f.vy *= 0.6;   // đứng lại tại chỗ
   for (const N of B.nds) { N.t++;
@@ -98,7 +99,8 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   const e = _cyTarget(f); let tx = W / 2 + Math.cos(tick * 0.01) * W * 0.25, ty = H / 2 + Math.sin(tick * 0.013) * H * 0.25, near = false;
   let edge = 0, ux = 0, uy = 0;
   if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y) || 1; edge = d - s - (e.size || 20); ux = (e.x - f.x) / d; uy = (e.y - f.y) / d; tx = e.x; ty = e.y;
-    near = edge <= s * CY.ND_R * (B.near ? 1.25 : 0.75); f._lastFacingLeft = e.x < f.x; }   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
+    near = edge <= s * CY.ND_R * (B.near ? 1.25 : 0.75); f._lastFacingLeft = e.x < f.x;
+    if (B.rest > 0) { near = false; tx = W / 2 + Math.cos(tick * 0.01) * W * 0.25; ty = H / 2 + Math.sin(tick * 0.013) * H * 0.25; } }   // ⏸️ đang nghỉ 3s giữa 2 tràng tay mì: bơi lượn quanh sân (không đứng im cạnh địch)   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
   B.near = near;
   // ↩️ lộn người đạp cạnh
   if (B.turn) { const T = B.turn; T.t++; f.vx *= 0.82; f.vy *= 0.82;

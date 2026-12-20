@@ -514,6 +514,7 @@
 - Chiêu cuối I WISH I WERE A BIRD (dưới 20% máu, 1 lần, ~5.4s): cận mặt 1.1s + 7 gương mặt OMG bật quanh + tiếng "Oh my god" → vừa phóng lên RẤT CAO (2.2s, xuyên viền trên) vừa nói
   "I wish I were a bird", dừng trên đỉnh tới khi nói xong (1.25s, gần hết câu mới lật đầu) → lao xuống như THIÊN THẠCH 0.83s gia tốc chậm → nhanh (vỏ lửa Blender `CY_FX_meteor`,
   tiếng rơi Kaido dài đúng cú lao) → 300 dame + pit Blender to + mảnh sàn → còn đúng 1 MÁU (đủ giết địch thì Chiyo thắng). Lúc trên trời: `_cyAir` → `_sdGone` (không bị nhắm / không ăn đòn).
+  ⏸️ (anh 20/12) Tầm 3.1 → 2.2 → 1.87 × size · tốc 2.5 → 4 (15 tick / quật) nhưng mỗi tràng ĐÚNG 10 quật (5 cặp) rồi NGHỈ 3s (`ND_N` / `ND_REST`, `B.rest`; tính từ lúc tay cuối rút về) — lúc nghỉ bơi lượn quanh sân, thanh hồi chiêu trên đầu = đồng hồ nghỉ (`CD_OF` `_cy.rest`). Popcat bất tử ~670 dame / 25s (dưới chuẩn, số theo anh chốt).
 - Cân (16/12, bản tay mì): Popcat bất tử 1430 dame/25s (trên chuẩn 1000–1200 — số dame / tốc theo anh chốt) · vs Huh Cat 3/6, trận nào cũng sát (Chiyo thắng còn 1 máu sau thiên thạch).
 - Ý tưởng chờ anh: kèo định mệnh × Duolingo (lớp tiếng Anh) · × Meowl (thấy chim thật).
 
