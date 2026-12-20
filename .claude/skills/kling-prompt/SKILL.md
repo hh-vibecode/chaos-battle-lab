@@ -7,7 +7,7 @@ description: VIẾT CÂU LỆNH + QUY TRÌNH làm cảnh anime đánh nhau bằn
 
 > ⭐ (anh 19/12) KHUNG ĐẦU = ĐỀ MỞ: ngay trước khi ra đòn, chưa chạm, sạch hiệu ứng; KHÔNG vẽ kết quả, KHÔNG nạp ảnh kết quả ở cuối. Diễn biến tả bằng chữ, hiệu ứng để Kling tự vẽ → `docs/notes/cach-lam-phim-18-12.md` mục 4f.
 >
-> 🎬 (CHỐT 18/12 — THAY mọi cách cũ bên dưới) Mỗi lần tạo Kling 4.5 8–10s CHỈ ẢNH ĐẦU (không ảnh cuối), câu lệnh tả thật chi tiết theo 4 KHỐI (18/12 tối): [GLOBAL VISUAL DIRECTION] + [CHARACTER LOCK] (đặt đầu) + [TIMESTAMPED CHOREOGRAPHY] (mỗi nhịp 1 đòn + 1 chuyển động máy) + [SOUND & EXCLUSION] (tiếng từng cú, No music / voice); nối lần sau bằng khung cuối (`--noi-tu`) nếu chuẩn, nhân vật / dạng mới thì vẽ ảnh đầu mới; làm từng lần một, anh OK mới làm tiếp. Khuôn + bài học: `docs/notes/cach-lam-phim-18-12.md`.
+> 🎬 (CHỐT 18/12 — THAY mọi cách cũ bên dưới) Mỗi lần tạo Kling 4.5 8–10s CHỈ ẢNH ĐẦU (không ảnh cuối), câu lệnh tả thật chi tiết theo 4 KHỐI (18/12 tối): [GLOBAL VISUAL DIRECTION] + [CHARACTER LOCK] (đặt đầu) + [TIMESTAMPED CHOREOGRAPHY] (mỗi nhịp 1 đòn + 1 chuyển động máy) + [SOUND & EXCLUSION] (tiếng từng cú, No music / voice); 2 cảnh liền nhau LUÔN nối bằng khung cuối (`--noi-tu`), nhân vật / dạng mới thì GPT vẽ CHÈN vào chính khung cuối đó (anh 20/12; chỉ đổi hẳn bối cảnh mới vẽ khung mới); làm từng lần một, anh OK mới làm tiếp. Khuôn + bài học: `docs/notes/cach-lam-phim-18-12.md`.
 
 
 > Anh 17/12: AI giờ làm HIỆU ỨNG (nổ, lửa, nước, sóng xung kích) đẹp + mượt hơn code mình dán lên → cảnh làm bằng Kling thì
