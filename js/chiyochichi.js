@@ -6,7 +6,7 @@
 //     co tay lấy đà → tay VƯƠN DÀI như SỢI MÌ (lượn sóng) quất trúng địch → rút về lượn sóng. Tay vươn VẼ RIÊNG bằng đa giác theo đường cong
 //     (đúng màu + viền tay gốc, nằm DƯỚI thân → vai khuất sau người), tay kia vẫn là ảnh gốc (_cyNoodleUnder).
 //   • Thỉnh thoảng (~6s) vừa bơi vừa nói "Hellooo everynyan… how are you?".
-//   • I WISH I WERE A BIRD (dưới 20% máu, 1 lần, gói ~5.4s): cận mặt + nhiều gương mặt "OH MY GOD!" bật quanh (+ tiếng) → phóng lên rất cao
+//   • I WISH I WERE A BIRD (còn ≤ 20% máu — gồm đúng 200, anh 20/12 khuya, 1 lần, gói ~5.4s): cận mặt + nhiều gương mặt "OH MY GOD!" bật quanh (+ tiếng) → phóng lên rất cao
 //     → dừng trên đó ("…a bird!") → lao xuống như THIÊN THẠCH, gia tốc từ chậm tới nhanh → 300 dame + vỡ 1 mảng lớn ở sàn → còn đúng 1 MÁU.
 // Hình (anh 12/12: "upscale toàn bộ, mờ thế"): vẽ lại TRUNG THÀNH bằng GPT từ clip (ve-anh-gpt) → thân + 2 tay RỜI (tách theo mép thân),
 //   tay xoay quanh vai (bơi) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
@@ -58,7 +58,7 @@ function _cyTick(f) { const B = _cyS(f);
   _cyClamp(f);
   if ((f._introLock || 0) > 0) return false;
   const hard = (typeof _hardCC === 'function' && _hardCC(f)) || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0), cc = hard || (f.stun || 0) > 0;
-  if (!B.ultDone && f.hp > 0 && f.hp < (f.maxHp || 1000) * CY.ULT_K && !cc && !(typeof koWinner !== 'undefined' && koWinner) && _cyTarget(f)) { _cyUltStart(f, B); return true; }
+  if (!B.ultDone && f.hp > 0 && f.hp <= (f.maxHp || 1000) * CY.ULT_K + 1e-6 && !cc && !(typeof koWinner !== 'undefined' && koWinner) && _cyTarget(f)) { _cyUltStart(f, B); return true; }
   if (B.cd > 0) B.cd--; if (B.dcd > 0) B.dcd--; if (B.rest > 0) B.rest--;
   if (B.hiT > 0 && --B.hiT === 0) B.hiAu2 = playSample('cy_howareyou', 0.95);   // "…how are you?" nối sau "Hellooo everynyan"
   if (hard) return false;   // ⛔ khống chế CỨNG: tay mì đang vươn thì ĐỨNG IM (B.nd.t không chạy → hình không đổi), hết khống chế mới chạy tiếp
