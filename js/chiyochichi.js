@@ -12,7 +12,7 @@
 //   tay xoay quanh vai (bơi) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const CY = { FIRST: 50,
-  ND_R: 1.87, ND_DMG: 20, ND_CD: 15, ND_N: 10, ND_REST: 180, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 giảm tầm 3.1 → 2.2 → 1.87 (thêm 15%), tốc 2.5 → 4 nhưng mỗi tràng 10 quật rồi nghỉ 3s): tầm với = 1.87 × size (mép tới mép) · 20 dame mỗi quật · tốc 4 (15 tick / quật, 2 tay THAY NHAU) · 10 quật / tràng · nghỉ 180 tick sau khi tay cuối rút về · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
+  ND_R: 2, ND_DMG: 20, ND_CD: 12, ND_N: 10, ND_REST: 180, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 tầm 3.1 → 2, tốc 2.5 → 5 nhưng mỗi tràng 10 quật rồi nghỉ 3s): tầm với = 2 × size (mép tới mép) · 20 dame mỗi quật · tốc 5 (12 tick / quật, 2 tay THAY NHAU) · 10 quật / tràng · nghỉ 180 tick sau khi tay cuối rút về · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
   BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
   SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.22, SW_DRAG: 0.955, SW_KICK: 2.1, SW_TURN: 16 };   // 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
@@ -100,7 +100,7 @@ function _cySwim(f) { const B = _cyS(f), u = _cyU(), s = f.size;
   let edge = 0, ux = 0, uy = 0;
   if (e) { const d = Math.hypot(e.x - f.x, e.y - f.y) || 1; edge = d - s - (e.size || 20); ux = (e.x - f.x) / d; uy = (e.y - f.y) / d; tx = e.x; ty = e.y;
     near = edge <= s * CY.ND_R * (B.near ? 1.25 : 0.75); f._lastFacingLeft = e.x < f.x;
-    if (B.rest > 0) { near = false; tx = W / 2 + Math.cos(tick * 0.01) * W * 0.25; ty = H / 2 + Math.sin(tick * 0.013) * H * 0.25; } }   // ⏸️ đang nghỉ 3s giữa 2 tràng tay mì: bơi lượn quanh sân (không đứng im cạnh địch)   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
+    if (B.rest > 0) { near = false; tx = f.x + Math.cos(B.hd) * W; ty = f.y + Math.sin(B.hd) * W; } }   // ⏸️ đang nghỉ 3s giữa 2 tràng tay mì: BƠI BÌNH THƯỜNG theo hướng đầu, tới cạnh thì lộn người đạp cạnh (anh 20/12: không lái ra giữa sân, không đứng im cạnh địch)   // vào tầm TRUNG thì đứng thẳng · có TRỄ: địch bị quất lùi ra 1 chút vẫn đứng (không lật người bơi lại)
   B.near = near;
   // ↩️ lộn người đạp cạnh
   if (B.turn) { const T = B.turn; T.t++; f.vx *= 0.82; f.vy *= 0.82;
