@@ -3,12 +3,13 @@
 //   1. Lúc Depressed hô chiêu, Chill Guy lướt ra đứng CHẮN giữa tâm sóng và 1 mảng sân.
 //   2. Sóng sắp chạm → cắt sang KHUNG NỘ ĐEN kiểu Gon (y Final 1 c6: cận mặt đen tuyệt đối, 2 mắt trắng tròn to, lửa trắng chạy dọc mọi nét)
 //      phủ kín màn 1.2s (cả trận + sóng đứng yên).
-//   3. Về sân: AURA ĐEN bùng lên quanh người + lan DÀI qua sàn thành vòng cung chắn trước mặt → sóng Shinra vỡ ra 2 bên,
-//      mảng sân sau lưng Chill Guy KHÔNG tan, Chill Guy còn đúng 1 MÁU.
+//      Aura bùng CHỈ trong khung cutscene (anh 20/12 tối: "sai aura rồi" — bỏ tường aura + aura quanh thân trên sân).
+//   3. Về sân: Chill Guy BẬT 1 MẢNG SÀN dựng đứng lên trước mặt để đỡ (chỗ mảng sàn bị nhấc lộ hố vũ trụ) → sóng Shinra đi qua,
+//      mảng sân sau lưng nó KHÔNG tan (không cần thấy rõ cú đỡ), Chill Guy còn đúng 1 MÁU.
 //   4. Hết Shinra: 2 con lấy đà rồi LAO VÀO NHAU → va chạm loé trắng → tối màn → hết trận (hoà, bỏ ngỏ — anh chốt).
 // Móc vào game.js: _psStart (đánh dấu) · _psTick (đóng băng lúc khung nộ, giữ Chill 1 máu, hết Shinra → va chạm) · _psDrawUnder (sàn còn lại,
 //   aura, vòng chắn) · _psDraw (không cắt mảnh / bụi trong vùng được che) · màn hình cuối (_cgdScreen). Đồng hồ: ms theo performance.now như Shinra, va chạm theo tick.
-const CGD = { GUARD: 0.27, MOVE0: 1100, MOVE1: 3500, RAGE: 1200, GROW: 260, LH: 0.36, RB: 1.45,   // vị trí chắn = tâm + hướng × 27% cạnh ngắn sân · lướt ra 1.1–3.5s · khung nộ 1.2s · tường aura bung 0.26s · nửa chiều dài tường = 36% cạnh ngắn sân · tường cách Chill 1.45 size
+const CGD = { GUARD: 0.27, MOVE0: 1100, MOVE1: 3500, RAGE: 1200, GROW: 260, LH: 0.2, RB: 1.95, SLAB: 1.5, LIFT: 170, TILT: 55,   // vị trí chắn = tâm + hướng × 27% cạnh ngắn sân · lướt ra 1.1–3.5s · khung nộ 1.2s · tường aura bung 0.26s · nửa bề ngang mảng sàn bật = 20% cạnh ngắn sân · mép trước mảng sàn cách Chill 1.95 size · mảng sàn sâu 1.5 size · bật nghiêng lên trong 170ms tới 55° (dựng thẳng thì màn nhìn chéo chỉ thấy 1 vạch)
   WIND: 26, FLY: 20, HOLD: 14, WHITE: 10, FADE: 40 };   // va chạm (tick): lấy đà · lao vào nhau · (sau chạm) giữ trắng · tối dần
 const CGD_IMG = new Image(); CGD_IMG.src = 'assets/avatars/chillguy/avatarUrl.webp';   // ảnh gốc y khung nộ Final 1 (mắt đo trên ảnh này)
 const CGD_EYES = [[0.54, 0.18], [0.673, 0.18]];
@@ -48,7 +49,7 @@ function _cgdSpare(q, u) { return !!(q.cgd && q.cgd.c === u); }
 function _cgdSafe(x, y) { const Z = cgdShield; if (!Z) return false; const rx = x - Z.cx, ry = y - Z.cy, a = rx * Z.ux + ry * Z.uy; if (a < Z.d) return false;
   const b = -rx * Z.uy + ry * Z.ux; return Math.abs(b) < Z.Lh * _cgdGrow(Z) * a / Z.d; }
 function _cgdEnds(Z) { const h = Z.Lh * _cgdGrow(Z), wx = Z.cx + Z.ux * Z.d, wy = Z.cy + Z.uy * Z.d, px = -Z.uy, py = Z.ux; return [wx - px * h, wy - py * h, wx + px * h, wy + py * h, px, py, h]; }
-function _cgdGrow(Z) { return Z && Z.doneAt ? _cgdSS((performance.now() - Z.doneAt) / CGD.GROW) * 0.85 + 0.15 : 0; }
+function _cgdGrow(Z) { return Z && Z.doneAt ? 1 : 0; }
 // đường viền vùng được che (đa giác: cung vòng chắn → ra xa)
 function _cgdSector(Z) { const [x1, y1, x2, y2] = _cgdEnds(Z), k = 60; ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
   ctx.lineTo(x2 + (x2 - Z.cx) * k, y2 + (y2 - Z.cy) * k); ctx.lineTo(x1 + (x1 - Z.cx) * k, y1 + (y1 - Z.cy) * k); ctx.closePath(); }
@@ -59,36 +60,21 @@ function _cgdClipOut() { const Z = cgdShield; if (!Z) return; const C = _fxCover
 function _cgdWipePath() { ctx.beginPath(); ctx.arc(psWipe.cx, psWipe.cy, psWipe.R, 0, Math.PI * 2);
   if (!cgdShield) return; ctx.clip(); _cgdClipOut(); const C = _fxCoverRect(2); ctx.beginPath(); ctx.rect(C[0], C[1], C[2], C[3]); }
 
-// ───────── VẼ dưới nhân vật: vòng chắn aura đen trên sàn + aura quanh thân Chill Guy
-function _cgdUnder() { const q = psCine, G = q && q.cgd; const c = G ? G.c : cgdClash && cgdClash.c; if (!c || c.dead) return;
-  const now = performance.now(), on = (G && G.done) || (cgdClash && !cgdClash.hit); if (!on) return;
-  const fr = Math.floor(tick / 3);
-  if (G && G.done && cgdShield) { const Z = cgdShield, s = c.size, qms = now - q.t0, fade = qms > PS_T.settle ? 1 - _cgdSS((qms - PS_T.settle) / 900) : 1;   // 🖤 TƯỜNG AURA ĐEN bùng lên, lan DÀI qua sàn chắn sóng: dải lửa đen viền trắng, lưỡi lửa liếm về phía sóng
-    if (fade > 0.01) { const [x1, y1, x2, y2, px, py, h] = _cgdEnds(Z), ix = -Z.ux, iy = -Z.uy, n = Math.max(8, Math.round(h * 2 / (s * 0.28)));
-      ctx.save(); ctx.globalAlpha = fade; ctx.lineJoin = 'round';
-      const lip = (j, sd) => { const e = Math.min(j, n - j) / n; return (0.35 + 1.0 * _cgdH(sd)) * Math.min(1, e * 7 + 0.15); };   // chiều cao lửa (thấp dần ở 2 đầu tường)
-      for (const [col, back, out, wid] of [['rgba(255,255,255,0.92)', 0.5, 1.15, 0], ['#050307', 0.38, 1, 1]]) {   // viền trắng to hơn → lửa đen
-        ctx.beginPath(); ctx.moveTo(x1 - ix * s * back, y1 - iy * s * back);
-        for (let j = 0; j <= n; j++) { const t = j / n, bx = x1 + (x2 - x1) * t, by = y1 + (y2 - y1) * t, H2 = s * (0.5 + 1.6 * lip(j, j * 13 + Math.floor(tick / 3) * 7)) * out, sw = (_cgdH(j * 5 + Math.floor(tick / 3)) - 0.5) * s * 0.35;
-          ctx.lineTo(bx + px * s * 0.12 * (j % 2 ? 1 : -1) + ix * H2 * 0.45, by + py * s * 0.12 * (j % 2 ? 1 : -1) + iy * H2 * 0.45); ctx.lineTo(bx + ix * H2 + px * sw, by + iy * H2 + py * sw); }
-        ctx.lineTo(x2 - ix * s * back, y2 - iy * s * back); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
-      ctx.restore(); } }
-  _cgdBodyAura(c, cgdClash ? 1.25 : 1);   // 🔥 aura quanh thân (đen, viền trắng, lửa bốc lên)
-}
-const _cgdTint = new Map();
-function _cgdTinted(L, col) { const key = L.img.src + '|' + L.sx + ',' + L.sy + ',' + L.sw + ',' + L.sh + '|' + col; let t = _cgdTint.get(key); if (t) return t;
-  t = document.createElement('canvas'); t.width = Math.max(1, Math.round(L.sw)); t.height = Math.max(1, Math.round(L.sh)); const x = t.getContext('2d');
-  x.drawImage(L.img, L.sx, L.sy, L.sw, L.sh, 0, 0, t.width, t.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, t.width, t.height);
-  if (_cgdTint.size > 12) _cgdTint.clear(); _cgdTint.set(key, t); return t; }
-function _cgdBodyAura(c, big) { const L = c._lastSprite; if (!L || !L.img || !L.dw) return; const fr = Math.floor(tick / 3), fl = (L.fl || L.flip) ? -1 : 1;
-  const W0 = _cgdTinted(L, '#ffffff'), B0 = _cgdTinted(L, '#050307');
-  ctx.save(); ctx.translate(c.x, c.y);
-  for (let i = 0; i < 9; i++) { const sd = fr * 17 + i * 5, a = -Math.PI / 2 + (i - 4) * 0.32 + (_cgdH(sd) - 0.5) * 0.3, L2 = L.dh * (0.35 + 0.45 * _cgdH(sd + 1)) * big, w = L.dw * 0.13;   // lửa đen bốc lên từ vai / đầu
-    const bx = Math.cos(a) * L.dw * 0.32, by = Math.sin(a) * L.dh * 0.3, tx = bx + Math.cos(a) * L2 * 0.4, ty = by - L2;
-    ctx.beginPath(); ctx.moveTo(bx - w, by); ctx.quadraticCurveTo(bx + (tx - bx) * 0.5 - w * 0.6, by + (ty - by) * 0.5, tx, ty); ctx.quadraticCurveTo(bx + (tx - bx) * 0.5 + w * 0.6, by + (ty - by) * 0.5, bx + w, by); ctx.closePath();
-    ctx.fillStyle = '#050307'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1, L.dw * 0.012); ctx.stroke(); }
-  for (const [img, k] of [[W0, 1.34 + 0.05 * _cgdH(fr)], [B0, 1.27 + 0.04 * _cgdH(fr + 9)]]) {   // bóng trắng to hơn → bóng đen → còn viền trắng quanh mép
-    ctx.save(); ctx.scale(fl * k * big, k * big); ctx.globalAlpha = img === W0 ? 0.75 : 0.95; ctx.drawImage(img, -L.dw / 2, -L.dh / 2, L.dw, L.dh); ctx.restore(); }
+// ───────── VẼ dưới nhân vật: MẢNG SÀN bật dựng lên trước mặt Chill Guy (cắt từ chính mặt sân, chỗ cũ lộ hố vũ trụ)
+function _cgdUnder() { const Z = cgdShield; if (!Z) return; const c = (psCine && psCine.cgd && psCine.cgd.c) || (cgdClash && cgdClash.c); const s = c ? c.size : 40;
+  const [x1, y1, x2, y2, px, py] = _cgdEnds(Z), D = s * CGD.SLAB, ux = Z.ux, uy = Z.uy;
+  const foot = () => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x2 + ux * D, y2 + uy * D); ctx.lineTo(x1 + ux * D, y1 + uy * D); ctx.closePath(); };
+  _skyRepaint(foot);   // 🕳️ chỗ mảng sàn bị nhấc lên → hố (trời / vũ trụ lộ ra)
+  if (!_floorCache || _floorCache.th !== ARENA_THEME) _floorCache = _floorBuild(); const F = _floorCache;
+  const k = _cgdSS((performance.now() - Z.doneAt) / CGD.LIFT), a = CGD.TILT * Math.PI / 180 * k, vx = ux * Math.cos(a), vy = uy * Math.cos(a) - Math.sin(a) * 0.95;   // mép trước làm bản lề, mép sau dựng lên (màn nhìn chéo: cao = lên trên màn)
+  const tx1 = x1 + vx * D, ty1 = y1 + vy * D, tx2 = x2 + vx * D, ty2 = y2 + vy * D, th = s * 0.35;
+  ctx.save();   // bề dày mảng đá (mặt cắt tối) dưới mép trên
+  ctx.beginPath(); ctx.moveTo(tx1, ty1); ctx.lineTo(tx2, ty2); ctx.lineTo(tx2 + ux * th, ty2 + uy * th + th * 0.6); ctx.lineTo(tx1 + ux * th, ty1 + uy * th + th * 0.6); ctx.closePath(); ctx.fillStyle = '#2a2236'; ctx.fill();
+  // mặt mảng sàn: chép đúng hoạ tiết sân tại chỗ cũ, biến đổi affine (bản lề ở mép trước) — M = p·pᵀ + v·uᵀ
+  const M00 = px * px + vx * ux, M01 = px * py + vx * uy, M10 = py * px + vy * ux, M11 = py * py + vy * uy;
+  ctx.save(); ctx.transform(M00, M10, M01, M11, x1 - (M00 * x1 + M01 * y1), y1 - (M10 * x1 + M11 * y1)); foot(); ctx.clip();
+  ctx.drawImage(F.c, -F.ML, -F.MT, W + F.ML * 2, H + F.MT + F.MB); ctx.fillStyle = `rgba(20,10,40,${0.12 + 0.18 * k})`; ctx.fillRect(-W, -H, W * 3, H * 3); ctx.restore();   // dựng lên thì tối đi chút
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(tx2, ty2); ctx.lineTo(tx1, ty1); ctx.closePath(); ctx.strokeStyle = 'rgba(16,8,30,0.85)'; ctx.lineWidth = Math.max(1, s * 0.05); ctx.lineJoin = 'round'; ctx.stroke();
   ctx.restore(); }
 
 // ───────── HẾT SHINRA → VA CHẠM (theo tick)
@@ -157,7 +143,11 @@ function _cgdRage(VW, VH, t, flip) { _cgdPrep(); const c = _cgdCk, L = _cgdLines
     if (out && hash(sd + 6) < 0.22 + 0.14 * u) { let sx = -tx, sy = ty; if (sy > 0) { sx = -sx; sy = -sy; } let dx = sx * 0.75 - nx * 0.25, dy = sy * 0.75 + ny * 0.25 - 0.6;   // lưỡi lửa vuốt dọc nét + hướng lên
       const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl; const LL = S * (0.05 + 0.14 * hash(sd + 7)) * (0.8 + 0.5 * u), bw = S * (0.012 + 0.02 * hash(sd + 8)), px = -dy, py = dx;
       const bend = (hash(sd + 9) - 0.5) * LL * 0.5, mx2 = x0 + dx * LL * 0.5 + px * bend, my2 = y0 + dy * LL * 0.5 + py * bend, tx2 = x0 + dx * LL + px * bend * 1.6, ty2 = y0 + dy * LL + py * bend * 1.6;
-      bk(TB, qa(0.7 + 0.3 * hash(sd + 10))).push(x0 - px * bw / 2, y0 - py * bw / 2, mx2 - px * bw * 0.35, my2 - py * bw * 0.35, tx2, ty2, mx2 + px * bw * 0.35, my2 + py * bw * 0.35, x0 + px * bw / 2, y0 + py * bw / 2); } }
+      bk(TB, qa(0.7 + 0.3 * hash(sd + 10))).push(x0 - px * bw / 2, y0 - py * bw / 2, mx2 - px * bw * 0.35, my2 - py * bw * 0.35, tx2, ty2, mx2 + px * bw * 0.35, my2 + py * bw * 0.35, x0 + px * bw / 2, y0 + py * bw / 2); }
+    if (out && hash(sd + 11) < 0.04 + 0.32 * u * u) { let dx = -nx * 0.8, dy = ny * 0.8 - 0.45; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;   // 🔥 AURA BÙNG (anh 20/12): lưỡi lửa trắng TOẢ RA khỏi viền thân, dài dần tới cuối khung
+      const LL = S * (0.08 + 0.3 * hash(sd + 12)) * (0.3 + 0.9 * u), bw = S * (0.015 + 0.025 * hash(sd + 13)), px = -dy, py = dx, bend = (hash(sd + 14) - 0.5) * LL * 0.4;
+      const mx2 = x0 + dx * LL * 0.5 + px * bend, my2 = y0 + dy * LL * 0.5 + py * bend, tx2 = x0 + dx * LL + px * bend * 1.5, ty2 = y0 + dy * LL + py * bend * 1.5;
+      bk(TB, qa(0.55 + 0.45 * hash(sd + 15))).push(x0 - px * bw / 2, y0 - py * bw / 2, mx2 - px * bw * 0.35, my2 - py * bw * 0.35, tx2, ty2, mx2 + px * bw * 0.35, my2 + py * bw * 0.35, x0 + px * bw / 2, y0 + py * bw / 2); } }
   for (const [k, A] of SB) { const [w, a] = k.split('|').map(Number); fg.strokeStyle = 'rgba(255,255,255,' + a + ')'; fg.lineWidth = w; fg.beginPath();
     for (let j = 0; j < A.length; j += 6) { fg.moveTo(A[j], A[j + 1]); fg.lineTo(A[j + 2], A[j + 3]); fg.lineTo(A[j + 4], A[j + 5]); } fg.stroke(); }
   for (const [a, A] of TB) { fg.fillStyle = 'rgba(255,255,255,' + a + ')'; fg.beginPath();
