@@ -12,7 +12,7 @@
 //   tay xoay quanh vai (bơi) → dựng 1 canvas tư thế mỗi khi góc tay đổi (xoá cache viền / tô màu theo ảnh).
 // Đồng hồ = tick (khớp máy quay / sim.js). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const CY = { FIRST: 50,
-  ND_R: 3.1, ND_DMG: 20, ND_CD: 24, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12): tầm với = 3.1 × size (mép tới mép) · 20 dame mỗi quật · tốc 2.5 (24 tick / quật, 2 tay THAY NHAU) · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
+  ND_R: 2.2, ND_DMG: 20, ND_CD: 24, ND_W: 3, ND_E: 6, ND_H: 3, ND_B: 10,   // 🍜 tay mì (anh 16/12; anh 20/12 giảm tầm 3.1 → 2.2): tầm với = 2.2 × size (mép tới mép) · 20 dame mỗi quật · tốc 2.5 (24 tick / quật, 2 tay THAY NHAU) · co lấy đà 3 · vươn 6 (trúng) · giữ 3 · rút 10
   BIG_CD: 360, BIG_FIRST: 120,   // mỗi ~6s: nói 'Hellooo everynyan… how are you?' trong lúc bơi
   ULT_K: 0.2, ULT_DMG: 300, U_CLOSE: 66, U_CROUCH: 4, U_UP: 132, U_TOP: 75, U_DOWN: 50,       // cận mặt 1.1s · ngồi · phóng lên 2.2s + dừng 1.25s (vừa bay vừa nói hết câu 'I wish I were a bird', nói xong mới rơi) · lao xuống 0.83s (= tiếng rơi Kaido) ≈ 5.4s
   SW_P: 48, SW_PWR: 12, SW_REC: 22, SW_THR: 0.22, SW_DRAG: 0.955, SW_KICK: 2.1, SW_TURN: 16 };   // 1 sải: quạt tay 12 tick (đẩy người vọt) · thu tay tới tick 22 · lướt tay duỗi qua đầu tới 48 · cản nước · lực đạp cạnh · lộn người quay đầu
