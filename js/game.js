@@ -762,7 +762,7 @@ huhcat:     { key:'huhcat',     defaultName:'Huh Cat',      emoji:'🐱', color:
     hecker:     { key:'hecker',     defaultName:'Hecker Cat',    emoji:'😼', color:'#33ff66', hp:1000, speed:5, size:42, skill:'Bảng code chạy trên avatar. Cứ mỗi 3s: cộng TỔNG dame đã nhận trong 3s đó, nhân/chia ngẫu nhiên (×/÷ 1.1–3.0, 50/50) rồi gõ phép tính trong 2s (lúc gõ vẫn tiếp tục tích dame cho chu kỳ 3s kế tiếp) trước khi bắn kết quả về địch. Không có đòn cận chiến — sát thương duy nhất là viên đạn kết quả.' },
     commandercat:{ key:'commandercat', defaultName:'Commander Cat', emoji:'🎖️', color:'#8d6e63', hp:1000, speed:5, size:44, skill:'Tự ra trận, lúc tỉnh táo bắn súng trường (30 dame / 0.7s). Cứ 5s lại HỒI TƯỞNG chiến tranh 6s: tốc chạy còn 10%, không bắn, sân chuyển sepia và cả sân bị oanh kích, 4 loại hoả lực ngẫu nhiên đan xen — máy bay rải thảm (60 dame / bom, ưu tiên chỗ có địch), pháo 2 góc bắn cầu vồng (70 dame + vùng lửa 3s: 20 dame / 0.5s + làm chậm), minigun quét từ mép (8 dame / viên, đẩy lùi), lựu đạn nảy (90 dame). Oanh kích trúng cả chính nó nhưng chỉ ăn 25%.' },
     batcat:     { key:'batcat',     defaultName:'Bat Cat',       emoji:'🦇', color:'#5e35b1', hp:1000, speed:5, size:43, skill:'Liên tục ném boomerang dơi theo cặp, bay vòng cung hai bên rồi tự đuổi theo địch. Địch áp sát thì bắn dây móc vào tường lướt đi, giữa đường ném lại 1 boomerang nổ dính vào người địch, nháy đỏ rồi phát nổ.' },
-    evillarry:  { key:'evillarry',  defaultName:'Evil Larry',    emoji:'😈', color:'#9c27b0', hp:1000, speed:5, size:39.6, skill:'Không đánh ai. Vào trận là lầm lũi đi VẼ hình ngôi sao quỷ khổng lồ trên sàn (5 nét sao rồi tới vòng tròn bao quanh). Vẽ xong hình thì nghi lễ hoàn tất: MỌI kẻ địch VÀ chính Larry cùng nhận 6666 sát thương chuẩn.' },
+    evillarry:  { key:'evillarry',  defaultName:'Evil Larry',    emoji:'😈', color:'#9c27b0', hp:1000, speed:5, size:39.6, skill:'Không đánh ai. Vào trận là lầm lũi đi VẼ hình ngôi sao quỷ khổng lồ trên sàn (5 nét sao rồi tới vòng tròn bao quanh). Vẽ xong hình thì nghi lễ hoàn tất: xúc tu trồi lên từ hố dưới chân MỌI kẻ địch, nhấc bổng lên rồi lôi tuột xuống — 6666 sát thương chuẩn. Larry không bị gì.' },
     pianocat:   { key:'pianocat',   defaultName:'Piano Cat',     emoji:'🎹', color:'#8e24aa', hp:1000, speed:5, size:43, skill:'Chơi piano — bắn nốt nhạc theo NHỊP & CAO ĐỘ thật của bài (màu theo nốt), mỗi nốt trúng địch gây 15 sát thương. Nốt tự bám mục tiêu gần nhất (kể cả quân triệu hồi) nên không bao giờ trượt. Tự đổi sang bài khác mỗi 8s.' },
     grumpycat:  { key:'grumpycat',  defaultName:'Grumpy Cat',    emoji:'😾', color:'#607d8b', hp:1000, speed:5, size:43, skill:'Slap cận chiến hất văng. Mỗi đòn +12 nộ, ăn đòn +6 nộ. Đủ 100 nộ → RAGE: +50% tốc đánh, +35% tốc chạy, +30% size & tầm đánh, miễn khống chế cứng, slap x2 đẩy lùi, avatar nhấp nháy đỏ, đánh trúng phóng VFX Chidori.' },
     catvader:   { key:'catvader',   defaultName:'Catvader',     emoji:'⚔️', color:'#d32f2f', hp:1000, speed:5, size:43, skill:'Vào trận rút lightsaber luôn. Địch ở gần chém melee 80 dame, địch ở xa kiếm tự bay tới chém 60 dame, 40% gây cháy 20 dame/giây trong 4s. Mỗi 5s hồi 1 lượt Force: đạn địch bay vào gần → mở vùng aura đỏ 1s (Catvader đứng yên), MỌI loại đạn địch trong vùng đứng yên giữa không trung, hết 1s đẩy hết ngược về phía địch (đúng dame gốc của từng viên).' },
@@ -18838,18 +18838,16 @@ function _elBuildPath(sz){
 // Chỉ lấy TINH THẦN (vòng phép đỏ–đen, nến, thứ gì đó dưới đất lôi lễ vật xuống), hình tự vẽ bằng code, nét phẳng viền đỏ:
 //  ① đi qua đỉnh sao nào → NẾN ĐEN ở đỉnh đó bén lửa (5 nến)      ② vòng bao quanh: KHẮC CHỮ CỔ vào vệt máu (2 chữ / khe giữa 2 đỉnh)
 //  ③ vẽ xong: cả trận ĐỨNG HÌNH, dưới chân MỖI nạn nhân (kể cả Larry) mở HỐ ĐỎ, XÚC TU ĐEN trồi lên quấn chặt (0.73s)
-//  ④ GIẬT XUỐNG = 6666 · mảnh vỡ bị lôi tuột vào hố gần nhất · xúc tu rút về · hố khép lại khi sao mờ
-// Hoạt cảnh chạy theo KHUNG (gọi trong lớp vẽ sàn) nên vẫn chạy lúc battleFreezeTimer đóng băng update().
+//  ③ vẽ xong: cả trận ĐỨNG HÌNH, dưới chân MỖI kẻ địch mở HỐ xoáy, 1 XÚC TU CHÍNH trồi lên quấn hông NHẤC BỔNG lên, xúc tu phụ ngoe nguẩy
+//  ④ GIẬT TUỘT XUỐNG = 6666 (Larry KHÔNG còn tự chết) · mảnh vỡ bị lôi vào hố · xúc tu rút về · hố khép lại khi sao mờ
 // Không Math.random — lắc lư / lập loè băm theo số thứ tự (luật hiệu ứng nền).
-const EL_SEIZE_HIT=44;      // khung giật xuống (0.73s sau khi sao kín)
-// 5 xúc tu / nạn nhân: 3 SAU LƯNG (dài, uốn chữ S, vươn quá đầu rồi cuộn móc vào) · 2 PHÍA TRƯỚC (ngắn, chỉ quấn ngang HÔNG — không che mặt)
-//   a = góc chân xúc tu trên miệng hố · L = dài (× cỡ nạn nhân) · lean = ngả ra ngoài · turn = cuộn vào khi quấn · f = trước/sau
+// ⏱️ (anh 20/12 tối, video mẫu Cult of the Lamb "Sacrifice Ritual" 44–51s) xúc tu TRỒI → NHẤC BỔNG nạn nhân lên → lơ lửng giãy → GIẬT TUỘT xuống hố
+const EL_T_BURST=8, EL_T_LIFT=30, EL_T_YANK=64, EL_SEIZE_HIT=72;   // khung: trồi (âm bản) · bê lên tới đỉnh · bắt đầu giật · chạm đáy = 6666 (1.2s sau khi sao kín)
+// xúc tu PHỤ quanh miệng hố (3 cái sau lưng, mảnh): a = góc chân trên miệng hố · L = dài (× cỡ nạn nhân) · lean = ngả ra ngoài · turn = uốn
 const EL_TENTS=[
-  { a:Math.PI+0.55,   L:2.35, lean:0.50, turn:1.3, f:false, hk:1.0 },
-  { a:Math.PI*1.5,    L:2.65, lean:0.18, turn:1.0, f:false, hk:1.0 },
-  { a:Math.PI*2-0.55, L:2.35, lean:0.50, turn:1.3, f:false, hk:1.0 },
-  { a:Math.PI-0.45,   L:1.70, lean:0.30, turn:2.1, f:true,  hk:0.6 },
-  { a:0.45,           L:1.70, lean:0.30, turn:2.1, f:true,  hk:0.6 },
+  { a:Math.PI+0.55,   L:1.75, lean:0.55, turn:0.9 },
+  { a:Math.PI*1.5,    L:1.45, lean:0.25, turn:0.7 },
+  { a:Math.PI*2-0.55, L:1.75, lean:0.55, turn:0.9 },
 ];
 const EL_GLYPH_AT=(()=>{ const S=new Set(); for(let k=0;k<5;k++){ S.add(Math.round(8.8*k+2.9)); S.add(Math.round(8.8*k+5.9)); } return S; })();   // điểm vòng (0..44) nằm GIỮA 2 đỉnh sao, né đầu nhọn + nến
 function _elH(n){ const s=Math.sin(n*12.9898+78.233)*43758.5453; return s-Math.floor(s); }
@@ -18915,102 +18913,139 @@ function _elCandles(lf, fade, flare){
   }
   ctx.restore();
 }
-// 🐙 bắt đầu pha xúc tu: chốt danh sách nạn nhân (quân triệu hồi TRƯỚC, fighters SAU — giữ đúng thứ tự ăn dame cũ) + chỗ mở hố
+// 🐙 bắt đầu pha xúc tu: chốt nạn nhân = CHỈ PHE ĐỊCH (anh 20/12 tối: "Evil Larry không còn chết nữa") — quân triệu hồi địch TRƯỚC, meme địch SAU
 function _elSeizeStart(by){
-  const vic=[];
-  for(const _arr of _hpSummonArrays()) for(const u of _arr) if(!u.dead && u.hp>0) vic.push(u);
-  for(const f of fighters) if(!f.dead) vic.push(f);
-  _elSeize={ t:0, by, vic:vic.map((u,i)=>{ const sz=Math.max(16,u.size||28); return { u, x:u.x, y:u.y+sz*1.0, s:sz, seed:i*37+11 }; }) };   // tâm hố = ngay dưới chân
+  const vic=[..._summonFoes(by.team), ...fighters.filter(f=>!f.dead && f.team!==by.team)];
+  _elSeize={ t:0, by, flash:0, vic:vic.map((u,i)=>{ const sz=Math.max(16,u.size||28);
+    return { u, x0:u.x, y0:u.y, x:u.x, y:u.y+sz*1.0, s:sz, lift:Math.min(sz*2.4, H*0.30), seed:i*37+11 }; }) };   // x,y = tâm hố (ngay dưới chân)
   for(const v of vic) v._elSeized=true;   // khống chế cứng → ảnh đứng 1 khung (_hardCC)
   playSample('l2p_tentacle',0.85,EL_SEIZE_HIT/60+0.15);   // xúc tu trồi (tiếng riêng, chưa meme nào dùng) — ngắt ngay sau cú giật
   battleFreezeTimer=Math.max(battleFreezeTimer,2);
 }
-// 💥 GIẬT XUỐNG: 6666 sát thương chuẩn cho mọi nạn nhân (như cũ) + mở pha hút mảnh vỡ
+// 💥 GIẬT XUỐNG: 6666 sát thương chuẩn cho mọi nạn nhân + mở pha hút mảnh vỡ
 function _elSacrifice(S){
   _elRitT=EL_RIT_MAX;
   addShake(20,30); koZoom=Math.max(koZoom,1);
   arenaShock=Math.max(arenaShock||0,1);
-  for(const v of S.vic){ spawnParticles(v.x,v.y,'#b71c1c',10,false,true); spawnParticles(v.x,v.y,'#000000',6,false,true); }
+  S.flash=3;   // ⬛⬜ khung âm bản lúc lôi tuột xuống
+  for(const v of S.vic){ v.u.x=v.x0; v.u.y=v.y0; spawnParticles(v.x,v.y,'#b71c1c',10,false,true); spawnParticles(v.x,v.y,'#000000',6,false,true); }
   floatTexts.push({x:W/2,y:H/2,text:'6666',color:'#b71c1c',life:90,huge:true});
   playSample('larry_hit',1.0);   // 💥 tiếng nổ lúc cả sàn vỡ tan
   for(const v of S.vic){ const u=v.u; u._elSeized=false; if(!u.dead && u.hp>0) u.takeDamage(6666, S.by, false, false, '', null, false, true); }
   // 👁️ 6666 dame chuẩn mà VẪN còn kẻ đứng dậy (Chill Guy thoát chết, khiên King Cheems...) → thế lực tà ác không nhận
   // được lễ vật, nên tự nó mở mắt ra giữa sàn nhìn thẳng vào kẻ dám sống sót. Chỉ là màn kết, KHÔNG gây dame.
-  const _elSurv=fighters.filter(f=>!f.dead);
+  const _elSurv=S.vic.map(v=>v.u).filter(u=>fighters.includes(u) && !u.dead);
   if(_elSurv.length) _elEyePend={ target:_elSurv[0] };
 }
-// ⏱️ chạy MỖI KHUNG (lớp vẽ sàn) — giữ trận đứng hình tới cú giật
+// độ NHẤC (0..1) của nạn nhân theo khung: trồi → bê bổng lên → lơ lửng giãy → giật tuột xuống
+function _elLiftK(t){
+  if(t<EL_T_BURST) return 0;
+  if(t<EL_T_LIFT) return _elEaseBack((t-EL_T_BURST)/(EL_T_LIFT-EL_T_BURST))*1.0;
+  if(t<EL_T_YANK) return 1+0.05*Math.sin((t-EL_T_LIFT)*0.35);
+  if(t<EL_SEIZE_HIT){ const k=(t-EL_T_YANK)/(EL_SEIZE_HIT-EL_T_YANK); return Math.max(0,1-k*k*1.05); }
+  return 0;
+}
+// ⏱️ chạy MỖI KHUNG (lớp vẽ sàn) — giữ trận đứng hình tới cú giật, dời nạn nhân theo xúc tu
 function _elSeizeTick(){
   const S=_elSeize; if(!S) return;
-  if(S.t<EL_SEIZE_HIT){ battleFreezeTimer=Math.max(battleFreezeTimer,2); for(const v of S.vic){ v.u.vx=0; v.u.vy=0; } }
+  if(S.flash>0) S.flash--;
+  if(S.t<EL_SEIZE_HIT){
+    battleFreezeTimer=Math.max(battleFreezeTimer,2);
+    const k=_elLiftK(S.t), sw=(S.t>=EL_T_LIFT && S.t<EL_T_YANK) ? Math.sin((S.t-EL_T_LIFT)*0.16) : 0;
+    for(const v of S.vic){ v.u.vx=0; v.u.vy=0; v.u.x=v.x0+sw*v.s*0.14; v.u.y=v.y0-v.lift*k; }
+    if(S.t===EL_T_BURST) S.flash=3;                                   // ⬛⬜ khung âm bản lúc xúc tu trồi
+    if(S.t===EL_T_YANK) playSample('l2p_whoosh',0.7,0.5);             // vút xuống
+  }
   S.t++;
   if(S.t===EL_SEIZE_HIT) _elSacrifice(S);
 }
 function _elEaseBack(k){ const c=1.9; k=Math.max(0,Math.min(1,k)); return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2); }
-// độ mở hố: mở 10 khung đầu, khép khi sao mờ (70%→100% nghi lễ)
+// độ mở hố: mở 10 khung đầu, khép khi sao mờ (62%→92% nghi lễ)
 function _elPitOpen(S){
   let o=Math.min(1,S.t/10); o=1-Math.pow(1-o,3);
   if(S.t>=EL_SEIZE_HIT && _elRitT>0){ const rp=1-_elRitT/EL_RIT_MAX; if(rp>0.62) o*=Math.max(0,1-(rp-0.62)/0.3); }
   return o;
 }
-// 🐙 vẽ hố + xúc tu. front=false: hố + xúc tu SAU lưng (lớp sàn, dưới meme) · front=true: xúc tu TRƯỚC (đè lên meme, quấn ngang người)
+// 1 dải xúc tu theo dãy điểm [x,y,góc] · w(i) bề ngang · suck: mặt có giác hút (+1 / -1)
+function _elStrip(pts, Wd, suck, fill){
+  const N=pts.length-1, L1=[], R1=[];
+  for(let i=0;i<=N;i++){ const th=pts[i][2], w=Wd(i), nx=-Math.sin(th), ny=Math.cos(th);
+    L1.push([pts[i][0]+nx*w, pts[i][1]+ny*w]); R1.push([pts[i][0]-nx*w, pts[i][1]-ny*w]); }
+  const tip=pts[N], tw=Wd(N);
+  ctx.beginPath(); ctx.moveTo(L1[0][0],L1[0][1]);
+  for(let i=1;i<=N;i++) ctx.lineTo(L1[i][0],L1[i][1]);
+  ctx.arc(tip[0],tip[1],tw,tip[2]+Math.PI/2,tip[2]-Math.PI/2,true);   // đầu TRÒN
+  for(let i=N;i>=0;i--) ctx.lineTo(R1[i][0],R1[i][1]);
+  ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+  ctx.lineJoin='round'; ctx.strokeStyle='#c62828'; ctx.lineWidth=2.4; ctx.stroke();
+  ctx.fillStyle='#ff5a4a';
+  const inner=suck>0 ? R1 : L1;
+  for(let i=2;i<N-1;i+=2){ const sx=inner[i][0]*0.55+pts[i][0]*0.45, sy=inner[i][1]*0.55+pts[i][1]*0.45;
+    ctx.beginPath(); ctx.arc(sx,sy,Math.max(1.1,Wd(i)*0.24),0,Math.PI*2); ctx.fill(); }
+}
+// 🐙 vẽ hố + xúc tu. front=false: hố + xúc tu phụ + THÂN xúc tu chính + nửa vòng quấn phía sau (dưới meme)
+//                   front=true : nửa vòng quấn PHÍA TRƯỚC ngang hông + đầu xúc tu cuộn (đè lên meme) + khung âm bản
 function _elTentDraw(front){
   const S=_elSeize; if(!S) return;
   const t=S.t, open=_elPitOpen(S);
-  const rise = t<EL_SEIZE_HIT ? _elEaseBack(t/20) : Math.max(0, 1-(t-EL_SEIZE_HIT)/16);
-  const curl = 1-Math.pow(1-Math.max(0,Math.min(1,(t-10)/26)),3);
-  const yank = t<EL_SEIZE_HIT ? Math.max(0,(t-(EL_SEIZE_HIT-6))/6) : 1;   // 6 khung cuối: siết chặt + rùn xuống
+  const up = t<EL_T_BURST ? 0 : (t<EL_SEIZE_HIT ? Math.min(1,(t-EL_T_BURST)/6) : Math.max(0, 1-(t-EL_SEIZE_HIT)/14));   // trồi vọt 6 khung · rút 14 khung
   ctx.save();
   for(const v of S.vic){
     const rx=v.s*1.3*open, ry=rx*0.42;
-    if(!front && rx>0.5){
+    if(!front && rx>0.5){   // HỐ: vũng xoáy tối trong vành đỏ
       const g=ctx.createRadialGradient(v.x,v.y,0,v.x,v.y,rx*2.1);   // ánh đỏ hắt lên từ lòng hố
       g.addColorStop(0,'rgba(210,25,15,0.40)'); g.addColorStop(1,'rgba(90,0,0,0)');
       ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx*2.1,ry*2.1,0,0,Math.PI*2); ctx.fill();
       ctx.fillStyle='#e0251b'; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx+3,ry+2,0,0,Math.PI*2); ctx.fill();
       ctx.fillStyle='#000000'; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx,ry,0,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle='#5b0000'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(v.x,v.y+ry*0.12,rx*0.78,ry*0.7,0,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+      ctx.strokeStyle='#5b0000'; ctx.lineWidth=1.5;                              // 2 vòng xoáy quay chậm trong lòng hố
+      for(let r=0;r<2;r++){ const a0=_elAnimF*0.05*(r?-1:1)+r*2;
+        ctx.beginPath(); ctx.ellipse(v.x,v.y,rx*(0.72-r*0.3),ry*(0.72-r*0.3),0,a0,a0+Math.PI*1.2); ctx.stroke(); }
     }
-    if(rise<=0.01) continue;
-    for(let k=0;k<EL_TENTS.length;k++){
-      const T=EL_TENTS[k]; if(T.f!==front) continue;
-      const hj=_elH(v.seed+k), ang=T.a+(hj-0.5)*0.35;
-      const side=Math.abs(Math.cos(ang))<0.2 ? (hj<0.5?-1:1) : (Math.cos(ang)>=0 ? 1 : -1);
-      // chân xúc tu nằm TRONG miệng hố (không mọc ngoài rìa)
-      const bx=v.x+Math.cos(ang)*v.s*1.3*0.62, by=v.y+Math.sin(ang)*v.s*1.3*0.42*0.62+yank*v.s*0.10;
-      const L=v.s*T.L*(0.9+0.2*_elH(v.seed+k+11))*rise*(1-0.15*yank), N=16, seg=L/N;
-      const th0=-Math.PI/2+side*T.lean;
-      const turn=-side*T.turn*(curl+0.2*yank);
-      const hook=-side*(1.1+0.9*curl)*T.hk;                          // ĐẦU luôn cuộn móc (kể cả lúc mới trồi) → ra xúc tu, không ra gai
-      const wav=0.42*(1-0.7*curl), ph=_elAnimF*0.21+k*1.9+hj*6;  // uốn sóng chữ S, tắt dần khi quấn chặt
-      const pts=[]; let x=bx, y=by;
-      pts.push([x,y,th0]);
-      for(let i=1;i<=N;i++){
-        const q=i/N, th=th0+turn*Math.pow(q,1.4)+hook*Math.pow(q,3.2)+wav*Math.sin(q*Math.PI*1.6-ph)*q;
-        x+=Math.cos(th)*seg; y+=Math.sin(th)*seg; pts.push([x,y,th]);
+    if(up<=0.01) continue;
+    const u=v.u, s=v.s;
+    if(!front){
+      // xúc tu PHỤ: 3 cái mảnh hơn, tối hơn, ngoe nguẩy quanh miệng hố (không chạm nạn nhân)
+      for(let k=0;k<EL_TENTS.length;k++){
+        const T=EL_TENTS[k], hj=_elH(v.seed+k), ang=T.a+(hj-0.5)*0.35, side=Math.cos(ang)>=0 ? 1 : -1;
+        const bx=v.x+Math.cos(ang)*s*1.3*0.62, by=v.y+Math.sin(ang)*s*1.3*0.42*0.62;
+        const L=s*T.L*(0.9+0.2*_elH(v.seed+k+11))*up, N=12, seg=L/N, th0=-Math.PI/2+side*T.lean, ph=_elAnimF*0.19+k*1.9+hj*6;
+        const pts=[]; let x=bx, y=by; pts.push([x,y,th0]);
+        for(let i=1;i<=N;i++){ const q=i/N, th=th0+side*T.turn*Math.pow(q,1.6)+0.55*Math.sin(q*Math.PI*1.7-ph)*q; x+=Math.cos(th)*seg; y+=Math.sin(th)*seg; pts.push([x,y,th]); }
+        const w0=s*0.17*(0.6+0.4*up); _elStrip(pts, i=>w0*Math.pow(1-i/N,0.6)+1.0, -side, '#0b0306');
       }
-      const w0=v.s*(T.f?0.24:0.30)*(0.65+0.35*rise), Wd=i=>w0*Math.pow(1-i/N,0.55)+1.2;
-      const L1=[], R1=[];
-      for(let i=0;i<=N;i++){ const th=pts[i][2], w=Wd(i), nx=-Math.sin(th), ny=Math.cos(th);
-        L1.push([pts[i][0]+nx*w, pts[i][1]+ny*w]); R1.push([pts[i][0]-nx*w, pts[i][1]-ny*w]); }
-      const tip=pts[N], tw=Wd(N);
-      ctx.beginPath(); ctx.moveTo(L1[0][0],L1[0][1]);
-      for(let i=1;i<=N;i++) ctx.lineTo(L1[i][0],L1[i][1]);
-      ctx.arc(tip[0],tip[1],tw,tip[2]+Math.PI/2,tip[2]-Math.PI/2,true);   // đầu TRÒN
-      for(let i=N;i>=0;i--) ctx.lineTo(R1[i][0],R1[i][1]);
-      ctx.closePath();
-      ctx.fillStyle='#16060c'; ctx.fill();
-      ctx.lineJoin='round'; ctx.strokeStyle='#c62828'; ctx.lineWidth=2.4; ctx.stroke();
-      // giác hút đỏ dọc mặt trong (phía cuộn vào)
+    }
+    // xúc tu CHÍNH: thân to từ lòng hố vọt lên ôm ngang hông nạn nhân, lắc theo nạn nhân
+    const hy=u.y+s*0.28, hx=u.x;                                     // chỗ quấn = ngang hông
+    const topY=v.y+(hy-v.y)*up, N=18, ph=_elAnimF*0.12+v.seed;
+    const wrx=s*0.66, wry=s*0.24, ww=s*0.20;                          // vòng quấn (elip quanh hông) + bề dày
+    if(!front){
+      const pts=[];
+      for(let i=0;i<=N;i++){ const q=i/N, y=v.y+(topY-v.y)*q, x=v.x+(hx-v.x)*q*q+Math.sin(q*Math.PI*1.4+ph)*s*0.28*(1-q)*q*2.2; pts.push([x,y,0]); }
+      for(let i=0;i<=N;i++){ const a=pts[Math.min(N,i+1)], b=pts[Math.max(0,i-1)]; pts[i][2]=Math.atan2(a[1]-b[1],a[0]-b[0]); }
+      _elStrip(pts, i=>s*(0.40-0.12*i/N)*(0.7+0.3*up)+1.5, 1, '#16060c');
+      if(up>0.6){ ctx.lineCap='round'; ctx.strokeStyle='#16060c'; ctx.lineWidth=ww*2;   // nửa vòng quấn phía SAU lưng
+        ctx.beginPath(); ctx.ellipse(hx,hy,wrx,wry,0,Math.PI,Math.PI*2); ctx.stroke();
+        ctx.strokeStyle='#c62828'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.ellipse(hx,hy,wrx+ww,wry+ww,0,Math.PI,Math.PI*2); ctx.stroke(); }
+    } else if(up>0.6){
+      // nửa vòng quấn PHÍA TRƯỚC (thấy rõ đang ôm bụng) + đầu xúc tu cuộn lên trước ngực
+      ctx.lineCap='round'; ctx.strokeStyle='#c62828'; ctx.lineWidth=ww*2+4.8;
+      ctx.beginPath(); ctx.ellipse(hx,hy,wrx,wry,0,0.05,Math.PI-0.05); ctx.stroke();
+      ctx.strokeStyle='#16060c'; ctx.lineWidth=ww*2;
+      ctx.beginPath(); ctx.ellipse(hx,hy,wrx,wry,0,0.05,Math.PI-0.05); ctx.stroke();
       ctx.fillStyle='#ff5a4a';
-      const inner=side>0 ? R1 : L1;
-      for(let i=2;i<N-1;i+=2){
-        const sx=inner[i][0]*0.55+pts[i][0]*0.45, sy=inner[i][1]*0.55+pts[i][1]*0.45;
-        ctx.beginPath(); ctx.arc(sx,sy,Math.max(1.1,Wd(i)*0.24),0,Math.PI*2); ctx.fill();
-      }
+      for(let j=1;j<6;j++){ const a=j/6*Math.PI; ctx.beginPath(); ctx.arc(hx+Math.cos(a)*wrx, hy+Math.sin(a)*wry-ww*0.45, Math.max(1.1,ww*0.22),0,Math.PI*2); ctx.fill(); }
+      const pts=[]; const N2=10; let x=hx+wrx, y=hy, th=-Math.PI*0.55;   // đầu xúc tu: từ mép phải hông cuộn ngược lên ngực
+      for(let i=0;i<=N2;i++){ pts.push([x,y,th]); th-=0.30+0.05*Math.sin(_elAnimF*0.2); x+=Math.cos(th)*s*0.085; y+=Math.sin(th)*s*0.085; }
+      _elStrip(pts, i=>ww*(1-i/N2*0.75)+0.8, 1, '#16060c');
     }
   }
   ctx.restore();
+  if(front && S.flash>0){   // ⬛⬜ KHUNG ÂM BẢN (như video mẫu: 2 khung đen trắng lúc trồi + lúc lôi xuống) — đảo màu cả khung
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='difference'; ctx.fillStyle='#ffffff';
+    ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);
+    ctx.globalCompositeOperation='saturation'; ctx.fillStyle='#808080'; ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height); ctx.restore();
+  }
 }
 // 🦟 Mosquito Violin: hiện dùng chính bản thu violin của nó làm bài kéo đàn. Muốn thay bài khác thì chỉ cần
 // nhúng file vào AUDIO_SAMPLES rồi đổi key ở đây, không phải sửa gì thêm.
@@ -27872,7 +27907,7 @@ class Fighter {
       }
       if(this._elHorn && this._elHorn.paused) this._elHorn.play().catch(()=>{});
       if(this._elWhisper && this._elWhisper.paused && this._elWhisper.currentTime===0) this._elWhisper.play().catch(()=>{});
-      // 😈 KHÔNG đánh ai. Chỉ đi dọc đường vẽ ngôi sao quỷ; vẽ xong là mọi người (kể cả chính nó) ăn 6666.
+      // 😈 KHÔNG đánh ai. Chỉ đi dọc đường vẽ ngôi sao quỷ; vẽ xong là MỌI KẺ ĐỊCH ăn 6666 (anh 20/12 tối: Larry không còn tự chết).
       if(!this._elPath){ this._elPath=_elBuildPath(this.size); this._elIdx=0; this._elDone=false; }
       // 🐢 tốc CỐ ĐỊNH = 75% quãng đường/tick của meme thường (đo thực tế), KHÔNG tăng dần nữa.
       // Bù lại: miễn nhiễm mọi đẩy lùi + đi xuyên qua meme khác (xem _NO_BOUNCE).
