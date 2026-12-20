@@ -8597,7 +8597,7 @@ const FR_MARK_HP=0.70;   // (cũ — không dùng nữa)
 const FR_MARK_DMG=400;   // Friend gây ĐỦ 400 dame (cộng dồn) → đánh dấu địch gần nhất, chuyển hẳn sang tắt đèn cắn
 const FR_CD=Math.round(2*60*GAME_SPEED*TIME_SCALE), FR_NIGHT_CD=Math.round(5*60*GAME_SPEED*TIME_SCALE), FR_DASH_T=18, FR_DASH_DMG=100, FR_SWALLOW_P=0.2;
 // ↑ lướt 2s/lần (chưa đánh dấu); đã đánh dấu thì chỉ tắt đèn cắn, 5s THẬT/lần (tính từ lúc bắt đầu lượt này tới lượt sau)
-const FR_BITE_HEAL=50, FR_BITE_CDR=Math.round(1*60*GAME_SPEED*TIME_SCALE), FR_NIGHT_MIN=Math.round(1*60*GAME_SPEED*TIME_SCALE);   // 🦷 mỗi cú cắn: +50 máu, lần cắn sau sớm hơn 1s (cộng dồn, sàn 1s)
+const FR_BITE_HEAL=50;   // 🦷 mỗi cú cắn: +50 máu (anh 20/12: bỏ giảm hồi chiêu theo số lần cắn)
 const FR_NIGHT_T=135, FR_NIGHT_DMG=200, FR_SWALLOW_T=18;   // bóng đêm 2.25s thật (135 frame)
 // 🕐 các pha của bóng đêm tính theo GIÂY THẬT rồi quy ra tỉ lệ p (0→1):
 //    0 → 0.15s tối dần · 0.15 → 0.75s Friend trườn tới sau lưng · 0.75 → 1.75s CHỒM NGOẠM (đúng 1s) · 1.75 → 2.25s lùi vào bóng tối
@@ -8896,7 +8896,7 @@ function _frSeqTick(){
     if(!q.target.dead) _frAddBite(q.target);   // 🦷 khoét 1 miếng vào thân (mép sau lưng)
     { const o=q.owner, h0=o.hp; o.hp=Math.min(o.maxHp, o.hp+FR_BITE_HEAL); _matchStats[o.team].healed+=Math.max(0,o.hp-h0);   // 🦷 cắn xong hồi 50 máu
       _healFloat(o.x,o.y,o.size,FR_BITE_HEAL,o);
-      o._frBites=(o._frBites||0)+1; o._frNightCD=fanCtx ? FR_NIGHT_CD : Math.max(FR_NIGHT_MIN, FR_NIGHT_CD-o._frBites*FR_BITE_CDR); }   // 🗣️ (anh 28/11) Commenter Battle (máu nhiều, trận dài): KHÔNG cộng dồn — cắn đều 5s/lần, không spam   // ⏱️ mỗi cú cắn: lần sau sớm hơn 1s (5s→4s→3s… sàn 1s)
+      o._frBites=(o._frBites||0)+1; o._frNightCD=FR_NIGHT_CD; }   // ⏱️ (anh 20/12) cắn KHÔNG còn giảm hồi chiêu — luôn đều 5s/lần (bỏ cộng dồn 5s→4s→3s…)
     addShake(14,18);
     // 🥚 ngoạm CHẾT địch (chỉ ở Solo 1vs1) → vào thẳng cảnh chân thân, bóng tối giữ nguyên không tan
     if(q.target.dead && !fanCtx && !bossCtx && !tbBattleCtx && !rtBattleCtx && !ffa3Ctx && !duoCtx){
@@ -17753,7 +17753,7 @@ const CHAR_FACTS = {
   trollface:[ "Troll Face has never once chewed. Chewing would be polite.", "Everyone who has been inside Troll Face agrees: it is worse than it looks.", "It walks at the speed of a bad idea arriving slowly.", "Troll Face spits you out eventually. The wall does the rest." ],
   susdog:[ "Sus Dog has been voted out of every village it ever lived in. It keeps moving back.", "It sleeps like a baby every night. Coincidentally, that is exactly when people get eaten.", "Sus Dog and the werewolf have never been awake at the same time. Totally unrelated.", "The Doctor keeps saving Sus Dog. The Doctor is starting to have questions." ],
   berserkcat:[ "Berserk Cat's sword weighs more than Berserk Cat. Nobody has told it.", "It has never taken a nap. Naps are for cats who have not seen things.", "Every scratch only makes it angrier. The vet has stopped taking its appointments.", "The sword is called Dragon Slayer. The cat has never met a dragon. It is still waiting." ],
-  friend:[ "Friend is not your friend. Friend has never been anyone's friend.", "Every bite makes Friend a little healthier and a lot hungrier. The next bite always comes sooner.", "When the lights go out, Friend is already there. Friend was always there.", "Friend says hi. Friend has not blinked since 2014." ],
+  friend:[ "Friend is not your friend. Friend has never been anyone's friend.", "Every bite makes Friend a little healthier and a lot hungrier.", "When the lights go out, Friend is already there. Friend was always there.", "Friend says hi. Friend has not blinked since 2014." ],
   friendeldritch:[ "Giant Friend is twice the size of Friend and none of the friendliness.", "The arena is not dark. Friend is simply standing on top of it.", "Every roar is ten sound waves in a second and a half. Covering your ears does nothing.", "The corners were always dark. Now the dark has hands.", "Nobody knows where Friend ends and the night begins. Friend does not know either." ],
   angrycat:[ "Angry Cat learned the chain spear from a fighting game he was not allowed to play.", "He holds the wall so he never has to walk over to you.", "Each slam is 50 damage. Every hit you land makes the next one worse.", "Small, fluffy, and legally a fatality." ],
   crunchycat:[ "Crunchy Cat started as a green-screen TikTok template of a cat loudly crunching on its food.", "Creators captioned it eating things that should never be eaten, like marbles and uranium.", "The trend spread everywhere in October 2023.", "Nobody knows what the kibble is made of. The crunch suggests it is not kibble." ],
