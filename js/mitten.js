@@ -73,7 +73,8 @@ function _mtTick(f) { const B = _mtS(f);
   // 👁️ NIGHTMARE: địch trong tầm đi đúng luật → quân đó tự lao tới đánh
   if (B.gm && ++B.scan >= MT.GM_SCAN) { B.scan = 0; _mtHunt(f, B); }
 }
-function _mtBusyFn(self) { return (c, r) => mtPieces.some(p => p !== self && !p.gone && ((p.c === c && p.r === r) || (p.plan && p.plan.dest[0] === c && p.plan.dest[1] === r))); }
+// (anh 21/12) quân cờ KHÔNG đè ô nhau: ô quân khác đang đứng + MỌI ô trên đường đỏ quân khác đã báo đều tính là bị chiếm (không dừng, không trượt xuyên)
+function _mtBusyFn(self) { return (c, r) => mtPieces.some(p => p !== self && !p.gone && ((p.c === c && p.r === r) || (p.plan && p.plan.path.some(q => q[0] === c && q[1] === r)))); }
 function _mtSpawn(f, B) {
   const mine = mtPieces.filter(p => p.own === f && !p.gone); if (mine.length >= MT.MAX) return;
   const busy = _mtBusyFn(null), under = new Set(fighters.filter(o => !o.dead).map(o => { const s = _mtStand(o), q = _mtSq(s.x, s.y); return q.c + ',' + q.r; }));
