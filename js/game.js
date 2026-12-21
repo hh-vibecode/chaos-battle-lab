@@ -3415,7 +3415,7 @@ const FFA_INK_COLORS  = ['#4fc3ff','#ff7676','#ffd426','#5ff08a','#6a1b9a','#007
 let _elRitT=0;                     // ⏳ đếm ngược NGHI LỄ HIẾN TẾ của Evil Larry (0 = không có)
 let _elEye=null;                   // 👁️ KẾT KHÁC: hiến tế xong mà vẫn còn kẻ sống sót (bọn có skill bất tử)
                                    //    → một CON MẮT khổng lồ mở ra giữa sàn, nhìn chằm chằm vào kẻ đó
-let _elSoul=null;                  // 🔢 (anh 21/12) con số khổng lồ = tổng số mạng đã hiến tế { t, n } (t âm = đang chờ) — xem EL_SOULS_BASE
+let _elSoul=null;                  // 🔢 (anh 21/12) con số khổng lồ = tổng số mạng đã hiến tế { t, from, to } (t âm = đang chờ) — xem EL_SOULS_BASE
 let _elSeize=null, _elAnimF=0;     // 🐙 (anh 20/12) pha XÚC TU tóm nạn nhân trước cú 6666 (xem _elSeizeStart) · bộ đếm khung cho nến lập loè
 let _elEyePend=null;               // ⏳ đã chốt sẽ mở mắt, nhưng ĐỢI nghi lễ xong + sàn sạch mới bắt đầu,
                                    //    tránh dồn hút mảnh vỡ + sao mờ + mở mắt vào cùng một lúc cho đỡ giật
@@ -18981,7 +18981,7 @@ function _elTear(S){
 function _elRitStart(S,soulDelay){
   _elRitT=EL_RIT_MAX; S.ritT=S.t;
   const dead=S.vic.filter(v=>v.meme && (v.u.dead || v.u.hp<=0)).length;
-  if(dead>0) _elSoul={ t:-soulDelay, n:_elSoulsBase()+dead };
+  if(dead>0){ const b0=_elSoulsBase(); _elSoul={ t:-soulDelay, from:b0, to:b0+dead }; }   // số cũ → đếm lên số mới
   // 👁️ 6666 dame chuẩn mà VẪN còn kẻ đứng dậy (Chill Guy thoát chết, khiên King Cheems...) → thế lực tà ác không nhận
   // được lễ vật, nên tự nó mở mắt ra giữa sàn nhìn thẳng vào kẻ dám sống sót. Chỉ là màn kết, KHÔNG gây dame.
   const _elSurv=S.vic.map(v=>v.u).filter(u=>fighters.includes(u) && !u.dead);
@@ -19123,19 +19123,66 @@ function _elXeDraw(S, v){
   }
   ctx.restore();
 }
-// 🔢 CON SỐ KHỔNG LỒ = tổng số mạng đã hiến tế (anh 21/12) — đập xuống giữa sân, rung, đứng ~2s rồi mờ
+// 🔢 CON SỐ KHỔNG LỒ = tổng số mạng đã hiến tế (anh 21/12) — số CŨ đập xuống giữa sân → đứng 0.6s → (anh 21/12 "phải có chuyển động biến từ số 1 => 2")
+//    bùng lửa, số cũ cháy trôi lên tan đi, số MỚI trồi lên thay chỗ (kiểu bộ đếm cuộn), nhiều nạn nhân thì nhảy lần lượt từng số → đứng ~1.6s rồi mờ
+// 🔥 (anh 21/12 "số phải rực lửa kiểu hell hơn" + "font hell đi") font Metal Mania (OFL, assets/fonts/MetalMania.ttf, viền sần như cháy xém),
+//    lõi số NÓNG CHẢY (vàng trắng dưới → cam → đỏ thẫm trên, lập loè), lửa shader VfxGL bám đúng hình con số bốc lên + khói đen, tàn lửa bay.
+const EL_SOUL_HOLD0=42, EL_SOUL_STEP=22, EL_SOUL_ROLL=9, EL_SOUL_HOLD1=100;   // khung: đứng số cũ · mỗi bước đếm · độ dài cú cuộn · đứng số cuối (gồm 30 khung mờ)
+let _elFontReq=false; const _elSoulImgs={};
+function _elFontLoad(){ if(_elFontReq) return; _elFontReq=true;
+  try{ const ff=new FontFace('MetalMania','url(assets/fonts/MetalMania.ttf)'); ff.load().then(f=>document.fonts.add(f)).catch(()=>{}); }catch(e){} }
+function _elSoulCanvas(txt, fs, ft){   // ảnh con số (cũng là khuôn cho lửa shader) — mỗi số 1 canvas riêng, tạo lại khi đổi cỡ / font vừa nạp xong
+  const ready=document.fonts && document.fonts.check(`${Math.round(fs)}px MetalMania`), key=txt+'|'+Math.round(fs)+'|'+ready;
+  let C=_elSoulImgs[txt]; if(!C || C._key!==key){ C=document.createElement('canvas'); C._key=key; C._font=`${Math.round(fs)}px ${ready?'MetalMania':'"Arial Black"'}, "Arial Black", sans-serif`;
+    const g=C.getContext('2d'); g.font=C._font; const w=Math.ceil(g.measureText(txt).width+fs*0.3); C.width=w; C.height=Math.ceil(fs*1.25);
+    const ks=Object.keys(_elSoulImgs); if(ks.length>6) delete _elSoulImgs[ks[0]]; _elSoulImgs[txt]=C; }
+  const g=C.getContext('2d'), w=C.width, h=C.height; g.clearRect(0,0,w,h); g.font=C._font; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
+  g.lineWidth=fs*0.07; g.strokeStyle='#1a0000'; g.strokeText(txt,w/2,h*0.54);   // viền than cháy
+  const fl=0.5+0.5*Math.sin(ft*9.1)*Math.sin(ft*5.3+1);                          // lập loè
+  const lg=g.createLinearGradient(0,h*0.12,0,h*0.92);
+  lg.addColorStop(0,'#5a0000'); lg.addColorStop(0.32,'#c61a05'); lg.addColorStop(0.6-0.06*fl,'#ff6a00'); lg.addColorStop(0.84,'#ffc21a'); lg.addColorStop(1,'#fff6c8');
+  g.fillStyle=lg; g.fillText(txt,w/2,h*0.54);
+  return C;
+}
+// vẽ 1 con số rực lửa tại (0, dy) trong hệ đã dời về tâm sân · a = độ hiện · fire = độ lửa · sk = co giãn riêng
+function _elSoulNum(txt, fs, ft, dy, a, fire, sk){
+  if(a<=0.01) return; const C=_elSoulCanvas(txt,fs,ft), cw=C.width, ch=C.height;
+  ctx.save(); ctx.translate(0,dy); ctx.scale(sk,sk); ctx.globalAlpha*=a;
+  if(fire>0.02 && window.VfxGL && VfxGL.drawAura){ const o={x:0,y:ch/2,w:cw,h:ch,t:ft,sx:0,sy:0,sw:cw,sh:ch};
+    VfxGL.drawAura(ctx,C,{...o,preset:'haki',k:0.8*fire,seed:11,rise:0.3,speed:1.3});                                       // khói đen viền đỏ cuộn sau lưng
+    VfxGL.drawAura(ctx,C,{...o,preset:'fire',k:1.15*fire,seed:7,rise:0.34,speed:2.3,c1:'#ff5a00',c2:'#9a0000'}); }          // lửa cam đỏ bốc lên
+  ctx.drawImage(C,-cw/2,-ch/2);
+  if(fire>0.02 && window.VfxGL && VfxGL.drawAura) VfxGL.drawAura(ctx,C,{x:0,y:ch/2,w:cw,h:ch,t:ft+3.7,sx:0,sy:0,sw:cw,sh:ch,preset:'fire',k:0.22*fire,seed:23,rise:0.18,speed:2.8,c1:'#ffb300',c2:'#ff3d00'});   // lưỡi lửa mỏng liếm qua mặt số
+  ctx.restore();
+}
 function _elSoulDraw(){
   const Z=_elSoul; if(!Z) return; Z.t++; if(Z.t<=0) return;
-  const LIFE=150; if(Z.t>LIFE){ _elSoul=null; return; }
-  if(Z.t===7){ addShake(14,18); playSample('larry_hit',0.6); }
-  const t=Z.t, k=Math.min(1,t/7), sc=t<7 ? 2.6-1.6*(1-Math.pow(1-k,3)) : 1+0.015*Math.sin(t*0.6), al=t<5 ? t/5 : (t>LIFE-30 ? (LIFE-t)/30 : 1);
-  const txt=String(Z.n), fs=Math.min(H*0.36, W*0.9/Math.max(1,txt.length*0.72));
-  ctx.save(); ctx.translate(W/2,H/2); ctx.scale(sc,sc); ctx.globalAlpha=al;
-  const g=ctx.createRadialGradient(0,0,0,0,0,fs*0.95); g.addColorStop(0,'rgba(170,0,0,0.5)'); g.addColorStop(1,'rgba(90,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(-fs,-fs,fs*2,fs*2);   // quầng đỏ sau số
-  ctx.font=`900 ${Math.round(fs)}px "Arial Black","Montserrat",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
-  ctx.lineWidth=fs*0.1; ctx.strokeStyle='#0d0003'; ctx.strokeText(txt,0,fs*0.04);
-  const lg=ctx.createLinearGradient(0,-fs*0.4,0,fs*0.4); lg.addColorStop(0,'#ff3b2f'); lg.addColorStop(0.55,'#b71c1c'); lg.addColorStop(1,'#5b0000'); ctx.fillStyle=lg; ctx.fillText(txt,0,fs*0.04);
-  ctx.lineWidth=Math.max(1,fs*0.014); ctx.strokeStyle='rgba(255,190,170,0.75)'; ctx.strokeText(txt,0,fs*0.04);   // viền sáng mảnh
+  const steps=Math.max(0,Z.to-Z.from), t0=EL_SOUL_HOLD0, tEnd=t0+steps*EL_SOUL_STEP, LIFE=tEnd+EL_SOUL_HOLD1, t=Z.t;
+  if(t>LIFE){ _elSoul=null; return; }
+  if(t===7){ addShake(14,18); playSample('larry_hit',0.6); }   // số cũ đập xuống
+  const k=Math.min(1,t/7), sc=t<7 ? 2.6-1.6*(1-Math.pow(1-k,3)) : 1+0.015*Math.sin(t*0.6), al=t<5 ? t/5 : (t>LIFE-30 ? (LIFE-t)/30 : 1);
+  // đang ở bước đếm nào: cur = số đang đứng · u = tiến độ cú cuộn (0..1, ≥1 = xong)
+  let cur=Z.from, u=1, st=-1;
+  if(t>=t0 && steps>0){ st=Math.min(steps-1,Math.floor((t-t0)/EL_SOUL_STEP)); const tt=t-t0-st*EL_SOUL_STEP; cur=Z.from+st; u=Math.min(1,tt/EL_SOUL_ROLL);
+    if(tt===0){ addShake(12,14); playSample('larry_hit',0.55); }   // mỗi lần cộng 1 mạng: bùng lửa + rung
+    if(u>=1){ cur=Z.from+st+1; } }
+  const maxTxt=String(Math.max(Z.from,Z.to)), fs=Math.min(H*0.42, W*0.95/Math.max(1,maxTxt.length*0.62)), ft=_elAnimF/60, lit=Math.min(1,t/10);
+  ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();   // lửa không trùm ra ngoài sân (tiêu đề, CTA)
+  ctx.translate(W/2,H/2); ctx.scale(sc,sc); ctx.globalAlpha=al;
+  const burst=(st>=0 && u<1) ? Math.sin(u*Math.PI) : 0;
+  const g=ctx.createRadialGradient(0,0,0,0,0,fs*1.05); g.addColorStop(0,`rgba(255,${80+120*burst|0},0,${0.42+0.4*burst})`); g.addColorStop(0.5,'rgba(150,0,0,0.25)'); g.addColorStop(1,'rgba(80,0,0,0)');
+  ctx.fillStyle=g; ctx.fillRect(-fs*1.1,-fs*1.1,fs*2.2,fs*2.2);   // quầng nóng sau số (bùng sáng lúc đếm)
+  if(st>=0 && u<1){   // 🔄 CUỘN: số cũ cháy trôi lên + co + tan · số mới trồi từ dưới lên, lửa bùng theo
+    const e=1-Math.pow(1-u,3);
+    _elSoulNum(String(Z.from+st), fs, ft, -e*fs*0.75, 1-e, lit*(1-e), 1+0.25*e);
+    _elSoulNum(String(Z.from+st+1), fs, ft+1.3, (1-e)*fs*0.75, e, lit*(0.4+0.6*e), 0.8+0.2*e+0.12*Math.sin(e*Math.PI));
+  } else _elSoulNum(String(cur), fs, ft, 0, 1, lit, 1);
+  if(burst>0){ ctx.globalCompositeOperation='lighter';   // ánh loé trắng cam ngay lúc đổi số
+    const fg=ctx.createRadialGradient(0,0,0,0,0,fs*0.8); fg.addColorStop(0,`rgba(255,240,200,${0.55*burst})`); fg.addColorStop(1,'rgba(255,120,0,0)'); ctx.fillStyle=fg; ctx.fillRect(-fs,-fs,fs*2,fs*2); }
+  ctx.globalCompositeOperation='lighter';   // tàn lửa bay lên (dày hơn lúc đổi số)
+  const nE=Math.round(26+30*burst);
+  for(let i=0;i<nE;i++){ const P=50+_elH(i*3.1)*30, ph=((t+_elH(i*7.7)*P)%P)/P, x=(_elH(i*1.3)-0.5)*fs*0.9+Math.sin(ph*6+i)*fs*0.05, y=fs*0.35-ph*fs*0.8, r=1.2+2.4*_elH(i*5.9);
+    ctx.globalAlpha=al*lit*Math.sin(ph*Math.PI)*0.9; ctx.fillStyle=i%3?'#ffb03a':'#ff5a1a'; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
   ctx.restore();
 }
 // 🐙 vẽ hố + xúc tu. front=false: bóng xúc tu khổng lồ + hố + xúc tu phụ + THÂN xúc tu chính + nửa vòng quấn phía sau (dưới meme)
@@ -28079,7 +28126,7 @@ class Fighter {
       if(this._elHorn && this._elHorn.paused) this._elHorn.play().catch(()=>{});
       if(this._elWhisper && this._elWhisper.paused && this._elWhisper.currentTime===0) this._elWhisper.play().catch(()=>{});
       // 😈 KHÔNG đánh ai. Chỉ đi dọc đường vẽ ngôi sao quỷ; vẽ xong là MỌI KẺ ĐỊCH ăn 6666 (anh 20/12 tối: Larry không còn tự chết).
-      if(!this._elPath){ this._elPath=_elBuildPath(this.size); this._elIdx=0; this._elDone=false; }
+      if(!this._elPath){ this._elPath=_elBuildPath(this.size); this._elIdx=0; this._elDone=false; _elFontLoad(); }   // 🔥 nạp sẵn font số hiến tế
       // 🐢 tốc CỐ ĐỊNH = 75% quãng đường/tick của meme thường (đo thực tế), KHÔNG tăng dần nữa.
       // Bù lại: miễn nhiễm mọi đẩy lùi + đi xuyên qua meme khác (xem _NO_BOUNCE).
       this._elSpd=EL_SPD;

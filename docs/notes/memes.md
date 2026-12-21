@@ -559,6 +559,6 @@
 - Hiến tế có nhiều KIỂU (`EL_SAC` trong js/game.js), anh chọn từng video: `keo` = xúc tu nhấc bổng rồi giật tuột xuống hố · `xe` = xúc tu trói nhấc lên, 2 xúc tu từ 2 mép màn nắm đầu + đuôi XÉ ĐÔI, khựng, lôi cả 2 nửa xuống hố.
   Chọn: URL `?elsac=xe` (match-shot `--qs elsac=xe`) hoặc `window.EL_SAC_MODE='xe'` trong kịch bản `--inject`. Không chọn → máy tự băm theo nhịp trận (không đổi seed).
 - Xúc tu to gần gấp đôi bản 20/12; pha xúc tu có áp lực: máy đẩy từ từ vào nạn nhân, viền sân đỏ đập theo nhịp tim, bóng xúc tu khổng lồ ngoe nguẩy từ 4 mép, tiếng đất gầm `l2p_rumble`.
-- 🔢 CON SỐ KHỔNG LỒ sau hiến tế = TỔNG số mạng Larry đã hiến tế QUA CÁC VIDEO = `EL_SOULS_BASE` + số meme chết trận này (không đếm quân triệu hồi). Chữ 6666 vẫn giữ.
+- 🔢 CON SỐ KHỔNG LỒ (font Metal Mania rực lửa shader, số cũ đập xuống rồi CUỘN đếm lên số mới) sau hiến tế = TỔNG số mạng Larry đã hiến tế QUA CÁC VIDEO = `EL_SOULS_BASE` + số meme chết trận này (không đếm quân triệu hồi). Chữ 6666 vẫn giữ.
   ⚠️ SỔ: quay xong 1 video Larry hiến tế thành công → CỘNG số nạn nhân trận đó vào `EL_SOULS_BASE` rồi phát hành, ghi 1 dòng dưới đây. Quay lại video cũ: `?elsouls=N` / `window.EL_SOULS=N`.
   - 21/12: anh báo trước giờ mới hiến tế 1 con → `EL_SOULS_BASE=1` (video tới hiện 2).
