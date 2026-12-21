@@ -13,7 +13,7 @@
 //   tối đa 12 quân, tốt đi tới hàng cuối → phong HẬU (luật cờ). Mittens không có đòn đánh thường — mọi dame đến từ quân cờ.
 // Đồng hồ = bước logic (72 / giây thật) → sim.js / render-match ra cùng trận. Phần VẼ không dùng Math.random.
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const MT = { N: 8, SPAWN_S: 3, SPAWN_FIRST_S: 0.8, MOVE_S: 3, MOVE_FIRST_S: 2.3, WARN_S: 0.6, WARN_GM_S: 0.45, SLIDE_S: 0.25, SLIDE_GM_S: 0.16,
+const MT = { N: 8, SPAWN_S: 3, SPAWN_FIRST_S: 2, MOVE_S: 3, MOVE_FIRST_S: 3, WARN_S: 0.6, WARN_GM_S: 0.45, SLIDE_S: 0.25, SLIDE_GM_S: 0.16,
   GM_HP: 0.5, GM_K: 1.5, GM_CD_S: 2.0, GM_SCAN: 2, MAX: 12, RISE_T: 26,
   // quân: tỉ lệ (tổng 100) · dame — quân càng quan trọng càng hiếm, dame càng to
   PC: { P: { w: 50, dmg: 60 }, N: { w: 15, dmg: 90 }, B: { w: 15, dmg: 90 }, R: { w: 10, dmg: 110 }, Q: { w: 6, dmg: 150 }, K: { w: 4, dmg: 200 } } };   // (anh 21/12) mỗi quân +20
@@ -63,9 +63,10 @@ function _mtTick(f) { const B = _mtS(f);
   // ♛ còn ≤50% máu → GRANDMASTER (1 lần / trận, kể cả lúc bị khống chế)
   if (!B.gm && f.hp > 0 && f.hp <= f.maxHp * MT.GM_HP) { B.gm = true; B.gmT = 0; playSample('mt_brilliant', 0.95); addShake(5, 10);
     let i = 0; for (const p of mtPieces) if (p.own === f && !p.gone) { p.wake = -(i++) * 4; } mtFx.push({ k: 'gm', f, t: 0, T: 50 }); }
+  if (B.sp > 0 && !(typeof koWinner !== 'undefined' && koWinner)) B.sp--;   // (anh 21/12) quân đầu tiên đúng 2s sau khi vào trận → đồng hồ hiện quân chạy cả lúc khựng đầu trận
   if ((f._introLock || 0) > 0) return;
   if (typeof koWinner !== 'undefined' && koWinner) return;
-  if (B.sp > 0) B.sp--; if (B.mv > 0 && !B.gm) B.mv--;
+  if (B.mv > 0 && !B.gm) B.mv--;
   // ♟️ mỗi 3s 1 quân hologram trên ô trống
   if (B.sp <= 0) { B.sp = _mtS2(MT.SPAWN_S); _mtSpawn(f, B); }
   // 🔴 mỗi 3s cả bàn đi 1 nước: báo ô đỏ → trượt tới đúng các ô đó

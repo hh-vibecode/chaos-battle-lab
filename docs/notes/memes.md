@@ -584,4 +584,5 @@
   Nhắm cả ô địch SẮP tới (đoán theo vận tốc sau 0.45s báo + trượt); xe / tượng / hậu lao HẾT đường thẳng theo hướng (ô đỏ tô cả đường). Đo: trước sửa 12–13 lần lao chỉ trúng 2–3; sau sửa trúng ~60%.
   Cân lại vs Huh Cat 3 trận: Mittens thắng 3/3, trận nào cũng LẬT KÈO (seed 1: 15.8s Mittens 190 / Huh 745; seed 2: 10.0s 460 / 1000; seed 3: 15.0s 280 / 775), 2 trận Mittens còn đúng 10 máu.
 - 🚫 (anh 21/12) quân cờ KHÔNG đè ô nhau: ô quân khác đứng + mọi ô trên đường đỏ quân khác đã báo đều tính là bị chiếm (`_mtBusyFn`) → không dừng chung ô, không trượt xuyên quân khác. Đo 3 trận: 0 lần 2 quân chung ô.
+- ⏱️ (anh 21/12) quân ĐẦU TIÊN hiện đúng 2s sau khi vào trận (đồng hồ hiện quân chạy cả lúc khựng đầu trận; đo 2.00s), nước đi ngẫu nhiên đầu tiên ~3.5s.
 - Ý tưởng nâng: câu chế giễu kiểu Mittens hiện dưới chân lúc lên GRANDMASTER; "checkmate" khi vua của Mittens hạ gục đối thủ.
