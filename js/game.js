@@ -18863,7 +18863,7 @@ function _elSacMode(){ let m=null; try{ m=new URLSearchParams(location.search).g
 // 🔢 (anh 21/12) CON SỐ KHỔNG LỒ hiện lên sau hiến tế = TỔNG số mạng Larry đã hiến tế QUA CÁC VIDEO (cộng cả nạn nhân trận này, chỉ đếm meme, không đếm quân triệu hồi).
 //   EL_SOULS_BASE = số mạng của các video Larry đã quay TRƯỚC. Quay xong 1 video Larry thắng → CỘNG số nạn nhân trận đó vào đây (sổ: docs/notes/memes.md mục Evil Larry).
 //   Quay lại video cũ: ?elsouls=N hoặc window.EL_SOULS=N (kịch bản --inject) để ra đúng số lúc đó.
-const EL_SOULS_BASE=1;
+const EL_SOULS_BASE=2;   // sổ: 21/12 base 1 · 21/12 +1 Chill Guy (video Evil Larry vs Chill Guy seed 2) → 2
 function _elSoulsBase(){ let n=NaN; try{ n=parseInt(new URLSearchParams(location.search).get('elsouls'),10); }catch(e){}
   if(!(n>=0) && window.EL_SOULS>=0) n=+window.EL_SOULS; return n>=0 ? n : EL_SOULS_BASE; }
 // xúc tu PHỤ quanh miệng hố (5 cái sau lưng): a = góc chân trên miệng hố · L = dài (× cỡ nạn nhân) · lean = ngả ra ngoài · turn = uốn
