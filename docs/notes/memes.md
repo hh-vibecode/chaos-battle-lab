@@ -562,3 +562,4 @@
 - 🔢 CON SỐ KHỔNG LỒ (font Metal Mania rực lửa shader, số cũ đập xuống rồi CUỘN đếm lên số mới) sau hiến tế = TỔNG số mạng Larry đã hiến tế QUA CÁC VIDEO = `EL_SOULS_BASE` + số meme chết trận này (không đếm quân triệu hồi). Chữ 6666 vẫn giữ.
   ⚠️ SỔ: quay xong 1 video Larry hiến tế thành công → CỘNG số nạn nhân trận đó vào `EL_SOULS_BASE` rồi phát hành, ghi 1 dòng dưới đây. Quay lại video cũ: `?elsouls=N` / `window.EL_SOULS=N`.
   - 21/12: anh báo trước giờ mới hiến tế 1 con → `EL_SOULS_BASE=1` (video tới hiện 2).
+- 😎 (anh 21/12) Chill Guy trong kiểu `xe`: vừa bị nhấc bổng là BUNG BẤT TỬ (chớp âm bản, "NOT TODAY.", sét — dùng luôn lượt bất tử 1 lần/trận) nhưng cú xé vẫn phá bất tử → xé đôi (`_elCgPop` / `_elTear`). Kiểu `keo` giữ như cũ (Chill Guy thoát chết, con mắt mở). Kịch bản quay: `--inject tools/x/lab/steer-el-xe.js`.

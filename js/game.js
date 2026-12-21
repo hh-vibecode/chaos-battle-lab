@@ -18972,9 +18972,21 @@ function _elTear(S){
   for(const v of S.vic){ const u=v.u, L=u._lastSprite; v.tx=u.x; v.ty=u.y;
     if(L && L.img && (L.img.naturalWidth||L.img.width)) v.L={ img:L.img, sx:L.sx, sy:L.sy, sw:L.sw, sh:L.sh, dw:L.dw, dh:L.dh, fl:(L.fl!==undefined?L.fl:L.flip) };
     u._elTorn=!!v.L; u._elSeized=false;
+    if(u.type==='chillguy'){ u._cgInvT=0; u._cgSaveUsed=true; }   // 😎 …nhưng vẫn bị xé đôi: cú xé phá bất tử, không cho thoát chết lần nữa
     if(!u.dead && u.hp>0) u.takeDamage(6666, S.by, false, false, '', null, false, true);
     if((u.dead || u.hp<=0) && v.L){ v.torn=true; spawnParticles(u.x,u.y,'#b71c1c',16,false,true); spawnParticles(u.x,u.y,'#000000',8,false,true); }
     else { u._elTorn=false; v.free=true; u.x=v.x0; u.y=v.y0; }   // sống sót (bất tử…) / không chụp được ảnh: rơi về chỗ cũ, phần còn lại như kiểu thường
+  }
+}
+// 😎 (anh 21/12) kiểu 'xe': Chill Guy bị xúc tu nhấc bổng → bung bất tử của nó (y như lúc thoát chết: lửa đỏ, "NOT TODAY.", sét)
+//    — chỉ để người xem tưởng nó thoát, tới cú xé vẫn chết (xem _elTear). Đã dùng bất tử trong trận rồi thì thôi.
+function _elCgPop(S){
+  for(const v of S.vic){ const u=v.u; if(u.type!=='chillguy' || u.dead || u._cgSaveUsed) continue;
+    u._cgSaveUsed=true; u._cgInvT=120;
+    addShake(14,18); koZoom=Math.max(koZoom,0.85); S.flash=3;   // ⬛⬜ chớp âm bản: lửa đỏ bất tử chìm trên nền nghi lễ đỏ, cần 1 nhịp sáng để đọc ra "nổ"
+    spawnParticles(u.x,u.y,'#ff5252',22,false,true); spawnParticles(u.x,u.y,'#ffffff',30,false,true);
+    u._cgSay={ text:'NOT TODAY.', life:70, maxLife:70, red:true };
+    playSample('holy_thunder',0.9);
   }
 }
 // sau cú hiến tế: mở pha hút mảnh vỡ + sao mờ · hẹn CON SỐ KHỔNG LỒ · ai còn sống thì con mắt mở ra nhìn
@@ -19011,6 +19023,7 @@ function _elSeizeTick(){
     if(t===T.BURST){ S.flash=3; addShake(10,16); }                   // ⬛⬜ khung âm bản lúc xúc tu trồi
     if(!xe && t===T.YANK) playSample('l2p_whoosh',0.7,0.5);           // vút xuống
     if(xe){
+      if(t===T.LIFT) _elCgPop(S);                                     // 😎 (anh 21/12) Chill Guy nổ bất tử ngay lúc bị nhấc bổng…
       if(t===T.IN) playSample('l2p_whoosh',0.6,0.45);                 // 2 xúc tu lao vào từ 2 mép màn
       if(t===T.GRAB) addShake(8,10);                                  // tóm đầu + đuôi
       if(t>T.GRAB && t<T.TEAR && t%3===0) addShake(2+5*strain,4);
