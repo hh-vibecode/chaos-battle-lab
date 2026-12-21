@@ -5754,17 +5754,17 @@ function _bxHoldFloor(){ for(const f of fighters){ if(f.type!=='boxingcat' || f.
     ctx.globalAlpha=hk*0.3*(1-ph); ctx.drawImage(pf,x+Math.cos(an)*d-r,y+Math.sin(an)*d*0.34-r*0.6,2*r,1.2*r); }
   ctx.restore(); } }
 function _bxPunchFx(f,hx,hy,a,dmg){ const tier=_bxTierB(dmg);
+  // 💥 (anh 21/12) ≥500: THAY sóng âm phá rào + vỡ sàn (Ver 618) bằng hiệu ứng CHẤN VỠ KHÔNG GIAN Râu Trắng CŨ của chính Boxing Cat (trước 15/11, sau đó Gigachad cũ dùng):
+  //    nền tối lại, quả cầu chấn động trong suốt, đá vụn văng, vết nứt không khí trắng xuyên cả màn + tiếng bx_whitebeard — đúng bậc nặng nhất của _bxFxAt (bản Boxing Cat, không phải bản thu nhỏ của Gigachad)
+  if(tier===4){ _bxFxAt(f,hx,hy,a,Math.max(250,dmg)); return; }
   // 🔊 tiếng đấm NẶNG DẦN theo dame (anh dặn 15/11 — bỏ tiếng Râu Trắng cũ, giờ là của Gigachad) · cú nặng xếp 2–3 lớp
   if(tier===0) playSample('se_punch_high',0.95);
   else if(tier===1) playSample('se_punch_heavy',1.0);
   else if(tier===2){ playSample('se_super_hit',1.0); playSample('se_impact_stop',0.6); }
-  else if(tier===3){ playSample('cine_strongpunch',1.0); playSample('se_super_hit',0.9); playSample('se_big_explode',0.6); }
-  else { playSample('cine_strongpunch',1.0); playSample('se_big_explode',1.0); playSample('se_shockwave',1.0); playSample('se_quake',0.9); }
-  bxFx.push({k:'p',x:hx,y:hy,fx:f.x,fy:f.y,a,tier,t:0,T:[16,22,28,34,60][tier],R:f.size*[0.8,1.1,1.45,1.9,2.6][tier],sd:tick});
-  addShake([2,5,9,16,26][tier],[5,8,11,16,40][tier]);
-  if(tier===4){   // 💥🔊 ≥500: SÓNG ÂM CHẤN ĐỘNG toả cả sân — sóng chạm đoạn rào nào thì đoạn đó vỡ, sàn quanh điểm đấm nứt vỡ rơi xuống vũ trụ
-    bxQuake.push({x:hx,y:hy,t:0,f}); koZoom=Math.max(koZoom,0.6);
-    _floorShatter(hx,hy,W*0.2,{n:26,hold:330}); }
+  else { playSample('cine_strongpunch',1.0); playSample('se_super_hit',0.9); playSample('se_big_explode',0.6); }
+  bxFx.push({k:'p',x:hx,y:hy,fx:f.x,fy:f.y,a,tier,t:0,T:[16,22,28,34][tier],R:f.size*[0.8,1.1,1.45,1.9][tier],sd:tick});
+  addShake([2,5,9,16][tier],[5,8,11,16][tier]);
+  // (bỏ 21/12) ≥500 sóng âm chấn động phá rào + vỡ sàn (bxQuake) — bxQuake / _bxQuakeTick giờ chỉ còn DEATH PUNCH dùng
 }
 // 💀 (anh 29/11 · LÀM LẠI 30/11) CÚ ĐẤM ≥1000 = DEATH PUNCH — cả trận đứng hình:
 //   ① KHUNG GHÉP 1.5s (anh 30/11 "đẹp, thay luôn đòn kết liễu cũ"): chính đoạn 3.9–5.38s mẫu Pinterest 409053578669939911 (tâm ngắm → khung đen → tranh 4 tông + sét),
