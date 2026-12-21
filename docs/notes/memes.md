@@ -572,3 +572,12 @@
   Kiếm / khiên / bát pelmeni = GPT vẽ nền xanh rồi cắt. Tiếng: `fp_meow1/2` (2 tiếng kêu Floppa xen kẽ), `fp_pelmeni` (lúc ăn), `fp_growl` (lúc Fury) — myinstants.
 - Cân (21/12): Fury 6s → Popcat bất tử 25s = 970 trung bình (3 trận); vs Huh Cat thua 0/6 (Huh còn 116–250). Hạ Fury 6s → 5s, mới thử 1 trận (hết hạn mức 10 trận). Chờ anh chốt có buff thêm không (đề xuất tát 4×60 hoặc chạm 0.4s).
 - Ý tưởng nâng: tiếng "pelmeni" là signature Floppa → có thể cho ăn bất chấp đang đầy máu để kêu dày hơn; Claw Mark thành 3 vết cào đỏ trên mặt địch.
+
+## ♟️ Mittens (`mitten`, anh 21/12/2026) — `js/mitten.js` (khối `MT_*` / `_mt*`)
+- Meme: bot cờ Mittens của chess.com (ELO 1 mà hạ cả kiện tướng). Ảnh = ảnh anh gửi 21/12 (Real-CUGAN ×2, xoá nền trắng, bán thân bo tròn). Dạng GRANDMASTER = cùng ảnh, chỉ đổi mống mắt xanh → đỏ (`MT_GM`).
+  Quân cờ: GPT vẽ 2 bộ 6 quân (`MT_H*` thường → code nhuộm hologram xanh + vạch quét; `MT_X*` NIGHTMARE đen nứt đỏ, sừng, mắt đỏ). Tiếng: chess.com đi quân / ăn quân / chiếu / phong cấp + "Brilliant" lúc lên GRANDMASTER (myinstants).
+- Cơ chế (anh 21/12): có Mittens → cả sàn kẻ bàn cờ 8×8 (lớp mặt sàn, chừa lỗ sàn). Trên đầu "ELO 1" → ≤50% máu "GM GRANDMASTER" (1 lần). Mỗi 3s 1 quân hologram trên ô trống; mỗi 3s cả bàn đi 1 nước đúng luật cờ (cự ly ngẫu nhiên, tốt / vua 1 ô, mã chữ L, không xuyên quân khác), ô đỏ báo trước 0.6s.
+  Đứng yên thì đi xuyên được; quân TRƯỢT chạm ai dọc đường thì người đó ăn dame + bị đẩy lùi (`_hitReact` với điểm đẩy sau lưng quân), mã chỉ trúng lúc đáp. NIGHTMARE: địch đứng ở ô quân đó đi tới được đúng luật (tốt ăn chéo) → báo ô đỏ 0.45s rồi lao tới.
+- Số TỰ ĐẶT: tỉ lệ / dame tốt 50% 40 · mã 15% 70 · tượng 15% 70 · xe 10% 90 · hậu 6% 130 · vua 4% 180; nightmare ×1.5 + hồi riêng mỗi quân 1s; tối đa 12 quân; tốt tới hàng cuối phong hậu (luật cờ, chữ PROMOTION!). Mittens KHÔNG đánh thường.
+- Cân (21/12, 10 trận vs Huh Cat): bản đầu (×1.3, hồi 1.6s) thua 0/5, Huh còn 600–700 · bản hiện tại (×1.5, hồi 1s) thắng 1/5 — seed 2 LẬT KÈO 11.8s (Mittens 370 / Huh 1000 → Mittens thắng), các trận thua Huh còn 440–550. Vẫn yếu, chờ anh chốt buff.
+- Ý tưởng nâng: câu chế giễu kiểu Mittens hiện dưới chân lúc lên GRANDMASTER; "checkmate" khi vua của Mittens hạ gục đối thủ.
