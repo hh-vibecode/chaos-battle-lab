@@ -65,11 +65,11 @@ function _mtTick(f) { const B = _mtS(f);
     let i = 0; for (const p of mtPieces) if (p.own === f && !p.gone) { p.wake = -(i++) * 4; } mtFx.push({ k: 'gm', f, t: 0, T: 50 }); }
   if ((f._introLock || 0) > 0) return;
   if (typeof koWinner !== 'undefined' && koWinner) return;
-  if (B.sp > 0) B.sp--; if (B.mv > 0) B.mv--;
+  if (B.sp > 0) B.sp--; if (B.mv > 0 && !B.gm) B.mv--;
   // ♟️ mỗi 3s 1 quân hologram trên ô trống
   if (B.sp <= 0) { B.sp = _mtS2(MT.SPAWN_S); _mtSpawn(f, B); }
   // 🔴 mỗi 3s cả bàn đi 1 nước: báo ô đỏ → trượt tới đúng các ô đó
-  if (B.mv <= 0) { B.mv = _mtS2(MT.MOVE_S); _mtPlanAll(f, B); }
+  if (B.mv <= 0 && !B.gm) { B.mv = _mtS2(MT.MOVE_S); _mtPlanAll(f, B); }   // (anh 21/12) GRANDMASTER bỏ hẳn nhịp đi ngẫu nhiên: quân CHỈ đi khi lao vào địch
   // 👁️ NIGHTMARE: địch trong tầm đi đúng luật → quân đó tự lao tới đánh
   if (B.gm && ++B.scan >= MT.GM_SCAN) { B.scan = 0; _mtHunt(f, B); }
 }
