@@ -564,3 +564,11 @@
   - 21/12: anh báo trước giờ mới hiến tế 1 con → `EL_SOULS_BASE=1` (video tới hiện 2).
   - 21/12: quay "Evil Larry vs Chill Guy" seed 2 (hiện số 2) → `EL_SOULS_BASE=2` (video tới hiện 3). Quay lại đúng video này: `?elsouls=1`.
 - 😎 (anh 21/12) Chill Guy trong kiểu `xe`: vừa bị nhấc bổng là BUNG BẤT TỬ (chớp âm bản, "NOT TODAY.", sét — dùng luôn lượt bất tử 1 lần/trận) nhưng cú xé vẫn phá bất tử → xé đôi (`_elCgPop` / `_elTear`). Kiểu `keo` giữ như cũ (Chill Guy thoát chết, con mắt mở). Kịch bản quay: `--inject tools/x/lab/steer-el-xe.js`.
+
+## 🐈 Floppa (`floppa`, anh 21/12/2026) — `js/floppa.js` (khối `FP_*` / `_fp*`)
+- Anh đưa mô tả (theo Roblox "Raise a Floppa 2"): HP 1000, chạm 15 · mỗi 1s "meow :3" · máu ≤300 mặc khiên (−30% dame nhận) + kiếm (chạm 15 → 40) · FLOPPA FURY lao tới combo 200 + Claw Mark (Floppa đánh mục tiêu bị đánh dấu +10%) · mỗi 10s ăn hồi 150.
+- Số TỰ ĐẶT (anh chưa cho): Fury hồi 5s (đầu tiên 1.5s; ban đầu 6s, hạ vì yếu) = lao ≤0.55s rồi 4 cú tát × 50 cách 11 bước, cú cuối đóng dấu · Claw Mark 5s, đòn Floppa nào trúng cũng làm mới · chạm 0.6s/lần · đồ nghề 1 lần/trận · bị choáng / khống chế cứng thì TẠM DỪNG Fury + ăn (không mất lượt) · meow bỏ qua lúc đang bận.
+- Ảnh: 3 ảnh thật Big Floppa từ Wikimedia Commons (`Big_Floppa_1791` đứng, `_1793` kêu, `_33` gầm) của @prozhony, **CC BY-SA 4.0** — ghi công ở đầu js/floppa.js + index.html. Tách nền rembg isnet, căn theo mắt / mũi, mặt nạ bán thân bo tròn (viền trắng của game không đi theo mép cắt thẳng). `FP_VIS_MUL` 1.25.
+  Kiếm / khiên / bát pelmeni = GPT vẽ nền xanh rồi cắt. Tiếng: `fp_meow1/2` (2 tiếng kêu Floppa xen kẽ), `fp_pelmeni` (lúc ăn), `fp_growl` (lúc Fury) — myinstants.
+- Cân (21/12): Fury 6s → Popcat bất tử 25s = 970 trung bình (3 trận); vs Huh Cat thua 0/6 (Huh còn 116–250). Hạ Fury 6s → 5s, mới thử 1 trận (hết hạn mức 10 trận). Chờ anh chốt có buff thêm không (đề xuất tát 4×60 hoặc chạm 0.4s).
+- Ý tưởng nâng: tiếng "pelmeni" là signature Floppa → có thể cho ăn bất chấp đang đầy máu để kêu dày hơn; Claw Mark thành 3 vết cào đỏ trên mặt địch.
