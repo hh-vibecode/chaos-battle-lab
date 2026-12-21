@@ -14,7 +14,7 @@
 // Đồng hồ = bước logic (72 / giây thật) → sim.js / render-match ra cùng trận. Phần VẼ không dùng Math.random.
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const MT = { N: 8, SPAWN_S: 3, SPAWN_FIRST_S: 0.8, MOVE_S: 3, MOVE_FIRST_S: 2.3, WARN_S: 0.6, WARN_GM_S: 0.45, SLIDE_S: 0.25, SLIDE_GM_S: 0.16,
-  GM_HP: 0.5, GM_K: 1.5, GM_CD_S: 1.0, GM_SCAN: 6, MAX: 12, RISE_T: 26,
+  GM_HP: 0.5, GM_K: 1.5, GM_CD_S: 2.0, GM_SCAN: 2, MAX: 12, RISE_T: 26,
   // quân: tỉ lệ (tổng 100) · dame — quân càng quan trọng càng hiếm, dame càng to
   PC: { P: { w: 50, dmg: 60 }, N: { w: 15, dmg: 90 }, B: { w: 15, dmg: 90 }, R: { w: 10, dmg: 110 }, Q: { w: 6, dmg: 150 }, K: { w: 4, dmg: 200 } } };   // (anh 21/12) mỗi quân +20
 const MT_IMG = {};
@@ -91,12 +91,20 @@ function _mtPlanAll(f, B) { let any = false;
   if (any) playSample('mt_check', 0.35); }
 // NIGHTMARE săn mồi: ô của địch nằm trong tầm đánh đúng luật
 function _mtHunt(f, B) {
-  const foes = _mtFoes(f.team).map(o => { const s = _mtStand(o); return { o, q: _mtSq(s.x, s.y) }; }); if (!foes.length) return;
+  // ô địch ĐANG đứng + ô địch SẮP tới (đoán theo vận tốc sau lúc báo ô + trượt — Grandmaster đi trước 1 nước)
+  const ahead = _mtS2(MT.WARN_GM_S) + _mtS2(MT.SLIDE_GM_S);
+  const foes = _mtFoes(f.team).map(o => { const s = _mtStand(o), vx = o.vx || 0, vy = o.vy || 0;
+    return { q: _mtSq(s.x, s.y), qp: _mtSq(Math.max(0, Math.min(W - 1, s.x + vx * ahead)), Math.max(0, Math.min(H - 1, s.y + vy * ahead))) }; });
+  if (!foes.length) return;
+  const on = (m, k) => foes.some(F => F[k].c === m.dest[0] && F[k].r === m.dest[1]);
   for (const p of mtPieces) { if (p.own !== f || p.gone || p.plan || p.slide || p.cd > 0 || !(p.wake !== null && p.wake >= 12)) continue;
-    const mv = _mtMoves(p, true, _mtBusyFn(p)).filter(m => foes.some(F => F.q.c === m.dest[0] && F.q.r === m.dest[1]));
+    const all = _mtMoves(p, true, _mtBusyFn(p));
+    let mv = all.filter(m => on(m, 'qp')); if (!mv.length) mv = all.filter(m => on(m, 'q'));
     if (!mv.length) continue;
-    const m = mv.reduce((a, b) => (a.path.length <= b.path.length ? a : b));
-    p.plan = { ...m, warn: _mtS2(MT.WARN_GM_S), slide: _mtS2(MT.SLIDE_GM_S), k: MT.GM_K, hunt: true }; p.cd = _mtS2(MT.GM_CD_S);
+    let m = mv.reduce((a, b) => (a.path.length <= b.path.length ? a : b));
+    // (anh 21/12) xe / tượng / hậu: lao HẾT đường thẳng theo hướng đi (tới mép bàn / quân chắn), ô đỏ tô cả đường
+    if ('RBQ'.includes(p.t)) { const d0 = m.path[0]; m = all.filter(x => x.path[0][0] === d0[0] && x.path[0][1] === d0[1]).reduce((a, b) => (a.path.length >= b.path.length ? a : b)); }
+    p.plan = { ...m, warn: _mtS2(MT.WARN_GM_S), slide: _mtS2(MT.SLIDE_GM_S) + Math.max(0, m.path.length - 2) * 2, k: MT.GM_K, hunt: true }; p.cd = _mtS2(MT.GM_CD_S); B.nHunt = (B.nHunt || 0) + 1;
     playSample('mt_check', 0.55); }
 }
 // đường đi (ô) → các con nằm trên đó bị trúng 1 lần
@@ -105,7 +113,7 @@ function _mtStrike(p) { const pl = p.lastPlan, f = p.own; if (!pl) return;
   let hit = false;
   for (const o of _mtFoes(p.team)) { if (hs.has(o)) continue; const s = _mtStand(o);
     if (Math.hypot(s.x - p.x, (s.y - p.y) * 1.1) > R + (o.size || 20) * 0.35) continue;
-    hs.add(o); hit = true; if (f && f._mt) f._mt.nHit++;
+    hs.add(o); hit = true; if (f && f._mt) { f._mt.nHit++; if (pl.hunt) f._mt.nHH = (f._mt.nHH || 0) + 1; }
     if (fighters.includes(o)) { o.takeDamage(dmg, f); if (typeof _hitReact === 'function') _hitReact(o, Math.max(dmg, 40), { x: p.x - (p.vx || 0) * 30, y: p.y - (p.vy || 0) * 30, size: 0, takeDamage: 1 }); }
     else if (typeof _summonTakeDamage === 'function') _summonTakeDamage(o, dmg, f);
     mtFx.push({ k: 'hit', x: s.x, y: o.y, t: 0, T: 16, n: p.wake !== null && p.wake >= 12 }); }
