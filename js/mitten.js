@@ -16,7 +16,7 @@
 const MT = { N: 8, SPAWN_S: 3, SPAWN_FIRST_S: 0.8, MOVE_S: 3, MOVE_FIRST_S: 2.3, WARN_S: 0.6, WARN_GM_S: 0.45, SLIDE_S: 0.25, SLIDE_GM_S: 0.16,
   GM_HP: 0.5, GM_K: 1.5, GM_CD_S: 1.0, GM_SCAN: 6, MAX: 12, RISE_T: 26,
   // quân: tỉ lệ (tổng 100) · dame — quân càng quan trọng càng hiếm, dame càng to
-  PC: { P: { w: 50, dmg: 40 }, N: { w: 15, dmg: 70 }, B: { w: 15, dmg: 70 }, R: { w: 10, dmg: 90 }, Q: { w: 6, dmg: 130 }, K: { w: 4, dmg: 180 } } };
+  PC: { P: { w: 50, dmg: 60 }, N: { w: 15, dmg: 90 }, B: { w: 15, dmg: 90 }, R: { w: 10, dmg: 110 }, Q: { w: 6, dmg: 150 }, K: { w: 4, dmg: 200 } } };   // (anh 21/12) mỗi quân +20
 const MT_IMG = {};
 const MT_VIS_MUL = 1.15;
 for (const [k, s, d] of [['idle', 'MT_IDLE', 'mitten'], ['gm', 'MT_GM', 'mitten'], ...'PNBRQK'.split('').flatMap(c => [['H' + c, 'MT_H' + c, 'mitten'], ['X' + c, 'MT_X' + c, 'mitten']])]) {
@@ -47,7 +47,8 @@ MT_DIRS.Q = [...MT_DIRS.R, ...MT_DIRS.B]; MT_DIRS.K = MT_DIRS.Q;
 const MT_KN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 function _mtMoves(p, attack, busy) {   // attack: true = ô quân đó ĐÁNH được (tốt ăn chéo); busy(c,r) = ô bị quân khác giữ
   const out = [], t = p.t;
-  if (t === 'N') { for (const [dc, dr] of MT_KN) { const c = p.c + dc, r = p.r + dr; if (_mtIn(c, r) && !busy(c, r)) out.push({ path: [[c, r]], dest: [c, r], jump: true }); } return out; }
+  if (t === 'N') { for (const [dc, dr] of MT_KN) { const c = p.c + dc, r = p.r + dr; if (_mtIn(c, r) && !busy(c, r)) { const a = Math.abs(dr) === 2, s1 = a ? Math.sign(dr) : Math.sign(dc);   // ô đỏ theo đường chữ L: 2 ô thẳng rồi rẽ 1 ô
+      out.push({ path: a ? [[p.c, p.r + s1], [p.c, p.r + 2 * s1], [c, r]] : [[p.c + s1, p.r], [p.c + 2 * s1, p.r], [c, r]], dest: [c, r], jump: true }); } } return out; }
   if (t === 'P') { if (attack) { for (const dc of [-1, 1]) { const c = p.c + dc, r = p.r + p.dir; if (_mtIn(c, r) && !busy(c, r)) out.push({ path: [[c, r]], dest: [c, r] }); } }
     else { const r = p.r + p.dir; if (_mtIn(p.c, r) && !busy(p.c, r)) out.push({ path: [[p.c, r]], dest: [p.c, r] }); } return out; }
   const far = t === 'K' ? 1 : MT.N;
@@ -151,7 +152,7 @@ function _mtDrawFloor() { if (mtBoardA <= 0) return;
   // 🔴 ô báo trước nước đi
   const pulse = 0.75 + 0.25 * Math.sin(tick * 0.5);
   for (const p of mtPieces) { if (p.gone || !p.plan) continue; const pl = p.plan;
-    pl.path.forEach(([c, r], i) => { const dest = i === pl.path.length - 1, a = (dest ? 0.72 : 0.48) * pulse;
+    pl.path.forEach(([c, r], i) => { const dest = i === pl.path.length - 1, a = 0.72 * pulse;   // (anh 21/12) mọi ô quân đi qua đỏ đậm như ô tới
       ctx.fillStyle = `rgba(255,30,40,${a})`; ctx.fillRect(c * cw + 2 * u, r * ch + 2 * u, cw - 4 * u, ch - 4 * u);
       if (dest) { ctx.strokeStyle = `rgba(255,150,150,${pulse})`; ctx.lineWidth = 3.5 * u; ctx.strokeRect(c * cw + 3 * u, r * ch + 3 * u, cw - 6 * u, ch - 6 * u); } }); }
   ctx.restore();
