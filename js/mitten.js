@@ -115,7 +115,7 @@ function _mtStrike(p) { const pl = p.lastPlan, f = p.own; if (!pl) return;
   let hit = false;
   for (const o of _mtFoes(p.team)) { if (hs.has(o)) continue; const s = _mtStand(o);
     if (Math.hypot(s.x - p.x, (s.y - p.y) * 1.1) > R + (o.size || 20) * 0.35) continue;
-    hs.add(o); hit = true; if (f && f._mt) { f._mt.nHit++; if (pl.hunt) f._mt.nHH = (f._mt.nHH || 0) + 1; }
+    hs.add(o); hit = true; o._mtHitT = tick; if (f && f._mt) { f._mt.nHit++; if (pl.hunt) f._mt.nHH = (f._mt.nHH || 0) + 1; }
     if (fighters.includes(o)) { o.takeDamage(dmg, f); if (typeof _hitReact === 'function') _hitReact(o, Math.max(dmg, 40), { x: p.x - (p.vx || 0) * 30, y: p.y - (p.vy || 0) * 30, size: 0, takeDamage: 1 }); }
     else if (typeof _summonTakeDamage === 'function') _summonTakeDamage(o, dmg, f);
     mtFx.push({ k: 'hit', x: s.x, y: o.y, t: 0, T: 16, n: p.wake !== null && p.wake >= 12 }); }
