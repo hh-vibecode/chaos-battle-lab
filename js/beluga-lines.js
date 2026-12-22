@@ -16,6 +16,12 @@ const BL_SIT = {
     { when: e => robFx.some(q => q.k === 'peelfly' || q.k === 'peel'), say: ['is that banana for me', 'why is there a banana on the floor'] },
     { when: e => !!(e._rob && e._rob.trio && performance.now() < e._rob.trio.until), say: ['why r there 4 of u now', 'who r the 3 guys behind u'], red: ['😡👥 4 vs 1 is not fair'] },
   ],
+  morsecat: [
+    { when: e => !!(e._mk && e._mk.st === 'melt'), say: ['bro did u just melt', 'why is the floor black now', 'ew there is goo on my paws'], red: ['🤬🕳️ CLEAN UP THE FLOOR U SLIME', '😱🟢 WHAT IS THIS GOO'] },
+    { when: e => !!(e._mk && e._mk.st === 'up'), say: ['why is ur head so big now', 'im not kneeling my knees hurt', 'who made u the lord', 'the lord of what exactly', 'can u stop yelling morse at me'],
+      red: ['🤬👑 LORD OF NOTHING', '😡🧎 I WILL NOT KNEEL', '🤡📡 the lord still uses beeps lol'] },
+    { when: (e, b) => (b._mkHitT || -1e9) > _blT() - 150, say: ['a dot just hit me??', 'ow that dash was long', 'is this a piano game'], red: ['💢🎹 I HATE PIANO TILES'] },
+  ],
   mitten: [
     { when: e => (e._mt && e._mt.gm && (e._mt.gmT || 0) < 300), say: ['why r ur eyes red now', 'bro went from elo 1 to grandmaster in 1 fight', 'wait did ur rating just go up mid game', 'the pieces have faces now 😰'],
       red: ['😱🤬 ELO 1 MY A** UR A SMURF', '🤡♟️ grandmaster?? reported for smurfing'] },

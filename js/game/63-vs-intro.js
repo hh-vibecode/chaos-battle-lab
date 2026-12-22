@@ -329,7 +329,7 @@ function _bounceFighters(){
   const _bodies=[];
   // 😏 nạn nhân đang bị Troll Face NGẬM nằm ĐÚNG trong thân nó → để vào hệ va chạm thì 2 thân trùng nhau,
   // bộ tách-thân sẽ hẩy nhau văng cả chục pixel mỗi frame. Loại hẳn ra, vị trí nó đã bị ghim theo chủ rồi.
-  for(const f of fighters){ if(!f.dead && !_NO_BOUNCE.has(f.type) && !f._acHeld && !f._snHeld && !f._gkHeld && !f._gkStuck && !f._mwlAir && !f._lbLeap && !f._tfSwallowed && !f._tg && !f._rfEaten && f.type!=='frraid' && !_sdGone(f) && !(f.type==='scootercat' && f._scDrift) && !f._smDash && !f._smPre && !(_smPin && _smPin.e===f)){ f._bfReal=true; _bodies.push(f); } }   // 🛵 đang lia vòng cung: xuyên qua (tông là hất văng) → đường cua luôn tròn đều, không bị thân địch đẩy méo
+  for(const f of fighters){ if(!f.dead && !f._mk && !_NO_BOUNCE.has(f.type) && !f._acHeld && !f._snHeld && !f._gkHeld && !f._gkStuck && !f._mwlAir && !f._lbLeap && !f._tfSwallowed && !f._tg && !f._rfEaten && f.type!=='frraid' && !_sdGone(f) && !(f.type==='scootercat' && f._scDrift) && !f._smDash && !f._smPre && !(_smPin && _smPin.e===f)){ f._bfReal=true; _bodies.push(f); } }   // 🛵 đang lia vòng cung: xuyên qua (tông là hất văng) → đường cua luôn tròn đều, không bị thân địch đẩy méo
   for(const s of commanderSoldiers){ if(!s.dead && s.hp>0) _bodies.push(s); }
   for(const s of germanSoldiers){ if(!s.dead && s.hp>0) _bodies.push(s); }
   for(const s of dogeKnights){ if(!s.dead && s.hp>0) _bodies.push(s); }

@@ -596,3 +596,11 @@
 - ⚠️ Tiền tố `_rr*` / `RR_*` là của RICK ROLL (`_rrPose`, `_rrMusic`, `_rrDanceT`) — Robbie dùng `_rob*`, đừng đổi lại.
 - Cân (22/12): Popcat bất tử 1155 dame/25s · vs Huh Cat 1/4, Huh thắng còn 80–200, Robbie thắng seed 2 còn 10 máu (trận sát).
 - Ý tưởng chờ anh: "God himself" (Robbie tím vàng) sống lại 1 lần · kèo định mệnh × Ricardo: thi nhảy.
+
+## 📡👑 Morse Code Cat — pha THE LORD (`morsecat`, js/morseking.js, khối MK_* / _mk*) — 22/12
+- Anh tả: ≤30% máu → thân vỡ thành chất lỏng ma trận (Upgrade của Ben 10) phủ cả sàn → đầu mèo khổng lồ mọc từ MÉP SÀN kiểu Venom, nhô 3s, lặn 1s, CHỈ nhận dame lúc nhô. Mỗi lần nhô nói 1 câu, từng chữ cái chạy thành hàng Morse quét lần lượt hết sàn sang mép kia như game piano, địch chạm thì ăn dame.
+- Anh chốt trong lúc làm: gọi "THE LORD" (không OVERLORD) · đầu phải là ĐÚNG con mèo gốc (bản vẽ kiểu trùm game bị chê "xa vời nguyên bản") · to gần bằng cạnh sàn để meme đi sát cạnh đánh được · đầu sát mép, lộ đoạn nối ít thôi (nó là 1 phần của sàn) · mắt sáng rực · CHỈ mọc cạnh TRÁI ↔ PHẢI.
+- Ảnh: `MK_CLOSED/HALF/OPEN` (3 khẩu hình từ MC_*, GPT chỉ làm mượt gáy + nối cổ), `MK_NECK` (cổ chất lỏng, code cắt lát uốn theo đường cong). Tiếng tự tổng hợp: `mk_dot/mk_dash` (cao độ theo làn), `mk_melt`, `mk_rise`.
+- Số TỰ ĐẶT: chấm 10 · gạch 20 · 8 làn · chạy hết sàn 1.25s · tan chảy 1.1s · chỗ trúng đòn trượt dọc mép theo địch gần nhất (±175) · miễn khống chế / đẩy lùi suốt pha · quân của Summoner và Larry hoá Morse không có pha này.
+- Câu trước 30% máu vẫn là câu lore cũ; 14 câu The Lord ở `MK_SENTS`.
+- Cân: Popcat bất tử 25s trước khi sửa đã 2533 dame (mạnh sẵn). vs Huh Cat: trước 5/5 thắng, sau 2/3 (seed 1 thắng còn 370, seed 2 còn 190, seed 3 thua).

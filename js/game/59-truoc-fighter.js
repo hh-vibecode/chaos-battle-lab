@@ -427,7 +427,7 @@ function spawnPoisonParticles(x,y,count=8){
 const HR_K=0.0165, HR_MAX=3.2, HR_DECAY=0.95, HR_MIN=25, HR_SLOW=0.35, HR_SLOW_CD=42;
 const HR_IMMUNE=new Set(['trainingdummy','evillarry','loooongcat','angrycat']);   // 🛡️ (anh 03/12: "con có cơ chế đặc biệt vẫn phải giữ") miễn đẩy lùi cả trận: Larry đi đường ngôi sao · Long Cat thân tường · Angry Cat bám tường (Gigachad khổng lồ / Berserk <30% / Chonky 5% ở dưới)
 function _hitReact(f,dmg,atk){
-  if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || HR_IMMUNE.has(f.type) || f._snHeld || f._tfSwallowed || (f._dawaeExecT||0)>0 || f._njGen || f._mmHeld || f._acHeld) return;   // đang bị chiêu khác cầm: để chiêu đó lo
+  if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || f._mk || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || HR_IMMUNE.has(f.type) || f._snHeld || f._tfSwallowed || (f._dawaeExecT||0)>0 || f._njGen || f._mmHeld || f._acHeld) return;   // đang bị chiêu khác cầm: để chiêu đó lo
   if((f.type==='gigachad' && _gcBig(f)) || (f.type==='berserkcat' && f.hp<f.maxHp*BK_UNSTOP_HP)) return;   // miễn đẩy lùi như mọi đòn khác
   const dx=f.x-atk.x, dy=f.y-atk.y, d=Math.hypot(dx,dy), near=atk.takeDamage && d-f.size-(atk.size||20)<=MELEE_REACH+20;   // đạn bay truyền attacker giả {team,x,y} → đòn xa
   if(!near){ if(tick-(f._hrSlowT??-999)<HR_SLOW_CD || _hitMul(f)>1) return; f._hrSlowT=tick; f._hrM=HR_SLOW; f._hrT=tick; return; }

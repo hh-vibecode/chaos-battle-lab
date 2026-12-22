@@ -847,6 +847,7 @@ function _camUpdate(){
   //    trọn cả cảnh — bám theo người là cảnh bị lệch, khuyết mất 1 bên
   if(psCine){ const P=_psCam(); _camZ+=(P.z-_camZ)*P.k; _camX+=(P.x-_camX)*P.k; _camY+=(P.y-_camY)*P.k; return; }   // 🌀 Shinra Tensei: cận mặt → toàn cảnh
   if((typeof cbCine!=='undefined' && cbCine) || (typeof cbAfter!=='undefined' && cbAfter)){ const _gf=(cbCine||cbAfter).gf, _z=_gf?0.84:1, _y=_gf?H*0.6:H*0.45; _camZ+=(_z-_camZ)*0.12; _camX+=(W/2-_camX)*0.12; _camY+=(_y-_camY)*0.12; return; }   // (kèo Giant Friend: phong ấn to gấp đôi → máy lùi nhẹ cho vừa khung)   // 🌑 Chibaku Tensei: máy đứng TOÀN SÂN (thấy trọn khối cầu + Depressed Cat lơ lửng), cả lúc kết trận
+  if(_mkCam()) return;   // 📡 Morse chúa tể: thấy cả sân + đầu khổng lồ ngoài mép
   if(snDream && snDream.t>=0){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 😴💭 giấc mơ: máy quay giữ TOÀN SÂN (thấy cả Snooze, quỷ, vạc)
   if(bcStarT!=null){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 🍞 Big Bang Bread Cat: khung TOÀN SÂN đứng yên, không zoom vào mèo (trống trải)
   if(susVoteT>0 || mwPurple){

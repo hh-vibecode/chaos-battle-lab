@@ -185,6 +185,7 @@ function loop(){
   _drawElEye();
   _wzDrawFloor();  // 🧙 vòng phép dưới chân · bùn phủ sàn · vực YOU SHALL NOT PASS · hố cháy
   _xcDrawFloor();  // ⚔️ Excalibur: sàn ám đỏ lúc gồng · vết nứt chỗ cắm kiếm · vết XẺ SÀN dung nham
+  _mkDrawFloor();  // 📡 Morse chúa tể: chất lỏng ma trận phủ sàn + dấu Morse chạy theo làn (dưới meme)
   _mtDrawFloor();  // ♟️ Mittens: bàn cờ 8×8 + ô đỏ báo nước đi + quân cờ hologram / nightmare (dưới meme)
   _nlRewFloor();   // ◀◀ Larry tua ngược: lớp VHS mỏng + chữ REWIND phủ mặt sàn (dưới meme)
   if(_isleClip) ctx.restore();   // 🏝️ hết lớp hiệu ứng mặt sàn
@@ -1054,11 +1055,12 @@ function loop(){
       _vbWorldTick();    // 🐝 ong con Violin Bee: chờ ngoài mép / ùa vào chích
       _rfWorldTick();    // 👁️ Friend Raid: 2 tay bóng tối / chuyển phase / chiêu phase 2
       _mmWorldTick();    // 🦫 Saiyan Marmot: giữ / bắn bay / ghim tường / văng khỏi sàn — chốt vị trí SAU va chạm thân
+      _mkWorldTick();    // 📡 Morse chúa tể: ghim đầu ở mép sàn + dấu Morse chạy / chạm địch
       _arPinAll();       // 🗿 tượng: ghim cứng sau MỌI lực của tick này
       _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
       _gameTickAccum -= 1;
     }
-    fighters.forEach(f=>f.draw());
+    (fighters.some(f=>f._mk) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk)) : fighters).forEach(f=>f.draw());   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
   }
   _elTentDraw(true);   // 🐙 Evil Larry: xúc tu phía trước quấn ngang người nạn nhân (trên meme)
   _btcDrawCats();      // 🐱 Wall Cat / Crazed Macho Cat
@@ -4816,7 +4818,7 @@ function loop(){
   for(const _f of fighters){ if(_f.dead) continue;
     if(_f._lvAxe) _lvDraw(_f);          // 🪓 rìu Leviathan vẽ ĐÈ lên mọi meme (đang găm thì phải thấy trên người địch)
     if(_f._dnW) _dnDrawWriting(_f);     // 📓 tên đang được viết trên đầu địch
-    if(_f.type==='morsecat') _mcDrawHud(_f);   // 📡 bảng gõ Morse
+    if(_f.type==='morsecat' && !_f._mk) _mcDrawHud(_f);   // 📡 bảng gõ Morse
     if(_f.type==='ninjacat'){ _njDraw(_f); _njDrawGen(_f); }   // 🥷 kiếm Kusanagi lúc chém + vệt tay ném kunai
     if(_f.type==='beluga') _blDrawTyping(_f);   // 💬 Beluga is typing…
     if(_f._dnMark) _dnDrawMark(_f); }   // 📓 địch đã bị ghi tên

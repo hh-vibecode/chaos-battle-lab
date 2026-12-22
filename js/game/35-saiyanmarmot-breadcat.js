@@ -336,7 +336,7 @@ function _bcBangDraw(p){ const t=p.t, u=t/p.T, x=p.x, y=p.y;
     ctx.beginPath(); ctx.arc(x,y,rr,0,Math.PI*2); ctx.stroke(); }   // sóng xung kích
   ctx.restore(); }
 function _mmIsBusy(f){ const M=f._mm; return !!M && (M.charge>0 || M.tf>0 || M.hold); }
-function _mmCanLaunch(u){ return !(u._snHeld || u.type==='loooongcat' || u.type==='evillarry' || u.type==='chonkydog' || (u.type==='berserkcat' && u.hp<u.maxHp*0.3)
+function _mmCanLaunch(u){ return !(u._snHeld || u._mk || u.type==='loooongcat' || u.type==='evillarry' || u.type==='chonkydog' || (u.type==='berserkcat' && u.hp<u.maxHp*0.3)
   || u._tfSwallowed || (u._dawaeExecT||0)>0 || u._njGen || u._mmHeld || u._acHeld); }   // mấy con miễn đẩy lùi / đang bị skill khác cầm
 function _mmTick(f){
   const M=f._mm||(f._mm={walk:0,charge:0,n:0,ssj:false,tf:0,cd:0,hold:false});

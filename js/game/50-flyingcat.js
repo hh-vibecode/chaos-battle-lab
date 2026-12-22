@@ -127,7 +127,7 @@ function _sdHideTick(f){
     f.x=h.x0+(hx-h.x0)*e; f.vx=0; f.vy=0; }
 }
 // 🌑 đã lẩn HẲN vào bóng tối ban đêm = rời khỏi sàn: không nhận dame, không bị nhắm, không va chạm thân với ai
-function _sdGone(f){ return !!(f && ((f.type==='susdog' && f._sdHide && _sdHideK(f)>=0.999) || f._cyAir)); }   // (🟡 + Chiyo-chichi đang khuất trên trời / cận mặt chiêu cuối: không bị nhắm, không ăn đòn)
+function _sdGone(f){ return !!(f && ((f.type==='susdog' && f._sdHide && _sdHideK(f)>=0.999) || f._cyAir || (f._mk && _mkGone(f)))); }   // (🟡 + Chiyo-chichi đang khuất trên trời / cận mặt chiêu cuối: không bị nhắm, không ăn đòn)
 function _sdHideK(f){   // 0 = bình thường → 1 = chìm hẳn trong bóng tối
   const h=f && f._sdHide; if(!h) return 0;
   if(h.out) return Math.max(0,1-h.t2/SD_SHOW_T);

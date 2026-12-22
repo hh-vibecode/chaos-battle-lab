@@ -361,6 +361,7 @@ class Fighter {
     if(this.type==='bibilabu') _bbTick(this);
     if(this.type==='jotarocat' && _jtTick(this)) return;   // ⭐ ORA · THE WORLD (dừng thời gian, lướt Naoya, ORA ORA) tự lo vị trí (js/jotarocat.js)
     if(this.type==='chiyochichi' && _cyTick(this)) return;   // 🟡 vẫy tay · HELLO · HOW ARE YOU · chiêu cuối thiên thạch tự lo vị trí (js/chiyochichi.js)
+    if(this.type==='morsecat' && !this.dead) _mkTick(this);   // 📡🟢 ≤30% máu: chất lỏng ma trận phủ sàn, đầu khổng lồ mọc từ mép (js/morseking.js)
     if(this.type==='mitten') _mtTick(this);   // ♟️ quân cờ hiện · cả bàn đi nước · GRANDMASTER (js/mitten.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
@@ -690,7 +691,7 @@ class Fighter {
     // chọn ngẫu nhiên 1 chữ cái → gõ từng dấu Morse (bíp ngắn/dài, mỗi phím hiện ảnh "Đang gõ" 0.2s) → gõ xong bắn lần lượt từng dấu vào địch
     // (chấm 10 · gạch 20). Mỗi dấu Morse GÕ xong → tốc gõ +3% vĩnh viễn (_mcSpd): tiếng bíp, khẩu hình và khoảng nghỉ đều nhanh theo. Choáng thật thì tạm dừng gõ.
     if(this.type==='ninjacat' && !this.dead) _njGenTick(this);   // 👁️ nạp ảo thuật ở 60%/30% máu + tan biến → đâm sau lưng
-    if(this.type==='morsecat' && !this.dead){
+    if(this.type==='morsecat' && !this.dead && !this._mk){
       if((this._mcMouthT||0)>0) this._mcMouthT--;
       const MC=this._mc||(this._mc={st:'cd',t:40,code:'',letter:'',i:0,fire:0});
       const spd=this._mcSpd||1;
@@ -1253,6 +1254,7 @@ class Fighter {
     floatTexts.push({x:this.x,y:this.y-this.size-24,text:'😤 PTOOEY!',color:'#eceff1',life:44,big:true});
   }
   moveLogic(){
+    if(this._mk){ this.vx=this.vy=0; return; }   // 📡 Morse chúa tể: vị trí do _mkWorldTick ghim
     if(this.type==='gigachad' && !this._gt) _gtHpCheck(this);   // 🗿 còn ≤50% máu → hoá Titan (1 lần)
     if(this._gt && _gtMove(this)) return;   // 🗿 Gigachad Titan: giơ tay nện xuống (js/gigatitan.js)
     if(this._tg && _tgMove(this)) return;   // 👹 Trollge: bò bám tường / vồ — tự lo vị trí (js/trollge.js)
@@ -1840,6 +1842,7 @@ class Fighter {
     playSample('yuki_bounce',0.6);   // giam 30% so voi 0.85
   }
   bounceWalls(){
+    if(this._mk) return;
     if(this.type==='angrycat' && (_acClinging(this) || _acTryGrab(this))){ const hw=_acHalfW(this); this.x=Math.max(hw,Math.min(W-hw,this.x)); this.y=Math.max(this.size,Math.min(H-this.size,this.y)); return; }   // 😾 bám tường: tay vươn chạm đúng mép sân
     if(this.type==='loooongcat'){ const t=_lcTh(this); this.x=Math.max(t,Math.min(W-t,this.x)); this.y=Math.max(t,Math.min(H-t,this.y)); return; }   // 🐱 thân bò sát tường: chỉ chặn theo bề dày thân
     // 🗿 Gigachad khổng lồ (anh dặn 30/10): KHÔNG bó thân trong sân — tường trái/phải/trên chỉ chặn theo cỡ lúc vừa hoá khổng lồ (sW),
@@ -5034,6 +5037,7 @@ class Fighter {
     try{ this._drawBody(); } finally { ctx.restore(); }
   }
   _drawBody(){
+    if(this._mk && !this._mwErased && !this._dpGone && !this._bcGone && !this._cbHide){ _mkDrawBody(this); return; }   // 📡 Morse chúa tể: cổ chất lỏng + đầu khổng lồ
     if(this._mwErased || this._dpGone || this._bcGone || this._cbHide) return;   // 🌑 _cbHide: Giant Friend đã bị nhốt kín trong phong ấn Chibaku
     if(this._blGone || this._elTorn) return; if(this._blLW && this._blLW.dust!=null){ _blDustDraw(this); return; }   // 😱 Beluga tan thành bụi   // 🍞 _bcGone: đã bị cuốn vào tâm xoáy Bread Cat · 🌀 _dpGone: Depressed Cat đã bị Kamui xoáy đi
     if(this.type==='infinitydoge' && this._idMito) return;   // 🟠 đang tách kiểu slime: vẽ bằng _idMitoDraw   // 🟣 đã bị Hollow Purple xoá sổ — không còn gì để vẽ

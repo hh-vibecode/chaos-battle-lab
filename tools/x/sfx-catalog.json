@@ -6725,6 +6725,54 @@
     "Bang 2%"
    ]
   },
+  "mk_dot": {
+   "file": "assets/audio/mk_dot.mp3",
+   "dai": 0.18,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mk",
+   "nhac": false,
+   "dung": [
+    "morseking"
+   ],
+   "tai": null
+  },
+  "mk_dash": {
+   "file": "assets/audio/mk_dash.mp3",
+   "dai": 0.31,
+   "moTa": "",
+   "loai": "vút",
+   "chu": "mk",
+   "nhac": false,
+   "dung": [
+    "morseking"
+   ],
+   "tai": null
+  },
+  "mk_melt": {
+   "file": "assets/audio/mk_melt.mp3",
+   "dai": 1.23,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mk",
+   "nhac": false,
+   "dung": [
+    "morseking"
+   ],
+   "tai": null
+  },
+  "mk_rise": {
+   "file": "assets/audio/mk_rise.mp3",
+   "dai": 0.65,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mk",
+   "nhac": false,
+   "dung": [
+    "morseking"
+   ],
+   "tai": null
+  },
   "morse_dot1": {
    "file": "assets/audio/morse_dot1.mp3",
    "dai": 0.16,

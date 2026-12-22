@@ -387,5 +387,5 @@ function _fighterDeathFx(f){
   if(f.type==='mewingcat' && L && L.img && (L.img.naturalWidth||L.img.width)){ _mwKitKat(f,L); return; }
   if(_sxAshKill(f)){ _sxAshSpawn(f,L); return; }   // 💀 thua Sans: cháy thành tro
   if(f._smnOwner && _smnDust(f.x,f.y,L,f._smnOwner,f.size)) return;   // 📖 quân của Summoner Cat: hoá vụn hút về sách
-  _spawnDeathShards(f.x,f.y,f.size,f.color,L);
+  _spawnDeathShards(f._mk&&f._mk.hx!=null?f._mk.hx:f.x,f._mk&&f._mk.hx!=null?f._mk.hy:f.y,f.size,f.color,L);
 }
