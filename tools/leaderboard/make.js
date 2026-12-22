@@ -54,7 +54,7 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/[()]/g, 
   if (cut < 0) throw new Error('không thấy Short mốc 01/11 (' + START_ID + ') trong danh sách kênh');
   const DB = load(), db = DB.matches, has = k => !!db[keyOf(DB, k)], st = {}, missing = [], seenId = new Set(), seenTitle = new Set(), list = []; let counted = 0;
   for (const e of all.slice(0, cut + 1)) {
-    if (/lore/i.test(e.title) || seenId.has(e.id)) continue; seenId.add(e.id);
+    if (/lore|trailer/i.test(e.title) || seenId.has(e.id)) continue; seenId.add(e.id);
     let nt = norm(e.title);
     { const c = norm(e.title.replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+(?!Meme Battle\s*$).*$/i, ''));   // (29/11) tiêu đề có đuôi lạ (hashtag, "- The Meme Battle You Need…") → khớp sổ theo phần "A vs B"
       if (!has(nt) && !latest(nt) && (has(c) || latest(c))) nt = c; }
