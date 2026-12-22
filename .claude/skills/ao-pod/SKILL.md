@@ -26,7 +26,7 @@ description: THIẾT KẾ ẢNH IN ÁO bán POD (Fourthwall, shop MITM) từ mem
 
 ## 🛒 Shop Fourthwall
 - Khoá `~/.config/chaos-battle-lab/fourthwall.txt` (không in, không commit). API: up ảnh `tools/pod/web/up-anh.py`, tạo áo `POST /products` type design (`publishOnCreate:false`, `colors`, `profitMargin`), danh mục áo `/product-templates/page/N`.
-- API KHÔNG sửa được giao diện → trang chủ là khối Custom Code: mẫu `tools/pod/web/trang-chu.html` (Neo-Traditional Japanese) → `dung.js` → anh dán tay.
+- API KHÔNG sửa được giao diện → trang chủ là khối Custom Code: mẫu `tools/pod/web/trang-chu.html` (Neo-Traditional Japanese) → `dung.js` → dán vào khối Custom code (anh dán tay, hoặc anh đăng nhập ở cửa sổ riêng rồi Claude dán; mẹo: `docs/notes/viec-do-22-12-shop-ao.md`).
 - Xem giá vốn từng size trước khi đặt giá bán: Comfort Colors in 2 mặt vốn $21.40.
 
 ## Các bước
