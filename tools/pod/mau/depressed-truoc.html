@@ -4,12 +4,12 @@ const s=document.createElement('script');s.src='file://'+encodeURI(SRC).replace(
  const H=3800,k=H/VIEN.h,WW=VIEN.w*k,X=2250-WW/2+40,Y=300,cx=X+VIEN.cx*WW,cy=Y+VIEN.cy*H,px=X+.307*WW,py=Y+.539*H,r=rng(77);
  const rad=t=>{const i=Math.round(((t/6.28318)%1+1)%1*180)%180;let m=0;for(let d=-3;d<=3;d++)m=Math.max(m,VIEN.R[(i+d+180)%180]);return m*H};
  // ① NỨT KHÔNG GIAN từ bàn tay: tia gãy khúc to → nhọn dần, rẽ nhánh như kính bị đấm; mảnh vỡ dài nhọn bay ra ngoài
- const C=$('g',{fill:W},root),ok=p=>p[0]>70&&p[0]<4430&&p[1]>70&&p[1]<4080;
+ const C=$('g',{fill:MUC},root),ok=p=>p[0]>70&&p[0]<4430&&p[1]>70&&p[1]<4080;
  const spike=(P,w)=>{const l=[],q=[],n=P.length-1;P.forEach((p,i)=>{const o=P[Math.min(i+1,n)],b=P[Math.max(i-1,0)],an=Math.atan2(o[1]-b[1],o[0]-b[0])+1.5708,k=w*(1-i/n)*(.75+r()*.5);l.push([p[0]+Math.cos(an)*k,p[1]+Math.sin(an)*k]);q.unshift([p[0]-Math.cos(an)*k,p[1]-Math.sin(an)*k])});return 'M'+l.concat(q).map(v=>v.map(Math.round).join(' ')).join('L')+'Z'};
  const crack=(x,y,a,L,w,dep)=>{const P=[[x,y]];let d=0,q=a;while(d<L){const s=70+r()*150;q=a+(r()-.5)*.95;x+=Math.cos(q)*s;y+=Math.sin(q)*s;d+=s;if(!ok([x,y]))break;P.push([x,y]);if(dep&&d>(dep>1?900:200)&&r()<.34)crack(x,y,a+(r()<.5?-1:1)*(.45+r()*.5),L*(.16+r()*.22),w*(1-d/L)*.75+5,dep-1)}if(P.length>2)$('path',{d:spike(P,w)},C)};
  for(let i=0;i<17;i++)crack(px,py,i/17*6.2832+(r()-.5)*.2,2500+r()*900,50,2);
  for(let i=0;i<46;i++){const a=r()*6.2832,D=1250+r()*1500,x=px+Math.cos(a)*D,y=py+Math.sin(a)*D,z=40+r()*120,f=.16+r()*.25,t=a+(r()-.5)*.7,Q=[[z,0],[z*.1,z*f],[-z*.8,z*f*.3],[-z*.2,-z*f]].map(v=>[x+v[0]*Math.cos(t)-v[1]*Math.sin(t),y+v[0]*Math.sin(t)+v[1]*Math.cos(t)]);
-  if(Q.every(ok))$('path',{d:'M'+Q.map(v=>v.map(Math.round).join(' ')).join('L')+'Z',fill:[W,W,R,V][i%4]},C)}
+  if(Q.every(ok))$('path',{d:'M'+Q.map(v=>v.map(Math.round).join(' ')).join('L')+'Z',fill:[MUC,MUC,R,V][i%4]},C)}
  // ② AURA: lưỡi lửa bám dáng, hất LÊN; mảng đặc (không mờ dần — in DTG không lem)
  const aura=(col,len,base,N,sd)=>{const q=rng(sd);let d='';for(let i=0;i<=N;i++){const t=i/N*6.2832,t2=(i+.5)/N*6.2832,b=rad(t)+base,up=(1-Math.sin(t2))/2,l=len*(.35+q()*.65)*(.62+up*.75),x=cx+Math.cos(t)*b,y=cy+Math.sin(t)*b,rr=rad(t2)+base,tx=cx+Math.cos(t2)*(rr+l*.55),ty=Math.max(70,cy+Math.sin(t2)*(rr+l*.55)-l*.8);
    if(!i)d=`M${x} ${y}`;if(i<N){const t3=(i+1)/N*6.2832,b3=rad(t3)+base,x3=cx+Math.cos(t3)*b3,y3=cy+Math.sin(t3)*b3,s=Math.cos(t2)>0?1:-1;d+=`Q${(x+tx)/2+s*l*.22} ${(y+ty)/2+l*.12} ${tx} ${ty}Q${(x3+tx)/2+s*l*.1} ${(y3+ty)/2+l*.2} ${x3} ${y3}`}}$('path',{d:d+'Z',fill:col,stroke:K,'stroke-width':26,'stroke-linejoin':'round'},root)};

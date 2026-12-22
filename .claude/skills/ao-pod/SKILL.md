@@ -26,6 +26,7 @@ description: THIẾT KẾ ẢNH IN ÁO bán POD (Fourthwall, shop MITM) từ mem
    `node tools/pod/xuat.js <mau.html> ra.png --src "<thư mục nguon>"`
    `python3 tools/pod/soat.py ra.png xem.png` → phải ✅ hết (tỉ lệ, dpi, lề, mép mờ, sót xanh, dung lượng).
    Rồi MỞ ẢNH XEM: chữ đọc được từ xa, không bị cắt, mặt đúng meme.
+   **Áo trắng / sáng màu:** thêm `--trang` vào xuat.js (chữ + vết nứt đen, viền chữ trắng), soát với `--ao 250,250,250`, để vào thư mục con `AO TRANG/`. Mẫu mới dùng màu `MUC` (mực chính) / `VC` (viền chữ) trong chu.js, đừng ghi cứng `W` / `K`, để có luôn 2 bản.
 7. **Giao:** `~/Desktop/#POD/<Tên mẫu>/` = `1. FRONT - mat truoc.png`, `2. BACK - mat sau.png`, `xem thu - *.png`, thư mục `nguon/`. Chèn ảnh vào chat.
 
 ## Lưu ý
