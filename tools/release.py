@@ -21,6 +21,6 @@ for root, _, fs in os.walk('assets'):
         files[rel] = [hashlib.md5(open(fp, 'rb').read()).hexdigest()[:12], os.path.getsize(fp)]
 open('assets-manifest.json', 'w').write(json.dumps({'v': n, 'files': files}, separators=(',', ':')))
 subprocess.run(['git', 'add', '-A'], check=True)
-subprocess.run(['git', 'commit', '-q', '-m', f'Ver {n}: {msg}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], check=True)
+subprocess.run(['git', 'commit', '-q', '-m', f'Ver {n}: {msg}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'], check=True)
 subprocess.run(['git', 'push', '-q'], check=True)
 print(f'Đã đẩy Ver {n} ({at})')

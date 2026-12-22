@@ -9,6 +9,13 @@
 
 const _blT = () => (typeof tick === 'number' ? tick : 0);
 const BL_SIT = {
+  robbierotten: [
+    { when: (e, b) => !!b._robNet, say: ['im not a fish let me out', 'who threw a net on me'], red: ['🤬🕸️ LET ME OUT OF THE NET', '💢🎺 net spam is not a skill'] },
+    { when: e => !!e._robNet, say: ['bro got caught in his own net', 'they threw it on u not me lol'], red: ['😂🕸️ ur own team netted u loser'] },
+    { when: (e, b) => !!b._robSlip, say: ['who left a banana here', 'i slipped on a banana??'], red: ['🤬🍌 A BANANA?? ARE U SERIOUS'] },
+    { when: e => robFx.some(q => q.k === 'peelfly' || q.k === 'peel'), say: ['is that banana for me', 'why is there a banana on the floor'] },
+    { when: e => !!(e._rob && e._rob.trio && performance.now() < e._rob.trio.until), say: ['why r there 4 of u now', 'who r the 3 guys behind u'], red: ['😡👥 4 vs 1 is not fair'] },
+  ],
   mitten: [
     { when: e => (e._mt && e._mt.gm && (e._mt.gmT || 0) < 300), say: ['why r ur eyes red now', 'bro went from elo 1 to grandmaster in 1 fight', 'wait did ur rating just go up mid game', 'the pieces have faces now 😰'],
       red: ['😱🤬 ELO 1 MY A** UR A SMURF', '🤡♟️ grandmaster?? reported for smurfing'] },
@@ -109,6 +116,7 @@ const BL_RED = {
   ninjacat: ['🥷🤡 hiding isnt skill', '💀🍃 fake ninja', '😂🗡️ naruto run loser'],
   saiyanmarmot: ['😱🤬 STOP SCREAMING', '💀🤡 saiyan at home', '😂🐹 rodent with goku hair'],
   breadcat: ['🍞🤡 ur just toast', '💀🧈 butter side down loser', '😂🥪 sandwich gameplay'],
+  robbierotten: ['🎺🤡 number one at losing', '💀🎶 one song andy', '😂🦹 kids show villain'],
   mitten: ['😼🤬 ur a bot not a cat', '💀🤡 cheating with an engine', '😡♟️ go back to chess.com'],
   floppa: ['🐈🤡 big ears small brain', '💀😾 caracal with no skill', '😂🥟 pelmeni addict'],
   jotarocat: ['⭐🤡 ur stand does all the work', '💀⏱️ stopping time to cheat', '😂🧢 nice hat loser'],

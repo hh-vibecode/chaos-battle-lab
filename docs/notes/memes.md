@@ -587,3 +587,11 @@
 - ⏱️ (anh 21/12) quân ĐẦU TIÊN hiện đúng 2s sau khi vào trận (đồng hồ hiện quân chạy cả lúc khựng đầu trận; đo 2.00s), nước đi ngẫu nhiên đầu tiên ~3.5s.
 - ⏱️ (anh 21/12) GRANDMASTER: 2s hiện 1 quân (`SPAWN_GM_S`, lúc đổi dạng đồng hồ đang dư thì cắt về 2s). Đo 3 trận vs Huh Cat: Mittens thắng 2/3 (đều lật kèo), trận thua Huh còn 145.
 - Ý tưởng nâng: câu chế giễu kiểu Mittens hiện dưới chân lúc lên GRANDMASTER; "checkmate" khi vua của Mittens hạ gục đối thủ.
+
+## 🎺 Robbie Rotten (`robbierotten`, js/robbierotten.js, khối ROB_* / _rob*) — xong 22/12
+- Đánh THEO LỜI BÀI We Are Number One: medley `rr_song` 26.6s, mốc chữ `ROB_T` (giây trong medley), đồng hồ performance.now(). Đã đo trên video: chữ ↔ đòn khớp tiếng (bài bắt đầu 0.41s sau đầu video).
+- Đá theo phách 40 · WE/ARE/NUMBER 20, ONE! 110 · lưới 80 + đứng hình ~2s (30% chụp nhầm Robbie) · vỏ chuối SLIP 70, đập tường +50 · điệp khúc cuối 25×3 + 170.
+- Bước theo phách, luôn hướng về địch (`_robSteer`). Tay sai vẽ lớp DƯỚI meme (`_robDrawUnder`), luôn trong sân. Robbie × Robbie: chung 1 bài hát.
+- ⚠️ Tiền tố `_rr*` / `RR_*` là của RICK ROLL (`_rrPose`, `_rrMusic`, `_rrDanceT`) — Robbie dùng `_rob*`, đừng đổi lại.
+- Cân (22/12): Popcat bất tử 1155 dame/25s · vs Huh Cat 1/4, Huh thắng còn 80–200, Robbie thắng seed 2 còn 10 máu (trận sát).
+- Ý tưởng chờ anh: "God himself" (Robbie tím vàng) sống lại 1 lần · kèo định mệnh × Ricardo: thi nhảy.
