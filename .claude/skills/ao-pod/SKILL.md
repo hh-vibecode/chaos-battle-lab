@@ -11,6 +11,12 @@ description: THIẾT KẾ ẢNH IN ÁO bán POD (Fourthwall, shop MITM) từ mem
 - Phần tối của nhân vật trùng màu áo → viền sáng quanh nhân vật để tách khỏi áo.
 - Tối đa 3 màu nhấn (mẫu: kem, đỏ, tím) + màu nhân vật.
 
+## 🎨 1 FILE DÙNG CHO CẢ ÁO ĐEN + TRẮNG (anh 22/12: chọn màu không chìm trên cả 2 nền, cho tiết kiệm)
+- MẶC ĐỊNH làm 1 bản dùng chung, không làm 2 bản riêng (chỉ tách khi anh bảo).
+- Nét đứng TRỰC TIẾP trên vải (vết nứt, mảnh vỡ, gạch, chữ phụ) = màu sáng vừa, tương phản ≥4 với cả đen lẫn trắng: đỏ `#e3203b` (4.2 / 4.6), tím `#8453ee` (4.1 / 4.7). Màu mới → tính tương phản cả 2 nền trước.
+- ⛔ Kem / trắng / đen / xám đậm không đứng một mình trên vải. Chỉ đi CẶP: chữ mặt kem bọc viền đen dày + bóng đỏ, tím; nhân vật, đá có viền đen + viền sáng.
+- Bảng màu nằm sẵn trong `tools/pod/mau/chu.js` (`R`, `V` đứng riêng; `W`, `K` đi cặp).
+
 ## Các bước
 1. **Chốt ý:** nhân vật, chữ, mặt trước / sau, màu áo. Anh nói rồi thì làm luôn.
 2. **Nhân vật (GPT, không tốn tiền):** `bash tools/x/gpt-image.sh "<lệnh>" ra.png --ref <ảnh mẫu> --green`.
@@ -26,8 +32,8 @@ description: THIẾT KẾ ẢNH IN ÁO bán POD (Fourthwall, shop MITM) từ mem
    `node tools/pod/xuat.js <mau.html> ra.png --src "<thư mục nguon>"`
    `python3 tools/pod/soat.py ra.png xem.png` → phải ✅ hết (tỉ lệ, dpi, lề, mép mờ, sót xanh, dung lượng).
    Rồi MỞ ẢNH XEM: chữ đọc được từ xa, không bị cắt, mặt đúng meme.
-   **Áo trắng / sáng màu:** thêm `--trang` vào xuat.js (chữ + vết nứt đen, viền chữ trắng), soát với `--ao 250,250,250`, để vào thư mục con `AO TRANG/`. Mẫu mới dùng màu `MUC` (mực chính) / `VC` (viền chữ) trong chu.js, đừng ghi cứng `W` / `K`, để có luôn 2 bản.
-7. **Giao:** `~/Desktop/#POD/<Tên mẫu>/` = `1. FRONT - mat truoc.png`, `2. BACK - mat sau.png`, `xem thu - *.png`, thư mục `nguon/`. Chèn ảnh vào chat.
+   Soát 2 LẦN trên cùng file: áo đen (mặc định) và áo trắng (`--ao 250,250,250`); ghép 1 ảnh xem 2 nền cạnh nhau rồi nhìn từng chi tiết có chìm không.
+7. **Giao:** `~/Desktop/#POD/<Tên mẫu>/` = `1. FRONT - dung chung.png`, `2. BACK - dung chung.png`, `xem thu - 2 nen.png`, thư mục `nguon/`. Chèn ảnh vào chat.
 
 ## Lưu ý
 - Repo CÔNG KHAI: ảnh nguồn + PNG in KHÔNG commit, chỉ để trên Desktop.
