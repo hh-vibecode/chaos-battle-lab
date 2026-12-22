@@ -604,3 +604,14 @@
 - Số TỰ ĐẶT: chấm 10 · gạch 20 · 8 làn · chạy hết sàn 1.25s · tan chảy 1.1s · chỗ trúng đòn trượt dọc mép theo địch gần nhất (±175) · miễn khống chế / đẩy lùi suốt pha · quân của Summoner và Larry hoá Morse không có pha này.
 - Câu trước 30% máu vẫn là câu lore cũ; 14 câu The Lord ở `MK_SENTS`.
 - Cân: Popcat bất tử 25s trước khi sửa đã 2533 dame (mạnh sẵn). vs Huh Cat: trước 5/5 thắng, sau 2/3 (seed 1 thắng còn 370, seed 2 còn 190, seed 3 thua).
+
+## 😤🖤 Unchill Guy — "he's not chill anymore" (`unchillguy`, js/unchillguy.js, khối UC_* / _uc*) — 22/12
+- Anh tả: dạng chaos của Chill Guy, cận chiến + tốc độ, vào trận là Chill Guy rồi chấn đất biến thân, art đẹp không quá AI. Phải GIỐNG TRONG PHIM Final 2 ("m k xem phim à"), lấy "ảnh 1" = `tools/anime2d/ref/fin2/chaos_model.webp` làm form. Bộ áo rách Claude vẽ lúc đầu anh cũng cho dùng.
+- 2 dạng (`B.form`): 0 = áo rách (`UC_U_*`), từ đầu trận · 1 = Chaos như phim (`UC_*`), biến hình ở 500 HP (≤50% máu), chấn đất lần 2. Thắng → trở lại Chill Guy đút tay túi quần.
+- Mở trận: chill 0.55s (nhạc Chill Guy) → tiếng xước đĩa, quỳ 0.24s → chấn đất (hố + đá + gai trắng dưới sàn) → gầm 0.46s → đánh.
+- Số TỰ ĐẶT: tốc độ ×1.3 (chaos thêm ×1.2, dame ×1.25) · đòn thường 12 / 0.45s · BLITZ 16+16+24 mỗi 2.6s (chaos 2.1s) · CRASHOUT mỗi 8s: 9 cú ×8 trong 0.6s, đá 35 + đập tường 35 · chấn đất 40 dame + choáng 0.4s cả sân địch.
+- Hiệu ứng mực cọ: ảnh `UC_FX_*` sinh bằng `tools/x/uc-ink.py`. Tiếng chấn / đấm / kết cắt từ cảnh 2B của phim; nhạc + xước đĩa lấy ở myinstants.
+- Cân: Popcat bất tử 25s 1180 dame. vs Huh Cat 5/5 thắng (seed 3 còn 10 máu, seed 2 còn 100).
+- Thắng: đứng yên đút tay túi quần, KHÔNG dùng điệu nhảy ăn mừng chung (nhảy là thanh máu che mặt).
+- Bẫy đã gặp: `addShake(str,dur)` có dur > str-2 → phủ màn trắng; CRASHOUT phải vẽ trên cùng + đánh từ hai bên, không thì bị địch che.
+- Ý tưởng chờ anh: kèo định mệnh Unchill Guy × Chill Guy (gặp chính mình) · × Depressed Cat theo cảnh 1C của phim.

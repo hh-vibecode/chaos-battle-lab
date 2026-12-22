@@ -1,4 +1,5 @@
 const CHAR_FACTS = {
+  unchillguy:[ "Chill Guy was drawn by artist Phillip Banks and posted in October 2023 as \"my new character\".", "His whole deal was that he is a chill guy that lowkey doesn't care. Not anymore.", "This is his Chaos form from the Meme Lore finale: black ink fur, white eyes, same sneakers.", "He still keeps the big round nose, the rope collar of his old sweater and the little smirk.", "When he wins, his hands go straight back into his pockets." ],
   mitten:[ "Mittens is a chess bot cat released by Chess.com in January 2023.", "Mittens was listed with a rating of just 1, yet it beat strong players and even grandmasters.", "Mittens became famous for its creepy taunts and for playing very long, patient games.", "In chess a pawn that reaches the last rank is promoted, usually to a queen." ],
   floppa:[ "Big Floppa is a real caracal, a wild cat of Africa and Asia famous for the long black tufts on its ears.", "Big Floppa became one of the internet's best-known cat memes in 2020-2021.", "In the Roblox game Raise a Floppa, players feed, pet and look after their own Floppa.", "A caracal can leap high enough to snatch a bird out of the air." ],
   jotarocat:[ "Jotaro Kujo is the hero of JoJo's Bizarre Adventure part 3, Stardust Crusaders (manga 1989, anime 2014).", "His Stand, Star Platinum, punches so fast that every rush comes with a wall of \"ORA ORA ORA\".", "\"Yare yare daze\" roughly means \"good grief\". Jotaro says it whenever something annoys him, which is always.", "Star Platinum can stop time for a few seconds - the same power as DIO's The World.", "The cat is just a cat in a Jotaro hat. Nobody told the cat." ],
@@ -115,6 +116,7 @@ const CHAR_FACTS = {
 };
 // giới thiệu ngắn 2-3 dòng cho màn chờ (tiếng Anh, game full English) — viết tay dựa trên cơ chế thật, không tự động cắt câu
 const CHAR_BLURB = {
+  unchillguy: "Walks in as Chill Guy, stomps the floor (40 damage and a short stun to everyone) and loses his cool: 30% faster, punches for 12. Every 2.6s he becomes a line of ink and cuts through the foe 3 times (16, 16, 24). Every 8s CRASHOUT: 9 hits in 0.6s, then a kick (35) into the wall (35 more). At half HP he stomps again and turns into Chaos: faster, +25% damage, claws.",
   mitten: "The whole floor becomes a chessboard. Every 3s a hologram chess piece appears (half are pawns; knights, bishops, rooks, queens and kings are rarer and hit harder). Every 3s all pieces move by real chess rules, red squares warn first, and anyone on them gets hit and knocked back. At half HP the ELO 1 title turns into GRANDMASTER and the pieces wake up in nightmare form, hunting anyone they can legally reach.",
   floppa: "Meows every second. Every 5s FLOPPA FURY dashes in for 4 slaps (200) and leaves a Claw Mark: +10% damage from all its hits. Eats Floppa Food every 10s to heal 150. Below 300 HP it takes up the Artifacts: a shield (30% less damage taken) and a sword (touch damage 15 to 40).",
   jotarocat: "Star Platinum, the purple stand cat, punches anything that gets close (ORA!). Every 6s: STAR PLATINUM: THE WORLD - time stops, Jotaro Cat skips frames to behind you and punches (150), and you only fly when time moves again. Every 3rd time stop: yare yare daze, then an ORA ORA rush on the beat (300). If that kills you, you get punched through the arena wall.",
@@ -236,6 +238,7 @@ const CHAR_BLURB = {
 // trong lúc trận đang chạy. Ở đây chốt cứng: MỖI CON 1 CÂU NGẮN, chỉ đủ hiểu skill là gì, để phóng chữ thật to mà
 // không rối mắt. Giữ nguyên CHAR_BLURB dài cho các chế độ khác (1vs1 / Tournament / 3-Way).
 const CHAR_BLURB_SHORT = {
+  unchillguy: "He's not chill anymore.",
   mitten: "Rated 1. Plays like a grandmaster.",
   floppa: "Meow :3. Then four slaps. Then pelmeni.",
   jotarocat: "Yare yare daze. ORA ORA ORA.",

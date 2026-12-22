@@ -22,6 +22,14 @@ const BL_SIT = {
       red: ['🤬👑 LORD OF NOTHING', '😡🧎 I WILL NOT KNEEL', '🤡📡 the lord still uses beeps lol'] },
     { when: (e, b) => (b._mkHitT || -1e9) > _blT() - 150, say: ['a dot just hit me??', 'ow that dash was long', 'is this a piano game'], red: ['💢🎹 I HATE PIANO TILES'] },
   ],
+  unchillguy: [
+    { when: e => !!(e._uc && e._uc.ph !== 'chaos'), say: ['hi chill guy', 'why is he lifting his leg'] },
+    { when: e => !!(e._uc && e._uc.ph === 'chaos' && ucFx.some(q => q.k === 'say' && !q.big)), say: ['bro what happened to chill guy', 'who made him mad', 'the floor just moved??'], red: ['😱🐺 WHO MADE HIM MAD', '🤬💢 PUT UR HANDS BACK IN UR POCKETS'] },
+    { when: e => !!(e._uc && e._uc.form && (e._uc.ph === 'roar' || e._uc.t < 200)), say: ['WHY IS HE A WOLF NOW', 'that is not chill guy anymore', 'he got a mane??'], red: ['😱🐺 NOT CHILL NOT CHILL NOT CHILL', '🤬🌑 WHO GAVE HIM A SECOND FORM'] },
+    { when: (e, b) => !!b._ucFly, say: ['im flying', 'not the wall not the wall'], red: ['🤬🧱 THE WALL?? REALLY??'] },
+    { when: e => !!(e._uc && e._uc.act && e._uc.act.k === 'crash'), say: ['bro is crashing out', 'ow ow ow ow ow'], red: ['😡👊 STOP CRASHING OUT ON ME', '💢🩹 THATS LIKE 9 PUNCHES'] },
+    { when: e => !!(e._uc && e._uc.act && e._uc.act.k === 'blitz'), say: ['where did he go', 'pls stop zooming'], red: ['🤬💨 STAND STILL AND FIGHT'] },
+  ],
   mitten: [
     { when: e => (e._mt && e._mt.gm && (e._mt.gmT || 0) < 300), say: ['why r ur eyes red now', 'bro went from elo 1 to grandmaster in 1 fight', 'wait did ur rating just go up mid game', 'the pieces have faces now 😰'],
       red: ['😱🤬 ELO 1 MY A** UR A SMURF', '🤡♟️ grandmaster?? reported for smurfing'] },
@@ -123,6 +131,7 @@ const BL_RED = {
   saiyanmarmot: ['😱🤬 STOP SCREAMING', '💀🤡 saiyan at home', '😂🐹 rodent with goku hair'],
   breadcat: ['🍞🤡 ur just toast', '💀🧈 butter side down loser', '😂🥪 sandwich gameplay'],
   robbierotten: ['🎺🤡 number one at losing', '💀🎶 one song andy', '😂🦹 kids show villain'],
+  unchillguy: ['🐺🤡 anger issues final boss', '💀🧘 go touch grass and breathe', '😂👖 ripped pants loser'],
   mitten: ['😼🤬 ur a bot not a cat', '💀🤡 cheating with an engine', '😡♟️ go back to chess.com'],
   floppa: ['🐈🤡 big ears small brain', '💀😾 caracal with no skill', '😂🥟 pelmeni addict'],
   jotarocat: ['⭐🤡 ur stand does all the work', '💀⏱️ stopping time to cheat', '😂🧢 nice hat loser'],

@@ -946,6 +946,7 @@ function loop(){
   _pdDrawUnder();   // 🍌 vỏ chuối, portal đỏ, bóng đàn piano
   _jtDrawUnder();   // ⭐ Stand mèo tím lơ lửng sau lưng Jotaro Cat
   _cyDrawUnder();   // ☄️ vỏ lửa thiên thạch sau lưng Chiyo-chichi
+  _ucDrawUnder();   // 🐺 vạch lao + nét mực toả quanh chỗ dậm (dưới meme)
   _robDrawUnder();     // 🎺 bộ 3 tay sai đứng SAU meme (không che thanh máu)
   _njDrawUnder();   // 👁️ Mangekyou Sharingan sau lưng Ninja Cat
   _cvForceDraw();   // 🔴 aura Force của Catvader + đạn bị giữ
@@ -964,6 +965,7 @@ function loop(){
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
   _mwlDrawUnder(); // 🦉 bóng đổ lúc bay · dấu chân cú
   _fdDraw();       // 🪨 vết vỡ sàn đá (Blender) — viền gãy, sóng chấn…
+  _ucDrawFloor();  // 🐺 khung chớp gai trắng viền đỏ trên nền mực (dậm đất · cú đá kết)
   _gkDrawUnder();  // 😼🕳️ hố lõi đá sau khi bị nhổ lớp mặt sàn
   _stvDrawUnder(); // ⛏️ lỗ đào trên sàn · vũng dung nham · chân đèn hiệu
   _bbDrawUnder();  // 🐕🦊 lỗ triệu hồi + đầu Doge há mõm (dưới meme)
@@ -1030,6 +1032,7 @@ function loop(){
       _sdTick();         // 🐶 dân làng / ma sói / đồ bay của Sus Dog — cùng nhịp tick với update()
       _cmWorldTick();    // 🎖️ oanh kích hồi tưởng Commander Cat: máy bay / pháo / minigun / lựu đạn / vùng lửa
       _mtWorldTick();   // ♟️ quân cờ: báo ô đỏ → trượt → trúng, phong hậu
+      _ucWorldTick();   // 🐺 nét mực + đá văng + địch bị đá bay vào tường (Unchill Guy)
       _fpWorldTick();   // 🐈 hiệu ứng Floppa + đếm lùi Dấu Vuốt
       _jtWorldTick();   // ⭐ The World: đóng băng · lướt Naoya · tay ORA · bay ra ngoài sân
       _cyWorldTick();   // 🟡 bong bóng bay · mảnh sàn văng · bụi
@@ -1060,7 +1063,7 @@ function loop(){
       _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
       _gameTickAccum -= 1;
     }
-    (fighters.some(f=>f._mk) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk)) : fighters).forEach(f=>f.draw());   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
+    (fighters.some(f=>f._mk||f._uc) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk&&!_ucFront(f)),fighters.filter(f=>_ucFront(f))) : fighters).forEach(f=>f.draw());   // 🐺 Unchill Guy đang ra đòn: vẽ nổi trên địch   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
   }
   _elTentDraw(true);   // 🐙 Evil Larry: xúc tu phía trước quấn ngang người nạn nhân (trên meme)
   _btcDrawCats();      // 🐱 Wall Cat / Crazed Macho Cat
@@ -1096,6 +1099,7 @@ function loop(){
   _saDrawOver();       // 😏 thanh SMUG của Arbiter
   _tgDarkDraw();       // 💡 Trollge: đèn chập chờn — tắt phụt mỗi 1s (chỉ còn 2 mắt), thanh máu vẽ lại nổi trên
   _mtDrawOver();       // ♟️ danh hiệu ELO 1 / GRANDMASTER · tia trúng · PROMOTION
+  _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
   if(typeof EFK!=='undefined') EFK.draw();   // 🎆 hiệu ứng Effekseer (cộng sáng trên meme) — không có hiệu ứng nào sống thì bỏ qua

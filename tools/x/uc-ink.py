@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""🖌️ Nét cọ mực cho Unchill Guy (js/unchillguy.js) — dựng từng SỢI CỌ bằng numpy (xơ khô ở đuôi, giọt bắn), mực đen + lõi trắng + mép đỏ như cảnh 2B Final 2.
+   python3 tools/x/uc-ink.py → assets/img/unchillguy/UC_FX_*.webp  (SLASH vệt cào cong · LINE vạch lao · SPLAT1-3 mực bắn về bên phải · RING mặt sàn dậm). Thêm tên (slash line s1 s2 s3 ring) để dựng lại 1 cái."""
+import numpy as np, sys
+from PIL import Image, ImageDraw, ImageFilter
+OUT=sys.argv[1] if len(sys.argv)>1 else 'assets/img/unchillguy/'
+SS=2; INK=(9,8,11); RED=(214,18,40)
+def comp(black,white,red,name,w,h):
+    im=Image.new('RGBA',(w*SS,h*SS),(0,0,0,0))
+    for m,c in ((red,RED),(black,INK),(white,(255,255,255))): im.paste(Image.new('RGBA',im.size,c+(255,)),(0,0),m)
+    # nền trong suốt giữ màu mép đúng: alpha = hợp các lớp
+    im=im.resize((w,h),Image.LANCZOS); im.save(f'{OUT}UC_FX_{name}.webp',quality=92,method=6); return im
+def L(w,h): m=Image.new('L',(w*SS,h*SS),0); return m,ImageDraw.Draw(m)
+def poly(d,pts): d.polygon([(x*SS,y*SS) for x,y in pts],fill=255)
+def stroke(d,P,N,W,r,t0=0,t1=1,dry=0.5,keep=1.0,off=0):
+    """1 nhát cọ dọc đường P(t)->(x,y,nx,ny): nhiều sợi, mỗi sợi 1 dải mảnh dài ngắn khác nhau (đuôi tơi)"""
+    for i in range(N):
+        if r.random()>keep: continue
+        v=(i+0.5)/N*2-1; a=t0+dry*abs(v)**1.5*0.5*r.random()+dry*0.55*r.random()**3; b=t1-0.10*r.random()*(0.3+abs(v)); gap=r.random()<0.28; ga=a+(b-a)*(0.10+0.35*r.random()); gb=ga+0.03+0.12*r.random()
+        for (s,e) in (((a,ga),(gb,b)) if gap else ((a,b),)):
+            if e-s<0.02: continue
+            T=np.linspace(s,e,26); up=[];dn=[]
+            for t in T:
+                x,y,nx,ny,w=P(t); u=(t-s)/(e-s); th=W/N*1.55*np.sin(np.pi*min(1,max(0,u)))**0.45*w; o=v*W*w+off
+                up.append((x+nx*(o-th),y+ny*(o-th))); dn.append((x+nx*(o+th),y+ny*(o+th)))
+            poly(d,up+dn[::-1])
+def drops(d,n,r,f):
+    for _ in range(n):
+        x,y,a,s=f(r); l=s*(1.5+2.5*r.random()); c,q=np.cos(a),np.sin(a); poly(d,[(x-c*l,y-q*l),(x-q*s*.5,y+c*s*.5),(x+c*l*1.6,y+q*l*1.6),(x+q*s*.5,y-c*s*.5)])
+def grow(m,px): return m.filter(ImageFilter.GaussianBlur(px*SS*0.62)).point(lambda v:255 if v>26 else 0)   # mép đỏ tròn đều (nét to mới có mép, giọt nhỏ gần như không)
+# ── vệt cào: 3 móng cong song song, quét từ trên xuống, bụng nhát chém về bên phải
+def slash():
+    w,h=560,560; r=np.random.default_rng(5); b,db=L(w,h); wh,dw=L(w,h)
+    for off,ln,W,cv in ((-130,0.66,18,60),(-52,0.96,27,74),(34,1.0,29,80),(122,0.72,20,66)):   # 4 móng: dài ngắn khác nhau, hơi cong, xoè ở giữa rồi chụm về cuối nhát
+        def P(t,off=off,ln=ln,cv=cv):
+            y=280+(t-0.5)*500*ln+off*0.12; sp=0.82+0.3*np.sin(np.pi*min(1,max(0,t)))**0.9*(1-0.25*t); x=250+off*sp+cv*np.sin(np.pi*t)
+            return x,y,1.0,-0.25,(min(1,t*2.4)**0.9)*(min(1,(1-t)*1.7)**0.75)
+        stroke(db,P,24,W,r,0,1,0.5); stroke(dw,P,6,W*0.30,r,0.16,0.80,0.4,off=W*0.18)
+    drops(db,30,r,lambda r:(150+260*r.random(),60+440*r.random(),1.2+0.7*r.random(),1.2+3.6*r.random()**2))
+    comp(b,wh,grow(b,4),'SLASH',w,h)
+# ── vạch lao: mũi nhọn bên phải, đuôi tơi bên trái
+def line():
+    w,h=1000,120; r=np.random.default_rng(8); b,db=L(w,h); wh,dw=L(w,h)
+    P=lambda t:(14+972*t,60+5*np.sin(t*5),0,1,(0.25+0.75*min(1,t*1.5))*min(1,(1-t)*3.2)**0.8)
+    stroke(db,P,34,34,r,0,1,0.62); stroke(dw,P,7,8,r,0.25,0.97,0.5)
+    drops(db,46,r,lambda r:(980*r.random()**1.4,60+(r.random()-0.5)*104,(r.random()-0.5)*0.3,1+3.4*r.random()**2)); comp(b,wh,grow(b,5),'LINE',w,h)
+# ── mực bắn: tâm chạm bên trái giữa, nổ quạt về bên phải
+def splat(n,seed,N,spread):
+    w,h=480,480; r=np.random.default_rng(seed); b,db=L(w,h); wh,dw=L(w,h); cx,cy=150,240
+    for i in range(N):
+        s=(i+0.5)/N*2-1; a=s*spread+(r.random()-0.5)*0.22; ln=(120+190*r.random())*(1.05-0.45*abs(s)); wd=(9+15*r.random())*(1-0.3*abs(s)); r0=16+22*r.random(); c,q=np.cos(a),np.sin(a)
+        if r.random()<0.4:
+            P=lambda t:(cx+c*(r0+ln*t),cy+q*(r0+ln*t),-q,c,(1-t)**0.6*min(1,t*5+0.35)); stroke(db,P,9,wd,r,0,1,0.0)
+        else: poly(db,[(cx+c*r0,cy+q*r0),(cx+c*(r0+ln*.3)-q*wd,cy+q*(r0+ln*.3)+c*wd),(cx+c*(r0+ln),cy+q*(r0+ln)),(cx+c*(r0+ln*.3)+q*wd,cy+q*(r0+ln*.3)-c*wd)])
+        if abs(s)<0.8 and r.random()<0.75: l2=ln*0.62; w2=wd*0.42; poly(dw,[(cx+c*r0*.6,cy+q*r0*.6),(cx+c*(r0+l2*.35)-q*w2,cy+q*(r0+l2*.35)+c*w2),(cx+c*(r0+l2),cy+q*(r0+l2)),(cx+c*(r0+l2*.35)+q*w2,cy+q*(r0+l2*.35)-c*w2)])
+    for i in range(9):
+        a=i/9*2*np.pi+r.random()*.3; ln=40+24*r.random(); c,q=np.cos(a),np.sin(a); poly(dw,[(cx-q*13,cy+c*13),(cx+c*ln,cy+q*ln),(cx+q*13,cy-c*13)])
+    drops(db,40,r,lambda r:(lambda a,q:(cx+q*np.cos(a),cy+q*np.sin(a),a,1.5+5*r.random()**2))((r.random()-0.5)*2*spread,110+190*r.random())); comp(b,wh,grow(b,6),f'SPLAT{n}',w,h)
+# ── dấu dậm: nét cọ toả quanh chân trên mặt sàn (nhìn xiên, dẹt)
+def ring():
+    w,h=900,560; r=np.random.default_rng(3); b,db=L(w,h); wh,dw=L(w,h); cx,cy=450,280
+    for i in range(44):
+        a=(i+0.6*r.random())/44*2*np.pi; c,q=np.cos(a),np.sin(a)*0.6; r0=95+30*r.random(); ln=(90+230*r.random()**1.6); wd=6+13*r.random(); nx,ny=-np.sin(a),np.cos(a)*0.6
+        P=lambda t:(cx+c*(r0+ln*t),cy+q*(r0+ln*t),nx,ny,(1-t)**0.7*min(1,t*4+0.2)); stroke(db,P,7,wd,r,0,1,0.0)
+        if r.random()<0.5: Q=lambda t:(cx+c*(r0+6+ln*t*.6),cy+q*(r0+6+ln*t*.6),nx,ny,(1-t)**0.7*min(1,t*4)); stroke(dw,Q,3,wd*0.4,r,0,1,0.0)
+    comp(b,wh,grow(b,5),'RING',w,h)
+J={'slash':slash,'line':line,'s1':lambda:splat(1,21,15,1.05),'s2':lambda:splat(2,37,13,0.85),'s3':lambda:splat(3,58,19,1.45),'ring':ring}
+for k in (sys.argv[2:] or J): J[k]()

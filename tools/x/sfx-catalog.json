@@ -8087,6 +8087,96 @@
     "Electronica 1%"
    ]
   },
+  "uc_chill": {
+   "file": "assets/audio/uc_chill.mp3",
+   "dai": 0.73,
+   "moTa": "🐺 Unchill Guy mở trận: 0.66s đầu nhạc meme Chill Guy (myinstants chill-guy-song)",
+   "loai": "nhạc",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
+  "uc_scratch": {
+   "file": "assets/audio/uc_scratch.mp3",
+   "dai": 0.44,
+   "moTa": "🐺 xước đĩa cắt ngang bài nhạc (myinstants record-scratch-2, 0.02→0.40)",
+   "loai": "nhạc",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
+  "uc_stomp": {
+   "file": "assets/audio/uc_stomp.mp3",
+   "dai": 1.02,
+   "moTa": "🐺 dậm đất hoá chaos (Final 2 cảnh 2B, 9.49→10.44)",
+   "loai": "?",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
+  "uc_hit1": {
+   "file": "assets/audio/uc_hit1.mp3",
+   "dai": 0.37,
+   "moTa": "🐺 đòn chaos (Final 2 cảnh 2B: 20.32 / 20.71 / 21.51)",
+   "loai": "va chạm",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "uc_hit2": {
+   "file": "assets/audio/uc_hit2.mp3",
+   "dai": 0.37,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "uc_hit3": {
+   "file": "assets/audio/uc_hit3.mp3",
+   "dai": 0.37,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "uc_fin": {
+   "file": "assets/audio/uc_fin.mp3",
+   "dai": 0.81,
+   "moTa": "🐺 cú đá kết CRASHOUT (Final 2 cảnh 2B, 25.93→26.68)",
+   "loai": "giọng",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
+  "uc_dash": {
+   "file": "assets/audio/uc_dash.mp3",
+   "dai": 0.29,
+   "moTa": "🐺 tốc biến: gió vụt trầm 0.22s (tự tổng hợp)",
+   "loai": "vút",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
   "chillguy_kick": {
    "file": "assets/audio/chillguy_kick.mp3",
    "dai": 0.86,
@@ -8881,7 +8971,8 @@
     "film-fin1f2",
     "film-fin1f3",
     "jotarocat",
-    "trollge"
+    "trollge",
+    "unchillguy"
    ],
    "tai": null
   },
