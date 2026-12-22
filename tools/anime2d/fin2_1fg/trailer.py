@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 """TRAILER 4K Final Part 2 — nhạc 1 bài liền: bản cover Colossal Titan theme anh để Desktop (xem BAI) (anh 20/12: "trailer 4k tầm 25–30s, cắt + edit nhạc hay, KHÔNG SPOIL"; "xài nhạc anime, mỗi bài 4–5s thôi";
 "ghép sao cháy là được"; "lấy mấy đoạn cao trào").
-  python3 trailer.py      → Desktop/Meme Battles/Final 2 - TRAILER 4K.mp4
+  python3 trailer.py      → Desktop/#Meme Battles/Final 2 - TRAILER 4K.mp4
 6 khối = 6 đoạn ĐỈNH của 6 bài nhạc anime (vào đúng phách mạnh), mỗi khối 4–5 cảnh cắt theo phách, đầu khối loé trắng,
 hết khối 6 cắt đen → BOOM + chữ FINAL PART 2. KHÔNG dùng: Boxing Cat, Chill chết, Gigachad tro / sống lại, mọi cảnh kết, after credit.
 Giờ cảnh = giờ trong CẢ PHIM (bản sửa 5A 20/12); tự đổi sang file 4K từng phần."""
 import os, sys, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 G = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../..')
-DT = os.path.expanduser('~/Desktop/Meme Battles/Final 2 - BAN CUOI 4K')
+DT = os.path.expanduser('~/Desktop/#Meme Battles/Final 2 - BAN CUOI 4K')
 TEN = ['Phan 1', 'Phan 2', 'Phan 3', 'Phan 4', 'Phan 5', 'Phan 6', 'Phan 7 (after credit)']
 KH = [2730, 1406, 1605, 1437, 2385, 4044, 73]; MOC = np.cumsum([0] + KH)          # mốc khung đầu từng phần
-TMP = G + '/out/trailer-f2'; RA = os.path.expanduser('~/Desktop/Meme Battles/Final 2 - TRAILER 4K.mp4')
-if '--doc' in sys.argv: TMP += '/doc'; RA = os.path.expanduser('~/Desktop/Meme Battles/Final 2 - TRAILER SHORT 4K (9x16).mp4')
+TMP = G + '/out/trailer-f2'; RA = os.path.expanduser('~/Desktop/#Meme Battles/Final 2 - TRAILER 4K.mp4')
+if '--doc' in sys.argv: TMP += '/doc'; RA = os.path.expanduser('~/Desktop/#Meme Battles/Final 2 - TRAILER SHORT 4K (9x16).mp4')
 AU = G + '/assets/audio/'; FONT = G + '/assets/fonts/Shojumaru.ttf'   # (anh 20/12 "phông chữ ác, thứ anime") nét gai kiểu chữ tựa Naruto
 W, H, FPS = 3840, 2160, 24
 # 📱 (anh 20/12 "làm được 1 trailer short không") --doc = bản SHORT dọc 9:16 2160×3840: cùng nhạc + nhịp cắt, mỗi cảnh cắt khung dọc vào chỗ có nhân vật (CX),
@@ -98,7 +98,7 @@ HIT, BEAT = 213.61, 0.6665 / 2
 #   trailer ngang → máy lao vào màn TV (nhanh dần) + nhạc trailer vọng nhỏ từ TV → loé trắng → cắt sang trailer dọc (cảnh đầu trailer tự loé trắng nối tiếp).
 LTV = G + '/out/trailer-f2/doc/larrytv.mp4'; LTV_A = (3.0, 4.6); MO_B = 1.0
 SCR = (532.5, 1052.5, 917.5, 710.0, 75)          # màn TV trong khung toàn cảnh 2160×3840 (đo từ SCR của js/film-larrytv.js ×4, soát ảnh 20/12)
-NGANG = os.path.expanduser('~/Desktop/Meme Battles/Final 2 - TRAILER 4K.mp4')
+NGANG = os.path.expanduser('~/Desktop/#Meme Battles/Final 2 - TRAILER 4K.mp4')
 def mo_dau(S):
     ra = f'{TMP}/mo.mp4'
     if os.path.exists(ra) and os.path.exists(f'{TMP}/mo.wav'): return

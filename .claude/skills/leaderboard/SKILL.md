@@ -8,7 +8,7 @@ description: LEADERBOARD TUẦN "Memes in the Multiverse" — quét Short đã �
 ## Làm
 1. `git fetch` + pull nếu thua.
 2. 1 lệnh: `node tools/leaderboard/tuan.js` (Windows: `ELECTRON_RUN_AS_NODE=1 PYTHONUTF8=1 "/d/Microsoft VS Code/Code.exe" tools/leaderboard/tuan.js`).
-   → tự quét kênh (make.js), ra 2 ảnh ở `Desktop/Meme Battles/0. Leaderboard/`, in bản trình bày (cũng lưu `out/leaderboard/tuan-nay.md`). In lại không quét: `--khong-chay`. Đổi số ngày: `--ngay 14`.
+   → tự quét kênh (make.js), ra 2 ảnh ở `Desktop/#Meme Battles/0. Leaderboard/`, in bản trình bày (cũng lưu `out/leaderboard/tuan-nay.md`). In lại không quét: `--khong-chay`. Đổi số ngày: `--ngay 14`.
 3. "TÊN MEME LẠ" = tên gọi khác của meme ĐÃ CÓ trong sổ quay và mọi lần quay cùng 1 người thắng → tự thêm vào `BY_NAME` (make.js) rồi chạy lại.
 4. Mở xem 2 ảnh (có mũi tên ▲ lên / ▼ xuống / NEW lần đầu, so với 7 ngày trước — make.js tự tính): dòng cuối không tràn viền, có chân trang `1/2` `2/2`, không ảnh đại diện hỏng.
 5. Phát hành `tools/leaderboard/results.json,tools/leaderboard/history.json` (+ file sửa).

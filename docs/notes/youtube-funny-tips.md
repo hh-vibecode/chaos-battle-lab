@@ -1,5 +1,5 @@
 # Funny tips từng meme — dán vào MÔ TẢ video (anh 26/11)
-Nguồn: `CHAR_FACTS` trong js/game.js (câu hiện lúc con thắng kết liễu). Bản text cho anh copy: ~/Desktop/Meme Battles/Funny tips/ (mỗi meme 1 file, xếp A→Z, + file gộp "0. TAT CA.txt").
+Nguồn: `CHAR_FACTS` trong js/game.js (câu hiện lúc con thắng kết liễu). Bản text cho anh copy: ~/Desktop/#Meme Battles/Funny tips/ (mỗi meme 1 file, xếp A→Z, + file gộp "0. TAT CA.txt").
 
 ## A Lotta Dame Guy
 - A Lotta Dame Guy once sawed a boat in half to prove a point. Nobody remembers the point.

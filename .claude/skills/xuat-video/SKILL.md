@@ -67,7 +67,7 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
   ⛔ `--inject` CHỈ để ĐỌC/đếm diễn biến — KHÔNG được sửa hàm game để ép kết quả (anh cấm 10/11). Không ra trận đúng ý → báo anh.
   ✅ NGOẠI LỆ (anh 08/12): meme SKILL NGẪU NHIÊN (Skyrim Guard gọi sự kiện, Maxwell xoay món…) ĐƯỢC ép chọn skill / sự kiện (`tools/x/lab/steer-*.js`); kịch bản mở đầu / cutscene anh giao (vd `larry-portal.js`) cũng được. Phần đánh còn lại vẫn tự nhiên.
 - Ví dụ: `node tools/render-match.js out/marmot-vs-ninja.mp4 --a saiyanmarmot --b ninjacat --hw`
-### 📂 (anh 29/11) Trận quay xong → `~/Desktop/Meme Battles/Lô DD-MM/` (thư mục theo NGÀY QUAY của lô), không để lẫn ngoài thư mục chính.
+### 📂 (anh 29/11) Trận quay xong → `~/Desktop/#Meme Battles/Lô DD-MM/` (thư mục theo NGÀY QUAY của lô), không để lẫn ngoài thư mục chính.
 
 ### 🎬 MỞ ĐẦU SHORT "cận mặt → kéo ra" (anh DUYỆT 29/11 — áp MỌI trận quay Shorts)
 - Quay LUÔN kèm `--inject tools/x/tl-inject.js` → ra `<video>.tl.json` (vị trí + máu từng khung; chỉ đọc, không đổi trận). Có `--inject` khác (vd inject-diemnhan.js) thì nối 2 file thành 1 rồi truyền.
@@ -90,7 +90,7 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 ## Theo dõi + báo anh
 - Chạy nền, đọc log định kỳ: render-cine in `khung i/N` mỗi 10 khung; render-match in `thử #k`, `⏱️ chạy thử mất…`, rồi `Ns video`.
 - Ước thời gian từ tốc độ vài phút đầu rồi báo anh; xong gửi đường dẫn file + thời lượng + seed (trận đấu).
-- Quay vào `out/` (gitignore) — KHÔNG commit mp4. Xong (đã soát độ dài) → CHUYỂN file cuối sang `~/Desktop/Meme Battles/` (anh dặn 21/11, cả phim lẫn trận; thumbnail vào thư mục con `<Tên> thumbnail/`). `*.chunks` giữ ở `out/` tới khi anh duyệt.
+- Quay vào `out/` (gitignore) — KHÔNG commit mp4. Xong (đã soát độ dài) → CHUYỂN file cuối sang `~/Desktop/#Meme Battles/` (anh dặn 21/11, cả phim lẫn trận; thumbnail vào thư mục con `<Tên> thumbnail/`). `*.chunks` giữ ở `out/` tới khi anh duyệt.
 - Máy Mac thiếu `playwright` trong repo (21/11): chạy kèm `NODE_PATH=$(dirname $(find ~/.npm/_npx -maxdepth 3 -type d -name playwright | head -1))` — có sẵn bản trong bộ đệm npx, Chromium ở `~/Library/Caches/ms-playwright`.
 
 ## ⚠️ Cần làm / chưa kiểm (28/10/2026)

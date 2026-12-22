@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 🔊 THAY TIẾNG 1 / VÀI PHẦN TRONG VIDEO TẬP ĐÃ GHÉP (anh 14/12: "thay lại xong mở lại CapCut, thay được luôn trong CapCut càng tốt") — KHÔNG quay lại hình.
-#   Video tập (vd ~/Desktop/Meme Battles/Final Part 1 - 4K.mp4) được ghép bằng tools/x/edit-phim.js theo 1 timeline (tools/x/edit/<id>.json).
+#   Video tập (vd ~/Desktop/#Meme Battles/Final Part 1 - 4K.mp4) được ghép bằng tools/x/edit-phim.js theo 1 timeline (tools/x/edit/<id>.json).
 #   Sửa tiếng trong code phim → trộn lại tiếng ĐÚNG phần đó:  node tools/render-cine.js <phần> out/x/<phần>.wav --wide --audio-only   (~1s, không vẽ hình)
 #   → chạy:  python3 tools/x/thay-tieng-phim.py "<video tập>.mp4" tools/x/edit/fin1full4k.json out/x/fin1f3.wav out/x/fin1c6.wav [--out <file>] [--inplace]
 #   Mỗi wav thay đoạn của phần cùng tên trong tiếng cũ (CHỪA 2 đoạn chuyển cảnh chồng tiếng với phần bên cạnh), cân cho cùng độ to với đoạn cũ (LUFS),

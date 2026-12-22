@@ -45,7 +45,7 @@ Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh t
      HTMLImageElement.src). Đã kiểm: trận thử và trận quay cùng bseed ra y hệt (32.0s / 74% · 91.7s / 52%).
    - Ép kết quả: `--foes k1,k2,k3` (3 đối thủ) · `--buff spd,hp…` (các lượt đầu bánh BUFF) — dùng 🎛️ SETUP ROLL (`_fwRig`) của game.
 4. (bỏ — gộp vào bước 3)
-5. **Edit** (mục 3) → xuất 16:9 → để vào `~/Desktop/Meme Battles/`.
+5. **Edit** (mục 3) → xuất 16:9 → để vào `~/Desktop/#Meme Battles/`.
 
 ⛔ LUẬT (anh 25/11, mọi tập sau): TÁCH 2 PHẦN — (1) phần BUFF (máy loto + 3 bánh) làm 1 LẦN, chốt kết quả cố định (--seed) ·
 (2) áp đúng buff đó vào 5 TRẬN thử (--bsim 5), lấy trận căng nhất, quay 1 lần. Không quay đi quay lại cả cụm.
@@ -62,7 +62,7 @@ nice -n 10 node tools/render-fan.js out/fan/<key>.mp4 --fan <key> --foes friend,
 #    ra <out>.marks.json (giây từng kết quả bánh) · căng nhất = đội thắng còn ÍT máu nhất (không xét độ dài trận)
 #    muốn quay lại đúng trận đã chọn: --seed <S> --bseed <B>
 # ③ soạn spec edit theo marks.json (mẫu docs/mau-edit/commenter-tanphamnhat969.edit.json): mỗi kết quả đáng phản ứng 1 meme, chèn ~0.5s sau "result"
-nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/Desktop/Meme Battles/Commenter vs 3 Random Memes - Part N (A x B x C).mp4
+nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/Desktop/#Meme Battles/Commenter vs 3 Random Memes - Part N (A x B x C).mp4
 #    📛 (anh 28/11) TÊN = TẬP KẾ TIẾP của series, đúng mẫu các tập trước: "Commenter vs 3 Random Memes - Part N (A x B x C)" — N = số Part lớn nhất đã đăng + 1
 #       (xem kênh: ~/Library/Python/3.9/bin/yt-dlp --flat-playlist --print "%(title)s" https://www.youtube.com/@meme-autobattler/videos | grep Commenter),
 #       A/B/C = defaultName trong CHAR_DEFS theo thứ tự đối thủ 1–3 (vd Friend x Adolf Catler x Joninn Cheems).

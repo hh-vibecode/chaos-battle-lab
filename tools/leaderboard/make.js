@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
 const ROOT = path.resolve(__dirname, '../..'), args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const CHANNEL = 'https://www.youtube.com/@meme-autobattler/shorts';
 const START_ID = 'mijHGZlNGV0';   // "Gigachad vs Infinity Doge" — Short đầu tiên của 01/11/2026 (anh chỉ mốc)
-const OUT_DIR = opt('--out', path.join(os.homedir(), 'Desktop/Meme Battles/0. Leaderboard'));
+const OUT_DIR = opt('--out', path.join(os.homedir(), 'Desktop/#Meme Battles/0. Leaderboard'));
 const { load, norm, publish, latest, keyOf } = require('./record.js');
 
 // tên trong tiêu đề → key meme: lấy defaultName trong CHAR_DEFS (phần trước " - ") + vài tên gọi tắt anh hay dùng

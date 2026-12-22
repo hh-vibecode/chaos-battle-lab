@@ -31,7 +31,7 @@ description: Làm PHIM / ĐOẠN ANIME 2D VẼ TAY kiểu MADHOUSE (anh chốt 1
 
 Mẫu chuẩn: `tools/anime2d/canh_pain_shinra.py` (chiêu lớn, 8.5s) · `tools/anime2d/canh_gojo_pain_2d.py` (GIAO TRANH 2D, 4.1s)
 · bộ dựng `tools/anime2d/a2d.py` · ảnh mẫu style `tools/anime2d/ref/` (Pain: model, raise, eyes, block, hit · Gojo: model, dash, punch · nền roof, crater).
-Bản thử: `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "ổn đấy") → `… thu A (effect du luc).mp4` + `Gojo vs Pain anime 2D - thu B (giao tranh).mp4` (14/12, anh yêu cầu effect đủ lực).
+Bản thử: `Desktop/#Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "ổn đấy") → `… thu A (effect du luc).mp4` + `Gojo vs Pain anime 2D - thu B (giao tranh).mp4` (14/12, anh yêu cầu effect đủ lực).
 
 ## 0. Khác gì phim cũ
 - Phim cũ: ảnh meme GỐC (ảnh chụp) dán lên nền + cine-kit. Phim anime 2D: meme được GPT **chuyển sang nét anime 2D**, nền cùng nét → mọi thứ hoà vào nhau, góc máy tự do.
@@ -54,7 +54,7 @@ Bản thử: `Desktop/Meme Battles/Pain Cat anime 2D - thu.mp4` (bản 1, anh "�
 5. **File cảnh** `tools/anime2d/canh_<tên>.py` (chép mẫu Pain): `Shots([...])` + `frame(f)` + `CUES`. Toạ độ nhân vật trên nền = TỈ LỆ của nền, đặt bằng `M(fx,fy)` sau `cam()`.
    Đo toạ độ chi tiết nền (đỉnh cột, tâm hố…) bằng cách mở ảnh, đọc px / kích thước — không ước lượng mò.
 6. **Soát khung**: `python tools/anime2d/canh_x.py x f=10,40,…` → ảnh ở `out/review/anime2d/<tên>/`, ghép bảng xem. Soát mục 5 rồi mới xuất.
-7. **Xuất**: `python tools/anime2d/canh_x.py out/<tên>.mp4` (~20s cho 8s 720p, RAM nhỏ vì đẩy thẳng ffmpeg). Chép ra `Desktop/Meme Battles/`.
+7. **Xuất**: `python tools/anime2d/canh_x.py out/<tên>.mp4` (~20s cho 8s 720p, RAM nhỏ vì đẩy thẳng ffmpeg). Chép ra `Desktop/#Meme Battles/`.
    4K: phóng nét ảnh nguồn bằng Real-CUGAN (mục 6) rồi chạy với biến môi trường `A2D_4K=1` (3840×2160). ⚠️ Mẫu Pain còn vài cỡ số cứng theo 720p (pole_h 140, cỡ 150, mảnh vỡ px) — cảnh mới viết cỡ theo `W`/`H`/`LAST['k']`.
    Python: Windows `D:/tools/rea-video/.venv/Scripts/python.exe` · Mac `python3` (cần Pillow + numpy, ffmpeg).
 

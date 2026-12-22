@@ -159,7 +159,7 @@ Cảnh mới ưu tiên Python (nhanh, nhẹ RAM, không trình duyệt ngầm); 
 3. **Vẽ**: model sheet (1 lần / meme) → key → nền (GPT chỉ vẽ nền + vật cố định + key nhân vật; mọi thứ CHUYỂN ĐỘNG = code). Chạy GPT song song 2–3 lệnh, không chờ anh.
 4. **Dựng** TỪNG ĐOẠN ngắn 5–12s, xuất 1 file riêng, anh OK mới sang đoạn sau (anh 14/12). Lấp khung giữa theo cột của bảng.
 5. **Soát** (mục 3c) → sửa → soát lại → mới báo, kèm đường dẫn video + ảnh soát.
-6. **Giao**: Desktop `Meme Battles/`, mỗi đoạn 1 file, KHÔNG tự nối. Phim dài 4K: 2 file riêng (chỉ hình / chỉ tiếng). Phim vào rạp Lab: `film-video.js` + `day-len.js`.
+6. **Giao**: Desktop `#Meme Battles/`, mỗi đoạn 1 file, KHÔNG tự nối. Phim dài 4K: 2 file riêng (chỉ hình / chỉ tiếng). Phim vào rạp Lab: `film-video.js` + `day-len.js`.
 
 ## 3. Luật cứng (gom từ CLAUDE.md, còn hiệu lực)
 ### 3a. Hình

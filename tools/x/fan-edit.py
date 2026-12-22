@@ -11,7 +11,7 @@
 #   "inserts": [                          # mốc "at" = giây trong bản QUAY (không tính intro)
 #     {"at": 5.2, "kind": "full", "media": "...mp4|gif|jpg|mov", "ss": 0, "dur": 1.8, "caption": "bro ...", "sound": "self" | "<file>", "svol": 1.0, "key": false},
 #     {"at": 30.1, "kind": "sticker", "media": "...mov", "dur": 2.0, "pos": "br", "h": 0.42, "key": true, "sound": "self"} ],
-#   "out": "~/Desktop/Meme Battles/x.mp4" }
+#   "out": "~/Desktop/#Meme Battles/x.mp4" }
 #  • full    = CẮT CHEN: bản quay DỪNG lại, meme full màn (giữ tỉ lệ, viền đen 2 bên) + thẻ chữ trắng chữ đen, rồi quay tiếp đúng chỗ đó
 #              → không che mất kết quả bánh quay. Tiếng game tạm ngưng, chỉ còn tiếng meme.
 #  • sticker = dán đè lên bản quay (phông xanh tách nền), bánh vẫn thấy; tiếng meme trộn chung tiếng game.
