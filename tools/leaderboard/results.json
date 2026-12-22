@@ -1069,15 +1069,14 @@
   },
   "depressed cat vs giant friend meme battle": {
    "title": "Depressed Cat vs Giant Friend - Meme Battle",
-   "win": [
-    "depressedcat"
-   ],
+   "win": [],
    "seed": 11,
    "t": 31.9,
-   "src": "render",
+   "src": "anh",
    "at": "2026-12-11",
    "pub": "QJbXrZSDr0o",
-   "pubAt": "2026-12-22"
+   "pubAt": "2026-12-22",
+   "chk": "2026-12-22 anh chốt: hoà"
   },
   "nyan cat vs gigacat meme battle": {
    "title": "Nyan Cat vs Gigacat",
