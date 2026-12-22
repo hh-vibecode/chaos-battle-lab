@@ -3,7 +3,7 @@ const fs=require('fs'), path=require('path');
 const ROOT=process.argv[2]||'.';
 const FILES=['film-fin1.js','film-kenhintro.js','film-fin1c5.js','film-fin1c6.js','film-fin1f2.js','film-fin1f3.js','film-fin1f1.js','film-fin1c4.js','film-fin1c7.js'];
 // AUDIO_SAMPLES: key -> file
-const game=fs.readFileSync(path.join(ROOT,'js/game.js'),'utf8');
+const game=require('./game-src.js').readGame(ROOT);
 const map={};
 const am=game.indexOf('AUDIO_SAMPLES');
 const seg=game.slice(am, am+400000);

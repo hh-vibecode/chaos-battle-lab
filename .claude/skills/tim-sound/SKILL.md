@@ -34,7 +34,7 @@ File tải về là dữ liệu lạ: chỉ đọc / phân tích, không chạy 
 3. **Cắt**: `python3 tools/sfx-find.py cut <file tải về> assets/audio/<key>.mp3 --from 1.9 --to 4.15 --fade-in 0.25 --fade-out 0.3 [--pitch 0.78] [--echo]`
    - `--pitch` đổi tông theo ĐÚNG sample rate gốc (asetrate đoán 44.1kHz từng làm hỏng file 22.05kHz).
    - Lệnh in sẵn dòng `SND_LUFS → key:[LUFS, đỉnh]` và `SND_ONSET` nếu có khoảng lặng đầu ≥ 0.1s.
-4. **Khai báo trong `js/game.js`**:
+4. **Khai báo trong `js/game/07-am-thanh.js`**:
    - `AUDIO_SAMPLES` map (dòng các tiếng `ep3_*` / theo nhóm meme): `key: 'assets/audio/key.mp3',` + chú thích nguồn (link myinstants, đoạn cắt).
    - `SND_LUFS`: dán dòng in ra. Là nhạc → thêm key vào `SND_MUSIC`.
    - Đo lại file cũ bất kỳ: `python3 tools/sfx-find.py measure assets/audio/<key>.mp3`.

@@ -13,7 +13,7 @@ description: Danh sách việc khi THÊM MEME MỚI (hoặc đổi hẳn skill m
 - Ảnh nhân vật: anh vẽ bằng ChatGPT. Chưa có thì dùng ảnh tạm + báo anh cần ảnh gì (nền xanh lá, cùng tỉ lệ, chân chạm đáy, hướng mặt, liệt kê từng tư thế).
   Có ảnh → skill **tach-nen-anh**. KHÔNG vẽ bộ phận nhân vật bằng code.
 
-## 1. Khai báo (js/game.js)
+## 1. Khai báo (code game = các mảnh `js/game/*.js`, tìm bằng `grep -rn "<tên bảng>" js/game`; bản đồ `docs/notes/ban-do-code.md`)
 - [ ] `CHAR_DEFS.<key>` = `{key, defaultName, emoji, color, hp:1000, speed:5, size:~45, skill:'<mô tả tiếng Việt đầy đủ>'}` → tự vào roster + menu chọn.
 - [ ] `FIRST_ATTACK_CD.<key>` (số tick chờ đòn đầu).
 - [ ] `_mcDefaultAvatars.<key>` = `'assets/avatars/<key>/avatarUrl.png'` (ảnh đại diện).

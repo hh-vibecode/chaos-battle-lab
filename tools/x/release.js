@@ -45,7 +45,7 @@ const only = (opt('--files', '') || '').split(',').map(x => x.trim()).filter(Boo
 git(only.length ? ['add', '--', 'index.html', 'assets-manifest.json', ...only] : ['add', '-A']);
 console.log(git(['status', '--short']));
 const mfile = path.join(os.tmpdir(), `cbl-release-msg-${n}.txt`);
-fs.writeFileSync(mfile, `Ver ${n}: ${MSG}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n`);
+fs.writeFileSync(mfile, `Ver ${n}: ${MSG}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n`);
 const id = []; if (opt('--author-name')) id.push('-c', 'user.name=' + opt('--author-name')); if (opt('--author-email')) id.push('-c', 'user.email=' + opt('--author-email'));
 try { execFileSync('git', ['-C', ROOT, ...id, 'commit', '-q', '-F', mfile], { stdio: 'inherit' }); }
 catch (e) { console.error('git commit failed (no identity on this machine? pass --author-name / --author-email)'); process.exit(5); }

@@ -11,7 +11,7 @@ Công cụ là JavaScript thuần trong `tools/x/` (không cần npm). Cách ch�
 Dưới đây viết `NODE` = 1 trong 2 cách trên. Ảnh chụp / file tạm để ở scratchpad, không để trong repo.
 
 ## 0. Kiểm cú pháp (vài giây)
-`NODE --check js/game.js`  (exit 0 = OK; Windows: `powershell -NoProfile -File tools/node.ps1 --check js/game.js`)
+`NODE tools/x/soat-code.js`  (✅ = OK: cú pháp mọi mảnh `js/game/*.js` + file js khác, tên trùng, thiếu câu Beluga; Windows: `powershell -NoProfile -File tools/node.ps1 tools/x/soat-code.js`)
 
 ## 1. Bật máy chủ file — chạy NỀN (run_in_background)
 `NODE tools/x/serve.js`  → http://127.0.0.1:8765/   · tắt: `NODE tools/x/serve.js --stop`

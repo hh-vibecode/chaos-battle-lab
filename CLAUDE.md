@@ -76,6 +76,9 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Tin nhắn không liên quan game / phim (vd công nợ, KiotViet = app Kế toán) → hỏi lại 1 câu, không làm.
 
 ## Game — luật code
+- 🧩 (22/12/2026) CODE GAME ĐÃ TÁCH: `js/game.js` chỉ còn là biển chỉ đường, code nằm ở `js/game/NN-<tên>.js` (74 mảnh, ghép đúng thứ tự `js/game/parts.json` lúc vào game, chạy y như 1 file). Chỗ nào ghi "js/game.js" trong luật / note / skill = tìm trong `js/game/`
+  (`grep -rn "<tên>" js/game`), bản đồ: `docs/notes/ban-do-code.md`. Dòng báo lỗi "game.js:N" → `node tools/x/game-src.js --line N`. Sửa code xong chạy `node tools/x/soat-code.js` (cú pháp, TÊN TRÙNG giữa file, thiếu câu Beluga) — thay `--check js/game.js`.
+  Meme mới = file riêng `js/<key>.js` + tiền tố hàm RIÊNG (Robbie từng trùng `_rr*` với Rick Roll). Công cụ đọc code game: `require('./game-src.js').readGame(ROOT)`. Bản trước khi tách: thẻ git `backup-truoc-don-code-22-12`.
 - Quân triệu hồi CÓ MÁU = 1 meme: ăn mọi dame + hiệu ứng. Gom trong `_hpSummonArrays()`; loại mới → thêm vào đó + `get enemy()` + danh sách reset + `takeDamage → _summonTakeDamage`. Skill lặp `fighters` phải lặp cả `_summonFoes(team)` / `_hitSummonsArea(...)` (không dùng `_hitSoldiersArea` kiểu cũ).
 - Meme mới → 6 câu chat Beluga trong `BL_VS` (viết thường, ngơ ngác, bám meme + skill). Mọi key `CHAR_DEFS` (trừ trainingdummy, fanchar) phải có trong `BL_VS`.
   💬 (anh 21/12 "Beluga phải có mindset riêng, nói đúng tình huống") `BL_VS` CHỈ câu đúng ở MỌI LÚC; câu dính sự kiện (biến hình, chiêu đang chạy, vừa ăn đòn) → `BL_SIT` kèm điều kiện; + 3 câu ĐỎ riêng trong `BL_RED` (js/beluga-lines.js). Mẫu: Mittens, Floppa.

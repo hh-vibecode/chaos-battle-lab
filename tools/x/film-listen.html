@@ -32,7 +32,7 @@ function kw(x, fs) { const bq = (x, b, a) => { const y = new Float32Array(x.leng
     if (film.parts && film.offsets) { const offs = film.offsets(); film.parts.forEach((p, i) => addLab(CineKit.films[p] && CineKit.films[p].def, offs[i])); } else addLab(film.def, 0);
     const I = film.info(), DUR = I.dur, A = +(Q.get('a') || 0), B = Math.min(DUR, +(Q.get('b') || DUR)), LEN = B - A;
     // danh mục tiếng + độ to gốc từ js/game.js (trang không nạp game)
-    const game = await (await fetch('../../js/game.js')).text(), CAT = {}, LU = {};
+    const game = (await Promise.all((await (await fetch('../../js/game/parts.json')).json()).map(async f => (await fetch('../../js/game/' + f)).text()))).join(''), CAT = {}, LU = {};
     for (const m of game.matchAll(/([a-zA-Z0-9_]+)\s*:\s*'(assets\/audio\/[^']+)'/g)) CAT[m[1]] = m[2];
     const lufsLine = (game.match(/const SND_LUFS=\{[^\n]*/) || [''])[0]; for (const m of lufsLine.matchAll(/([a-zA-Z0-9_]+):\[(-?[\d.]+),(-?[\d.]+)\]/g)) LU[m[1]] = +m[2];
     const MUSK = new Set(JSON.parse(((game.match(/const SND_MUSIC=new Set\((\[[^\]]*\])\)/) || [0, '[]'])[1])));

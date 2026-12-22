@@ -51,7 +51,7 @@ rows.sort((a, b) => a.t - b.t);
 const mus = (parts ? (def.mus || []) : (def.mus || [])).map(m => ({ src: m.src, ra: m.ra, rb: m.rb, off: m.off || 0, loop: !!m.loop, vol: m.vol == null ? 1 : m.vol }));
 
 // ───────── danh mục tiếng của game (AUDIO_SAMPLES + chú thích) ─────────
-const game = fs.readFileSync(path.join(ROOT, 'js/game.js'), 'utf8'), CAT = {};
+const game = require('./game-src.js').readGame(ROOT), CAT = {};
 for (const ln of game.split(/\r?\n/)) { const ms = [...ln.matchAll(/([a-zA-Z0-9_]+)\s*:\s*'(assets\/audio\/[^']+)'/g)]; if (!ms.length) continue;   // 1 dòng có thể khai nhiều tiếng
   const cm = ln.match(/\/\/\s*(.*)$/), note = cm ? cm[1].trim() : ''; for (const m of ms) CAT[m[1]] = { file: m[2], note: ms.length === 1 ? note : (note ? '(dòng chung) ' + note : '') }; }
 // ───────── độ dài mp3: cộng từng khung (đúng cả VBR) ─────────

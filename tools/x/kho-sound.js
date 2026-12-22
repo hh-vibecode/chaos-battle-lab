@@ -7,7 +7,7 @@
 // Tên tiếng: mô tả trong AUDIO_SAMPLES (bỏ biểu tượng, bỏ phần nguồn trong ngoặc) → không có thì nhãn tai máy → không có thì tên khoá.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const CAT = JSON.parse(rd('tools/x/sfx-catalog.json')).tieng, AG = rd('js/asset-groups.js'), G = rd('js/game.js');
+const CAT = JSON.parse(rd('tools/x/sfx-catalog.json')).tieng, AG = rd('js/asset-groups.js'), G = require('./game-src.js').readGame(ROOT);
 const grp = Object.fromEntries([...AG.matchAll(/"(assets\/audio\/[^"]+)":\s*"([^"]+)"/g)].map(m => [m[1], m[2]]));
 const defs = {}; for (const m of G.matchAll(/^ {4}([a-z0-9]+):\s*\{\s*key:\s*'([a-z0-9]+)',\s*defaultName:\s*'([^']+)'/gm)) defs[m[2]] = m[3];
 const NOT_MEME = new Set(['critical', 'common', 'film', 'cine', 'boot', 'ui', 'menu']);
@@ -16,7 +16,7 @@ const pre = {}; for (const [f, g] of Object.entries(grp)) { if (!defs[g]) contin
 const preMeme = {}; for (const [p, c] of Object.entries(pre)) { const e = Object.entries(c).sort((a, b) => b[1] - a[1]); if (e.length === 1 || e[0][1] >= 3 * (e[1] ? e[1][1] : 0)) preMeme[p] = e[0][0]; }
 // meme sở hữu theo NƠI GỌI trong code: dòng gọi tiếng có `type==='<meme>'` / module riêng của meme (js/wizardcat.js…) → bỏ phiếu
 const MOD = { 'wizardcat.js': 'wizardcat', 'chibaku.js': 'depressedcat', 'trollge.js': 'trollface', 'robbierotten.js': 'robbierotten', 'chiyochichi.js': 'chiyochichi', 'raid-friend.js': 'friendeldritch' };
-const SRC = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && (f === 'game.js' || MOD[f])).map(f => [f, rd('js/' + f).split('\n')]);
+const SRC = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && (f === 'game.js' || MOD[f])).map(f => [f, (f === 'game.js' ? G : rd('js/' + f)).split('\n')]);
 function usedBy(k) { const v = {}, re = new RegExp("['\"]" + k + "['\"]");
   for (const [f, L] of SRC) for (const line of L) { if (!re.test(line) || /assets\/audio\//.test(line)) continue;
     if (MOD[f]) { v[MOD[f]] = (v[MOD[f]] || 0) + 3; continue; }

@@ -118,8 +118,13 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
   (async () => {
     let sc = null; try{ sc = await syncCache(); }catch(e){}   // phải xong TRƯỚC khi game tạo ảnh (không lấy nhầm file cũ)
     const preP = preloadAll(sc).catch(()=>{});
-    const s = document.createElement('script'); s.src = 'js/game.js' + (V ? '?v=' + V.build : '');   // ?v= → bản mới luôn tải code mới
-    s.onload = async () => {
+    // 🧩 code game = các mảnh js/game/*.js: tải song song rồi GHÉP ĐÚNG THỨ TỰ thành 1 script (chạy y như 1 file, không mảnh nào chạy sớm hơn mảnh kia)
+    const q = V ? '?v=' + V.build : '', get = async u => { const r = await fetch(u); if(!r.ok) throw new Error(u + ' ' + r.status); return r; };   // ?v= → bản mới luôn tải code mới
+    let code; try{ const parts = await (await get('js/game/parts.json' + q)).json(); code = (await Promise.all(parts.map(async f => (await get('js/game/' + f + q)).text()))).join(''); }
+    catch(e){ console.error(e); clearInterval(tipT); if(tipEl) tipEl.textContent = 'Could not load the game. Refresh to try again.'; return; }
+    const s = document.createElement('script'); s.textContent = code + '\n//# sourceURL=game.js';
+    document.body.appendChild(s);
+    {
       codeDone = true;
       try{ await (window._gameBootP || Promise.resolve()); }catch(e){}
       await preP;                                                       // 📦 tải xong TOÀN BỘ file về máy
@@ -127,8 +132,6 @@ if(window.PLAY_ONLY) document.documentElement.classList.add('play-only');
       while(crit.done < crit.total && performance.now() - t0 < 45000) await new Promise(r => setTimeout(r, 100));
       if(!LEAN) await Promise.race([activateAll(), new Promise(r => setTimeout(r, 120000))]);   // mở hết mọi nhóm → vào game là chơi, không còn tải dở
       finish();
-    };
-    s.onerror = () => { if(tipEl) tipEl.textContent = 'Could not load the game. Refresh to try again.'; };
-    document.body.appendChild(s);
+    }
   })();
 })();

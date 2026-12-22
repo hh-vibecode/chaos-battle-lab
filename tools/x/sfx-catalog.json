@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-15",
+ "ngay": "2026-12-22",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -2411,7 +2411,9 @@
    "loai": "va chạm",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "floppa"
+   ],
    "tai": [
     "Sound effect 19%",
     "Breaking 17%",
@@ -2432,6 +2434,7 @@
     "film-fin1c4",
     "film-fin1c7",
     "film-fin1f1",
+    "floppa",
     "wizardcat"
    ],
    "tai": [
@@ -4978,6 +4981,114 @@
     "Whir 3%"
    ]
   },
+  "mt_move": {
+   "file": "assets/audio/mt_move.mp3",
+   "dai": 0.24,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mt",
+   "nhac": false,
+   "dung": [
+    "mitten"
+   ],
+   "tai": null
+  },
+  "mt_capture": {
+   "file": "assets/audio/mt_capture.mp3",
+   "dai": 0.42,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mt",
+   "nhac": false,
+   "dung": [
+    "mitten"
+   ],
+   "tai": null
+  },
+  "mt_check": {
+   "file": "assets/audio/mt_check.mp3",
+   "dai": 0.21,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mt",
+   "nhac": false,
+   "dung": [
+    "mitten"
+   ],
+   "tai": null
+  },
+  "mt_spawn": {
+   "file": "assets/audio/mt_spawn.mp3",
+   "dai": 0.37,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mt",
+   "nhac": false,
+   "dung": [
+    "mitten"
+   ],
+   "tai": null
+  },
+  "mt_brilliant": {
+   "file": "assets/audio/mt_brilliant.mp3",
+   "dai": 1.72,
+   "moTa": "",
+   "loai": "?",
+   "chu": "mt",
+   "nhac": false,
+   "dung": [
+    "mitten"
+   ],
+   "tai": null
+  },
+  "fp_meow1": {
+   "file": "assets/audio/fp_meow1.mp3",
+   "dai": 0.52,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "fp",
+   "nhac": false,
+   "dung": [
+    "floppa"
+   ],
+   "tai": null
+  },
+  "fp_meow2": {
+   "file": "assets/audio/fp_meow2.mp3",
+   "dai": 0.39,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "fp",
+   "nhac": false,
+   "dung": [
+    "floppa"
+   ],
+   "tai": null
+  },
+  "fp_pelmeni": {
+   "file": "assets/audio/fp_pelmeni.mp3",
+   "dai": 0.91,
+   "moTa": "",
+   "loai": "?",
+   "chu": "fp",
+   "nhac": false,
+   "dung": [
+    "floppa"
+   ],
+   "tai": null
+  },
+  "fp_growl": {
+   "file": "assets/audio/fp_growl.mp3",
+   "dai": 0.65,
+   "moTa": "",
+   "loai": "?",
+   "chu": "fp",
+   "nhac": false,
+   "dung": [
+    "floppa"
+   ],
+   "tai": null
+  },
   "fe_roar": {
    "file": "assets/audio/fe_roar.mp3",
    "dai": 1.62,
@@ -4990,9 +5101,45 @@
    ],
    "tai": null
   },
+  "rr_song": {
+   "file": "assets/audio/rr_song.mp3",
+   "dai": 26.67,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "rr",
+   "nhac": true,
+   "dung": [
+    "robbierotten"
+   ],
+   "tai": null
+  },
   "cy_hello": {
    "file": "assets/audio/cy_hello.mp3",
    "dai": 2.74,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_stretch": {
+   "file": "assets/audio/cy_stretch.mp3",
+   "dai": 0.47,
+   "moTa": "",
+   "loai": "?",
+   "chu": "cy",
+   "nhac": false,
+   "dung": [
+    "chiyochichi"
+   ],
+   "tai": null
+  },
+  "cy_whip": {
+   "file": "assets/audio/cy_whip.mp3",
+   "dai": 0.37,
    "moTa": "",
    "loai": "?",
    "chu": "cy",
@@ -5112,7 +5259,7 @@
   },
   "jt_spcall": {
    "file": "assets/audio/jt_spcall.mp3",
-   "dai": 2.4,
+   "dai": 2.12,
    "moTa": "",
    "loai": "?",
    "chu": "jt",
@@ -5148,7 +5295,7 @@
   },
   "jt_theme": {
    "file": "assets/audio/jt_theme.mp3",
-   "dai": 6.77,
+   "dai": 5.28,
    "moTa": "",
    "loai": "nhạc",
    "chu": "jt",
@@ -5916,6 +6063,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "chilldp",
     "film-fin1c4",
     "film-fin1c6",
     "film-fin1c7",
@@ -7525,6 +7673,36 @@
    "dung": [],
    "tai": null
   },
+  "nl_morph": {
+   "file": "assets/audio/nl_morph.mp3",
+   "dai": 1.12,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "nl_unmorph": {
+   "file": "assets/audio/nl_unmorph.mp3",
+   "dai": 0.84,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "nl_pop": {
+   "file": "assets/audio/nl_pop.mp3",
+   "dai": 0.63,
+   "moTa": "",
+   "loai": "?",
+   "chu": "nl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "nl_max": {
    "file": "assets/audio/nl_max.mp3",
    "dai": 0.74,
@@ -8109,6 +8287,7 @@
    "chu": "chillguy",
    "nhac": false,
    "dung": [
+    "chilldp",
     "film-fin1c6"
    ],
    "tai": [
@@ -8147,6 +8326,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "chilldp",
     "film-fin1c6",
     "film-fin1c7",
     "film-fin1f1",
@@ -8186,7 +8366,9 @@
    "loai": "năng lượng",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "floppa"
+   ],
    "tai": [
     "Sound effect 38%",
     "Synthesizer 17%",
@@ -8221,7 +8403,6 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "chiyochichi",
     "film-fin1c4",
     "film-fin1c7",
     "film-fin1f1",
@@ -8244,6 +8425,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "chilldp",
     "film-fin1c4",
     "film-fin1c6",
     "film-fin1c7",
@@ -8491,7 +8673,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1f3"
+    "film-fin1f3",
+    "floppa"
    ],
    "tai": null
   },
@@ -8554,7 +8737,6 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "chiyochichi",
     "film-fin1f1",
     "robbierotten"
    ],

@@ -17,7 +17,7 @@ const OUT_DIR = opt('--out', path.join(os.homedir(), 'Desktop/Meme Battles/0. Le
 const { load, norm, publish, latest, keyOf } = require('./record.js');
 
 // tên trong tiêu đề → key meme: lấy defaultName trong CHAR_DEFS (phần trước " - ") + vài tên gọi tắt anh hay dùng
-const G = fs.readFileSync(path.join(ROOT, 'js/game.js'), 'utf8'), DEFS = {};
+const G = require('../x/game-src.js').readGame(ROOT), DEFS = {};
 for (const m of G.matchAll(/(\w+):\s*\{\s*key:'(\w+)',\s*defaultName:'([^']*)'/g)) DEFS[m[2]] = m[3];
 const short = n => n.split(' - ')[0].trim();
 const BY_NAME = {}; for (const k in DEFS) BY_NAME[short(DEFS[k]).toLowerCase()] = k;
