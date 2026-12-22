@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:R;src:url(../font/ReggaeOne-Regular.ttf)}html,body{margin:0;background:transparent}svg{display:block}text{font-family:R}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="4500" height="5400" viewBox="0 0 4500 5400"><g id=root></g></svg><script src=chu.js></script><script>
+// 🐕 Doge + Buff Doge kiểu Stand: haki ĐỎ ĐEN, chữ rải quanh kiểu meme Doge gốc. Khung riêng, không dùng lửa / đá / nứt tím của mèo.
+const goc='file://'+encodeURI(SRC).replace(/#/g,'%23'),s=document.createElement('script');s.src=goc+'/vien.js';s.onload=()=>font().then(async()=>{
+ const H=4180,WW=VIEN.w*H/VIEN.h,X=2250-WW/2,Y=230,cx=2250,cy=2050,r=rng(41),F=v=>v.map(Math.round).join(' ');
+ // ① bùng haki: gai dài ngắn xen kẽ, cạnh lõm như mực bắn
+ const bung=(N,rx,ry,trong,col,sd,vien)=>{const q=rng(sd);let d='';for(let i=0;i<N;i++){const a=i/N*6.2832-1.57,b=(i+.5+(q()-.5)*.35)/N*6.2832-1.57,e=(i+1)/N*6.2832-1.57,k=(i%2?.76:1)*(.86+q()*.14),p=[cx+Math.cos(a)*rx*trong,cy+Math.sin(a)*ry*trong],t=[cx+Math.cos(b)*rx*k,cy+Math.sin(b)*ry*k],u=[cx+Math.cos(e)*rx*trong,cy+Math.sin(e)*ry*trong],m1=[cx+Math.cos((a*2+b)/3)*rx*(trong*.98),cy+Math.sin((a*2+b)/3)*ry*(trong*.98)],m2=[cx+Math.cos((e*2+b)/3)*rx*(trong*.98),cy+Math.sin((e*2+b)/3)*ry*(trong*.98)];d+=(i?'':'M'+F(p))+'Q'+F(m1)+' '+F(t)+'Q'+F(m2)+' '+F(u)}$('path',{d:d+'Z',fill:col,...(vien||{})},root)};
+ bung(34,2140,1990,.80,R,7,{stroke:K,'stroke-width':30,'stroke-linejoin':'round'});bung(30,1880,1760,.78,K,19);bung(26,1700,1600,.80,R,5);
+ // ② sét haki: ít tia, to bản, gãy 3–4 khúc dài rồi nhọn hoắt; ruột đen viền đỏ
+ const set=(x,y,a,L,w,dep,out)=>{const n=4+(r()<.5?1:0),P=[[x,y]];let z=r()<.5?1:-1;for(let i=1;i<=n;i++){z=-z;const s=L/n*(i%2?1.25:.75),q=a+z*(i%2?.28:.95);x+=Math.cos(q)*s;y+=Math.sin(q)*s;P.push([Math.max(100,Math.min(4400,x)),Math.max(100,Math.min(4300,y))]);if(dep&&i==2)set(x,y,a-z*.75,L*.5,w*.55,0,out)}
+  const l=[],k=[];P.forEach((p,i)=>{const o=P[Math.min(i+1,n)],b=P[Math.max(i-1,0)],an=Math.atan2(o[1]-b[1],o[0]-b[0])+1.5708,h=w*(1-i/n);l.push(F([p[0]+Math.cos(an)*h,p[1]+Math.sin(an)*h]));k.unshift(F([p[0]-Math.cos(an)*h,p[1]-Math.sin(an)*h]))});out.push('M'+l.concat(k).join('L')+'Z')};
+ const ve=(D,c,v,w)=>{for(const d of D)$('path',{d,fill:v,stroke:v,'stroke-width':w,'stroke-linejoin':'miter','stroke-miterlimit':3},root);for(const d of D)$('path',{d,fill:c},root)};
+ let D=[];for(const [a,L] of [[-2.35,1500],[-.78,1500],[-2.95,1250],[-.2,1250],[2.85,1300],[.3,1300],[2.35,1500],[.8,1500]])set(cx+Math.cos(a)*1150,cy+Math.sin(a)*1100,a,L,105,1,D);ve(D,K,R,56);
+ // ③ hai con
+ $('image',{href:goc+'/nhan-vat.png',x:X,y:Y,width:WW,height:H},root);
+ // ⑤ chữ rải kiểu meme Doge
+ const lop=(g,f,k)=>{for(const [c,w,o] of [[R,96,40],[K,96,0],[W,14,0]]){const e=$('g',{transform:`translate(${o*k} ${o*k})`},g);f(e,st(c,w*k))}};
+ const cum=(x,y,rot,A,h)=>{const g=$('g',{transform:`translate(${x} ${y}) rotate(${rot})`},root);lop(g,(p,l)=>A.forEach(([t,w],i)=>word(p,t,-w/2,w/2,i*h*1.3,h,0,l)),.52)};
+ cum(850,470,-9,[['SUCH',760],['CALM',860]],235);cum(3680,470,8,[['MUCH',780],['POWER',960]],235);
+ cum(640,3760,-6,[['VERY',640],['ARM',560]],205);cum(3870,3760,6,[['SO',360],['CHILL',760]],205);
+ const T=$('g',{},root);lop(T,(p,l)=>word(p,'WOW',640,3860,5190,740,.14,l),1);
+ // chân Doge nằm đè lên chữ
+ const cl=$('clipPath',{id:'ch'},root);$('rect',{x:X+.33*WW,y:Y+.86*H,width:.36*WW,height:.2*H},cl);$('image',{href:goc+'/nhan-vat.png',x:X,y:Y,width:WW,height:H,'clip-path':'url(#ch)'},root);
+ await hinh();window.ok=1});document.head.appendChild(s);
+</script>

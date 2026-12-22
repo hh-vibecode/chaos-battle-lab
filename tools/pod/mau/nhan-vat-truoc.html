@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:R;src:url(../font/ReggaeOne-Regular.ttf)}html,body{margin:0;background:transparent}svg{display:block}text{font-family:R}</style>
 <svg xmlns="http://www.w3.org/2000/svg" width="4500" height="5400" viewBox="0 0 4500 5400"><g id=root></g></svg><script src=chu.js></script><script>
 const s=document.createElement('script');s.src='file://'+encodeURI(SRC).replace(/#/g,'%23')+'/vien.js';s.onload=()=>font().then(async()=>{
- const H=3800,k=H/VIEN.h,WW=VIEN.w*k,X=2250-WW/2+40,Y=300,cx=X+VIEN.cx*WW,cy=Y+VIEN.cy*H,px=X+.307*WW,py=Y+.539*H,r=rng(77);
+ const H=3800,k=H/VIEN.h,WW=VIEN.w*k,X=2250-WW/2+40,Y=300,cx=X+VIEN.cx*WW,cy=Y+VIEN.cy*H,[tx,ty]=VIEN.tay||[.307,.539],px=X+tx*WW,py=Y+ty*H,r=rng(77);
  const rad=t=>{const i=Math.round(((t/6.28318)%1+1)%1*180)%180;let m=0;for(let d=-3;d<=3;d++)m=Math.max(m,VIEN.R[(i+d+180)%180]);return m*H};
  // ① NỨT KHÔNG GIAN từ bàn tay: tia gãy khúc to → nhọn dần, rẽ nhánh như kính bị đấm; mảnh vỡ dài nhọn bay ra ngoài
  const C=$('g',{fill:V},root),ok=p=>p[0]>70&&p[0]<4430&&p[1]>70&&p[1]<4080;
@@ -20,7 +20,7 @@ const s=document.createElement('script');s.src='file://'+encodeURI(SRC).replace(
  $('image',{href:'file://'+encodeURI(SRC).replace(/#/g,'%23')+'/nhan-vat.png',x:X,y:Y,width:WW,height:H},root);
  // ⑤ câu chốt
  const T=$('g',{transform:'rotate(-3 2250 4700) skewX(-7) translate(570 0)'},root);
- logo(T,(p,l)=>{let x=330;for(const [w,a] of [['THIS',650],['WORLD',930],['SHALL',900],['KNOW',820]]){word(p,w,x,x+a,4360,245,0,l);x+=a+150}},.5);
- logo(T,(p,l)=>word(p,'PAIN',620,3840,5035,540,.12,l));
+ logo(T,(p,l)=>{let x=330;const c=document.createElement('canvas').getContext('2d');c.font='100px R';const cau=VIEN.cau||['THIS','WORLD','SHALL','KNOW'],g=cau.map(w=>c.measureText(w).width),tg=g.reduce((a,b)=>a+b),dai=3750-150*cau.length;for(const [w,a] of cau.map((w,i)=>[w,g[i]/tg*dai])){word(p,w,x,x+a,4360,245,0,l);x+=a+150}},.5);
+ logo(T,(p,l)=>word(p,VIEN.chot||'PAIN',...(VIEN.chotRong||[620,3840]),5035,540,.12,l));
  await hinh();window.ok=1});document.head.appendChild(s);
 </script>

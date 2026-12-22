@@ -17,6 +17,18 @@ description: THIẾT KẾ ẢNH IN ÁO bán POD (Fourthwall, shop MITM) từ mem
 - ⛔ Kem / trắng / đen / xám đậm không đứng một mình trên vải. Chỉ đi CẶP: chữ mặt kem bọc viền đen dày + bóng đỏ, tím; nhân vật, đá có viền đen + viền sáng.
 - Bảng màu nằm sẵn trong `tools/pod/mau/chu.js` (`R`, `V` đứng riêng; `W`, `K` đi cặp).
 
+## 👕 Form chung mỗi mẫu (anh 22/12)
+- ⛔ ANH DUYỆT ẢNH TRƯỚC, gật rồi mới đẩy lên shop.
+- Mặt trước: nhân vật + hiệu ứng chiêu + chữ chốt ở cuối. Mặt sau: logo kênh (`memes-sau.html`). 2 màu áo đen + trắng. 2 loại vải: 1 rẻ, 1 xịn.
+- KHUNG / HIỆU ỨNG / CÁCH ĐẶT CHỮ RIÊNG TỪNG MEME, không bê lại khung của meme trước (mèo = lửa đỏ tím + nứt; Doge = haki đỏ đen + chữ rải kiểu meme gốc, `doge-stand.html`).
+- Dáng nhân vật GIỐNG MEME GỐC nhất. Dạng "Stand": con thường ở trước, con buff đứng sau.
+- `tools/pod/vien.py` = thêm viền sáng + ghi dáng viền (vien.js) sau bước tách nền.
+
+## 🛒 Shop Fourthwall
+- Khoá `~/.config/chaos-battle-lab/fourthwall.txt` (không in, không commit). API: up ảnh `tools/pod/web/up-anh.py`, tạo áo `POST /products` type design (`publishOnCreate:false`, `colors`, `profitMargin`), danh mục áo `/product-templates/page/N`.
+- API KHÔNG sửa được giao diện → trang chủ là khối Custom Code: mẫu `tools/pod/web/trang-chu.html` (Neo-Traditional Japanese) → `dung.js` → anh dán tay.
+- Xem giá vốn từng size trước khi đặt giá bán: Comfort Colors in 2 mặt vốn $21.40.
+
 ## Các bước
 1. **Chốt ý:** nhân vật, chữ, mặt trước / sau, màu áo. Anh nói rồi thì làm luôn.
 2. **Nhân vật (GPT, không tốn tiền):** `bash tools/x/gpt-image.sh "<lệnh>" ra.png --ref <ảnh mẫu> --green`.
@@ -25,7 +37,7 @@ description: THIẾT KẾ ẢNH IN ÁO bán POD (Fourthwall, shop MITM) từ mem
    - Trong lệnh: "flat cel shading, bold ink outline, full body, no effects, no text". Hiệu ứng và chữ làm bằng code.
 3. **Tách nền:** `python3 tools/pod/tach.py ra.png nhan-vat.png` (phóng nét ×4, mép cứng, khử xanh).
 4. **Soát cận mặt.** Mắt / chi tiết nhỏ GPT vẽ sai → vẽ đè bằng PIL. Rinnegan = vòng ĐỒNG TÂM quanh con ngươi, KHÔNG xoắn ốc.
-5. **Dàn trang:** chép mẫu trong `tools/pod/mau/` (`depressed-truoc.html` nhân vật + aura + nứt + chữ dưới; `memes-sau.html` chữ mặt sau), dùng chung `chu.js`.
+5. **Dàn trang:** chép mẫu trong `tools/pod/mau/` (`nhan-vat-truoc.html` nhân vật + aura + nứt + chữ dưới; `memes-sau.html` chữ mặt sau), dùng chung `chu.js`.
    Vết nứt phải nhọn dần + rẽ nhánh như kính vỡ (không đều nét như mạch điện). Font Reggae One (giấy phép OFL, bán được); font khác cũng phải có giấy phép thương mại.
 6. **Xuất + soát:**
    `export NODE_PATH=<thư mục node_modules có playwright>`
