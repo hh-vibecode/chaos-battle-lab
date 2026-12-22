@@ -261,7 +261,7 @@ function _snRoll(f){ const S=f._snS||(f._snS={p:SN_DREAM_P0,used:{},last:false,n
   const left=['hell','heaven'].filter(k=>!S.used[k]);
   if(!S.last && left.length && !snDream && Math.random()<S.p){ const k=left[Math.floor(Math.random()*left.length)]; S.used[k]=true; S.p=SN_DREAM_P0; S.last=true; return k; }
   S.last=false; S.p=Math.min(1,S.p+SN_DREAM_STEP); return null; }
-// bắt đầu: 1s đầu (t<0) chỉ hiện bong bóng báo trước giấc mơ (anh dặn), t=0 mới chuyển cảnh + xiên địch
+// bắt đầu: SN_PRE khung đầu (t<0) chỉ hiện bong bóng báo trước giấc mơ (anh dặn), t=0 mới chuyển cảnh + xiên địch
 function _snStart(f,kind){ f._snDream=kind; snDream={f,kind,t:-SN_PRE,T:kind==='hell'?SN_HELL.T:SN_HEAV.T,vic:[],fx:[]}; return snDream; }
 function _snSetup(D){ const f=D.f, kind=D.kind; playSample('sn_dream',0.8);
   if(kind!=='hell') return;
@@ -285,7 +285,7 @@ function _snSetup(D){ const f=D.f, kind=D.kind; playSample('sn_dream',0.8);
 // hộp vẽ quỷ tư thế p, chân đặt tại (fx,fy) → {x,y,w,h,tip}
 function _snDevilBox(v,p,fx,fy){ const im=SN_DEVIL[p], ar=im.naturalWidth?im.naturalWidth/im.naturalHeight:0.76, h=v.dh, w=h*ar; fx=fx??0; fy=fy??0;
   const x=fx-w/2, y=fy-h, T=SN_TIP[p], tu=v.flip?1-T[0]:T[0]; return {x,y,w,h,fx,fy,tip:{x:x+tu*w,y:y+T[1]*h}}; }
-function _snPose(t){ return t<SN_HELL.lift?0 : t<SN_HELL.dunk-10?1 : t<SN_HELL.rel?2 : 0; }
+function _snPose(t){ return t<SN_HELL.lift?0 : t<SN_HELL.dunk-SN_HELL.fall?1 : t<SN_HELL.rel?2 : 0; }
 function _snEnd(){ const D=snDream; if(!D) return; for(const v of D.vic) if(v.u._snHeld){ v.u._snHeld=false; if(!v.u.dead && v.drop){ v.u.x=v.drop.x; v.u.y=v.drop.y; v.u.vx=0; v.u.vy=0; } }
   if(D.f) D.f._snDream=null; snDream=null; }
 // cảnh mơ đậm dần lúc vào, nhạt dần lúc ra (0..1)
@@ -295,20 +295,20 @@ function _snWorldTick(){ const D=snDream; if(!D) return;
   if(D.f.dead || koWinner){ _snEnd(); return; }
   D.t++; const t=D.t; if(t===0) _snSetup(D); if(t<=0) return;
   if(D.kind==='hell'){
-    if(t===SN_HELL.lift){ playSample('sn_laugh',0.85); playSample('sn_fire',0.55); }
+    if(t===SN_HELL.lift){ playSample('sn_laugh',0.85,1.5); playSample('sn_fire',0.55,1.5); }
     if(t===SN_HELL.dunk){ for(const v of D.vic) if(v.can && !v.u.dead && v.u.type==='beluga') { v.u._belugaPending={dmg:0,msgText:'dont call a doctor. call a priest 💀',msgColor:'#80deea'}; v.u._belugaTypeT=240; v.u.belugaChatTimer=118; }   // 🐳 Beluga bị dìm: nói trong bong bóng chat của nó (đứng yên tới lúc thả ra) — anh 18/11
-      playSample('sn_splash',0.9); playSample('sn_sizzle',0.75,2.1); addShake(6,10); for(const v of D.vic) if(v.can) D.fx.push({k:'splash',x:v.cx,y:v.oilY,t:0,T:26,sd:v.sd,cw:v.cw}); }
-    if(D.fgo && t<=SN_HELL.rel){ const e=Math.min(1,t/24), q=1-Math.pow(1-e,3), f=D.f; f.x=D.fgo.x0+(D.fgo.x-D.fgo.x0)*q; f.y=D.fgo.y0+(D.fgo.y-D.fgo.y0)*q; f.vx=0; f.vy=0; }   // trượt êm ra chỗ trống rồi nằm yên đó
-    const tick30=t>SN_HELL.dunk && t<=SN_HELL.rel && (t-SN_HELL.dunk)%30===0;
+      playSample('sn_splash',0.9); playSample('sn_sizzle',0.75,1.1); addShake(6,10); for(const v of D.vic) if(v.can) D.fx.push({k:'splash',x:v.cx,y:v.oilY,t:0,T:26,sd:v.sd,cw:v.cw}); }
+    if(D.fgo && t<=SN_HELL.rel){ const e=Math.min(1,t/14), q=1-Math.pow(1-e,3), f=D.f; f.x=D.fgo.x0+(D.fgo.x-D.fgo.x0)*q; f.y=D.fgo.y0+(D.fgo.y-D.fgo.y0)*q; f.vx=0; f.vy=0; }   // trượt êm ra chỗ trống rồi nằm yên đó
+    const hitT=t>=SN_HELL.dunk && t<SN_HELL.rel && (t-SN_HELL.dunk)%SN_HELL_EV===0;   // 4 nhịp, nhịp đầu rơi ĐÚNG lúc nhúng (máu tụt ngay khung đó)
     for(const v of D.vic){ const u=v.u; if(u.dead) continue;
       if(v.can && u._snHeld){ const P=_snVicPos(D,v); u.x=P.x; u.y=P.y; u.vx=0; u.vy=0; }
-      if(tick30) u.takeDamage(Math.round(SN_HELL_DPS/2),D.f);   // 80 dame mỗi giây (40 / nửa giây)
+      if(hitT) u.takeDamage(SN_HELL_HIT,D.f);   // 40 dame mỗi 1/4 giây
       if(t===SN_HELL.dunk){ u.burn=Math.max(u.burn||0,300); u._burnDmg=10; u._burnSrc=D.f; } }   // 🔥 nhúng vào là bắt đầu cháy (anh 18/11) — cháy suốt 2s trong vạc + 3s sau khi thả
-    if(tick30) for(const s of _summonFoes(D.f.team)) _summonTakeDamage(s,Math.round(SN_HELL_DPS/2),D.f);   // quân triệu hồi có máu cũng bị thiêu
-    if(t===SN_HELL.rel){ for(const v of D.vic) if(v.u.type==='beluga') v.u._belugaTypeT=undefined;   // trả nhịp gõ bình thường
+    if(hitT) for(const s of _summonFoes(D.f.team)) _summonTakeDamage(s,SN_HELL_HIT,D.f);   // quân triệu hồi có máu cũng bị thiêu
+    if(t===SN_HELL.rel){ for(const v of D.vic) if(v.u.type==='beluga'){ v.u._belugaTypeT=undefined; v.u.belugaChatTimer=Math.min(v.u.belugaChatTimer||0,42); }   // (22/12) còn 42 khung = nửa ĐỌC, câu ở lại thêm 0.7s chứ không gõ lại   // trả nhịp gõ bình thường
       playSample('ep3_glass',0.7); addShake(8,12); for(const v of D.vic) if(v.u._snHeld){ v.u._snHeld=false; v.u.x=v.drop.x; v.u.y=v.drop.y; v.u.vx=0; v.u.vy=0; } D.fx.push({k:'shatter',t:0,T:SN_OUT+4,sd:tick}); }
   } else {
-    if(t===SN_HEAV.beam) playSample('sn_heaven',0.8);
+    if(t===SN_HEAV.beam) playSample('sn_heaven',0.8,1.9);
     if(SN_HEAV.pat.includes(t)){ const f=D.f, h=Math.round(SN_HEAVEN_HEAL/3), amt=Math.min(h,Math.max(0,f.maxHp-f.hp)); if(amt>0){ f.hp+=amt; _matchStats[f.team].healed+=amt; } _healFloat(f.x,f.y-f.size*0.6,f.size,h,f); D.fx.push({k:'pat',t:0,T:16,x:f.x,y:f.y-f.size}); }
     if(t===SN_HEAV.T-SN_OUT) D.fx.push({k:'shatter',t:0,T:SN_OUT+4,sd:tick,soft:true});
   }
@@ -318,9 +318,9 @@ function _snVicPos(D,v){ const t=D.t, s=v.u.size||40;
   if(t<SN_HELL.lift){ const e=Math.min(1,t/(SN_HELL.lift-4)), q=e*e*(3-2*e); return {x:v.x0+(v.st.x-v.x0)*q, y:v.y0+(v.st.y-v.y0)*q}; }   // tự đi tới đầu chĩa
   const up=_snDevilBox(v,1,v.fx,v.fy).tip, fd=SN_FDIR[1], hold={x:up.x-(v.flip?-fd[0]:fd[0])*s*0.85, y:up.y-fd[1]*s*0.85};   // 🔱 tâm meme lùi sau đầu chĩa → mũi chĩa xuyên qua giữa người, ló ra bên kia (anh 18/11)
   if(t<SN_HELL.hold){ const e=(t-SN_HELL.lift)/(SN_HELL.hold-SN_HELL.lift), q=1-Math.pow(1-e,3); return {x:v.st.x+(hold.x+v.off-v.st.x)*q, y:v.st.y+(hold.y-v.st.y)*q}; }   // bị xiên, giật bổng lên
-  if(t<SN_HELL.dunk-10){ const w=t*0.6+v.sd; return {x:hold.x+v.off+Math.sin(w)*s*0.08, y:hold.y+Math.sin(w*1.9)*s*0.05}; }   // giãy trên đầu chĩa, quỷ cười
+  if(t<SN_HELL.dunk-SN_HELL.fall){ const w=t*0.6+v.sd; return {x:hold.x+v.off+Math.sin(w)*s*0.08, y:hold.y+Math.sin(w*1.9)*s*0.05}; }   // giãy trên đầu chĩa, quỷ cười
   const dn={x:v.cx+(v.flip?1:-1)*v.cw*0.12-(v.flip?-SN_FDIR[2][0]:SN_FDIR[2][0])*s*0.45+v.off, y:v.oilY+s*0.3};   // dìm SÂU: chỉ lộ đầu + vai (anh 18/11)   // vẫn bị chĩa cắm xuyên lúc dìm
-  if(t<SN_HELL.dunk){ const e=(t-(SN_HELL.dunk-10))/10; return {x:hold.x+v.off+(dn.x-hold.x-v.off)*e, y:hold.y+(dn.y-hold.y)*e*e}; }   // phập xuống vạc
+  if(t<SN_HELL.dunk){ const e=(t-(SN_HELL.dunk-SN_HELL.fall))/SN_HELL.fall; return {x:hold.x+v.off+(dn.x-hold.x-v.off)*e, y:hold.y+(dn.y-hold.y)*e*e}; }   // phập xuống vạc
   if(t<SN_HELL.rel){ const w=t*0.55+v.sd; return {x:dn.x+Math.sin(w)*s*0.14, y:dn.y+Math.sin(w*1.7)*s*0.07}; }   // giãy giụa trong dầu
   return v.drop; }
 // 🌊 màn hình gợn sóng như nước (vào / ra giấc mơ) — dời từng dải ngang theo hình sin
@@ -374,22 +374,22 @@ function _snOil(ox,oy,rx,ry,front,sd){ ctx.save(); ctx.beginPath(); ctx.ellipse(
     for(let i=0;i<4;i++){ const p=((tick*0.012+i/4)%1), x=ox+(_skH(sd+i*17)-0.5)*rx*1.2+Math.sin(tick*0.05+i)*rx*0.1, y=oy-p*ry*4; ctx.globalAlpha=0.25*(1-p); ctx.beginPath(); ctx.arc(x,y,ry*(0.4+p*0.8),0,Math.PI*2); ctx.fill(); }
     ctx.restore(); } }
 // ☁️ thiên đường: cột sáng + bậc thang thả xuống cạnh Snooze (dưới meme)
-function _snHeavenUnder(D,k){ const f=D.f, t=D.t, bk=Math.max(0,Math.min(1,(t-SN_HEAV.beam+6)/24))*k; if(bk<=0) return;
+function _snHeavenUnder(D,k){ const f=D.f, t=D.t, bk=Math.max(0,Math.min(1,(t-SN_HEAV.beam+6)/12))*k; if(bk<=0) return;
   ctx.save(); ctx.globalCompositeOperation='lighter';
   const w=f.size*2.6*(0.8+0.2*Math.sin(tick*0.1)), g=ctx.createLinearGradient(f.x-w,0,f.x+w,0); g.addColorStop(0,'rgba(255,230,150,0)'); g.addColorStop(0.5,`rgba(255,246,200,${0.55*bk})`); g.addColorStop(1,'rgba(255,230,150,0)');
   ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(f.x-w*0.45,-10); ctx.lineTo(f.x+w*0.45,-10); ctx.lineTo(f.x+w,f.y+f.size); ctx.lineTo(f.x-w,f.y+f.size); ctx.closePath(); ctx.fill();
   for(let i=0;i<10;i++){ const p=((tick*0.01+_skH(i*31))%1), x=f.x+(_skH(i*7)-0.5)*w*1.4, y=f.y+f.size-p*(f.y+f.size); ctx.globalAlpha=bk*(1-p)*0.8; ctx.fillStyle='#fff7d0'; ctx.beginPath(); ctx.arc(x,y,1.5+2*_skH(i*3),0,Math.PI*2); ctx.fill(); }
   ctx.restore();
-  const S=SN_IMG.STAIRS; if(S.naturalWidth){ const sh=Math.min(H*0.42,f.size*6), sw=sh*S.naturalWidth/S.naturalHeight, side=f.x<W/2?1:-1, sy=Math.max(0,Math.min(1,(t-SN_HEAV.beam)/40));
+  const S=SN_IMG.STAIRS; if(S.naturalWidth){ const sh=Math.min(H*0.42,f.size*6), sw=sh*S.naturalWidth/S.naturalHeight, side=f.x<W/2?1:-1, sy=Math.max(0,Math.min(1,(t-SN_HEAV.beam)/18));
     ctx.save(); ctx.globalAlpha=k*sy; ctx.translate(f.x+side*f.size*1.1, f.y+f.size*0.6-(1-sy)*sh*0.6); if(side<0) ctx.scale(-1,1); ctx.drawImage(S,0,-sh,sw,sh); ctx.restore(); } }
 // lớp TRÊN meme: nửa trước vạc + mây u ám (ác mộng) / bàn tay thần xoa đầu (mơ đẹp) / bắn dầu / vỡ ảo cảnh
 function _snDrawOver(){ const D=snDream; if(!D) return; const k=_snScene(D), t=D.t;
   if(D.kind==='hell'){ for(const v of D.vic) if(v.can && !v.u.dead && t>=SN_HELL.dunk-2) _snCauldron(v,k,true);
     // 🔱 chĩa nằm SAU lớp meme (quỷ vẽ dưới meme) — meme che giữa cán, mũi chĩa ló ra bên kia = xuyên qua (anh 18/11: không vẽ đè)
     _snGloom(D.f,k); }
-  else { const f=D.f, H0=SN_IMG.HAND; if(H0.naturalWidth && t>SN_HEAV.pat[0]-36 && t<SN_HEAV.T-SN_OUT+10){   // bàn tay hạ từ trời xuống, xoa 3 cái
-      const hw=f.size*3.2, hh=hw*H0.naturalHeight/H0.naturalWidth, come=Math.min(1,(t-(SN_HEAV.pat[0]-36))/30), go=Math.max(0,(t-(SN_HEAV.T-SN_OUT-6))/16);
-      let pat=0; for(const p of SN_HEAV.pat){ const d=t-p; if(d>=-8&&d<=10) pat=Math.max(pat,d<0?(d+8)/8:1-d/10); }
+  else { const f=D.f, H0=SN_IMG.HAND; if(H0.naturalWidth && t>SN_HEAV.pat[0]-20 && t<SN_HEAV.T-SN_OUT+6){   // bàn tay hạ từ trời xuống, xoa 3 cái
+      const hw=f.size*3.2, hh=hw*H0.naturalHeight/H0.naturalWidth, come=Math.min(1,(t-(SN_HEAV.pat[0]-20))/14), go=Math.max(0,(t-(SN_HEAV.T-SN_OUT-6))/12);
+      let pat=0; for(const p of SN_HEAV.pat){ const d=t-p; if(d>=-6&&d<=9) pat=Math.max(pat,d<0?(d+6)/6:1-d/9); }
       const hy=f.y-f.size*1.05-hh*0.5-(1-come)*H*0.4-go*H*0.4+pat*f.size*0.18, hx=f.x+hw*0.18;
       ctx.save(); ctx.globalAlpha=k*Math.max(0,Math.min(come,1-go)); ctx.shadowColor='rgba(255,236,160,0.9)'; ctx.shadowBlur=24; ctx.drawImage(H0,hx-hw/2,hy-hh/2,hw,hh); ctx.restore(); } }
   for(const F of D.fx){ const q=F.t/F.T;

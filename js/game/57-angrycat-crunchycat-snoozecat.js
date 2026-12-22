@@ -190,8 +190,9 @@ function _ccDrawOver(){ if(!ccKibs.length && !ccFx.length && !fighters.some(f=>f
 // Mỗi lần lăn ra ngủ: tỉ lệ MƠ 20%, mỗi giấc không mơ +10% (mơ xong về lại 20%). Mỗi giấc mơ chỉ 1 lần mỗi trận, không mơ 2 giấc liền.
 // Lúc mơ KHÔNG bắn Zzz — cả sân chuyển cảnh (màn hình gợn sóng như phim lúc nhân vật tưởng tượng) rồi diễn 1 hoạt cảnh:
 //   😈 ÁC MỘNG: Snooze run run, mây đen u ám phủ đầu + nửa mặt. Sân chìm biển lửa địa ngục, mỗi meme địch bị quỷ (3 tư thế GPT vẽ theo ảnh anh gửi)
-//      xiên chĩa nhấc bổng rồi nhúng vạc dầu sôi lõm bõm 2s (80 dame/s + cháy), giãy giụa, chỉ lộ nửa trên → ảo cảnh vỡ tan, về như cũ.
+//      xiên chĩa nhấc bổng rồi nhúng vạc dầu sôi lõm bõm 1s (160 dame + cháy), giãy giụa, chỉ lộ nửa trên → ảo cảnh vỡ tan, về như cũ.
 //   😇 MƠ ĐẸP: bong bóng = mèo Happy nhảy; tia sáng + bậc thang thiên đường thả xuống, bàn tay thần thánh xoa đầu 3 cái → +150 máu.
 const SN_CYC=100, SN_ZCD=17, SN_ZSPD=3.84;   // 😴 (anh 24/11) mọi chiêu NHANH HƠN 20%: ngủ / thức 120→100 khung, bắn Zzz 20→17 khung, Zzz bay 3.2→3.84
-const SN_PRE=60, SN_DREAM_P0=0.2, SN_DREAM_STEP=0.1, SN_HELL_DPS=80, SN_HEAVEN_HEAL=150, SN_IN=30, SN_OUT=26;
-const SN_HELL={T:216, lift:30, hold:50, dunk:76, rel:196}, SN_HEAV={T:180, beam:24, pat:[92,112,132]};
+// ⏱️ (anh 22/12: "speed up, theo quy tắc cảnh cut k quá lâu") cả giấc mơ còn ~nửa: ác mộng 4.6s → 2.5s (từ lúc xiên tới lúc thả 1.5s), mơ đẹp 4s → 2s. TỔNG dame (4 nhịp × 40 = 160 + cháy) và hồi máu (150) GIỮ NGUYÊN.
+const SN_PRE=30, SN_DREAM_P0=0.2, SN_DREAM_STEP=0.1, SN_HELL_HIT=40, SN_HELL_EV=15, SN_HEAVEN_HEAL=150, SN_IN=14, SN_OUT=14;
+const SN_HELL={T:119, lift:16, hold:28, fall:8, dunk:45, rel:105}, SN_HEAV={T:88, beam:6, pat:[30,45,60]};   // khung (60/s): xiên lift → bổng hold → dìm dunk → thả rel
