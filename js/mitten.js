@@ -4,7 +4,7 @@
 // Quân cờ: GPT vẽ 2 bộ (thường + NIGHTMARE), code lo hologram / chuyển động.
 // Bộ chiêu (anh 21/12):
 //   • Có Mittens trong trận → CẢ SÀN kẻ ô thành bàn cờ 8×8 (lớp mặt sàn, dưới meme).
-//   • Trên đầu: danh hiệu "ELO 1". Còn ≤50% máu → đổi thành "GRANDMASTER" (1 lần / trận), quân cờ thức tỉnh dạng NIGHTMARE.
+//   • Trên đầu: danh hiệu "ELO 1". Còn ≤50% máu → đổi thành "GRANDMASTER" (1 lần / trận), mắt đỏ. Thân = "dehydrated Mittens" (video LEVY CHILL, người xem xin, anh 23/12: ELO 1 = dehydrated, GM = dehydrated mắt đỏ), quân cờ thức tỉnh dạng NIGHTMARE.
 //   • Mỗi 3s 1 quân cờ HOLOGRAM hiện trên 1 ô trống: 50% tốt, còn lại mã / tượng / xe / hậu / vua (hiếm dần, dame tăng dần).
 //   • Quân cờ ĐI XUYÊN QUA được khi đứng yên (không chặn ai), chỉ gây dame lúc di chuyển trúng — trúng thì bị đẩy lùi.
 //   • Mỗi 3s mọi quân TỰ ĐI theo luật cờ, cự ly ngẫu nhiên (tốt, vua chỉ 1 ô; mã nhảy chữ L). Trước khi đi: Ô ĐỎ báo đúng các ô sẽ đi qua / tới.
@@ -148,12 +148,14 @@ const MT_SAY = [{ s: 0.75, e: 2.15, txt: 'I conquer as Mittens.' }, { s: 2.35, e
 const _mtWinner = f => typeof koWinner !== 'undefined' && !!koWinner && f.type === 'mitten' && !f.dead;
 function _mtSayNow(f) { if (!_mtWinner(f) || !f._mt) return null; const t = (f._mt.winT || 0) / _egTps(); return MT_SAY.find(q => t >= q.s && t < q.e) || null; }
 function _mtWinTick() { for (const f of fighters) { if (!_mtWinner(f)) continue; const B = _mtS(f); B.winT = (B.winT || 0) + 1; for (const q of MT_SAY) if (B.winT === _mtS2(q.s)) playSample(q === MT_SAY[0] ? 'mt_check' : 'mt_move', 0.8); } }
-function _mtSayDraw(f) { const q = _mtSayNow(f), hb = f._hbLast; if (!q || !hb) return; const u = _mtU(), n = 13 * u, k = Math.min(1, (f._mt.winT / _egTps() - q.s) / 0.14), sc = 0.6 + 0.4 * (1 - Math.pow(1 - k, 3));
+function _mtSayDraw(f) { const q = _mtSayNow(f); if (q) _mtBubble(f, q.txt, Math.min(1, (f._mt.winT / _egTps() - q.s) / 0.14), 2.9); }
+// up = mũi bong bóng cách thanh máu mấy lần cỡ số máu (chừa chỗ danh hiệu / đồng hồ trên đầu)
+function _mtBubble(f, txt, k, up) { const hb = f._hbLast; if (!hb) return; const u = _mtU(), n = 13 * u, sc = 0.6 + 0.4 * (1 - Math.pow(1 - k, 3));
   ctx.save(); ctx.font = `800 ${n}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const w = ctx.measureText(q.txt).width + n * 1.5, h = n * 2, by = hb.hy - (hb.n || 12) * 2.9 - n * 0.6, x = Math.max(w / 2 + 6 * u, Math.min(W - w / 2 - 6 * u, f.x)), tx = Math.max(x - w / 2 + n, Math.min(x + w / 2 - n, f.x));   // by = mũi bong bóng, ngay trên danh hiệu
+  const w = ctx.measureText(txt).width + n * 1.5, h = n * 2, by = hb.hy - (hb.n || 12) * up - n * 0.6, x = Math.max(w / 2 + 6 * u, Math.min(W - w / 2 - 6 * u, f.x)), tx = Math.max(x - w / 2 + n, Math.min(x + w / 2 - n, f.x));   // by = mũi bong bóng, ngay trên danh hiệu
   ctx.translate(tx, by); ctx.scale(sc, sc); ctx.translate(-tx, -by); ctx.globalAlpha = k; ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.roundRect(x - w / 2, by - n * 0.6 - h, w, h, n * 0.4); ctx.fill(); ctx.beginPath(); ctx.moveTo(tx - n * 0.55, by - n * 0.7); ctx.lineTo(tx, by); ctx.lineTo(tx + n * 0.55, by - n * 0.7); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#262421'; ctx.fillText(q.txt, x, by - n * 0.6 - h / 2 + n * 0.04); ctx.restore(); }
+  ctx.fillStyle = '#262421'; ctx.fillText(txt, x, by - n * 0.6 - h / 2 + n * 0.04); ctx.restore(); }
 function _mtFrame(f) { const q = _mtSayNow(f), gm = q ? q === MT_SAY[0] : f._mt && f._mt.gm; return (gm && _mtOk(MT_IMG.gm)) ? MT_IMG.gm : MT_IMG.idle; }
 
 // ───────── VẼ: bàn cờ + ô đỏ + quân cờ (LỚP MẶT SÀN, dưới meme)

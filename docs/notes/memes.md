@@ -642,6 +642,9 @@
   Dựng lại: `tools/x/pvz/` (chép vào thư mục nháp cùng dữ liệu `s/<cây>/`, dragonBones.js + pixi 5.3.12): `up.py a` → Real-ESRGAN ×4 → `up.py b` → `r.js j2.json` (chụp từng khung) → `atlas.py` (lưới 8 cột ô 320). Chọn khung lúc chơi: `_cdvFr`.
 - 🧱 (anh 23/12) Mỗi cây 200 MÁU, óc chó 500 (cả mìn + nấm đang phồng cũng bị đánh được → nấm có thể bị phá trong 1.2s) · cây = VẬT CẢN TẠI CHỖ: không gì đẩy / hút đi, chặn đường cả 2 phe (`_im1/_im2` trong `_bounceFighters`) · các cây KHÔNG dính nhau: `_cdvSpot` quét lưới, khe hở ≥ `CDV_GAP` 0.6 × cỡ Dave. Mìn nổ khi địch tới tầm với (`MELEE_REACH`).
 - Ý tưởng chờ anh: đếm ngược to trên sàn lúc nấm phồng · kèo Crazy Dave Cat × Battle Cat (2 bảng giá đấu nhau).
+## ♟️ Mittens — ngoại hình "dehydrated" (23/12)
+- Người xem xin "dehydrated mittens / evil mittens from LEVY CHILL meme". Anh chốt: ELO 1 = ảnh dehydrated (`MT_IDLE`, cả avatar), GRANDMASTER = dehydrated MẮT ĐỎ (`MT_GM`). Ảnh nguồn trên mạng rất mờ, phóng Real-ESRGAN không nét được → GPT phục chế (giữ y hình, chỉ bỏ mờ). ⛔ Ảnh mờ thì phải làm nét TRƯỚC khi đưa anh xem.
+- KÈO × Duolingo: đồng hồ còn ~1.8s, Duo nói "I teach chess too." rồi mới nổi điên (`DUO_CHESS_AT`, js/game/15-duolingo.js; bong bóng `_mtBubble`). Mittens yếu hơn Duo (~15% thắng / 34 seed); seed 12 sân space: Duo rage 23.0s, Mittens GM 23.1s, Mittens thắng 25.5s.
 ## ⏱️ Crazed Battle Cat — "He doesn't have time" (`crazedbattlecat`, js/crazedbattlecat.js, khối CBC_* / _cbc*) — 23/12 — XONG (Ver 1100)
 - Anh gõ tiêu đề "he's dont have tiime" → sửa thành "He doesn't have time" (CHAR_BLURB_SHORT + chữ bật lên lúc cổng mở, chung kiểu chữ `ucFx 'say'` của Unchill Guy).
 - Anh chốt: không bảng quân, không tiền, không con kiểu Cat God · cổng ở nền ngoài sàn · ĐÚNG 5s 1 lần tay thò ra thả 1 quân · thả càng muộn quân càng mạnh · đồng hồ đếm lên, số căng dần theo mốc.

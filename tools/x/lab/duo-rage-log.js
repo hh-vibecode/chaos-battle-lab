@@ -1,0 +1,4 @@
+// 🦉 Sổ ghi (KHÔNG đổi trận): giây Duolingo nổi điên LAST CHANCE + giây Mittens lên GRANDMASTER. Dùng: sim.js mitten --vs duolingo --inject tools/x/lab/duo-rage-log.js --extra "__director()"
+(() => { const L = window.__drl = {}; const o = window._cmDrawUnder; window._cmDrawUnder = function () { for (const f of fighters) { const d = fighters.find(x => x !== f);
+    if (f._duo && f._duo.chess >= 0 && !L.say) L.say = __vt; if (f._duo && _duoForm(f) === 3 && !L.rage) { L.rage = __vt; L.hp = Math.round(f.hp) + ' vs ' + Math.round(d ? d.hp : 0); } if (f._mt && f._mt.gm && !L.gm) L.gm = __vt; } return o.apply(this, arguments); };
+  window.__director = () => 'nói ' + (L.say || 0).toFixed(1) + ' · RAGE ' + (L.rage || 0).toFixed(1) + ' (duo ' + (L.hp || '-') + ') · GM ' + (L.gm || 0).toFixed(1); })();

@@ -10,6 +10,7 @@
 // Quân triệu hồi có máu ăn đủ chữ + laser như meme.
 const DUO_TPS=60*GAME_SPEED*TIME_SCALE;
 const DUO_TIME=23, DUO_FORM2_AT=12, DUO_FREEZE_EVERY=4, DUO_FREEZE_T=2, DUO_HIT_SEC=0.3;
+const DUO_CHESS_AT=1.8, DUO_CHESS_T=2;
 const DUO_SWEEP_DPS=120, DUO_BIG_DMG=200, DUO_BIG_CD=3;
 // 🖼️ CÁC DẠNG theo đồng hồ (ảnh user gửi, đã tách nền). mul = bù cỡ để THÂN Duo cùng to dù ảnh có hào quang lửa bao quanh;
 //    cy = tâm thân trong ảnh (hào quang bốc lên trên → thân lệch xuống, kéo ảnh lên cho thân đứng đúng chỗ); eyes = mắt laser (u,v)
@@ -84,6 +85,9 @@ function _duoTick(){
         for(let k=0;k<18;k++){ const a=Math.random()*Math.PI*2, sp=1.5+Math.random()*3.5; duoFx.push({k:'shard',x:f.x+(Math.random()-0.5)*f.size,y:f.y+(Math.random()-0.5)*f.size,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,r:3+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-0.5)*0.4,t:0,T:40+Math.random()*20}); } }
       continue; }
     if(D.clock>0) D.clock--;
+    // ♟️ (anh 23/12) KÈO MITTENS: ngay trước lúc hết giờ nổi điên, Duo nói "I teach chess too." (app Duolingo có dạy cờ vua thật) — chỉ hình + tiếng ting, không đổi luật, không dùng Math.random
+    if(D.chess===undefined && D.clock<=DUO_CHESS_AT*DUO_TPS && fighters.some(o=>o.type==='mitten' && !o.dead && o.team!==f.team)){ D.chess=0; playSample('duo_correct',1.0); }
+    if(D.chess>=0 && ++D.chess>DUO_CHESS_T*DUO_TPS) D.chess=-1;
     const form=_duoForm(f);
     if(form!==D.form){ D.form=form;
       if(form===2){ floatTexts.push({x:f.x,y:f.y-f.size-40,text:'⏰ Your streak is about to end…',color:'#ff9600',life:90,big:true}); playSample('vine_boom',0.5); }
@@ -294,5 +298,6 @@ function _duoDrawOver(){
       ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.strokeStyle=col; ctx.lineWidth=2.5;
       ctx.beginPath(); ctx.roundRect?ctx.roundRect(f.x-tw/2,top-11,tw,22,11):ctx.rect(f.x-tw/2,top-11,tw,22); ctx.fill(); ctx.stroke();
       ctx.fillStyle=col; ctx.fillText(txt,f.x,top+1); ctx.restore(); }
+    if(D.chess>=0) _mtBubble(f,'I teach chess too.',Math.min(1,D.chess/(0.14*DUO_TPS)),form<3?3.1:1.6);   // ♟️ bong bóng nằm trên đồng hồ
   }
 }

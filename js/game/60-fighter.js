@@ -5683,7 +5683,7 @@ class Fighter {
       const _dli=Math.floor(tick/10)%DL_FR.length; this._dlFr=_dli; img=DL_FR[_dli].naturalWidth?DL_FR[_dli]:DL_FR[0];
     } else if(this.type==='poordog' && PD_FR[0].naturalWidth){ const _pi=_pdFrame(this); img=PD_FR[_pi].naturalWidth?PD_FR[_pi]:PD_FR[0];   // 🥣 nằm xuống từ từ / đứng dậy
     } else if(this.type==='chiyochichi' && CY_IMG.body.naturalWidth){ img=_cyFrame(this);   // 🟡 thân + 2 tay rời xoay quanh vai (bơi / vẫy tát / vả)
-    } else if(this.type==='mitten' && MT_IMG.idle.naturalWidth){ img=_mtFrame(this);   // ♟️ ảnh gốc · GRANDMASTER mắt đỏ
+    } else if(this.type==='mitten' && MT_IMG.idle.naturalWidth){ img=_mtFrame(this);   // ♟️ "dehydrated Mittens" (LEVY CHILL) · GRANDMASTER mắt đỏ
     } else if(this.type==='unchillguy' && UC_IMG.CHILL.naturalWidth){ img=_ucFrame(this);   // 🐺 Chill Guy thường → bóng mực → chaos
     } else if(this.type==='floppa' && FP_IMG.idle.naturalWidth){ img=_fpFrame(this);   // 🐈 ảnh gốc: thường · há miệng (meow / ăn) · nhe nanh (đánh)
     } else if(this.type==='robbierotten' && ROB_IMG.point.naturalWidth){ img=_robFrame(this);   // 🎺 3 khung hát đổi theo phách · khung đòn lời bài
