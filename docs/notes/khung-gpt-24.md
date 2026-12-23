@@ -12,6 +12,7 @@ Mẫu đã chạy: Unchill Guy dạng CHAOS (`js/unchillguy-chaos.js`, 6 tấm `
    - Tả lại nhân vật bằng chữ (mõm, mắt, quần, giày, vuốt) + "The reference images are ONLY for the design, not for the pose".
 3. **Chạy / động tác tay chân đổi liên tục → tách 2 tấm 12 khung (4x3), mỗi tấm 1 sải**, tả tay gần / tay xa / 2 chân ở khung 1, 3, 6, 9, 12. Gộp 24 khung vào 1 tấm thì tay đứng im. Ghép 2 tấm phải lấy theo TỪNG CON (khối liền), cắt theo ô là xén mất ngón tay.
 4. **Cắt vào game:** `tools/x/khung-tu-tam.py` (phóng nét, bỏ xanh, lấp răng dính xanh, ghim bàn chân, sàn bằng nhau, viền màu, in dãy ĐỈNH ĐẦU, `--xem` ra clip 24 hình / giây). `--k` giống nhau cho mọi chuỗi để thân cùng cỡ; tấm khác lưới thì đo chiều dài giày rồi chỉnh (`chay` .863, còn lại .84).
+   Nhân vật CÓ MÀU → thêm `--mau`; tấm biến hình nửa đầu không viền đỏ → `--vien-tu 13`.
 5. **Nhìn đủ 24 khung trên nền tím sân** trước khi nối: đếm tay chân, đầu quay đúng hướng, mảnh rời, cỡ thân.
 
 ## Nối vào game (mẫu `js/unchillguy-chaos.js`)
@@ -24,4 +25,5 @@ Mẫu đã chạy: Unchill Guy dạng CHAOS (`js/unchillguy-chaos.js`, 6 tấm `
 Đã thử 2 lần và bị chê: GPT vẽ hiệu ứng từng khung ("hơi nặng, bớt AI đi"), nét mực code ("m cứ làm kiểu bị vẽ anime, trong khi t cần vfx chuẩn").
 Đúng ý anh: shader tác động lên KHUNG HÌNH THẬT. Hú = sóng âm bóp méo sàn, viền sân, địch + mọi thứ rung. Xem `UQ_FS` trong `js/unchillguy-chaos.js`, gọi qua `VfxGL.shader(...)`.
 - Nhân vật = khung GPT vẽ. Hiệu ứng = shader / hạt / méo không gian. Không gai mực, không tia nhọn kiểu manga, không viền đen quanh hiệu ứng.
+- Cảnh biến hình (vẽ lộ nét AI nhất) → phủ khói / bóng đen đúng đoạn đổi hình, chỉ để lộ dáng (mẫu `UQ_FS.KEN`).
 - Sóng méo phải chừa thanh máu, chữ dưới sân, thân con ra chiêu (`hop()` trong shader).

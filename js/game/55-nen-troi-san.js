@@ -901,6 +901,7 @@ function _camUpdate(){
     _camZ+=(0.7-_camZ)*0.08; _camX+=(W/2-_camX)*0.06; _camY+=(H/2-_camY)*0.06;   // 0.7 = lùi đủ xa để lọt cả 2 con mèo đứng NGOÀI tường
     return;
   }
+  if(typeof _ucCam==='function' && _ucCam()) return;   // 🐺 Unchill Guy đang hoá chaos: đẩy nhẹ vào
   if(fighters.length<2) return;
   // ngắm MỌI người còn sống (2 ở 1vs1, 4 ở Fan Battle). Chết sạch thì giữ khung ở người cuối cùng.
   let _live=fighters.filter(f=>!f.dead);

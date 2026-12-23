@@ -631,6 +631,9 @@
 - ⏱️ (anh 23/12, THAY mốc nửa máu ở trên) HOÁ CHAOS TỰ ĐỘNG khi vào trận đủ 8s (`UC.CHAOS_AT_S`), không cần mất máu. Đang CRASHOUT / bị khống chế thì chờ xong rồi hoá.
 - 💨 (anh 23/12) CHAOS mỗi lần số dame của nó nảy trên địch → +3% (của tốc gốc) MỌI tốc độ, không trần: chạy, nhịp cào, hồi chiêu, tốc ra chiêu, hoạt cảnh. `_ucGain` gọi đúng 2 chỗ nảy số (`_takeDamageCore`, `_summonTakeDamage`), hệ số `_ucM(B)`, số lần `B.st`.
   Tăng tốc chiêu = chạy nhiều bước hơn mỗi nhịp (`A.du`), đừng nhân thẳng `A.t` (các mốc `A.t === n` sẽ bị nhảy qua). Quân triệu hồi có máu cũng tính. Địch đỡ / né, không nảy số thì không cộng.
+- 🐺 (anh 23/12) BIẾN HÌNH CHAOS trọn 1.5s (`UC.BIEN_S` 0.8 + `UC.GAM_S` 0.7), choáng thường không ngắt được: tấm GPT 24 khung `UC_Q_BIEN` (ôm ngực gập người → mực lan → bờm bung → nén xuống → bật lên gầm).
+  Anh dặn "add kèm effect để che nét vẽ AI": thân chìm thành bóng đen + khói đen mạch đỏ bốc quanh người (`UQ_FS.KEN`, chừa thanh máu), sàn bị hút vào (`HUT`), đá bay lên, 3 nhịp tim, máy đẩy nhẹ (`_ucCam`), nổ ra bằng chấn động cũ. Khói KHÔNG xoáy tròn (xoáy là của Kamui). Tiếng `uc_bien` tự tổng hợp + tiếng hú của nó hạ trầm.
+- 🩸 (anh 23/12) SÁT KHÍ ĐỎ (bloodlust) viền quanh người khi ở Chaos, đậm dần theo số lần gây dame (`_uqDam`: 0 lần 0.2 → 10 lần ~0.5 → 30 lần ~0.8), viền trắng của thân cũng ngả đỏ theo. Vẽ trong phép biến đổi của thân (`_uqKhi`, gọi ngay trước viền ở 60-fighter.js) nên không trễ khi lao.
 - Ý tưởng chờ anh: kèo định mệnh Unchill Guy × Chill Guy (gặp chính mình) · × Depressed Cat theo cảnh 1C của phim.
 
 ## 😺👄 Pop Cat (`popcat`, khối `_pop*` trong js/game/14-susdog-berserkcat.js) — làm lại hiệu ứng 23/12

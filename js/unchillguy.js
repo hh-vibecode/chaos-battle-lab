@@ -5,7 +5,7 @@
 // Bộ chiêu (anh: cận chiến + tốc độ, vào trận là Chill Guy chấn đất rồi biến thân; SỐ LÀ TỰ ĐẶT):
 //   • 2 DẠNG (anh: "xài cái unchill guy m vẽ lúc đầu nữa cũng ok"): Chill Guy → UNCHILL (áo rách, khung UC_U_*) → vào trận đủ UC.CHAOS_AT_S giây → CHAOS (khung UC_*).
 //   • MỞ TRẬN 1.25s: Chill Guy đứng đút túi → nhấc chân, mặt vẫn tỉnh bơ → DẬM: nứt sàn, cả sàn rung (dame + choáng ngắn) → bóng đen mắt trắng → UNCHILL.
-//   • ĐỦ 8s TỪ LÚC VÀO TRẬN (anh 23/12, thay mốc nửa máu; 1 lần): khựng 0.15s hoá bóng mực → DẬM lần 2, gầm → CHAOS: nhanh hơn nữa, dame ×1.25, đòn nào cũng ra vết cào.
+//   • ĐỦ 8s TỪ LÚC VÀO TRẬN (anh 23/12, thay mốc nửa máu; 1 lần): BIẾN HÌNH trọn 1.5s (không bị choáng ngắt): 0.8s ôm ngực gập người, khói đen lẫn tia đỏ cuộn quanh (che lúc đổi hình), sàn bị hút vào, đá bay lên, máy đẩy nhẹ → NỔ: dậm lần 2, vọt to gấp đôi, gầm 0.7s → CHAOS: nhanh hơn nữa, dame ×1.25, đòn nào cũng ra vết cào.
 //   • Dạng thường: đi lại như meme khác (nhanh hơn 30%), địch tới gần thì đấm liên tục. KHÔNG lao về địch (anh 23/12). CHAOS mới áp sát địch.
 //   • HÚ mỗi UC.HOWL_S (CHỈ CHAOS, anh 23/12, thay tốc biến cũ): địch bị ghim + hoảng sợ → tan biến, 3 bóng mờ cào 75 mỗi nhát → hiện lại chỗ cũ.
 //   • CRASHOUT mỗi UC.CRASH_S: chaos lao áp sát / dạng thường chỉ nổ khi địch đã trong tầm tay → tràng 9 đòn trong 0.6s, đá văng địch bay vào tường (trúng tường ăn thêm).
@@ -13,7 +13,7 @@
 //   • Thắng trận: đút tay túi quần, chill trở lại.
 // Đồng hồ = bước logic (_egTps()) → sim.js / render-match ra cùng trận. Phần VẼ không dùng Math.random.
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const UC = { CHAOS_AT_S: 8, SPD_UP: 0.03, CHAOS_K: 1.35, CHAOS_SPD: 1.2, CHAOS_SIZE: 2 /* anh 23/12: dạng chaos to gấp đôi (cả hình lẫn vùng va chạm) */, GROW_S: 0.3, HOWL_S: 5, HOWL_T: 0.85, OUT_T: 0.17, CUT_T: 0.31, BACK_T: 0.35, CUT: 75 /* anh 23/12: hú + 3 nhát 75, trọn chiêu 2–2.5s */, INK_S: 0.16, CHILL_S: 0.55, KNEE_S: 0.24, ROAR_S: 0.46, QUAKE: 40, QUAKE_STUN_S: 0.4, SPD: 1.3,
+const UC = { CHAOS_AT_S: 8, SPD_UP: 0.03, CHAOS_K: 1.35, CHAOS_SPD: 1.2, CHAOS_SIZE: 2 /* anh 23/12: dạng chaos to gấp đôi (cả hình lẫn vùng va chạm) */, GROW_S: 0.3, HOWL_S: 5, HOWL_T: 0.85, OUT_T: 0.17, CUT_T: 0.31, BACK_T: 0.35, CUT: 75 /* anh 23/12: hú + 3 nhát 75, trọn chiêu 2–2.5s */, BIEN_S: 0.8, GAM_S: 0.7, BIEN_K: 1.12, CHILL_S: 0.55, KNEE_S: 0.24, ROAR_S: 0.46, QUAKE: 40, QUAKE_STUN_S: 0.4, SPD: 1.3,
   HIT: 16, HIT_S: 0.45, HOWL_FIRST_S: 1.1, CRASH_S: 8, CRASH_FIRST_S: 4,
   FLURRY_N: 9, FLURRY: 8, FLURRY_EVERY: 5, KICK: 35, WALL: 35, FLY_SPD: 15 };
 const UC_VIS = 1.95;            // khung 960×700 → thân cao ~2 lần size
@@ -50,7 +50,8 @@ function _ucTick(f) { const B = _ucS(f);
   const M = _ucM(B); if (B.poseT > 0) B.poseT = Math.max(0, B.poseT - M); if (B.inkT > 0) B.inkT--;
   if (_ucGone(f)) f.stun = 0;   // đã tan thành mực: không còn thân để choáng
   const cc = (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0);
-  if (B.ph === 'chaos' && !B.form && f.hp > 0 && B.age >= _ucT(UC.CHAOS_AT_S) && !cc && !(B.act && B.act.k === 'crash') && !(typeof koWinner !== 'undefined' && koWinner)) { B.ph = 'ink'; B.t = 0; B.act = null; B.pose = null; }   // đủ 8s → chaos (đang CRASHOUT / bị khống chế thì chờ xong)
+  if (B.ph === 'chaos' && !B.form && f.hp > 0 && B.age >= _ucT(UC.CHAOS_AT_S) && !cc && !(B.act && B.act.k === 'crash') && !(typeof koWinner !== 'undefined' && koWinner)) { B.ph = 'bien'; B.t = 0; B.act = null; B.pose = null; B.form = 1; B.S0 = f.size; }   // đủ 8s → chaos (đang CRASHOUT / bị khống chế thì chờ xong)
+  if (B.form && B.ph !== 'chaos' && f.stun > 0 && !(typeof _hardCC === 'function' && _hardCC(f)) && !(typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0)) { f.stun = 0; _ucOpen(f, B); return; }   // đang biến hình: choáng thường không ngắt được → luôn trọn 1.5s
   if (B.ph !== 'chaos') { if (!cc) _ucOpen(f, B); return; }
   B.t++;
   if (cc) { if (typeof _hardCC === 'function' && _hardCC(f)) B.act = null; return; }
@@ -77,7 +78,7 @@ function _ucStrike(f, B, e, dmg, pose, hold, big) { const a = Math.atan2(e.y - f
 function _ucSplat(x, y, a, R, n, big) { ucFx.push({ k: 'chop', x, y, R: R * (big ? 0.85 : 0.6), sd: 1 + n * 1.7, t: 0, T: big ? 20 : 11 }); }   // chớp trúng đòn
 // DẬM ĐẤT biến hình (dùng cho cả 2 lần)
 function _ucStomp(f, B) {
-  B.ph = 'roar'; B.t = 0; const s = f.size, gy = f.y + s * 0.85;
+  B.ph = 'roar'; B.t = 0; const s = B.S0 || f.size, gy = f.y + f.size * 0.85;
     _fdAdd('pit', f.x, gy, s * 1.25, (tick * 31 + 7) >>> 0); addShake(15, 13); playSample('uc_stomp', 1.0);
     { const z = B.form ? s * 2 : s; ucFx.push({ k: 'chop', x: f.x, y: gy, R: z * 2.1, sd: 3, t: 0, T: _ucT(0.42), un: true }, { k: 'chan', x: f.x, y: gy, R: z * 3.4, amp: z * 0.2, rung: z * 0.03, t: 0, T: _ucT(0.55) }); } if (!B.form) ucFx.push({ k: 'say', f, text: "HE'S NOT CHILL ANYMORE", t: 0, T: _ucT(1.15) });
     for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.06 + 0.88 * _ucH(i + 1)), v = (2.2 + 3.4 * _ucH(i + 30)) * _ucU(); ucFx.push({ k: 'rock', i, x: f.x + Math.cos(a) * s * 0.7, y: gy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: _ucH(i + 60) * 6, vr: (_ucH(i + 90) - 0.5) * 0.4, sz: (8 + 10 * _ucH(i + 12)) * _ucU(), t: 0, T: 40 }); }
@@ -88,10 +89,14 @@ function _ucOpen(f, B) { B.t++; f.vx = f.vy = 0; const e = _ucTarget(f); if (e) 
   if (B.ph === 'chill') { if (B.t === 1) playSample('uc_chill', 1.0); if (B.t >= _ucT(UC.CHILL_S)) { B.ph = 'knee'; B.t = 0; playSample('uc_scratch', 0.7); } return; }
   if (B.ph === 'knee') { if (B.t < _ucT(UC.KNEE_S)) return;
     _ucStomp(f, B); return; }
-  if (B.ph === 'ink') { if (B.t >= _ucT(UC.INK_S)) { B.form = 1; B.S0 = f.size; f.topSpeed *= UC.CHAOS_SPD; B.howl = _ucT(UC.HOWL_FIRST_S); B.crash = Math.max(_ucT(3.8), Math.min(B.crash, _ucT(5))); _ucStomp(f, B); } return; }
+  if (B.ph === 'bien') { const N = _ucT(UC.BIEN_S), p = Math.min(1, B.t / N), foot = f.y + f.size;
+    if (B.t === 1) playSample('uc_bien', 1.0); if (B.t === _ucT(0.1) || B.t === _ucT(0.34) || B.t === _ucT(0.56)) addShake(3 + 4 * p, 5);   // 3 nhịp tim
+    const S = B.S0 * (1 + (UC.BIEN_K - 1) * p * p); f.size = S; [f.x, f.y] = _ucClamp(f, f.x, foot - S);
+    if (B.t % 6 === 3) { const i = Math.floor(B.t / 6), sd = i % 2 ? 1 : -1, s = B.S0; ucFx.push({ k: 'rock', i, x: f.x + sd * s * (0.7 + 1.1 * _ucH(i + 5)), y: f.y + s * (0.9 + 0.35 * _ucH(i + 9)), vx: -sd * 0.25 * _ucU(), vy: -(0.7 + 0.8 * _ucH(i + 21)) * _ucU(), g: -0.035, r: _ucH(i + 60) * 6, vr: (_ucH(i + 90) - 0.5) * 0.12, sz: (5 + 6 * _ucH(i + 12)) * _ucU(), t: 0, T: Math.max(12, N - B.t + 6) }); }   // đá vụn bị nhấc khỏi sàn
+    if (B.t >= N) { f.topSpeed *= UC.CHAOS_SPD; B.howl = _ucT(UC.HOWL_FIRST_S); B.crash = Math.max(_ucT(3.8), Math.min(B.crash, _ucT(5))); _ucStomp(f, B); } return; }
   if (B.ph === 'roar' && B.form && B.t <= _ucT(UC.GROW_S)) { const k = B.t / _ucT(UC.GROW_S), c = k - 1, z = 1 + 2.2 * c * c * c + 1.2 * c * c;   // lớn vọt lên rồi khựng về đúng cỡ (vọt quá đà nhẹ), chân giữ nguyên chỗ
-    const S = B.S0 * (1 + (UC.CHAOS_SIZE - 1) * z), foot = f.y + f.size; f.size = S; [f.x, f.y] = _ucClamp(f, f.x, foot - S); }
-  if (B.ph === 'roar' && B.t >= _ucT(UC.ROAR_S)) { B.ph = 'chaos'; B.t = 0; if (!B.form) f.topSpeed *= UC.SPD; } }
+    const S = B.S0 * (UC.BIEN_K + (UC.CHAOS_SIZE - UC.BIEN_K) * z), foot = f.y + f.size; f.size = S; [f.x, f.y] = _ucClamp(f, f.x, foot - S); }
+  if (B.ph === 'roar' && B.t >= _ucT(B.form ? UC.GAM_S : UC.ROAR_S)) { B.ph = 'chaos'; B.t = 0; if (!B.form) f.topSpeed *= UC.SPD; } }
 
 // 🌕 HÚ → TAN BIẾN → 3 NHÁT CÀO (anh 23/12, chỉ CHAOS, mỗi 5s, trọn chiêu ~2.3s): ngửa cổ hú, địch bị GHIM tại chỗ + hoảng sợ → thân tan thành mực → 3 bóng mờ cắt qua địch từ 3 hướng, mỗi nhát đúng 75 dame → hiện lại ĐÚNG CHỖ CŨ.
 // f.x, f.y không hề đổi suốt chiêu (thanh máu đứng yên); lúc đã tan thì không gì đánh trúng (_ucGone).
@@ -133,7 +138,7 @@ function _ucLaunch(f, e, a) { if (e.dead || e.hp <= 0) return;
 
 // ───────── THẾ GIỚI (mỗi bước, trước _bounceFighters)
 function _ucWorldTick() {
-  for (let i = ucFx.length - 1; i >= 0; i--) { const q = ucFx[i]; if (q.k === 'rock') { q.x += q.vx; q.y += q.vy; q.vy += 0.28 * _ucU(); q.r += q.vr; } if ((q.t += q.sp || 1) >= q.T) ucFx.splice(i, 1); }
+  for (let i = ucFx.length - 1; i >= 0; i--) { const q = ucFx[i]; if (q.k === 'rock') { q.x += q.vx; q.y += q.vy; q.vy += (q.g || 0.28) * _ucU(); q.r += q.vr; } if ((q.t += q.sp || 1) >= q.T) ucFx.splice(i, 1); }
   for (const v of fighters) { const F = v._ucFear; if (!F) continue; const A = F.own && F.own._uc && F.own._uc.act; F.t++;   // 😱 bị tiếng hú ghim: khống chế cứng tới hết nhát cào thứ 3
     if (v.dead || v.hp <= 0 || !F.own || F.own.dead || !A || A.k !== 'howl' || A.e !== v || F.t > _ucT(2.6)) { v._ucFear = null; continue; }
     v.x = F.x; v.y = F.y; v.vx = v.vy = 0; v.stun = Math.max(v.stun || 0, 2); }
@@ -146,7 +151,7 @@ function _ucWorldTick() {
         _ucSplat(v.x + Math.cos(F.a) * m * 0.8, v.y + Math.sin(F.a) * m * 0.8, F.a + Math.PI, (v.size || 20) * 2.9, 3, true); } } } }
 
 // game hỏi: đang tự lo vị trí? → bỏ qua đi lại thường
-function _ucFront(f) { const B = f._uc; return !!(B && !f.dead && (B.act || B.poseT > 0 || B.ph === 'ink' || B.ph === 'roar')); }
+function _ucFront(f) { const B = f._uc; return !!(B && !f.dead && (B.act || B.poseT > 0 || B.ph === 'bien' || B.ph === 'roar')); }
 function _ucMove(f) { const B = _ucS(f); if (f._entryTimer > 0) return false; return B.ph !== 'chaos' || !!B.act; }
 // CHAOS: áp sát địch, không lượn vòng (dạng thường đi lại như meme khác)
 function _ucSteer(f) { const B = f._uc, e = B && B.form && B.ph === 'chaos' ? _ucTarget(f) : null; if (!e || (f.stun || 0) > 0 || _hitMul(f) > 1.2) return;
@@ -154,7 +159,7 @@ function _ucSteer(f) { const B = f._uc, e = B && B.form && B.ph === 'chaos' ? _u
 
 // ───────── KHUNG + DÁNG
 function _ucWon(f) { if (typeof koWinner === 'undefined' || koWinner !== f) return false; const B = f._uc; if (!B.winT) B.winT = performance.now(); return performance.now() - B.winT > 550; }
-function _ucKey(f) { const B = f._uc; if (!B || B.ph === 'chill') return 'CHILL'; if (B.ph === 'knee') return B.t > _ucT(UC.KNEE_S) - 4 ? 'KNEE_INK' : 'KNEE'; if (B.ph === 'ink') return 'U_IDLE_INK'; if (_ucWon(f)) return 'CHILL';
+function _ucKey(f) { const B = f._uc; if (!B || B.ph === 'chill') return 'CHILL'; if (B.ph === 'knee') return B.t > _ucT(UC.KNEE_S) - 4 ? 'KNEE_INK' : 'KNEE'; if (B.ph === 'bien') return 'U_IDLE_INK'; if (_ucWon(f)) return 'CHILL';
   const D = k => B.form ? k : UC_U[k]; if (B.ph === 'roar') return D('ROAR') + (B.t < 7 ? '_INK' : ''); return D(B.poseT > 0 && B.pose ? B.pose : 'IDLE'); }   // vừa biến: chớp bóng mực mắt trắng
 function _ucFrame(f) { if (typeof _ukOn === 'function' && _ukOn(f)) return _ukFrame(f); if (_ucGone(f)) return UC_BLANK || (UC_BLANK = Object.assign(_rgCanvas(960, 700), { _ucv: true })); if (typeof _urOn === 'function' && _urOn(f)) return _urFrame(f); const im = UC_IMG[_ucKey(f)]; return _ucOk(im) ? im : UC_IMG.CHILL; }
 let UC_BLANK = null;
@@ -164,7 +169,7 @@ function _ucPose(f) { if (typeof _hardCC === 'function' && _hardCC(f)) return f.
 function _ucPose0(f) { const B = f._uc; if (!B) return null; const fc = B.fl ? -1 : 1, s = f.size, now = performance.now() / 1000;
   if (B.ph === 'chill') return [1, 1 + 0.012 * Math.sin(now * 5), 0, 0, 0];
   if (B.ph === 'knee') { const k = B.t / _ucT(UC.KNEE_S); return [1 - 0.03 * k, 1 + 0.05 * k, -fc * s * 0.05 * k, -s * 0.10 * k, -0.09 * fc * k]; }
-  if (B.ph === 'ink') return [1, 1, (B.t % 4 < 2 ? 1 : -1) * s * 0.03, 0, 0];
+  if (B.ph === 'bien') { const p = Math.min(1, B.t / _ucT(UC.BIEN_S)), tim = [0.1, 0.34, 0.56].reduce((v, q) => { const d = B.t / _egTps() - q; return d >= 0 ? Math.max(v, Math.exp(-d * 11)) : v; }, 0); return [1 + 0.05 * tim, 1 + 0.035 * tim, (B.t % 4 < 2 ? 1 : -1) * s * (0.006 + 0.026 * p), 0, 0]; }   // phập phồng theo nhịp tim, run mạnh dần
   if (B.ph === 'roar') { const k = Math.exp(-B.t / 7); return [1 + 0.14 * k, 1 - 0.12 * k, B.t < 26 ? (B.t % 4 < 2 ? 1 : -1) * s * 0.025 : 0, s * 0.10 * k, 0]; }
   if (_ucWon(f)) return [1, 1 + 0.012 * Math.sin(now * 5), 0, 0, 0];
   if (typeof _urOn === 'function' && _urOn(f)) { const k = B.poseT > 0 && B.pose && B.pose !== 'IDLE' ? Math.min(1, B.poseT / 6) : 0; return [1, 1, Math.cos(B.a) * s * 0.18 * k, Math.sin(B.a) * s * 0.18 * k, _urTilt(B) * k]; }   // 🦴 gắn khớp: người tự nghiêng / vươn trong khung, ở đây chỉ dồn nhẹ về phía địch
@@ -179,11 +184,11 @@ function _ucFearX(o) { return o._ucFear ? (o._ucFear.t % 4 < 2 ? 1 : -1) * (o.si
 function _ucFlyRot(o) { return o._ucFly ? o._ucFly.dir * 0.55 : 0; }
 
 // LỚP DƯỚI meme: vệt vuốt theo tay · chớp chấn động lúc dậm · vệt lao
-function _ucDrawUnder() { if (typeof _uqVut === 'function') for (const f of fighters) if (f.type === 'unchillguy') _uqVut(f);
+function _ucDrawUnder() { if (typeof _uqVut === 'function') for (const f of fighters) if (f.type === 'unchillguy') { _uqVut(f); _uqHut(f); }
   for (const q of ucFx) { const k = q.t / q.T;
     if (q.k === 'chop' && q.un) _uqChop(q, k); if (q.k === 'line') _uqLao(q, k); } }
 // LỚP TRÊN meme: sóng méo · vết cắt · chớp trúng đòn · đá văng · chữ
-function _ucDrawOver() { const u = _ucU(); _uqSongDraw();   // sóng méo TRƯỚC, vết cắt + chữ nằm trên cho rõ
+function _ucDrawOver() { const u = _ucU(); for (const f of fighters) if (f.type === 'unchillguy') _uqKen(f); _uqSongDraw();   // sóng méo TRƯỚC, vết cắt + chữ nằm trên cho rõ
   for (const q of ucFx) { const k = q.t / q.T;
     if (q.k === 'slash') _uqCat(q, k); else if (q.k === 'chop' && !q.un) _uqChop(q, k); else if (q.k === 'ghost') _ukGhostDraw(q);
     else if (q.k === 'rock') _fdChunk('floor', q.i, q.x, q.y, q.sz, q.r, k > 0.75 ? (1 - k) / 0.25 : 1);

@@ -35,9 +35,9 @@ const BL_SIT = {
     { when: () => btcCats.some(c => c.cz && c.lv && !c.dead), say: ['why did that one get bigger eyes'] },
   ],
   unchillguy: [
-    { when: e => !!(e._uc && e._uc.ph !== 'chaos'), say: ['hi chill guy', 'why is he lifting his leg'] },
+    { when: e => !!(e._uc && !e._uc.form && e._uc.ph !== 'chaos'), say: ['hi chill guy', 'why is he lifting his leg'] },
     { when: e => !!(e._uc && e._uc.ph === 'chaos' && ucFx.some(q => q.k === 'say' && !q.big)), say: ['bro what happened to chill guy', 'who made him mad', 'the floor just moved??'], red: ['😱🐺 WHO MADE HIM MAD', '🤬💢 PUT UR HANDS BACK IN UR POCKETS'] },
-    { when: e => !!(e._uc && e._uc.form && (e._uc.ph === 'roar' || e._uc.t < 200)), say: ['WHY IS HE A WOLF NOW', 'that is not chill guy anymore', 'he got a mane??'], red: ['😱🐺 NOT CHILL NOT CHILL NOT CHILL', '🤬🌑 WHO GAVE HIM A SECOND FORM'] },
+    { when: e => !!(e._uc && e._uc.form && (e._uc.ph !== 'chaos' || e._uc.t < 200)), say: ['WHY IS HE A WOLF NOW', 'that is not chill guy anymore', 'he got a mane??'], red: ['😱🐺 NOT CHILL NOT CHILL NOT CHILL', '🤬🌑 WHO GAVE HIM A SECOND FORM'] },
     { when: (e, b) => !!b._ucFly, say: ['im flying', 'not the wall not the wall'], red: ['🤬🧱 THE WALL?? REALLY??'] },
     { when: e => !!(e._uc && e._uc.act && e._uc.act.k === 'crash'), say: ['bro is crashing out', 'ow ow ow ow ow'], red: ['😡👊 STOP CRASHING OUT ON ME', '💢🩹 THATS LIKE 9 PUNCHES'] },
     { when: e => !!(e._uc && e._uc.act && e._uc.act.k === 'blitz'), say: ['where did he go', 'pls stop zooming'], red: ['🤬💨 STAND STILL AND FIGHT'] },
