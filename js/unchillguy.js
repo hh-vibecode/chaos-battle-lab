@@ -77,7 +77,7 @@ function _ucSplat(x, y, a, R, n, big) { ucFx.push({ k: 'splat', im: 'SPLAT' + (b
 function _ucStomp(f, B) {
   B.ph = 'roar'; B.t = 0; const s = f.size, gy = f.y + s * 0.85;
     _fdAdd('pit', f.x, gy, s * 1.25, (tick * 31 + 7) >>> 0); addShake(15, 13); playSample('uc_stomp', 1.0);
-    ucFx.push({ k: 'spike', x: f.x, y: gy, t: 0, T: 15, sd: 3 }); ucFx.push({ k: 'ring', x: f.x, y: gy, R: s * 4.6, t: 0, T: 34 }); if (!B.form) ucFx.push({ k: 'say', f, text: "HE'S NOT CHILL ANYMORE", t: 0, T: _ucT(1.15) });
+    ucFx.push({ k: 'spike', x: f.x, y: gy, t: 0, T: 15, sd: 3 }); if (B.form && typeof _uqFx === 'function' && _ucOk(UQ_E.NO)) ucFx.push({ k: 'no', x: f.x, y: gy, R: s * 5.7, t: 0, T: _ucT(1) }); else ucFx.push({ k: 'ring', x: f.x, y: gy, R: s * 4.6, t: 0, T: 34 }); if (!B.form) ucFx.push({ k: 'say', f, text: "HE'S NOT CHILL ANYMORE", t: 0, T: _ucT(1.15) });
     for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.06 + 0.88 * _ucH(i + 1)), v = (2.2 + 3.4 * _ucH(i + 30)) * _ucU(); ucFx.push({ k: 'rock', i, x: f.x + Math.cos(a) * s * 0.7, y: gy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: _ucH(i + 60) * 6, vr: (_ucH(i + 90) - 0.5) * 0.4, sz: (8 + 10 * _ucH(i + 12)) * _ucU(), t: 0, T: 40 }); }
     for (const o of _ucFoes(f)) { _ucDmg(f, o, UC.QUAKE); _ucSoftStun(o, _ucT(UC.QUAKE_STUN_S)); }
 }
@@ -95,7 +95,7 @@ function _ucOpen(f, B) { B.t++; f.vx = f.vy = 0; const e = _ucTarget(f); if (e) 
 // f.x, f.y không hề đổi suốt chiêu (thanh máu đứng yên); lúc đã tan thì không gì đánh trúng (_ucGone).
 function _ucGone(f) { const A = f && f._uc && f._uc.act; return !!(A && A.k === 'howl' && (A.ph === 'cut' || (A.ph === 'out' && A.t > 4))); }
 function _ucHowl(f, B, e) { B.howl = _ucT(UC.HOWL_S); B.crash = Math.max(B.crash, _ucT(UC.HOWL_T + UC.OUT_T + UC.CUT_T * 3 + UC.BACK_T + 0.5)); B.act = { k: 'howl', ph: 'howl', t: 0, e, n: 0 }; _ucFace(B, e.x - f.x); B.a = Math.atan2(e.y - f.y, e.x - f.x); B.pose = null; B.poseT = 0;
-  playSample('uc_howl', 1.0); ucFx.push({ k: 'wail', f, t: 0, T: _ucT(UC.HOWL_T) });
+  playSample('uc_howl', 1.0); ucFx.push({ k: 'wail', f, t: 0, T: _ucT(0.2 + 1) });
   if (fighters.includes(e) && !(typeof _ccImmune === 'function' && _ccImmune(e))) e._ucFear = { own: f, x: e.x, y: e.y, t: 0 }; }
 function _ucHowlStep(f, B) { const A = B.act, e = A.e; A.t++; f.vx = f.vy = 0; const go = ph => { A.ph = ph; A.t = 0; }, ok = _ucFoeOk(e, f);
   if (A.ph === 'howl') { if (A.t % 7 === 1) addShake(3, 4); if (!ok) { B.act = null; return; } if (A.t >= _ucT(UC.HOWL_T)) { go('out'); playSample('uc_dash', 0.7); } return; }
@@ -184,9 +184,10 @@ function _ucDrawFloor() { for (const q of ucFx) { if (q.k !== 'spike') continue;
         ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + Math.cos(a - hw) * r1 * 0.55, q.y + Math.sin(a - hw) * r1 * 0.55); ctx.lineTo(q.x + Math.cos(a) * r1, q.y + Math.sin(a) * r1); ctx.lineTo(q.x + Math.cos(a + hw) * r1 * 0.55, q.y + Math.sin(a + hw) * r1 * 0.55); ctx.closePath(); ctx.fill(); } }
     ctx.restore(); } }
 // LỚP DƯỚI meme: vạch lao mỏng như dao cạo (đuôi tan dần đuổi theo đầu) · nét mực toả quanh chỗ dậm
-function _ucDrawUnder() {
+function _ucDrawUnder() { if (typeof _uqVut === 'function') for (const f of fighters) if (f.type === 'unchillguy') _uqVut(f);
   for (const q of ucFx) { const k = q.t / q.T;
     if (q.k === 'ring' && _ucOk(UC_FXI.RING)) { const im = UC_FXI.RING, z = q.R * (0.55 + 0.45 * (1 - Math.pow(1 - Math.min(1, k * 2.4), 3))), h = z * im.naturalHeight / im.naturalWidth; ctx.save(); ctx.globalAlpha *= k > 0.55 ? (1 - k) / 0.45 : 1; ctx.drawImage(im, q.x - z / 2, q.y - h / 2, z, h); ctx.restore(); }
+    if (q.k === 'no') _uqFx(ctx, 'NO', k * 24, q.x - q.R / 2, q.y - q.R * 0.93, q.R);   // 🖤 mực trào lên sau lưng lúc hoá chaos
     if (q.k === 'line' && _ucOk(UC_FXI.LINE)) { const im = UC_FXI.LINE, iw = im.naturalWidth, ih = im.naturalHeight, dx = q.x1 - q.x0, dy = q.y1 - q.y0, L = Math.hypot(dx, dy) || 1, tl = Math.max(0, Math.min(0.985, Math.pow(Math.max(0, (k - 0.25) / 0.75), 1.4))), hh = q.w * 4.6 * (1 - 0.45 * k);
       ctx.save(); ctx.translate(q.x0, q.y0); ctx.rotate(Math.atan2(dy, dx)); if (q.sd % 2) ctx.scale(1, -1); ctx.drawImage(im, iw * tl, 0, iw * (1 - tl), ih, L * tl, -hh / 2, L * (1 - tl), hh); ctx.restore(); } } }
 // LỚP TRÊN meme: vệt vuốt · mực bắn theo hướng đòn · đá văng · chữ
@@ -197,8 +198,8 @@ function _ucDrawOver() { const u = _ucU();
     else if (q.k === 'splat' && _ucOk(UC_FXI[q.im])) { const im = UC_FXI[q.im], z = q.R * (0.62 + 0.38 * (1 - Math.pow(1 - Math.min(1, k * 2.2), 3))) * (480 / 330), cx = 150 / 480, th = k > 0.45 ? 1 - (k - 0.45) / 0.55 : 1;   // nở nhanh rồi co mảnh lại (không mờ dần kiểu khói)
       ctx.save(); ctx.translate(q.x + Math.cos(q.a) * q.R * 0.35 * (1 - th), q.y + Math.sin(q.a) * q.R * 0.35 * (1 - th)); ctx.rotate(q.a); ctx.scale(1, q.fy * Math.max(0.02, th)); ctx.globalAlpha *= Math.min(1, th * 2.2); ctx.drawImage(im, -z * cx, -z / 2, z, z); ctx.restore(); }
     else if (q.k === 'ghost') _ukGhostDraw(q);
-    else if (q.k === 'wail' && _ucOk(UC_FXI.LINE)) { const V = q.f._bodyVis, R = q.f._uc.crig; if (!V || !R || !R.mo || !(q.f._uc.act && q.f._uc.act.k === 'howl')) continue; const fl = q.f._uc.fl ? -1 : 1, x = V.x + (R.mo[0] / 960 - 0.5) * V.w * fl, y = V.y + (R.mo[1] / 700 - 0.5) * V.h, st = Math.floor(q.t / 4), a0 = fl > 0 ? R.mo[2] : Math.PI - R.mo[2];   // tiếng hú: vạch mực nhọn bật ra khỏi miệng
-      if (q.t < 9) continue; for (let i = 0; i < 5; i++) { const a = a0 + (i - 2) * 0.27 + (_ucH(i * 5 + st) - 0.5) * 0.12, r0 = q.f.size * (0.22 + 0.16 * _ucH(i + st * 3)), L = q.f.size * (0.42 + 0.42 * _ucH(i * 3 + st * 7)), h = L * 0.13; ctx.save(); ctx.translate(x + Math.cos(a) * r0, y + Math.sin(a) * r0); ctx.rotate(a); ctx.drawImage(UC_FXI.LINE, 0, -h / 2, L, h); ctx.restore(); } }
+    else if (q.k === 'wail') { const V = q.f._bodyVis, R = q.f._uc.crig, A = q.f._uc.act; if (!V || !R || !R.mo || q.f.dead || !(A && A.k === 'howl') || typeof _uqFx !== 'function') continue; if (A.ph === 'howl' || !q.x) { q.fl = q.f._uc.fl ? -1 : 1; q.x = V.x + (R.mo[0] / 960 - 0.5) * V.w * q.fl; q.y = V.y + (R.mo[1] / 700 - 0.5) * V.h; }   // 🌕 tiếng hú phụt ra từ miệng, 24 khung
+      const z = q.f.size * 1.75; ctx.save(); ctx.translate(q.x, q.y); ctx.scale(q.fl, 1); ctx.rotate(-0.04); _uqFx(ctx, 'HU', (q.t / _ucT(1) - 0.2) * 24, -z * 0.165, -z * 0.82, z); ctx.restore(); }
     else if (q.k === 'rock') _fdChunk('floor', q.i, q.x, q.y, q.sz, q.r, k > 0.75 ? (1 - k) / 0.25 : 1);
     else if (q.k === 'say' && q.f && !q.f.dead) { const f = q.f, pop = q.t < 5 ? 1.35 - 0.07 * q.t : 1, sz = (q.big ? 27 : 21) * u * pop; ctx.save(); ctx.font = `${Math.round(sz)}px Anton, Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const tw = ctx.measureText(q.text).width / 2 + 6 * u;
       const x = Math.max(tw, Math.min(W - tw, f.x)) + (_ucH(Math.floor(q.t / 3)) - 0.5) * 2.4 * u, y = Math.min(H - 14 * u, ((V => V ? V.y + Math.abs(V.h) * 0.36 : f.y + f.size * 1.5)(f._bodyVis)) + 14 * u) + (_ucH(Math.floor(q.t / 3) + 40) - 0.5) * 2 * u; ctx.globalAlpha *= k > 0.8 ? (1 - k) / 0.2 : 1;

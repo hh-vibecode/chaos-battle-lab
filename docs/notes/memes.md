@@ -623,6 +623,7 @@
   Mỗi 5s chaos HÚ (`_ucHowl` / `_ucHowlStep`, trọn chiêu ~2.3s): hú 0.85s, địch bị ghim + hoảng sợ (`e._ucFear`, nằm trong `_hardCC`) → tan thành bóng đen → 3 bóng mờ cắt qua địch, mỗi nhát ĐÚNG 75 (không nhân ×dame chaos) → hiện lại đúng chỗ cũ. Lúc đã tan không ai đánh trúng (`_ucGone`).
   Đòn nào của chaos cũng ra vết cào nhọn (`slash`, `UC_FX_SLASH`). Tiếng hú `uc_howl` = 2 tiếng sói ở myinstants trộn, hạ tông.
 - 🎞️ (23/12, anh chốt "làm png, mỗi chuỗi ít nhất 20 frame, 24fps") CHAOS = GPT VẼ TỪNG KHUNG: 6 chuỗi x 24 khung (rình · chạy · vồ 2 nhát · hú · gầm · trúng đòn), `js/unchillguy-chaos.js` (`UQ.ON`), ảnh `UC_Q_*`, cắt bằng `tools/x/khung-tu-tam.py`. Cách làm + câu lệnh: `docs/notes/khung-gpt-24.md`. Bộ khớp ghép mảnh cũ (`UC_K_*`, bị chê "lộn xộn") đã xoá.
+- 💥 (23/12) Hiệu ứng chaos vẽ từng khung: `UC_E_VUT` (vệt vuốt theo tay, 12 khung) · `UC_E_HU` (tiếng hú phụt từ miệng, 24) · `UC_E_NO` (mực trào sau lưng lúc hoá chaos, 24), khối `UQ_E*` / `_uqVut` trong `js/unchillguy-chaos.js`.
 - 🦴 (23/12) DẠNG ÁO RÁCH vẫn gắn khớp: `js/rig-limb.js` (chi uốn bằng lưới + IK) + `js/unchillguy-rig.js` (`UR.ON`, mảnh `UC_R_*`, cắt bằng `tools/x/rig-cat-manh.py`).
   Bẫy: chỗ gập gắt phải CẮT BỎ phần ảnh vượt tâm cong, ép lại là gối vỡ thành ô trắng · khung bóng mờ đặt `_noOl` để khỏi bị viền trắng · lúc lao phải ngắm vào địch, ngắm chỗ đáp thì tới gần chúi lung tung · sim phải tắt vẽ (`_ukFrame` / `_urFrame`).
 - Thanh máu chaos giữ cỡ thường (to theo thân là che mặt lúc hú).

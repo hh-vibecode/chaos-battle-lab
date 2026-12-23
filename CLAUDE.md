@@ -1,5 +1,8 @@
 # Chaos Battle Lab — luật làm việc (bản gọn 16/11/2026)
 
+🙈 **(anh 23/12, LUẬT ĐẦU TIÊN, áp cho game · pod · phim) KHÔNG HIỆN GÌ LÊN MÀN HÌNH CỦA ANH.** Mọi thứ chạy NGẦM: không bật cửa sổ, không mở thư mục (Explorer / Finder), không mở trình duyệt / video / app, không giành tiêu điểm.
+   Trình duyệt luôn chạy headless; trang nào bắt buộc phải hiện cửa sổ → HỎI anh trước, chờ anh đồng ý mới mở. Làm xong thì trả lời + gắn LINK file ngay trong chat là được. CHỈ mở thư mục / cửa sổ khi anh nhắn yêu cầu mở.
+
 ## 🎬 CHECK TRƯỚC KHI LÀM PHIM — CÁCH LÀM CHỐT 18/12 (anh: cảnh 1G-c1 "ok hơn đó, note lại hết cách làm"; THAY cách 17/12 khoá ảnh đầu + ảnh cuối từng đoạn 2–3s — anh chê "chán đời, bị giới hạn, phải nắn"). Chi tiết + khuôn câu lệnh: `docs/notes/cach-lam-phim-18-12.md`
 0. ⚠️ (anh 18/12 tối "làm tới đâu có lỗi nhớ note lại để sau không bao giờ mắc lại") ĐỌC **SỔ LỖI** (`docs/notes/cach-lam-phim-18-12.md` mục 6) + mục 3b (vì sao key sau 1E tệ) TRƯỚC mỗi câu lệnh / khung. Gặp lỗi mới → ghi thêm 1 dòng vào sổ NGAY trong phiên.
 0. ⚔️/📖 (anh 18/12 tối, "note lại đi") **PHIM CHIA 2 DẠNG:**

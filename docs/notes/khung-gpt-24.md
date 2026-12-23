@@ -19,3 +19,9 @@ Mẫu đã chạy: Unchill Guy dạng CHAOS (`js/unchillguy-chaos.js`, 6 tấm `
 - Đổi chuỗi: mọi chuỗi đứng yên canh cùng điểm giữa 2 giày (`--giay`) → không giật ngang.
 - Thanh máu + sao choáng theo dãy đỉnh đầu, đo từ GIỮA khung. Khống chế cứng = giữ nguyên khung.
 - Ảnh nạp lúc nhân vật vào trận (6 tấm ~4 MB), không bắt mọi trận phải tải.
+
+## Hiệu ứng cũng vẽ từng khung (anh 23/12 "thêm effect nữa là auke")
+- Ảnh mẫu = vài hiệu ứng đang có của chính nhân vật đó trên nền xanh (Chaos: mực đen, lõi trắng, viền đỏ) để cùng nét, cùng bảng màu. Câu lệnh: "ANIME EFFECTS ANIMATION SPRITE SHEET, effect only, no character" + tả từng cụm khung (nhú → bung hết cỡ → rã sợi → còn vài đốm) + "the source point is exactly the same spot in every cell" + "Flat colors only, no gradient, no glow, no smoke, no blur, no grey".
+- Cắt: `tools/x/khung-hieu-ung.py` (giữ màu, giữ vị trí trong ô). Ngắn (vệt vuốt) 12 khung lưới 4x3, dài 24 khung lưới 6x4.
+- Đặt: vệt vuốt ở LỚP DƯỚI thân, chọn khung theo khung của tay (`UQ_VUT`) → mặt không bị che, không dính viền trắng. Tiếng hú bám miệng. Mực trào nằm sau lưng, gói trong sân. Không để hiệu ứng đè thanh máu.
+- Gọn: 3 món cho cả nhân vật (vuốt · hú · biến hình), không thêm hào quang thường trực.

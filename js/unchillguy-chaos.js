@@ -3,7 +3,7 @@
 // rình (thở, lặp) · chạy (2 sải, lặp) · vồ (2 nhát: chém xuống rồi chém ngang) · hú · gầm · trúng đòn. Mặt quay phải, chân ở y 0.95 của ô.
 const UQ = { ON: true, W: 960, H: 700, SS: 1.25, GY: 598, X: 470, O: 512, K: 0.98, FPS: 24, FOOT: 0.95 };   // K: 1 điểm ảnh của ô = bao nhiêu điểm trên khung 960x700 · FPS: 24 hình / giây
 const UQ_IMG = {}, UQ_KEYS = ['RINH', 'CHAY', 'VO', 'HU', 'GAM', 'TRUNG'];
-function _uqLoad() { for (const k of UQ_KEYS) if (!UQ_IMG[k]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_Q_' + k + '.webp'; UQ_IMG[k] = im; } }   // nạp lúc Unchill Guy vào trận (6 tấm ~4 MB, không bắt ai cũng phải tải)
+function _uqLoad() { _uqFxLoad(); for (const k of UQ_KEYS) if (!UQ_IMG[k]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_Q_' + k + '.webp'; UQ_IMG[k] = im; } }   // nạp lúc Unchill Guy vào trận (6 tấm ~4 MB, không bắt ai cũng phải tải)
 let _uqRd = false; const _ukReady = () => { if (_uqRd) return true; _uqLoad(); for (const k of UQ_KEYS) if (!_ucOk(UQ_IMG[k])) return false; return (_uqRd = true); };
 function _ukOn(f) { const B = f._uc; if (UQ.ON && B) _uqLoad(); return !!(UQ.ON && B && B.form && (B.ph === 'chaos' || B.ph === 'roar') && !_ucWon(f) && _ukReady()); }
 // đỉnh đầu từng khung (điểm ảnh trong ô 512, công cụ in ra) → thanh máu luôn nằm trên đầu
@@ -41,6 +41,15 @@ function _uqStep(f, B, R, hurt) { const vx = f.x - R.px, vy = f.y - R.py, sp = M
   set('RINH', 0); adv(); R.i = _uqMod(R.i, 24); }
 
 const _uqCell = (g, k, i) => { const n = Math.max(0, Math.min(23, Math.floor(i))), O = UQ.O, w = O * UQ.K; g.drawImage(UQ_IMG[k], (n % 6) * O, Math.floor(n / 6) * O, O, O, UQ.X - w / 2, UQ.GY - w * UQ.FOOT, w, w); };
+// 💥 HIỆU ỨNG MỰC VẼ TỪNG KHUNG (anh 23/12 "thêm effect nữa là auke") — 3 món: vệt vuốt theo tay · luồng tiếng hú · mực trào lúc biến hình. Cắt bằng tools/x/khung-hieu-ung.py.
+const UQ_E = {}, UQ_EF = { VUT: [4, 12, 480], HU: [6, 24, 384], NO: [6, 24, 448] };   // tên: [số cột, số khung, cỡ ô]
+function _uqFxLoad() { for (const k in UQ_EF) if (!UQ_E[k]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_E_' + k + '.webp'; UQ_E[k] = im; } }
+function _uqFx(g, k, i, x, y, z) { const [C, N, O] = UQ_EF[k], im = UQ_E[k], n = Math.floor(i); if (n < 0 || n >= N || !_ucOk(im)) return false; g.drawImage(im, (n % C) * O, Math.floor(n / C) * O, O, O, x, y, z, z); return true; }
+// khung vồ → khung vệt vuốt: tay còn sau đầu thì vệt mới nhú, tay chạm địch thì vệt đủ vòng, rồi rã dần
+const UQ_VUT = { 3: 0, 4: 2, 5: 3, 6: 4, 7: 6, 8: 7, 9: 8, 10: 9, 13: 0, 14: 2, 15: 3, 16: 4, 17: 6, 18: 7, 19: 8, 20: 9 };
+// vẽ ở LỚP DƯỚI thân (đầu + mặt luôn đè lên vệt, không bị viền trắng), xoay xuôi về phía trước mặt, nghiêng theo người
+function _uqVut(f) { const B = f._uc, R = B && B.crig, V = f._bodyVis; if (!R || !V || f.dead || R.k !== 'VO' || B.ph !== 'chaos' || !_ukOn(f)) return; const v = UQ_VUT[Math.floor(R.i)]; if (v == null) return; const u = Math.abs(V.w) / UQ.W, z = UQ.O * UQ.K * 1.06 * u;
+  ctx.save(); ctx.translate(V.x, V.y); ctx.scale(B.fl ? -1 : 1, 1); ctx.rotate(_ukAim(B) * 0.5); ctx.translate((UQ.X + 62 - UQ.W / 2) * u, (UQ.GY - UQ.O * UQ.K * 0.46 - UQ.H / 2) * u); ctx.rotate(0.42); _uqFx(ctx, 'VUT', v, -z / 2, -z / 2, z); ctx.restore(); }
 function _ukAim(B) { const a = B.fl ? Math.PI - B.a : B.a, r = Math.atan2(Math.sin(a), Math.cos(a)); return Math.max(-0.6, Math.min(0.6, r)); }
 const _ukTilt = B => _ukAim(B) * 0.5 * (B.fl ? -1 : 1);   // cả người nghiêng theo hướng địch lúc vồ
 
