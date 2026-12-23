@@ -621,9 +621,9 @@
 - 📏 (anh 23/12) Dạng chaos TO GẤP ĐÔI (`UC.CHAOS_SIZE`, cả hình lẫn vùng va chạm), lớn dần 0.3s lúc gầm, thắng thì về cỡ cũ. vs Huh Cat 4/5 (seed 2 thua, Huh còn 8).
 - 🌕 (anh 23/12, THAY các dòng BLITZ / số ở trên) DẠNG THƯỜNG KHÔNG ĐƯỢC LAO về địch (đi lại như meme khác, địch vào tầm mới đấm; CRASHOUT đứng tại chỗ) — CHỈ CHAOS lao. BLITZ bỏ hẳn.
   Mỗi 5s chaos HÚ (`_ucHowl` / `_ucHowlStep`, trọn chiêu ~2.3s): hú 0.85s, địch bị ghim + hoảng sợ (`e._ucFear`, nằm trong `_hardCC`) → tan thành bóng đen → 3 bóng mờ cắt qua địch, mỗi nhát ĐÚNG 75 (không nhân ×dame chaos) → hiện lại đúng chỗ cũ. Lúc đã tan không ai đánh trúng (`_ucGone`).
-  Đòn nào của chaos cũng ra vết cào nhọn (`slash`, `UC_FX_SLASH`). Tiếng hú `uc_howl` = 2 tiếng sói ở myinstants trộn, hạ tông.
+  Đòn nào của chaos cũng ra vết cào nhọn (`slash`). Tiếng hú `uc_howl` = 2 tiếng sói ở myinstants trộn, hạ tông.
 - 🎞️ (23/12, anh chốt "làm png, mỗi chuỗi ít nhất 20 frame, 24fps") CHAOS = GPT VẼ TỪNG KHUNG: 6 chuỗi x 24 khung (rình · chạy · vồ 2 nhát · hú · gầm · trúng đòn), `js/unchillguy-chaos.js` (`UQ.ON`), ảnh `UC_Q_*`, cắt bằng `tools/x/khung-tu-tam.py`. Cách làm + câu lệnh: `docs/notes/khung-gpt-24.md`. Bộ khớp ghép mảnh cũ (`UC_K_*`, bị chê "lộn xộn") đã xoá.
-- 💥 (23/12) Hiệu ứng chaos vẽ từng khung: `UC_E_VUT` (vệt vuốt theo tay, 12 khung) · `UC_E_HU` (tiếng hú phụt từ miệng, 24) · `UC_E_NO` (mực trào sau lưng lúc hoá chaos, 24), khối `UQ_E*` / `_uqVut` trong `js/unchillguy-chaos.js`.
+- 🌊 (23/12, anh "cần vfx chuẩn, hú thì tạo sóng âm và rung xung quanh") Hiệu ứng Unchill Guy = SHADER, khối `UQ_FS` / `_uqSong` / `_uqVut` / `_uqCat` / `_uqChop` trong `js/unchillguy-chaos.js`: hú = sóng áp suất toả theo hướng địch, méo + rung cả khung · cào = vệt nhoè đỏ thẫm + 3 vết cắt sáng · dậm biến hình + cú kết = 1 nhịp chấn động. Đã bỏ toàn bộ ảnh mực `UC_FX_*`.
 - 🦴 (23/12) DẠNG ÁO RÁCH vẫn gắn khớp: `js/rig-limb.js` (chi uốn bằng lưới + IK) + `js/unchillguy-rig.js` (`UR.ON`, mảnh `UC_R_*`, cắt bằng `tools/x/rig-cat-manh.py`).
   Bẫy: chỗ gập gắt phải CẮT BỎ phần ảnh vượt tâm cong, ép lại là gối vỡ thành ô trắng · khung bóng mờ đặt `_noOl` để khỏi bị viền trắng · lúc lao phải ngắm vào địch, ngắm chỗ đáp thì tới gần chúi lung tung · sim phải tắt vẽ (`_ukFrame` / `_urFrame`).
 - Thanh máu chaos giữ cỡ thường (to theo thân là che mặt lúc hú).

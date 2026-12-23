@@ -20,8 +20,6 @@ const UC_IMG = {};
 for (const k of ['U_IDLE', 'U_DASH', 'U_PUNCH', 'U_KICK', 'U_UPPER', 'U_STOMP', 'U_STOMP_INK', 'U_IDLE_INK', 'CHILL', 'KNEE', 'KNEE_INK', 'ROAR_INK', 'IDLE', 'DASH', 'PUNCH', 'KICK', 'CLAW', 'ROAR']) {
   const im = new Image(); im._noMask = true; im._ucv = true; im.onload = () => { im._crop = { sx: 0, sy: 0, sw: im.naturalWidth, sh: im.naturalHeight }; };
   im.src = 'assets/img/unchillguy/UC_' + k + '.webp'; UC_IMG[k] = im; }
-// 🖌️ hiệu ứng = NÉT CỌ MỰC dựng sẵn từng sợi (tools/x/uc-ink.py): mực đen, lõi trắng, mép đỏ như cảnh 2B
-const UC_FXI = {}; for (const k of ['SLASH', 'LINE', 'SPLAT1', 'SPLAT2', 'SPLAT3', 'RING']) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_FX_' + k + '.webp'; UC_FXI[k] = im; }
 const UC_U = { IDLE: 'U_IDLE', DASH: 'U_DASH', PUNCH: 'U_PUNCH', KICK: 'U_KICK', CLAW: 'U_UPPER', ROAR: 'U_STOMP' };   // dáng của dạng áo rách ứng với từng dáng chaos
 let ucFx = [];   // vạch mực · vệt cào · mực bắn · gai trắng dưới sàn · đá văng · chữ
 
@@ -68,16 +66,16 @@ function _ucTick(f) { const B = _ucS(f);
 // 1 đòn trúng: dáng + dame + mực bắn + tiếng
 function _ucStrike(f, B, e, dmg, pose, hold, big) { const a = Math.atan2(e.y - f.y, e.x - f.x); B.a = a; _ucFace(B, e.x - f.x); _ucSet(B, pose, hold);
   _ucDmg(f, e, dmg); B.sn = (B.sn || 0) + 1; const s = e.size || 20;
-  const cl = !!B.form; if (cl) ucFx.push({ k: 'slash', x: e.x, y: e.y, a: a + [0.45, -0.45, 0.95, -0.85][B.sn % 4], fy: B.sn % 2 ? 1 : -1, R: s * (big ? 2.3 : 1.7), t: 0, T: big ? 19 : 14 });   // 🐾 (anh 23/12) chaos: đòn NÀO cũng ra vết cào nhọn
+  const cl = !!B.form; if (cl) { ucFx = ucFx.filter(q => q.k !== 'slash'); ucFx.push({ k: 'slash', x: e.x, y: e.y, a: a + [0.45, -0.45, 0.95, -0.85][B.sn % 4], fy: B.sn % 2 ? 1 : -1, R: s * (big ? 1.7 : 1.25), t: 0, T: big ? 16 : 11 }); }   // 🐾 (anh 23/12) chaos: đòn NÀO cũng ra vết cào nhọn · mỗi lúc chỉ 1 vết, không chồng (đòn dồn dập là rối)
   if (!cl || big) _ucSplat(e.x - Math.cos(a) * s * 0.35, e.y - Math.sin(a) * s * 0.35, a, s * (big ? 2.7 : 1.5), B.sn, big);
   playSample('uc_hit' + (1 + B.sn % 3), big ? 0.9 : 0.62); addShake(big ? 9 : 3, big ? 7 : 5); }
 
-function _ucSplat(x, y, a, R, n, big) { ucFx.push({ k: 'splat', im: 'SPLAT' + (big ? 3 : 1 + n % 2), x, y, a, fy: n % 2 ? 1 : -1, R, t: 0, T: big ? 16 : 10, big }); }
+function _ucSplat(x, y, a, R, n, big) { ucFx.push({ k: 'chop', x, y, R: R * (big ? 0.85 : 0.6), sd: 1 + n * 1.7, t: 0, T: big ? 20 : 11 }); }   // chớp trúng đòn
 // DẬM ĐẤT biến hình (dùng cho cả 2 lần)
 function _ucStomp(f, B) {
   B.ph = 'roar'; B.t = 0; const s = f.size, gy = f.y + s * 0.85;
     _fdAdd('pit', f.x, gy, s * 1.25, (tick * 31 + 7) >>> 0); addShake(15, 13); playSample('uc_stomp', 1.0);
-    ucFx.push({ k: 'spike', x: f.x, y: gy, t: 0, T: 15, sd: 3 }); if (B.form && typeof _uqFx === 'function' && _ucOk(UQ_E.NO)) ucFx.push({ k: 'no', x: f.x, y: gy, R: s * 5.7, t: 0, T: _ucT(1) }); else ucFx.push({ k: 'ring', x: f.x, y: gy, R: s * 4.6, t: 0, T: 34 }); if (!B.form) ucFx.push({ k: 'say', f, text: "HE'S NOT CHILL ANYMORE", t: 0, T: _ucT(1.15) });
+    { const z = B.form ? s * 2 : s; ucFx.push({ k: 'chop', x: f.x, y: gy, R: z * 2.1, sd: 3, t: 0, T: _ucT(0.42), un: true }, { k: 'chan', x: f.x, y: gy, R: z * 3.4, amp: z * 0.2, rung: z * 0.03, t: 0, T: _ucT(0.55) }); } if (!B.form) ucFx.push({ k: 'say', f, text: "HE'S NOT CHILL ANYMORE", t: 0, T: _ucT(1.15) });
     for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.06 + 0.88 * _ucH(i + 1)), v = (2.2 + 3.4 * _ucH(i + 30)) * _ucU(); ucFx.push({ k: 'rock', i, x: f.x + Math.cos(a) * s * 0.7, y: gy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: _ucH(i + 60) * 6, vr: (_ucH(i + 90) - 0.5) * 0.4, sz: (8 + 10 * _ucH(i + 12)) * _ucU(), t: 0, T: 40 }); }
     for (const o of _ucFoes(f)) { _ucDmg(f, o, UC.QUAKE); _ucSoftStun(o, _ucT(UC.QUAKE_STUN_S)); }
 }
@@ -103,7 +101,7 @@ function _ucHowlStep(f, B) { const A = B.act, e = A.e; A.t++; f.vx = f.vy = 0; c
   if (A.ph === 'cut') { const N = _ucT(UC.CUT_T); if (!ok && A.t === 1) { go('back'); return; }
     if (A.t === 1) { const a = [0.42, Math.PI - 0.55, -1.25][A.n % 3] * (B.fl ? -1 : 1) + (B.fl ? Math.PI : 0), R = (e.size || 20) * 1.2 + f.size * 1.9; A.a = a;   // bóng lao chéo qua người địch: trái → phải, phải → trái, dưới → trên
       ucFx.push({ k: 'ghost', x0: e.x - Math.cos(a) * R, y0: e.y - Math.sin(a) * R, x1: e.x + Math.cos(a) * R, y1: e.y + Math.sin(a) * R, a, s: f.size, n: A.n, t: 0, T: 17 }); playSample('uc_dash', 0.75); }
-    if (A.t === 5 && ok) { const s = e.size || 20; B.sn = (B.sn || 0) + 1; ucFx.push({ k: 'slash', x: e.x, y: e.y, a: A.a + (A.n % 2 ? 0.5 : -0.5), fy: A.n % 2 ? 1 : -1, R: s * 2.15, t: 0, T: 20 }); _ucSplat(e.x, e.y, A.a, s * 1.9, B.sn, false);
+    if (A.t === 5 && ok) { const s = e.size || 20; B.sn = (B.sn || 0) + 1; ucFx.push({ k: 'slash', x: e.x, y: e.y, a: A.a + (A.n % 2 ? 0.5 : -0.5), fy: A.n % 2 ? 1 : -1, R: s * 1.6, t: 0, T: 16 });
       if (fighters.includes(e)) e.takeDamage(UC.CUT, f); else if (typeof _summonTakeDamage === 'function') _summonTakeDamage(e, UC.CUT, f); playSample('uc_hit' + (1 + A.n % 3), 0.9); addShake(9, 7); }   // đúng 75, không nhân dame chaos
     if (A.t >= N) { A.n++; go(A.n >= 3 ? 'back' : 'cut'); if (A.n >= 3 && e._ucFear) e._ucFear = null; } return; }
   if (A.t === 1 && e && e._ucFear) e._ucFear = null; if (e && ok) _ucFace(B, e.x - f.x);
@@ -121,7 +119,7 @@ function _ucCrashStep(f, B) { const A = B.act, e = A.e; A.t++; f.vx = f.vy = 0;
   if (A.ph === 'flurry') { go(9); _ucSoftStun(e, UC.FLURRY_EVERY + 5);
     if (A.t % UC.FLURRY_EVERY === 1) { _ucStrike(f, B, e, UC.FLURRY, ['PUNCH', 'CLAW', 'PUNCH', 'KICK'][A.n % 4], UC.FLURRY_EVERY + 1, false); e._hrM = 0; if (++A.n >= UC.FLURRY_N) { A.ph = 'wind'; A.t = 0; } } return; }
   if (A.ph === 'wind') { go(9); _ucSoftStun(e, 8); if (A.t === 5) _ucSet(B, 'IDLE', 6); if (A.t < 10) return;
-    const a = B.a; _ucStrike(f, B, e, UC.KICK, 'KICK', 20, true); playSample('uc_fin', 1.0); B.inkT = 6; ucFx.push({ k: 'spike', x: e.x, y: e.y, t: 0, T: 11, sd: 9 });
+    const a = B.a; _ucStrike(f, B, e, UC.KICK, 'KICK', 20, true); playSample('uc_fin', 1.0); B.inkT = 6; ucFx.push({ k: 'chan', x: e.x, y: e.y, R: f.size * 2.4, amp: f.size * 0.15, rung: f.size * 0.03, t: 0, T: _ucT(0.45) });
     _ucLaunch(f, e, a); B.act = null; } }
 // địch bị đá bay (khống chế cứng, tối đa ~0.5s) → đập tường
 function _ucLaunch(f, e, a) { if (e.dead || e.hp <= 0) return;
@@ -176,30 +174,14 @@ function _ucPose0(f) { const B = f._uc; if (!B) return null; const fc = B.fl ? -
 function _ucFearX(o) { return o._ucFear ? (o._ucFear.t % 4 < 2 ? 1 : -1) * (o.size || 20) * 0.022 : 0; }
 function _ucFlyRot(o) { return o._ucFly ? o._ucFly.dir * 0.55 : 0; }
 
-// ───────── VẼ: LỚP MẶT SÀN — gai trắng viền đỏ toả trên nền mực (khung chớp lúc dậm trong phim)
-function _ucDrawFloor() { for (const q of ucFx) { if (q.k !== 'spike') continue; const k = q.t / q.T, u = _ucU(), al = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4, R = Math.hypot(W, H);
-    ctx.save(); ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(0, 0, W, H, FLOOR_R * u); else ctx.rect(0, 0, W, H); ctx.clip(); ctx.globalAlpha *= al; ctx.fillStyle = '#0a090c'; ctx.fillRect(0, 0, W, H);
-    const N = 15, st = Math.floor(q.t / 3); for (let pass = 0; pass < 2; pass++) { ctx.fillStyle = pass ? '#ffffff' : '#d3142a';
-      for (let i = 0; i < N; i++) { const a = (i + 0.7 * _ucH(i * 3 + q.sd + st * 17)) / N * Math.PI * 2, L = R * (0.22 + 0.55 * _ucH(i * 7 + q.sd + st * 29)) * (0.55 + 0.6 * Math.min(1, k * 3)), hw = (0.035 + 0.05 * _ucH(i * 11 + q.sd + st)) * (pass ? 1 : 1.35), r1 = L * (pass ? 0.94 : 1.03);
-        ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + Math.cos(a - hw) * r1 * 0.55, q.y + Math.sin(a - hw) * r1 * 0.55); ctx.lineTo(q.x + Math.cos(a) * r1, q.y + Math.sin(a) * r1); ctx.lineTo(q.x + Math.cos(a + hw) * r1 * 0.55, q.y + Math.sin(a + hw) * r1 * 0.55); ctx.closePath(); ctx.fill(); } }
-    ctx.restore(); } }
-// LỚP DƯỚI meme: vạch lao mỏng như dao cạo (đuôi tan dần đuổi theo đầu) · nét mực toả quanh chỗ dậm
+// LỚP DƯỚI meme: vệt vuốt theo tay · chớp chấn động lúc dậm · vệt lao
 function _ucDrawUnder() { if (typeof _uqVut === 'function') for (const f of fighters) if (f.type === 'unchillguy') _uqVut(f);
   for (const q of ucFx) { const k = q.t / q.T;
-    if (q.k === 'ring' && _ucOk(UC_FXI.RING)) { const im = UC_FXI.RING, z = q.R * (0.55 + 0.45 * (1 - Math.pow(1 - Math.min(1, k * 2.4), 3))), h = z * im.naturalHeight / im.naturalWidth; ctx.save(); ctx.globalAlpha *= k > 0.55 ? (1 - k) / 0.45 : 1; ctx.drawImage(im, q.x - z / 2, q.y - h / 2, z, h); ctx.restore(); }
-    if (q.k === 'no') _uqFx(ctx, 'NO', k * 24, q.x - q.R / 2, q.y - q.R * 0.93, q.R);   // 🖤 mực trào lên sau lưng lúc hoá chaos
-    if (q.k === 'line' && _ucOk(UC_FXI.LINE)) { const im = UC_FXI.LINE, iw = im.naturalWidth, ih = im.naturalHeight, dx = q.x1 - q.x0, dy = q.y1 - q.y0, L = Math.hypot(dx, dy) || 1, tl = Math.max(0, Math.min(0.985, Math.pow(Math.max(0, (k - 0.25) / 0.75), 1.4))), hh = q.w * 4.6 * (1 - 0.45 * k);
-      ctx.save(); ctx.translate(q.x0, q.y0); ctx.rotate(Math.atan2(dy, dx)); if (q.sd % 2) ctx.scale(1, -1); ctx.drawImage(im, iw * tl, 0, iw * (1 - tl), ih, L * tl, -hh / 2, L * (1 - tl), hh); ctx.restore(); } } }
-// LỚP TRÊN meme: vệt vuốt · mực bắn theo hướng đòn · đá văng · chữ
-function _ucDrawOver() { const u = _ucU();
+    if (q.k === 'chop' && q.un) _uqChop(q, k); if (q.k === 'line') _uqLao(q, k); } }
+// LỚP TRÊN meme: sóng méo · vết cắt · chớp trúng đòn · đá văng · chữ
+function _ucDrawOver() { const u = _ucU(); _uqSongDraw();   // sóng méo TRƯỚC, vết cắt + chữ nằm trên cho rõ
   for (const q of ucFx) { const k = q.t / q.T;
-    if (q.k === 'slash' && _ucOk(UC_FXI.SLASH)) { const im = UC_FXI.SLASH, n = im.naturalWidth, z = q.R * 2, h1 = Math.min(1, (q.t + 1) / 4), t0 = Math.max(0, (k - 0.5) / 0.5), y0 = t0 * t0;   // quét xuống trong 4 bước, rồi tan từ đầu nhát
-      if (h1 > y0) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a); ctx.scale(1, q.fy); ctx.drawImage(im, 0, n * y0, n, n * (h1 - y0), -z * 0.47, -z / 2 + z * y0, z, z * (h1 - y0)); ctx.restore(); } }
-    else if (q.k === 'splat' && _ucOk(UC_FXI[q.im])) { const im = UC_FXI[q.im], z = q.R * (0.62 + 0.38 * (1 - Math.pow(1 - Math.min(1, k * 2.2), 3))) * (480 / 330), cx = 150 / 480, th = k > 0.45 ? 1 - (k - 0.45) / 0.55 : 1;   // nở nhanh rồi co mảnh lại (không mờ dần kiểu khói)
-      ctx.save(); ctx.translate(q.x + Math.cos(q.a) * q.R * 0.35 * (1 - th), q.y + Math.sin(q.a) * q.R * 0.35 * (1 - th)); ctx.rotate(q.a); ctx.scale(1, q.fy * Math.max(0.02, th)); ctx.globalAlpha *= Math.min(1, th * 2.2); ctx.drawImage(im, -z * cx, -z / 2, z, z); ctx.restore(); }
-    else if (q.k === 'ghost') _ukGhostDraw(q);
-    else if (q.k === 'wail') { const V = q.f._bodyVis, R = q.f._uc.crig, A = q.f._uc.act; if (!V || !R || !R.mo || q.f.dead || !(A && A.k === 'howl') || typeof _uqFx !== 'function') continue; if (A.ph === 'howl' || !q.x) { q.fl = q.f._uc.fl ? -1 : 1; q.x = V.x + (R.mo[0] / 960 - 0.5) * V.w * q.fl; q.y = V.y + (R.mo[1] / 700 - 0.5) * V.h; }   // 🌕 tiếng hú phụt ra từ miệng, 24 khung
-      const z = q.f.size * 1.75; ctx.save(); ctx.translate(q.x, q.y); ctx.scale(q.fl, 1); ctx.rotate(-0.04); _uqFx(ctx, 'HU', (q.t / _ucT(1) - 0.2) * 24, -z * 0.165, -z * 0.82, z); ctx.restore(); }
+    if (q.k === 'slash') _uqCat(q, k); else if (q.k === 'chop' && !q.un) _uqChop(q, k); else if (q.k === 'ghost') _ukGhostDraw(q);
     else if (q.k === 'rock') _fdChunk('floor', q.i, q.x, q.y, q.sz, q.r, k > 0.75 ? (1 - k) / 0.25 : 1);
     else if (q.k === 'say' && q.f && !q.f.dead) { const f = q.f, pop = q.t < 5 ? 1.35 - 0.07 * q.t : 1, sz = (q.big ? 27 : 21) * u * pop; ctx.save(); ctx.font = `${Math.round(sz)}px Anton, Impact, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const tw = ctx.measureText(q.text).width / 2 + 6 * u;
       const x = Math.max(tw, Math.min(W - tw, f.x)) + (_ucH(Math.floor(q.t / 3)) - 0.5) * 2.4 * u, y = Math.min(H - 14 * u, ((V => V ? V.y + Math.abs(V.h) * 0.36 : f.y + f.size * 1.5)(f._bodyVis)) + 14 * u) + (_ucH(Math.floor(q.t / 3) + 40) - 0.5) * 2 * u; ctx.globalAlpha *= k > 0.8 ? (1 - k) / 0.2 : 1;

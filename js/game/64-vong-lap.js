@@ -964,7 +964,6 @@ function loop(){
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
   _mwlDrawUnder(); // 🦉 bóng đổ lúc bay · dấu chân cú
   _fdDraw();       // 🪨 vết vỡ sàn đá (Blender) — viền gãy, sóng chấn…
-  _ucDrawFloor();  // 🐺 khung chớp gai trắng viền đỏ trên nền mực (dậm đất · cú đá kết)
   _gkDrawUnder();  // 😼🕳️ hố lõi đá sau khi bị nhổ lớp mặt sàn
   _stvDrawUnder(); // ⛏️ lỗ đào trên sàn · vũng dung nham · chân đèn hiệu
   _bbDrawUnder();  // 🐕🦊 lỗ triệu hồi + đầu Doge há mõm (dưới meme)

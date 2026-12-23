@@ -262,5 +262,8 @@
         c.restore(); } }
     function clear(){ if(P){ P.destroy(); P=null; } }
     return {spawn,step,draw,clear,PRESETS:PR}; })();
-  window.VfxGL={ init, aura, drawAura, post, water, bolt, boltSet, puff, filter, fx, parts:PARTS, PRESETS:PRE };
+  // 🔌 shader RIÊNG của 1 meme: VfxGL.shader('tên', thân GLSL có void main() (sẵn NOISE + varying uv), rộng, cao, {uniform: số | [2–4 số]}, ảnh nguồn → sampler2D src) → canvas (vẽ ngay, lần gọi sau ghi đè)
+  function shader(name,fs,w,h,U,src){ if(!init()) return null; const pr=prog('x_'+name,NOISE+fs); gl.useProgram(pr.p); if(src){ gl.activeTexture(gl.TEXTURE0); tex('x_src',src); gl.uniform1i(pr.loc('src'),0); }
+    for(const k in U){ const v=U[k], l=pr.loc(k); if(typeof v==='number') gl.uniform1f(l,v); else gl['uniform'+v.length+'fv'](l,new Float32Array(v)); } return run(pr,w,h); }
+  window.VfxGL={ init, shader, aura, drawAura, post, water, bolt, boltSet, puff, filter, fx, parts:PARTS, PRESETS:PRE };
 })();

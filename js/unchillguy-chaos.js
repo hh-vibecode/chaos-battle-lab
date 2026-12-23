@@ -3,7 +3,7 @@
 // rình (thở, lặp) · chạy (2 sải, lặp) · vồ (2 nhát: chém xuống rồi chém ngang) · hú · gầm · trúng đòn. Mặt quay phải, chân ở y 0.95 của ô.
 const UQ = { ON: true, W: 960, H: 700, SS: 1.25, GY: 598, X: 470, O: 512, K: 0.98, FPS: 24, FOOT: 0.95 };   // K: 1 điểm ảnh của ô = bao nhiêu điểm trên khung 960x700 · FPS: 24 hình / giây
 const UQ_IMG = {}, UQ_KEYS = ['RINH', 'CHAY', 'VO', 'HU', 'GAM', 'TRUNG'];
-function _uqLoad() { _uqFxLoad(); for (const k of UQ_KEYS) if (!UQ_IMG[k]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_Q_' + k + '.webp'; UQ_IMG[k] = im; } }   // nạp lúc Unchill Guy vào trận (6 tấm ~4 MB, không bắt ai cũng phải tải)
+function _uqLoad() { for (const k of UQ_KEYS) if (!UQ_IMG[k]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_Q_' + k + '.webp'; UQ_IMG[k] = im; } }   // nạp lúc Unchill Guy vào trận (6 tấm ~4 MB, không bắt ai cũng phải tải)
 let _uqRd = false; const _ukReady = () => { if (_uqRd) return true; _uqLoad(); for (const k of UQ_KEYS) if (!_ucOk(UQ_IMG[k])) return false; return (_uqRd = true); };
 function _ukOn(f) { const B = f._uc; if (UQ.ON && B) _uqLoad(); return !!(UQ.ON && B && B.form && (B.ph === 'chaos' || B.ph === 'roar') && !_ucWon(f) && _ukReady()); }
 // đỉnh đầu từng khung (điểm ảnh trong ô 512, công cụ in ra) → thanh máu luôn nằm trên đầu
@@ -41,15 +41,46 @@ function _uqStep(f, B, R, hurt) { const vx = f.x - R.px, vy = f.y - R.py, sp = M
   set('RINH', 0); adv(); R.i = _uqMod(R.i, 24); }
 
 const _uqCell = (g, k, i) => { const n = Math.max(0, Math.min(23, Math.floor(i))), O = UQ.O, w = O * UQ.K; g.drawImage(UQ_IMG[k], (n % 6) * O, Math.floor(n / 6) * O, O, O, UQ.X - w / 2, UQ.GY - w * UQ.FOOT, w, w); };
-// 💥 HIỆU ỨNG MỰC VẼ TỪNG KHUNG (anh 23/12 "thêm effect nữa là auke") — 3 món: vệt vuốt theo tay · luồng tiếng hú · mực trào lúc biến hình. Cắt bằng tools/x/khung-hieu-ung.py.
-const UQ_E = {}, UQ_EF = { VUT: [4, 12, 480], HU: [6, 24, 384], NO: [6, 24, 448] };   // tên: [số cột, số khung, cỡ ô]
-function _uqFxLoad() { for (const k in UQ_EF) if (!UQ_E[k]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_E_' + k + '.webp'; UQ_E[k] = im; } }
-function _uqFx(g, k, i, x, y, z) { const [C, N, O] = UQ_EF[k], im = UQ_E[k], n = Math.floor(i); if (n < 0 || n >= N || !_ucOk(im)) return false; g.drawImage(im, (n % C) * O, Math.floor(n / C) * O, O, O, x, y, z, z); return true; }
-// khung vồ → khung vệt vuốt: tay còn sau đầu thì vệt mới nhú, tay chạm địch thì vệt đủ vòng, rồi rã dần
-const UQ_VUT = { 3: 0, 4: 2, 5: 3, 6: 4, 7: 6, 8: 7, 9: 8, 10: 9, 13: 0, 14: 2, 15: 3, 16: 4, 17: 6, 18: 7, 19: 8, 20: 9 };
-// vẽ ở LỚP DƯỚI thân (đầu + mặt luôn đè lên vệt, không bị viền trắng), xoay xuôi về phía trước mặt, nghiêng theo người
-function _uqVut(f) { const B = f._uc, R = B && B.crig, V = f._bodyVis; if (!R || !V || f.dead || R.k !== 'VO' || B.ph !== 'chaos' || !_ukOn(f)) return; const v = UQ_VUT[Math.floor(R.i)]; if (v == null) return; const u = Math.abs(V.w) / UQ.W, z = UQ.O * UQ.K * 1.06 * u;
-  ctx.save(); ctx.translate(V.x, V.y); ctx.scale(B.fl ? -1 : 1, 1); ctx.rotate(_ukAim(B) * 0.5); ctx.translate((UQ.X + 62 - UQ.W / 2) * u, (UQ.GY - UQ.O * UQ.K * 0.46 - UQ.H / 2) * u); ctx.rotate(0.42); _uqFx(ctx, 'VUT', v, -z / 2, -z / 2, z); ctx.restore(); }
+// 🌊 VFX BẰNG SHADER (anh 23/12 "m cứ làm kiểu bị vẽ anime, trong khi t cần vfx chuẩn", "hú thì tạo sóng âm và rung xung quanh") → không gai mực, không nét vẽ. 4 món: sóng âm · vệt vuốt · vết cắt · chớp chấn động. Màu riêng: đỏ thẫm, lõi trắng nóng.
+const UQ_FS = {
+  // sóng áp suất: ép méo khung hình thật (sàn, địch) theo từng vành, mặt sóng bắt sáng như kính + mọi thứ rung bần bật. cone 1 = toả theo hướng miệng, 0 = toả tròn
+  SONG: `uniform sampler2D src; uniform vec2 res,c; uniform float R,t,T,dir,cone,amp,rung,buoc,toc; uniform vec4 b0,b1,b2; float hop(vec2 p,vec4 b){ vec2 d=abs(p-b.xy)-b.zw; return smoothstep(0.,R*.045,length(max(d,0.))+min(max(d.x,d.y),0.)); } void main(){ vec2 px=vec2(uv.x,1.-uv.y)*res, v=px-c; float L=length(v)/R+1e-4; vec2 n=v/(L*R);
+    float ca=dot(n,vec2(cos(dir),sin(dir))), huong=mix(1.,mix(.05,1.,smoothstep(-.15,.85,ca)),cone);
+    float dau=t*toc, duoi=max(0.,t-T)*toc, env=smoothstep(dau,dau-.16,L)*smoothstep(duoi-.04,duoi+.2,L)*pow(clamp(1.-L,0.,1.),.8)*smoothstep(.02,.12,L)*huong*hop(px,b0)*hop(px,b1)*mix(.25,1.,hop(px,b2));
+    float ph=(L-t*toc)/buoc*6.2832, s=sin(ph), nen=s*abs(s), doc=cos(ph);
+    vec2 d=n*nen*amp*env; float r=rung*env; d+=vec2(sin(px.y*.11+t*151.),cos(px.x*.13+t*173.))*r*.5+(vec2(vn(px*.05+t*61.),vn(px*.05+40.-t*53.))-.5)*r*1.6;
+    vec2 q=(px-d)/res, ch=n*env*amp*.22/res; vec3 col=vec3(texture2D(src,vec2(q.x+ch.x,1.-q.y-ch.y)).r,texture2D(src,vec2(q.x,1.-q.y)).g,texture2D(src,vec2(q.x-ch.x,1.-q.y+ch.y)).b);
+    float sang=pow(max(0.,doc),3.)*env, toi=pow(max(0.,-doc),2.)*env; col=col*(1.-toi*.42)+vec3(1.,.93,.95)*sang*.34; float mep=exp(-pow((L-dau+.07)/.035,2.))*huong*(1.-L)*step(L,1.); col+=vec3(1.,.25,.3)*mep*.35;
+    float a=smoothstep(1.,.9,L); gl_FragColor=vec4(col*a,a); }`,
+  // vệt vuốt: 3 cung nhoè chuyển động, đuôi tan mềm, đầu nóng trắng
+  VUOT: `uniform float hd,tl,k; void main(){ vec2 p=(vec2(uv.x,1.-uv.y)-.5)*2.; p.y*=1.06; float r=length(p), a=atan(p.y,p.x); float u=clamp((a-tl)/max(.05,hd-tl),0.,1.), o=smoothstep(tl,tl+.25,a)*smoothstep(hd+.03,hd-.03,a); vec3 col=vec3(0.); float al=0.;
+    for(int i=0;i<3;i++){ float f=float(i), ri=.90-f*.155+.015*sin(a*3.+f), w=(.016+.034*u)*(f==1.?1.25:1.), d=r-ri; w*=d<0.?1.9:.8; float g=exp(-d*d/(w*w)), lo=exp(-d*d/(w*w*.09)), so=.55+.45*vn(vec2(d*90.+f*7.,a*2.5)); float m=pow(u,1.4)*o; col+=vec3(.95,.07,.13)*g*m*so+vec3(1.,.82,.8)*lo*pow(u,2.2)*o; al=max(al,max(g*m*so*.9,lo*pow(u,2.2)*o)); }
+    float man=smoothstep(.45,.72,r)*smoothstep(.95,.86,r)*pow(u,3.)*o*.22; col+=vec3(.8,.05,.1)*man; al=max(al,man); al=clamp(al*k,0.,1.); gl_FragColor=vec4(min(col*k,vec3(al)),al); }`,
+  // vết cắt trên người địch: 3 đường sáng xé qua rồi khép
+  CAT: `uniform float hd,tl,k; void main(){ vec2 p=(vec2(uv.x,1.-uv.y)-.5)*2.; vec3 col=vec3(0.); float al=0.; for(int i=0;i<3;i++){ float f=float(i)-1., L=f==0.?.92:.74, y=(p.y+f*.05)/L*.5+.5, x=p.x-f*.34-.13*(1.-pow(y*2.-1.,2.))+.06; float o=smoothstep(tl-.02,tl+.12,y)*smoothstep(hd+.02,hd-.1,y)*step(0.,y)*step(y,1.), w=.052*sin(3.1416*clamp(y,0.,1.))+.002; float g=exp(-x*x/(w*w*3.2)), lo=exp(-x*x/(w*w*.22)); col+=vec3(.93,.05,.12)*g*o+vec3(1.,.9,.88)*lo*o; al=max(al,max(g*.85,lo)*o); }
+    al=clamp(al*k,0.,1.); gl_FragColor=vec4(min(col*k,vec3(al)),al); }`,
+  // chớp chấn động: lõi nóng + tia năng lượng nhiễu loạn toả ra, tắt nhanh
+  CHOP: `uniform float k,sd; void main(){ vec2 p=(uv-.5)*2.; float r=length(p)+1e-3; vec2 n=p/r; float tia=fbm(n*3.2+vec2(sd,-k*1.4))*fbm(n*8.+vec2(-sd,k*2.)), vuon=.25+.95*(1.-pow(1.-k,3.)); float e=smoothstep(vuon*(.55+tia*1.7),0.,r), lo=exp(-r*r/(.012+.03*k))*(1.-k), tat=pow(1.-k,1.5); vec3 col=mix(vec3(.75,.03,.08),vec3(1.,.55,.5),pow(e,2.2))*e*1.15+vec3(1.,.8,.76)*lo*.9; float al=clamp((e*.85+lo*.8)*tat,0.,1.)*smoothstep(1.,.8,r); gl_FragColor=vec4(min(col*tat*smoothstep(1.,.8,r),vec3(al)),al); }` };
+const _uqGl = (k, n, U) => typeof VfxGL !== 'undefined' && VfxGL.shader ? VfxGL.shader('uc_' + k, UQ_FS[k], n, n, U) : null;
+const _uqE = x => { x = Math.max(0, Math.min(1, x)); return 1 - (1 - x) * (1 - x); };
+const _uqN = z => { const T = ctx.getTransform(); return Math.max(64, Math.min(900, Math.round(z * Math.hypot(T.a, T.b)))); };   // cỡ dựng = cỡ thật trên màn → nét ở mọi độ phân giải
+// 🌊 sóng: chụp vùng quanh tâm → bóp méo → dán lại. o: R (tầm), t (giây), T (giây phát sóng), dir, cone, amp, rung, buoc (khoảng cách 2 vành / R), toc (R mỗi giây)
+let UQ_CV = null; function _uqSong(x, y, o) { if (typeof VfxGL === 'undefined' || !VfxGL.shader) return; const cv = ctx.canvas, T = ctx.getTransform(), sc = Math.hypot(T.a, T.b) || 1, p = T.transformPoint(new DOMPoint(x, y)), R = Math.round(o.R * sc), x0 = Math.max(0, Math.round(p.x - R)), y0 = Math.max(0, Math.round(p.y - R)), w = Math.min(cv.width, Math.round(p.x + R)) - x0, h = Math.min(cv.height, Math.round(p.y + R)) - y0; if (w < 8 || h < 8) return;
+  const c = UQ_CV || (UQ_CV = document.createElement('canvas')); c.width = w; c.height = h; c.getContext('2d').drawImage(cv, x0, y0, w, h, 0, 0, w, h);
+  const hop = (cx, cy, hw, hh) => { const q = T.transformPoint(new DOMPoint(cx, cy)); return [q.x - x0, q.y - y0, hw * sc, hh * sc]; }, xa = [-9999, -9999, 1, 1], mau = fighters.filter(f => !f.dead && f._hpTopY != null).slice(0, 2).map(f => hop(f.x, f._hpTopY + 13 * _ucU(), 26 * _ucU(), 13 * _ucU()));   // thanh máu 2 bên không bị méo (luôn đọc được)
+  const im = VfxGL.shader('uc_SONG', UQ_FS.SONG, w, h, { b0: mau[0] || xa, b1: mau[1] || xa, b2: o.than ? hop(...o.than) : xa, res: [w, h], c: [p.x - x0, p.y - y0], R, t: o.t, T: o.T, dir: o.dir || 0, cone: o.cone ? 1 : 0, amp: o.amp * sc, rung: (o.rung || 0) * sc, buoc: o.buoc, toc: o.toc }, c); if (!im) return; const m = 11 * _ucU(); ctx.save(); ctx.beginPath(); ctx.rect(-m, -m, W + 2 * m, H + 2 * m); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(im, x0, y0); ctx.restore(); }   // chỉ trong sân + viền: chữ dưới sân đứng yên
+// 🐾 vệt vuốt đuổi theo tay, LỚP DƯỚI thân (mặt luôn thoáng). p = số khung từ lúc tay còn sau đầu; chạm địch ở p 1, hết ở p 4.5
+function _uqVut(f) { const B = f._uc, R = B && B.crig, V = f._bodyVis; if (!R || !V || f.dead || R.k !== 'VO' || B.ph !== 'chaos' || !_ukOn(f)) return; const p = R.i - (R.i >= 13 ? 13 : 3); if (p < 0 || p >= 4.5) return;
+  const u = Math.abs(V.w) / UQ.W, z = UQ.O * UQ.K * 1.08 * u, im = _uqGl('VUOT', _uqN(z), { hd: -2.0 + 2.95 * _uqE((p + 0.5) / 1.6), tl: -2.3 + 2.6 * _uqE((p - 0.4) / 3.8), k: p < 1.5 ? 1 : Math.max(0, 1 - (p - 1.5) / 3) }); if (!im) return;
+  ctx.save(); ctx.translate(V.x, V.y); ctx.scale(B.fl ? -1 : 1, 1); ctx.rotate(_ukAim(B) * 0.5); ctx.translate((UQ.X + 58 - UQ.W / 2) * u, (UQ.GY - UQ.O * UQ.K * 0.46 - UQ.H / 2) * u); ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); }
+function _uqCat(q, k) { const z = q.R * 2, im = _uqGl('CAT', _uqN(z), { hd: 1.1 * _uqE(k / 0.28), tl: k < 0.4 ? -0.1 : _uqE((k - 0.4) / 0.6) * 1.05, k: 1 }); if (!im) return; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a); ctx.scale(1, q.fy); ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); }
+function _uqChop(q, k) { const z = q.R * 2, im = _uqGl('CHOP', _uqN(z), { k, sd: q.sd || 1 }); if (!im) return; ctx.drawImage(im, q.x - z / 2, q.y - z / 2, z, z); }
+// vệt lao: dải nhoè mềm, đuôi tan dần
+function _uqLao(q, k) { const dx = q.x1 - q.x0, dy = q.y1 - q.y0, L = Math.hypot(dx, dy) || 1, h = q.w * 3.4 * (1 - 0.5 * k), g = ctx.createLinearGradient(0, 0, L, 0); g.addColorStop(0, 'rgba(210,16,36,0)'); g.addColorStop(Math.min(0.9, 0.15 + k * 0.7), 'rgba(210,16,36,0)'); g.addColorStop(1, `rgba(230,30,48,${0.75 * (1 - k)})`); ctx.save(); ctx.translate(q.x0, q.y0); ctx.rotate(Math.atan2(dy, dx)); ctx.fillStyle = g; for (const m of [1, 0.55, 0.2]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * 0.7, -h * m / 2, L, -h * m * 0.36); ctx.lineTo(L, h * m * 0.36); ctx.quadraticCurveTo(L * 0.7, h * m / 2, 0, 0); ctx.fill(); } ctx.restore(); }
+// 🌊 vẽ SAU CÙNG của khối chaos: sóng méo cả khung đã vẽ
+function _uqSongDraw() { const tp = _egTps(); for (const q of ucFx) { if (q.k === 'chan') _uqSong(q.x, q.y, { R: q.R, t: q.t / tp, T: 0.05, amp: q.amp, rung: q.rung, buoc: 0.3, toc: 2.4 });
+    if (q.k === 'wail') { const f = q.f, V = f._bodyVis, R = f._uc.crig, A = f._uc.act, t = q.t / tp - 0.2; if (!V || !R || !R.mo || f.dead || !(A && A.k === 'howl') || t <= 0) continue; if (A.ph === 'howl' || !q.x) { q.fl = f._uc.fl ? -1 : 1; q.x = V.x + (R.mo[0] / 960 - 0.5) * V.w * q.fl; q.y = V.y + (R.mo[1] / 700 - 0.5) * V.h; const e = A.e; q.a = Math.atan2(e.y - q.y, e.x - q.x); }
+      _uqSong(q.x, q.y, { R: f.size * 3.6, t, T: 0.62, dir: q.a, cone: 1, than: [V.x, V.y + Math.abs(V.h) * 0.12, Math.abs(V.w) * 0.12, Math.abs(V.h) * 0.24], amp: f.size * 0.085, rung: f.size * 0.03, buoc: 0.15, toc: 1.9 }); } } }
 function _ukAim(B) { const a = B.fl ? Math.PI - B.a : B.a, r = Math.atan2(Math.sin(a), Math.cos(a)); return Math.max(-0.6, Math.min(0.6, r)); }
 const _ukTilt = B => _ukAim(B) * 0.5 * (B.fl ? -1 : 1);   // cả người nghiêng theo hướng địch lúc vồ
 
