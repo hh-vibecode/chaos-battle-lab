@@ -17,7 +17,7 @@ const CHARS_OWN_HIT_VFX = new Set(['crazydavecat','unchillguy','mitten','floppa'
 // đụng độ char khác cũng đang phát nhạc dài, tránh 2 bài chồng lên nhau. KHÔNG đụng tới SFX ngắn (Yelling
 // Women, hit sound...) vì mấy cái đó không nằm trong nhánh check này.
 const MUSIC_LOOP_CHARS = new Set(['pianocat','electricguitarcat','mosquitoviolin','damdamdidi','violinbee']);
-const CHARS_OWN_SOUND = new Set(['crazydavecat','unchillguy','robbierotten','mitten','floppa','jotarocat','normallarry','wizardcat','shieldcat','steve','bruceleecat','gigachadcat','meowl','battlecat','angrycat','loooongcat','duolingo','azel','poordog','ninjacat','morsecat','alottadameguy','cornelius','epicsaxguy','yuki','infinitydoge','mosquitoviolin','popcat','holycat','screamcat','flyingcat','beluga','thevoid','huhcat','applecat','cheems','pakistanguy','spidercat',
+const CHARS_OWN_SOUND = new Set(['crazydavecat','crazedbattlecat','unchillguy','robbierotten','mitten','floppa','jotarocat','normallarry','wizardcat','shieldcat','steve','bruceleecat','gigachadcat','meowl','battlecat','angrycat','loooongcat','duolingo','azel','poordog','ninjacat','morsecat','alottadameguy','cornelius','epicsaxguy','yuki','infinitydoge','mosquitoviolin','popcat','holycat','screamcat','flyingcat','beluga','thevoid','huhcat','applecat','cheems','pakistanguy','spidercat',
   'feuerkatze','uiacat','loooongcat','catvader','kingcheems','kermit','mewingcat','smartguy','hecker','evillarry','suscat','flowercat','depressedcat','damdamdidi','pianocat','electricguitarcat','bongocat',
   'vampirecat','mlemcat','violinbee','bruceleecat']);   // 🥋 Bruce Lee: mực thuỷ mặc riêng (_kfDrawOver)
 // tìm Image trong kho theo tên hiển thị (đã có _cols/_rows/_frames/_additive sẵn)

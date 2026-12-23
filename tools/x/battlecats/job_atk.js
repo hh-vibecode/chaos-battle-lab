@@ -1,0 +1,3 @@
+(async () => { const L = [[92,0],[92,2],[95,0],[95,2],[96,1],[96,2],[98,1],[98,2],[99,0],[99,2]], N = 300, M = 16, c = document.createElement('canvas'); c.width = N * M; c.height = N * L.length; const g = c.getContext('2d'); g.fillStyle = '#8a86c8'; g.fillRect(0, 0, c.width, c.height); g.font = '22px Arial';
+  for (let r = 0; r < L.length; r++) { const [id, f] = L[r], u = await open1(id, f); console.log(id, f, 'len', u.len.join(',')); for (let i = 0; i < M; i++) { const t = Math.round(i / (M - 1) * u.len[2]), q = await frame(id, f, 2, t, N * 2, 1.1, N * 1.15, N * 1.6); g.drawImage(q, 0, 0, N * 2, N * 2, i * N, r * N, N, N); g.fillStyle = '#ff0'; g.fillText((i ? '' : id + '/' + f + ' ') + t, i * N + 6, r * N + 22); } }
+  return [['atk.png', c.toDataURL()]]; })()

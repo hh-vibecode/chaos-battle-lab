@@ -29,6 +29,11 @@ const BL_SIT = {
     { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'lotus'), say: ['why does the pea have a gun', 'who gave the plant a helmet'], red: ['🤬🌱 PLANTS DONT GET GUNS'] },
     { when: e => cdvSuns.some(s => s.f === e) && _cdvS(e).picked >= 4, say: ['why is it raining suns', 'can i have one sun'] },
   ],
+  crazedbattlecat: [
+    { when: () => !!(cbcG && cbcG.hands.length), say: ['whose hand is that', 'the hand is back again'], red: ['🤬✋ KEEP UR HAND OUT OF MY FLOOR', '😱🚪 WHO LET THAT IN'] },
+    { when: () => !!(cbcG && !cbcG.end && cbcG.n >= 4), say: ['why is the clock red now', 'i dont like that clock'], red: ['😡⏰ TURN THE CLOCK OFF'] },
+    { when: () => btcCats.some(c => c.cz && c.lv && !c.dead), say: ['why did that one get bigger eyes'] },
+  ],
   unchillguy: [
     { when: e => !!(e._uc && e._uc.ph !== 'chaos'), say: ['hi chill guy', 'why is he lifting his leg'] },
     { when: e => !!(e._uc && e._uc.ph === 'chaos' && ucFx.some(q => q.k === 'say' && !q.big)), say: ['bro what happened to chill guy', 'who made him mad', 'the floor just moved??'], red: ['😱🐺 WHO MADE HIM MAD', '🤬💢 PUT UR HANDS BACK IN UR POCKETS'] },
@@ -139,6 +144,7 @@ const BL_RED = {
   breadcat: ['🍞🤡 ur just toast', '💀🧈 butter side down loser', '😂🥪 sandwich gameplay'],
   robbierotten: ['🎺🤡 number one at losing', '💀🎶 one song andy', '😂🦹 kids show villain'],
   crazydavecat: ['🍳🤡 take the pot off coward', '🤤🧻 wipe ur mouth before u fight me', '🌱💀 u need 7 plants to beat 1 cat'],
+  crazedbattlecat: ['⏰🤡 late and still losing', '💀🚪 needs a door to fight', '😂😵 go to sleep loser'],
   unchillguy: ['🐺🤡 anger issues final boss', '💀🧘 go touch grass and breathe', '😂👖 ripped pants loser'],
   mitten: ['😼🤬 ur a bot not a cat', '💀🤡 cheating with an engine', '😡♟️ go back to chess.com'],
   floppa: ['🐈🤡 big ears small brain', '💀😾 caracal with no skill', '😂🥟 pelmeni addict'],

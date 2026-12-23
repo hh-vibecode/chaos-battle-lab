@@ -376,6 +376,7 @@ class Fighter {
     _slHammerTick(this); // ☭ búa Stalin Cat đang bay/rơi/tự hút về — luôn chạy, không phụ thuộc choáng, cùng khuôn mẫu trên
     if(this.type==='catexe') _cxTick(this);   // 💻 RAM / Not Responding / bản sao treo hình
     if(this.type==='battlecat') _btcTick(this);
+    if(this.type==='crazedbattlecat') _cbcTick(this);   // ⏱️ chạm là cắn (js/crazedbattlecat.js)
     if(this.type==='summonercat') _smnTick(this);   // 📖 niệm sách → vòng ma thuật → meme chui lên
     if(this.type==='meowl') _mwlTick(this);   // 🦉 cú vồ · NEW SOUL
     if(this.type==='shieldcat') _shcTick(this);   // 🛡️ đâm kiếm · gào giơ khiên chặn đòn · húc khiên · Shield Army
@@ -1955,6 +1956,7 @@ class Fighter {
     if(this.type==='normallarry') return;   // 📺 đánh bằng _nlTick (VOL+)
     if(this.type==='steve') return;   // ⛏️ đánh bằng _stvTick
     if(this.type==='gigachadcat') return;   // 😼 Gigachad Cat không đánh thường (xem _gkTick)
+    if(this.type==='crazedbattlecat') return;   // ⏱️ chỉ cắn khi chạm + quân từ cổng
     if(this.type==='battlecat') return;   // 🐱 Battle Cat không đánh thường — chỉ cắn khi chạm (_btcTick)
     // 🐶 SUS DOG: không có đòn đánh thường. Đêm thì ngủ (không làm gì); ngày mà đang cầm súng xạ thủ ném cho
     // thì bắn liền 3 viên về phía địch gần nhất, mỗi viên 50, hết 3 viên là mất súng.
@@ -5082,6 +5084,7 @@ class Fighter {
     if(this.type==='robbierotten'){ const _rp=_robPose(this); if(_rp){ scaleX*=_rp[0]; scaleY*=_rp[1]; offX+=_rp[2]; offY+=_rp[3]; rotation+=_rp[4]; } }   // 🎺 nhún theo phách · dồn người khi đá / lao
     if(this.type==='wizardcat'){ const _wp=_wzPose(this); if(_wp){ scaleX*=_wp[0]; scaleY*=_wp[1]; offX+=_wp[2]; offY+=_wp[3]; rotation+=_wp[4]; } }   // 🧙 ngả người niệm → dồn tới khi phép bay · cắm gậy YOU SHALL NOT PASS
     if(this.type==='gigachadcat'){ const _gp=_gkPose(this); if(_gp){ scaleX*=_gp[0]; scaleY*=_gp[1]; offX+=_gp[2]; offY+=_gp[3]; rotation+=_gp[4]; } }   // 😼 động tác thân khi nhổ sàn / tóm / ném / gầm
+    if(this.type==='crazedbattlecat'){ const _cq=_cbcPose(this); if(_cq){ scaleX*=_cq[0]; scaleY*=_cq[1]; offX+=_cq[2]; offY+=_cq[3]; } }
     if(this.type==='battlecat' && this._btc && this._btc.sq>0){ const _bq=_btcSquash(this); scaleX*=_bq[0]; scaleY*=_bq[1]; }
     if(this.type==='battlecat' && this._btc && this._btc.lg){ const _l=this._btc.lg, _k=Math.sin(Math.min(1,_l.t/(BTC_PUNCH_T*1.4))*Math.PI); offX+=Math.cos(_l.a)*this.size*0.45*_k; offY+=Math.sin(_l.a)*this.size*0.35*_k; rotation+=Math.cos(_l.a)*0.35*_k; }   // 🐱 nghiêng người húc vào địch lúc cắn   // 🐱 nhún khi meow / cắn / gồng tung sóng
     if(this.type==='catexe' && this._cx && this._cx.fall){ const k=this._cx.fall/CX_FALL_T; rotation+=k*k*5; }   // 💻 rơi xuống vũ trụ: xoay thân (teo + mờ cả cụm làm ở draw())

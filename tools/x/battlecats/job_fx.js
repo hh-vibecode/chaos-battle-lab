@@ -1,0 +1,3 @@
+(async () => { const L = [[96,1,'b'],[96,1,'f'],[96,2,'b'],[96,2,'f'],[98,1,'b'],[98,1,'f'],[98,2,'b'],[98,2,'f'],[99,0,null],[99,2,null]], N = 300, M = 14, c = document.createElement('canvas'); c.width = N * M; c.height = N * L.length; const g = c.getContext('2d'); g.fillStyle = '#8a86c8'; g.fillRect(0, 0, c.width, c.height); g.font = '22px Arial';
+  for (let r = 0; r < L.length; r++) { const [id, f, o] = L[r], u = await open1(id, f); for (let i = 0; i < M; i++) { const t = Math.round(i / (M - 1) * u.len[2]), q = await frame(id, f, 2, t, N * 2, 1, N * 1.3, N * 1.7, o); g.drawImage(q, 0, 0, N * 2, N * 2, i * N, r * N, N, N); g.fillStyle = '#ff0'; g.fillText((i ? '' : id + '/' + f + ' ') + t, i * N + 6, r * N + 22); } }
+  return [['fx.png', c.toDataURL()]]; })()
