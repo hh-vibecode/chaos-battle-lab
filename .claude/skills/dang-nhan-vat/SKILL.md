@@ -18,6 +18,7 @@ Mẫu nhìn: `docs/notes/img/form-tu-the.webp` (hàng trên: hú · gầm · rì
 8. **Nhìn bóng đen vẫn hiểu đang làm gì**: tay đánh và đầu tách khỏi thân, không lấp nhau.
 
 ## Thêm / sửa dáng
+0. ⭐ **Lấy từ người thật TRƯỚC, đừng đoán:** `tools/blender/nguoi_that.py` (người mẫu 3D + kho chuyển động CMU) cho dải ảnh + góc từng khung; bảng số và bài học (khuỷu còn gập lúc chạm, lưng gập tiếp theo đà, hai tay lệch pha): `docs/notes/nguoi-mau-3d.md`.
 1. Dáng khó: vẽ 1 tấm mẫu GPT miễn phí (`tools/x/gpt-image.sh … --ref <nhân vật>`, câu lệnh ghi rõ "strict side view facing right, knees point forward, elbows point backward, balanced weight, strong line of action, limbs never splayed"). Đo góc trên mẫu, ĐỪNG đoán toạ độ.
 2. Thêm 1 dòng vào `RG_FORM`: chỉ GÓC + TỈ LỆ, không px, để nhân vật nào cũng dùng được.
 3. `tools/x/soat-dang.js` → phải ✅ hết (gối, khuỷu, cổ tay, chân với tới đất, trọng tâm, đối xứng).
