@@ -6008,7 +6008,7 @@ class Fighter {
       }
       if(!(fanCtx && this.slotIdx===0) && !(saWin && saWin.f===this) && !(hmWin && (hmWin.f===this || hmWin.fr===this)) && !(psCine && psCine.f===this) && !(this.type==='loooongcat' && (this._lcTrail || this._lcDiveT!==undefined)) && !(this.type==='friendeldritch' && this._feForm===3)){   /* 🧬 form 3: nửa dưới mờ nhìn xuyên nền — viền màu đội lộ thành dải đỏ (anh 01/12) → bỏ, ảnh đã có viền trắng riêng */   // (cảnh "Pathetic." của Arbiter: bỏ viền đội) · 🐱 Loooong Cat vẽ cả con ở _lcDraw, viền theo avatar sẽ thành mảng màu đè lên đầu
         if(this.type==='unchillguy') _uqKhi(this,img,dw,dh);   // 🩸 sát khí đỏ quanh người, đậm dần theo số lần gây dame
-        const _tc = MEME_RIM_SOLO && !(duoCtx||ffa3Ctx) ? ((this.type==='unchillguy' && _uqVien(this)) || 'rgba(255,255,255,0.92)') : _teamColor(this.team);
+        const _mir = _rimMirror(this), _tc = MEME_RIM_SOLO && !_mir && !(duoCtx||ffa3Ctx) ? ((this.type==='unchillguy' && _uqVien(this)) || 'rgba(255,255,255,0.92)') : _teamColor(this.team);
         // 👥 2vs2: viền team tô đậm + toả sáng mạnh hơn hẳn để phân biệt rõ 2 đội (4 người cùng lúc, dễ rối)
         // 🧊 (anh 04/12: "không tô viền màu nữa, meme 3D nổi hơn trên sàn, viền trắng nhẹ") 1vs1: CHỈ viền TRẮNG mảnh, không bóng, không màu đội
         ctx.save(); if(MEME_RIM_SOLO && !(duoCtx||ffa3Ctx)){ /* không bóng (anh 04/12: Spenn không có bóng) */ } else { ctx.shadowColor=_tc; ctx.shadowBlur = (duoCtx||ffa3Ctx)?10:4; }
@@ -6017,7 +6017,7 @@ class Fighter {
         const _olK=(this.type==='chonkydog' && (this._cdgK||1)>1.05) ? Math.round(this._cdgK*10)/10 : 1;
         if(_olK>1) ctx.scale(1/_olK,1/_olK);
         const _olImg=_bodyMask(this,img,true);   // 🦷 bị Friend gặm: viền ôm theo vết khuyết, lỗ cắn trong suốt hẳn
-        _drawStickerOutline(_olImg,_sx,_sy,_sw,_sh, dw*_olK,dh*_olK, (MEME_RIM_SOLO && !(duoCtx||ffa3Ctx) ? Math.max(1, s*0.022) : Math.max(1.2, s*0.036) * ((duoCtx||ffa3Ctx)?2.4:1))*_olK, _tc);
+        _drawStickerOutline(_olImg,_sx,_sy,_sw,_sh, dw*_olK,dh*_olK, (MEME_RIM_SOLO && !(duoCtx||ffa3Ctx) ? (_mir ? Math.max(2, s*0.06) : Math.max(1, s*0.022)) : Math.max(1.2, s*0.036) * ((duoCtx||ffa3Ctx)?2.4:1))*_olK, _tc);
         ctx.restore();
       }
       // 🧩 ghi lại ẢNH ĐANG HIỆN để lúc chết cắt ra thành mảnh vỡ đúng hình này (xem _spawnDeathShards)

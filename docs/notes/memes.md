@@ -609,6 +609,9 @@
 - Câu trước 30% máu vẫn là câu lore cũ; 14 câu The Lord ở `MK_SENTS`.
 - Cân: Popcat bất tử 25s trước khi sửa đã 2533 dame (mạnh sẵn). vs Huh Cat: trước 5/5 thắng, sau 2/3 (seed 1 thắng còn 370, seed 2 còn 190, seed 3 thua).
 
+## 🪞 2 con GIỐNG NHAU đấu nhau (anh 23/12 "2 con giống nhau thì viền khác nhau")
+- 1vs1 mà 2 bên cùng 1 meme → viền thân màu đội (xanh / đỏ, khớp màu tên phía trên), dày hơn viền trắng (`_rimMirror`, js/game/59-truoc-fighter.js). Thân GIỮ ảnh gốc, không tô màu. Meme tự vẽ phần thân riêng (như tay mì Chiyo) phải gọi `_rimMirror(f)` cho viền phần đó. Đã soát: Mittens, Pop Cat, Chiyo-chichi.
+
 ## 😤🖤 Unchill Guy — "he's not chill anymore" (`unchillguy`, js/unchillguy.js, khối UC_* / _uc*) — 22/12
 - Anh tả: dạng chaos của Chill Guy, cận chiến + tốc độ, vào trận là Chill Guy rồi chấn đất biến thân, art đẹp không quá AI. Phải GIỐNG TRONG PHIM Final 2 ("m k xem phim à"), lấy "ảnh 1" = `tools/anime2d/ref/fin2/chaos_model.webp` làm form. Bộ áo rách Claude vẽ lúc đầu anh cũng cho dùng.
 - 2 dạng (`B.form`): 0 = áo rách (`UC_U_*`), từ đầu trận · 1 = Chaos như phim (`UC_*`), biến hình ở 500 HP (≤50% máu), chấn đất lần 2. Thắng → trở lại Chill Guy đút tay túi quần.

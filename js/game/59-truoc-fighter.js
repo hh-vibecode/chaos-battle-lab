@@ -319,6 +319,8 @@ function _stickerMask(img){
   }catch(e){ img._sil=img; }
   return img._sil;
 }
+// 🪞 (anh 23/12 "2 con giống nhau thì viền khác nhau") 1vs1 mà 2 bên CÙNG 1 meme → viền màu đội (xanh / đỏ, khớp màu tên phía trên) cho dễ phân biệt. Chỉ là phần vẽ, không đụng luật.
+function _rimMirror(f){ return !(duoCtx||ffa3Ctx) && fighters.some(o=>o!==f && o.type===f.type && o.team!==f.team); }
 const MEME_RIM_SOLO=true;   // 🧊 (anh 04/12) 1vs1: viền trắng mảnh thay viền màu đội · false = viền màu đội cũ
 function _drawStickerOutline(img, sx,sy,sw,sh, dw,dh, ow, color){ if(img&&img._noOl) return;   // khung bóng mờ (đang tan biến) không có viền
   ow=(ow||4)*0.85; color=color||'#ffffff';   // viền mỏng đi 15% cho MỌI meme (yêu cầu 29/10)

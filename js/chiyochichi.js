@@ -260,8 +260,9 @@ function _cyNoodle1(f, N, img, dw, dh) {
     ctx.arc(e[0], e[1], r, ta + Math.PI / 2, ta - Math.PI / 2, true);   // đầu tay tròn
     for (let i = Rp.length - 1; i >= 0; i--) ctx.lineTo(Rp[i][0], Rp[i][1]); ctx.closePath(); ctx.fill(); };
   const solo = typeof MEME_RIM_SOLO !== 'undefined' && MEME_RIM_SOLO && !((typeof duoCtx !== 'undefined' && duoCtx) || (typeof ffa3Ctx !== 'undefined' && ffa3Ctx));
-  const rim = (solo ? Math.max(1, f.size * 0.022) : Math.max(1.2, f.size * 0.036) * 2.4) / kx;   // viền sticker (đơn vị ảnh)
-  ctx.fillStyle = solo ? 'rgba(255,255,255,0.92)' : (typeof _teamColor === 'function' ? _teamColor(f.team) : '#fff'); tube(rim);
+  const mir = typeof _rimMirror === 'function' && _rimMirror(f);   // 🪞 2 Chiyo đấu nhau: viền tay mì cùng màu đội với viền thân
+  const rim = (solo ? (mir ? Math.max(2, f.size * 0.06) : Math.max(1, f.size * 0.022)) : Math.max(1.2, f.size * 0.036) * 2.4) / kx;   // viền sticker (đơn vị ảnh)
+  ctx.fillStyle = solo && !mir ? 'rgba(255,255,255,0.92)' : (typeof _teamColor === 'function' ? _teamColor(f.team) : '#fff'); tube(rim);
   ctx.fillStyle = G.line; tube(0);
   ctx.fillStyle = G.fill; tube(-G.ol);
   ctx.restore(); }
