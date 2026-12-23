@@ -36,3 +36,23 @@ Hiện có: `_floorShatter` (d3-delaunay chia mảnh, js/game.js) · rãnh xẻ 
 - (b) Cú phá sàn LỚN (Boxing DEATH PUNCH, Cat God, Excalibur): dựng sẵn chuỗi khung bằng Blender (repo đã có `tools/blender/`, mô phỏng vỡ + render toon) → phát như ảnh động trên mặt sàn.
 - (c) Giữ CODE cho thứ đơn giản: vạch nứt, rãnh, viền hố (đang ổn, chỉ cần đồng bộ nét).
 - Thứ tự gợi ý: (a) làm 1 lần dùng cho nhiều meme → hiệu quả nhất; (b) chỉ cho 2–3 cú lớn.
+
+## 5. KHO VFX SKILL GAME (anh 23/12 "tạo kho vfx cho skill game, để tách riêng ra khỏi phim")
+- Xem: Lab online → tab **VFX Skill Game** (15 nhóm: chém, nổ, đập đất, tia, sét, lửa, băng, nước, gió / độc, khiên, triệu hồi, ấn trói, cổng, đạn, hào quang). KHÔNG trộn với tab Kho VFX (cảnh test, khung cắt từ video mẫu cho phim).
+- Nguồn: Eteru-ThreeJS-VFX của SunneV (https://github.com/SunneV/Eteru-ThreeJS-VFX, Apache-2.0, dùng thương mại được, phải ghi công). 4.930 mẫu shader / hạt thật, không phải ảnh vẽ. Kho trên Lab chỉ là phần chọn sẵn; cần thêm thì `tim`.
+  ⛔ KHÔNG lấy nhạc trong `assets/audio/music` của bộ đó (giấy phép phần mềm không cấp quyền cho nhạc).
+- Bộ nguồn: `D:\tools\eteru-vfx` · Mac `~/tools/eteru-vfx` (chưa cài → `eteru.mjs cai`). Mọi lệnh chạy NGẦM, 1 trình duyệt, có chốt RAM.
+- `tools/x/eteru.mjs`: `tim sword --element Fire --max 4` · `chup 501,3823 --out out/review/…/a.png` (bảng khung trên màu sàn) · `phim <mã>` (clip xem thử) · `xuat <mã> --out assets/vfx-kho/<meme>/<tên>` (bảng khung webp NỀN TRONG SUỐT + json).
+  json: `w,h` cỡ 1 khung · `cot` số cột · `n` số khung · `fps` · `tamX,tamY` tâm hiệu ứng trong khung → đặt trùng điểm chạm.
+- Gắn vào meme: ANH BẢO mã nào cho meme nào → `xuat` → vẽ theo TICK của trận (khung = tick × fps / 60), không dùng đồng hồ thật, để đúng seed khi quay. Rồi ghi `"dung":"<meme>"` vào `meme-anime-lab/lab/kho-vfx-game.json` (mỗi hiệu ứng CHỈ 1 meme) + thêm dòng ghi công trong `assets/vfx-kho/README.md`.
+- Vẫn theo luật "Dùng ở đâu" ở trên: chiêu lớn / cutscene / đòn kết. Cắt `--tu --den` lấy đúng khúc cần, đổi màu `--mau "#đậm,#chính,#sáng"` cho hợp meme.
+- Thêm mẫu vào kho: `phim <mã> --out D:/meme-anime-lab-videos/kho-vfx-game` → 1 dòng trong `kho-vfx-game.json` → `meme-anime-lab/lab/kho-game.js`.
+- **Tình trạng 23/12:** đã chọn 157 mẫu, quay clip xem thử 480px trên màu sàn sân Space, đưa lên Lab. CHƯA gắn mẫu nào vào game, chờ anh chọn mã + meme. Clip trên Lab chỉ để XEM; vào game thì `xuat` lại từ bộ gốc.
+- Clip xem thử cắt ở 8s; mẫu dài hơn (vd 4773 Quả cầu nham thạch) còn khúc sau, xem bằng `chup`.
+- **Lỗi đã gặp, đừng mắc lại:**
+  - 4761, 4766 dính nền đen vuông (mẫu tự kèm mặt đất) → đã loại. Mẫu mới phải `chup` xem trước khi đưa vào kho.
+  - Bộ nguồn không nhận đổi màu qua settings (`/colors is not a known field`) → `eteru.mjs` gán thẳng vào trạng thái dựng (`--mau`).
+  - Tốc độ: `chup` 16 mẫu ~7s; `phim` ~4–5s / mẫu (157 mẫu ~12 phút) → báo anh đúng giờ, đẩy trước từng phần bằng `kho-game.js --phan`.
+  - `soat-trang.js` từng treo ở tab này vì danh mục bị chuyển hướng khác tên miền (CORS); đã sửa. Nhiều phiên cùng soát → đổi cổng `PORT=8797`.
+  - Mẫu to (vd 501 Sét đánh nổ sàn) CHẠM MÉP khung → bị cắt thẳng ở mép. Khi gắn vào game phải soát 4 mép, làm mờ dần mép hoặc cho phần tràn ra ngoài sân.
+  - Bảng khung 39 khung 384px ≈ 2 MB → cắt đúng khúc cần, hạ `--w` với hiệu ứng nhỏ.
