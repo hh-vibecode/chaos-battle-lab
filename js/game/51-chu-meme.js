@@ -23,7 +23,7 @@ const CHAR_FACTS = {
   azel:[ "Azel's mouth has more bass than most speakers.", "Every wub is a hit. He has never missed the beat.", "Azel counts to five with his fingers. Nobody survives to six.", "The build-up is a warning. The drop is a verdict." ],
   boxingcat:[ "Boxing Cat has never skipped leg day. It has never had a leg day. Only punch days.", "Every half second you keep it waiting, the punch gets 10 heavier. It is very patient.", "Its coach told it to warm up before a fight. It never stopped warming up.", "Above 200 damage the air itself cracks. The air has filed a complaint.", "Boxing Cat once shadowboxed its own shadow. The shadow is still stunned." ],
   huhcat:[ "Huh Cat's therapist just responds with \"Huh?\" now too. Progress, allegedly.", "Scientists studied Huh Cat for a decade. Final conclusion: \"Huh?\".", "Huh Cat once got a marriage proposal and answered \"Huh?\" every time. They're married now.", "The last thing most of Huh Cat's enemies hear is also \"Huh?\". Efficient." ],
-  popcat:[ "Pop Cat took up vaping. Every 'O' it blows is technically a warning shot.", "Pop Cat's smoke rings have better form than most gym bros.", "Pop Cat's mouth clicks more than a UK general election ballot.", "Pop Cat once clicked so fast NASA politely asked it to stop." ],
+  popcat:[ "Pop Cat went viral in 2020 from just two frames of a cat named Oatmeal: mouth closed, mouth open.", "In 2021 whole countries fought over the most clicks on popcat.click.", "Pop Cat's mouth clicks more than a UK general election ballot.", "Pop Cat once clicked so fast NASA politely asked it to stop." ],
   ricardo:[ "Ricardo Milos got arrested for public indecency once, then just danced away. Allegedly.", "Ricardo's hips don't lie. His tax return might.", "Ricardo Milos holds a black belt in Not Wearing A Shirt.", "Doctors say Ricardo burns 900 calories and roughly 3 friendships per hour.", "Ricardo brought his own disco ball. Nobody asked where he keeps it." ],
   doge:[ "Doge invested in Dogecoin. Doge IS Dogecoin. Nobody has explained this yet.", "Doge once filed taxes in Comic Sans. The IRS still hasn't recovered.", "Much fight. Many win. Wow, accountant unimpressed.", "Doge's spirit animal is also Doge. Very efficient arrangement." ],
   feuerkatze:[ "Adolf Catler's mustache is just a fur pattern. He takes it very seriously anyway.", "Adolf Catler has declared the entire couch conquered territory. Negotiations are not an option.", "Adolf Catler's world domination plan mostly involves knocking things off tables and taking long naps.", "Adolf Catler gives a dramatic speech to the food bowl every single morning, right on schedule." ],
@@ -143,7 +143,7 @@ const CHAR_BLURB = {
   // ⚠️ Bản CHAR_BLURB_SHORT (dòng hiện DƯỚI SÀN ở 1vs1) tối đa 8 TỪ, dài hơn là chữ bị co nhỏ lại.
   windguy: "Never attacks. Just wanders the floor while chaos keeps happening nearby — it swears it's all just the wind.",
   huhcat: "Charges up, then fires a piercing beam that homes in on its target.",
-  popcat: "Pops its mouth and blows vape-style smoke rings at enemies, firing faster with every single pop.",
+  popcat: "Every pop fires a flying mouth and speeds up the next one by 10%. Its mouth keeps growing, and popping too hard dislocates its jaw for 1s.",
   ricardo: "Dances in the spotlight for damage, dodges half your hits mid-dance, and turns into a full disco at low health.",
   doge: "Throws meme text from range. After enough hits it heals and transforms into a stronger buff form, awakening Armament Haki right away: jet-black arms and heavy punches.",
   feuerkatze: "A relentless brawler that sets anything it touches on fire. Once wounded below 75% HP, he bolts gas valves into the arena walls and lets the whole floor choke on green fog.",
@@ -265,7 +265,7 @@ const CHAR_BLURB_SHORT = {
   //    Mỗi câu phải KHỚP CẢ 2: chuyện/nguồn gốc meme trên internet + skill của nó trong game — xem CLAUDE.md
   windguy: "Chaos everywhere. Wasn't me. It was the wind.",
   huhcat: "Huh? Huh?? HUH?! Each one's a laser.",
-  popcat: "Clicks itself like popcat.click. Rings get faster.",
+  popcat: "Clicks itself like popcat.click. Jaw not included.",
   ricardo: "Ricardo Milos dodges your hits. With his hips.",
   doge: "Throws 'much wow' at you. Then gets swole.",
   feuerkatze: "Art school rejected him. The arena pays.",

@@ -549,7 +549,7 @@ class Fighter {
     if((this._arStoneT||0)>0) _arStoneTick(this);   // 🗿 đang là tượng: đứng im, hết giờ thì vỡ (mất 100 máu)
     if((this._arKbT||0)>0) _arKbTick(this);   // 👊 đang bay văng do nắm đấm thần đèn   // 🐔 đang bị hoá gà: chạy lung tung   // 🪚 đếm dame nhận → rút cưa / giật dây / cưa chạy 8s — chạy cả lúc choáng
     if(this.type==='doorbellchud') _dcTick(this);   // 🔔 giật dây / chuông rung / vỡ — chạy cả lúc choáng (choáng không khoá chiêu đã tung)
-    if(this.type==='popcat' && this._popCoughT>0) this._popCoughT--;   // 😺 ho đúng 1s (đếm cả lúc đang bị choáng do ho)
+    if(this.type==='popcat' && this._popCoughT>0){ this._popCoughT--; if(this._popCoughT===0 && !this.dead) playSample('popcat',1.0); }   // 😺 trật quai hàm đúng 1s, hết thì mồm khớp lại "pop"
     _clpTick(this);   // 👏 Clapping Cat: chông tường (hồi chiêu + chảy máu) + vỗ tay đổi chỗ
     // nhịp do NGUỒN quy định (_slBleedDmg), tự tắt nếu không còn địch sống, y hệt khuôn mẫu burn ở trên.
     this._slBleed=Math.max(0,(this._slBleed||0)-1);
@@ -2513,25 +2513,22 @@ class Fighter {
       _grumpyRage(this, 12); // +12 nộ mỗi đòn (tăng 20%)
     }
 
-    // 😺💨 POP CAT: há mồm "POP" phả ra 1 VÒNG KHÓI chữ O (kiểu thổi vape) bay về phía địch — 40 dame, tầm phủ hết sàn.
-    // Mỗi phát tăng 8% tốc đánh (trần 5 phát/s), kiểu LoL. Vòng khói to dần theo quãng bay, sát mép sàn thì loang ra
-    // mờ dần rồi tan (xem _popRingDraw + nhánh isPopO trong vòng projectiles).
+    // 😺👄 POP CAT: há mồm "POP" bắn ra 1 CÁI MỒM bay về phía địch — 40 dame, tầm phủ hết sàn. Mỗi phát tăng 10% tốc đánh (POP_SPD_K, trần 5 phát/s), kiểu LoL (hình: khối _pop* trong 14-susdog-berserkcat.js).
     if(this.type==='popcat' && !this.dead && this.cooldown<=0 && dist<700 && !(this._popCoughT>0)){
       const ang=Math.atan2(dy,dx), mx=this.x+Math.cos(ang)*this.size*0.5, my=this.y+Math.sin(ang)*this.size*0.5-this.size*0.08;
       projectiles.push({x:mx,y:my, vx:Math.cos(ang)*5.5, vy:Math.sin(ang)*5.5,
         team:this.team, owner:this, dmg:40, size:16, color:'#ffb347', life:400, sniper:false, isPopO:true,
-        spawnX:mx, spawnY:my, _seed:Math.random()*6.28, _t:0, _sz:13 });   // mọi vòng cùng 1 cỡ lúc bắn (đã bỏ cỡ ngẫu nhiên)
-      this.popcatCooldownMin=Math.min(5.0, this.popcatCooldownMin*1.08);   // +8% tốc đánh mỗi phát, trần 5/s
+        spawnX:mx, spawnY:my, _t:0, _n:this._popN=(this._popN||0)+1, _w:(42+20*_popHeat(this))*W/480 }); this._popLastN=tick;   // mồm to dần theo tốc bắn (chỉ hình, vùng trúng giữ nguyên)
+      this.popcatCooldownMin=Math.min(5.0, this.popcatCooldownMin*POP_SPD_K);   // trần 5/s
       this.cooldown=Math.round(60/this.popcatCooldownMin);
       // 😮 há mồm CHỈ trong lúc phả (~45% khoảng cách giữa 2 phát, tối đa 8 tick) rồi NGẬM lại về avatar gốc —
       //    bắn càng nhanh thì đóng/mở càng dồn dập, đúng chất Pop Cat (trước để 12/24 tick nên lúc bắn nhanh mồm há suốt)
       { const _mo=Math.max(3, Math.min(8, Math.round(this.cooldown/0.85*0.45)));
         this.popcatMouthOpen=true; this.popcatMouthTimer=_mo;
         this.actionState='attack'; this.actionTimer=_mo; this.attackAvatarTimer=_mo; }
-      _popMouthSmoke(this, ang);   // khói vương lại ở mồm
       playSample('popcat', 0.9);
-      // 😮‍💨 PHẢ QUÁ ĐÀ: tốc bắn từ 3 phát/s trở lên mà phả LIÊN TỤC đủ 4s THẬT (2 phát cách nhau ≤0.6s mới tính
-      //    là liền mạch) → sặc khói, ho 1s: đứng khựng, không bắn được, tiếng ho của Cough Cat
+      // 😮 POP QUÁ ĐÀ: tốc bắn từ 3 phát/s trở lên mà bắn LIÊN TỤC đủ 4s THẬT (2 phát cách nhau ≤0.6s mới tính
+      //    là liền mạch) → TRẬT QUAI HÀM 1s: mồm kẹt há to, đứng khựng, không bắn được; hết 1s thì khớp lại
       { const _tps=60*GAME_SPEED*TIME_SCALE;
         if(this.popcatCooldownMin>=3){
           const gap=(this._popLastShot===undefined)?Infinity:(tick-this._popLastShot);
@@ -2539,9 +2536,7 @@ class Fighter {
           if(this._popStreak>=4*_tps){
             this._popStreak=0; this._popCoughT=Math.round(1*_tps);
             this.stun=Math.max(this.stun||0,this._popCoughT);   // đứng khựng (không hiện sao choáng — xem _fakeStun)
-            _popMouthSmoke(this, ang);
-            const a=AUDIO_SAMPLES['cough_meme']?.cloneNode();
-            if(a){ a.volume=0.9; _mixRoute(a); a.currentTime=0; a.play().catch(()=>{}); setTimeout(()=>{ try{ a.pause(); }catch(_e){} }, 1000); }   // đúng 1s tiếng ho
+            playSample('tg_snap',0.9);   // 1 tiếng rắc
           }
         } else this._popStreak=0;
         this._popLastShot=tick; }
@@ -5418,7 +5413,8 @@ class Fighter {
       const _lean=_p<0.3 ? _p/0.3 : Math.max(0,1-(_p-0.3)/0.7);  // 30% đầu ngả tới, 70% sau hồi về
       rotation += _lean*0.3; offY += _lean*s*0.05;
     }   // 🍳 Cornelius đang cầm chảo xóc   // 🍳 đang bị xóc trong chảo → nghiêng theo quán tính
-    if((this.type==='coughcat' && this._coughTimer>0) || this._fkCough>0 || this._popCoughT>0){
+    if(this.type==='popcat' && (this._popCoughT||0)>0 && !_hardCC(this)){ rotation+=-0.10+0.05*Math.sin(tick*1.1); offX+=Math.sin(tick*1.7)*s*0.02; }   // 😮 trật quai hàm: ngửa cổ, giật giật cố khớp lại
+    if((this.type==='coughcat' && this._coughTimer>0) || this._fkCough>0){
       const _cgBeatLen=22; // ~0.37s/nhịp ho — 2s ho được ~5-6 nhịp
       const _cgBeatPhase = (this.animTick % _cgBeatLen) / _cgBeatLen; // 0→1 trong 1 nhịp
       // mỗi nhịp: giật NHANH về phía trước (25% đầu) rồi từ từ hồi lại (75% còn lại) — luôn 1 chiều, không đảo ngược
@@ -5500,7 +5496,7 @@ class Fighter {
       rotation += Math.sin(_vt/140)*0.13;
       scaleX *= 1+0.05*Math.sin(_vt/120); scaleY *= 1-0.04*Math.sin(_vt/120);
     }
-    const _noWalk=(this.type==='ricardo'&&this.ricardoDanceTimer>0)||this.dead||this.type==='scootercat';   // 🛵 xe chạy chứ không bước
+    const _noWalk=(this.type==='ricardo'&&this.ricardoDanceTimer>0)||this.dead||this.type==='scootercat'||(this.type==='unchillguy'&&_urOn(this));   // 🦴 gắn khớp: chân tự guồng, không nhún cả ảnh   // 🛵 xe chạy chứ không bước
     const _bAmpMax=s*0.16;
     let _bounce=0;
     const _hcc=_hardCC(this);
@@ -5832,9 +5828,9 @@ class Fighter {
     } else if(this.type==='smartguy' && (this._sgDisplayVal||0)>0){
       // Smart Guy: NGOÀI lúc bắn → GIF "đang suy nghĩ" (hardcoded, không qua slot upload), tiến độ đồng bộ vừa đúng 1 vòng trong chu kỳ roll 2s
       img = SMARTGUY_THINK_IMG;
-    } else if(this.type==='popcat' && this.popcatMouthOpen && mouthAvatarImgs[i]){
-      // popcat special: mouth open
-      img = mouthAvatarImgs[i];
+    } else if(this.type==='popcat' && (this.popcatMouthOpen || (this._popCoughT||0)>0) && mouthAvatarImgs[i]){
+      // popcat special: mouth open (mồm to dần theo tốc bắn · trật quai hàm = kẹt há to nhất)
+      img = _popFace(this,mouthAvatarImgs[i]);
     } else if(this.type==='mewingcat' && this._mewPhase==='mewing' && this._mewPoseIdx===3 && mouthAvatarImgs[i]){
       // Mewing Cat tư thế 4 — mượn tạm slot mouthAvatarUrl (Pop Cat), không có timer riêng, chỉ cần đang ở đúng phase+pose
       img = mouthAvatarImgs[i];

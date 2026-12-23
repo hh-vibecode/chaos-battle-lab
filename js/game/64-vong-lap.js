@@ -395,14 +395,8 @@ function loop(){
     p.x+=p.vx; p.y+=p.vy; p.life--;
     if(p.life<=0||p.x<-20||p.x>W+20||p.y<-20||p.y>H+20){ if(p.isSnBubble && p.life<=0) _snPop(p,false); projectiles.splice(i,1);continue;}   // 🫧 hết đường bay: vỡ lặng lẽ
     if(_lcWalls.length && _lcBlockShot(_lcWalls,p)){ projectiles.splice(i,1); continue; }
-    if(p.isPopO){   // 😺💨 vòng khói: sát mép sàn thì loang ra, mờ dần rồi tan; đã loang mỏng thì không còn gây dame
+    if(p.isPopO){   // 😺👄 mồm bay: sát mép sàn thì teo lại; đã teo thì không còn gây dame
       p._t++;
-      // 💨 nhả khói Ở LẠI chỗ vòng vừa đi qua (không dính theo vòng): mỗi cụm tự loang ra, trôi nhẹ rồi tan. Càng
-      //    xa mồm càng nhả ít/nhạt → gần mồm khói dày, ra xa thì tan dần như khói thật.
-      if(p._t%2===0){ const _tr=Math.hypot(p.x-p.spawnX,p.y-p.spawnY), _in=Math.max(0,1-_tr/240);
-        if(_in>0.03){ const st=_popRingState(p), ca=Math.cos(st.dir), sa=Math.sin(st.dir), sd=Math.random()*6.28;
-          popRingFx.push({k:'wisp', x:p.x-ca*st.r*0.5+(Math.random()-0.5)*st.r*0.4, y:p.y-sa*st.r*0.5+(Math.random()-0.5)*st.r*0.4,
-            vx:-ca*0.35+(Math.random()-0.5)*0.4, vy:-sa*0.35+(Math.random()-0.5)*0.4-0.08, r:st.th*(0.55+0.3*Math.random()), a:0.4*_in, seed:sd, n:0, max:30+Math.round(Math.random()*14)}); } }
       const _dE=Math.min(p.x,W-p.x,p.y,H-p.y);
       p._fade=Math.max(0,Math.min(1,(_dE-4)/60));
       if(p._fade<=0.01){ projectiles.splice(i,1); continue; }
@@ -468,7 +462,7 @@ function loop(){
       }
       if(!p.sniper){hit=true;break;} } }
     if(_smRef) continue;   // ⚔️ đạn vừa bị gạt bật: bay tiếp về phía người bắn
-    if(hit){ if(p.isPopO) _popRingBurst(p); if(p.isSnBubble) _snPop(p,true); projectiles.splice(i,1);continue;}
+    if(hit){ if(p.isPopO) _popMouthHit(p); if(p.isSnBubble) _snPop(p,true); projectiles.splice(i,1);continue;}
     // check đơn vị triệu hồi (lính Commander/German, clone Naruto, bản thể Drooling) — coi như char thường, dùng chung .takeDamage()
     if(!hit){
       outerSummonHit: for(const _arr of _hpSummonArrays()){
@@ -495,7 +489,7 @@ function loop(){
                 dddComboFx.push({owner:p.owner,x:p.owner.x,y:p.owner.y-p.owner.size-34,n:p.owner._dddCombo,life:38,maxLife:38});
               }
             }
-            if(!p.sniper){ if(p.isPopO) _popRingBurst(p); if(p.isSnBubble) _snPop(p,true); projectiles.splice(i,1); hit=true;}
+            if(!p.sniper){ if(p.isPopO) _popMouthHit(p); if(p.isSnBubble) _snPop(p,true); projectiles.splice(i,1); hit=true;}
             break outerSummonHit;
           }
         }
@@ -648,7 +642,7 @@ function loop(){
       }
       ctx.filter='none'; ctx.globalAlpha=1; ctx.restore();
     } else if(p.isPopO){
-      const st=_popRingState(p); _popRingDraw(p.x,p.y,st,p._seed||0,p._t||0);
+      _popMouthDraw(p);
     } else if(p.isKunai){ _njDrawKunai(p);
     } else if(p.isCvSnap){ _cvDrawSnap(p);   // ⚔️ đạn hệ riêng bị Catvader bắt: vẽ lại đúng hình đã chụp
     } else if(p.isMorse && p.sym==='W'){   // 📡 chữ/từ vừa gõ xong bay vào địch (30 dame)
@@ -4478,7 +4472,7 @@ function loop(){
   _lbDrawTop();    // ☀️🏀 bóng rổ + loá sân — TRÊN meme
   _dlDrawOver();   // 🤤 giọt/dòng dãi, piranha, cá mập ngoạm (Drooling Cat) — nằm TRÊN meme
   _wcRainOver();   // 🌧️⚡ hạt mưa + tia sét (Wet Cat) — nằm TRÊN meme
-  _popRingFxDraw();  // 😺💨 vòng khói Pop Cat vừa trúng đích đang tan ra
+  _popRingFxDraw();  // 😺👄 mồm Pop Cat vừa trúng đích + số POP dưới chân
   _drawSnowBursts(); // ❄️ chùm bông tuyết bung ra khi trúng bóng tuyết
   _fkDrawSuicide();  // 🔫 khẩu Glock kề thái dương Catler
   _cnDrawFront();   // 🍳 thành chảo phía trước che con bị nấu → nằm TRONG chảo

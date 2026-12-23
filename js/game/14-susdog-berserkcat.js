@@ -122,82 +122,28 @@ function _bkDrawSwords(back){
   }
 }
 
-// 😺💨 POP CAT — VÒNG KHÓI chữ O kiểu thổi vape, dựng từ cụm khói nhiễu thật (_gpPuff, cùng bộ khói cảnh Gary bị nhập):
-//    2 lớp (bóng xám phía dưới + khói trắng), cụm khói xoay nhẹ quanh vòng, mép gợn như khói thật. Bay càng xa vòng càng
-//    TO và mỏng dần; sát mép sàn thì loang rộng ra, mờ dần rồi tan biến. Trúng đích thì bung ra tan thành khói tại chỗ.
-let popRingFx=[];
-// ☁️ mẫu MÂY KHÓI ĐẶC cho Pop Cat (khói vape: lõi gần như đục, mép mềm, vân nhẹ) — khác khói tơi lốm đốm của _gpSmoke
-const _popCloudCv=[];
-function _popCloudSprite(v){
-  v=((v%4)+4)%4; if(_popCloudCv[v]) return _popCloudCv[v];
-  const N=96, c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d'), id=g.createImageData(N,N), D=id.data;
-  const hs=(i,j)=>{ let n=Math.imul(i,374761393)^Math.imul(j,668265263)^Math.imul(v*131+7,1442695041); n=Math.imul(n^(n>>>13),1274126177); n^=n>>>16; return (n>>>0)/4294967296; };
-  const vn=(x,y)=>{ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, u=xf*xf*(3-2*xf), w=yf*yf*(3-2*yf);
-    const a=hs(xi,yi), b=hs(xi+1,yi), cc=hs(xi,yi+1), d=hs(xi+1,yi+1); return a+(b-a)*u+(cc-a)*w+(a-b-cc+d)*u*w; };
-  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
-    const nx=x/N*2-1, ny=y/N*2-1, n=0.6*vn(nx*3+5,ny*3+2)+0.4*vn(nx*7+1,ny*7+9), r=Math.hypot(nx,ny)/(0.78+0.22*n);
-    const fall=Math.max(0,1-r*r), a=Math.pow(fall,0.9)*(0.7+0.3*n);
-    const k=(y*N+x)*4, sh=Math.round(196+26*n);   // xám bạc, vân nhẹ (không trắng tinh)
-    D[k]=sh; D[k+1]=sh+3; D[k+2]=Math.min(255,sh+11); D[k+3]=Math.round(Math.min(1,a)*255);
-  }
-  g.putImageData(id,0,0); return _popCloudCv[v]=c;
-}
-function _popCloud(v,x,y,r,rot,a){
-  if(!(a>0.004) || !(r>0.3)) return;
-  ctx.save(); ctx.globalAlpha*=Math.min(1,a); ctx.translate(x,y); ctx.rotate(rot); ctx.drawImage(_popCloudSprite(v),-r,-r,r*2,r*2); ctx.restore();
-}
-function _popRingState(p){
-  const tr=Math.hypot(p.x-(p.spawnX??p.x), p.y-(p.spawnY??p.y)), fade=(p._fade===undefined?1:p._fade), spread=1-fade;
-  // vòng KHÔNG to dần nữa: mỗi vòng 1 cỡ riêng chốt lúc bắn (p._sz, chênh nhau 10–40%), ĐẶC suốt đường bay;
-  // chỉ khi sát mép sàn mới loang ra, mờ dần rồi tan. Mới phụt khỏi mồm thì nở nhanh từ 60% → đủ cỡ trong ~0.1s.
-  // bay xa thì TO dần, tối đa +50% so với cỡ lúc bắn (đạt mức đó sau ~400px); viền khói MỎNG dần khi vòng to ra
-  const base=(p._sz||14), g=Math.min(1,tr/400), pop=Math.min(1,0.6+tr/40), r=base*pop*(1+0.5*g)*(1+0.35*spread);
-  return { r, th:(base*0.38+1.5)*(1-0.4*g)*(1+spread*0.5), a:fade, spread, dir:Math.atan2(p.vy,p.vx) };
-}
-// vòng khói nhìn NGANG (như ảnh mẫu): quay vuông góc hướng bay → dẹt theo hướng bay, 2 thuỳ trên/dưới đặc nhất
-function _popRingDraw(x,y,st,seed,t){
-  const {r,th,a,spread,dir}=st; if(a<=0.01) return;
-  const rx=r*0.72, ry=r;
-  ctx.save(); ctx.translate(x,y); ctx.rotate(dir); ctx.lineCap='round';
-  const ring=(lw,col,al)=>{ ctx.globalAlpha=al; ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2); ctx.stroke(); };
-  // (lỗ giữa để TRỐNG — phủ khói mờ vào thì vòng trông như bị lấp đầy, mất chữ O)
-  // 🎨 xám bạc ngả xanh nhẹ như khói vape thật — KHÔNG trắng tinh (trắng tinh nhìn như vẽ, giả)
-  ring(th*1.45,'rgb(190,196,207)',0.22*a);          // quầng khói bao ngoài
-  ring(th*1.15,'rgb(203,208,218)',0.45*a);
-  ring(th,'rgb(212,216,225)',0.72*a*(1-spread*0.5)); // thân vòng
-  ring(th*0.5,'rgb(228,231,237)',0.55*a*(1-spread)); // lõi sáng hơn chút
-  for(const sy of [-1,1]){                          // 2 thuỳ trên/dưới dày đặc nhất
-    const R=th*0.85, g=ctx.createRadialGradient(0,sy*ry,0,0,sy*ry,R);
-    g.addColorStop(0,`rgba(230,233,239,${0.4*a*(1-spread*0.6)})`); g.addColorStop(1,'rgba(230,233,239,0)');
-    ctx.globalAlpha=1; ctx.fillStyle=g; ctx.fillRect(-R,sy*ry-R,R*2,R*2);
-  }
-  // khói tơi bám quanh vòng (nhiều hơn khi đang tan)
-  for(let i=0;i<16;i++){   // mép cuộn như mây đặc
-    const an=i/16*Math.PI*2+t*0.03+seed, w=1+0.1*Math.sin(i*2.3+t*0.07+seed)+spread*0.25*Math.sin(i*1.7+seed);
-    _popCloud(i+((seed*7)|0),Math.cos(an)*rx*w*1.08,Math.sin(an)*ry*w*1.08,th*(0.6+spread*0.8),an+t*0.01,a*(0.55-0.3*spread));
-  }
-  ctx.restore();
-}
-function _popRingBurst(p){ popRingFx.push({k:'burst',x:p.x,y:p.y,st:_popRingState(p),seed:p._seed||0,t:p._t||0,n:0,max:22}); }
-// khói vương ở MỒM Pop Cat mỗi lần phả vòng: vài cụm khói bám theo miệng, trôi ra trước + bay lên, tan dần
-function _popMouthSmoke(f,ang){ popRingFx.push({k:'mouth',owner:f,ang,n:0,max:44,seed:Math.random()*6.28}); }
+// 😺👄 POP CAT (anh 23/12: "trông nên remake, mechanic vẫn cũ") — đạn = CHÍNH CÁI MỒM của nó (cắt từ ảnh há mồm gốc) bay tới địch, vừa bay vừa há ngậm "pop pop".
+//    Bắn càng nhanh mồm càng to (cả mồm trên mặt lẫn mồm bay) · số POP đếm dưới chân kiểu popcat.click · bắn quá đà = TRẬT QUAI HÀM 1s (mồm kẹt há to). Không Math.random.
+const POP_IMG={}; for(const k of ['MOUTH','HOLE']){ const im=new Image(); im._noMask=true; im.src='assets/img/popcat/POP_'+k+'.webp'; POP_IMG[k]=im; }
+const POP_SPD_K=1.10;                                         // +10% tốc đánh mỗi phát (anh 23/12, trước 8%)
+let popRingFx=[];                                             // mồm vừa trúng đích
+const _popHeat=f=>Math.max(0,Math.min(1,((f.popcatCooldownMin||0.75)-0.75)/4.25));   // 0 = mới vào trận · 1 = kịch trần 5 phát/s
+// mồm bay: há – ngậm theo nhịp, mới phụt khỏi mồm thì nở ra; sát mép sàn thì teo lại
+function _popMouthDraw(p){ const im=POP_IMG.MOUTH; if(!im.naturalWidth) return; const t=p._t||0, fade=p._fade===undefined?1:p._fade, ph=(t+(p._n||0)*3)%12, cl=ph<3?Math.sin(ph/3*Math.PI):0;
+  const w=(p._w||36)*Math.min(1,0.5+t/8)*Math.sqrt(fade), h=w*im.naturalHeight/im.naturalWidth*(1-0.45*cl);
+  ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(Math.max(-0.5,Math.min(0.5,Math.atan2(p.vy,Math.abs(p.vx))))*(p.vx<0?-1:1)*0.6+((p._n||0)%2?0.1:-0.1)); ctx.drawImage(im,-w*(1+0.12*cl)/2,-h/2,w*(1+0.12*cl),h); ctx.restore(); }
+function _popMouthHit(p){ popRingFx.push({x:p.x,y:p.y,w:p._w||36,n:0,max:13}); }
 function _popRingFxDraw(){
-  for(let i=popRingFx.length-1;i>=0;i--){ const f=popRingFx[i]; f.n++;
-    const q=f.n/f.max; if(q>=1 || (f.owner&&f.owner.dead)){ popRingFx.splice(i,1); continue; }
-    if(f.k==='wisp'){ f.x+=f.vx; f.y+=f.vy; f.vx*=0.95; f.vy*=0.95;
-      _popCloud((f.seed*3)|0, f.x, f.y, f.r*(1+1.8*q), f.seed+q*0.8, f.a*Math.pow(1-q,1.6)*(q<0.1?q/0.1:1)); continue; }
-    if(f.k==='burst'){ const st=Object.assign({},f.st,{r:f.st.r*(1+0.15*q),a:f.st.a*Math.pow(1-q,1.3),spread:0});   // trúng địch: giữ NGUYÊN dáng vòng, chỉ nhạt dần rồi tan
-      _popRingDraw(f.x,f.y,st,f.seed,f.t+f.n); continue; }
-    const o=f.owner, mx=o.x+Math.cos(f.ang)*o.size*0.48, my=o.y+Math.sin(f.ang)*o.size*0.48-o.size*0.08;
-    // 😮‍💨 thở khói kiểu VAPE: từng cụm phụt THẲNG ra trước theo hướng bắn, có QUÁN TÍNH (lao nhanh rồi chậm dần),
-    //    vừa trôi vừa loang rộng + tơi ra 2 bên, chỉ hơi bốc nhẹ lên ở cuối — không phải cột khói đám cháy bay thẳng lên
-    const ca=Math.cos(f.ang), sa=Math.sin(f.ang);
-    for(let k=0;k<10;k++){
-      const del=k*1.2, qk=Math.max(0,(f.n-del)/(f.max-del)); if(qk<=0) continue;
-      const sp=0.6+0.6*_gpH(k*7+f.seed*10), D=o.size*(0.8+1.0*sp);
-      const dist=D*(1-Math.pow(1-qk,3)), side=Math.sin(k*2.3+f.seed)*o.size*0.3*qk;
-      const px=mx+ca*dist-sa*side, py=my+sa*dist+ca*side-o.size*0.12*qk*qk;
-      _popCloud(k+((f.seed*3)|0),px,py,o.size*(0.08+0.26*qk)*(0.8+0.4*sp),k+qk*1.5,0.55*Math.pow(1-qk,1.3)*(qk<0.06?qk/0.06:1));
-    }
-  }
-}
+  for(let i=popRingFx.length-1;i>=0;i--){ const f=popRingFx[i]; if(++f.n>=f.max){ popRingFx.splice(i,1); continue; }
+    const q=f.n/f.max, im=POP_IMG.MOUTH;
+    if(f.n<=5 && im.naturalWidth){ const w=f.w*(1+0.7*Math.sin(f.n/5*Math.PI/2)), h=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,f.x-w/2,f.y-h/2,w,h); continue; }   // chạm địch: há toác
+    ctx.save(); ctx.globalAlpha*=1-q; const r=f.w*(0.7+0.55*q); ctx.lineWidth=f.w*0.26*(1-q); ctx.strokeStyle='#a3242b'; ctx.beginPath(); ctx.ellipse(f.x,f.y,r,r*0.9,0,0,Math.PI*2); ctx.stroke(); ctx.restore(); }   // rồi POP: 1 vòng đỏ phẳng
+  for(const f of fighters) if(f.type==='popcat' && !f.dead && f._popN) _popCountDraw(f); }
+// 👣 số POP dưới chân: nảy mỗi phát, nóng dần trắng → vàng → đỏ
+function _popCountDraw(f){ const k=_popHeat(f), age=tick-(f._popLastN||0), b=age<8?1+0.35*(1-age/8):1, u=W/480, fs=(13+7*k)*u*b, y=_footY(f)+7*u, txt=f._popN+' POP';
+  ctx.save(); ctx.font=`900 ${fs}px Anton, Impact, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=fs*0.26; ctx.strokeStyle='#1a0d0d'; ctx.strokeText(txt,f.x,y); ctx.fillStyle=k<0.3?'#ffffff':k<0.65?'#ffd23f':'#ff4a3d'; ctx.fillText(txt,f.x,y); ctx.restore(); }
+// 😮 ảnh há mồm theo độ nóng: mồm gốc phóng to dần (5 nấc, dựng 1 lần), cắt theo thân nên không tràn ra ngoài mặt
+function _popFace(f,im){ const lv=(f._popCoughT||0)>0?4:Math.round(_popHeat(f)*4), hole=POP_IMG.HOLE; if(!lv || !im.naturalWidth || !hole.naturalWidth || im.naturalWidth!==1024) return im;
+  const C=im._popLv||(im._popLv=[]); if(C[lv]) return C[lv];
+  const cv=_rgCanvas(im.naturalWidth,im.naturalHeight), g=cv.getContext('2d'), k=1+0.13*lv; g.drawImage(im,0,0); g.globalCompositeOperation='source-atop'; const h=388*k, w=h*hole.naturalWidth/hole.naturalHeight; g.drawImage(hole,688-26*(k-1)-w/2,419+150*(k-1)-h/2,w,h);
+  if(im._crop) cv._crop=im._crop; return C[lv]=cv; }

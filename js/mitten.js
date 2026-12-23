@@ -122,6 +122,7 @@ function _mtStrike(p) { const pl = p.lastPlan, f = p.own; if (!pl) return;
   if (hit) { p.hitAny = true; playSample('mt_capture', 0.9); addShake(p.t === 'K' || p.t === 'Q' ? 7 : 4, 8); } }
 // tick thế giới: đếm báo ô → trượt → trúng; phong hậu; dọn quân khi Mittens chết
 function _mtWorldTick() {
+  _mtWinTick();
   const on = fighters.some(f => f.type === 'mitten' && !f.dead);
   mtBoardA = on ? Math.min(1, mtBoardA + 0.05) : Math.max(0, mtBoardA - 0.02);
   for (const p of mtPieces) {
@@ -141,7 +142,19 @@ function _mtWorldTick() {
   mtPieces = mtPieces.filter(p => !p.gone || p.gone < 30);
   for (const o of mtFx) o.t++; mtFx = mtFx.filter(o => o.t < o.T);
 }
-function _mtFrame(f) { return (f._mt && f._mt.gm && _mtOk(MT_IMG.gm)) ? MT_IMG.gm : MT_IMG.idle; }
+// 💬 THẮNG TRẬN (anh 23/12): "I conquer as Mittens." → "I mean, Meow". Đúng giọng bot gốc trên chess.com: nói 1 câu đe doạ (*ominously*) rồi chữa ngượng "... I mean, meow!".
+//    Câu 1 mắt đỏ như GRANDMASTER, câu 2 mắt hiền lại. Bong bóng trắng kiểu khung chat bot chess.com. Chỉ hình + tiếng quân cờ, không giọng.
+const MT_SAY = [{ s: 0.75, e: 2.15, txt: 'I conquer as Mittens.' }, { s: 2.35, e: 99, txt: 'I mean, Meow' }];
+const _mtWinner = f => typeof koWinner !== 'undefined' && !!koWinner && f.type === 'mitten' && !f.dead;
+function _mtSayNow(f) { if (!_mtWinner(f) || !f._mt) return null; const t = (f._mt.winT || 0) / _egTps(); return MT_SAY.find(q => t >= q.s && t < q.e) || null; }
+function _mtWinTick() { for (const f of fighters) { if (!_mtWinner(f)) continue; const B = _mtS(f); B.winT = (B.winT || 0) + 1; for (const q of MT_SAY) if (B.winT === _mtS2(q.s)) playSample(q === MT_SAY[0] ? 'mt_check' : 'mt_move', 0.8); } }
+function _mtSayDraw(f) { const q = _mtSayNow(f), hb = f._hbLast; if (!q || !hb) return; const u = _mtU(), n = 13 * u, k = Math.min(1, (f._mt.winT / _egTps() - q.s) / 0.14), sc = 0.6 + 0.4 * (1 - Math.pow(1 - k, 3));
+  ctx.save(); ctx.font = `800 ${n}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(q.txt).width + n * 1.5, h = n * 2, by = hb.hy - (hb.n || 12) * 2.9 - n * 0.6, x = Math.max(w / 2 + 6 * u, Math.min(W - w / 2 - 6 * u, f.x)), tx = Math.max(x - w / 2 + n, Math.min(x + w / 2 - n, f.x));   // by = mũi bong bóng, ngay trên danh hiệu
+  ctx.translate(tx, by); ctx.scale(sc, sc); ctx.translate(-tx, -by); ctx.globalAlpha = k; ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.roundRect(x - w / 2, by - n * 0.6 - h, w, h, n * 0.4); ctx.fill(); ctx.beginPath(); ctx.moveTo(tx - n * 0.55, by - n * 0.7); ctx.lineTo(tx, by); ctx.lineTo(tx + n * 0.55, by - n * 0.7); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#262421'; ctx.fillText(q.txt, x, by - n * 0.6 - h / 2 + n * 0.04); ctx.restore(); }
+function _mtFrame(f) { const q = _mtSayNow(f), gm = q ? q === MT_SAY[0] : f._mt && f._mt.gm; return (gm && _mtOk(MT_IMG.gm)) ? MT_IMG.gm : MT_IMG.idle; }
 
 // ───────── VẼ: bàn cờ + ô đỏ + quân cờ (LỚP MẶT SÀN, dưới meme)
 const _mtTint = {};
@@ -206,7 +219,7 @@ function _mtTitle(f) { const hb = f._hbLast; if (!hb || f.dead) return; const B 
     ctx.fillStyle = '#fff'; ctx.fillText(tg, x0 + n * 0.45, y + n * 0.04); ctx.fillStyle = '#ffd34d'; ctx.fillText(s, x0 + tw + n * 0.5, y + n * 0.04); }
   ctx.restore(); }
 function _mtDrawOver() {
-  for (const f of fighters) if (f.type === 'mitten' && !f.dead) _mtTitle(f);
+  for (const f of fighters) if (f.type === 'mitten' && !f.dead) { _mtTitle(f); _mtSayDraw(f); }
   const u = _mtU();
   for (const o of mtFx) { const k = o.t / o.T;
     if (o.k === 'hit') { ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = o.n ? '#ff2a3a' : '#8ff0ff'; ctx.lineWidth = 3 * u * (1 - k) + 1;

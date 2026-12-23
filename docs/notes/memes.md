@@ -587,6 +587,8 @@
 - 🚫 (anh 21/12) quân cờ KHÔNG đè ô nhau: ô quân khác đứng + mọi ô trên đường đỏ quân khác đã báo đều tính là bị chiếm (`_mtBusyFn`) → không dừng chung ô, không trượt xuyên quân khác. Đo 3 trận: 0 lần 2 quân chung ô.
 - ⏱️ (anh 21/12) quân ĐẦU TIÊN hiện đúng 2s sau khi vào trận (đồng hồ hiện quân chạy cả lúc khựng đầu trận; đo 2.00s), nước đi ngẫu nhiên đầu tiên ~3.5s.
 - ⏱️ (anh 21/12) GRANDMASTER: 2s hiện 1 quân (`SPAWN_GM_S`, lúc đổi dạng đồng hồ đang dư thì cắt về 2s). Đo 3 trận vs Huh Cat: Mittens thắng 2/3 (đều lật kèo), trận thua Huh còn 145.
+- 💬 (anh 23/12) THẮNG TRẬN: bong bóng trắng kiểu khung chat chess.com "I conquer as Mittens." (mắt đỏ) → "I mean, Meow" (mắt hiền lại), 0.75s / 2.35s sau cú hạ gục (`MT_SAY`). Câu của anh; khuôn theo lời bot gốc: "*ominously* All chess players eventually crumble under my mighty paws … I mean, meow! Hehehe." (Deseret News 19/01/2023). Câu "conquer" không tìm thấy trong nguồn nào.
+  Lời gốc khác dùng được sau này: "I am become Mittens, the destroyer of kings." · "I exist at this chess board through all times and realities." · "You are not long for this game."
 - Ý tưởng nâng: câu chế giễu kiểu Mittens hiện dưới chân lúc lên GRANDMASTER; "checkmate" khi vua của Mittens hạ gục đối thủ.
 
 ## 🎺 Robbie Rotten (`robbierotten`, js/robbierotten.js, khối ROB_* / _rob*) — xong 22/12
@@ -614,4 +616,12 @@
 - Cân: Popcat bất tử 25s 1180 dame. vs Huh Cat 5/5 thắng (seed 3 còn 10 máu, seed 2 còn 100).
 - Thắng: đứng yên đút tay túi quần, KHÔNG dùng điệu nhảy ăn mừng chung (nhảy là thanh máu che mặt).
 - Bẫy đã gặp: `addShake(str,dur)` có dur > str-2 → phủ màn trắng; CRASHOUT phải vẽ trên cùng + đánh từ hai bên, không thì bị địch che.
+- 📏 (anh 23/12) Dạng chaos TO GẤP ĐÔI (`UC.CHAOS_SIZE`, cả hình lẫn vùng va chạm), lớn dần 0.3s lúc gầm, thắng thì về cỡ cũ. vs Huh Cat 4/5 (seed 2 thua, Huh còn 8).
+- 🦴 (23/12, CHỜ ANH DUYỆT, đang TẮT) Bản gắn khớp dạng áo rách cho đỡ "PNG": `js/unchillguy-rig.js` + bộ khớp chung `js/rig-limb.js` (chi uốn bằng lưới + IK, tai / đầu lò xo), mảnh `UC_R_*` cắt bằng `tools/x/rig-cat-manh.py`. Bật: `UR.ON = true`. Chưa làm: dậm, lao, dạng chaos (GPT thêm khung + bờm bay).
 - Ý tưởng chờ anh: kèo định mệnh Unchill Guy × Chill Guy (gặp chính mình) · × Depressed Cat theo cảnh 1C của phim.
+
+## 😺👄 Pop Cat (`popcat`, khối `_pop*` trong js/game/14-susdog-berserkcat.js) — làm lại hiệu ứng 23/12
+- Anh: remake hiệu ứng, cơ chế giữ nguyên, tốc đánh mỗi phát 8% → 10% (`POP_SPD_K`), dame giữ 40, trần 5 phát/s.
+- Đạn = cái mồm cắt từ ảnh há mồm gốc (`POP_MOUTH`), vừa bay vừa há ngậm · mồm trên mặt to dần 5 nấc (`_popFace`, `POP_HOLE`) · số "N POP" dưới chân trắng → vàng → đỏ (kiểu popcat.click).
+- Bắn quá đà: bỏ ho sặc khói → TRẬT QUAI HÀM 1s (tiếng rắc, mồm kẹt há to, hết thì "pop" khớp lại).
+- vs Morse Cat (sân noel, 20 seed): trước 0/20, sau 6/20, cả 6 đều lật kèo.

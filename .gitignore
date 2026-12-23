@@ -12,3 +12,6 @@ tools/x/_ref/
 video/*.mp4
 video/*.part
 __pycache__/
+
+# cây làm việc riêng của agent chạy nền
+.claude/worktrees/
