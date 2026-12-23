@@ -122,7 +122,8 @@ function cdpClient(wsUrl) {
   //    làm 1 trận treo hàng chục phút. Chỉ là phần NHÌN (game không đọc kết quả vào logic). drawAura thật gọi Math.random 1 lần / ảnh mới
   //    (mã cache maskOf) → bản tắt gọi y như vậy để dãy random có seed KHÔNG lệch so với render-match.
   const VFX_OFF = `if(window.VfxGL){ const V=VfxGL; V.drawAura=(c,img,o)=>{ if(img&&o&&o.dyn==null&&!img._vfxId) img._vfxId=Math.random().toString(36).slice(2); return true; };
-    if(V.fx) for(const k of ['shockwave','motionBlur','twist','adjust']) if(V.fx[k]) V.fx[k]=()=>null; }`;
+    if(V.fx) for(const k of ['shockwave','motionBlur','twist','adjust']) if(V.fx[k]) V.fx[k]=()=>null; }
+    if(typeof _rgCanvas==='function'){ const c=Object.assign(_rgCanvas(960,700),{_ucv:true}); if(typeof _ukFrame==='function') _ukFrame=()=>c; if(typeof _urFrame==='function') _urFrame=()=>c; }`;   // 🦴 (23/12) bộ khớp Unchill Guy vẽ canvas riêng mỗi khung → tắt nốt, 1 trận từ 99s còn vài giây
   async function runOne(B, seed, more) {
     const t = await openTab(); const t0 = Date.now();
     try {

@@ -619,7 +619,13 @@
 - Thắng: đứng yên đút tay túi quần, KHÔNG dùng điệu nhảy ăn mừng chung (nhảy là thanh máu che mặt).
 - Bẫy đã gặp: `addShake(str,dur)` có dur > str-2 → phủ màn trắng; CRASHOUT phải vẽ trên cùng + đánh từ hai bên, không thì bị địch che.
 - 📏 (anh 23/12) Dạng chaos TO GẤP ĐÔI (`UC.CHAOS_SIZE`, cả hình lẫn vùng va chạm), lớn dần 0.3s lúc gầm, thắng thì về cỡ cũ. vs Huh Cat 4/5 (seed 2 thua, Huh còn 8).
-- 🦴 (23/12, CHỜ ANH DUYỆT, đang TẮT) Bản gắn khớp dạng áo rách cho đỡ "PNG": `js/unchillguy-rig.js` + bộ khớp chung `js/rig-limb.js` (chi uốn bằng lưới + IK, tai / đầu lò xo), mảnh `UC_R_*` cắt bằng `tools/x/rig-cat-manh.py`. Bật: `UR.ON = true`. Chưa làm: dậm, lao, dạng chaos (GPT thêm khung + bờm bay).
+- 🌕 (anh 23/12, THAY các dòng BLITZ / số ở trên) DẠNG THƯỜNG KHÔNG ĐƯỢC LAO về địch (đi lại như meme khác, địch vào tầm mới đấm; CRASHOUT đứng tại chỗ) — CHỈ CHAOS lao. BLITZ bỏ hẳn.
+  Mỗi 5s chaos HÚ (`_ucHowl` / `_ucHowlStep`, trọn chiêu ~2.3s): hú 0.85s, địch bị ghim + hoảng sợ (`e._ucFear`, nằm trong `_hardCC`) → tan thành bóng đen → 3 bóng mờ cắt qua địch, mỗi nhát ĐÚNG 75 (không nhân ×dame chaos) → hiện lại đúng chỗ cũ. Lúc đã tan không ai đánh trúng (`_ucGone`).
+  Đòn nào của chaos cũng ra vết cào nhọn (`slash`, `UC_FX_SLASH`). Tiếng hú `uc_howl` = 2 tiếng sói ở myinstants trộn, hạ tông.
+- 🦴 (23/12) CẢ 2 DẠNG GẮN KHỚP: bộ chung `js/rig-limb.js` (chi uốn bằng lưới + IK) · áo rách `js/unchillguy-rig.js` (`UR.ON`, mảnh `UC_R_*`, cắt bằng `tools/x/rig-cat-manh.py`) · chaos `js/unchillguy-chaos-rig.js` (`UK.ON`, mảnh `UC_K_*` GPT vẽ theo mẫu phim, cắt bằng `tools/x/chaos-cat-manh.py`; 12 lọn bờm bay, chạy 4 chân, cào trái / phải, hú, gầm, tan). Tắt cờ = về ảnh cũ.
+  Bẫy: chỗ gập gắt phải CẮT BỎ phần ảnh vượt tâm cong, ép lại là gối vỡ thành ô trắng · khung bóng mờ đặt `_noOl` để khỏi bị viền trắng · lúc lao phải ngắm vào địch, ngắm chỗ đáp thì tới gần chúi lung tung · sim phải tắt vẽ bộ khớp (99s → 6s / trận).
+- Thanh máu chaos giữ cỡ thường (to theo thân là che mặt lúc hú).
+- Số mới: đấm 12 → 16, chaos ×1.25 → ×1.35 (bỏ lao xong thua Huh Cat 0/7). vs Huh Cat seed 2–4: thắng 3/3, còn 190 / 100 / 190 máu, cả 3 trận lật kèo, 19.75–21.62s.
 - Ý tưởng chờ anh: kèo định mệnh Unchill Guy × Chill Guy (gặp chính mình) · × Depressed Cat theo cảnh 1C của phim.
 
 ## 😺👄 Pop Cat (`popcat`, khối `_pop*` trong js/game/14-susdog-berserkcat.js) — làm lại hiệu ứng 23/12

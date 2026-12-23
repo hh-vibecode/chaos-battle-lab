@@ -20,18 +20,32 @@ function _rgPath(J, rad, ext, n) { const [x0, y0, x1, y1, x2, y2] = J, a = Math.
   for (let i = 0; i <= n; i++) { const s = T * i / n; while (k < P.length - 2 && S[k + 1] < s) k++; const w = (s - S[k]) / (S[k + 1] - S[k] || 1); out.push([_rgLerp(P[k][0], P[k + 1][0], w), _rgLerp(P[k][1], P[k + 1][1], w)]); }
   return out; }
 // vẽ ảnh chi duỗi thẳng (ax 'x' = nằm ngang gốc bên trái · 'y' = đứng, gốc ở trên) uốn theo J. th = bề dày chi (px khung)
-function _rgLimb(g, im, J, o) { const n = o.n || 26, Q = _rgPath(J, o.th * 0.5, o.ext, n), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, hz = o.ax === 'x', LN = hz ? iw : ih, WD = hz ? ih : iw, hw = o.th / 2, c0 = o.c == null ? 0.5 : o.c, L = [], R = [];
-  for (let i = 0; i <= n; i++) { const p = Q[Math.max(0, i - 1)], q = Q[Math.min(n, i + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / d, ny = (q[0] - p[0]) / d, A = 2 * hw * c0, B = 2 * hw * (1 - c0);
-    L.push([Q[i][0] - nx * A, Q[i][1] - ny * A]); R.push([Q[i][0] + nx * B, Q[i][1] + ny * B]); }   // L = mép TRÊN của chi khi nó chỉ sang phải
+function _rgLimb(g, im, J, o) { return _rgStrip(g, im, _rgPath(J, o.th * 0.5, o.ext, o.n || 26), o); }
+// vẽ ảnh thẳng uốn theo danh sách điểm Q cách đều (lưng, lọn bờm, chi nhiều đốt)
+function _rgStrip(g, im, Q, o) { const n = Q.length - 1, iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, hz = o.ax === 'x', LN = hz ? iw : ih, WD = hz ? ih : iw, hw = o.th / 2, c0 = o.c == null ? 0.5 : o.c, L = [], R = [], CA = [], CB = [], NX = [], NY = [];
+  for (let i = 0; i <= n; i++) { const p = Q[Math.max(0, i - 1)], q = Q[Math.min(n, i + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / d, ny = (q[0] - p[0]) / d, t = i && i < n ? _rgAng(Math.atan2(Q[i][1] - p[1], Q[i][0] - p[0]), Math.atan2(q[1] - Q[i][1], q[0] - Q[i][0])) : 0, rr = Math.abs(t) > 1e-3 ? d / 2 / Math.abs(t) * 0.94 : 1e9, A = Math.min(2 * hw * c0, t < 0 ? rr : 1e9), B = Math.min(2 * hw * (1 - c0), t > 0 ? rr : 1e9); CA.push(A); CB.push(B); NX.push(nx); NY.push(ny); }
+  // mép TRONG chỗ gập không vượt tâm cong (lưới không lật chéo); phần ảnh vượt quá thì CẮT BỎ chứ không ép lại → gối / khuỷu không vỡ vụn thành ô trắng
+  const sm = (C, i) => Math.min(C[i], (C[Math.max(0, i - 1)] + C[i] * 2 + C[Math.min(n, i + 1)]) / 4), VL = [], VR = [], cc = hz ? c0 : 1 - c0;
+  for (let i = 0; i <= n; i++) { const A = sm(CA, i), B = sm(CB, i); L.push([Q[i][0] - NX[i] * A, Q[i][1] - NY[i] * A]); R.push([Q[i][0] + NX[i] * B, Q[i][1] + NY[i] * B]); VL.push(WD * (cc - (hz ? A : B) / (2 * hw))); VR.push(WD * (cc + (hz ? B : A) / (2 * hw))); }   // L = mép TRÊN của chi khi nó chỉ sang phải
   if (!hz) { for (let i = 0; i <= n; i++) { const t = L[i]; L[i] = R[i]; R[i] = t; } }   // ảnh đứng: chi chỉ xuống dưới → mép trái ảnh nằm bên kia
   const tri = (sx0, sy0, sx1, sy1, sx2, sy2, A, B, C) => { const a1 = sx1 - sx0, b1 = sy1 - sy0, a2 = sx2 - sx0, b2 = sy2 - sy0, det = a1 * b2 - a2 * b1; if (!det) return;
     const e1x = B[0] - A[0], e1y = B[1] - A[1], e2x = C[0] - A[0], e2y = C[1] - A[1], ma = (e1x * b2 - e2x * b1) / det, mc = (e2x * a1 - e1x * a2) / det, mb = (e1y * b2 - e2y * b1) / det, md = (e2y * a1 - e1y * a2) / det,
       cx = (A[0] + B[0] + C[0]) / 3, cy = (A[1] + B[1] + C[1]) / 3, ex = p => { const x = p[0] - cx, y = p[1] - cy, l = Math.hypot(x, y) || 1; return [p[0] + x / l * 0.9, p[1] + y / l * 0.9]; }, p0 = ex(A), p1 = ex(B), p2 = ex(C);
     g.save(); g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.closePath(); g.clip(); g.transform(ma, mb, mc, md, A[0] - ma * sx0 - mc * sy0, A[1] - mb * sx0 - md * sy0); g.drawImage(im, 0, 0); g.restore(); };
   for (let i = 0; i < n; i++) { const u0 = LN * i / n, u1 = LN * (i + 1) / n;
-    if (hz) { tri(u0, 0, u1, 0, u1, WD, L[i], L[i + 1], R[i + 1]); tri(u0, 0, u1, WD, u0, WD, L[i], R[i + 1], R[i]); }
-    else { tri(0, u0, 0, u1, WD, u1, L[i], L[i + 1], R[i + 1]); tri(0, u0, WD, u1, WD, u0, L[i], R[i + 1], R[i]); } }
+    const l0 = VL[i], l1 = VL[i + 1], r0 = VR[i], r1 = VR[i + 1];
+    if (hz) { tri(u0, l0, u1, l1, u1, r1, L[i], L[i + 1], R[i + 1]); tri(u0, l0, u1, r1, u0, r0, L[i], R[i + 1], R[i]); }
+    else { tri(l0, u0, l1, u1, r1, u1, L[i], L[i + 1], R[i + 1]); tri(l0, u0, r1, u1, r0, u0, L[i], R[i + 1], R[i]); } }
   return Math.atan2(Q[n][1] - Q[n - 1][1], Q[n][0] - Q[n - 1][0]); }
+// như _rgPath nhưng NHIỀU KHỚP: P = [[x,y],…], bo tròn từng góc bán kính ≈ rad
+function _rgPathN(P, rad, ext, n) { const m = P.length, A = [], len = [], D = []; for (let i = 0; i < m - 1; i++) { len.push(Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) || 1e-3); A.push(Math.atan2(P[i + 1][1] - P[i][1], P[i + 1][0] - P[i][0])); }
+  D.push([P[0][0] - Math.cos(A[0]) * ext[0], P[0][1] - Math.sin(A[0]) * ext[0]]);
+  for (let i = 1; i < m - 1; i++) { const t = Math.abs(_rgAng(A[i - 1], A[i])), c = Math.min(rad * Math.tan(Math.min(1.45, t / 2)) + 5, len[i - 1] * 0.48, len[i] * 0.48), x = P[i][0], y = P[i][1], ax = x - Math.cos(A[i - 1]) * c, ay = y - Math.sin(A[i - 1]) * c, bx = x + Math.cos(A[i]) * c, by = y + Math.sin(A[i]) * c;
+    for (let k = 0; k <= 10; k++) { const u = k / 10, v = 1 - u; D.push([v * v * ax + 2 * u * v * x + u * u * bx, v * v * ay + 2 * u * v * y + u * u * by]); } }
+  D.push([P[m - 1][0] + Math.cos(A[m - 2]) * ext[1], P[m - 1][1] + Math.sin(A[m - 2]) * ext[1]]); return _rgEven(D, n); }
+// chia lại đường gấp khúc thành n đoạn dài bằng nhau
+function _rgEven(P, n) { const S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const T = S[S.length - 1], out = []; let k = 0;
+  for (let i = 0; i <= n; i++) { const s = T * i / n; while (k < P.length - 2 && S[k + 1] < s) k++; const w = (s - S[k]) / (S[k + 1] - S[k] || 1); out.push([_rgLerp(P[k][0], P[k + 1][0], w), _rgLerp(P[k][1], P[k + 1][1], w)]); } return out; }
 // ảnh cứng xoay quanh chốt (px,py = phần của ảnh), w = bề ngang trên khung
 function _rgPart(g, im, x, y, rot, px, py, w, sx, sy) { const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, h = w * ih / iw; g.save(); g.translate(x, y); g.rotate(rot); g.scale(sx || 1, sy || 1); g.drawImage(im, -px * w, -py * h, w, h); g.restore(); }
 // lò xo giảm chấn: S = [giá trị, vận tốc]

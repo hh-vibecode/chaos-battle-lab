@@ -4479,6 +4479,7 @@ class Fighter {
   }
   _takeDamageCore(dmg,attacker,isHuh=false,isBurn=false,dotIcon='',hitFx=null,isDot=false,isTrue=false){
     if(this.dead) return;
+    if(this.type==='unchillguy' && _ucGone(this)) return;   // 🐺 đang tan biến: không gì đánh trúng
     if(this.type==='lebronsunshine' && _lbDamage(this,dmg,isBurn,isDot)) return;   // ☀️ 0 máu → mặt trời 3 vạch
     if(this._blLW) return;   // 😱 Beluga đang nói lời cuối: không ăn thêm đòn
     if(this._nlOff) return;   // 📺 Larry đang tắt TV
@@ -5506,7 +5507,7 @@ class Fighter {
       rotation += Math.sin(_vt/140)*0.13;
       scaleX *= 1+0.05*Math.sin(_vt/120); scaleY *= 1-0.04*Math.sin(_vt/120);
     }
-    const _noWalk=(this.type==='ricardo'&&this.ricardoDanceTimer>0)||this.dead||this.type==='scootercat'||(this.type==='unchillguy'&&_urOn(this));   // 🦴 gắn khớp: chân tự guồng, không nhún cả ảnh   // 🛵 xe chạy chứ không bước
+    const _noWalk=(this.type==='ricardo'&&this.ricardoDanceTimer>0)||this.dead||this.type==='scootercat'||(this.type==='unchillguy'&&(_urOn(this)||_ukOn(this)));   // 🦴 gắn khớp: chân tự guồng, không nhún cả ảnh   // 🛵 xe chạy chứ không bước
     const _bAmpMax=s*0.16;
     let _bounce=0;
     const _hcc=_hardCC(this);
@@ -5573,6 +5574,7 @@ class Fighter {
     if(this._wzBub && typeof _wzBubLift==='function') offY-=_wzBubLift(this);
     if(this.type==='samuraicheems' && typeof _jyLeanRot==='function') rotation+=_jyLeanRot(this, shouldFaceLeft);   // ⚔️ (anh 15/12) đâm / lốc / tường: cả thân nghiêng về phía địch
     if(this._jyAir && typeof _jyAirLift==='function'){ offY-=_jyAirLift(this); if(typeof _jyAirSpin==='function') rotation+=_jyAirSpin(this); }   // 🌪️ (anh 15/12) bay lên, XOAY trên không 1 đoạn rồi mới rơi — ảnh vẫn 1 khung, chỉ xoay cả ảnh   // 🌪️ bị lốc Joninn cuốn tung lên rồi rơi (đứng 1 khung — _hardCC)   // 🫧 bị nhốt trong bong bóng sôi Wizard Cat: thân nhấc lên lơ lửng
+    if(this._ucFear) offX+=_ucFearX(this);   // 😱 run lẩy bẩy vì tiếng hú của chaos
     if(this._ucFly) rotation+=_ucFlyRot(this);   // 🐺 bị Unchill Guy đá bay: ngả người (góc cố định)
     if(this._robSlip && typeof _robSlipPose==='function'){ const _L=_robSlipPose(this); if(_L){ rotation+=_L[0]; offY+=_L[1]; } }   // 🍌 trượt vỏ chuối Robbie: nằm ngang (đứng 1 khung)
     if(this._cbLay && typeof _cbLayPose==='function'){ const _L=_cbLayPose(this); if(_L){ rotation+=_L[0]; offY+=_L[1]; } }   // 🌑 Chibaku Tensei: bị aura chấn NẰM NGANG (đứng 1 khung — _cbHeld)
@@ -7393,7 +7395,7 @@ class Fighter {
     // HP bar — pill shape, smaller
     const _saNoBar=!!((saWin && saWin.f===this) || (hmWin && (hmWin.f===this || hmWin.fr===this)) || (psCine && psCine.f===this)); if(_saNoBar){ ctx.save(); ctx.globalAlpha=0; }   // ⚡😼 cảnh "Pathetic.": ẩn thanh máu khỏi mặt
     const _gcBigBar=this.type==='gigachad' && _gcBig(this);   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
-    const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : (this._feBomb && this._feBomb.ph==='chg' && this._feBomb.S0) ? this._feBomb.S0 : s;   // 💣 Giant Friend tụ bom: hitbox phình ×1.7 nhưng thanh máu giữ cỡ cũ
+    const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : (this._feBomb && this._feBomb.ph==='chg' && this._feBomb.S0) ? this._feBomb.S0 : (this.type==='unchillguy' && this._uc && this._uc.form) ? s/UC.CHAOS_SIZE : s;   // 🐺 chaos to gấp đôi nhưng thanh máu giữ cỡ thường, không che mặt · 💣 Giant Friend tụ bom: hitbox phình ×1.7 nhưng thanh máu giữ cỡ cũ
     const _mH=2*barSize*_visK(), _px=!_duoHudOn() && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=_duoHudOn() || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
     const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:6,Math.min(_hpBarY(this)-3, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né

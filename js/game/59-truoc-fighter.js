@@ -320,7 +320,7 @@ function _stickerMask(img){
   return img._sil;
 }
 const MEME_RIM_SOLO=true;   // 🧊 (anh 04/12) 1vs1: viền trắng mảnh thay viền màu đội · false = viền màu đội cũ
-function _drawStickerOutline(img, sx,sy,sw,sh, dw,dh, ow, color){
+function _drawStickerOutline(img, sx,sy,sw,sh, dw,dh, ow, color){ if(img&&img._noOl) return;   // khung bóng mờ (đang tan biến) không có viền
   ow=(ow||4)*0.85; color=color||'#ffffff';   // viền mỏng đi 15% cho MỌI meme (yêu cầu 29/10)
   // ⚡ CACHE viền: dw/dh ổn định mỗi frame (jelly áp qua ctx.scale) → dựng viền 1 lần rồi mỗi frame chỉ 1 drawImage.
   // 🔍 DỰNG Ở ĐỘ PHÂN GIẢI THẬT (29/10, anh chê viền vỡ/không mịn): trước dựng ở cỡ LOGIC (dw×dh) rồi ctx phóng lên theo độ phân giải

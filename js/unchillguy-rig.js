@@ -1,7 +1,7 @@
 // 🐺🦴 ===== UNCHILL GUY GẮN KHỚP — dạng áo rách (khối UR_* / _ur*) — anh duyệt làm thử 23/12: đứng thủ · chạy · đấm (thêm đá vì cùng bộ khớp) =====
 // CHỈ LÀ PHẦN HÌNH: không đổi dame / nhịp / đường đi → seed cũ ra đúng trận cũ. Mảnh ảnh: assets/img/unchillguy/UC_R_*.webp (GPT vẽ theo đúng UC_U_IDLE, cắt bằng tools/x/rig-cat-manh.py).
 // Toạ độ theo khung 960x700 của bộ UC_* (chân ở y 600, mặt quay phải) → đổi qua lại với các khung vẽ sẵn không nhảy cỡ.
-const UR = { ON: false /* bản gắn khớp: chờ anh duyệt clip so sánh rồi bật */, W: 960, H: 700, GY: 598, X: 478, TH: 82, SH: 88, UA: 90, FA: 104 };
+const UR = { ON: true /* anh 23/12: muốn cả 2 dạng cử động linh hoạt */, W: 960, H: 700, GY: 598, X: 478, TH: 82, SH: 88, UA: 90, FA: 104 };
 const UR_IMG = {}; for (const k of ['HEAD', 'HEAD2', 'EAR1', 'EAR2', 'TORSO', 'ARM', 'LEG', 'LEGN', 'SHOE']) { const im = new Image(); im._noMask = true; im.src = 'assets/img/unchillguy/UC_R_' + k + '.webp'; UR_IMG[k] = im; }
 const _urReady = () => { for (const k in UR_IMG) if (!_ucOk(UR_IMG[k])) return false; return true; };
 // dạng áo rách, đang đánh bình thường → dùng khớp (dậm / biến hình / vạch lướt vẫn khung vẽ sẵn)

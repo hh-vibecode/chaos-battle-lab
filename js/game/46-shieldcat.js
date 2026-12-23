@@ -190,7 +190,7 @@ function _shcDrawOver(){ const u=W/480;
 
 // 🛡️ (anh 12/12) MIỄN KHỐNG CHẾ chung (vd Wizard Cat lúc hô YOU SHALL NOT PASS): khống chế cứng không giữ được, chiêu tóm / nuốt bỏ qua
 function _ccImmune(f){ return !!(f && (f._wzYsImm || f._mk)); }
-function _hardCC(f){ return !!f && !_ccImmune(f) && (((f._jtStopT||0)>0) || !!f._jtFly || !!f._xcPin || !!f._tgHeld || ((f._nlPauseT||0)>0) || ((f._nlRewT||0)>0) || !!f._nlOff || ((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0) || !!f._stvFly || !!f._cbHeld || !!f._wzBub || !!f._ucFly || !!f._robNet || !!f._robSlip || !!f._jyAir || !!f._elSeized); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
+function _hardCC(f){ return !!f && !_ccImmune(f) && (((f._jtStopT||0)>0) || !!f._jtFly || !!f._xcPin || !!f._tgHeld || ((f._nlPauseT||0)>0) || ((f._nlRewT||0)>0) || !!f._nlOff || ((f._mlemFreezeT||0)>0) || ((f._mwlTrance||0)>0) || !!f._gkHeld || !!(f._gkStuck && f._gkStuck.out<0) || !!f._tfSwallowed || ((f._tfSpitT||0)>0) || !!f._stvFly || !!f._cbHeld || !!f._wzBub || !!f._ucFly || !!f._ucFear || !!f._robNet || !!f._robSlip || !!f._jyAir || !!f._elSeized); }   // (anh 30/11) + bị Troll Face nuốt / đang bay vì bị nhổ
 const GK_POP_T=Math.round(0.35*GK_TPS);   // bật người khỏi hố + lộn về tư thế cũ
 function _gkWorldTick(){
   for(const e of fighters){ const S=e._gkStuck; if(!S) continue; if(e.dead){ e._gkStuck=null; continue; }
