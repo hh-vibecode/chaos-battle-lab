@@ -156,7 +156,7 @@ function _ucKey(f) { const B = f._uc; if (!B || B.ph === 'chill') return 'CHILL'
   const D = k => B.form ? k : UC_U[k]; if (B.ph === 'roar') return D('ROAR') + (B.t < 7 ? '_INK' : ''); return D(B.poseT > 0 && B.pose ? B.pose : 'IDLE'); }   // vừa biến: chớp bóng mực mắt trắng
 function _ucFrame(f) { if (typeof _ukOn === 'function' && _ukOn(f)) return _ukFrame(f); if (_ucGone(f)) return UC_BLANK || (UC_BLANK = Object.assign(_rgCanvas(960, 700), { _ucv: true })); if (typeof _urOn === 'function' && _urOn(f)) return _urFrame(f); const im = UC_IMG[_ucKey(f)]; return _ucOk(im) ? im : UC_IMG.CHILL; }
 let UC_BLANK = null;
-function _ucTop(f) { const B = f._uc; if (!B || !B.form || _ucWon(f)) return 0.385; const R = B.crig; if (!R) return 0.405; if (R.tpT !== tick) { R.tpT = tick; const w = 0.405 + (R.oy || 0) / 700 + (B.act && B.act.k === 'howl' ? 0.035 : 0); R.tp = R.tp == null ? w : R.tp + (w - R.tp) * (w > R.tp ? 0.3 : 0.03); } return R.tp; }   // đỉnh thân (phần của chiều cao khung) → thanh máu (chaos vươn cao thì lên nhanh, xuống chậm cho khỏi giật)
+function _ucTop(f) { const B = f._uc; if (!B || !B.form || _ucWon(f)) return 0.385; return typeof _ukOn === 'function' && _ukOn(f) ? _ukTop(f) : 0.405; }   // đỉnh thân (phần của chiều cao khung) → thanh máu
 // [scaleX, scaleY, offX, offY, rotation]
 function _ucPose(f) { if (typeof _hardCC === 'function' && _hardCC(f)) return f._ucLast || null; return (f._ucLast = _ucPose0(f)); }
 function _ucPose0(f) { const B = f._uc; if (!B) return null; const fc = B.fl ? -1 : 1, s = f.size, now = performance.now() / 1000;
@@ -166,10 +166,9 @@ function _ucPose0(f) { const B = f._uc; if (!B) return null; const fc = B.fl ? -
   if (B.ph === 'roar') { const k = Math.exp(-B.t / 7); return [1 + 0.14 * k, 1 - 0.12 * k, B.t < 26 ? (B.t % 4 < 2 ? 1 : -1) * s * 0.025 : 0, s * 0.10 * k, 0]; }
   if (_ucWon(f)) return [1, 1 + 0.012 * Math.sin(now * 5), 0, 0, 0];
   if (typeof _urOn === 'function' && _urOn(f)) { const k = B.poseT > 0 && B.pose && B.pose !== 'IDLE' ? Math.min(1, B.poseT / 6) : 0; return [1, 1, Math.cos(B.a) * s * 0.18 * k, Math.sin(B.a) * s * 0.18 * k, _urTilt(B) * k]; }   // 🦴 gắn khớp: người tự nghiêng / vươn trong khung, ở đây chỉ dồn nhẹ về phía địch
-  const oy = typeof _ukOn === 'function' && _ukOn(f) ? (_ukFrame(f), -((B.crig && B.crig.oy) || 0) * s * 2 * UC_VIS * (typeof _visK === 'function' ? _visK() : 1) / 960) : 0;   // rướn cao lúc hú: hình vẽ thấp xuống trong khung cho khỏi cụt mõm → kéo lên lại, chân đứng yên
-  if (typeof _ukOn === 'function' && _ukOn(f) && B.pose !== 'DASH') { const k = B.poseT > 0 && B.pose && B.pose !== 'IDLE' ? Math.min(1, B.poseT / 6) : 0; return [1, 1, Math.cos(B.a) * s * 0.16 * k, Math.sin(B.a) * s * 0.16 * k + oy, _ukTilt(B) * k]; }
+  if (typeof _ukOn === 'function' && _ukOn(f) && B.pose !== 'DASH') { const k = B.poseT > 0 && B.pose && B.pose !== 'IDLE' ? Math.min(1, B.poseT / 6) : 0; return [1, 1, Math.cos(B.a) * s * 0.16 * k, Math.sin(B.a) * s * 0.16 * k, _ukTilt(B) * k]; }
   const lean = (max, k = 1) => { let r = B.fl ? B.a - Math.PI : B.a; r = Math.atan2(Math.sin(r), Math.cos(r)); return Math.max(-max, Math.min(max, r)) * k; };
-  if (B.poseT > 0 && B.pose === 'DASH') return [1.1, 0.92, 0, oy, lean(1.0)];
+  if (B.poseT > 0 && B.pose === 'DASH') return [1.1, 0.92, 0, 0, lean(1.0)];
   if (B.poseT > 0 && B.pose !== 'IDLE') { const k = Math.min(1, B.poseT / 6); return [1 + 0.05 * k, 1 - 0.04 * k, Math.cos(B.a) * s * 0.22 * k, Math.sin(B.a) * s * 0.22 * k, lean(0.6, 0.8)]; }
   return [1, 1 + 0.018 * Math.sin(now * 9), 0, 0, 0]; }
 // 🤕 địch đang bị đá bay: ngả người ra sau (góc cố định — khống chế cứng, thân đứng 1 khung)

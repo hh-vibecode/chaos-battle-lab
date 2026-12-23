@@ -622,9 +622,9 @@
 - 🌕 (anh 23/12, THAY các dòng BLITZ / số ở trên) DẠNG THƯỜNG KHÔNG ĐƯỢC LAO về địch (đi lại như meme khác, địch vào tầm mới đấm; CRASHOUT đứng tại chỗ) — CHỈ CHAOS lao. BLITZ bỏ hẳn.
   Mỗi 5s chaos HÚ (`_ucHowl` / `_ucHowlStep`, trọn chiêu ~2.3s): hú 0.85s, địch bị ghim + hoảng sợ (`e._ucFear`, nằm trong `_hardCC`) → tan thành bóng đen → 3 bóng mờ cắt qua địch, mỗi nhát ĐÚNG 75 (không nhân ×dame chaos) → hiện lại đúng chỗ cũ. Lúc đã tan không ai đánh trúng (`_ucGone`).
   Đòn nào của chaos cũng ra vết cào nhọn (`slash`, `UC_FX_SLASH`). Tiếng hú `uc_howl` = 2 tiếng sói ở myinstants trộn, hạ tông.
-- 🦴 (23/12) CẢ 2 DẠNG GẮN KHỚP: bộ chung `js/rig-limb.js` (chi uốn bằng lưới + IK) · áo rách `js/unchillguy-rig.js` (`UR.ON`, mảnh `UC_R_*`, cắt bằng `tools/x/rig-cat-manh.py`) · chaos `js/unchillguy-chaos-rig.js` (`UK.ON`, mảnh `UC_K_*` GPT vẽ theo mẫu phim, cắt bằng `tools/x/chaos-cat-manh.py`; 12 lọn bờm bay, chạy 4 chân, cào trái / phải, hú, gầm, tan). Tắt cờ = về ảnh cũ.
-  Bẫy: chỗ gập gắt phải CẮT BỎ phần ảnh vượt tâm cong, ép lại là gối vỡ thành ô trắng · khung bóng mờ đặt `_noOl` để khỏi bị viền trắng · lúc lao phải ngắm vào địch, ngắm chỗ đáp thì tới gần chúi lung tung · sim phải tắt vẽ bộ khớp (99s → 6s / trận).
-- 🧍 (23/12, anh chê dáng hú "tay chân khòe") Dáng hú / gầm / lấy đà / cào / trúng đòn giờ lấy từ bảng form chung `RG_FORM` (skill `dang-nhan-vat`); ảnh chân nắn thẳng trục, chân dày hơn, phi 4 chân sải dài hơn.
+- 🎞️ (23/12, anh chốt "làm png, mỗi chuỗi ít nhất 20 frame, 24fps") CHAOS = GPT VẼ TỪNG KHUNG: 6 chuỗi x 24 khung (rình · chạy · vồ 2 nhát · hú · gầm · trúng đòn), `js/unchillguy-chaos.js` (`UQ.ON`), ảnh `UC_Q_*`, cắt bằng `tools/x/khung-tu-tam.py`. Cách làm + câu lệnh: `docs/notes/khung-gpt-24.md`. Bộ khớp ghép mảnh cũ (`UC_K_*`, bị chê "lộn xộn") đã xoá.
+- 🦴 (23/12) DẠNG ÁO RÁCH vẫn gắn khớp: `js/rig-limb.js` (chi uốn bằng lưới + IK) + `js/unchillguy-rig.js` (`UR.ON`, mảnh `UC_R_*`, cắt bằng `tools/x/rig-cat-manh.py`).
+  Bẫy: chỗ gập gắt phải CẮT BỎ phần ảnh vượt tâm cong, ép lại là gối vỡ thành ô trắng · khung bóng mờ đặt `_noOl` để khỏi bị viền trắng · lúc lao phải ngắm vào địch, ngắm chỗ đáp thì tới gần chúi lung tung · sim phải tắt vẽ (`_ukFrame` / `_urFrame`).
 - Thanh máu chaos giữ cỡ thường (to theo thân là che mặt lúc hú).
 - Số mới: đấm 12 → 16, chaos ×1.25 → ×1.35 (bỏ lao xong thua Huh Cat 0/7). vs Huh Cat seed 2–4: thắng 3/3, còn 190 / 100 / 190 máu, cả 3 trận lật kèo, 19.75–21.62s.
 - Ý tưởng chờ anh: kèo định mệnh Unchill Guy × Chill Guy (gặp chính mình) · × Depressed Cat theo cảnh 1C của phim.

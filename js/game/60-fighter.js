@@ -7398,7 +7398,7 @@ class Fighter {
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : (this._feBomb && this._feBomb.ph==='chg' && this._feBomb.S0) ? this._feBomb.S0 : (this.type==='unchillguy' && this._uc && this._uc.form) ? s/UC.CHAOS_SIZE : s;   // 🐺 chaos to gấp đôi nhưng thanh máu giữ cỡ thường, không che mặt · 💣 Giant Friend tụ bom: hitbox phình ×1.7 nhưng thanh máu giữ cỡ cũ
     const _mH=2*barSize*_visK(), _px=!_duoHudOn() && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=_duoHudOn() || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
-    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6,Math.min(_hpBarY(this)-3, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6,Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
@@ -7631,10 +7631,10 @@ class Fighter {
       const _stFw=STUN_VFX_IMG.naturalWidth/_stCols, _stFh=STUN_VFX_IMG.naturalHeight/_stRows;
       const _stIdx=Math.floor(Date.now()/40)%_stFrames; // ~40ms/frame, khớp tốc phát GIF gốc, lặp liên tục suốt thời gian choáng
       const _stSx=(_stIdx%_stCols)*_stFw, _stSy=Math.floor(_stIdx/_stCols)*_stFh;
-      const _stD=s*2.3;
+      const _ucBig=this.type==='unchillguy'&&this._uc&&this._uc.form, _stD=s*(_ucBig?1.5:2.3);   // 🐺 chaos: vùng va chạm to hơn hình → sao thu lại, bám đỉnh bờm
       ctx.save();
       ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; ctx.shadowBlur=0; ctx.filter='none';
-      ctx.drawImage(STUN_VFX_IMG,_stSx,_stSy,_stFw,_stFh, this.x-_stD/2, (this._gt && this._gtHeadY!=null ? this._gtHeadY-_stD*0.2 : this.y-this.size)-_stD*0.78, _stD,_stD);   // 🗿 Titan: sao quanh đầu
+      ctx.drawImage(STUN_VFX_IMG,_stSx,_stSy,_stFw,_stFh, this.x-_stD/2, (this._gt && this._gtHeadY!=null ? this._gtHeadY-_stD*0.2 : this.y-(_ucBig ? (this._visHalf||s)-_stD*0.18 : this.size))-_stD*0.78, _stD,_stD);   // 🗿 Titan: sao quanh đầu
       ctx.restore();
     }
 
