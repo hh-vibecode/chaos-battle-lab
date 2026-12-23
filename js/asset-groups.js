@@ -229,6 +229,18 @@ window.ASSET_GROUP={
 "assets/audio/mk_dash.mp3": "morsecat",
 "assets/audio/mk_melt.mp3": "morsecat",
 "assets/audio/mk_rise.mp3": "morsecat",
+"assets/avatars/crazydavecat/avatarUrl.webp": "crazydavecat",
+"assets/img/crazydavecat/CDV_PLANTS.webp": "crazydavecat",
+"assets/audio/cdv_sun.mp3": "crazydavecat",
+"assets/audio/cdv_plant.mp3": "crazydavecat",
+"assets/audio/cdv_shot.mp3": "crazydavecat",
+"assets/audio/cdv_hit.mp3": "crazydavecat",
+"assets/audio/cdv_ice.mp3": "crazydavecat",
+"assets/audio/cdv_pot.mp3": "crazydavecat",
+"assets/audio/cdv_fuse.mp3": "crazydavecat",
+"assets/audio/cdv_nuke.mp3": "crazydavecat",
+"assets/audio/cdv_yam.mp3": "crazydavecat",
+"assets/avatars/crazydavecat/thumb.webp": "critical",
 "assets/avatars/unchillguy/avatarUrl.webp": "unchillguy",
 "assets/avatars/unchillguy/thumb.webp": "critical",
 "assets/img/unchillguy/UC_CHILL.webp": "unchillguy",
@@ -2105,5 +2117,6 @@ window.AVATAR_THUMB={
 "assets/avatars/clappingcat/avatarUrl.webp": "assets/avatars/clappingcat/thumb.webp",
 "assets/avatars/evilgary/avatarUrl.webp": "assets/avatars/evilgary/thumb.webp",
 "assets/avatars/samuraicheems/avatarUrl.webp": "assets/avatars/samuraicheems/thumb.webp",
-"assets/avatars/alottadameguy/avatarUrl.webp": "assets/avatars/alottadameguy/thumb.webp"
+"assets/avatars/alottadameguy/avatarUrl.webp": "assets/avatars/alottadameguy/thumb.webp",
+"assets/avatars/crazydavecat/avatarUrl.webp": "assets/avatars/crazydavecat/thumb.webp"
 };

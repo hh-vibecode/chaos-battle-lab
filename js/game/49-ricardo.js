@@ -252,7 +252,7 @@ function _darkDraw(){
   ctx.restore();
 }
 function _summonBurnTick(){
-  for(const _arr of [mewingStatues, capybaraKnives, dogeClones, evilSouls, btcCats]) for(const u of _arr){   // (lính German/Commander + Doge Knight tự đốt trong vòng riêng)
+  for(const _arr of [mewingStatues, capybaraKnives, dogeClones, evilSouls, btcCats, cdvPlants]) for(const u of _arr){   // (lính German/Commander + Doge Knight tự đốt trong vòng riêng)
     if(!u || u.dead || !(u.hp>0) || !(u.burn>0)) continue;
     u.burn--; u.burnTickCD=Math.max(0,(u.burnTickCD||0)-1);
     if(u.burnTickCD<=0){ _summonTakeDamage(u, u._burnDmg||20, u._burnSrc||null, false, true, '🔥', null); u.burnTickCD=30; spawnParticles(u.x,u.y,'#ff7043',5,true); } }

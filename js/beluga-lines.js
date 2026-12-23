@@ -22,6 +22,13 @@ const BL_SIT = {
       red: ['🤬👑 LORD OF NOTHING', '😡🧎 I WILL NOT KNEEL', '🤡📡 the lord still uses beeps lol'] },
     { when: (e, b) => (b._mkHitT || -1e9) > _blT() - 150, say: ['a dot just hit me??', 'ow that dash was long', 'is this a piano game'], red: ['💢🎹 I HATE PIANO TILES'] },
   ],
+  crazydavecat: [
+    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'nuke'), say: ['why is that mushroom growing', 'that one is beeping', 'can u unplant that'], red: ['😱🍄 WHY IS THE MUSHROOM BEEPING', '🤬☢️ PUT IT BACK IN THE PACKET'] },
+    { when: () => !!cdvIsle && cdvIsle.t < 240, say: ['where did the floor go', 'ur garden ate the floor'], red: ['🤬🕳️ GIVE ME BACK MY FLOOR', '😭🧱 I WAS STANDING THERE'] },
+    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'durian'), say: ['why am i hitting the fruit', 'move ur durian pls', 'it smells and it is winning'], red: ['😡🍈 GET THIS FRUIT OUT OF MY FACE'] },
+    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'lotus'), say: ['why does the flower have a gun', 'six holes is too many'], red: ['🤬🌸 FLOWERS DONT GET GUNS'] },
+    { when: e => cdvSuns.some(s => s.f === e) && _cdvS(e).picked >= 4, say: ['why is it raining suns', 'can i have one sun'] },
+  ],
   unchillguy: [
     { when: e => !!(e._uc && e._uc.ph !== 'chaos'), say: ['hi chill guy', 'why is he lifting his leg'] },
     { when: e => !!(e._uc && e._uc.ph === 'chaos' && ucFx.some(q => q.k === 'say' && !q.big)), say: ['bro what happened to chill guy', 'who made him mad', 'the floor just moved??'], red: ['😱🐺 WHO MADE HIM MAD', '🤬💢 PUT UR HANDS BACK IN UR POCKETS'] },
@@ -131,6 +138,7 @@ const BL_RED = {
   saiyanmarmot: ['😱🤬 STOP SCREAMING', '💀🤡 saiyan at home', '😂🐹 rodent with goku hair'],
   breadcat: ['🍞🤡 ur just toast', '💀🧈 butter side down loser', '😂🥪 sandwich gameplay'],
   robbierotten: ['🎺🤡 number one at losing', '💀🎶 one song andy', '😂🦹 kids show villain'],
+  crazydavecat: ['🍳🤡 take the pot off coward', '🤤🧻 wipe ur mouth before u fight me', '🌱💀 u need 7 plants to beat 1 cat'],
   unchillguy: ['🐺🤡 anger issues final boss', '💀🧘 go touch grass and breathe', '😂👖 ripped pants loser'],
   mitten: ['😼🤬 ur a bot not a cat', '💀🤡 cheating with an engine', '😡♟️ go back to chess.com'],
   floppa: ['🐈🤡 big ears small brain', '💀😾 caracal with no skill', '😂🥟 pelmeni addict'],

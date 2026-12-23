@@ -262,8 +262,9 @@ function _floorBuild(){ const u=W/480, ML=60*u, MT=30*u, MB=210*u;
 //    KHÔNG tô nền giả (màu đen / _skyRepaint / ảnh chụp nền) vào lỗ. Module nào làm thủng sàn → đăng ký hàm vào _floorHoleFns:
 //    fn() thêm các subpath lỗ (toạ độ WORLD) vào path đang mở, trả true nếu có lỗ. Sàn + viền (+ dây đèn) vẽ trong clip 'evenodd' chừa các lỗ.
 const _floorHoleFns=[()=>typeof _wzFloorHoles==='function' && _wzFloorHoles(), ()=>typeof _jyFloorHoles==='function' && _jyFloorHoles()];   // + ⚔️ khe sàn bị Joninn xẻ đôi (js/joninn.js)   // 🧙 vực YOU SHALL NOT PASS (js/wizardcat.js nạp trước game.js nên khai ở đây)
-function _floorHoleClip(){ if(!_floorHoleFns.length) return false; ctx.beginPath(); ctx.rect(-W*4,-H*4,W*9,H*9); let any=false; for(const fn of _floorHoleFns){ try{ if(fn()) any=true; }catch(e){} } if(any) ctx.clip('evenodd'); return any; }
-function _floorDraw(){ ctx.save(); _floorHoleClip(); try{ _floorDraw0(); } finally { ctx.restore(); } }
+function _floorHoleClip(){ const _cd=_cdvFloorClip();   // 🍳 nấm nổ: chỉ còn mảng sàn 60%
+  if(!_floorHoleFns.length) return _cd; ctx.beginPath(); ctx.rect(-W*4,-H*4,W*9,H*9); let any=false; for(const fn of _floorHoleFns){ try{ if(fn()) any=true; }catch(e){} } if(any) ctx.clip('evenodd'); return any||_cd; }
+function _floorDraw(){ _cdvFloorUnder(); ctx.save(); _floorHoleClip(); try{ _floorDraw0(); } finally { ctx.restore(); } }
 function _floorDraw0(){   // toạ độ WORLD (sau camera)
   if(bxIsle){ _bxIsleDraw(); return; }   // 🏝️ sau DEATH PUNCH: chỉ còn mảnh sân lơ lửng
   if(_sxFloorUT()) return;   // 💀 thế giới Undertale: đen tuyền + khung trắng
@@ -590,10 +591,10 @@ function _camPaintWorldUI(c, ctaOn){
   // chu kỳ _MI_ON/_CTA_ON trong loop()). Ở chế độ có camera, 2 khối HTML mechInfoWrap/bottomCtaMsg đều bị CSS
   // ẩn hẳn nên PHẢI vẽ thẳng vào canvas ở đây, không thì tới lượt CTA là trống trơn.
   if(CTA_TEXT){   // 📢 hiện suốt trận ngay dưới sàn (trận có Battle Cat: nằm dưới bảng giá)
-    const _shop=picks.some((_,i)=>(getSlotChar(i)||{}).charKey==='battlecat');
+    const _shop=picks.some((_,i)=>['battlecat','crazydavecat'].includes((getSlotChar(i)||{}).charKey));
     let _cs=Math.round(W*0.052);
     for(;_cs>7;_cs--){ c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`; if(c.measureText(CTA_TEXT).width<=W*0.86) break; }
-    c.lineWidth=Math.max(3,_cs*0.26); c.strokeStyle='#000'; const _y=H+W*(_shop?0.29:0.105);
+    c.lineWidth=Math.max(3,_cs*0.26); c.strokeStyle='#000'; const _two=['battlecat','crazydavecat'].every(k=>picks.some((_,i)=>(getSlotChar(i)||{}).charKey===k)), _y=H+W*(_two?0.43:_shop?0.29:0.105);   // 2 bảng giá chồng nhau (Battle Cat gặp Crazy Dave Cat): câu này xuống dưới cả 2
     c.strokeText(CTA_TEXT, W/2, _y); c.fillStyle='#ffffff'; c.fillText(CTA_TEXT, W/2, _y);
   } else if(!INFO_OFF) {
     const _blurb=(i)=>{
@@ -751,6 +752,7 @@ function _camDrawWorldUI(){
     if(_ha<1) ctx.restore();
   }
   _gcTitleShardsDraw();
+  _cdvShopDraw();   // 🍳 7 thẻ hạt giống của Crazy Dave Cat (cùng chỗ bảng giá Battle Cat)
   _btcShopDraw();   // 🏪 (anh 03/12) có Battle Cat → chỗ CTA cũ là bảng giá 7 con mèo
   // 🩸 RUỘT thanh máu HUD: đổi từng frame nên KHÔNG bake được — vẽ đè lên rãnh đã bake. Chỉ là mấy cái
   // roundRect nên rẻ. Màn chờ "PRESS TO START" chưa có fighters → hiện đầy máu cho đúng cảnh trước trận.
