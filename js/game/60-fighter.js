@@ -4922,6 +4922,7 @@ class Fighter {
     // số dame: đòn mạnh (>=150) → số bự màu nóng kiểu manga
     const _strong = dmg>=150 && !isDot; // đòn 1 lần (kể cả va tường, dù isBurn=true) vẫn tính vàng nếu đủ mạnh; chỉ DOT thật (bleed/burn/poison/hút máu) mới loại trừ
     // 🌍 quả đất Gary KHÔNG nảy số dame: nó HÚT chỉ số chứ không phải đánh, hiện số đỏ là đọc sai bản chất
+    if(attacker && attacker._uc && dmg>0 && !_geSilentDmg && !_killSilent) _ucGain(attacker,this);   // 🐺 chaos: nảy số dame là +3% mọi tốc độ
     if(!_geSilentDmg && !_killSilent)
     floatTexts.push(_ftFollow({x:this.x,y:this.y,text:''+dmg,   // DOT: chỉ hiện số dame, KHÔNG icon phía trước
       color:_strong?'#ffd23f':'#ef5350', life:_strong?60:48, isDmg:true, huge:_strong}, this));

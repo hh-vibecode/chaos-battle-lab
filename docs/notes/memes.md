@@ -628,6 +628,9 @@
   Bẫy: chỗ gập gắt phải CẮT BỎ phần ảnh vượt tâm cong, ép lại là gối vỡ thành ô trắng · khung bóng mờ đặt `_noOl` để khỏi bị viền trắng · lúc lao phải ngắm vào địch, ngắm chỗ đáp thì tới gần chúi lung tung · sim phải tắt vẽ (`_ukFrame` / `_urFrame`).
 - Thanh máu chaos giữ cỡ thường (to theo thân là che mặt lúc hú).
 - Số mới: đấm 12 → 16, chaos ×1.25 → ×1.35 (bỏ lao xong thua Huh Cat 0/7). vs Huh Cat seed 2–4: thắng 3/3, còn 190 / 100 / 190 máu, cả 3 trận lật kèo, 19.75–21.62s.
+- ⏱️ (anh 23/12, THAY mốc nửa máu ở trên) HOÁ CHAOS TỰ ĐỘNG khi vào trận đủ 8s (`UC.CHAOS_AT_S`), không cần mất máu. Đang CRASHOUT / bị khống chế thì chờ xong rồi hoá.
+- 💨 (anh 23/12) CHAOS mỗi lần số dame của nó nảy trên địch → +3% (của tốc gốc) MỌI tốc độ, không trần: chạy, nhịp cào, hồi chiêu, tốc ra chiêu, hoạt cảnh. `_ucGain` gọi đúng 2 chỗ nảy số (`_takeDamageCore`, `_summonTakeDamage`), hệ số `_ucM(B)`, số lần `B.st`.
+  Tăng tốc chiêu = chạy nhiều bước hơn mỗi nhịp (`A.du`), đừng nhân thẳng `A.t` (các mốc `A.t === n` sẽ bị nhảy qua). Quân triệu hồi có máu cũng tính. Địch đỡ / né, không nảy số thì không cộng.
 - Ý tưởng chờ anh: kèo định mệnh Unchill Guy × Chill Guy (gặp chính mình) · × Depressed Cat theo cảnh 1C của phim.
 
 ## 😺👄 Pop Cat (`popcat`, khối `_pop*` trong js/game/14-susdog-berserkcat.js) — làm lại hiệu ứng 23/12

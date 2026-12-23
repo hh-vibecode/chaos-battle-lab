@@ -475,6 +475,7 @@ function _summonTakeDamage(u, dmg, attacker, isHuh, isBurn, dotIcon, hitFx){
   { const _h0=u.hp; u.hp=Math.max(0,u.hp-dmg); if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-u.hp); } u.flash=12;
   if(!isBurn){
     const _strong = dmg>=150;
+    if(attacker && attacker._uc && dmg>0 && !_geSilentDmg && !_killSilent) _ucGain(attacker,u);   // 🐺 chaos: nảy số dame là +3% mọi tốc độ
     if(!_geSilentDmg && !_killSilent)
   floatTexts.push(_ftFollow({x:u.x,y:u.y,text:''+dmg,   // DOT: chỉ hiện số dame, KHÔNG icon phía trước
       color:_strong?'#ffd23f':'#ef5350', life:_strong?60:48, isDmg:true, huge:_strong}, u));

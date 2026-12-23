@@ -22,11 +22,11 @@ const _ukS = f => f._uc.crig || (f._uc.crig = _uqNew(f));
 
 // chọn chuỗi + khung cho 1 nhịp game
 function _uqStep(f, B, R, hurt) { const vx = f.x - R.px, vy = f.y - R.py, sp = Math.hypot(vx, vy) / _ucU(); R.px = f.x; R.py = f.y; R.run += ((sp > 0.7 ? 1 : 0) - R.run) * 0.18;
-  const set = (k, i) => { if (R.k !== k) { R.k = k; R.i = i; } }, fpt = UQ.FPS / _egTps(), adv = (q = 1) => { R.i += fpt * q; }, A = B.act;
+  const set = (k, i) => { if (R.k !== k) { R.k = k; R.i = i; } }, M = _ucM(B), fpt = UQ.FPS / _egTps(), adv = (q = 1) => { R.i += fpt * q * M; }, A = B.act;
   if (B.ph === 'roar') { set('GAM', 0); adv(); if (R.i > 20) R.i = 20; return; }
   if (A && A.k === 'howl') { R.sn = B.sn; R.sw = 999; if (A.ph === 'cut') return; if (A.ph === 'back') { set('RINH', 0); R.k = 'RINH'; adv(); return; } if (R.k !== 'HU' || A.t <= 1 && A.ph === 'howl' && R.i > 4) { R.k = 'HU'; R.i = 1; } adv(); if (R.i > 19) R.i = 19; return; }
   // VỒ: có nhát mới → nhát đó đang ở đúng khung chạm; giữa 2 nhát chạy tiếp theo đồng hồ, tự kịp lấy đà cho nhát sau
-  if (B.sn !== R.sn && B.ph === 'chaos') { R.sn = B.sn; R.side ^= 1; R.sw = 0; } else R.sw++;
+  if (B.sn !== R.sn && B.ph === 'chaos') { R.sn = B.sn; R.side ^= 1; R.sw = 0; } else R.sw += M;
   const crash = A && A.k === 'crash', T = _ucT(UC.HIT_S);
   if (crash && A.ph === 'rush') { R.k = 'VO'; R.i = 14; R.sn = B.sn; R.sw = 999; return; }                       // lao: vuốt vươn thẳng tới trước
   const sw = R.side ? 0 : UQ_HALF;                                                                 // nhát vừa rồi là nhát nào
@@ -34,10 +34,10 @@ function _uqStep(f, B, R, hurt) { const vx = f.x - R.px, vy = f.y - R.py, sp = M
   if (crash) { R.k = 'VO'; R.i = UQ_SEQ[_uqMod(sw + UQ_HALF + Math.min(2, Math.floor(R.sw * 0.25)), 20)]; return; }                                          // nén người trước cú kết
   const e = !hurt && B.ph === 'chaos' && B.hit > 0 ? _ucTarget(f) : null, near = e && Math.hypot(e.x - f.x, e.y - f.y) - _ucReach(f, e) < MELEE_REACH * 1.6;
   if (!hurt && (R.sw < T * 0.7 || (near && B.hit <= T * 0.6))) { const q = near ? UQ_HALF * (1 - B.hit / T) : R.sw * UQ_HALF / T; if (near || q < 6.5) { R.k = 'VO'; R.i = UQ_SEQ[_uqMod(sw + UQ_HIT + Math.floor(Math.min(q, UQ_HALF - 0.01)), 20)]; return; } }
-  if (hurt) { if (R.k !== 'TRUNG' || R.i > 22) { R.k = 'TRUNG'; R.i = 1; } else adv(); return; }
+  if (hurt) { if (R.k !== 'TRUNG' || R.i > 22) { R.k = 'TRUNG'; R.i = 1; } else adv(1 / M); return; }
   if (R.k === 'TRUNG' && R.i < 22) { adv(R.i < 9 ? 1.6 : 2.4); return; }                           // hết choáng: gượng dậy nốt cho liền, không nhảy dáng
   if (R.k === 'GAM' && R.i < 22) { adv(1.4); return; }
-  if (R.run > 0.5) { set('CHAY', 0); adv(Math.max(0.85, Math.min(1.5, sp / 2.6))); R.i = _uqMod(R.i, 24); return; }
+  if (R.run > 0.5) { set('CHAY', 0); adv(Math.max(0.85, Math.min(1.5, sp / 2.6 / M))); R.i = _uqMod(R.i, 24); return; }
   set('RINH', 0); adv(); R.i = _uqMod(R.i, 24); }
 
 const _uqCell = (g, k, i) => { const n = Math.max(0, Math.min(23, Math.floor(i))), O = UQ.O, w = O * UQ.K; g.drawImage(UQ_IMG[k], (n % 6) * O, Math.floor(n / 6) * O, O, O, UQ.X - w / 2, UQ.GY - w * UQ.FOOT, w, w); };
