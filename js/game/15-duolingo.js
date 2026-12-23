@@ -67,6 +67,8 @@ function _duoEyes(f){
   const X=f._duoXf; if(X) return E.map(([u,v])=>{ const lx=(u-0.5)*X.dw*X.sx, ly=(v-0.5)*X.dh*X.sy; return [X.cx+lx*X.c-ly*X.s, X.cy+lx*X.s+ly*X.c]; });   // 👁️ đúng phép biến đổi lúc vẽ thân (xoay/nhún/lệch/lật) → laser bám đúng mắt
   const oy=f._duoOffY||0; return E.map(([u,v])=>[f.x+(S.fl?-1:1)*(u-0.5)*S.dw, f.y-oy+(v-0.5)*S.dh]);
 }
+// mắt dùng cho LUẬT (laser trúng ai): chỉ theo vị trí + cỡ thân, không theo ảnh đang vẽ → tắt vẽ hay bật vẽ đều ra cùng trận
+function _duoEyesFix(f){ return [[f.x-f.size*0.36,f.y-f.size*0.38],[f.x+f.size*0.36,f.y-f.size*0.38]]; }
 function _duoSegDist(px,py,ax,ay,bx,by){ const dx=bx-ax, dy=by-ay, l2=dx*dx+dy*dy||1, t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l2)); return Math.hypot(px-ax-dx*t,py-ay-dy*t); }
 function _duoHitUnit(u,dmg,owner,isBurn){ if(fighters.includes(u)) u.takeDamage(dmg,owner,false,!!isBurn); else _summonTakeDamage(u,dmg,owner,false,!!isBurn); }
 let _duoLzSfx=null;   // 🔴 tiếng laser mắt quét (lặp suốt lúc LAST CHANCE đang chiếu)
@@ -109,7 +111,7 @@ function _duoTick(){
     if(form===3){
       D.sweep++;
       const base=e?Math.atan2(e.y-f.y,e.x-f.x):0, sw=Math.sin(D.sweep*0.045)*0.9;
-      D.beams=_duoEyes(f).map(([ex,ey],i)=>{ const ang=base+sw*(i?1:-1)*0.6+sw*0.4; return [ex,ey,ex+Math.cos(ang)*900,ey+Math.sin(ang)*900]; });
+      D.beams=_duoEyesFix(f).map(([ex,ey],i)=>{ const ang=base+sw*(i?1:-1)*0.6+sw*0.4; return [ex,ey,ex+Math.cos(ang)*900,ey+Math.sin(ang)*900]; });
       const step=Math.round(DUO_TPS/6);
       for(const u of [...fighters.filter(o=>!o.dead && o.team!==f.team), ..._summonFoes(f.team)]){
         if((u._duoLzCD||0)>0){ u._duoLzCD--; continue; }
@@ -119,7 +121,7 @@ function _duoTick(){
       if(D.bigT){ const B=D.bigT; B.t++;
         if(B.t<Math.round(DUO_TPS*0.5) && B.tgt && !B.tgt.dead){ B.tx=B.tgt.x; B.ty=B.tgt.y; }   // ngắm 0.5s (bám theo) rồi bắn
         if(B.t===Math.round(DUO_TPS*0.5)){ playSample('duo_big_laser',1.0); addShake(9,10);   /* 🔴 tiếng laser lớn riêng (myinstants beam-magnum — tiếng sáng, loa nhỏ vẫn nghe rõ) */
-          const [mx,my]=_duoEyes(f).reduce((s,p)=>[s[0]+p[0]/2,s[1]+p[1]/2],[0,0]), ang=Math.atan2(B.ty-my,B.tx-mx); B.seg=[mx,my,mx+Math.cos(ang)*900,my+Math.sin(ang)*900];
+          const [mx,my]=_duoEyesFix(f).reduce((s,p)=>[s[0]+p[0]/2,s[1]+p[1]/2],[0,0]), ang=Math.atan2(B.ty-my,B.tx-mx); B.seg=[mx,my,mx+Math.cos(ang)*900,my+Math.sin(ang)*900];
           for(const u of [...fighters.filter(o=>!o.dead && o.team!==f.team), ..._summonFoes(f.team)])
             if(_duoSegDist(u.x,u.y,...B.seg)<(u.size||20)*0.7+14) _duoHitUnit(u,DUO_BIG_DMG,f); }
         if(B.t>Math.round(DUO_TPS*0.85)) D.bigT=null; }
@@ -209,8 +211,9 @@ function _duoAuraDraw(st,cx,cy,rx,ry,pal,k,tm){
   ctx.globalCompositeOperation='lighter';
   // ③ đốm lửa / tàn lửa bốc lên từ mép thân
   const want=Math.round(26*k);
-  for(let n=0;n<3 && st.parts.length<want;n++){ const a=Math.PI*(1.05+Math.random()*0.9);
-    st.parts.push({x:cx+Math.cos(a)*rx*0.9, y:cy+Math.sin(a)*ry*0.9, vx:Math.cos(a)*0.4+(Math.random()-0.5)*0.4, vy:-(0.8+Math.random()*1.3), r:rx*(0.08+Math.random()*0.1), t:0, T:22+Math.random()*20}); }
+  st.sd=st.sd||0; const rnd=()=>{ const x=Math.sin(++st.sd*127.1+311.7)*43758.5453; return x-Math.floor(x); };   // (23/12) phần VẼ không được dùng Math.random: từng làm lúc dò và lúc quay ra 2 người thắng khác nhau
+  for(let n=0;n<3 && st.parts.length<want;n++){ const a=Math.PI*(1.05+rnd()*0.9);
+    st.parts.push({x:cx+Math.cos(a)*rx*0.9, y:cy+Math.sin(a)*ry*0.9, vx:Math.cos(a)*0.4+(rnd()-0.5)*0.4, vy:-(0.8+rnd()*1.3), r:rx*(0.08+rnd()*0.1), t:0, T:22+rnd()*20}); }
   for(let i=st.parts.length-1;i>=0;i--){ const p=st.parts[i]; p.t++; if(p.t>p.T){ st.parts.splice(i,1); continue; }
     p.x+=p.vx+Math.sin(p.t*0.3+i)*0.3; p.y+=p.vy; const q=p.t/p.T, r=p.r*(1-q*0.7);
     const c=q<0.3?P.core:q<0.65?P.mid:P.tip, rg=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);

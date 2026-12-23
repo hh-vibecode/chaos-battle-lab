@@ -3170,6 +3170,28 @@
    "t": 25.7,
    "src": "render",
    "at": "2026-12-23T04:04:49.090Z"
+  },
+  {
+   "title": "Mittens vs Duolingo - Meme Battle",
+   "k": "mittens vs duolingo meme battle",
+   "win": [
+    "duolingo"
+   ],
+   "seed": 12,
+   "t": 29.3,
+   "src": "render",
+   "at": "2026-12-23T04:24:27.122Z"
+  },
+  {
+   "title": "Mittens vs Duolingo - Meme Battle",
+   "k": "mittens vs duolingo meme battle",
+   "win": [
+    "mitten"
+   ],
+   "seed": 12,
+   "t": 28.1,
+   "src": "render",
+   "at": "2026-12-23T04:34:11.859Z"
   }
  ]
 }

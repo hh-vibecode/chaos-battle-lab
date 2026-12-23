@@ -1,0 +1,3 @@
+// 🍳 Sổ ghi (KHÔNG đổi trận): giây trồng nấm nổ + dame mìn khoai trúng ai. Dùng với sim.js --inject … --extra "__director()"
+(() => { const L = { nuke: 0, yam: 0 }; const o = window._cmDrawUnder; window._cmDrawUnder = function () { if (!L.nuke && cdvPlants.some(c => c.kind === 'nuke')) L.nuke = __vt; if (!L.yam && cdvFx.some(q => q.k === 'yam')) L.yam = __vt; return o.apply(this, arguments); };
+  const p = window.__director; window.__director = () => (p ? p() + ' · ' : '') + 'mìn nổ ' + L.yam.toFixed(1) + ' · NẤM ' + (L.nuke ? L.nuke.toFixed(1) : 'chưa kịp') + ' · mua ' + fighters.concat().filter(f => f._cdv).map(f => f._cdv.used.toString(2)).join(); })();
