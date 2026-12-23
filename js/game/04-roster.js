@@ -265,6 +265,7 @@ let modalVfxGrid = '';      // lưới sprite-sheet VFX, vd "4x4" (trống = d�
 // Định nghĩa ô ảnh skill theo từng nhân vật.
 // field = tên thuộc tính lưu trên roster (cũng là khóa ảnh dùng trong trận)
 const POSE_SLOT_DEFS = {
+  crazedbattlecat: [],   // ⏱️ js/crazedbattlecat.js
   unchillguy: [],   // 🐺 khung dựng sẵn UC_* (js/unchillguy.js)
   mitten: [],   // ♟️ ảnh dựng sẵn MT_IDLE / MT_GM (js/mitten.js)
   floppa: [],   // 🐈 ảnh gốc dựng sẵn FP_IDLE / FP_MEOW / FP_ATK (js/floppa.js)

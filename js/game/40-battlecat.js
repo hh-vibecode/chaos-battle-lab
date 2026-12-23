@@ -187,14 +187,14 @@ function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
 function _btcBounce(c,top){ const o=c._tgt; c._tgt=null; const a=(o&&!o.dead ? Math.atan2(c.y-o.y,c.x-o.x) : (c._lastAngle||0)+Math.PI)+(_btcH(c.born*7+c.x)-0.5)*0.9;
   c.vx=Math.cos(a)*top; c.vy=Math.sin(a)*top; c._lastAngle=a; }
 // 🧱 Wall Cat được ƯU TIÊN nhắm: khoảng cách tới nó tính ×BTC_TAUNT (gọi trong get enemy() + _findClosestEnemy)
-function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
+function _btcTauntK(u){ return (u && (u.type==='btcwall' || u.type==='cbcblock')) ? BTC_TAUNT : 1; }
 // 🌍 xu đang bay + mèo đã mua
 function _btcWorldTick(){
   for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(C.ref){ C.tx=C.f.x; C.ty=C.f.y; }   // xu hoàn lại bám theo Battle Cat
     if(++C.t>=C.T){ btcCoins.splice(i,1); if(C.ref){ if(!C.f.dead) _btcRefund(C.f,C.ref); } else _btcSpawn(C); } }
-  for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner, D=BTC_T[c.kind];
-    if(c.dead || c.hp<=0 || !own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); if(own && !own.dead && !btcGod) btcCoins.push({f:own,t:0,T:BTC_COIN_T,ref:D.price*BTC_REFUND/(D.n||1),x:c.x,y:c.y,tx:own.x,ty:own.y,n:8+Math.round(D.price/250),s:own.size,seed:tick%991}); continue; }   // 💥 vỡ tan thành xu → bay về Battle Cat
-    c.born++; if(c.aw>0 && --c.aw===0) _btcAwaken(c); c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--; if(c.ck>0) c.ck--; if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
+  for(let i=btcCats.length-1;i>=0;i--){ const c=btcCats[i], own=c.owner, D=c.cz?CBC_T[c.kind]:BTC_T[c.kind];   // ⏱️ cz = quân của Overtime Cat (js/crazedbattlecat.js)
+    if(c.dead || c.hp<=0 || !own || own.dead){ spawnParticles(c.x,c.y,'#ffffff',10,false,false); btcCats.splice(i,1); if(own && !own.dead && !btcGod && !c.cz) btcCoins.push({f:own,t:0,T:BTC_COIN_T,ref:D.price*BTC_REFUND/(D.n||1),x:c.x,y:c.y,tx:own.x,ty:own.y,n:8+Math.round(D.price/250),s:own.size,seed:tick%991}); continue; }   // 💥 vỡ tan thành xu → bay về Battle Cat
+    c.born++; if(c.aw>0 && --c.aw===0) (c.cz?_cbcAwaken:_btcAwaken)(c); c.flash=Math.max(0,c.flash-1); if(c.sq>0) c.sq--; if(c.ck>0) c.ck--; if(c.lg && ++c.lg.t>BTC_PUNCH_T) c.lg=null;
     if((c.poisonTimer||0)>0){ c.poisonTimer--; c.poisonTickCD=Math.max(0,(c.poisonTickCD||0)-1);
       if(c.poisonTickCD<=0){ c.takeDamage(6*(c.poisonStacks||1), c._poisonSrc||null, false, true, '💀', null); c.poisonTickCD=60; } if(c.poisonTimer<=0) c.poisonStacks=0; }
     c.stun=Math.max(0,(c.stun||0)-1); if(c.hp<=0) continue;
@@ -215,6 +215,7 @@ function _btcWorldTick(){
       const reach=c.size+MELEE_REACH, busy=!!(c.st||c.fl||c.ba||c.kick||c.pn);
       if(c.st) _btcTitanTick(c); else if(c.ba) _btcBahaATick(c); else if(c.fl) _btcBahaTick(c); else if(c.kick) _btcLegTick(c); else if(c.pn) _btcPunchTick(c);
       if(busy){ if(!(c.st||c.fl||c.ba||c.kick||c.pn)) _btcBounce(c,top); }   // ra đòn xong → nảy ra
+      else if(c.cz) _cbcAct(c,top);
       else if(c._atkCD<=0){ const o=_btcNear(c,c.kind==='leg'?c.size*BTC_LEG_R*0.92:c.kind==='titan'?c.size+MELEE_REACH*1.6:reach);
         if(o){ const a=Math.atan2(o.y-c.y,o.x-c.x); c._tgt=o; if(c.kind==='cancan' || c.kind==='wall') c._bnc=true;
           if(c.kind==='titan'){ c.st={t:0}; c.vx*=0.2; c.vy*=0.2; }

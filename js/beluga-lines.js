@@ -22,6 +22,11 @@ const BL_SIT = {
       red: ['🤬👑 LORD OF NOTHING', '😡🧎 I WILL NOT KNEEL', '🤡📡 the lord still uses beeps lol'] },
     { when: (e, b) => (b._mkHitT || -1e9) > _blT() - 150, say: ['a dot just hit me??', 'ow that dash was long', 'is this a piano game'], red: ['💢🎹 I HATE PIANO TILES'] },
   ],
+  crazedbattlecat: [
+    { when: () => !!(cbcG && cbcG.hands.length), say: ['whose hand is that', 'the hand is back again'], red: ['🤬✋ KEEP UR HAND OUT OF MY FLOOR', '😱🚪 WHO LET THAT IN'] },
+    { when: () => !!(cbcG && !cbcG.end && cbcG.n >= 4), say: ['why is the clock red now', 'i dont like that clock'], red: ['😡⏰ TURN THE CLOCK OFF'] },
+    { when: () => btcCats.some(c => c.cz && c.lv && !c.dead), say: ['why did that one get bigger eyes'] },
+  ],
   unchillguy: [
     { when: e => !!(e._uc && e._uc.ph !== 'chaos'), say: ['hi chill guy', 'why is he lifting his leg'] },
     { when: e => !!(e._uc && e._uc.ph === 'chaos' && ucFx.some(q => q.k === 'say' && !q.big)), say: ['bro what happened to chill guy', 'who made him mad', 'the floor just moved??'], red: ['😱🐺 WHO MADE HIM MAD', '🤬💢 PUT UR HANDS BACK IN UR POCKETS'] },
@@ -131,6 +136,7 @@ const BL_RED = {
   saiyanmarmot: ['😱🤬 STOP SCREAMING', '💀🤡 saiyan at home', '😂🐹 rodent with goku hair'],
   breadcat: ['🍞🤡 ur just toast', '💀🧈 butter side down loser', '😂🥪 sandwich gameplay'],
   robbierotten: ['🎺🤡 number one at losing', '💀🎶 one song andy', '😂🦹 kids show villain'],
+  crazedbattlecat: ['⏰🤡 late and still losing', '💀🚪 needs a door to fight', '😂😵 go to sleep loser'],
   unchillguy: ['🐺🤡 anger issues final boss', '💀🧘 go touch grass and breathe', '😂👖 ripped pants loser'],
   mitten: ['😼🤬 ur a bot not a cat', '💀🤡 cheating with an engine', '😡♟️ go back to chess.com'],
   floppa: ['🐈🤡 big ears small brain', '💀😾 caracal with no skill', '😂🥟 pelmeni addict'],

@@ -150,7 +150,7 @@ function _btcAwDraw(c){ const k=Math.max(0.55,Math.min(1,c.size/50)), n=Math.cei
 function _btcDrawCats(){
   for(const q of btcFx){ if(q.k!=='ghost') continue; const DB=q.lv?BTC_T.bahamut.up[q.lv-1]:BTC_T.bahamut; if(!DB.img._crop) continue; const cl=_btcCell(DB,q.fi||0), k=q.t/q.T, h=q.s*DB.h, w=h*cl[2]/cl[3];   // 🐉 bóng mờ Bahamut lúc lao
     ctx.save(); ctx.globalAlpha=0.32*(1-k); ctx.translate(q.x,q.y); ctx.scale(q.fr?-1:1,1); ctx.drawImage(DB.img,cl[0],cl[1],cl[2],cl[3],-w/2,-h/2,w,h); ctx.restore(); }
-  for(const c of btcCats){ const D=_btcForm(c), im=D.img, hard=(c.stun||0)>0;   // ⬆️ dạng hiện tại (gốc hoặc nâng cấp)
+  for(const c of btcCats){ if(c.cz){ _cbcDrawUnit(c); continue; } const D=_btcForm(c), im=D.img, hard=(c.stun||0)>0;   // ⬆️ dạng hiện tại (gốc hoặc nâng cấp)
     ctx.save(); if(c.flash>0 && !_lowTier(c)) ctx.filter='brightness(2.2)';
     const h=c.size*D.h, foot=c.size*D.ft, S0=c.size, Y0=c.y;
     c.size=Math.min(S0,c.owner.size*0.85); c.y=Math.max(c.size+24,Y0+foot-h*(D.an?D.an.hb:D.fr?0.93:1)+c.size+4); _drawUnitHpBar(c); if(c.aw>0) _btcAwDraw(c); c.size=S0; c.y=Y0;   // thanh máu ngay trên đầu ảnh, con to không kéo thanh dài quá

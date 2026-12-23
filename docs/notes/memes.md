@@ -625,3 +625,15 @@
 - Đạn = cái mồm cắt từ ảnh há mồm gốc (`POP_MOUTH`), vừa bay vừa há ngậm · mồm trên mặt to dần 5 nấc (`_popFace`, `POP_HOLE`) · số "N POP" dưới chân trắng → vàng → đỏ (kiểu popcat.click).
 - Bắn quá đà: bỏ ho sặc khói → TRẬT QUAI HÀM 1s (tiếng rắc, mồm kẹt há to, hết thì "pop" khớp lại).
 - vs Morse Cat (sân noel, 20 seed): trước 0/20, sau 6/20, cả 6 đều lật kèo.
+
+## ⏱️ Overtime Cat — "He doesn't have time" (`crazedbattlecat`, js/crazedbattlecat.js, khối CBC_* / _cbc*) — 23/12 — CƠ CHẾ XONG, HÌNH CÒN TẠM
+- Anh gõ tiêu đề "he's dont have tiime" → sửa thành "He doesn't have time" (CHAR_BLURB_SHORT + chữ bật lên lúc cổng mở, chung kiểu chữ `ucFx 'say'` của Unchill Guy). Tên hiện "Overtime Cat" là TẠM (sửa `defaultName` ở 03-bang-meme.js).
+- Anh chốt: không bảng quân, không tiền, không con kiểu Cat God · cổng ở nền ngoài sàn · ĐÚNG 5s 1 lần tay thò ra thả 1 quân · thả càng muộn quân càng mạnh · đồng hồ đếm lên, số căng dần theo mốc.
+- TỰ ĐẶT: lần thả đầu 1.5s · tay thò 0–0.42s, buông 0.62, quân chạm sàn 0.82, rút hết 1.05 · con chính cắn chạm 50 dame / 0.7s như Battle Cat.
+- Bậc quân (TỰ ĐẶT, `CBC_T`): 1.5s chắn 100 máu / 18 dame (địch ưu tiên đánh) · 6.5s chạy nhanh 140 / 45 (3 cú) · 11.5s thả bom 200 / 65 (vùng) · 16.5s phun xa 280 / 95 (3 nhịp) · 21.5s đập vùng 380 / 140 · sau đó vẫn con đập vùng, +15% máu + dame mỗi lần, trần ×1.6. Mỗi quân sau 5s: +200 máu, hồi đầy, +30% dame.
+- Đồng hồ (`CBC_LV`): 1.5s xám trắng nhỏ · 6.5s vàng, nảy mỗi giây · 11.5s cam, nứt · 16.5s đỏ, rung + méo · 21.5s đỏ viền đen viền đỏ, to nhất, viền cổng loé theo. Trước mỗi mốc 1s: tích tắc dồn; đúng mốc: số phóng to + 1 tiếng trầm nặng dần. Tiếng dùng `hit_light` / `hit_heavy` có sẵn, chưa có tiếng riêng.
+- Lõi dùng chung `btcCats` của Battle Cat với cờ `cz` (5 nhánh nhỏ ở 40 / 41). 2vs2 hoặc 2 con cùng loại: chung 1 cổng + 1 đồng hồ, mỗi con 1 tay.
+- 🖼️ Ô HÌNH (null = hình tạm). Khai trong `CBC_ART`, file `assets/img/crazedbattlecat/<TÊN>.webp`, nhớ thêm vào js/asset-groups.js:
+  quân `block / rush / bomb / spit / slam`, mỗi con [dạng thường, dạng tiến hoá] = `{walk, wn, wc, atk, an, ac, hit, h, ft}` (lưới khung đi + lưới khung đánh; n số khung ≤31, c số cột, hit = khung trúng đòn; h = cao ô / cỡ quân; ft = chân cách tâm / cỡ quân) · mặt quay TRÁI, chân cùng đáy.
+  `portal` = 1 ảnh cổng nền trong · `hand` = 3 ảnh [với, nắm, buông], cổ tay ở mép trên, ngón chỉ xuống · con chính: `assets/avatars/crazedbattlecat/avatarUrl.webp` + thumb.webp rồi thêm dòng ở `_mcDefaultAvatars` (04-roster.js).
+- Đo 23/12: Popcat vô hạn máu 965 dame / 25s · Huh Cat seed 1 thắng 27.1s còn 640 máu.

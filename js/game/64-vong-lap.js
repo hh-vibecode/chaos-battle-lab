@@ -69,6 +69,7 @@ function loop(){
     ctx.translate(-_camX,-_camY);
   }
   if(_camOn){
+    if(cbcG) _cbcDrawPortal();   // ⏱️ cổng + đồng hồ Overtime Cat ở NỀN (sau sàn)
     _floorDraw();   // 🪨 sân đá lơ lửng (tô riêng vì nền ngoài giờ là trời, khác màu sàn)
     _floorFxRipple(); _floorFxDraw();   // 🪨💥 sàn vỡ rơi xuống vũ trụ
     if(_hmDarkOn()) _hmEyesDraw();   // 🐹 nền ngoài đen → mắt nhòm trong bóng tối
@@ -1043,6 +1044,7 @@ function loop(){
       _gkWorldTick();    // 😼 địch bị nhấc / bị ném vào tường · mảnh sàn bay
       _wzWorldTick();   // 🧙 cầu lửa / khối đá bay · hơi bỏng · bùn làm chậm · vực chắn đường
       _bbWorldTick();   // 🐕🦊 dấu cáo / Doge khổng lồ / hiến dâng của Bibilabu
+      _cbcWorldTick();   // ⏱️ đồng hồ + tay thả quân Overtime Cat
       _btcWorldTick();   // 🐱 xu bay + mèo Battle Cat đã mua
       for(const _lcf of fighters) if(_lcf.type==='loooongcat' && !_lcf.dead && _lcf._lcTrail){ _lcTick(_lcf); _lcSqueeze(_lcf); }   // 🐱 Long Cat: ghi vệt thân + cắn + dồn ép SAU khi mọi meme đã di chuyển — chạy MỌI nhịp, có mục tiêu hay không
       _bcWorldTick();    // 🍞 Bread Paradox: xoay vô cực → Big Bang
@@ -1074,6 +1076,7 @@ function loop(){
   _robDrawOver();       // 🎺 bộ 3 tay sai · lưới · vỏ chuối · chữ lời bài
   _cyDrawOver();       // 🟡 bong bóng How are you / câu đáp · mảnh sàn · bụi       // 🧙 ngọc dưới chân · đá ráp · cầu lửa · nước hồi máu · thiên thạch · sóng thần · hơi bỏng
   _bbDrawOver();       // 🐕🦊 tay dấu cáo · chân / đầu Doge · khiên dao thịt bay vào lỗ · chém · chặn
+  _cbcDrawOver();      // ⏱️ đòn quân + tay cổng Overtime Cat
   _btcDrawOver();      // 🐱 cú cắn · số xu · cảnh Cat God
   _cmDrawOver();       // 🎖️ bóng máy bay, bom / đạn pháo / lựu đạn, súng + pháo ở mép, nổ, khói, vệt đạn
   _acDrawOver(); _acShockPost();   // 😾⛓️ xích + mũi lao + thanh tức + cú nện Angry Cat

@@ -914,7 +914,7 @@ function _camUpdate(){
   let _gcBig=false;
   for(const f of _live){ const b=_gcCamBox(f); if(!b) continue; _gcBig=true; _x0=Math.min(_x0,b.x0); _x1=Math.max(_x1,b.x1); _y0=Math.min(_y0,b.y0); _y1=Math.max(_y1,b.y1); }
   if(_gcBig){ _x0=Math.min(_x0,0); _x1=Math.max(_x1,W); _y0=Math.min(_y0,0); _y1=Math.max(_y1,H); }   // ôm luôn cả sân → sân nhỏ lại vừa khung, cân 2 bên
-  const midX=(_x0+_x1)/2, midY=(_y0+_y1)/2;
+  const midX=(_x0+_x1)/2, midY=_cbcCamY((_y0+_y1)/2);   // ⏱️ có Overtime Cat: giữ máy đủ thấp để thấy cổng
   const pad=Math.max(A.size,B.size)*1.1+26;               // chừa lề quanh khối để không ai dính sát mép khung
   const needW=(_x1-_x0)+pad*2, needH=(_y1-_y0)+pad*2;
   let z=Math.min(W/needW, H/needH);

@@ -1960,7 +1960,7 @@ function _gaugePaint(f,k,c0,c1,flash){ const w=f.size*HP_BAR_W, x=f.x-w/2, y=_ga
   ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(x-1.6,y-1.6,w+3.2,GAUGE_H+3.2,3); ctx.fill(); ctx.fillStyle='#3b4054'; ctx.fillRect(x,y,w,GAUGE_H); if(fw<=0) return;
   const g=ctx.createLinearGradient(x,0,x+w,0); g.addColorStop(0,c0); g.addColorStop(1,c1); ctx.fillStyle=g; ctx.fillRect(x,y,fw,GAUGE_H);
   if(flash>0){ ctx.fillStyle=`rgba(255,255,255,${flash})`; ctx.fillRect(x,y,fw,GAUGE_H); } }
-const FOOT_OWN=new Set(['steve','wizardcat','doge','grumpycat','mewingcat','chillguy','angrycat','smartguy','hecker','boxingcat','ricardo','calmdog','battlecat','morsecat','rubikcat','supremearbiter','sans','drivercat','gigachad']);
+const FOOT_OWN=new Set(['steve','wizardcat','doge','grumpycat','mewingcat','chillguy','angrycat','smartguy','hecker','boxingcat','ricardo','calmdog','battlecat','crazedbattlecat','morsecat','rubikcat','supremearbiter','sans','drivercat','gigachad']);
 const _footY=f=>f.y+f.size*1.28+6, _footY2=f=>_footY(f)+(f.type==='screamcat'?34:FOOT_OWN.has(f.type)?22:0);   // Scream Cat: số dame to dưới chân → dấu địch gắn (karma…) lùi thêm
 const _hpCol=p=>p>0.55?'#3ecf5a':p>0.28?'#ffab2e':'#ff4d4d';
 function _drawUnitHpBar(u){
