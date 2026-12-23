@@ -9,10 +9,11 @@ function _ukOn(f) { const B = f._uc; return !!(UK.ON && B && B.form && (B.ph ===
 // lọn bờm: chỗ mọc so với gáy (x, y theo đầu) · hướng nghỉ · dài · dày · ảnh · lớp (0 sau lưng, 1 trước gáy)
 const UK_MANE = [[-6, -76, -2.20, 205, 66, 1, 0], [-30, -74, -2.48, 262, 76, 2, 0], [-56, -62, -2.72, 305, 84, 3, 0], [-80, -44, -2.94, 330, 88, 4, 0], [-96, -20, 3.13, 330, 88, 5, 0], [-104, 8, 2.93, 300, 84, 6, 0], [-98, 34, 2.72, 250, 76, 1, 0],
   [8, -64, -2.40, 170, 56, 4, 1], [-18, -56, -2.70, 220, 66, 5, 1], [-44, -40, -2.95, 248, 72, 6, 1], [-62, -18, 3.10, 250, 72, 2, 1], [-70, 8, 2.84, 220, 66, 3, 1]];
+const UK_K = { LEG: UK.TH + UK.SH, AK: 58, AX: 22, UA: UK.UA, FA: UK.FA, L: UK.L, hF: [26, 2], hN: [-26, -6], sF: [0.72, -66], sN: [0.74, 70] }, _ukF = n => _rgForm(n, UK_K), _ukHr = F => F.head - F.lean * 0.30 + 0.25;   // 🧍 dáng lấy từ bảng form chung RG_FORM
 const UK_SEG = 6;
 const _ukH = n => { const x = Math.sin(n * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
 const _ukMix = (a, b, k) => { for (let i = 0; i < a.length; i++) a[i] += (b[i] - a[i]) * k; };
-function _ukNew(f) { return { tk: null, T: 0, ph: 0, run: 0, px: f.x, py: f.y, hx: -48, hy: -172, lean: 0.86, bend: 0, hr: 0, fn: [-300, 0, 0], ff: [48, 0, 0], an: [-190, -150, 1.6], af: [240, -52, 0.5], jaw: 0, sn: -1, side: 0, age: 99, br: [0, 0], hs: [0, 0], ea: [0, 0], eb: [0, 0],
+function _ukNew(f) { return { tk: null, T: 0, ph: 0, run: 0, px: f.x, py: f.y, hx: -48, hy: -172, lean: 0.86, bend: 0, hr: 0, fn: [-300, 0, 0], ff: [48, 0, 0], an: [-190, -150, 1.6], af: [240, -52, 0.5], jaw: 0, en: 1, ef: -1, oy: 0, sn: -1, side: 0, age: 99, br: [0, 0], hs: [0, 0], ea: [0, 0], eb: [0, 0],
   mv: [0, 0], hair: UK_MANE.map(m => ({ a: Array(UK_SEG).fill(m[2]), v: Array(UK_SEG).fill(0) })) }; }
 const _ukS = f => f._uc.crig || (f._uc.crig = _ukNew(f));
 
@@ -21,29 +22,29 @@ function _ukStep(f, B, R) {
   R.run += ((sp > 0.7 && !atk && !dash && !R.hurt && !back && B.ph === 'chaos' ? Math.min(1, sp / 2.0) : 0) - R.run) * 0.14; const w = R.run;
   // ── RÌNH: 1 tay chống đất, lưng phập phồng thở, dồn vai qua lại, đầu dò theo địch
   const b = Math.sin(T * 0.085), b2 = Math.sin(T * 0.041 + 0.8), tw = Math.sin(T * 0.19);
-  let hx = -48 + 7 * b2, hy = -172 - 5 * b, lean = 0.86 + 0.035 * b + 0.03 * b2, bend = -15 - 5 * b, hr = -0.02 - 0.05 * b + 0.05 * b2, fn = [-292, 0, 0], ff = [50, 0, 0], an = [-178 + 8 * b2, -146 - 9 * b, 1.75 + 0.08 * tw], af = [236, -50, 0.55], k = 0.2, jaw = 0;
+  let hx = -48 + 7 * b2, hy = -172 - 5 * b, lean = 0.86 + 0.035 * b + 0.03 * b2, bend = -15 - 5 * b, hr = -0.02 - 0.05 * b + 0.05 * b2, fn = [-292, 0, 0], ff = [50, 0, 0], an = [-178 + 8 * b2, -146 - 9 * b, 1.75 + 0.08 * tw], af = [236, -50, 0.55], k = 0.2, jaw = 0, en = 1, ef = -1, oy = 0; const form = (F, q) => { hx = _rgLerp(hx, F.hx, q); hy = _rgLerp(hy, F.hy, q); lean = _rgLerp(lean, F.lean, q); bend = _rgLerp(bend, F.bend, q); hr = _rgLerp(hr, _ukHr(F), q); fn = F.fn.slice(); ff = F.ff.slice(); an = F.an.slice(); af = F.af.slice(); en = F.en; ef = F.ef; oy = up(F); }, up = F => Math.max(0, Math.min(88, 245 - UK.GY - F.neck));   // dáng rướn cao: vẽ thấp xuống trong khung cho khỏi cụt mõm / bờm (_ucPose0 kéo lên lại)
   // ── PHI 4 CHÂN: tay trước và chân sau đạp ngược nhịp, lưng gập duỗi theo sải
   if (w > 0.02) { R.ph += (0.10 + 0.042 * Math.min(7, sp)); const P = R.ph, leg = (p, cx, A, H) => { const c = Math.cos(p), s = Math.sin(p); return [cx + A * c, -Math.max(0, s) * H, s > 0 ? 0.9 * s : -0.12 * c]; };
     const hand = (p, cx, A, H) => { const c = Math.cos(p), s = Math.max(0, Math.sin(p)); return [cx + A * c, -48 - s * H, 0.55 + 1.3 * s * (c < 0.3 ? 1 : 0.35)]; }, fl = Math.sin(P + 0.5);
     const m = (a, q) => { for (let i = 0; i < a.length; i++) a[i] = _rgLerp(a[i], q[i], w); };
-    m(fn, leg(-P, -150, 128, 78)); m(ff, leg(-P - 0.55, -92, 128, 78)); m(an, hand(-P + Math.PI + 0.35, 168, 122, 86)); m(af, hand(-P + Math.PI - 0.25, 232, 118, 86));
-    hx = _rgLerp(hx, -112 + 10 * fl, w); hy = _rgLerp(hy, -178 - 20 * Math.sin(P * 1 + 1.2), w); lean = _rgLerp(lean, 1.20 + 0.15 * fl, w); bend = _rgLerp(bend, -8 - 26 * fl, w); hr = _rgLerp(hr, -0.12 - 0.12 * fl, w); k = _rgLerp(k, 0.5, w); }
+    m(fn, leg(-P, -190, 168, 66)); m(ff, leg(-P - 0.95, -120, 168, 66)); m(an, hand(-P + Math.PI + 0.35, 168, 122, 86)); m(af, hand(-P + Math.PI - 0.25, 232, 118, 86));
+    hx = _rgLerp(hx, -112 + 10 * fl, w); hy = _rgLerp(hy, -204 - 16 * Math.sin(P * 1 + 1.2), w); lean = _rgLerp(lean, 1.20 + 0.15 * fl, w); bend = _rgLerp(bend, -8 - 26 * fl, w); hr = _rgLerp(hr, -0.12 - 0.12 * fl, w); k = _rgLerp(k, 0.5, w); }
   // ── LAO (tốc biến / CRASHOUT): bật dài người, hai vuốt vươn trước, chân duỗi sau
   if (dash) { hx = -110; hy = -190; lean = 1.36; bend = 10; hr = -0.16; fn = [-372, -92, 1.0]; ff = [-320, -140, 1.1]; an = [262, -205, 0.1]; af = [330, -150, 0.25]; k = 0.75; jaw = 1; }
   // ── bị đánh lùi
-  if (R.hurt || (!atk && !dash && back && sp > 1.8)) { const q = R.hurt ? 1 : 0.8, j = Math.sin(T * 0.5); hx = _rgLerp(hx, -40, q); hy = _rgLerp(hy, -182, q); lean = _rgLerp(lean, 0.22, q); bend = _rgLerp(bend, 22, q); hr = _rgLerp(hr, -0.42 + 0.05 * j, q); fn = [-215, 0, 0]; ff = [92, 0, -0.35]; an = [-190, -250 + 8 * j, 2.6]; af = [196, -270 - 8 * j, -0.7]; k = 0.5; jaw = 1; }
+  if (R.hurt || (!atk && !dash && back && sp > 1.8)) { const q = R.hurt ? 1 : 0.8, j = Math.sin(T * 0.5); form(_ukF('trung'), q); an[1] += 8 * j; af[1] -= 8 * j; hr += 0.05 * j; k = 0.5; jaw = 1; }
   // ── lấy đà: rụt vai, giơ vuốt ra sau đầu trước khi vồ (chỉ hình)
-  if (!atk && !B.act && !dash && B.ph === 'chaos' && B.hit > 0 && B.hit <= 11) { const e = _ucTarget(f); if (e && Math.hypot(e.x - f.x, e.y - f.y) - _ucReach(f, e) < MELEE_REACH * 1.6) { hx -= 16; hy += 12; lean -= 0.30; hr += 0.10; k = 0.4; if (R.side) an = [-120, -400, -1.9]; else af = [40, -430, -1.7]; } }
+  if (!atk && !B.act && !dash && B.ph === 'chaos' && B.hit > 0 && B.hit <= 11) { const e = _ucTarget(f); if (e && Math.hypot(e.x - f.x, e.y - f.y) - _ucReach(f, e) < MELEE_REACH * 1.6) { form(_ukF('lay_da'), 1); k = 0.4; if (!R.side) { const t = an; an = [t[0] - 60, t[1], t[2]]; } else { const t = an, d = 96; an = [af[0] - d, af[1], af[2]]; af = [t[0] + d, t[1], t[2]]; en = 1; ef = _ukF('lay_da').en; } } }
   // ── VỒ CÀO: vuốt quét 1 cung từ trên xuống qua người địch, thân xoắn theo, rồi rê thêm một đoạn
   if (atk) { if (R.sn !== B.sn) { R.sn = B.sn; R.side ^= 1; R.age = 0; R.hs[1] += 0.045; } R.age++; const q = Math.min(1, R.age / 5), z = 1 - (1 - q) * (1 - q), aim = _ukAim(B), big = B.pose === 'KICK', hi = [230, -400, -0.75], lo = [300, -118, 0.85], c = Math.sin(Math.PI * z) * 92;
     const y0 = 90 * Math.sin(aim), arc = [_rgLerp(hi[0], lo[0], z) + c, _rgLerp(hi[1], lo[1], z) + y0, _rgLerp(hi[2], lo[2], z)]; k = 0.8; jaw = 1;
-    hx = -30 + 34 * z; hy = -178 + 14 * z; lean = _rgLerp(0.58, 1.02, z) + 0.15 * Math.sin(aim); bend = _rgLerp(16, -20, z); hr = _rgLerp(-0.05, -0.26, z); fn = [-262, 0, 0.06]; ff = [120, 0, 0];
-    if (big) { an = [arc[0] - 34, arc[1] - 22, arc[2]]; af = arc.slice(); } else if (R.side) { af = arc; an = [-196, -210, 2.1]; } else { an = [arc[0] - 26, arc[1], arc[2]]; af = [196, -92, 1.2]; } }
+    { const A0 = _ukF('lay_da'), A1 = _ukF('cao'), l = (u, v) => _rgLerp(u, v, z); hx = l(A0.hx, A1.hx); hy = l(A0.hy, A1.hy); lean = l(A0.lean + 0.25, A1.lean) + 0.15 * Math.sin(aim); bend = l(A0.bend, A1.bend); hr = l(_ukHr(A0), _ukHr(A1)); oy = l(up(A0), up(A1)); fn = A1.fn.slice(); ff = A1.ff.slice();   // hông đi từ chân sau lên chân trước, 2 bàn chân ghim yên
+      if (big) { an = [arc[0] - 34, arc[1] - 22, arc[2]]; af = arc.slice(); } else if (R.side) { af = arc; an = A1.af.slice(); an[0] -= 40; en = A1.ef; } else { an = [arc[0] - 26, arc[1], arc[2]]; af = [A1.af[0] - 20, A1.af[1] + 30, A1.af[2]]; ef = A1.ef; } } }
   // ── GẦM lúc biến: vươn cao, dang vuốt, há mồm, rung cả người
-  if (B.ph === 'roar') { const q = Math.min(1, B.t / 12), j = Math.sin(T * 1.7) * 4; hx = -40 + j; hy = -176; lean = _rgLerp(0.95, 0.42, q); bend = 14; hr = _rgLerp(0.1, -0.34, q); fn = [-214, 0, 0]; ff = [128, 0, 0]; an = [-262, -190 + j, 2.2]; af = [252, -196 - j, 0.3]; k = 0.45; jaw = 1; }
+  if (B.ph === 'roar') { const q = Math.min(1, B.t / 12), j = Math.sin(T * 1.7) * 4; form(_ukF('gam'), 1); hx += j; lean += 0.33 * (1 - q); hr += 0.4 * (1 - q); an[1] += j; af[1] -= j; k = 0.45; jaw = 1; }
   // ── HÚ: nén người hít 1 nhịp rồi vươn thẳng dậy, ngửa cổ lên trời, vuốt xoè hai bên
-  const A = B.act && B.act.k === 'howl' ? B.act : null; if (A && A.ph !== 'cut') { const q = A.ph === 'howl' ? A.t : 99, j = Math.sin(T * 1.3) * 3; if (q < 9) { hx = -56; hy = -146; lean = 1.02; bend = -24; hr = 0.22; k = 0.35; } else { hx = -46; hy = -190; lean = 0.24; bend = 26; hr = -0.98 + 0.03 * Math.sin(T * 0.6); fn = [-196, 0, 0]; ff = [92, 0, 0]; an = [-236, -176 + j, 2.0]; af = [196, -186 - j, 0.9]; k = 0.34; jaw = 1; } }
-  R.hx += (hx - R.hx) * k; R.hy += (hy - R.hy) * k; R.lean += (lean - R.lean) * k; R.bend += (bend - R.bend) * k; R.hr += (hr - R.hr) * k * 0.8; _ukMix(R.fn, fn, k); _ukMix(R.ff, ff, k); _ukMix(R.an, an, k); _ukMix(R.af, af, k); R.jaw = jaw; R.b = b;
+  const A = B.act && B.act.k === 'howl' ? B.act : null; if (A && A.ph !== 'cut') { const q = A.ph === 'howl' ? A.t : 99, j = Math.sin(T * 1.3) * 3; if (q < 9) { form(_ukF('hu_nen'), 1); k = 0.35; } else { form(_ukF('hu'), 1); hr += 0.03 * Math.sin(T * 0.6); an[1] += j; af[1] -= j; k = 0.34; jaw = 1; } }
+  R.hx += (hx - R.hx) * k; R.hy += (hy - R.hy) * k; R.lean += (lean - R.lean) * k; R.bend += (bend - R.bend) * k; R.hr += (hr - R.hr) * k * 0.8; _ukMix(R.fn, fn, k); _ukMix(R.ff, ff, k); _ukMix(R.an, an, k); _ukMix(R.af, af, k); R.en += (en - R.en) * k; R.ef += (ef - R.ef) * k; R.oy += (oy - R.oy) * k; R.jaw = jaw; R.b = b;
   // ── quán tính: đầu, tai, bờm
   const dv = [fx - R.mv[0], vy / u - R.mv[1]]; R.mv[0] += dv[0] * 0.35; R.mv[1] += dv[1] * 0.35;
   _rgSpring(R.hs, -0.012 * dv[0], 0.14, 0.80); _rgSpring(R.ea, -0.05 * R.mv[0] - R.hs[0] * 2 + (T % 210 < 5 ? 0.35 : 0), 0.2, 0.8); _rgSpring(R.eb, -0.06 * R.mv[0] - R.hs[0] * 2.4 + (T % 290 < 5 ? 0.3 : 0), 0.16, 0.83);
@@ -55,20 +56,20 @@ function _ukStep(f, B, R) {
 function _ukAim(B) { const a = B.fl ? Math.PI - B.a : B.a, r = Math.atan2(Math.sin(a), Math.cos(a)); return Math.max(-0.6, Math.min(0.6, r)); }
 function _ukTilt(B) { const a = B.fl ? Math.PI - B.a : B.a, r = Math.atan2(Math.sin(a), Math.cos(a)); return Math.max(-0.6, Math.min(0.6, r - _ukAim(B) * 0.4)) * (B.fl ? -1 : 1); }
 
-function _ukPaint(g, R) { const I = UK_IMG, X = UK.X, G = UK.GY, hx = X + R.hx, hy = G + R.hy, dx = Math.sin(R.lean), dy = -Math.cos(R.lean), nx = dy, ny = -dx, L = UK.L * (1 + 0.012 * R.b);   // d = xương sống đi lên, n = phía lưng
+function _ukPaint(g, R) { const I = UK_IMG, X = UK.X, G = UK.GY + (R.oy || 0), hx = X + R.hx, hy = G + R.hy, dx = Math.sin(R.lean), dy = -Math.cos(R.lean), nx = dy, ny = -dx, L = UK.L * (1 + 0.012 * R.b);   // d = xương sống đi lên, n = phía lưng
   const at = (l, s) => [hx + dx * L * l + nx * s, hy + dy * L * l + ny * s], neck = at(1, 0), mid = at(0.5, -R.bend);
   const hr = R.lean * 0.30 - 0.25 + R.hr + R.hs[0], ch = Math.cos(hr), sh = Math.sin(hr), nk = at(0.99, 6), hl = (x, y) => [nk[0] + x * ch - y * sh, nk[1] + x * sh + y * ch];
   const lock = i => { const M = UK_MANE[i], H = R.hair[i], P = [hl(M[0], M[1])], s = M[3] / UK_SEG; for (let j = 0; j < UK_SEG; j++) { const p = P[j]; P.push([p[0] + Math.cos(H.a[j]) * s, p[1] + Math.sin(H.a[j]) * s]); }
     const C = []; for (let j = 0; j < P.length - 1; j++) { const p0 = P[Math.max(0, j - 1)], p1 = P[j], p2 = P[j + 1], p3 = P[Math.min(P.length - 1, j + 2)]; for (let q = 0; q < 4; q++) { const t = q / 4, t2 = t * t, t3 = t2 * t, c = d => 0.5 * (2 * p1[d] + (p2[d] - p0[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (3 * p1[d] - p0[d] - 3 * p2[d] + p3[d]) * t3); C.push([c(0), c(1)]); } } C.push(P[P.length - 1]);
     _rgStrip(g, I['M' + M[5]], _rgEven(C, 13), { ax: 'x', th: M[4], c: 0.5 }); };
-  const arm = (S, h) => { const J = _rgIK(S[0], S[1], X + h[0], G + h[1], UK.UA, UK.FA, S === sF ? -1 : 1), a = h[2]; _rgStrip(g, I.ARM, _rgPathN([[J[0], J[1]], [J[2], J[3]], [J[4], J[5]], [J[4] + Math.cos(a) * UK.HD, J[5] + Math.sin(a) * UK.HD]], 40, [46, 0], 26), { ax: 'x', th: 122 }); };
+  const arm = (S, h) => { const J = _rgIK(S[0], S[1], X + h[0], G + h[1], UK.UA, UK.FA, S === sF ? (R.ef ?? -1) : (R.en ?? 1)), a = h[2]; _rgStrip(g, I.ARM, _rgPathN([[J[0], J[1]], [J[2], J[3]], [J[4], J[5]], [J[4] + Math.cos(a) * UK.HD, J[5] + Math.sin(a) * UK.HD]], 40, [46, 0], 26), { ax: 'x', th: 122 }); };
   const leg = (im, ox, oy, ft) => { const h = [hx + ox, hy + oy], r = ft[2], ax = X + ft[0] - 22 * Math.cos(r) + 58 * Math.sin(r), ay = G + ft[1] - 58 * Math.cos(r) - 22 * Math.sin(r), J = _rgIK(h[0], h[1], ax, ay, UK.TH, UK.SH, -1);
-    _rgStrip(g, im, _rgPathN([[J[0], J[1]], [J[2], J[3]], [J[4], J[5]], [J[4] - 30 * Math.sin(r), J[5] + 30 * Math.cos(r)]], 92, [44, 0], 26), { ax: 'y', th: 134 }); _rgPart(g, I.SHOE, J[4], J[5], r, 0.32, 0.24, 148); };
+    _rgStrip(g, im, _rgPathN([[J[0], J[1]], [J[2], J[3]], [J[4], J[5]], [J[4] - 30 * Math.sin(r), J[5] + 30 * Math.cos(r)]], 58, [44, 0], 26), { ax: 'y', th: 152 }); _rgPart(g, I.SHOE, J[4], J[5], r, 0.32, 0.24, 148); };
   const sF = at(0.72, -66), sN = at(0.74, 70);
   for (let i = 0; i < UK_MANE.length; i++) if (!UK_MANE[i][6]) lock(i);
   arm(sF, R.af); leg(I.LEG, 26, 2, R.ff); leg(I.LEGN, -26, -6, R.fn);
   _rgStrip(g, I.TORSO, _rgEven([at(1.06, 0), at(0.8, -R.bend * 0.5), mid, at(0.25, -R.bend * 0.6), at(-0.06, 0)], 12), { ax: 'y', th: 226 * (1 + 0.014 * R.b) });
-  _rgPart(g, I.SHORTS, hx, hy, R.lean * 0.38, 0.5, 0.36, 196);
+  _rgPart(g, I.SHORTS, hx, hy, R.lean * 0.38, 0.5, 0.36, 206);
   arm(sN, R.an);
   { const m = hl(96, -8); R.mo = [m[0], m[1], hr + 0.12]; }   // miệng (toạ độ khung) → vạch tiếng hú
   const e1 = hl(-20, -74), e2 = hl(16, -82);

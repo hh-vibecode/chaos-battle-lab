@@ -53,3 +53,22 @@ function _rgSpring(S, tg, k, d) { S[1] = (S[1] + (tg - S[0]) * k) * d; S[0] += S
 // canvas khung dùng cho game (đánh dấu như ảnh đã tách nền) + xoá cache theo ảnh mỗi khi đổi dáng
 function _rgCanvas(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv._noMask = true; cv.complete = true; cv.naturalWidth = w; cv.naturalHeight = h; cv._crop = { sx: 0, sy: 0, sw: w, sh: h }; return cv; }
 function _rgDirty(cv) { for (const k of ['_olCache', '_sil', '_tintC', '_soulPale', '_slowTint', '_iceTint', '_wcXr', '_wcGl', '_scEvil', '_vbS']) delete cv[k]; }
+
+// 🧍 ===== FORM TƯ THẾ CHUẨN (anh 23/12: "tay chân khòe v m, logic tư thế m cũng nên học và lưu lại để thành form") — luật + cách thêm dáng: skill `dang-nhan-vat` =====
+// Mỗi dáng ghi bằng GÓC + TỈ LỆ (không bằng px) → nhân vật nào có khớp cũng dùng được. Mặt quay PHẢI. Góc rad: 0 = sang phải, 1.57 = xuống, 3.14 = ra sau, −1.57 = lên.
+// h = hông cao mấy phần chân duỗi · lean = lưng nghiêng (+ = chúi tới) · arch = ưỡn (+ = ưỡn bụng / ngực ra trước), phần của lưng · head = góc mõm (− = ngửa lên) · x = hông lệch so với tâm, phần của chân
+// bk / fr = chân sau / trước: [cổ chân cách hông mấy phần chân, nhấc, xoay bàn] · an / af = tay gần / tay xa: [góc bắp tay, góc cẳng tay, góc bàn]
+const RG_FORM = {
+  hu:     { h: 0.74, x: -0.13, lean: -0.02, arch: 0.13, head: -1.12, bk: [-0.68, 0, 0], fr: [0.22, 0, 0], an: [2.55, 2.10, 1.95], af: [2.05, 1.05, 0.55] },        // hú: chân sau đạp duỗi, gối trước gập, ưỡn ngực, 2 tay kéo ra sau, vuốt xoè
+  hu_nen: { h: 0.60, x: -0.20, lean: 0.80, arch: -0.12, head: 0.30, feet: 'hu', an: [2.30, 1.10, 1.00], af: [1.70, 0.30, 0.20] },                              // lấy hơi: thu người trên đúng 2 bàn chân đó
+  gam:    { h: 0.63, x: -0.10, lean: 0.62, arch: 0.05, head: -0.10, bk: [-0.77, 0, 0], fr: [0.44, 0, 0], an: [2.45, 0.45, 0.05], af: [1.25, -0.25, -0.45] },    // gầm: tấn rộng, đổ người tới, 2 vuốt thủ trước ngực
+  lay_da: { h: 0.66, x: -0.36, lean: 0.10, arch: 0.08, head: 0.02, feet: 'cao', an: [3.05, -1.75, -0.95], af: [1.35, 0.05, -0.25] },                           // lấy đà: dồn về chân sau, tay đánh giơ sau đầu, tay kia thủ
+  cao:    { h: 0.66, x: -0.06, lean: 0.92, arch: -0.10, head: -0.08, bk: [-0.76, 0, 0.05], fr: [0.38, 0, 0], an: [0.60, 0.72, 0.60], af: [2.95, 2.15, 1.85] },   // theo đà: dồn lên chân trước gập, chân sau duỗi, tay kia vung ra sau giữ thăng bằng
+  trung:  { h: 0.74, x: -0.12, lean: -0.34, arch: -0.10, head: -0.34, bk: [-0.22, 0, 0], fr: [0.60, 0.10, -0.42], an: [0.42, 0.10, -0.10], af: [0.10, -0.20, -0.35] }, // trúng đòn: thân bật sau, tay văng TỚI trước, chân sau đỡ
+};
+// đổi form → toạ độ khung. K = bộ xương: LEG (đùi + cẳng) AK (cao cổ chân) AX (cổ chân lùi so với giày) UA FA · L lưng · hF hN gốc chân · sF sN gốc tay [phần lưng, lệch]. en / ef = chiều khuỷu tự suy từ góc
+function _rgForm(n, K) { const c = K._f || (K._f = {}); if (c[n]) return c[n]; const F = RG_FORM[n], Q = F.feet ? _rgForm(F.feet, K) : null, T = K.LEG + K.AK, hx = F.x * K.LEG, hy = -F.h * T, dx = Math.sin(F.lean), dy = -Math.cos(F.lean);
+  const ft = (b, o) => { const r = b[2]; return [hx + o[0] + b[0] * K.LEG + K.AX * Math.cos(r) - K.AK * Math.sin(r), -b[1] * T, r]; };
+  const hand = (a, o) => { const x = hx + dx * K.L * o[0] + dy * o[1], y = hy + dy * K.L * o[0] - dx * o[1], ex = Math.cos(a[0]) * K.UA, ey = Math.sin(a[0]) * K.UA, wx = ex + Math.cos(a[1]) * K.FA, wy = ey + Math.sin(a[1]) * K.FA; return [[x + wx, y + wy, a[2]], wx * ey - wy * ex >= 0 ? 1 : -1]; };
+  const N = hand(F.an, K.sN), R = hand(F.af, K.sF);
+  return (c[n] = { neck: hy + dy * K.L, hx, hy, lean: F.lean, bend: F.arch * K.L, head: F.head, fn: Q ? Q.fn : ft(F.bk, K.hN), ff: Q ? Q.ff : ft(F.fr, K.hF), an: N[0], af: R[0], en: N[1], ef: R[1] }); }

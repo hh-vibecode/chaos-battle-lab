@@ -12,9 +12,18 @@ def key(im):
     a=np.asarray(im.convert('RGB')).astype(np.float32); r,g,b=a[...,0],a[...,1],a[...,2]; al=np.clip((205-(g-np.maximum(r,b)))/175,0,1)
     k=al[...,None]; rgb=np.where(k>.02,(a-(1-k)*np.array([0,255,0]))/np.maximum(k,.02),0); m=np.clip(rgb,0,255).mean(axis=2) if 0 else np.minimum(rgb[...,1],(rgb[...,0]+rgb[...,2])/2+2); rgb[...,1]=m   # nhân vật chỉ có đen xám trắng → khử sạch ám xanh
     return Image.fromarray(np.dstack([np.clip(rgb,0,255),al*255]).astype(np.uint8))
+def thang(p):
+    # CHÂN: nắn trục cho thẳng (mỗi hàng dời để tâm chi nằm giữa ảnh) — ảnh vẽ cong sẵn thì lắp vào khớp là chân khoèo, cổ chân lòi sau giày. + dịu vệt sáng ở khoeo gối (gập vào là vỡ thành ô trắng)
+    a=np.asarray(p).astype(np.float32); h,w=a.shape[:2]; al=a[...,3]/255; xs=np.arange(w); c=(al*xs).sum(1)/np.maximum(al.sum(1),1); k=max(3,h//9); pad=np.pad(c,k,mode='edge'); c=np.convolve(pad,np.ones(2*k+1)/(2*k+1),'valid')
+    pm=a.copy(); pm[...,:3]*=al[...,None]; out=np.zeros_like(pm)
+    for y in range(h):
+        x=xs+(c[y]-w/2)
+        for q in range(4): out[y,:,q]=np.interp(x,xs,pm[y,:,q],left=0,right=0)
+    A=np.maximum(out[...,3:]/255,1e-3); out[...,:3]/=A; yy,xx=np.mgrid[0:h,0:w]; m=np.exp(-(((yy/h-.52)/.10)**2+((xx/w-.18)/.42)**2)); out[...,:3]*=(1-.72*m)[...,None]
+    return Image.fromarray(np.clip(out,0,255).astype(np.uint8),'RGBA')
 for name,src,box,w in MANH:
     im=key(Image.open(f'{SRC}/{src}.png').crop(box)); bb=im.getchannel('A').point(lambda v:255 if v>60 else 0).getbbox(); im=im.crop(bb); s=(w/im.width if w>0 else -w/im.height)
     sz=(max(1,round(im.width*s*SS)),max(1,round(im.height*s*SS)))
-    p=im.convert('RGBa').resize(sz,Image.LANCZOS).convert('RGBA'); p.save(f'{OUT}/UC_K_{name}.webp',quality=93,method=6)
+    p=im.convert('RGBa').resize(sz,Image.LANCZOS).convert('RGBA'); p=thang(p) if name=='LEG' else p; p.save(f'{OUT}/UC_K_{name}.webp',quality=93,method=6)
     if name=='LEG': p.point(lambda v:v).save(f'{OUT}/UC_K_LEGN.webp',quality=93,method=6)
     print(name,'khung',round(im.width*s),'x',round(im.height*s))
