@@ -23,10 +23,10 @@ const BL_SIT = {
     { when: (e, b) => (b._mkHitT || -1e9) > _blT() - 150, say: ['a dot just hit me??', 'ow that dash was long', 'is this a piano game'], red: ['💢🎹 I HATE PIANO TILES'] },
   ],
   crazydavecat: [
-    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'nuke'), say: ['why is that mushroom growing', 'that one is beeping', 'can u unplant that'], red: ['😱🍄 WHY IS THE MUSHROOM BEEPING', '🤬☢️ PUT IT BACK IN THE PACKET'] },
+    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'nuke'), say: ['why is that mushroom growing', 'why is it so angry', 'can u unplant that'], red: ['😱🍄 WHY IS THE MUSHROOM GETTING BIGGER', '🤬☢️ PUT IT BACK IN THE PACKET'] },
     { when: () => !!cdvIsle && cdvIsle.t < 240, say: ['where did the floor go', 'ur garden ate the floor'], red: ['🤬🕳️ GIVE ME BACK MY FLOOR', '😭🧱 I WAS STANDING THERE'] },
-    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'durian'), say: ['why am i hitting the fruit', 'move ur durian pls', 'it smells and it is winning'], red: ['😡🍈 GET THIS FRUIT OUT OF MY FACE'] },
-    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'lotus'), say: ['why does the flower have a gun', 'six holes is too many'], red: ['🤬🌸 FLOWERS DONT GET GUNS'] },
+    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'durian'), say: ['why am i hitting a nut', 'move ur walnut pls', 'why is the nut smiling'], red: ['😡🥜 GET THIS NUT OUT OF MY FACE'] },
+    { when: e => cdvPlants.some(c => c.owner === e && c.kind === 'lotus'), say: ['why does the pea have a gun', 'who gave the plant a helmet'], red: ['🤬🌱 PLANTS DONT GET GUNS'] },
     { when: e => cdvSuns.some(s => s.f === e) && _cdvS(e).picked >= 4, say: ['why is it raining suns', 'can i have one sun'] },
   ],
   unchillguy: [

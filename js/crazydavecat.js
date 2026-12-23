@@ -1,24 +1,33 @@
 // 🍳 ===== CRAZY DAVE CAT — "Lord, I'm 1 in disguise" (anh 23/12) — khối CDV_* / _cdv* =====
 // Mèo đội nồi (ẢNH GỐC anh gửi, chỉ tách nền + làm nét). Cơ chế anh tả, giống Battle Cat: nhặt MẶT TRỜI → mua CÂY, mỗi cây 1 lần / trận.
 //   • Mặt trời rơi mỗi 2s, 1 mặt trời = 50. Nhặt đủ 2 lượt thì lượt sau rơi GẤP ĐÔI: 1, 1, 2, 2, 4, 4, 8 (trần 8).
-//   • 7 cây (hình THIẾT KẾ RIÊNG của mình, cơ chế theo lời anh): củ mìn · sầu riêng chắn đòn · đậu bắp bắn ná · củ cải băng · sen 6 nòng · thanh long băng · nấm bom hạt nhân.
+//   • 7 cây PvZ GỐC (anh 23/12 "xài cây gốc đi m", thay bộ tự vẽ): yam = Potato Mine · durian = Wall-nut · okra = Peashooter · radish = Snow Pea · lotus = Gatling Pea · dragon = Winter Melon · nuke = Doom-shroom (khoá k giữ tên cũ).
+//     Ảnh = hoạt cảnh thật PvZ2 (dữ liệu DragonBones của trang almanac Gzh0821/pvzg_site) dựng thành lưới khung bằng tools/x/pvz/.
 //   • NẤM NỔ 750 dame cả sân, sàn vỡ chỉ còn mảng giữa ~60% diện tích tới hết trận.
 // Đồng hồ = bước logic (_egTps()). Phần VẼ không dùng Math.random. Nạp TRƯỚC game.js → đồ của game chỉ gọi BÊN TRONG hàm.
 const CDV = { SUN_S: 2, SUN_FIRST_S: 0.8, SUN_VAL: 50, WAVE_MAX: 8, FALL_S: 0.42, MAGNET_S: 0.7, BUY_S: 0.45, TOSS_S: 0.26,
   BONK: 12, BONK_S: 0.9, SLOW_S: 1.5,
   YAM_ARM_S: 0.8, YAM: 80, OKRA: 9, OKRA_S: 0.95, ICE: 8, ICE_S: 1.15, LOTUS: 5, LOTUS_N: 6, LOTUS_S: 1.5, LOTUS_GAP: 4, FRUIT: 34, FRUIT_S: 2, FRUIT_AIR_S: 0.5,
   FUSE_S: 1.2, NUKE: 750, ISLE: 0.60 };
-const CDV_PLANTS = [   // theo thứ tự mua · c = ô ảnh thường, c2 = ô ảnh lúc ra đòn · sz = cỡ so với Dave
-  { k: 'yam', name: 'BOOM YAM', price: 25, hp: 60, sz: 0.62, c: 12, c2: 13 },
-  { k: 'durian', name: 'BIG DURIAN', price: 75, hp: 300, sz: 0.95, c: 8 },
-  { k: 'okra', name: 'OKRA SLINGER', price: 100, hp: 120, sz: 0.72, c: 0, c2: 1 },
-  { k: 'radish', name: 'FROST RADISH', price: 175, hp: 120, sz: 0.72, c: 2, c2: 3 },
-  { k: 'lotus', name: 'LOTUS GATLING', price: 450, hp: 180, sz: 0.88, c: 4, c2: 5 },
-  { k: 'dragon', name: 'ICE DRAGONFRUIT', price: 500, hp: 180, sz: 0.84, c: 6, c2: 7 },
-  { k: 'nuke', name: 'NUKE CAP', price: 800, hp: 200, sz: 0.95, c: 14, c2: 15 } ];
+const CDV_PLANTS = [   // theo thứ tự mua · c = ô đầu của cây (cũng là hình thẻ) · v = phóng ô cho thân cao bằng nhau · sz = cỡ so với Dave
+  { k: 'yam', name: 'POTATO MINE', price: 25, hp: 60, sz: 0.62, c: 62, v: 1.15 },
+  { k: 'durian', name: 'WALL-NUT', price: 75, hp: 300, sz: 0.95, c: 49, v: 1.03 },
+  { k: 'okra', name: 'PEASHOOTER', price: 100, hp: 120, sz: 0.72, c: 0, v: 1.47 },
+  { k: 'radish', name: 'SNOW PEA', price: 175, hp: 120, sz: 0.72, c: 12, v: 1.46 },
+  { k: 'lotus', name: 'GATLING PEA', price: 450, hp: 180, sz: 0.88, c: 24, v: 1.18 },
+  { k: 'dragon', name: 'WINTER MELON', price: 500, hp: 180, sz: 0.84, c: 36, v: 2.0 },
+  { k: 'nuke', name: 'DOOM-SHROOM', price: 800, hp: 200, sz: 0.95, c: 68, v: 1.5 } ];
 const CDV_K = Object.fromEntries(CDV_PLANTS.map(p => [p.k, p]));
-const CDV_IMG = new Image(); CDV_IMG._noMask = true; CDV_IMG.src = 'assets/img/crazydavecat/CDV_PLANTS.webp';   // lưới 4×4, ô 320, chân cách đáy ô 6
-const CDV_CELL = 320, CDV_SUN_C = 11;
+const CDV_IMG = new Image(); CDV_IMG._noMask = true; CDV_IMG.src = 'assets/img/crazydavecat/CDV_PLANTS.webp'; CDV_IMG._frames = 81;   // lưới 8 cột, ô 320, chân cách đáy ô 6 · _frames để viền dán nhớ riêng từng ô
+const CDV_CELL = 320, CDV_COLS = 8, CDV_ICE_C = 78, CDV_MEL_C = 79, CDV_SUN_C = 80;
+// 🎞️ ô ảnh theo việc cây đang làm (chỉ hình, đọc đồng hồ của cây, không đụng luật): đậu = 6 ô đứng + 3 ô hít + 3 ô phụt · dưa = 6 đứng + 3 ngả + 4 quật · óc chó = 3 nấc nứt × 3 · khoai = 1 ngủ + 3 trồi + 6 đứng · nấm = 10 ô phồng
+function _cdvFr(c, D) { const n = (m, d) => (c.born / d | 0) % m, k = c.kind, a = c.act, w = c.cd > 0 && !_cdvOver() ? c.cd : 99;
+  if (k === 'durian') return D.c + (c.hp > c.maxHp * 0.66 ? 0 : c.hp > c.maxHp * 0.33 ? 3 : 6) + n(3, 26);
+  if (k === 'yam') { const g = c.born - _cdvT(CDV.YAM_ARM_S) + 12; return g < 0 ? 58 : g < 12 ? 59 + (g / 4 | 0) : 62 + n(6, 9); }
+  if (k === 'nuke') return D.c + Math.min(9, c.born / _cdvT(CDV.FUSE_S) * 10 | 0);
+  if (k === 'dragon') return a > 0 ? D.c + 9 + Math.min(3, (14 - a) / 3.5 | 0) : w <= 18 ? D.c + 8 - Math.min(2, w / 6.1 | 0) : D.c + n(6, 12);
+  if (k === 'lotus' && a > 0) return D.c + 9 + (c.burst % 3);
+  return a > 0 ? D.c + 9 + Math.min(2, (10 - a) / 3.4 | 0) : w <= 12 ? D.c + 8 - Math.min(2, w / 4.1 | 0) : D.c + n(6, 12); }
 let cdvPlants = [], cdvSuns = [], cdvLobs = [], cdvFx = [], cdvToss = [], cdvIsle = null;
 function _cdvReset() { cdvPlants = []; cdvSuns = []; cdvLobs = []; cdvFx = []; cdvToss = []; cdvIsle = null; }
 
@@ -83,7 +92,7 @@ function _cdvPlant(q) { const f = q.f, D = q.D, sz = f.size * D.sz;
     _untarget: D.k === 'yam' || D.k === 'nuke',   // củ mìn nằm dưới đất, nấm đang phồng: không ngắm được
     takeDamage(dmg, attacker, isHuh, isBurn, dotIcon, hitFx) { if (this._untarget && !(typeof _killSilent !== 'undefined' && _killSilent)) return; _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); if (dmg > 0 && !isBurn) this.sq = 8; } });
   cdvFx.push({ k: 'dirt', x: q.x, y: q.y + sz * 0.8, s: sz, t: 0, T: 18, sd: tick % 97 }); playSample('cdv_plant', 0.7);
-  floatTexts.push({ x: q.x, y: q.y - sz * 1.75, text: D.name, color: D.k === 'nuke' ? '#c8ff3d' : '#ffffff', life: 46, big: true });
+  floatTexts.push({ x: q.x, y: q.y - sz * 1.75, text: D.name, color: D.k === 'nuke' ? '#b56bff' : '#ffffff', life: 46, big: true });
   if (D.k === 'nuke') { playSample('vine_boom', 0.8, 0.5); playSample('cdv_fuse', 0.7); addShake(4, 2); } }
 function _cdvPlantTick(c) { c.born++; c.flash = Math.max(0, c.flash - 1); if (c.sq > 0) c.sq--; if (c.act > 0) c.act--;
   if ((c.poisonTimer || 0) > 0) { c.poisonTimer--; c.poisonTickCD = Math.max(0, (c.poisonTickCD || 0) - 1); if (c.poisonTickCD <= 0) { c.takeDamage(6 * (c.poisonStacks || 1), c._poisonSrc || null, false, true, '💀', null); c.poisonTickCD = 60; } if (c.poisonTimer <= 0) c.poisonStacks = 0; }
@@ -106,12 +115,12 @@ function _cdvPlantTick(c) { c.born++; c.flash = Math.max(0, c.flash - 1); if (c.
     cdvLobs.push({ team: c.team, owner: c.owner, x0: c.x, y0: c.y - c.size, x: c.x, y: c.y - c.size, x1, y1, vx: (x1 - c.x) / T, vy: (y1 - c.y) / T, t: 0, T, h: 70 * _cdvU(), r: c.size * 0.42, dmg: CDV.FRUIT }); playSample('cdv_shot', 0.5, null, 0.6); } }
 // hạt giống bắn ra: dùng mảng đạn CHUNG của game (hố đen, gạt đạn, thân Long Cat… đều tác động như đạn thường)
 function _cdvSeed(c, k, dmg, sp) { const a = c.a + sp, u = _cdvU(), v = (k === 'lotus' ? 11 : 9) * u, d = c.size * 0.95; c.act = k === 'lotus' ? 7 : 10;
-  projectiles.push({ x: c.x + Math.cos(a) * d, y: c.y + Math.sin(a) * d * 0.7 - c.size * 0.12, vx: Math.cos(a) * v, vy: Math.sin(a) * v, team: c.team, dmg, size: (k === 'lotus' ? 5 : 7) * u, life: 110, isCdv: k, owner: { team: c.team, x: c.x, y: c.y, type: 'crazydavecat' } });
+  projectiles.push({ x: c.x + Math.cos(a) * d, y: c.y + Math.sin(a) * d * 0.7 - c.size * 0.12, vx: Math.cos(a) * v, vy: Math.sin(a) * v, team: c.team, dmg, size: (k === 'lotus' ? 5 : 7) * u, life: 110, _my: c.size * 0.42, isCdv: k, owner: { team: c.team, x: c.x, y: c.y, type: 'crazydavecat' } });
   playSample('cdv_shot', k === 'lotus' ? 0.28 : 0.42, null, k === 'ice' ? 1.35 : k === 'lotus' ? 1.15 : 1); }
 function _cdvSeedHit(p, o) { cdvFx.push({ k: 'splat', c: p.isCdv, x: p.x, y: p.y, a: Math.atan2(p.vy, p.vx), s: p.size, t: 0, T: 10, sd: (tick + p.life) % 97 }); if (p.isCdv === 'ice') { o._iceSlowTimer = Math.max(o._iceSlowTimer || 0, _cdvT(CDV.SLOW_S)); playSample('cdv_ice', 0.4); } else playSample('cdv_hit', p.isCdv === 'lotus' ? 0.3 : 0.45); }
 function _cdvLand(q) { const R = 46 * _cdvU(); cdvFx.push({ k: 'ice', x: q.x1, y: q.y1, s: R, t: 0, T: 18, sd: tick % 97 }); playSample('cdv_ice', 0.75, null, 0.75); playSample('cdv_yam', 0.25); addShake(4, 3);
   for (const o of _cdvFoes(q.team)) if (Math.hypot(o.x - q.x1, o.y - q.y1) < R + (o.size || 20)) { _cdvHit(o, q.dmg, { team: q.team, x: q.x1, y: q.y1, type: 'crazydavecat' }); o._iceSlowTimer = Math.max(o._iceSlowTimer || 0, _cdvT(CDV.SLOW_S)); } }
-function _cdvYam(c) { const R = c.size * 2.3; c.gone = c.dead = true; cdvFx.push({ k: 'yam', x: c.x, y: c.y, s: R, t: 0, T: 20, sd: tick % 97 }); _fdAdd('pit', c.x, c.y + c.size * 0.4, c.size * 1.1, tick * 13 + 5); playSample('cdv_yam', 0.95); addShake(9, 6);
+function _cdvYam(c) { const R = c.size * 2.3; c.gone = c.dead = true; cdvFx.push({ k: 'yam', x: c.x, y: c.y, s: R, t: 0, T: 20, sd: tick % 97 }); _fdAdd('pit', c.x, c.y + c.size * 0.4, c.size * 1.1, tick * 13 + 5); playSample('cdv_yam', 0.95); floatTexts.push({ x: c.x, y: c.y - c.size * 1.6, text: 'SPUDOW!', color: '#ffd23f', life: 46, big: true }); addShake(9, 6);
   for (const o of _cdvFoes(c.team)) if (Math.hypot(o.x - c.x, o.y - c.y) < R + (o.size || 20)) { const a = Math.atan2(o.y - c.y, o.x - c.x); _cdvHit(o, CDV.YAM, { team: c.team, x: c.x, y: c.y, type: 'crazydavecat' }); if (!(typeof _ccImmune === 'function' && _ccImmune(o)) && !HR_IMMUNE.has(o.type) && !_hardCC(o)) { o.vx = Math.cos(a) * 9; o.vy = Math.sin(a) * 9; } } }
 // 🛡️ sầu riêng: địch ngắm nó trước (_btcTauntK) và bị kéo bước về phía nó
 function _cdvPull(c) { for (const o of fighters) { if (o.team === c.team || o.dead || (o.stun || 0) > 0 || o._entryTimer > 0 || _NO_BOUNCE.has(o.type) || HR_IMMUNE.has(o.type) || _hardCC(o) || o._mk || o._cdgPhase || _hitMul(o) > 1.2) continue;
@@ -166,20 +175,20 @@ function _cdvIsleClamp() { const I = cdvIsle, B = I.B, D = 0.85, step = I.t < 26
   for (const A of [apples, knifeBoomerangs]) for (const u of A) if (u && u.vx !== undefined) { if (u.x < B.x0) { u.x = B.x0; u.vx = Math.abs(u.vx); } else if (u.x > B.x1) { u.x = B.x1; u.vx = -Math.abs(u.vx); } if (u.y < B.y0) { u.y = B.y0; u.vy = Math.abs(u.vy); } else if (u.y > B.y1) { u.y = B.y1; u.vy = -Math.abs(u.vy); } } }
 
 // ───────── VẼ
-function _cdvCell(c, x, y, w, h) { ctx.drawImage(CDV_IMG, (c % 4) * CDV_CELL, (c / 4 | 0) * CDV_CELL, CDV_CELL, CDV_CELL, x, y, w === undefined ? CDV_CELL : w, h === undefined ? w : h); }
+function _cdvCell(c, x, y, w, h) { ctx.drawImage(CDV_IMG, (c % CDV_COLS) * CDV_CELL, (c / CDV_COLS | 0) * CDV_CELL, CDV_CELL, CDV_CELL, x, y, w === undefined ? CDV_CELL : w, h === undefined ? w : h); }
 // Dave: nhún lúc nhặt / gõ nồi (gọi trong draw của Fighter) → [scaleX, scaleY, offX, offY, rot]
 function _cdvPose(f) { const S = f._cdv; if (!S) return null; if (_hardCC(f)) return S.pz || null; const k = S.sq > 0 ? Math.sin(S.sq / 10 * Math.PI) : 0, b = S.bonk > _cdvT(CDV.BONK_S) - 10 && S.ba != null ? k : 0; return (S.pz = [1 + 0.09 * k, 1 - 0.09 * k, b * Math.cos(S.ba || 0) * f.size * 0.3, b * Math.sin(S.ba || 0) * f.size * 0.25, b * 0.22 * (Math.cos(S.ba || 0) < 0 ? -1 : 1)]); }
 function _cdvDrawPlants() { if (!cdvPlants.length || !_cdvImgOk()) return; const u = _cdvU();
-  for (const c of cdvPlants.slice().sort((a, b) => a.y - b.y)) { const D = CDV_K[c.kind], hard = c.stun > 0; if (!hard) c._fz = null; const born = hard ? (c._fz ??= c.born) : c.born, foot = c.y + c.size, h0 = c.size * 2.35;
-    const fr = c.kind === 'durian' ? (c.hp > c.maxHp * 0.66 ? 8 : c.hp > c.maxHp * 0.33 ? 9 : 10) : c.kind === 'yam' ? (c.born >= _cdvT(CDV.YAM_ARM_S) ? 13 : 12) : c.kind === 'nuke' ? (c.born > _cdvT(0.35) ? 15 : 14) : (c.act > 0 && !hard ? D.c2 : D.c);
+  for (const c of cdvPlants.slice().sort((a, b) => a.y - b.y)) { const D = CDV_K[c.kind], hard = c.stun > 0; const foot = c.y + c.size, h0 = c.size * 2.35;
+    if (!hard) c._fr = null; const fr = hard ? (c._fr ??= _cdvFr(c, D)) : _cdvFr(c, D);   // bị khống chế cứng: đứng đúng 1 khung
     if (!c._untarget) { c.hpBarDy = c.size * 0.3; _drawUnitHpBar(c); }
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(c.x, foot, c.size * 0.8, c.size * 0.17, 0, 0, 6.283); ctx.fill();
-    const g = Math.min(1, c.born / 9), pop = g < 1 ? 1 - Math.pow(1 - g, 3) + 0.25 * Math.sin(g * Math.PI) : 1, bob = Math.sin(born * 0.13 + c.hx), sq = c.sq > 0 ? Math.sin(c.sq / 8 * Math.PI) * 0.12 : 0, L = Math.cos(c.a) < 0 ? -1 : 1;
-    let ox = 0, oy = 0, rot = 0.035 * bob, sx = 1 + sq - 0.02 * bob, sy = 1 - sq + 0.035 * bob;
-    if (c.kind === 'nuke') { const k = Math.min(1, c.born / _cdvT(CDV.FUSE_S)); sx = sy = 1 + 0.3 * k * k; ox = (c.born % 4 < 2 ? 1 : -1) * c.size * 0.05 * k; rot = 0; }
-    else if (c.act > 0 && !hard) { const k = c.act / (c.kind === 'dragon' ? 14 : 10), f = c.kind === 'dragon' ? -1 : 1; ox = -Math.cos(c.a) * c.size * 0.2 * k * f; oy = -Math.sin(c.a) * c.size * 0.1 * k * f; let r = L < 0 ? c.a - Math.PI : c.a; r = Math.atan2(Math.sin(r), Math.cos(r)); rot = Math.max(-0.42, Math.min(0.42, r)) * 0.8; }   // giật lùi + nghiêng thân theo hướng bắn
+    const g = Math.min(1, c.born / 9), pop = g < 1 ? 1 - Math.pow(1 - g, 3) + 0.25 * Math.sin(g * Math.PI) : 1, sq = c.sq > 0 ? Math.sin(c.sq / 8 * Math.PI) * 0.12 : 0, L = Math.cos(c.a) < 0 ? -1 : 1;
+    let ox = 0, oy = 0, rot = 0, sx = 1 + sq, sy = 1 - sq;   // nhún đã có trong hoạt cảnh
+    if (c.kind === 'nuke') { const k = Math.min(1, c.born / _cdvT(CDV.FUSE_S)); ox = (c.born % 4 < 2 ? 1 : -1) * c.size * 0.05 * k; rot = 0; }
+    else if (c.act > 0 && !hard) { const k = c.act / (c.kind === 'dragon' ? 14 : 10), f = c.kind === 'dragon' ? -1 : 1; ox = -Math.cos(c.a) * c.size * 0.12 * k * f; oy = -Math.sin(c.a) * c.size * 0.06 * k * f; let r = L < 0 ? c.a - Math.PI : c.a; r = Math.atan2(Math.sin(r), Math.cos(r)); rot = Math.max(-0.42, Math.min(0.42, r)) * 0.8; }   // giật lùi + nghiêng thân theo hướng bắn
     ctx.translate(c.x + ox, foot + oy); ctx.rotate(rot); ctx.scale(L * sx * pop, sy * pop); if (c.flash > 0 && !_lowTier(c)) ctx.filter = 'brightness(1.8)';
-    const Z = h0 * CDV_CELL / 308; ctx.translate(0, -Z / 2 + Z * 6 / CDV_CELL); _drawStickerOutline(CDV_IMG, (fr % 4) * CDV_CELL, (fr / 4 | 0) * CDV_CELL, CDV_CELL, CDV_CELL, Z, Z, Math.max(1.2, c.size * 0.04), _teamColor(c.team)); _cdvCell(fr, -Z / 2, -Z / 2, Z); ctx.restore();
+    const Z = h0 * D.v; ctx.translate(0, -Z / 2 + Z * 6 / CDV_CELL); _drawStickerOutline(CDV_IMG, (fr % CDV_COLS) * CDV_CELL, (fr / CDV_COLS | 0) * CDV_CELL, CDV_CELL, CDV_CELL, Z, Z, Math.max(1.2, c.size * 0.04), _teamColor(c.team)); _cdvCell(fr, -Z / 2, -Z / 2, Z); ctx.restore();
     if (hard && debuffVfxImgs.stun) _drawDebuffFX(debuffVfxImgs.stun, c.x, c.y - c.size * 0.8, c.size * 1.8); } }
 // lớp DƯỚI meme: đám mây nấm (không che thanh máu / meme) · vệt băng trên sàn
 function _cdvDrawUnder() { const u = _cdvU(); for (const q of cdvFx) { const k = q.t / q.T;
@@ -192,11 +201,13 @@ function _cdvCloud(q, k, u) { const e = 1 - Math.pow(1 - Math.min(1, k * 2.6), 3
   C.push([0, -hh - R * 0.16, R * 0.42], [-R * 0.4, -hh - R * 0.12, R * 0.34], [R * 0.4, -hh - R * 0.12, R * 0.34]);   // mũ nấm liền khối
   ctx.save(); ctx.globalAlpha = al; ctx.translate(x, y); const lay = (L, c, g, dx, dy) => { ctx.fillStyle = c; ctx.beginPath(); for (const [a, b, r] of L) { const z = r + g; if (z > 0.6) { ctx.moveTo(a + dx + z, b + dy); ctx.arc(a + dx, b + dy, z, 0, 6.283); } } ctx.fill(); };
   const A = S.concat(C); lay(A, '#17131c', 4 * u, 0, 0); lay(A, '#3a3342', 0, 0, 0); lay(C, '#5a5066', -6 * u, -3 * u, -5 * u);   // khói phẳng: viền, thân, mặt sáng
-  lay(C.map(([a, b, r]) => [a * 0.72, -hh - R * 0.02, r * 0.42]), '#c8ff3d', 0, 0, 0); lay(C.map(([a, b, r]) => [a * 0.55, -hh + R * 0.02, r * 0.24]), '#fff36b', 0, 0, 0);   // bụng mũ rực vàng chanh
+  lay(C.map(([a, b, r]) => [a * 0.72, -hh - R * 0.02, r * 0.42]), '#b56bff', 0, 0, 0); lay(C.map(([a, b, r]) => [a * 0.55, -hh + R * 0.02, r * 0.24]), '#f1c9ff', 0, 0, 0);   // bụng mũ rực tím
   ctx.restore(); }
-const CDV_COL = { okra: ['#8bd128', '#d9ff7a'], ice: ['#7fdcff', '#ffffff'], lotus: ['#7a5230', '#f0cf86'] };
-function _cdvDrawSeed(p) { const [a, b] = CDV_COL[p.isCdv] || CDV_COL.okra, s = p.size; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.atan2(p.vy, p.vx)); ctx.lineWidth = Math.max(1.2, s * 0.32); ctx.strokeStyle = '#15121a'; ctx.fillStyle = a;
-  ctx.beginPath(); if (p.isCdv === 'ice') { for (const [x, y] of [[1.5, 0], [0.2, 0.85], [-1.3, 0], [0.2, -0.85]]) ctx.lineTo(x * s, y * s); } else ctx.ellipse(0, 0, s * 1.2, s * 0.85, 0, 0, 6.283); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.fillStyle = b; ctx.beginPath(); ctx.ellipse(s * 0.25, -s * 0.28, s * 0.42, s * 0.2, 0, 0, 6.283); ctx.fill(); ctx.restore(); }
+const CDV_COL = { okra: ['#74d10f', '#d9ff7a'], ice: ['#5fdcf0', '#ffffff'], lotus: ['#74d10f', '#d9ff7a'] };
+function _cdvDrawSeed(p) { const [a, b] = CDV_COL[p.isCdv] || CDV_COL.okra, s = p.size; ctx.save(); ctx.translate(p.x, p.y - (p._my || 0) * Math.max(0, 1 - (110 - p.life) / 16));   // bay ra từ đúng miệng cây rồi hạ về đường đạn thật
+  ctx.rotate(Math.atan2(p.vy, p.vx)); ctx.lineWidth = Math.max(1.2, s * 0.32); ctx.strokeStyle = '#15121a'; ctx.fillStyle = a;
+  if (p.isCdv === 'ice' && _cdvImgOk()) { _cdvCell(CDV_ICE_C, -s * 1.9, -s * 1.6, s * 3.2); ctx.restore(); return; }
+  ctx.beginPath(); ctx.arc(0, 0, s, 0, 6.283); ctx.stroke(); ctx.fill(); ctx.fillStyle = b; ctx.beginPath(); ctx.ellipse(s * 0.25, -s * 0.28, s * 0.42, s * 0.2, 0, 0, 6.283); ctx.fill(); ctx.restore(); }
 function _cdvStar(x, y, R, r, n, rot) { ctx.beginPath(); for (let i = 0; i < n * 2; i++) { const a = rot + i / n * Math.PI, z = i % 2 ? r : R; ctx.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); } ctx.closePath(); }
 function _cdvDrawOver() { const u = _cdvU(), ok = _cdvImgOk();
   for (const q of cdvToss) { const k = q.t / q.T, x = q.x0 + (q.x - q.x0) * k, y = q.y0 + (q.y - q.y0) * k - Math.sin(k * Math.PI) * 46 * u; ctx.save(); ctx.translate(x, y); ctx.rotate(k * 9); ctx.fillStyle = '#8a5a34'; ctx.strokeStyle = '#15121a'; ctx.lineWidth = 2 * u; ctx.beginPath(); ctx.ellipse(0, 0, 7 * u, 4.6 * u, 0, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore(); }   // hạt giống ném ra
@@ -204,7 +215,7 @@ function _cdvDrawOver() { const u = _cdvU(), ok = _cdvImgOk();
     if (!s.fly) { ctx.fillStyle = `rgba(0,0,0,${0.2 * k})`; ctx.beginPath(); ctx.ellipse(s.x, s.ty + z * 0.5, z * 0.4 * k, z * 0.11 * k, 0, 0, 6.283); ctx.fill(); }
     ctx.save(); ctx.translate(s.x, y); ctx.scale(b, 2 - b); ctx.rotate(Math.sin(s.t * 0.07 + s.x) * 0.16); _cdvCell(CDV_SUN_C, -z / 2, -z / 2, z); ctx.restore(); }
   for (const q of cdvLobs) { const k = q.t / q.T, y = q.y - Math.sin(k * Math.PI) * q.h, s = q.r; ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(q.x, q.y0 + (q.y1 - q.y0) * k + s, s * 0.8, s * 0.25, 0, 0, 6.283); ctx.fill();
-    ctx.save(); ctx.translate(q.x, y); ctx.rotate(q.t * 0.22); ctx.lineWidth = 2 * u; ctx.strokeStyle = '#15121a'; ctx.fillStyle = '#58b8ee'; _cdvStar(0, 0, s * 1.3, s * 0.9, 7, 0); ctx.stroke(); ctx.fill(); ctx.fillStyle = '#f4fbff'; ctx.beginPath(); ctx.arc(0, 0, s * 0.66, 0, 6.283); ctx.fill(); ctx.fillStyle = '#15121a'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(Math.cos(i * 1.257) * s * 0.36, Math.sin(i * 1.257) * s * 0.36, s * 0.08, 0, 6.283); ctx.fill(); } ctx.restore(); }
+    ctx.save(); ctx.translate(q.x, y); ctx.rotate(q.t * 0.22); if (ok) _cdvCell(CDV_MEL_C, -s * 1.5, -s * 1.5, s * 3); ctx.restore(); }
   for (const q of cdvFx) { const k = q.t / q.T; ctx.save(); ctx.lineJoin = 'round';
     if (q.k === 'dirt') { for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.08 + 0.84 * _cdvH(q.sd + i)), v = q.s * (0.8 + 0.9 * _cdvH(q.sd + i * 5)), r = q.s * 0.14 * (1 - k); ctx.fillStyle = i % 3 ? '#7a4a28' : '#a86b3c'; ctx.beginPath(); ctx.arc(q.x + Math.cos(a) * v * k * 1.3, q.y + Math.sin(a) * v * k * 1.5 + q.s * 1.5 * k * k, Math.max(0.1, r), 0, 6.283); ctx.fill(); } }
     else if (q.k === 'splat') { const [a, b] = CDV_COL[q.c]; for (let i = 0; i < 5; i++) { const an = q.a + Math.PI + (i - 2) * 0.5, d = q.s * (0.6 + 3.2 * k * (0.6 + 0.6 * _cdvH(q.sd + i))); ctx.fillStyle = i % 2 ? b : a; ctx.beginPath(); ctx.arc(q.x + Math.cos(an) * d, q.y + Math.sin(an) * d, Math.max(0.1, q.s * 0.42 * (1 - k)), 0, 6.283); ctx.fill(); } }
@@ -212,7 +223,7 @@ function _cdvDrawOver() { const u = _cdvU(), ok = _cdvImgOk();
     else if (q.k === 'yam') { const z = q.s * (0.35 + 0.65 * (1 - Math.pow(1 - Math.min(1, k * 2.2), 3))), o = k > 0.45 ? 1 - (k - 0.45) / 0.55 : 1, r0 = _cdvH(q.sd) * 6; for (const [c, m] of [['#15121a', 1.07], ['#e2561c', 1], ['#ffb02e', 0.72], ['#fff6c9', 0.4]]) { ctx.fillStyle = c; const R = z * m * o; if (R > 1) { _cdvStar(q.x, q.y, R, R * 0.66, 11, r0 + m); ctx.fill(); } } }
     else if (q.k === 'ice') { for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + q.sd, d = q.s * (0.25 + 0.95 * (1 - Math.pow(1 - k, 2))), r = q.s * 0.24 * (1 - k); ctx.save(); ctx.translate(q.x + Math.cos(a) * d, q.y + Math.sin(a) * d * 0.8); ctx.rotate(a); ctx.fillStyle = i % 2 ? '#ffffff' : '#7fdcff'; ctx.strokeStyle = '#1f4a78'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); ctx.moveTo(r * 1.7, 0); ctx.lineTo(0, r * 0.6); ctx.lineTo(-r, 0); ctx.lineTo(0, -r * 0.6); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); } }
     else if (q.k === 'plus') { const fs = 13 * u; ctx.globalAlpha = k > 0.6 ? (1 - k) / 0.4 : 1; ctx.font = `900 ${fs}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = fs * 0.3; ctx.strokeStyle = '#15121a'; ctx.fillStyle = '#ffd93b'; ctx.strokeText('+' + q.v, q.x, q.y - 26 * u * k); ctx.fillText('+' + q.v, q.x, q.y - 26 * u * k); }
-    else if (q.k === 'cloud' && q.t < 8) { ctx.fillStyle = q.t < 4 ? '#ffffff' : '#0b0810'; ctx.fillRect(-W, -H, W * 3, H * 3); if (q.t >= 4) { ctx.fillStyle = '#c8ff3d'; _cdvStar(q.x, q.y, W * 0.95, W * 0.13, 13, q.sd); ctx.fill(); ctx.fillStyle = '#ffffff'; _cdvStar(q.x, q.y, W * 0.5, W * 0.09, 13, q.sd); ctx.fill(); } }   // 2 khung chớp: trắng → đen gai vàng chanh
+    else if (q.k === 'cloud' && q.t < 8) { ctx.fillStyle = q.t < 4 ? '#ffffff' : '#0b0810'; ctx.fillRect(-W, -H, W * 3, H * 3); if (q.t >= 4) { ctx.fillStyle = '#b56bff'; _cdvStar(q.x, q.y, W * 0.95, W * 0.13, 13, q.sd); ctx.fill(); ctx.fillStyle = '#ffffff'; _cdvStar(q.x, q.y, W * 0.5, W * 0.09, 13, q.sd); ctx.fill(); } }   // 2 khung chớp: trắng → đen gai tím
     ctx.restore(); }
   for (const f of fighters) if (f.type === 'crazydavecat' && !f.dead) _cdvBankDraw(f); }
 // ☀️ số mặt trời đang có — DƯỚI CHÂN (trên đầu chỉ có thanh máu)
@@ -225,7 +236,7 @@ function _cdvShopDraw() { const f = fighters.find(o => o.type === 'crazydavecat'
     box(); ctx.fillStyle = live ? '#d9f2c4' : used ? '#2b3046' : cur ? '#5a4524' : '#2f3a2c'; ctx.fill();
     if (cur) { ctx.save(); ctx.clip(); const k = Math.min(1, S.bank / D.price); ctx.fillStyle = '#e0a21a'; ctx.fillRect(x, y + ch * (1 - k), cw, ch * k); ctx.restore(); }
     box(); ctx.lineWidth = (cur || live ? 3 : 1.6) * u; ctx.strokeStyle = live ? '#5fd04a' : cur ? '#ffe27a' : '#15121a'; ctx.stroke();
-    const a = cw * 0.9; ctx.globalAlpha = live || cur ? 1 : 0.55; _cdvCell(D.c2 === 13 || D.c2 === 15 ? D.c2 : D.c, x + (cw - a) / 2, y + cw * 0.05, a); ctx.globalAlpha = 1;
+    const a = cw * 0.84 * (D.k === 'dragon' ? 1.62 : D.v); ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 7 * u); ctx.clip(); ctx.globalAlpha = live || cur ? 1 : 0.55; _cdvCell(D.c, x + (cw - a) / 2 + (D.k === 'dragon' ? cw * 0.1 : 0), y + cw * 0.96 - a, a); ctx.restore();
     const fs = cw * 0.235; ctx.font = `900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth = fs * 0.3; ctx.strokeStyle = '#15121a'; ctx.strokeText(D.price, x + cw / 2, y + ch - fs * 0.72); ctx.fillStyle = used ? '#cfd6ea' : '#ffd93b'; ctx.fillText(D.price, x + cw / 2, y + ch - fs * 0.72);
     if (gone) { box(); ctx.fillStyle = 'rgba(10,12,22,0.5)'; ctx.fill(); ctx.lineWidth = 3.5 * u; ctx.strokeStyle = '#ef5350'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + cw * 0.22, y + ch * 0.22); ctx.lineTo(x + cw * 0.78, y + ch * 0.78); ctx.moveTo(x + cw * 0.78, y + ch * 0.22); ctx.lineTo(x + cw * 0.22, y + ch * 0.78); ctx.stroke(); } });
   ctx.restore(); }

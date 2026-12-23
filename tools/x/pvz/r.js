@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),os=require('os');
+const jobs=JSON.parse(fs.readFileSync(process.argv[2]));
+(async()=>{ const srv=http.createServer((q,r)=>{ const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0])); if(!f.startsWith(__dirname)||!fs.existsSync(f)){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':f.endsWith('.png')?'image/png':'application/json'}); fs.createReadStream(f).pipe(r); }).listen(0,'127.0.0.1'); await new Promise(r=>srv.on('listening',r));
+ const b=await chromium.launch({args:['--disable-audio-output']}); const pg=await b.newPage(); pg.on('pageerror',e=>console.log('ERR',e.message)); pg.on('console',m=>{ if(m.type()=='error') console.log('C',m.text()); });
+ try{ await pg.goto(`http://127.0.0.1:${srv.address().port}/r.html`); await pg.evaluate(()=>init()); fs.mkdirSync('g',{recursive:true});
+ for(const [id,p,arm,anim,fr,z,set] of jobs){ const o=await pg.evaluate(a=>shot(...a),[p,arm,anim,fr,z,set]); o.forEach((u,i)=>fs.writeFileSync(`g/${id}_${String(i).padStart(2,'0')}.png`,Buffer.from(u.split(',')[1],'base64'))); console.log(id,o.length); } } finally { await b.close(); srv.close(); } })();

@@ -1,0 +1,10 @@
+<!doctype html><script src=pixi.js></script><script src=db.js></script><script>
+const DB=dragonBones; const S=1000; let app;
+async function init(){ app=new PIXI.Application({width:S,height:S,transparent:true,antialias:true,preserveDrawingBuffer:true}); app.ticker.stop(); }
+const F={};
+async function load(p){ if(F[p]) return; const j=u=>fetch(u).then(r=>r.json()); const [a,k]=await Promise.all([j(`s/${p}/atlas.json`),j(`s/${p}/skeleton.json`)]); const im=new Image(); im.src=`s/${p}/t4.png`; await im.decode();
+ for(const ar of k.armature) ar.name=p+'/'+ar.name; const s=JSON.stringify(k).replace(/"path":"([^"]+)","type":"armature"/g,`"path":"${p}/$1","type":"armature"`);
+ k.name=p; a.name=p; const f=DB.PixiFactory.factory; f.parseDragonBonesData(JSON.parse(s),p); f.parseTextureAtlasData(a,new PIXI.BaseTexture(im,{resolution:4,mipmap:PIXI.MIPMAP_MODES.ON}),p); F[p]=1; }
+async function shot(p,arm,anim,frames,z,set){ await load(p); const d=DB.PixiFactory.factory.buildArmatureDisplay(p+'/'+arm,p); app.stage.removeChildren(); app.stage.addChild(d); d.x=S/2; d.y=S*0.85; d.scale.set(z); const out=[];
+ for(const fr of frames){ d.animation.gotoAndStopByFrame(anim,fr); DB.PixiFactory.factory.dragonBones.advanceTime(0.0001); d.armature.advanceTime(0); for(const s of d.armature.getSlots()) if(s.childArmature) s.childArmature.advanceTime(0); if(set) for(const k in set){ const q=d.armature.getSlot(k); if(q) q.displayIndex=set[k]; } if(set) d.armature.advanceTime(0); app.renderer.render(app.stage); out.push(app.view.toDataURL()); } d.dispose(); return out; }
+</script>
