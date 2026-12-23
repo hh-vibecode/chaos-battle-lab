@@ -187,7 +187,7 @@ function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
 function _btcBounce(c,top){ const o=c._tgt; c._tgt=null; const a=(o&&!o.dead ? Math.atan2(c.y-o.y,c.x-o.x) : (c._lastAngle||0)+Math.PI)+(_btcH(c.born*7+c.x)-0.5)*0.9;
   c.vx=Math.cos(a)*top; c.vy=Math.sin(a)*top; c._lastAngle=a; }
 // 🧱 Wall Cat được ƯU TIÊN nhắm: khoảng cách tới nó tính ×BTC_TAUNT (gọi trong get enemy() + _findClosestEnemy)
-function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : 1; }
+function _btcTauntK(u){ return (u && u.type==='btcwall') ? BTC_TAUNT : (u && u.type==='cdvdurian') ? CDV_TAUNT : 1; }   // 🍈 sầu riêng của Crazy Dave Cat
 // 🌍 xu đang bay + mèo đã mua
 function _btcWorldTick(){
   for(let i=btcCoins.length-1;i>=0;i--){ const C=btcCoins[i]; if(C.ref){ C.tx=C.f.x; C.ty=C.f.y; }   // xu hoàn lại bám theo Battle Cat

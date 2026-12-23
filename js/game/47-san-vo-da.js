@@ -33,7 +33,7 @@ function _fdBake(p){ const F=_floorCache; if(!F) return null; const L=p.k==='hol
   return p._dc={c,F,key,x0,y0,dw,dh}; }
 function _fdDrawMark(p){ const d=_fdBake(p); if(!d) return false; ctx.drawImage(d.c,d.x0,d.y0,d.dw,d.dh); return true; }
 function _fdAdd(k,x,y,r,sd){ fdMarks.push({k,x,y,r,sd:sd>>>0}); if(fdMarks.length>16) fdMarks.shift(); }
-function _fdDraw(){ if(!fdMarks.length) return; const u=W/480; ctx.save(); ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip();
+function _fdDraw(){ if(!fdMarks.length) return; const u=W/480; ctx.save(); ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip(); _cdvFloorClip();
   for(const p of fdMarks) _fdDrawMark(p); ctx.restore(); }
 // 🪨 mảnh đá văng (10 mảnh Blender): mặt trên = màu sàn (hoặc màu dải viền), cạnh = lõi đá — nhuộm sẵn theo sân
 function _fdChunks(kind){ if(!_fdOk('floor_chunks')) return null; const AT=_AT(), top=kind==='rail'?(AT.ring?AT.ring[1]:AT.ledge):(AT.flat||AT.floor[1]), key=ARENA_THEME+kind;

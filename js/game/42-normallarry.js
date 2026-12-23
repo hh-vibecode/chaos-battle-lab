@@ -82,7 +82,7 @@ function _nlRemote(f,N){ let c;
 //    Giữ nguyên (không tua): trạng thái điều khiển + VOL+ của Larry (_nl), hạt / chữ bay. Đang hoá meme (VS) thì không ghi (lịch sử xoá).
 const NL_REW_SKIP=new Set(['_nlMorph','_nlMcv','_nl','_nlVis','_nlPauseT','_nlMuteT','_nlRewT','_nlAway','_nlOv','_nlHost','_nlT','_nlOff','_nlOffDone']);
 function _nlRewArrs(){ return [fighters, projectiles, bombs, rfHands, duoWords, vbBees,
-  acFx, airCracks, alienUfos, apples, arDust, arPoofs, arStoneBits, bananaPeels, batRangs, batSwarm, bbFx, bbSum, bcFx, bcToasts, blackHoles, bongoRings, btcCats, btcFx, bxFx, bxQuake,
+  acFx, airCracks, alienUfos, apples, arDust, arPoofs, arStoneBits, bananaPeels, batRangs, batSwarm, bbFx, bbSum, bcFx, bcToasts, blackHoles, bongoRings, btcCats, btcFx, bxFx, bxQuake, cdvPlants, cdvSuns, cdvLobs, cdvToss, cdvFx,
   capybaraKnives, cars, ccFx, ccKibs, cdgDust, clapFx, cmBul, cmFx, cnCooks, cnPans, cnTexts, commanderSoldiers, coughBlobs, coughGerms, cryCats, cvFx, cxFx, cxGhosts, dawaeSwarm,
   dcRageFx, dcShards, dddComboFx, deathShards, dogeClones, dogeFx, dogeKnights, dpRipples, droolPuddles, egHitFx, egWisps, emoDmgFx, esgNotes, evilSouls, fanFx, fdSmoke, feClaws, feWaves,
   fireBursts, fkPuffs, fkSkulls, fkWisps, flBreaks, flowerShatters, flowers, gdBooms, gdQi, germanSoldiers, gkFx, gkPits, gkSlabs, heckerBolts, hmShadows, hmWisps,

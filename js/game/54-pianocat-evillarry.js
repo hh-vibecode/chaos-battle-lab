@@ -1940,7 +1940,7 @@ function _hpBarPaint(cx,hy,bw,h,o){ if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelse
 // 👣 (anh 03/12: "trên chỉ có thanh máu thôi, thanh nộ các thứ cho hết xuống dưới chân") MỌI thanh nộ / số đếm / icon trạng thái vẽ từ _footY(f) trở xuống; dấu do ĐỊCH gắn lên (karma, chảo, mắt Friend…) dùng _footY2 để không đè lên thanh riêng của con đó.
 // ⏱️ (anh 03/12) THANH HỒI CHIÊU ngay DƯỚI thanh máu, không chữ: đầy (vàng) = dùng được chiêu. Con nhiều chiêu → chia đoạn (Gigacat hoá Giga: 2 nửa = 2 chiêu). Trên đầu CHỈ có thanh máu + thanh này.
 //    CD_OF: meme → các đồng hồ ĐẾM LÙI hồi chiêu của nó ('_gk.cdG' = f._gk.cdG). Meme mới có chiêu hồi → thêm vào đây. Độ dài mỗi lượt tự nhớ (lúc đồng hồ nhảy lên), đoạn nào chưa từng chạy thì chưa hiện.
-const CD_OF={ unchillguy:f=>(f._uc&&f._uc.ph==='chaos')?['_uc.blitz','_uc.crash']:[], robbierotten:['_rob.nx'], mitten:f=>(f._mt&&f._mt.gm)?['_mt.sp']:['_mt.sp','_mt.mv'],   // ♟️ GRANDMASTER không còn nhịp đi 3s → chỉ còn thanh hiện quân
+const CD_OF={ crazydavecat:['_cdv.sunT'], unchillguy:f=>(f._uc&&f._uc.ph==='chaos')?['_uc.blitz','_uc.crash']:[], robbierotten:['_rob.nx'], mitten:f=>(f._mt&&f._mt.gm)?['_mt.sp']:['_mt.sp','_mt.mv'],   // ♟️ GRANDMASTER không còn nhịp đi 3s → chỉ còn thanh hiện quân
   floppa:['_fp.cd','_fp.food'], samuraicheems:['cooldown','_jy.ww'], jotarocat:['_jt.tw'], chiyochichi:['_cy.rest'], wizardcat:['_wz.cd'], normallarry:['_nl.rem'], shieldcat:['_shc.scrCd'], steve:f=>f._stv && f._stv.ax>=0 ? ['_stv.digCd','_stv.chopCd'] : ['_stv.digCd'], ricardo:['ricardoDanceCooldown'], huhcat:['cooldown'], popcat:['cooldown'], beluga:['belugaChatCD'], screamcat:['screamCooldown'], thevoid:['voidBlackHoleCD'], germancat:['germanSpeechCD'], uiacat:['oiiaIdleTimer'], bananacat:['_cryCD'], suscat:['_susCD'],
   depressedcat:['sadLamentCD'], drivercat:['driverCarCD'], snoozecat:['snoozeCD'], hecker:['_heckerCycleCD'], commandercat:['_cm.shotCD'], holycat:['_holyCD'], knifecat:['_knifeCD'], batcat:['_brCD','_grappleCD'], bibilabu:['_bb.mcd','_bb.cd'], applecat:['_appleCD'], catvader:['_cvRangedCD'],
   kingcheems:['_kcLaserCD','_kcHealCD'], kermit:['_kmWaveCD'], yellingwomen:['_ywCD'], pakistanguy:['_pgCD'], flowercat:['_flowerCD'], loadingcat:['_loadPhaseTimer'], mewingcat:['_mewCD'], coughcat:['_coughCD'], rubikcat:['_rbChargeTimer'], capybara:['_cbChargeCD'], aliencat:['_acUfoCD'],
@@ -1960,7 +1960,7 @@ function _gaugePaint(f,k,c0,c1,flash){ const w=f.size*HP_BAR_W, x=f.x-w/2, y=_ga
   ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(x-1.6,y-1.6,w+3.2,GAUGE_H+3.2,3); ctx.fill(); ctx.fillStyle='#3b4054'; ctx.fillRect(x,y,w,GAUGE_H); if(fw<=0) return;
   const g=ctx.createLinearGradient(x,0,x+w,0); g.addColorStop(0,c0); g.addColorStop(1,c1); ctx.fillStyle=g; ctx.fillRect(x,y,fw,GAUGE_H);
   if(flash>0){ ctx.fillStyle=`rgba(255,255,255,${flash})`; ctx.fillRect(x,y,fw,GAUGE_H); } }
-const FOOT_OWN=new Set(['steve','wizardcat','doge','grumpycat','mewingcat','chillguy','angrycat','smartguy','hecker','boxingcat','ricardo','calmdog','battlecat','morsecat','rubikcat','supremearbiter','sans','drivercat','gigachad']);
+const FOOT_OWN=new Set(['steve','wizardcat','doge','grumpycat','mewingcat','chillguy','angrycat','smartguy','hecker','boxingcat','ricardo','calmdog','battlecat','crazydavecat','morsecat','rubikcat','supremearbiter','sans','drivercat','gigachad']);
 const _footY=f=>f.y+f.size*1.28+6, _footY2=f=>_footY(f)+(f.type==='screamcat'?34:FOOT_OWN.has(f.type)?22:0);   // Scream Cat: số dame to dưới chân → dấu địch gắn (karma…) lùi thêm
 const _hpCol=p=>p>0.55?'#3ecf5a':p>0.28?'#ffab2e':'#ff4d4d';
 function _drawUnitHpBar(u){
@@ -2015,7 +2015,7 @@ function _buildArenaEdge(){
     const gr=g.createLinearGradient(-r,-r,r,r); gr.addColorStop(0,AT.crys[0]); gr.addColorStop(0.5,AT.crys[1]); gr.addColorStop(1,AT.crys[2]); g.fillStyle=gr;
     g.beginPath(); g.moveTo(0,-r); g.lineTo(r,0); g.lineTo(0,r); g.lineTo(-r,0); g.closePath(); g.fill(); g.shadowBlur=0; g.strokeStyle='#1a1436'; g.lineWidth=1*u; g.stroke(); g.restore(); });
 }
-function _camDrawArenaEdge(){ ctx.save(); _floorHoleClip(); try{ _camDrawArenaEdge0(); } finally { ctx.restore(); } }   // 🕳️ viền cũng là sàn: lỗ sàn xuyên qua viền
+function _camDrawArenaEdge(){ ctx.save(); _floorHoleClip(); try{ _camDrawArenaEdge0(); } finally { ctx.restore(); } _cdvFloorRim(); }   // 🕳️ viền cũng là sàn: lỗ sàn xuyên qua viền
 function _camDrawArenaEdge0(){
   if(bxIsle) return;   // 🏝️ rào viền đã biến mất cùng sân
   if(_sxUt()) return;   // 💀 Undertale: viền đá ẩn, khung trắng vẽ trong _floorDraw

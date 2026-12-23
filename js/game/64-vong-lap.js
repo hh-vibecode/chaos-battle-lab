@@ -87,7 +87,7 @@ function loop(){
   }
   // 🏝️ (anh 30/11 "sau canvas chỉ là mình canvas thôi") sàn đã vỡ hết (DEATH PUNCH) → MỌI hiệu ứng mặt sàn bên dưới (sao Evil Larry, lửa Fine Dog, dãi Wet Cat, cõi Evil Gary…)
   //    chỉ còn hiện TRÊN mảnh sân giữ lại — ngoài đó là nền trời trống, không còn lớp tối / vệt / ngôi sao nào lơ lửng
-  const _isleClip=!!bxIsle; if(_isleClip){ ctx.save(); ctx.beginPath(); bxIsle.P.forEach(([a,b],i)=>i?ctx.lineTo(bxIsle.x+a,bxIsle.y+b):ctx.moveTo(bxIsle.x+a,bxIsle.y+b)); ctx.closePath(); ctx.clip(); }
+  const _isleClip=!!bxIsle||_cdvIsleOn(); if(_isleClip) ctx.save(); if(_isleClip && !bxIsle) _cdvFloorClip(); if(bxIsle){ ctx.beginPath(); bxIsle.P.forEach(([a,b],i)=>i?ctx.lineTo(bxIsle.x+a,bxIsle.y+b):ctx.moveTo(bxIsle.x+a,bxIsle.y+b)); ctx.closePath(); ctx.clip(); }
   _mwDrawHole();    // 🕳️ Hollow Purple khoét xuyên sàn + chữ (trước nhân vật)
   _dpRainUnder();   // 🌧️ Depressed Cat kêu than: sàn hoá mặt hồ, gợn sóng mưa rơi (trước nhân vật)
   _cbDrawUnder();   // 🌑 Chibaku Tensei: sàn nứt / bứt + lõi hấp dẫn (trước nhân vật)
@@ -420,6 +420,7 @@ function loop(){
         // {team,x,y} thay null → bảng thống kê ghi nhận đúng dame từ đạn (Pop Cat, Huh Cat, Doge...)
         _lcProjHit=(f.type==='loooongcat');
         f.takeDamage(p.dmg,p._droolOwner||p.owner||{team:p.team,x:p.x,y:p.y},p.isHuh||false,false,'',p.hitFx||null,false,p.isTrueDmg||false);
+        if(p.isCdv) _cdvSeedHit(p,f);   // 🌱 hạt của Crazy Dave Cat: vỡ + (băng) làm chậm
         _lcProjHit=false;
         // ⚠️ TỪNG BỊ CHẾT: cả khối này trước đây nằm CHUNG 1 DÒNG với dòng chú thích ngay trên, tức là nằm SAU dấu //
         //    → toàn bộ isNec1/isHuh/isPunch bị comment mất, không chạy dòng nào. Phải giữ mỗi lệnh ở dòng riêng.
@@ -467,12 +468,13 @@ function loop(){
     if(!hit){
       outerSummonHit: for(const _arr of _hpSummonArrays()){
         for(const s of _arr){
-          if(s.team===p.team||s.dead||s.hp<=0) continue;
+          if(s.team===p.team||s.dead||s.hp<=0||(s._cdvPlant&&s._untarget)) continue;   // (mìn chôn / nấm đang phồng: đạn bay qua)
           const dx=s.x-p.x,dy=s.y-p.y;
           if(Math.sqrt(dx*dx+dy*dy)<s.size+p.size){
             if(p.sniper){ if(!p._hitSet) p._hitSet=new Set(); if(p._hitSet.has(s)) continue; p._hitSet.add(s); }
             if(p.isDddArrow && p.owner && !p.owner.dead) p.dmg=10+10*(p.owner._dddCombo||0);
             s.takeDamage(p.dmg, p._droolOwner||p.owner||{team:p.team,x:p.x,y:p.y}, false, false, '', p.hitFx||null);
+            if(p.isCdv) _cdvSeedHit(p,s);
             // 🎯 hiệu ứng bất lợi (độc/băng/lửa của Drooling Cat) — coi như char thường, đơn vị triệu hồi cũng phải dính
             if(p._droolSub==='poison'){ s.burn=Math.max(s.burn||0,180); }
             else if(p._droolSub==='ice'){ s._droolSlowTimer=180; }
@@ -497,7 +499,8 @@ function loop(){
     }
     if(hit) continue;
 
-    if(p.isSonicWave){ _egDrawWave(p);   // 🎸⚡ dải dây đàn neon rung + tia điện
+    if(p.isCdv){ _cdvDrawSeed(p);   // 🌱 hạt đậu bắp / băng / sen
+    } else if(p.isSonicWave){ _egDrawWave(p);   // 🎸⚡ dải dây đàn neon rung + tia điện
     } else if(p.isNote){        // 🎹 nốt nhạc của Piano Cat — màu theo cao độ
       const bob=Math.sin(Date.now()/120 + (p.noteBob||0))*3;
       p.noteRot=(p.noteRot||0)+(p.noteSpin||0);
@@ -940,6 +943,7 @@ function loop(){
   _pdDrawUnder();   // 🍌 vỏ chuối, portal đỏ, bóng đàn piano
   _jtDrawUnder();   // ⭐ Stand mèo tím lơ lửng sau lưng Jotaro Cat
   _cyDrawUnder();   // ☄️ vỏ lửa thiên thạch sau lưng Chiyo-chichi
+  _cdvDrawUnder(); _cdvDrawPlants();  // 🍳 đám mây nấm + vệt băng + 7 cây (dưới meme: không che mặt)
   _ucDrawUnder();   // 🐺 vạch lao + nét mực toả quanh chỗ dậm (dưới meme)
   _robDrawUnder();     // 🎺 bộ 3 tay sai đứng SAU meme (không che thanh máu)
   _njDrawUnder();   // 👁️ Mangekyou Sharingan sau lưng Ninja Cat
@@ -1052,6 +1056,7 @@ function loop(){
       _vbWorldTick();    // 🐝 ong con Violin Bee: chờ ngoài mép / ùa vào chích
       _rfWorldTick();    // 👁️ Friend Raid: 2 tay bóng tối / chuyển phase / chiêu phase 2
       _mmWorldTick();    // 🦫 Saiyan Marmot: giữ / bắn bay / ghim tường / văng khỏi sàn — chốt vị trí SAU va chạm thân
+      _cdvWorldTick();   // 🍳 mặt trời · cây · nấm nổ · mép mảng sàn 60% (SAU mọi lực đẩy)
       _mkWorldTick();    // 📡 Morse chúa tể: ghim đầu ở mép sàn + dấu Morse chạy / chạm địch
       _arPinAll();       // 🗿 tượng: ghim cứng sau MỌI lực của tick này
       _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
@@ -1074,6 +1079,7 @@ function loop(){
   _robDrawOver();       // 🎺 bộ 3 tay sai · lưới · vỏ chuối · chữ lời bài
   _cyDrawOver();       // 🟡 bong bóng How are you / câu đáp · mảnh sàn · bụi       // 🧙 ngọc dưới chân · đá ráp · cầu lửa · nước hồi máu · thiên thạch · sóng thần · hơi bỏng
   _bbDrawOver();       // 🐕🦊 tay dấu cáo · chân / đầu Doge · khiên dao thịt bay vào lỗ · chém · chặn
+  _cdvDrawOver();      // 🍳 mặt trời rơi · hạt ném · nổ mìn · số mặt trời dưới chân
   _btcDrawOver();      // 🐱 cú cắn · số xu · cảnh Cat God
   _cmDrawOver();       // 🎖️ bóng máy bay, bom / đạn pháo / lựu đạn, súng + pháo ở mép, nổ, khói, vệt đạn
   _acDrawOver(); _acShockPost();   // 😾⛓️ xích + mũi lao + thanh tức + cú nện Angry Cat
@@ -1753,7 +1759,7 @@ function loop(){
         if(d<bestD){ bestD=d; target=f; }
       }
       // cũng phải lao vào được các đơn vị triệu hồi khác (lính/hiệp sĩ/dao...) — trước đây chỉ quét fighters nên né hẳn được các summon này
-      for(const _arr of [commanderSoldiers, germanSoldiers, dogeKnights, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats]){
+      for(const _arr of [commanderSoldiers, germanSoldiers, dogeKnights, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants]){
         for(const s of _arr){
           if(s.team===ms.team || s.dead || s.hp<=0) continue;
           const d=(s.x-ms.x)**2+(s.y-ms.y)**2;
@@ -2713,7 +2719,7 @@ function loop(){
       if(tick%15===0){ const pd=Math.round((d2<_bhT1?30:d2<_bhT2?8:2)*_bd); _dmgSoldier(s,pd,'#9c27b0',undefined,undefined,undefined,undefined,bh.team); }
     });
     // 🌀 hút cả lính Commander/clone Naruto/bản thể Drooling/tượng đá Mewing — coi như char thường, không riêng gì lính German
-    for(const _arr of [commanderSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats]){
+    for(const _arr of [commanderSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants]){
       for(const s of _arr){
         if(s.team===bh.team||s.dead||s.hp<=0) continue;
         const dx2=bh.x-s.x, dy2=bh.y-s.y, d2=Math.sqrt(dx2*dx2+dy2*dy2)||1;

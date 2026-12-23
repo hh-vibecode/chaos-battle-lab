@@ -625,3 +625,14 @@
 - Đạn = cái mồm cắt từ ảnh há mồm gốc (`POP_MOUTH`), vừa bay vừa há ngậm · mồm trên mặt to dần 5 nấc (`_popFace`, `POP_HOLE`) · số "N POP" dưới chân trắng → vàng → đỏ (kiểu popcat.click).
 - Bắn quá đà: bỏ ho sặc khói → TRẬT QUAI HÀM 1s (tiếng rắc, mồm kẹt há to, hết thì "pop" khớp lại).
 - vs Morse Cat (sân noel, 20 seed): trước 0/20, sau 6/20, cả 6 đều lật kèo.
+
+## 🍳 Crazy Dave Cat — "Lord, I'm 1 in disguise" (`crazydavecat`, js/crazydavecat.js, khối CDV_* / _cdv*) — 23/12
+- Danh hiệu: anh gõ nguyên văn "lord, i'm 1 on disguse" (là TITLE của meme) → vào game sửa chính tả "Lord, I'm 1 in disguise", hiện nhỏ dưới tên như các danh hiệu khác (`defaultName` có " - ").
+- Anh tả: giống Battle Cat, có cây ở dưới. Mặt trời rơi mỗi 2s, 1 cái = 50, nhặt đủ 2 lượt thì lượt sau gấp đôi: 1, 1, 2, 2, 4, 4, 8 (anh xác nhận 23/12; trần 8 là TỰ ĐẶT, trên 4 cái thì gộp vào 4 hình to hơn). Mỗi cây mua đúng 1 lần / trận, tự mua cây rẻ nhất khi đủ tiền.
+- "750st" = nấm gây 750 SÁT THƯƠNG (anh xác nhận 23/12), giữ nguyên; cân bằng chỉ chỉnh số khác.
+- Cây là THIẾT KẾ RIÊNG (hình, tên, tiếng của mình; chỉ lấy cơ chế anh tả), không chép hình / tiếng của game gốc. Atlas `CDV_PLANTS` 4×4 ô 320 (GPT vẽ 3 tấm). Tiếng `cdv_*` tự tổng hợp.
+- Giá / máu / dame (TỰ ĐẶT hết, trừ 750): BOOM YAM 25, mìn chôn, lên nòng 0.8s, 80 dame vùng · BIG DURIAN 75, 300 máu, hút đòn (`CDV_TAUNT` 0.02) + kéo địch bước về phía nó, 3 hình theo máu · OKRA SLINGER 100, 120 máu, 9 / 0.95s · FROST RADISH 175, 120 máu, 8 / 1.15s + chậm 1.5s · LOTUS GATLING 450, 180 máu, 6 × 5 / 1.5s · ICE DRAGONFRUIT 500, 180 máu, ném vòng cung 34 vùng + chậm / 2s · NUKE CAP 800, phồng 1.2s (không ngắm được) rồi nổ. Dave 1000 máu, chạm địch gõ nồi 12 / 0.9s.
+- Nấm nổ: `cdvIsle` = đa giác đúng 60% diện tích, vành ngoài vỡ thành 72 mảnh cắt từ chính mặt sân + viền rồi rơi; ngoài mảng KHÔNG vẽ sàn (`_cdvFloorClip` trong `_floorHoleClip`). Cây chỉ trồng trong vùng sẽ còn lại. `_cdvIsleClamp` giữ meme, quân triệu hồi, đạn trong mảng. Morse Cat: mảng giữ đủ bề ngang (đầu THE LORD mọc từ 2 cạnh). Loooong Cat: ép đường bò + thân vào mảng (`_cdvLcFit`). Trận sau sàn đầy lại.
+- Cân (23/12, 10 trận): Popcat bất tử 1163 dame / 25s (969–1297, đo lúc sầu riêng 420 máu) · vs Huh Cat 7/7 thắng, đều bằng nấm nổ ở ~21.5–22.1s (420 máu: Dave còn 640–820; 300 máu: còn 550–640, seed 5 LẬT KÈO 15.3s 550 / 866).
+- Biết trước: meme có hàm ngắm riêng (vd Unchill Guy `_ucTarget`) không bị sầu riêng hút đòn. 2 Dave đấu nhau chỉ hiện 1 hàng thẻ. Gặp Battle Cat: hàng thẻ Dave thu nhỏ nằm dưới bảng giá mèo.
+- Ý tưởng chờ anh: đếm ngược to trên sàn lúc nấm phồng · kèo Crazy Dave Cat × Battle Cat (2 bảng giá đấu nhau).

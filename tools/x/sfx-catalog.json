@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-22",
+ "ngay": "2026-12-23",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -676,6 +676,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "crazydavecat",
     "film-fin1"
    ],
    "tai": [
@@ -8086,6 +8087,114 @@
     "Speech 2%",
     "Electronica 1%"
    ]
+  },
+  "cdv_sun": {
+   "file": "assets/audio/cdv_sun.mp3",
+   "dai": 0.31,
+   "moTa": "🍳 Crazy Dave Cat: nhặt mặt trời (tự tổng hợp)",
+   "loai": "?",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_plant": {
+   "file": "assets/audio/cdv_plant.mp3",
+   "dai": 0.26,
+   "moTa": "🍳 Crazy Dave Cat: trồng cây / cây chết (tự tổng hợp)",
+   "loai": "?",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_shot": {
+   "file": "assets/audio/cdv_shot.mp3",
+   "dai": 0.16,
+   "moTa": "🍳 Crazy Dave Cat: cây bắn (tự tổng hợp)",
+   "loai": "?",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_hit": {
+   "file": "assets/audio/cdv_hit.mp3",
+   "dai": 0.16,
+   "moTa": "🍳 Crazy Dave Cat: hạt trúng địch (tự tổng hợp)",
+   "loai": "va chạm",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_ice": {
+   "file": "assets/audio/cdv_ice.mp3",
+   "dai": 0.29,
+   "moTa": "🍳 Crazy Dave Cat: đạn băng (tự tổng hợp)",
+   "loai": "?",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_pot": {
+   "file": "assets/audio/cdv_pot.mp3",
+   "dai": 0.5,
+   "moTa": "🍳 Crazy Dave Cat: gõ nồi (tự tổng hợp)",
+   "loai": "?",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_fuse": {
+   "file": "assets/audio/cdv_fuse.mp3",
+   "dai": 1.25,
+   "moTa": "🍳 Crazy Dave Cat: nấm bom đếm ngược (tự tổng hợp)",
+   "loai": "?",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_nuke": {
+   "file": "assets/audio/cdv_nuke.mp3",
+   "dai": 1.57,
+   "moTa": "🍳 Crazy Dave Cat: nấm nổ (tự tổng hợp)",
+   "loai": "nổ",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
+  },
+  "cdv_yam": {
+   "file": "assets/audio/cdv_yam.mp3",
+   "dai": 0.57,
+   "moTa": "🍳 Crazy Dave Cat: củ mìn nổ (tự tổng hợp)",
+   "loai": "nổ",
+   "chu": "cdv",
+   "nhac": false,
+   "dung": [
+    "crazydavecat"
+   ],
+   "tai": null
   },
   "uc_chill": {
    "file": "assets/audio/uc_chill.mp3",

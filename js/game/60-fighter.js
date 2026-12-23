@@ -269,6 +269,7 @@ class Fighter {
     for(const k of evilSouls){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 😈 linh hồn Evil Gary
     for(const k of rfHands){ if(k.team===this.team||k.dead||k.hp<=0||k._untarget) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 👁️ tay bóng tối Friend Raid (đang bay trên không thì không nhắm được)
     for(const k of btcCats){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🐱 mèo Battle Cat (Wall Cat khiêu khích: nhắm nó trước)
+    for(const k of cdvPlants){ if(k.team===this.team||k.dead||k.hp<=0||k._untarget) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🌱 cây Crazy Dave Cat (sầu riêng hút đòn; mìn chôn + nấm đang phồng thì không ngắm được)
     // 👑 King Cheems đang khiên bất tử → BẮT BUỘC đổi mục tiêu sang Doge Knight của nó (không chết được nếu còn Knight sống)
     if(best && best.type==='kingcheems' && best._kcShielded){
       let bestKnight=null, bestKnightD=Infinity;
@@ -363,6 +364,7 @@ class Fighter {
     if(this.type==='chiyochichi' && _cyTick(this)) return;   // 🟡 vẫy tay · HELLO · HOW ARE YOU · chiêu cuối thiên thạch tự lo vị trí (js/chiyochichi.js)
     if(this.type==='morsecat' && !this.dead) _mkTick(this);   // 📡🟢 ≤30% máu: chất lỏng ma trận phủ sàn, đầu khổng lồ mọc từ mép (js/morseking.js)
     if(this.type==='mitten') _mtTick(this);   // ♟️ quân cờ hiện · cả bàn đi nước · GRANDMASTER (js/mitten.js)
+    if(this.type==='crazydavecat') _cdvTick(this);   // 🍳 mặt trời rơi · mua cây · gõ nồi (js/crazydavecat.js)
     if(this.type==='unchillguy') _ucTick(this);   // 🐺 Chill Guy dậm đất hoá chaos · cào · tốc biến · CRASHOUT (js/unchillguy.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
@@ -1282,6 +1284,7 @@ class Fighter {
     if(this.type==='angrycat' && _acMove(this)) return;   // 😾 bám tường, trượt dọc theo địch
     if(this.type==='bibilabu' && this._bb && this._bb.cast){ this.vx=0; this.vy=0; return; }
     if(this.type==='chiyochichi' && !(this._entryTimer>0)){ _cySwim(this); return; }   // (anh 20/12: đang nhập trận thì đứng như meme khác, không bơi vọt ra giữa sân) 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
+    if(this.type==='crazydavecat') _cdvSteer(this);   // 🍳 chạy đi nhặt mặt trời
     if(this.type==='unchillguy'){ if(_ucMove(this)){ this.vx=0; this.vy=0; return; } _ucSteer(this); }   // 🐺 mở trận / tốc biến / CRASHOUT: _ucTick tự lo vị trí · còn lại áp sát địch
     if(this.type==='floppa' && _fpMove(this)){ this.vx=0; this.vy=0; return; }   // 🐈 lao + tát / cúi ăn: _fpTick tự lo vị trí
     if(this.type==='robbierotten' && _robBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 🎺 đang lao tới / đang diễn chữ
@@ -1940,6 +1943,7 @@ class Fighter {
     if(this._introLock>0){ this._introLock--; return; } // chờ đủ 1 CD sau khi vào trận
     if(this.type==='jotarocat') return;   // ⭐ Stand đánh bằng _jtTick
     if(this.type==='mitten') return;   // ♟️ không đánh thường — quân cờ đánh (_mtWorldTick)
+    if(this.type==='crazydavecat') return;   // 🍳 cây đánh hộ (_cdvPlantTick), Dave chỉ gõ nồi khi chạm
     if(this.type==='unchillguy') return;   // 🐺 đánh bằng _ucTick
     if(this.type==='floppa') return;   // 🐈 đòn chạm / Fury đánh bằng _fpTick
     if(this.type==='chiyochichi') return;   // 🟡 đánh bằng _cyTick
@@ -5072,6 +5076,7 @@ class Fighter {
     if(this.type==='jotarocat'){ const _jp=_jtPose(this); if(_jp){ scaleX*=_jp[0]; scaleY*=_jp[1]; offX+=_jp[2]; offY+=_jp[3]; rotation+=_jp[4]; } }   // ⭐ ưỡn người lúc hô · chúi tới lúc lướt / đấm
     if(this._jtFly) rotation+=this._jtFly.rot||0;   // ⭐ bị Star Platinum đấm bay: lộn vòng
     if(this.type==='floppa'){ const _fq=_fpPose(this); if(_fq){ scaleX*=_fq[0]; scaleY*=_fq[1]; offX+=_fq[2]; offY+=_fq[3]; rotation+=_fq[4]; } }   // 🐈 chồm tát · cúi ăn · ngẩng meow
+    if(this.type==='crazydavecat'){ const _cq=_cdvPose(this); if(_cq){ scaleX*=_cq[0]; scaleY*=_cq[1]; offX+=_cq[2]; offY+=_cq[3]; rotation+=_cq[4]; } }   // 🍳 nhún lúc nhặt mặt trời · bổ người gõ nồi
     if(this.type==='unchillguy'){ const _uq=_ucPose(this); if(_uq){ scaleX*=_uq[0]; scaleY*=_uq[1]; offX+=_uq[2]; offY+=_uq[3]; rotation+=_uq[4]; } }   // 🐺 dồn người theo hướng đòn · thân nghiêng theo đường lao
     if(this.type==='robbierotten'){ const _rp=_robPose(this); if(_rp){ scaleX*=_rp[0]; scaleY*=_rp[1]; offX+=_rp[2]; offY+=_rp[3]; rotation+=_rp[4]; } }   // 🎺 nhún theo phách · dồn người khi đá / lao
     if(this.type==='wizardcat'){ const _wp=_wzPose(this); if(_wp){ scaleX*=_wp[0]; scaleY*=_wp[1]; offX+=_wp[2]; offY+=_wp[3]; rotation+=_wp[4]; } }   // 🧙 ngả người niệm → dồn tới khi phép bay · cắm gậy YOU SHALL NOT PASS
@@ -5149,6 +5154,7 @@ class Fighter {
     // if image faces left by default: flip when NOT shouldFaceLeft
     if(hmWin && hmWin.fr===this) shouldFaceLeft = hmWin.f.x < this.x;   // 🐈‍⬛ màn thắng Friend + Hamster: Friend nhìn thẳng vào hamster
     let facingLeft = this.facingDefault==='right' ? shouldFaceLeft : !shouldFaceLeft;
+    if(this.type==='crazydavecat') offX+=(facingLeft?-1:1)*0.158*this.size*2*CDV_VIS*_visK();   // 🍳 cán nồi chìa ra 1 bên → dời ảnh cho THÂN nằm giữa vòng va chạm
     // 🥊 Chill Guy — ảnh "Đấm móc kết liễu" (skill1AvatarUrl): user báo ảnh này bị lật NGƯỢC hướng địch dù
     // cùng chung công thức facingLeft với avatar thường — nghĩa là ảnh đấm được vẽ mặc định NGƯỢC chiều so
     // với avatar gốc (facingDefault chỉ đúng cho avatar thường, không đúng cho ảnh riêng này). Đảo lại RIÊNG
@@ -5880,6 +5886,7 @@ class Fighter {
       if(this._cxDents && this._cxDents.length && !((img._frames||1)>1)) img=_cxDented(this,img);   // 🥊 bị Cat.exe húc lúc lag: mặt méo lõm + bầm   // 🩸 răng Friend dính máu + vụn thịt, càng cắn nhiều càng đẫm
       if(this._nlMorph){ const _mi=_nlMorphFrame(this); if(_mi) img=_mi; }   // 🫠 Larry đang bẹo hình / nặn thành meme khác (khung dựng mỗi nhịp)
       const _avMul = (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
+                   : this.type==='crazydavecat' ? CDV_VIS   // 🍳 ảnh rộng vì cán nồi → phóng bù cho thân đúng cỡ
                    : (this.type==='unchillguy' && img && img._ucv) ? UC_VIS   // 🐺 khung chung chừa chỗ cho bờm / tay vươn → phóng bù
                    : (this.type==='mitten' && img && img._mtv) ? MT_VIS_MUL : (this.type==='floppa' && img && img._fpv) ? FP_VIS_MUL   // 🐈 ảnh bán thân 2 tai xoè rộng → phóng cho đầu bằng cỡ meme khác
                    : (this.type==='wizardcat' && img===WZ_IMG.cast) ? WZ_CAST_MUL   // 🧙 khung giơ gậy cao hơn → thân bằng khung đứng

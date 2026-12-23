@@ -41,7 +41,7 @@ function _lcBlockShot(walls,p){
 }
 // cổng LCD ở CẢ 4 GÓC (anh 26/11): tâm + cỡ · c = 0 trái-dưới · 1 phải-dưới · 2 trái-trên · 3 phải-trên
 const LC_CORNERS=[[true,false],[false,false],[true,true],[false,true]];
-function _lcPad(f,left,top){ const sz=Math.round(f.size*LC_BODY_K*1.5); return {x:left?sz/2+4:W-sz/2-4, y:top?sz/2+4:H-sz/2-4, sz}; }
+function _lcPad(f,left,top){ const sz=Math.round(f.size*LC_BODY_K*1.5); const B=cdvIsle?cdvIsle.B:{x0:0,x1:W,y0:0,y1:H}; return {x:left?B.x0+sz/2+4:B.x1-sz/2-4, y:top?B.y0+sz/2+4:B.y1-sz/2-4, sz}; }   // (sàn còn 60% vì nấm Crazy Dave Cat: cổng nằm ở góc mảng còn lại)
 const LC_NEAR_K=1.6;   // tới gần cổng (tâm cách tâm < 1.6 × cỡ cổng) mới chui được
 // dạng mèo đi bộ: đi LANG THANG như meme thường (moveLogic chung) — KHÔNG bị hút về góc (anh 26/11). Tới gần 1 cổng → chui vào.
 // trả true = đã tự lo di chuyển tick này (đang chui), false = để moveLogic chung chạy
@@ -70,7 +70,7 @@ function _lcInit(f){
       for(let j=1;j<=10;j++){ const a=Math.PI*j/10; P.push({x:cx-dx*R*Math.cos(a), y:ye+side*R*Math.sin(a)}); PC.push(c); } }
     side=-side;
   }
-  f._lcPath=P; f._lcPC=PC; f._lcCols=cols; f._lcDir=left?1:-1; f._lcIdx=0; f._lcDone=false;
+  f._lcPath=P; f._lcPC=PC; f._lcCols=cols; f._lcDir=left?1:-1; f._lcIdx=0; f._lcDone=false; if(cdvIsle) _cdvLcFit(f,false);
   addShake(5,8); playSample('lc_link',0.9);
 }
 // 📟 CỔNG kiểu màn hình LCD Nokia ngày xưa (nền xanh LCD, khung + chấm "mồi" pixel nhấp nháy) ở 2 góc dưới.
