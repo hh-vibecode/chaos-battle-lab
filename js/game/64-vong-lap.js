@@ -468,7 +468,7 @@ function loop(){
     if(!hit){
       outerSummonHit: for(const _arr of _hpSummonArrays()){
         for(const s of _arr){
-          if(s.team===p.team||s.dead||s.hp<=0||(s._cdvPlant&&s._untarget)) continue;   // (mìn chôn / nấm đang phồng: đạn bay qua)
+          if(s.team===p.team||s.dead||s.hp<=0) continue;
           const dx=s.x-p.x,dy=s.y-p.y;
           if(Math.sqrt(dx*dx+dy*dy)<s.size+p.size){
             if(p.sniper){ if(!p._hitSet) p._hitSet=new Set(); if(p._hitSet.has(s)) continue; p._hitSet.add(s); }

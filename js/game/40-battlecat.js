@@ -1,7 +1,8 @@
 // ===================== 🐱 BATTLE CAT — con mèo của game The Battle Cats (LÀM LẠI 03/12, anh: cơ chế TÍNH TIỀN) =====================
 // • Miễn KHÔNG dính đòn, số XU trên đầu tăng theo cấp số nhân: 50 xu, cứ 3s GẤP ĐÔI → 3s = 100 · 12s = 800 (Titan) · 16s = 2000 (Bahamut) · 20s = 5000 (Cat God).
 // • DÍNH ĐÒN → văng sạch xu ra, xu bay tụ lại thành con mèo ĐẮT NHẤT mua nổi, rồi đếm lại từ đầu. (cháy / độc + lúc chưa đủ 100 xu thì KHÔNG văng)
-// • Đủ 5000 xu → mua CAT GOD ngay, không chờ dính đòn: UNCREATION — chạm 1 ngón tay, đối thủ bị xoá sổ (~1.6s).
+// • (anh 23/12) MỌI con — kể cả Bahamut, Cat God — chỉ ra KHI DÍNH ĐÒN, không con nào tự mua.
+// • Có 5000 xu mà dính đòn → CAT GOD: UNCREATION — chạm 1 ngón tay, đối thủ bị xoá sổ (~1.6s).
 // • Không đánh thường: CHẠM địch là húc tới CẮN 50 dame / 0.7s. Chỗ CTA cũ dưới sàn = bảng giá 7 con (_btcShopDraw), sáng con nào đang để dành tiền mua.
 const BTC_TPS=60*GAME_SPEED*TIME_SCALE;
 const BTC_BITE_KB=4, BTC_BITE_DMG=50, BTC_BITE_CD=Math.round(0.7*BTC_TPS), BTC_MEOW_T=Math.round(10*BTC_TPS);
@@ -70,8 +71,8 @@ const BTC_BAHA_HIT=36, BTC_BAHA_N=10, BTC_BAHA_GAP=Math.round(0.09*BTC_TPS), BTC
 let btcCats=[], btcFx=[], btcCoins=[], btcGod=null, _btcGodBgm=null;
 const _btcH=a=>{ const s=Math.sin(a*127.1+311.7)*43758.5453; return s-Math.floor(s); };   // băm (hiệu ứng nhìn — không đụng Math.random)
 function _btcS(f){ return f._btc||(f._btc={meow:BTC_MEOW_T, bite:0, ct:0, ti:-1, pop:0, sec:0, hit:false, sq:0, used:0, n:0, o:f}); }
-// (anh 05/12) mỗi con mèo CHỈ gọi 1 lần / trận (used = bitmask bậc đã mua) · mỗi con đã gọi → tiền tăng nhanh thêm 10% (×1.1 mỗi con) · đủ 2000 mà chưa có Bahamut → TỰ GỌI Bahamut luôn
-const BTC_RATE_UP=1.1, BTC_AUTO=5, BTC_AGE_K=20*BTC_TPS;   // bậc tự gọi khi tới mốc = Bahamut
+// (anh 05/12) mỗi con mèo CHỈ gọi 1 lần / trận (used = bitmask bậc đã mua) · mỗi con đã gọi → tiền tăng nhanh thêm 10% (×1.1 mỗi con)
+const BTC_RATE_UP=1.1, BTC_AGE_K=20*BTC_TPS;
 const BTC_REFUND=0.5;   // (anh 05/12) mèo đã gọi CHẾT → hoàn lại 50% giá (Macho ×2: mỗi con nửa phần)
 // 💰 cộng xu: đổi ngược ra đồng hồ tích xu (xu = 50 × 2^(ct/BTC_DBL)) để xu vẫn tăng tiếp theo cấp số nhân từ mức mới
 function _btcRefund(f,amt){ const B=_btcS(f); if(btcGod || amt<=0) return; const m=Math.min(BTC_MMAX, _btcMoney(f)+amt);
@@ -102,8 +103,7 @@ function _btcTick(f){ const B=_btcS(f); if(f.dead) return;
     const s=Math.floor(B.ct/BTC_TPS), t=_btcBest(B,_btcMoney(f));
     if(t>=0 && (B.ti<0 || t!==B.ti && _btcPrice(B,t)>(B.tp||0))){ B.ti=t; B.tp=_btcPrice(B,t); B.pop=22; if(t<BTC_TIERS.length-1) playSample('btc_coin',0.55,null,1+0.07*t); }                  // lên bậc mới: số xu nảy lên
     else if(s>B.sec) playSample('btc_coin',0.22,null,0.9+0.03*Math.min(20,s));                                            // mỗi giây 1 tiếng xu, cao dần
-    B.sec=s;
-    if(t>=BTC_TIERS.length-1 || (t===BTC_AUTO && !(B.used&(1<<t)))){ _btcBurst(f); return; } }   // nâng cấp Bahamut thì chờ dính đòn như thường                                                // đủ 5000 → mua Cat God luôn · đủ 2000 (chưa có Bahamut) → tự gọi Bahamut
+    B.sec=s; }   // (anh 23/12) KHÔNG con nào tự mua: chờ dính đòn hết
   if(--B.bite>0 || (f.stun||0)>0) return;
   let hit=null;
   for(const o of _btcFoes(f.team)){ if(Math.hypot(o.x-f.x,o.y-f.y) >= f.size+(o.size||20)+MELEE_REACH) continue; const a=Math.atan2(o.y-f.y,o.x-f.x); _btcHit(o,BTC_BITE_DMG,f); _btcPush(o,a,BTC_BITE_KB); _btcBiteFx(o,f); hit=o; B.lg={t:0,a}; }   // húc tới + cắn

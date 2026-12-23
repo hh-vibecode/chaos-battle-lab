@@ -339,7 +339,7 @@ function _bounceFighters(){
   for(const s of dogeClones){ if(!s.dead && s.hp>0) _bodies.push(s); }
   for(const s of mspClones){ if(!s.dead && s.hp>0) _bodies.push(s); }   // 🪓 bản sao Magicspeller va đập như meme thường
   for(const s of btcCats){ if(!s.dead && s.hp>0) _bodies.push(s); }     // 🐱 mèo của Battle Cat
-  for(const s of cdvPlants){ if(!s.dead && s.hp>0 && !s._untarget) _bodies.push(s); }   // 🌱 cây Crazy Dave Cat (mìn chôn dưới đất: đi qua được)
+  for(const s of cdvPlants){ if(!s.dead && s.hp>0) _bodies.push(s); }   // 🌱 cây Crazy Dave Cat = vật cản tại chỗ (chặn cả 2 phe)
   _cdgBlockBodies(_bodies);   // 🐶🗼 thân phình to của Chonky chặn cứng, không cho xuyên qua
   for(let a=0;a<_bodies.length;a++) for(let b=a+1;b<_bodies.length;b++){
     const f1=_bodies[a], f2=_bodies[b];
@@ -348,12 +348,12 @@ function _bounceFighters(){
     // 🐹 2 thân Capybara đang bị hút vào nhau để dung hợp thì PHẢI cho chồng lên nhau, nếu không lực tách
     // ở đây sẽ ghì chúng đứng cách nhau đúng 1 bán kính và không bao giờ chập được.
     if((f1._cbSucking && f2.owner===f1) || (f2._cbSucking && f1.owner===f2)) continue;
-    if((f1._cdvPlant || f2._cdvPlant) && f1.team===f2.team) continue;   // 🌱 cây không chặn đường phe mình
+    if(f1._cdvPlant && f2._cdvPlant) continue;
     if(f1._wgInVortex || f2._wgInVortex) continue; // 🌪️ đang bị lốc xoáy của The Unknown Guy hút/xoay — không tách nhau
     if(d<minD){
       const nx=dx/d, ny=dy/d, ov=minD-d;
       // 🐶🗼 Chonky đang hoá to thì đứng trơ như cột: không bị tách/đẩy, người kia lãnh trọn phần tách
-      const _im1=(f1.type==='chonkydog' && f1._cdgPhase), _im2=(f2.type==='chonkydog' && f2._cdgPhase);
+      const _im1=f1._cdvPlant || (f1.type==='chonkydog' && f1._cdgPhase), _im2=f2._cdvPlant || (f2.type==='chonkydog' && f2._cdgPhase);   // 🌱 cây Crazy Dave: cắm rễ, không xê
       const w1=_im1?0:(_im2?1:0.5), w2=_im2?0:(_im1?1:0.5);
       f1.x-=nx*ov*w1; f1.y-=ny*ov*w1; // tách về đúng điểm chạm (không đè)
       f2.x+=nx*ov*w2; f2.y+=ny*ov*w2;

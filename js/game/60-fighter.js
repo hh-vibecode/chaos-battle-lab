@@ -269,7 +269,7 @@ class Fighter {
     for(const k of evilSouls){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 😈 linh hồn Evil Gary
     for(const k of rfHands){ if(k.team===this.team||k.dead||k.hp<=0||k._untarget) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 👁️ tay bóng tối Friend Raid (đang bay trên không thì không nhắm được)
     for(const k of btcCats){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🐱 mèo Battle Cat (Wall Cat khiêu khích: nhắm nó trước)
-    for(const k of cdvPlants){ if(k.team===this.team||k.dead||k.hp<=0||k._untarget) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🌱 cây Crazy Dave Cat (sầu riêng hút đòn; mìn chôn + nấm đang phồng thì không ngắm được)
+    for(const k of cdvPlants){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🌱 cây Crazy Dave Cat (óc chó hút đòn)
     // 👑 King Cheems đang khiên bất tử → BẮT BUỘC đổi mục tiêu sang Doge Knight của nó (không chết được nếu còn Knight sống)
     if(best && best.type==='kingcheems' && best._kcShielded){
       let bestKnight=null, bestKnightD=Infinity;
@@ -4853,7 +4853,8 @@ class Fighter {
       _healFloat(this.x,this.y,this.size,this.maxHp,this); _healSfx(this.maxHp);   // hồi sinh: chỉ tiếng hồi máu (bỏ tiếng sét)
       return;
     }
-    { const _h0=this.hp, _sa=(!isTrue && dmg>0 && (this._wzShield||0)>0) ? Math.min(this._wzShield,dmg) : 0; if(_sa) this._wzShield-=_sa; this.hp=Math.max(0,this.hp-(dmg-_sa));   // 🛡️ (anh 12/12) khiên (Wizard hô YSNP) ăn đòn TRƯỚC máu — đòn vẫn hiện số / nháy / văng như thường if(this.type==='battlecat' && dmg>0 && !isBurn && !isDot) _btcOnHit(this); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
+    { const _h0=this.hp, _sa=(!isTrue && dmg>0 && (this._wzShield||0)>0) ? Math.min(this._wzShield,dmg) : 0; if(_sa) this._wzShield-=_sa; this.hp=Math.max(0,this.hp-(dmg-_sa));   // 🛡️ (anh 12/12) khiên (Wizard hô YSNP) ăn đòn TRƯỚC máu — đòn vẫn hiện số / nháy / văng như thường
+      if(this.type==='battlecat' && dmg>0 && !isBurn && !isDot) _btcOnHit(this); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
       if(this.type==='gigachadcat') _gkOnHurt(this,_h0-this.hp,attacker,isBurn||isDot);   // 😼 dame thật vừa nhận → sóng âm
       if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-this.hp); }   // 🐈‍⬛ đếm dame THỰC Friend gây ra   // 🪚 đếm máu THỰC mất → đủ 250 thì rút cưa
     // 💘 SUS DOG — THẦN TÌNH YÊU: đang nối dây thì địch bị nối ăn Y HỆT số dame Sus Dog vừa thực nhận

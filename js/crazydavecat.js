@@ -10,13 +10,14 @@ const CDV = { SUN_S: 2, SUN_FIRST_S: 0.8, SUN_VAL: 50, WAVE_MAX: 8, FALL_S: 0.42
   YAM_ARM_S: 0.8, YAM: 80, OKRA: 9, OKRA_S: 0.95, ICE: 8, ICE_S: 1.15, LOTUS: 5, LOTUS_N: 6, LOTUS_S: 1.5, LOTUS_GAP: 4, FRUIT: 34, FRUIT_S: 2, FRUIT_AIR_S: 0.5,
   FUSE_S: 1.2, NUKE: 750, ISLE: 0.60 };
 const CDV_PLANTS = [   // theo thứ tự mua · c = ô đầu của cây (cũng là hình thẻ) · v = phóng ô cho thân cao bằng nhau · sz = cỡ so với Dave
-  { k: 'yam', name: 'POTATO MINE', price: 25, hp: 60, sz: 0.62, c: 62, v: 1.15 },
-  { k: 'durian', name: 'WALL-NUT', price: 75, hp: 300, sz: 0.95, c: 49, v: 1.03 },
-  { k: 'okra', name: 'PEASHOOTER', price: 100, hp: 120, sz: 0.72, c: 0, v: 1.47 },
-  { k: 'radish', name: 'SNOW PEA', price: 175, hp: 120, sz: 0.72, c: 12, v: 1.46 },
-  { k: 'lotus', name: 'GATLING PEA', price: 450, hp: 180, sz: 0.88, c: 24, v: 1.18 },
-  { k: 'dragon', name: 'WINTER MELON', price: 500, hp: 180, sz: 0.84, c: 36, v: 2.0 },
+  { k: 'yam', name: 'POTATO MINE', price: 25, hp: 200, sz: 0.62, c: 62, v: 1.15 },
+  { k: 'durian', name: 'WALL-NUT', price: 75, hp: 500, sz: 0.95, c: 49, v: 1.03 },
+  { k: 'okra', name: 'PEASHOOTER', price: 100, hp: 200, sz: 0.72, c: 0, v: 1.47 },
+  { k: 'radish', name: 'SNOW PEA', price: 175, hp: 200, sz: 0.72, c: 12, v: 1.46 },
+  { k: 'lotus', name: 'GATLING PEA', price: 450, hp: 200, sz: 0.88, c: 24, v: 1.18 },
+  { k: 'dragon', name: 'WINTER MELON', price: 500, hp: 200, sz: 0.84, c: 36, v: 2.0 },
   { k: 'nuke', name: 'DOOM-SHROOM', price: 800, hp: 200, sz: 0.95, c: 68, v: 1.5 } ];
+const CDV_GAP = 0.6;   // khe hở tối thiểu giữa 2 cây (× cỡ Dave)
 const CDV_K = Object.fromEntries(CDV_PLANTS.map(p => [p.k, p]));
 const CDV_IMG = new Image(); CDV_IMG._noMask = true; CDV_IMG.src = 'assets/img/crazydavecat/CDV_PLANTS.webp'; CDV_IMG._frames = 81;   // lưới 8 cột, ô 320, chân cách đáy ô 6 · _frames để viền dán nhớ riêng từng ô
 const CDV_CELL = 320, CDV_COLS = 8, CDV_ICE_C = 78, CDV_MEL_C = 79, CDV_SUN_C = 80;
@@ -61,12 +62,16 @@ function _cdvWave(f, S) { const n = Math.min(CDV.WAVE_MAX, Math.pow(2, Math.floo
     cdvSuns.push({ f, id, x, y, ty: y, t: -i * 3, val: n * CDV.SUN_VAL / m, mul: n / m, fly: 0 }); } }
 function _cdvBuy(f, S, i) { const D = CDV_PLANTS[i]; S.bank -= D.price; S.used |= 1 << i; S.buy = _cdvT(CDV.BUY_S); S.sq = 10; S.pop = 0;
   const [x, y] = _cdvSpot(f, D); cdvToss.push({ f, D, x0: f.x, y0: f.y, x, y, t: 0, T: _cdvT(CDV.TOSS_S) }); }
-// 🌱 chỗ trồng: mìn chặn đường địch · sầu riêng đứng giữa · nấm giữa sân · cây bắn lùi sau lưng Dave — tránh trồng đè cây khác
-function _cdvSpot(f, D) { const e = _findClosestEnemy(f.team, f.x, f.y), sz = f.size * D.sz, b = _cdvBox(sz * 1.05), dx = e ? e.x - f.x : 1, dy = e ? e.y - f.y : 0, d = Math.hypot(dx, dy) || 1;
+// 🌱 chỗ trồng: mìn chặn đường địch · óc chó đứng giữa · nấm giữa sân · cây bắn lùi sau lưng Dave
+// (anh 23/12) các cây KHÔNG dính vào nhau: quét lưới cả mảng sân, chỉ lấy ô cách mọi cây khác ≥ CDV_GAP, chọn ô gần chỗ muốn trồng nhất
+function _cdvSpot(f, D) { const e = _findClosestEnemy(f.team, f.x, f.y), sz = f.size * D.sz, b = _cdvBox(sz * 1.05), dx = e ? e.x - f.x : 1, dy = e ? e.y - f.y : 0, d = Math.hypot(dx, dy) || 1, need = f.size * CDV_GAP, N = 16;
   const w = D.k === 'nuke' ? [W / 2, H / 2] : D.k === 'yam' ? [f.x + dx * 0.55, f.y + dy * 0.55] : D.k === 'durian' ? [f.x + dx * 0.4, f.y + dy * 0.4] : [f.x - dx / d * f.size * 2, f.y - dy / d * f.size * 2];
-  let best = null, bs = -1e9; for (let i = 0; i < 18; i++) { const a = Math.random() * 6.283, r = i ? f.size * 2.6 * Math.random() : 0, [x, y] = _cdvIn(b, w[0] + Math.cos(a) * r, w[1] + Math.sin(a) * r);
-    let nr = Math.hypot(f.x - x, f.y - y) - f.size * 1.3 - sz; for (const c of cdvPlants) if (!c.dead) nr = Math.min(nr, Math.hypot(c.x - x, c.y - y) - c.size - sz); for (const q of cdvToss) nr = Math.min(nr, Math.hypot(q.x - x, q.y - y) - f.size * 1.6);
-    const s = Math.min(nr, f.size * 0.4) * 3 - Math.hypot(x - w[0], y - w[1]) * 0.5; if (s > bs) { bs = s; best = [x, y]; } }
+  const near = [...cdvPlants.filter(c => !c.dead).map(c => [c.hx, c.hy, c.size]), ...cdvToss.map(q => [q.x, q.y, q.f.size * q.D.sz])], live = fighters.filter(o => !o.dead);
+  let best = null, bs = -1e9; const ox = Math.random(), oy = Math.random();
+  for (let i = -1; i < N * N; i++) { const [x, y] = i < 0 ? _cdvIn(b, w[0], w[1]) : [b.x0 + (b.x1 - b.x0) * ((i % N) + ox) / N, b.y0 + (b.y1 - b.y0) * ((i / N | 0) + oy) / N];
+    let gap = 1e9; for (const [px, py, ps] of near) gap = Math.min(gap, Math.hypot(px - x, py - y) - ps - sz);
+    let body = 1e9; for (const o of live) body = Math.min(body, Math.hypot(o.x - x, o.y - y) - o.size - sz);   // không mọc trúng người đang đứng
+    const s = Math.min(0, gap - need) * 1000 + Math.min(0, body - 6) * 20 - Math.hypot(x - w[0], y - w[1]); if (s > bs) { bs = s; best = [x, y]; } }
   return best; }
 // chạy tới mặt trời gần nhất (gọi trong moveLogic, chỉ bẻ hướng — vẫn nảy tường như meme thường)
 function _cdvSteer(f) { let q = null, bd = 1e9; for (const s of cdvSuns) { if (s.f !== f || s.fly || s.t < 0) continue; const d = Math.hypot(s.x - f.x, s.ty - f.y); if (d < bd) { bd = d; q = s; } }
@@ -89,8 +94,7 @@ function _cdvWorldTick() {
   if (cdvIsle) _cdvIsleClamp(); }
 function _cdvPlant(q) { const f = q.f, D = q.D, sz = f.size * D.sz;
   cdvPlants.push({ id: 'cdv_' + tick + '_' + D.k, team: f.team, owner: f, kind: D.k, type: 'cdv' + D.k, x: q.x, y: q.y, hx: q.x, hy: q.y, hp: D.hp, maxHp: D.hp, size: sz, vx: 0, vy: 0, flash: 0, dead: false, stun: 0, born: 0, cd: _cdvT(0.35), act: 0, a: 0, _cdvPlant: true,
-    _untarget: D.k === 'yam' || D.k === 'nuke',   // củ mìn nằm dưới đất, nấm đang phồng: không ngắm được
-    takeDamage(dmg, attacker, isHuh, isBurn, dotIcon, hitFx) { if (this._untarget && !(typeof _killSilent !== 'undefined' && _killSilent)) return; _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); if (dmg > 0 && !isBurn) this.sq = 8; } });
+    takeDamage(dmg, attacker, isHuh, isBurn, dotIcon, hitFx) { _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); if (dmg > 0 && !isBurn) this.sq = 8; } });
   cdvFx.push({ k: 'dirt', x: q.x, y: q.y + sz * 0.8, s: sz, t: 0, T: 18, sd: tick % 97 }); playSample('cdv_plant', 0.7);
   floatTexts.push({ x: q.x, y: q.y - sz * 1.75, text: D.name, color: D.k === 'nuke' ? '#b56bff' : '#ffffff', life: 46, big: true });
   if (D.k === 'nuke') { playSample('vine_boom', 0.8, 0.5); playSample('cdv_fuse', 0.7); addShake(4, 2); } }
@@ -98,12 +102,10 @@ function _cdvPlantTick(c) { c.born++; c.flash = Math.max(0, c.flash - 1); if (c.
   if ((c.poisonTimer || 0) > 0) { c.poisonTimer--; c.poisonTickCD = Math.max(0, (c.poisonTickCD || 0) - 1); if (c.poisonTickCD <= 0) { c.takeDamage(6 * (c.poisonStacks || 1), c._poisonSrc || null, false, true, '💀', null); c.poisonTickCD = 60; } if (c.poisonTimer <= 0) c.poisonStacks = 0; }
   c.stun = Math.max(0, (c.stun || 0) - 1); if (c.hp <= 0) return;
   let slow = _soulSlowMul(c) * _saSlowMul(c); for (const k of ['_slowTimer', '_iceSlowTimer', '_maxwellSlowTimer', '_droolSlowTimer', '_cvSlowTimer', '_pakistanSlowTimer', '_sgSlowTimer', '_depressDebuffTimer', '_ldSawSlowT']) { if (c[k] > 0) { slow *= 0.75; c[k]--; } }
-  // rễ cắm đất: bị đẩy / hút thì xê đi rồi kéo về chỗ cũ
-  c.vx *= 0.8; c.vy *= 0.8; const v = Math.hypot(c.vx, c.vy), mv = 5 * _cdvU(); if (v > mv) { c.vx *= mv / v; c.vy *= mv / v; } c.x += c.vx + (c.hx - c.x) * 0.12; c.y += c.vy + (c.hy - c.y) * 0.12;
-  [c.x, c.y] = _cdvIn(_cdvBox(c.size), c.x, c.y);
+  c.x = c.hx; c.y = c.hy; c.vx = c.vy = 0;   // (anh 23/12) vật cản tại chỗ: không gì đẩy / hút đi được
   if (c.kind === 'nuke') { if (!_cdvOver() && c.born >= _cdvT(CDV.FUSE_S)) _cdvBoom(c); return; }
   if (c.stun > 0 || _cdvOver()) return;
-  if (c.kind === 'yam') { if (c.born < _cdvT(CDV.YAM_ARM_S)) return; for (const o of _cdvFoes(c.team)) if (Math.hypot(o.x - c.x, o.y - c.y) < c.size * 0.9 + (o.size || 20)) { _cdvYam(c); return; } return; }
+  if (c.kind === 'yam') { if (c.born < _cdvT(CDV.YAM_ARM_S)) return; for (const o of _cdvFoes(c.team)) if (Math.hypot(o.x - c.x, o.y - c.y) < c.size + (o.size || 20) + MELEE_REACH) { _cdvYam(c); return; } return; }
   if (c.kind === 'durian') { _cdvPull(c); return; }
   const o = _findClosestEnemy(c.team, c.x, c.y); if (!o) return; c.a = Math.atan2(o.y - c.y, o.x - c.x); c.cd -= slow;
   if (c.burst > 0) { if (--c.gap <= 0) { c.gap = CDV.LOTUS_GAP; c.burst--; _cdvSeed(c, 'lotus', CDV.LOTUS, (c.burst % 3 - 1) * 0.045); } return; }
@@ -181,7 +183,7 @@ function _cdvPose(f) { const S = f._cdv; if (!S) return null; if (_hardCC(f)) re
 function _cdvDrawPlants() { if (!cdvPlants.length || !_cdvImgOk()) return; const u = _cdvU();
   for (const c of cdvPlants.slice().sort((a, b) => a.y - b.y)) { const D = CDV_K[c.kind], hard = c.stun > 0; const foot = c.y + c.size, h0 = c.size * 2.35;
     if (!hard) c._fr = null; const fr = hard ? (c._fr ??= _cdvFr(c, D)) : _cdvFr(c, D);   // bị khống chế cứng: đứng đúng 1 khung
-    if (!c._untarget) { c.hpBarDy = c.size * 0.3; _drawUnitHpBar(c); }
+    { c.hpBarDy = c.size * 0.3; _drawUnitHpBar(c); }
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(c.x, foot, c.size * 0.8, c.size * 0.17, 0, 0, 6.283); ctx.fill();
     const g = Math.min(1, c.born / 9), pop = g < 1 ? 1 - Math.pow(1 - g, 3) + 0.25 * Math.sin(g * Math.PI) : 1, sq = c.sq > 0 ? Math.sin(c.sq / 8 * Math.PI) * 0.12 : 0, L = Math.cos(c.a) < 0 ? -1 : 1;
     let ox = 0, oy = 0, rot = 0, sx = 1 + sq, sy = 1 - sq;   // nhún đã có trong hoạt cảnh
