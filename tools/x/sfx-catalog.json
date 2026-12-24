@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-23",
+ "ngay": "2026-12-24",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -2413,6 +2413,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "crazedbattlecat",
     "floppa"
    ],
    "tai": [
@@ -2456,6 +2457,7 @@
    "nhac": false,
    "dung": [
     "chibaku",
+    "crazedbattlecat",
     "film-fin1f1",
     "joninn"
    ],
@@ -3490,7 +3492,9 @@
    "loai": "giọng",
    "chu": "btc",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "crazedbattlecat"
+   ],
    "tai": null
   },
   "btc_coin": {
@@ -7624,6 +7628,26 @@
    "dung": [],
    "tai": null
   },
+  "bx_tap": {
+   "file": "assets/audio/bx_tap.mp3",
+   "dai": 0.31,
+   "moTa": "",
+   "loai": "?",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "bx_tink": {
+   "file": "assets/audio/bx_tink.mp3",
+   "dai": 1.07,
+   "moTa": "",
+   "loai": "?",
+   "chu": "bx",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "bx_pu_boom": {
    "file": "assets/audio/bx_pu_boom.mp3",
    "dai": 4.02,
@@ -8274,10 +8298,34 @@
    ],
    "tai": null
   },
+  "uc_howl": {
+   "file": "assets/audio/uc_howl.mp3",
+   "dai": 1.52,
+   "moTa": "🌕 chaos hú ghim địch: 2 tiếng hú sói / quái (myinstants wolf-howl + wolf-howl-horrible-creature) hạ trầm rồi trộn, 1.45s",
+   "loai": "?",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
+  "uc_bien": {
+   "file": "assets/audio/uc_bien.mp3",
+   "dai": 1.67,
+   "moTa": "🐺 biến hình chaos 1.5s: 3 nhịp tim + trầm dâng + vải rách (tự tổng hợp), nổ ra ở 0.8s bằng tiếng hú của chính nó hạ trầm",
+   "loai": "nổ",
+   "chu": "uc",
+   "nhac": false,
+   "dung": [
+    "unchillguy"
+   ],
+   "tai": null
+  },
   "uc_dash": {
    "file": "assets/audio/uc_dash.mp3",
    "dai": 0.29,
-   "moTa": "🐺 tốc biến: gió vụt trầm 0.22s (tự tổng hợp)",
+   "moTa": "🐺 lướt: gió vụt trầm 0.22s (tự tổng hợp)",
    "loai": "vút",
    "chu": "uc",
    "nhac": false,
@@ -8697,6 +8745,7 @@
    "nhac": false,
    "dung": [
     "chiyochichi",
+    "crazedbattlecat",
     "film-fin1c6",
     "film-fin1c7",
     "film-fin1f1",
@@ -8984,6 +9033,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "crazedbattlecat",
     "film-fin1f1",
     "robbierotten"
    ],
@@ -8997,6 +9047,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "crazedbattlecat",
     "film-fin1c4"
    ],
    "tai": null

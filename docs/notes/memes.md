@@ -108,13 +108,18 @@
 - ⚠️ iCloud trên Mac: Desktop đồng bộ iCloud + "Optimize Mac Storage" → iCloud DỌN file của repo (cả .git) thành file rỗng tải-khi-cần → trang game mở treo, git/release treo.
   Kiểm: `find . -type f -flags +dataless | wc -l`; tải lại: `brctl download <file>` từng file. Đã khuyên anh tắt Optimize Mac Storage / chuyển repo ra khỏi Desktop.
 
-### 🥊💥 SMASH ≥1500 (anh 24/12 "mốc 1k5 làm lại effect với cutscene ngầu đét") · `js/boxingcat-smash.js` (`BXS*` / `_bxs*`)
-- Cú đấm ≥1500 có cảnh RIÊNG; 1000–1499 vẫn là khung ghép cũ. Dùng đúng mốc giờ `BXD` (phách You Say Run) → trận, seed, độ dài không đổi.
-- Góc máy: sân bị hút về nắm đấm (0–230ms) → chính diện gồng, mắt rực (→480) → nhịp dồn: nắm đấm phóng vào ống kính (→994) → nhìn chéo, nắm đấm lún vào mặt ĐỊCH THẬT, thân gợn sóng (→1508) → về sân: luồng khí nén xé sau lưng địch → lặng mất màu → BÙM, sàn tan, cột lốc khoét trời.
-- Nhân vật: 4 tư thế GPT vẽ theo ảnh gốc, chất ảnh thật (`BX_S_A/B/F/D.webp`). Hiệu ứng = shader méo khung hình thật (`BXS_FS`), không nét vẽ.
-- Bài học: điểm chạm đo trên chính ảnh địch ở tầm ĐẦU, lấy số GIỮA các hàng (lấy mép ngoài cùng thì dính bàn tay giơ ra → đấm hụt) · ảnh phải giải nén + vẽ mờ trước 1 nhịp, không thì khung đầu mỗi góc máy thiếu nhân vật.
-- Địch bị SMASH đứng yên 1 khung (`_bxsDung`, chỉ phần vẽ). Azel dùng khung 48 (lộ mặt, há mồm) vì khung khác hay giơ tay che mặt.
-- 🛑 RAM: hiệu ứng méo khung có cỡ tính theo mức phóng máy (`_azWarp`…) + cảnh phóng nhanh = card đồ hoạ xin lại mảng lớn mỗi khung (~450 MB / khung, máy quay bị dừng). Cảnh mới phóng máy mạnh → tắt các hiệu ứng đó trong lúc phóng; shader của cảnh dùng khung WebGL RIÊNG cỡ cố định (`_bxsGl`), không dùng chung `VfxGL.shader`.
+### 🥊💥 SMASH ≥1500 — LÀM LẠI 24/12 (chiều) · `js/boxingcat-smash.js` (`BXG*` máy dựng hình, `BXS*` / `_bxs*` cảnh)
+- Bản 1 (sáng 24/12, 4 tư thế GPT vẽ) anh chê "vừa lệch form vừa k đẹp": GPT biến mèo thành thân người. Bài học: cú đấm của Boxing Cat = đúng ẢNH GỐC (avatar phóng nét `BX_S_GOC.webp`), chỉ dựng ánh sáng + máy quay quanh nó. 4 ảnh cũ đã xoá.
+- 1000–1499 vẫn là khung ghép cũ. ≥1500 có **2 BẢN** (anh: "pick 1 cái uno mà học" + "làm 1 phiên bản m tự nghĩ"), cùng mốc giờ `BXD` (phách You Say Run, 514ms) → trận, seed, độ dài không đổi:
+  - **Bản B "TO THE MOON"** (Claude tự nghĩ): sân tối dần, tay mèo vươn tới, CHẠM NHẸ vào mặt địch → vụt khỏi Trái Đất, xuyên tầng mây → tới Mặt Trăng, "tink" 1 chấm bé xíu → IM ĐÚNG 1 PHÁCH (nhạc dừng thật) → Mặt Trăng lõm nguyên DẤU CHÂN MÈO. Về sân: sàn sập từ tâm, Mặt Trăng dấu chân treo trên trời tới hết trận (`bxTrang`).
+  - **Bản A "KIỂU UNO"** (học hiệu ứng clip `unm-trang` trong Lab, không lấy hình người): nét mực + mắt đỏ kéo vệt → hình thoi sáng, 2 bóng đen, 1 sợi đỏ → bóng địch nứt lưới đỏ → vệt đỏ bay vào mây xoáy → im → trời nổ trắng, mèo đứng tỉnh bơ.
+- Chọn bản: `_bxDeathStart` → `bxDeath.ban` (cú kết liễu trận 1vs1 = B, còn lại = A). Quay muốn ép: `--inject` 1 dòng `window._bxsEp='A'` / `'B'`.
+- Điểm chạm `_bxsEnemy`: đo trên chính ảnh địch, mỗi hàng lấy mảng thân LỚN NHẤT (bỏ gậy / kiếm / tay giơ), con có CỔ thì chỉ đo phần đầu; đầu bé thì phóng to (`to`). Đã soát bằng bảng 112 meme. Azel có điểm riêng + bỏ 2 bàn tay.
+- Máy dựng `BXG`: WebGL2, ảnh HDR → quầng sáng 7 tầng → ống kính (tán sắc, nhoè, hạt phim), khung CỐ ĐỊNH cỡ; hết cảnh trả bộ nhớ card (`_bxgDon`). Máy không có WebGL2 / lỗi shader → `_bxsLui` (bản gọn), trận không dừng. Shader: đừng `pow(số âm, 2.)` (Windows ra NaN) → `sq()`.
+- Mặt Trăng `BX_MOON.webp` nướng từ dữ liệu công khai NASA SVS "CGI Moon Kit". `bx_tap`, `bx_tink` Claude tự tổng hợp (không lấy ở đâu).
+- 🧹🔇 Cú kết liễu: nắm đấm chạm mặt là nhạc riêng của đối thủ tắt phụt; dưới màn trắng `_bxsDonSan` xoá tia / hạt / chữ còn đứng hình của đối thủ + tắt chớp đỏ (không thì trắng tan ra lòi laser kẹt giữa sân). Bản B: ra vũ trụ là NGẮT hết (nhạc, đuôi nổ) rồi mới "tink" → "im" phải đo ra im thật, đừng tin mỗi hình.
+- 👥 (24/12) Team Battle 3vs3: cú kết liễu chỉ sập cả sân khi đó là đối thủ CUỐI (`conNua`), con giữa chừng thì sàn thủng lỗ thôi; trận 3vs3 chờ cảnh chạy xong mới dừng (`_bxCanh`, js/game/64-vong-lap.js).
+- 🛑 RAM: hiệu ứng méo khung có cỡ tính theo mức phóng máy (`_azWarp`…) + cảnh phóng nhanh = card đồ hoạ xin lại mảng lớn mỗi khung (~450 MB / khung, máy quay bị dừng). Cảnh mới phóng máy mạnh → tắt các hiệu ứng đó trong lúc phóng.
 - 🔊 (anh 24/12) You Say Run 0.8 → 0.96 (+20%). Nhạc Azel hạ còn 60% khi đấu Boxing Cat (`AZ_VS_BX` js/game/16-azel.js; máy quay đọc `SND_MUSIC_BOOST.azel_beat`).
 
 ### 💀 DEATH PUNCH ≥1000 — LÀM LẠI 30/11 (Windows) · khối `BXD*` / `_bxd*` / `_bxDeath*` trong js/game.js · clip VFX Lab `lab-bxdeath`
@@ -592,6 +597,7 @@
 
 ## 🦭 Yuki (`yuki`)
 - 🐟 (anh 24/12) Mỗi con cá ăn được: hồi 50 máu + to thêm 3% (cộng dồn, `YK_FISH_GROW` js/game/50-flyingcat.js). Yuki vs Yuki ăn được cá của nhau; con vừa bị húc phải chờ cá rơi xuống sàn mới ăn được (cá văng ra từ thân nó).
+- ⏱️ (24/12) Yuki vs Yuki DÀI: 20 seed sân noel, ngắn nhất 49.20s (seed 10) vì cá hồi máu bù gần hết dame. Đo thử húc ×1.6 (50 → 80, chỉ kèo Yuki vs Yuki): 7 trận 23.93–43.70s, 5 trận dưới 38s; đẹp nhất seed 2 = 23.93s, lật kèo 16.5s (309 / 554), thắng còn 106. CHƯA sửa game, chờ anh gật. (Đo: inject `window._ykImpactDmg`.)
 
 ## ♟️ Mittens (`mitten`, anh 21/12/2026) — `js/mitten.js` (khối `MT_*` / `_mt*`)
 - Meme: bot cờ Mittens của chess.com (ELO 1 mà hạ cả kiện tướng). Ảnh = ảnh anh gửi 21/12 (Real-CUGAN ×2, xoá nền trắng, bán thân bo tròn). Dạng GRANDMASTER = cùng ảnh, chỉ đổi mống mắt xanh → đỏ (`MT_GM`).

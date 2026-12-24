@@ -59,7 +59,7 @@ function loop(){
     _camUpdate();
     // nền phủ TOÀN màn hình (toạ độ màn hình, vẽ TRƯỚC khi biến đổi) — chỗ sàn trượt lệch ra sẽ lộ nền này
     ctx.save(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0);
-    _skyDraw(_viewW||W,_viewH||H); _skyLeanDim(_viewW||W,_viewH||H); if(_hmDarkOn()) _hmSmokeDraw(_viewW||W,_viewH||H); if(typeof _cySkyStreaks==='function') _cySkyStreaks(_viewW||W,_viewH||H); // ☄️ vạch tốc độ lúc Chiyo-chichi bay · 🌌 nền trời vũ trụ phủ TOÀN khung nhìn (trận có hamster: đen), màu đo từ video gốc (trận có hamster: đen)
+    _skyDraw(_viewW||W,_viewH||H); _skyLeanDim(_viewW||W,_viewH||H); if(_hmDarkOn()) _hmSmokeDraw(_viewW||W,_viewH||H); if(typeof _cySkyStreaks==='function') _cySkyStreaks(_viewW||W,_viewH||H); if(bxTrang) _bxsTroi(_viewW||W,_viewH||H); // ☄️ vạch tốc độ lúc Chiyo-chichi bay · 🌌 nền trời vũ trụ phủ TOÀN khung nhìn (trận có hamster: đen), màu đo từ video gốc (trận có hamster: đen)
     ctx.restore();
     // camera: đưa điểm ngắm ra giữa KHUNG NHÌN, rồi dời gốc world về đúng góc trên-trái của sàn
     ctx.save();
@@ -4947,12 +4947,13 @@ function loop(){
         if(_mi) _mi.style.display='none'; if(_cta) _cta.style.display='flex';
       }
       // gọi lại MỖI tick — xem giải thích ở nhánh Solo phía trên (fighters vẫn update() suốt chuỗi này nên nhạc loop có thể tự hồi sinh)
-      stopAllBattleMusic();
+      const _bxCanh=_tbIsFinal && !!(bxDeath || bxSmash || (bxIsle && loop._koTimer<=170));   // 🥊 cú kết liễu của Boxing Cat đang diễn (hạ gục nằm GIỮA cảnh) → chờ sập sân xong mới tắt nhạc + dừng
+      if(!_bxCanh) stopAllBattleMusic();
       if(loop._koTimer<=12){ animId=requestAnimationFrame(loop); return; } // 0.2s để mảnh vỡ kịp bay ra
       if(!_tbIsFinal){ animId=requestAnimationFrame(loop); return; } // quân giữa chừng — không vẽ gì thêm, đợi tbWatchForMatchEnd tự đưa quân mới vào
       // xoá trống sàn — CTA subscribe giờ nằm cố định dưới arena (.bottom-cta-msg), không vẽ chữ to giữa sân nữa
       // (anh 06/12) KHÔNG drawArena() thô ở đây nữa: nó vẽ sân theo toạ độ cũ (không theo camera) → khung cuối lòi 1 tấm sân lệch phía trên. Giữ nguyên khung đang đánh.
-      if(loop._koTimer<=42){ animId=requestAnimationFrame(loop); return; } // 0.5s trước khi dừng hẳn
+      if(loop._koTimer<=42 || _bxCanh){ animId=requestAnimationFrame(loop); return; } // 0.5s trước khi dừng hẳn
       return; // dừng hẳn — về menu qua nút ◀ Back (goToSelect) như màn kết Solo
     }
     // K.O. text — hiện ngay, không cần chờ ghost (chỉ Random Tournament còn tới đây)

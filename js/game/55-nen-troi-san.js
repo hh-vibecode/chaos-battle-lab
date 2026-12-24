@@ -317,7 +317,7 @@ function _floorShatter(x,y,R,o){ o=o||{}; if(!(window.d3 && d3.Delaunay)) return
     g.beginPath(); P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.clip(); g.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB);   // mảnh cắt từ CHÍNH mặt sân
     g.strokeStyle='rgba(215,200,255,0.55)'; g.lineWidth=1.2*u; g.stroke();
     shards.push({P,cx,cy,bx,by,bw,bh,c,dl:Math.round(d/R*16+h(i+300)*5),z:0,vz:0.004+0.006*h(i+400),vr:(h(i+500)-0.5)*0.12,r:0,dx:(cx-x)*0.004,dy:(cy-y)*0.004}); }
-  flBreaks.push({x,y,R,t:0,shards,crack:o.crack??9,hold:o.hold??210,heal:28,ripple:o.ripple!==false}); }
+  flBreaks.push({x,y,R,t:0,shards,crack:o.crack??9,hold:o.hold??210,heal:28,ripple:o.ripple!==false,giu:!!o.giu}); }
 function _flPath(P){ ctx.beginPath(); P.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); }
 // 🌌 tô BẦU TRỜI vào 1 vùng (đường do pathFn dựng, toạ độ đang dùng) — lỗ xuyên sàn / tường nhìn thấy vũ trụ bên dưới
 function _skyRepaint(pathFn){ ctx.save(); pathFn(); ctx.clip(); ctx.setTransform(_ARENA_SS,0,0,_ARENA_SS,0,0); const vw=_viewW||W, vh=_viewH||H;
@@ -330,10 +330,11 @@ function _bgRepaint(pathFn){ _skyRepaint(pathFn); ctx.save(); pathFn(); ctx.clip
 // 🕳️ tô chiều sâu cho LỖ (hợp nhất mọi mảnh đã bong): vực tối hơn · mép tối dần vào trong · thành đá dày ở mép XA · đường mép cắt sáng — chỉ theo VIỀN NGOÀI của cả lỗ
 const _flCv=[null,null,null,null];
 // sky=true: lòng lỗ giữ NGUYÊN bầu trời sao như nền quanh sàn (không tô tối vực, không tối mép)
-function _flHoleShade(list,u,sky){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const s of list){ x0=Math.min(x0,s.bx); y0=Math.min(y0,s.by); x1=Math.max(x1,s.bx+s.bw); y1=Math.max(y1,s.by+s.bh); }
+function _flHoleShade(list,u,sky,bien){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const s of list){ x0=Math.min(x0,s.bx); y0=Math.min(y0,s.by); x1=Math.max(x1,s.bx+s.bw); y1=Math.max(y1,s.by+s.bh); }
+  if(bien){ x0=y0=-20*u; x1=W+20*u; y1=H+20*u; }   // bien = sân đã mất viền: mép ngoài là trời, không vẽ thành đá ở đó
   const pad=20*u; x0-=pad; y0-=pad; x1+=pad; y1+=pad; const k=_ARENA_SS*0.75, cw=Math.ceil((x1-x0)*k), ch=Math.ceil((y1-y0)*k); if(cw<4||ch<4) return;
   const C=_flCv.map((c,i)=>{ c=c||(_flCv[i]=document.createElement('canvas')); if(c.width!==cw||c.height!==ch){ c.width=cw; c.height=ch; } const g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.filter='none'; g.clearRect(0,0,cw,ch); return c; });
-  const [M,A,B,O]=C, gm=M.getContext('2d'); gm.setTransform(k,0,0,k,-x0*k,-y0*k); gm.fillStyle='#fff'; gm.beginPath(); for(const s of list){ s.P.forEach((p,j)=>j?gm.lineTo(p[0],p[1]):gm.moveTo(p[0],p[1])); gm.closePath(); } gm.fill();
+  const [M,A,B,O]=C, gm=M.getContext('2d'); gm.setTransform(k,0,0,k,-x0*k,-y0*k); gm.fillStyle='#fff'; gm.beginPath(); for(const s of list){ s.P.forEach((p,j)=>j?gm.lineTo(p[0],p[1]):gm.moveTo(p[0],p[1])); gm.closePath(); } gm.fill(); if(bien){ const p=60*u, q=0.6*u; gm.fillRect(-p,-p,W+p*2,p+q); gm.fillRect(-p,H-q,W+p*2,p+q); gm.fillRect(-p,-p,p+q,H+p*2); gm.fillRect(W-q,-p,p+q,H+p*2); }
   const go=O.getContext('2d');
   const band=(e,dx,dy)=>{ const ga=A.getContext('2d'); ga.clearRect(0,0,cw,ch); ga.globalCompositeOperation='source-over'; ga.drawImage(M,0,0);   // = M trừ (M dịch) — dải dọc mép
     if(dx==null){ const gb=B.getContext('2d'); gb.clearRect(0,0,cw,ch); gb.globalCompositeOperation='source-over'; gb.drawImage(M,0,0); gb.globalCompositeOperation='destination-in'; for(const [sx,sy] of [[e,0],[-e,0],[0,e],[0,-e],[e*0.7,e*0.7],[-e*0.7,e*0.7],[e*0.7,-e*0.7],[-e*0.7,-e*0.7]]) gb.drawImage(M,sx*k,sy*k);   // co lại (erode)
@@ -353,6 +354,7 @@ function _floorFxDraw(){ if(!flBreaks.length) return; const u=W/480;
   if(open.length && !bxIsle){ _skyRepaint(()=>{ ctx.beginPath(); for(const [,s] of open){ s.P.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); } });
     _flHoleShade(open.map(o=>o[1]),u); }
   for(const B of flBreaks){ const T0=B.crack, T1=B.crack+B.hold, T2=T1+B.heal;
+    if(B.giu && bxIsle){ const tt=B.t-T0, k=1-Math.max(0,Math.min(1,(tt-20)/12)); if(k>0){ const F=_floorCache||(_floorCache=_floorBuild()), bong=B.shards.filter(s=>tt-s.dl>=0); ctx.save(); ctx.globalAlpha=k; ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); for(const s of bong){ s.P.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); } ctx.clip('evenodd'); ctx.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB); ctx.restore(); if(bong.length && tt<20){ ctx.beginPath(); ctx.rect(u,u,W-2*u,H-2*u); ctx.clip(); _flHoleShade(bong,u,true,true); } ctx.restore(); } }   // 🥊 SMASH: phần sàn CHƯA bong vẫn nằm nguyên chỗ (mảnh nào bong thì chỗ đó trống thật), cuối cùng tan về mảnh sân dưới chân Boxing Cat
     if(B.t<T0+6){ const k=Math.min(1,B.t/T0)*(B.t<T0?1:1-(B.t-T0)/6); ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle=`rgba(225,210,255,${0.9*k})`; ctx.lineWidth=1.6*u; ctx.shadowColor='rgba(170,130,255,0.9)'; ctx.shadowBlur=8*u;   // ⚡ vết nứt loé trước khi rơi
       for(const s of B.shards){ _flPath(s.P); ctx.stroke(); } ctx.restore(); }
     if(B.t>=T1 && B.t<T2){ const k=(B.t-T1)/B.heal; ctx.save(); ctx.globalAlpha=k; for(const s of B.shards){ ctx.save(); _flPath(s.P); ctx.clip(); ctx.drawImage(s.c,s.bx,s.by,s.c.width/_ARENA_SS,s.c.height/_ARENA_SS); ctx.restore(); }   // sàn liền lại
