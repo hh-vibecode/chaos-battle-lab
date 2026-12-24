@@ -574,11 +574,15 @@
 
 ## 🐈 Floppa (`floppa`, anh 21/12/2026) — `js/floppa.js` (khối `FP_*` / `_fp*`)
 - Anh đưa mô tả (theo Roblox "Raise a Floppa 2"): HP 1000, chạm 15 · mỗi 1s "meow :3" · máu ≤300 mặc khiên (−30% dame nhận) + kiếm (chạm 15 → 40) · FLOPPA FURY lao tới combo 200 + Claw Mark (Floppa đánh mục tiêu bị đánh dấu +10%) · mỗi 10s ăn hồi 150.
+- 🍖 (anh 24/12) Mỗi lần ăn FLOPPA FOOD to thêm 10% (cộng dồn, phình dần 0.22s): `FP.FOOD_GROW` / `GROW_S`.
 - Số TỰ ĐẶT (anh chưa cho): Fury hồi 5s (đầu tiên 1.5s; ban đầu 6s, hạ vì yếu) = lao ≤0.55s rồi 4 cú tát × 50 cách 11 bước, cú cuối đóng dấu · Claw Mark 5s, đòn Floppa nào trúng cũng làm mới · chạm 0.6s/lần · đồ nghề 1 lần/trận · bị choáng / khống chế cứng thì TẠM DỪNG Fury + ăn (không mất lượt) · meow bỏ qua lúc đang bận.
 - Ảnh: 3 ảnh thật Big Floppa từ Wikimedia Commons (`Big_Floppa_1791` đứng, `_1793` kêu, `_33` gầm) của @prozhony, **CC BY-SA 4.0** — ghi công ở đầu js/floppa.js + index.html. Tách nền rembg isnet, căn theo mắt / mũi, mặt nạ bán thân bo tròn (viền trắng của game không đi theo mép cắt thẳng). `FP_VIS_MUL` 1.25.
   Kiếm / khiên / bát pelmeni = GPT vẽ nền xanh rồi cắt. Tiếng: `fp_meow1/2` (2 tiếng kêu Floppa xen kẽ), `fp_pelmeni` (lúc ăn), `fp_growl` (lúc Fury) — myinstants.
 - Cân (21/12): Fury 6s → Popcat bất tử 25s = 970 trung bình (3 trận); vs Huh Cat thua 0/6 (Huh còn 116–250). Hạ Fury 6s → 5s, mới thử 1 trận (hết hạn mức 10 trận). Chờ anh chốt có buff thêm không (đề xuất tát 4×60 hoặc chạm 0.4s).
 - Ý tưởng nâng: tiếng "pelmeni" là signature Floppa → có thể cho ăn bất chấp đang đầy máu để kêu dày hơn; Claw Mark thành 3 vết cào đỏ trên mặt địch.
+
+## 🦭 Yuki (`yuki`)
+- 🐟 (anh 24/12) Mỗi con cá ăn được: hồi 50 máu + to thêm 3% (cộng dồn, `YK_FISH_GROW` js/game/50-flyingcat.js). Yuki vs Yuki ăn được cá của nhau; con vừa bị húc phải chờ cá rơi xuống sàn mới ăn được (cá văng ra từ thân nó).
 
 ## ♟️ Mittens (`mitten`, anh 21/12/2026) — `js/mitten.js` (khối `MT_*` / `_mt*`)
 - Meme: bot cờ Mittens của chess.com (ELO 1 mà hạ cả kiện tướng). Ảnh = ảnh anh gửi 21/12 (Real-CUGAN ×2, xoá nền trắng, bán thân bo tròn). Dạng GRANDMASTER = cùng ảnh, chỉ đổi mống mắt xanh → đỏ (`MT_GM`).

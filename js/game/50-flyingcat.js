@@ -603,14 +603,15 @@ function _ccOnMemberDown(own){
     addShake(10, 14);
   }
 }
-let yukiFish=[];   // 🐟 cá rơi ra khi Yuki húc văng được đối thủ — Yuki nhặt thì hồi 50 máu
+let yukiFish=[];   // 🐟 cá rơi ra khi Yuki húc văng được đối thủ — Yuki nhặt thì hồi 50 máu + to thêm 3%
+const YK_FISH_GROW=0.03;   // (anh 24/12)
 // 🐟 Cá BẮN RA TỪ CHÍNH CON ĐỊCH vừa bị húc, bay theo hướng nó bị hất rồi chậm dần và nằm lại.
 // Trước cá hiện ở toạ độ ngẫu nhiên nên nhìn như tự nhiên mọc ra, chẳng ăn nhập gì với cú húc.
-function _ykDropFish(x, y, ang){
+function _ykDropFish(x, y, ang, src){   // src = con vừa bị húc (cá văng ra từ nó)
   const _a = ang + (Math.random()-0.5)*0.9;          // lệch chút cho mỗi con bay một kiểu
   const _sp = 6 + Math.random()*4;
   yukiFish.push({
-    x, y, t:0, life:1800,
+    x, y, t:0, life:1800, src,
     vx: Math.cos(_a)*_sp, vy: Math.sin(_a)*_sp - 3,  // hất chếch lên cho ra dáng văng ra
     rot: Math.random()*Math.PI*2,
     spin: (Math.random()<0.5?-1:1)*(0.22+Math.random()*0.18),

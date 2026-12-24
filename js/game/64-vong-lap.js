@@ -3213,7 +3213,9 @@ function loop(){
     let _an=false;
     for(const f of fighters){
       if(f.type!=='yuki' || f.dead) continue;
+      if(fi.bay>0 && fi.src===f) continue;             // 🦭🦭 Yuki vs Yuki: ăn được cá của nhau, nhưng con vừa bị húc phải chờ cá rơi xuống sàn
       if(Math.hypot(f.x-fi.x, f.y-fi.y) < f.size+12){
+        f.size*=1+YK_FISH_GROW; f._ykFishN=(f._ykFishN||0)+1;   // 🐟 mỗi con cá to thêm 3%
         f.hp=Math.min(f.maxHp, f.hp+50);
         _healFloat(f.x,f.y,f.size,50,f);                 // luôn hiện số hồi, kể cả đang full máu
         _healSfx(50);

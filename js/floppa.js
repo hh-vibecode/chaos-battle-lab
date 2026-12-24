@@ -12,7 +12,7 @@
 // Đồng hồ = bước logic (72 / giây thật, _egTps()) → sim.js / render-match ra cùng trận. Phần VẼ không dùng Math.random.
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const FP = { HP_ART: 300, TOUCH: 15, TOUCH_ART: 40, TOUCH_CD_S: 0.6, FURY_CD_S: 5, FURY_FIRST_S: 1.5, SLAP: [50, 50, 50, 50], SLAP_EVERY: 11,
-  DASH_MAX_S: 0.55, MARK_S: 5, MARK_K: 1.1, FOOD_CD_S: 10, FOOD_FIRST_S: 10, FOOD_HEAL: 150, EAT_S: 0.5, EAT_HEAL_AT: 0.72,
+  DASH_MAX_S: 0.55, MARK_S: 5, MARK_K: 1.1, FOOD_CD_S: 10, FOOD_FIRST_S: 10, FOOD_HEAL: 150, EAT_S: 0.5, EAT_HEAL_AT: 0.72, FOOD_GROW: 0.10, GROW_S: 0.22,
   MEOW_S: 1, MEOW_SHOW_S: 0.3, ATK_SHOW_S: 0.25, SHIELD_K: 0.7, EQUIP_T: 16 };
 const FP_IMG = {};
 const FP_VIS_MUL = 1.25;   // ảnh bán thân rộng ngang (2 tai xoè) → phần HÌNH to thêm 25% cho đầu bằng cỡ meme khác (hitbox giữ nguyên)
@@ -52,6 +52,7 @@ function _fpTick(f) { const B = _fpS(f);
   if (cc) return;   // bị choáng / khống chế: Fury + bữa ăn TẠM DỪNG (hết choáng đánh / ăn tiếp — không mất chiêu đã trừ hồi)
   if (B.cd > 0) B.cd--; if (B.food > 0) B.food--; if (B.touch > 0) B.touch--;
   const ko = typeof koWinner !== 'undefined' && koWinner;
+  if (B.grow > 0) { B.grow--; f.size *= Math.pow(1 + FP.FOOD_GROW, 1 / _fpS2(FP.GROW_S)); }   // phình dần cho mượt
   if (B.fury) { _fpFuryStep(f, B); return; }
   if (B.eat) { _fpEatStep(f, B); return; }
   // 🍖 Floppa Food: đủ 10s + đã mất máu
@@ -95,7 +96,8 @@ function _fpFuryStep(f, B) { const F = B.fury, e = F.e, u = _fpU(); F.t++;
 // 🍖 cúi xuống bát ăn 0.5s → hồi 150
 function _fpEatStep(f, B) { const E = B.eat; E.t++; f.vx = 0; f.vy = 0;
   const T = _fpS2(FP.EAT_S);
-  if (!E.healed && E.t >= Math.round(T * FP.EAT_HEAL_AT)) { E.healed = true; const amt = Math.max(0, Math.min(FP.FOOD_HEAL, f.maxHp - f.hp));
+  if (!E.healed && E.t >= Math.round(T * FP.EAT_HEAL_AT)) { E.healed = true; B.grow = (B.grow || 0) + _fpS2(FP.GROW_S);   // 🍖 ăn xong to thêm 10% (anh 24/12)
+    const amt = Math.max(0, Math.min(FP.FOOD_HEAL, f.maxHp - f.hp));
     if (amt > 0) { f.hp += amt; if (typeof _matchStats !== 'undefined' && _matchStats && _matchStats[f.team]) _matchStats[f.team].healed += amt; _healFloat(f.x, f.y, f.size, amt, f); _healSfx(amt); } }
   if (E.t >= T) B.eat = null; }
 

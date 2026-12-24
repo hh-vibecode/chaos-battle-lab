@@ -1824,7 +1824,7 @@ class Fighter {
         _f.vx+=_ux*20; _f.vy+=_uy*20;                       // hất văng — chỉ đẩy, KHÔNG kèm dame đập tường
         _f.x=Math.max(_f.size,Math.min(W-_f.size,_f.x+_ux*10));
         _f.y=Math.max(_f.size,Math.min(H-_f.size,_f.y+_uy*10));
-        _ykDropFish(_f.x, _f.y, Math.atan2(_uy,_ux));        // 🐟 cá bắn ra TỪ CON ĐỊCH, đúng hướng nó bị hất
+        _ykDropFish(_f.x, _f.y, Math.atan2(_uy,_ux), _f);    // 🐟 cá bắn ra TỪ CON ĐỊCH, đúng hướng nó bị hất
         const _sp=Math.hypot(this._ykVx,this._ykVy);
         this._ykVx=-_ux*_sp; this._ykVy=-_uy*_sp;            // Yuki nảy ngược lại
       }
