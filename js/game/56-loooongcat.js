@@ -2,7 +2,7 @@
 // ===== 🐱 LOOOONG CAT — RẮN SĂN MỒI kiểu game Nokia (làm lại 13/11/2026 theo thiết kế của anh) =====
 // Vào trận là đúng con mèo avatar, đi LANG THANG như meme thường; tới GẦN 1 trong 4 CỔNG LCD ở 4 góc (anh 26/11) → chui vào, đuôi NỐI vào góc, nằm xuống thành rắn
 // rồi bò DỌC LÊN theo tường, hết cột quay đầu chữ U sang cột kế bên (góc trái lấp dần sang phải, góc phải ngược lại); thân dài ra mãi.
-// Thân = TƯỜNG: chặn người + đạn, không gây dame, không ăn dame. Chỉ ĐẦU cắn được (50 dame, anh 26/11) và chỉ ĐẦU ăn dame. Mỗi lần cắn → bò nhanh thêm 5%.
+// Thân = TƯỜNG: chặn người + đạn, không gây dame, không ăn dame. Chỉ ĐẦU cắn được (60 dame, anh 24/12, trước 50) và chỉ ĐẦU ăn dame. Mỗi lần cắn → bò nhanh thêm 5%.
 // HÌNH (làm lại 24/12, anh: "thành dạng 2d khi chui vào cổng để khi thành rắn trông n đỡ sợ", "thân chui ra từ cổng hơn là đuôi để trông vừa khít"):
 //   chui cổng = vạch quét LCD biến mèo thật thành mèo hoạt hình phẳng (LC_FULL) → nhảy lên → tuột chân xuống LỖ cổng · thành rắn = ĐẦU 2D (LC_HEAD2, xoay theo hướng bò)
 //   + thân vẽ 1 NÉT LIỀN trắng phẳng viền mực (không dán ảnh lông) TRƯỢT RA từ lỗ to đúng bằng bề ngang thân. KHÔNG có đuôi.
@@ -11,7 +11,7 @@ const LC_IMG={}; for(const k of ['FULL','HEAD2']){ const im=new Image(); im.src=
 const LC_INK='#23202b', LC_SHADE='#d9dcec', LC_HEAD_K=1.42, LC_HEAD_CY=0.55;   // mực viền · bóng phẳng · bề ngang đầu so với bề ngang thân · tâm mặt theo chiều cao ảnh
 const LC_BODY_K=0.85;                                         // bề dày thân vẽ = size × hệ số (anh giảm 15% bề ngang 13/11)
 const LC_DIVE_T=60;   // chui vào cổng 1s (anh dặn)
-const LC_BITE=50, LC_BITE_CD=30, LC_SPD_UP=1.05, LC_SPD_MAX=3, LC_STEP=5;   // (em tự đặt dame cắn, hồi cắn 0.5s/mục tiêu, trần ×3 tốc)
+const LC_BITE=60, LC_BITE_CD=30, LC_SPD_UP=1.05, LC_SPD_MAX=3, LC_STEP=5;   // (dame cắn 60: anh 24/12, trước 50 · em tự đặt hồi cắn 0.5s/mục tiêu, trần ×3 tốc)
 function _lcTh(f){ return f.size*LC_BODY_K*0.5; }                 // bán kính thân = đúng mép hình
 function _lcSkip(f){ return Math.ceil(f.size*1.3/LC_STEP); }      // số điểm vệt sát đầu là CỔ + ĐẦU, không tính là thân
 // điểm thân (bỏ khúc đầu) gần (x,y) nhất trong bán kính r, không có → null
@@ -170,7 +170,7 @@ function _lcSqueeze(f){
     if(inLane && along<hr+r){
       // 🐍 đầu húc (mỗi mục tiêu 0.5s/lần): bò nhanh thêm 5% — không dame, không hồi máu
       if(tick-(f._lcBite.get(v)??-999)>=LC_BITE_CD){
-        f._lcBite.set(v,tick);   // (anh 26/11: đầu húc trúng địch GÂY 50 dame — trước 15/11 bỏ dame, nay bật lại; vẫn không hồi máu) + bò nhanh thêm 5%
+        f._lcBite.set(v,tick);   // (anh 26/11: đầu húc trúng địch GÂY dame, 24/12: 60 — trước 15/11 bỏ dame, nay bật lại; vẫn không hồi máu) + bò nhanh thêm 5%
         v.takeDamage(LC_BITE,f);
         f._lcSpd=Math.min(LC_SPD_MAX,(f._lcSpd||1)*LC_SPD_UP);
         f._lcChompT=tick; floatTexts.push({x:f.x,y:f.y-f.size-16,text:'+5% SPD',color:'#fff59d',life:34});

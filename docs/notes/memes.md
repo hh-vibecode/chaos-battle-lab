@@ -140,6 +140,7 @@
 - ⏭️ Anh 30/11: SẮP TỚI mọi meme đều có KHUNG CUTSCENE trước chiêu quan trọng — Boxing Cat là bản thử. Mỗi meme VFX riêng (không chép khung tranh 4 tông này cho meme khác).
 
 ## 🐱 Loooong Cat làm lại (`loooongcat`, 13/11/2026) — khối `LC_*` / `_lc*` trong js/game.js (cạnh `_findClosestEnemy`)
+- 🦷 (anh 24/12) Dame cắn của đầu rắn 50 → **60** (`LC_BITE`). Trước khi đổi: 20 seed vs Chiyo-chichi, Chiyo thắng 15 nhưng không trận nào tụt tới 200 máu để ra thiên thạch.
 - ⭐ (24/12) HÌNH MỚI — anh: "thành dạng 2d khi chui vào cổng để khi thành rắn trông n đỡ sợ", "phần thân chui ra từ cổng hơn là đuôi để trông vừa khít". THAY toàn bộ phần hình bên dưới (ảnh lông LC_TAIL / BODY / HEAD đã xoá), cơ chế giữ nguyên.
   Chui (1s, `_lcDiveDraw`): vạch quét LCD biến mèo thật → mèo hoạt hình phẳng `LC_FULL` (0–20 nhịp) → nhảy lên miệng lỗ (–35) → tuột chân xuống lỗ (–60), thanh máu đi theo mèo (`_lcDivePos`).
   Rắn (`_lcDraw`): đầu 2D `LC_HEAD2` xoay theo hướng bò (cắn thì phồng 1 nhịp) + thân = 1 nét liền trắng phẳng viền mực, vệt lông neo theo ĐẦU nên thân trông như trượt ra khỏi lỗ. KHÔNG đuôi. Khúc sau vẽ đè khúc trước, cắt khúc ngay trước vòng chữ U (cắt ở đỉnh cua là hở viền).
