@@ -18,14 +18,17 @@ const AZ_COUNT_WIN=[[16.3,17.5],[18.05,19.05],[19.7,20.75]];   // đang đếm t
 const AZ_HAND=[[-0.33,-0.30],[0.20,-0.22],[-0.36,-0.07]];       // vị trí bàn tay đếm của từng lượt (tỉ lệ theo khung hình, chưa lật)
 const AZ_V=Array.from({length:AZ_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._azv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/azel/AZ_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
 const AZ_HIT=14, AZ_DROP=32, AZ_DROP_R=150, AZ_SPD=8.5;
+const AZ_VS_BX=0.6;   // ≈ −4.4 dB
 let azFx=[];
 const _azAllAudio=new Set();
 let _azId=0;
 function _azReset(){ azFx=[]; _azId=0; }
 // vị trí đang phát của clip (giây) — theo tiếng nếu đang phát, không thì theo đồng hồ game
 function _azClipT(f){ const a=f._azAudio; return (a && a!=='fail' && (!a.paused || a._mwHush)) ? (a.currentTime||0)%AZ_LEN : ((tick-(f._azT0||0))/60*AZ_RATE)%AZ_LEN; }
-function _azFrame(f){ return Math.floor(_azClipT(f)*AZ_FPS)%AZ_N; }
+function _azFrame(f){ if(_bxsDung(f)) return 48;   // 🥊 bị SMASH: khung lộ mặt, há mồm hoảng (khung khác hay giơ tay che kín mặt)
+  return Math.floor(_azClipT(f)*AZ_FPS)%AZ_N; }
 function _azStartAudio(f){ if(f._azAudio || f._azOff) return; f._azT0=tick; const a=AUDIO_SAMPLES['azel_beat']?.cloneNode(); if(!a){ f._azAudio='fail'; return; }
+  SND_MUSIC_BOOST.azel_beat=fighters.some(o=>o.type==='boxingcat')?AZ_VS_BX:1;   // 🎚️ (anh 24/12) đấu Boxing Cat: nhạc Azel hạ cho cân với nhạc Boxing
   a.loop=true; a.volume=0.9; a.playbackRate=AZ_RATE; _registerBgMusic(a,0.9); _mixRoute(a); a._azOwner=f; _azAllAudio.add(a); a.play().catch(()=>{}); f._azAudio=a; f._azBi=0; f._azCi=0; f._azLast=0; }
 function _azStop(f){ const a=f._azAudio; if(a && a!=='fail'){ _azAllAudio.delete(a); _stopLoopAudio(a); } f._azAudio=null; f._azOff=true; }
 function _azStopAll(){ for(const f of fighters) if(f._azAudio) _azStop(f); for(const a of _azAllAudio) _stopLoopAudio(a); _azAllAudio.clear(); }
@@ -119,7 +122,8 @@ function _azDrawUnder(){
 const _azH=(e,k)=>_skH((e.id||0)*7.13+k*3.71);
 const _azBolt=(x,y,a,len,w,seed,rgb)=>{ if(window.VfxGL && VfxGL.boltSet) VfxGL.boltSet(ctx,x,y,a,len,w,seed,{core:'#ffffff',rim:`rgb(${rgb})`,glow:`rgba(${rgb},0.35)`}); };
 // 🌀 bóp méo không gian quanh 1 điểm (crop canvas → shockwave shader → dán lại, mép mờ dần) — kiểu _floorFxRipple
-function _azWarp(x,y,R,ringR,amp){ if(!window.VfxGL || !VfxGL.fx) return; const cv=ctx.canvas, T=ctx.getTransform(), sc=Math.hypot(T.a,T.b)||1, p=T.transformPoint(new DOMPoint(x,y)), RR=Math.round(R*sc);
+function _azWarp(x,y,R,ringR,amp){ if(!window.VfxGL || !VfxGL.fx || (typeof bxDeath!=='undefined' && bxDeath && bxDeath.s)) return;   // SMASH của Boxing phóng máy 1→3 lần: vùng méo đổi cỡ từng khung, ngốn ~450 MB card đồ hoạ / khung (24/12)
+  const cv=ctx.canvas, T=ctx.getTransform(), sc=Math.hypot(T.a,T.b)||1, p=T.transformPoint(new DOMPoint(x,y)), RR=Math.round(R*sc);
   const x0=Math.max(0,Math.round(p.x-RR)), y0=Math.max(0,Math.round(p.y-RR)), w=Math.min(cv.width-x0,RR*2), h=Math.min(cv.height-y0,RR*2); if(w<8||h<8) return;
   const c=_azWarp.tmp||(_azWarp.tmp=document.createElement('canvas')); c.width=w; c.height=h; const g=c.getContext('2d'); g.drawImage(cv,x0,y0,w,h,0,0,w,h);
   const sp=RR*2.2, o=VfxGL.fx.shockwave(c,{x:p.x-x0,y:p.y-y0,time:ringR*sc/sp,speed:sp,amplitude:amp*sc,wavelength:RR*0.5,brightness:1.08}); if(!o) return; g.clearRect(0,0,w,h); g.drawImage(o,0,0);

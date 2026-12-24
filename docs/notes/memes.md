@@ -108,6 +108,15 @@
 - ⚠️ iCloud trên Mac: Desktop đồng bộ iCloud + "Optimize Mac Storage" → iCloud DỌN file của repo (cả .git) thành file rỗng tải-khi-cần → trang game mở treo, git/release treo.
   Kiểm: `find . -type f -flags +dataless | wc -l`; tải lại: `brctl download <file>` từng file. Đã khuyên anh tắt Optimize Mac Storage / chuyển repo ra khỏi Desktop.
 
+### 🥊💥 SMASH ≥1500 (anh 24/12 "mốc 1k5 làm lại effect với cutscene ngầu đét") · `js/boxingcat-smash.js` (`BXS*` / `_bxs*`)
+- Cú đấm ≥1500 có cảnh RIÊNG; 1000–1499 vẫn là khung ghép cũ. Dùng đúng mốc giờ `BXD` (phách You Say Run) → trận, seed, độ dài không đổi.
+- Góc máy: sân bị hút về nắm đấm (0–230ms) → chính diện gồng, mắt rực (→480) → nhịp dồn: nắm đấm phóng vào ống kính (→994) → nhìn chéo, nắm đấm lún vào mặt ĐỊCH THẬT, thân gợn sóng (→1508) → về sân: luồng khí nén xé sau lưng địch → lặng mất màu → BÙM, sàn tan, cột lốc khoét trời.
+- Nhân vật: 4 tư thế GPT vẽ theo ảnh gốc, chất ảnh thật (`BX_S_A/B/F/D.webp`). Hiệu ứng = shader méo khung hình thật (`BXS_FS`), không nét vẽ.
+- Bài học: điểm chạm đo trên chính ảnh địch ở tầm ĐẦU, lấy số GIỮA các hàng (lấy mép ngoài cùng thì dính bàn tay giơ ra → đấm hụt) · ảnh phải giải nén + vẽ mờ trước 1 nhịp, không thì khung đầu mỗi góc máy thiếu nhân vật.
+- Địch bị SMASH đứng yên 1 khung (`_bxsDung`, chỉ phần vẽ). Azel dùng khung 48 (lộ mặt, há mồm) vì khung khác hay giơ tay che mặt.
+- 🛑 RAM: hiệu ứng méo khung có cỡ tính theo mức phóng máy (`_azWarp`…) + cảnh phóng nhanh = card đồ hoạ xin lại mảng lớn mỗi khung (~450 MB / khung, máy quay bị dừng). Cảnh mới phóng máy mạnh → tắt các hiệu ứng đó trong lúc phóng; shader của cảnh dùng khung WebGL RIÊNG cỡ cố định (`_bxsGl`), không dùng chung `VfxGL.shader`.
+- 🔊 (anh 24/12) You Say Run 0.8 → 0.96 (+20%). Nhạc Azel hạ còn 60% khi đấu Boxing Cat (`AZ_VS_BX` js/game/16-azel.js; máy quay đọc `SND_MUSIC_BOOST.azel_beat`).
+
 ### 💀 DEATH PUNCH ≥1000 — LÀM LẠI 30/11 (Windows) · khối `BXD*` / `_bxd*` / `_bxDeath*` trong js/game.js · clip VFX Lab `lab-bxdeath`
 - Anh chê bản Mac 29/11 "xấu vì dùng form sẵn" (khung chữ DEATH, nổ nấm Blender, ô sàn vẽ bằng code — trái luật skill hoat-hoa-vfx). Anh chỉ lấy ĐÚNG đoạn 4.0–5.5s mẫu Pinterest 409053578669939911.
 - Cutscene ngay trên GÓC NHÌN SÂN 1vs1 (anh: "phù hợp với góc nhìn từ sân đấu"), máy đẩy sát 2 con: ① tâm ngắm nét cọ 0.46s (sân tối, Boxing Cat bóng trắng)

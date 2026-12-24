@@ -130,8 +130,10 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   const rc = await pg.evaluate(() => { const r = document.getElementById('arena').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
   const tmpV = OUT + '.video.mp4';
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(OFPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${VW}:${VH}:flags=lanczos`, ...VENC, '-pix_fmt', 'yuv420p', '-r', String(OFPS), tmpV], { stdio: ['pipe', 'inherit', 'inherit'] });
-  let i = 0, hold = 0, kc = -1;
+  let i = 0, hold = 0, kc = -1, tua = false;
   for (;;) {
+    // ⏩ (24/12) quay 1 đoạn: chưa tới gần đoạn đó thì KHÔNG VẼ (như sim.js, trận vẫn y hệt) → tới nơi trong vài giây, không tích RAM cả trận
+    if (KH) { const cho = i < Math.floor(KH[0] * FPS / OFPS) - 90; if (cho !== tua) { tua = cho; await pg.evaluate(t => { for (const k of ['drawImage', 'fill', 'stroke', 'fillRect', 'strokeRect', 'fillText', 'strokeText', 'putImageData']) { if (t) ctx[k] = () => {}; else delete ctx[k]; } }, cho); } }
     const fin = await pg.evaluate(STEP, { n: 1, FPS, stopAt: Math.round(TAIL * FPS), DOMAIN }); if (fin === null) { await new Promise(r => setTimeout(r, 15)); continue; }   // 👥 Team Battle đang nạp ảnh quân mới: không chụp
     i++;
     // 🎞️ game chạy 1 tick/khung (luật game = 60 tick/s) → GIẢ LẬP luôn 60, video xuất OFPS (mặc định 50 — anh chốt 3/11): chỉ chụp khung nào sang ô 1/50s mới (bỏ đều 1/6)
@@ -143,7 +145,7 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
   if (KH) { fs.renameSync(tmpV, OUT); await br.close(); srv.close(); console.log(`🩹 ${OUT}: khung ${KH[0]}–${KH[1]} · mất ${((Date.now() - T0) / 1000).toFixed(0)}s`); process.exit(0); }
-  const res = await pg.evaluate(RESULT), info = await pg.evaluate(() => ({ aud: __aud, lufs: SND_LUFS, music: [...SND_MUSIC], mc: fighters.some(f => f.type === 'morsecat') ? localStorage.getItem('cbs_mc_said') : null }));
+  const res = await pg.evaluate(RESULT), info = await pg.evaluate(() => ({ aud: __aud, azel: SND_MUSIC_BOOST.azel_beat || 1, lufs: SND_LUFS, music: [...SND_MUSIC], mc: fighters.some(f => f.type === 'morsecat') ? localStorage.getItem('cbs_mc_said') : null }));
   { const tl = await pg.evaluate(() => window.__tl || null); if (tl) { fs.writeFileSync(OUT + '.tl.json', JSON.stringify(tl)); console.log(`📈 dòng thời gian trận → ${path.basename(OUT)}.tl.json (${tl.length} khung)`); } }   // --inject tools/x/tl-inject.js (cho short-open.py)
   if (info.mc) { fs.writeFileSync(MC_SAID_F, JSON.stringify(JSON.parse(info.mc), null, 1)); console.log('📡 Morse Cat: đã nhớ câu đã gõ → tools/x/morse-said.json'); }
   if (LEAN) { const miss = await pg.evaluate(() => { const on = new Set(ASSETS.status().active); return [...(window.__leanMiss || [])].filter(g => !on.has(g)); }).catch(() => []); if (miss.length) console.log('⚠️ --lean thiếu nhóm ảnh:', miss.join(','), '→ thêm vào --lean rồi quay lại'); }
@@ -159,7 +161,7 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
     g *= music.has(a.key) ? 1 : a.vol * a.loud * a.duck;
     if (!music.has(a.key) && DUCKS.some(d => a.t > d.t + 1e-6 && a.t < d.t + d.dur)) g *= 0.3;
     const f = path.join(ROOT, a.path); if (!fs.existsSync(f) || a.end - a.t <= 0.02) continue;
-    plan.push({ f, t: a.t, end: a.end, ct: a.ct, loop: a.loop, rate: a.rate, keep: music.has(a.key), duck: BG_DUCK.has(a.key), g: g * 0.8 * (BG_LEVEL[a.key] || 1) }); }   // nhạc: theo ĐÚNG tốc thật (hình bám nhạc theo tốc này, vd Azel ×1.15) + giữ cao độ như Chrome
+    plan.push({ f, t: a.t, end: a.end, ct: a.ct, loop: a.loop, rate: a.rate, keep: music.has(a.key), duck: BG_DUCK.has(a.key), g: g * 0.8 * (BG_LEVEL[a.key] || 1) * (a.key === 'azel_beat' ? info.azel : 1) }); }   // nhạc: theo ĐÚNG tốc thật (hình bám nhạc theo tốc này, vd Azel ×1.15) + giữ cao độ như Chrome
   const planF = OUT + '.plan.json', wav = OUT + '.mix.wav'; fs.writeFileSync(planF, JSON.stringify({ dur: END, plan }));
   execFileSync('python3', [path.join(__dirname, 'mix-plan.py'), planF, wav], { stdio: 'inherit' });
   // 🔉 (anh 24/11) CÂN ĐỘ TO: trận dồn nhiều tiếng từng ra −8 LUFS (Commeowder 190 tiếng — bẹp tiếng, loa laptop rè; YouTube cũng tự hạ mọi video về −14)

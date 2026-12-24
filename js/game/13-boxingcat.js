@@ -171,10 +171,11 @@ function _bxIsleDraw(){ const I=bxIsle, u=W/480, AT=_AT(); if(!_floorCache || _f
   ctx.fillStyle=AT.ledge; ctx.save(); ctx.translate(0,u*3); smooth(top,true); ctx.fill(); ctx.restore();   // gờ dày của mảnh sân
   ctx.save(); smooth(top,true); ctx.clip(); ctx.drawImage(F.c,-F.ML,-F.MT,W+F.ML*2,H+F.MT+F.MB); ctx.restore();   // mặt trên = đúng hoạ tiết sàn
   ctx.strokeStyle='rgba(20,12,30,0.8)'; ctx.lineWidth=u*1.4; smooth(top,true); ctx.stroke(); ctx.restore(); }
-function _bxDeathStart(f,u,dmg,a,hx,hy){ _bxdPlateLoad();
+function _bxDeathStart(f,u,dmg,a,hx,hy){ _bxdPlateLoad(); _bxsLoad();
   const others=fighters.filter(o=>!o.dead && o!==f && o!==u);
   bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},mir:u.x<f.x,eS:u._lastSprite?{...u._lastSprite}:null,   // eS: ảnh đối thủ lúc bị đấm → vẽ vào ô bao cát của khung ghép
     island:dmg>=(u.hp||0) && !others.length && !duoCtx && !ffa3Ctx && !fanCtx && !bossCtx};   // 🏝️ 1vs1 kết liễu: chấn vỡ CẢ SÂN, chỉ còn Boxing Cat trên 1 mảnh sân · mir: Boxing Cat bên phải → lật khung ghép
+  bxDeath.s=dmg>=BXS_DMG;   // 🥊💥 (anh 24/12) ≥1500: cảnh SMASH riêng (js/boxingcat-smash.js)
   _bxChgStop(f);
   // 🎵 (anh 30/11 "phát cho tới hết, cho tới khi dừng hẳn") cú này KẾT THÚC TRẬN → đoạn cao trào You Say Run (bx_ysr_drop 19s) phát HẾT FILE, không bị cắt,
   //    qua cả lúc hết trận (stopAllBattleMusic(true) giữ lại — như nhạc theme Friend), chỉ tắt khi ra menu / vào trận mới.
@@ -187,16 +188,19 @@ function _bxDeathTick(){ if(bxIsle && bxIsle.f && !bxIsle.f.dead){ const f=bxIsl
   if(ms<BXD.thaw) battleFreezeTimer=Math.max(battleFreezeTimer,2);
   const at=(k,t,fn)=>{ if(!E[k] && ms>=t){ E[k]=true; fn(); } };
   at('aim',0,()=>playSample('se_charge',0.7,BXD.blk/1000));
-  at('blk',BXD.blk,()=>{ playSample('cine_strongpunch',1.0); playSample('ed_hit5',0.7,0.3); f.actionState='attack'; f.actionTimer=200; });
-  at('zap',BXD.toon,()=>playSample('bc_zap',0.5,(BXD.white-BXD.toon)/1000));
+  if(D.s){ if(ms<BXS.cut) f._bxHk=1;   // vẫn dáng gồng, mắt rực
+    at('lao',BXD.toon,()=>playSample('se_whoosh_fast',1.0)); at('cam',BXS.hit,()=>{ playSample('cine_strongpunch',1.0); playSample('se_super_hit',1.0); playSample('se_impact_stop',0.8); }); at('gio',BXD.white,()=>playSample('se_big_explode',0.7,0.5)); }
+  at('blk',BXD.blk,()=>{ if(D.s){ f.actionState='attack'; f.actionTimer=200; return; } playSample('cine_strongpunch',1.0); playSample('ed_hit5',0.7,0.3); f.actionState='attack'; f.actionTimer=200; });
+  at('zap',BXD.toon,()=>{ if(!D.s) playSample('bc_zap',0.5,(BXD.white-BXD.toon)/1000); });
   at('wht',BXD.white,()=>playSample('bx_pu_smash',1.0));   // 💥 phách 2: cú SMASH của "Plus Ultra" (đã tách giọng, anh 30/11) — thay se_super_hit
   at('wave',BXD.wave,()=>{ playSample('se_shockwave',1.0,1.0); _sndRngKeep('kn_boom_low');   // (anh 30/11) sóng âm TRƯỚC — chỉ tiếng sóng, bỏ tiếng ầm kn_boom_low để BÙM sau mới là cú nổ to
    // ③ SÓNG ÂM đi trước: bóp méo + vòng toả nhanh + rung lắc — sân còn nguyên
-    bxFx.push({k:'p',x:D.x,y:D.y,fx:f.x,fy:f.y,a:D.a,tier:4,t:0,T:60,R:f.size*2.6,sd:tick,nd:1}); });
+    if(!D.s) bxFx.push({k:'p',x:D.x,y:D.y,fx:f.x,fy:f.y,a:D.a,tier:4,t:0,T:60,R:f.size*2.6,sd:tick,nd:1}); });
   if(ms>=BXD.wave && ms<BXD.still && tick%3===0){ const k=(ms-BXD.wave)/(BXD.still-BXD.wave); addShake(Math.round(4+12*(1-k)),4); }   // 🫨 rung lắc liên tục màn + sân, mạnh rồi dịu (dur < str-2 → không bật loé trắng mặc định)
   at('boom',BXD.boom,()=>{ playSample('bx_boom',1.0); playSample('bx_pu_boom',0.9);   // ⑤ BÙM phách 4 (anh 30/11 "nổ khác lực hơn"): bx_boom = super-explosion + nuke-bomb (myinstants) trộn 2 lớp, KHÔNG chuẩn hoá (to ngang nhạc) + đuôi va chạm Plus Ultra
    // ⑤ BÙM
-    bxQuake.push({x:D.x,y:D.y,t:0,f}); addShake(24,40); koZoom=Math.max(koZoom,0.6);
+    if(D.s) bxSmash={t0:D.t0+BXD.boom,f,x:D.x,y:D.y,dai:D.island?3.6:1.6};   // 🌪️ vòm nổ + cột lốc áp suất
+    if(!D.s || !D.island) bxQuake.push({x:D.x,y:D.y,t:0,f}); addShake(24,40); koZoom=Math.max(koZoom,0.6);
     if(D.island && !u.dead){   // 🏝️ SÀN VỠ lần lượt từ tâm ra (mảnh cắt từ chính mặt sàn, rơi xuống vũ trụ, không liền lại) — sàn + móng + rào biến mất, chỉ còn NỀN + mảnh dưới chân Boxing Cat
       const K={x:f.x,y:f.y+f.size*0.55,r:f.size*1.45};   // mảnh sân giữ lại: dưới chân Boxing Cat SAU cú lao
       _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:K}); f.vx=0; f.vy=0; _susEject(u,f);
@@ -230,7 +234,7 @@ function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.n
   if(!D.lg){ const S=f._lastSprite; if(S && S.img===BX_FR[24]){ const L=_bxdLocal(f), p=L.transformPoint(new DOMPoint((BXD_FIST[0]-0.5)*S.dw,(BXD_FIST[1]-0.5)*S.dh)); D.lg={x0:f.x,y0:f.y,dx:x-p.x,dy:y-p.y,t:ms}; } }
   if(D.lg && ms<BXD.boom){ const k=_bxdE((ms-D.lg.t)/BXD_LUNGE); f.x=D.lg.x0+D.lg.dx*k; f.y=D.lg.y0+D.lg.dy*k; f.vx=0; f.vy=0; }
   const es=e.size||40;
-  if(ms<BXD.white || ms>=BXD.boom) return;   // ① khung ghép phủ màn: vẽ ở _bxDeathScreen
+  if(D.s || ms<BXD.white || ms>=BXD.boom) return;   // ① khung ghép phủ màn: vẽ ở _bxDeathScreen
   if(ms<BXD.wave){ ctx.save(); ctx.fillStyle='#fff'; BIG();   // ② khung TRẮNG + vệt quệt đen theo hướng đấm, địch bóng đen bị đẩy đi
     for(let i=4;i>=0;i--){ ctx.globalAlpha=i?0.18:1; _bxdSil(e,'#000',1,Math.cos(a)*es*0.5*(1-i*0.25),Math.sin(a)*es*0.5*(1-i*0.25)); } ctx.globalAlpha=1; ctx.fillStyle='#000';
     for(let i=0;i<11;i++){ const off=(_bxH(i+70)-0.5)*es*5, L=es*(1.2+2.6*_bxH(i+71)), cx=x-Math.cos(a)*es*(0.6+1.8*_bxH(i+72))-Math.sin(a)*off, cy=y-Math.sin(a)*es*(0.6+1.8*_bxH(i+72))+Math.cos(a)*off;
@@ -246,7 +250,7 @@ function _bxDeathWorld(){ const D=bxDeath; if(!D) return; const ms=performance.n
 }
 // ① khung ghép phủ kín màn (toạ độ màn hình) — Boxing Cat bên phải địch thì lật ngang
 //    + ĐỐI THỦ THẬT vào ô bao cát cũ (anh 30/11 "thay bao cát thành đối thủ"): BX_DP.json ghi từng khung {c tâm, s rộng, kiểu, bảng màu} → tô 1 lần / kiểu, vẽ đúng ô
-function _bxDeathScreen(){ const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0; if(ms<BXD.white) _khoDraw('bx-baocat',ms,D); }
+function _bxDeathScreen(){ if(bxSmash) _bxsAfter(); const D=bxDeath; if(!D) return; const ms=performance.now()-D.t0; if(D.s){ _bxsScreen(D,ms); return; } if(ms<BXD.white) _khoDraw('bx-baocat',ms,D); }
 // 📦 vẽ 1 khung tiêu bản kho (toạ độ màn hình, phủ kín màn): D = {mir lật ngang, eS ảnh đối thủ, art bộ đệm tô} — dùng chung cho mọi meme / cutscene
 function _khoDraw(id,ms,D){
   const K=_khoLoad(id); if(!K) return; const fi=Math.min(K.n-1,Math.floor(ms/1000*K.fps)), im=K.plates[fi]; if(!im || !im.naturalWidth) return;
@@ -288,7 +292,7 @@ function _bxdEnemyArt(D,sl){ const key=sl.style+'|'+(sl.pal||[]).join(';')+'|'+(
   return D.art[key]={c,bw,bh,pad}; }
 function _bxTick(f){   // gọi trong doAbility
   const B=f._bx||(f._bx={st:'wait',t:BX_START,inc:BX_INC0,dmg:BX_BASE,w:0});
-  _bxdPlateLoad();   // 💀 tải sẵn 36 khung ghép DEATH PUNCH
+  _bxdPlateLoad(); _bxsLoad();   // 💀 tải sẵn 36 khung ghép DEATH PUNCH + 4 tư thế SMASH
   _bxMusic(f);
   if(B.st==='wait'||B.st==='rest'){ if(--B.t<=0){ B.st='warm'; B.dmg=BX_BASE; B.w=0; } return; }
   if(f._bxT0===undefined) f._bxT0=tick;
@@ -323,7 +327,7 @@ function _bxMusic(f){ if(f._bxFin && !bxDeath && fighters.some(o=>!o.dead && o.t
   if(f._bxMus){ try{ f._bxMus.pause(); _longSfx.delete(f._bxMus); }catch(e){} f._bxMus=null; }
   if(want && want!=='nos') _bxChgStop(f);   // You Say Run / nhịp dồn vào → tắt tiếng gồng, không chồng 2 bài
   f._bxMusK=want; if(!want) return;
-  const a=playSample(want==='nos'?'bx_nostalgia':want==='ysr'?'bx_ysr':'bx_ysr_drop', want==='nos'?0.55:0.8); if(!a) return;
+  const a=playSample(want==='nos'?'bx_nostalgia':want==='ysr'?'bx_ysr':'bx_ysr_drop', want==='nos'?0.55:0.96); if(!a) return;   // (anh 24/12) You Say Run to thêm 20%: 0.8 → 0.96
   if(want==='drop'){ try{ a.currentTime=Math.max(0,BXD_DROP-(BXD.toon-(performance.now()-bxDeath.t0))/1000); }catch(e){} if(f._bxFin) _bxEndMus=a; } else a.loop=true;
   try{ _longSfx.add(a); }catch(e){} f._bxMus=a; }
 // dịch chuyển tới điểm trên sân XA mọi địch nhất (lưới 7×7 trong lòng sân, lấy điểm có khoảng cách tới địch gần nhất là lớn nhất)

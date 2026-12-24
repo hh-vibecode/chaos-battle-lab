@@ -5511,7 +5511,7 @@ class Fighter {
     const _noWalk=(this.type==='ricardo'&&this.ricardoDanceTimer>0)||this.dead||this.type==='scootercat'||(this.type==='unchillguy'&&(_urOn(this)||_ukOn(this)));   // 🦴 gắn khớp: chân tự guồng, không nhún cả ảnh   // 🛵 xe chạy chứ không bước
     const _bAmpMax=s*0.16;
     let _bounce=0;
-    const _hcc=_hardCC(this);
+    const _hcc=_hardCC(this)||_bxsDung(this);
     if(!_noWalk){
       this._walkPhase=(this._walkPhase||0)+Math.min(0.62,_spd*0.085);
       _bounce=_hcc?0:Math.abs(Math.sin(this._walkPhase))*Math.min(_bAmpMax,_spd*1.1);
@@ -5702,7 +5702,7 @@ class Fighter {
       if(this._bxTk!==tick){ this._bxTk=tick; if(!_bxCC){ if(_bxw || this._bxA%_bxL!==0) this._bxA++; else this._bxA=0; } }
       let _bxT=this._bxA%_bxL, _bxI=0; while(_bxI<BX_DUR.length-1 && _bxT>=BX_DUR[_bxI]){ _bxT-=BX_DUR[_bxI]; _bxI++; }   /* khung nét giữ lâu, khung nhoè lướt nhanh */ img=BX_FR[_bxI].naturalWidth?BX_FR[_bxI]:BX_FR[0];
       if(_bxHoldK(this)>0 && BX_FR[BX_HOLD_FR].naturalWidth) img=BX_FR[BX_HOLD_FR];   // 💪 ≥800: thôi đấm gió, ĐỨNG YÊN dáng tụ lực tới lúc chạm địch (anh 30/11)
-      if(bxDeath && bxDeath.f===this) img=BX_FR[24];   // 💀 DEATH PUNCH: ĐỨNG HÌNH ở khung ĐANG TUNG ĐẤM (BX_V_25, anh chỉ 30/11) suốt cutscene — bóng / toon chụp đúng dáng này
+      if(bxDeath && bxDeath.f===this) img=BX_FR[bxDeath.s && performance.now()-bxDeath.t0<BXS.cut ? BX_HOLD_FR : 24];   // 💀 DEATH PUNCH: ĐỨNG HÌNH ở khung ĐANG TUNG ĐẤM (BX_V_25, anh chỉ 30/11) suốt cutscene — bóng / toon chụp đúng dáng này
     } else if(this.type==='slapcat' && (this._slapFreeze||0)>0){
       // 🐈 CHỈ chạy animation trong đúng 0.5s lúc vả (avatar → Khung 2 → Khung 3, chạy hết đúng 1 lượt).
       // Ngoài lúc đó đứng yên ở avatar như mọi meme bình thường.
@@ -5886,7 +5886,7 @@ class Fighter {
     if(this.type==='sans') this._sxImg=img;   // 💀 ảnh cho khung phim 24 bước + bóng mờ lách đạn
     if(this.type==='duolingo'){ const _e=_duoPick(this); if(_e.im && _e.im.naturalWidth) img=_e.im; }   // 🦉 dạng theo đồng hồ học muộn
     // 🧊 bị đóng băng (hard CC): giữ NGUYÊN ảnh lúc bị đóng — không đổi dáng/ảnh tấn công, ảnh động cũng đứng ở 1 khung (xem _frzIdx)
-    if(_hardCC(this)){ if(!this._frzSel) this._frzSel=img; else img=this._frzSel; } else this._frzSel=null;
+    if(_hardCC(this)||_bxsDung(this)){ if(!this._frzSel) this._frzSel=img; else img=this._frzSel; } else this._frzSel=null;
     if(img){
       // Ricardo: thu nhỏ avatar lúc tấn công 15% | Screaming Marmot: GIF hét phóng to thêm 95% (1.5x rồi +30% nữa)
       if(_FR_TYPES.has(this.type) && (this._frBites||0)>0 && !((img._frames||1)>1)) img=_frBloody(img,Math.min(6,this._frBites));
@@ -5941,7 +5941,7 @@ class Fighter {
         // 🧊 bị Mlem Cat đóng băng → ĐỨNG HÌNH ở đúng khung lúc bị đóng (ảnh động không chạy tiếp; không thì lớp tuyết
         //    dựng theo cả tấm sheet đổi theo từng khung → nháy liên tục như tia sét)
         let _gI=_gIdx;
-        if(_hardCC(this)){ if(this._frzImg!==img){ this._frzImg=img; this._frzIdx=_gIdx; } _gI=this._frzIdx%img._frames; }
+        if(_hardCC(this)||_bxsDung(this)){ if(this._frzImg!==img){ this._frzImg=img; this._frzIdx=_gIdx; } _gI=this._frzIdx%img._frames; }
         else this._frzImg=null;
         const asp=_gFw/_gFh;
         if(asp>=1){ dw=_d; dh=_d/asp; } else { dh=_d; dw=_d*asp; }
