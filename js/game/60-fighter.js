@@ -5504,7 +5504,7 @@ class Fighter {
     if(this.type==='snoozecat' && this._snDream==='hell' && snDream && snDream.t>=0){ const _w=tick*0.42; offX+=Math.sin(_w)*s*0.1+Math.sin(tick*2.1)*s*0.025; offY+=Math.abs(Math.sin(_w*1.3))*-s*0.05; rotation+=Math.sin(_w)*0.16+Math.sin(tick*1.7)*0.03; }   // 😴 ác mộng: giãy giụa, vặn mình qua lại (anh 18/11)
     if(this===koWinner && !this.dead && !(saWin && saWin.f===this) && !(hmWin && (hmWin.f===this || hmWin.fr===this)) && !(psCine && psCine.f===this) && this.type!=='depressedcat' && this.type!=='unchillguy'){   // (Arbiter / Hamster / Depressed Cat / Unchill Guy thắng: không nhảy)
       const _vt=Date.now();
-      offY -= Math.abs(Math.sin(_vt/170))*s*0.55;
+      offY -= Math.abs(Math.sin(_vt/170))*s*0.55;   this._winHop=Math.min(1,(this._winHop||0)+0.09);   // 🩸 (24/12) thanh máu nâng lên trên đỉnh cú nhảy rồi đứng yên, không đè mặt
       rotation += Math.sin(_vt/140)*0.13;
       scaleX *= 1+0.05*Math.sin(_vt/120); scaleY *= 1-0.04*Math.sin(_vt/120);
     }
@@ -7402,7 +7402,7 @@ class Fighter {
     const _mH=2*barSize*_visK(), _px=!_duoHudOn() && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=_duoHudOn() || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
     const _lcDv=this.type==='loooongcat' ? _lcDivePos(this) : null;   // 🐱 Long Cat đang chui cổng: thanh máu đi theo hình mèo
-    const _hy=_lcDv ? _lcDv.y-this._lcGhost.dh*0.5-22 : _gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6,Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _hy=_lcDv ? _lcDv.y-this._lcGhost.dh*0.5-22 : _gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6,Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this===koWinner?s*0.55*(this._winHop||0):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
