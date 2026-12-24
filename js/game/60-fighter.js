@@ -6006,7 +6006,7 @@ class Fighter {
         ctx.drawImage(_au.cv, -_pw/2, -_ph/2 - dh*0.03*(1+Math.sin(tick*0.25)), _pw, _ph);
         ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.25+0.15*Math.sin(tick*0.25); ctx.drawImage(_au.cv, -_pw/2, -_ph/2, _pw, _ph); ctx.restore();
       }
-      if(!(fanCtx && this.slotIdx===0) && !(saWin && saWin.f===this) && !(hmWin && (hmWin.f===this || hmWin.fr===this)) && !(psCine && psCine.f===this) && !(this.type==='loooongcat' && (this._lcTrail || this._lcDiveT!==undefined)) && !(this.type==='friendeldritch' && this._feForm===3)){   /* 🧬 form 3: nửa dưới mờ nhìn xuyên nền — viền màu đội lộ thành dải đỏ (anh 01/12) → bỏ, ảnh đã có viền trắng riêng */   // (cảnh "Pathetic." của Arbiter: bỏ viền đội) · 🐱 Loooong Cat vẽ cả con ở _lcDraw, viền theo avatar sẽ thành mảng màu đè lên đầu
+      if(!(fanCtx && this.slotIdx===0) && !(saWin && saWin.f===this) && !(hmWin && (hmWin.f===this || hmWin.fr===this)) && !(psCine && psCine.f===this) && !(this.type==='loooongcat' && (this._lcTrail || this._lcDiveT>0)) && !(this.type==='friendeldritch' && this._feForm===3)){   /* 🧬 form 3: nửa dưới mờ nhìn xuyên nền — viền màu đội lộ thành dải đỏ (anh 01/12) → bỏ, ảnh đã có viền trắng riêng */   // (cảnh "Pathetic." của Arbiter: bỏ viền đội) · 🐱 Loooong Cat vẽ cả con ở _lcDraw, viền theo avatar sẽ thành mảng màu đè lên đầu
         if(this.type==='unchillguy') _uqKhi(this,img,dw,dh);   // 🩸 sát khí đỏ quanh người, đậm dần theo số lần gây dame
         const _mir = _rimMirror(this), _tc = MEME_RIM_SOLO && !_mir && !(duoCtx||ffa3Ctx) ? ((this.type==='unchillguy' && _uqVien(this)) || 'rgba(255,255,255,0.92)') : _teamColor(this.team);
         // 👥 2vs2: viền team tô đậm + toả sáng mạnh hơn hẳn để phân biệt rõ 2 đội (4 người cùng lúc, dễ rối)
@@ -6022,9 +6022,10 @@ class Fighter {
       }
       // 🧩 ghi lại ẢNH ĐANG HIỆN để lúc chết cắt ra thành mảnh vỡ đúng hình này (xem _spawnDeathShards)
       this._lastSprite={img, sx:_sx, sy:_sy, sw:_sw, sh:_sh, dw, dh, fl:!!facingLeft, xf:ctx.getTransform()};   // fl = đang vẽ lật ngang · xf = phép biến đổi THẬT lúc vẽ thân (dời / nhún / co giãn / xoay / lật) → bóng & toon của DEATH PUNCH trùng khít
+      if(this.type==='loooongcat' && this._lcTrail && LC_IMG.HEAD2.naturalWidth){ const _h=LC_IMG.HEAD2, _w=this.size*LC_BODY_K*LC_HEAD_K; this._lastSprite={img:_h,sx:0,sy:0,sw:_h.naturalWidth,sh:_h.naturalHeight,dw:_w,dh:_w*_h.naturalHeight/_h.naturalWidth,fl:false,xf:ctx.getTransform()}; }   // 🐍 đã thành rắn 2D: chết thì vỡ ra từ cái đầu 2D, không phải mèo thật
       // 🐱 LOOOONG CAT: cả con mèo đã được VẼ KÉO DÀI dọc thân rắn ở khối riêng (xem chỗ vẽ _lcTrail),
       // nên ở đây không vẽ lại sprite nữa, không thì thành 2 cái đầu chồng nhau.
-      const _lcRibbon = (this.type==='loooongcat' && (this._lcTrail || this._lcDiveT!==undefined));   // đang chui cổng / đã thành rắn: không vẽ ảnh đứng
+      const _lcRibbon = (this.type==='loooongcat' && (this._lcTrail || this._lcDiveT>0));   // đang chui cổng / đã thành rắn: không vẽ ảnh đứng
       // ⭐ FAN BATTLE: con của FAN không phải meme thường mà là NGƯỜI BÌNH LUẬN — vẽ thành QUẢ BÓNG tròn,
       // bên trong là ảnh đại diện của họ (cắt tròn, phủ kín), viền màu đội + chút ánh sáng cho ra khối cầu.
       // Không dùng _stickerMask ở đây: ảnh đại diện là ảnh vuông bình thường, cắt nền sẽ ăn mất mặt người.
@@ -7400,7 +7401,8 @@ class Fighter {
     const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : (this._feBomb && this._feBomb.ph==='chg' && this._feBomb.S0) ? this._feBomb.S0 : (this.type==='unchillguy' && this._uc && this._uc.form) ? (this._uc.S0||s) : s;   // 🐺 chaos to gấp đôi nhưng thanh máu giữ cỡ thường, không che mặt · 💣 Giant Friend tụ bom: hitbox phình ×1.7 nhưng thanh máu giữ cỡ cũ
     const _mH=2*barSize*_visK(), _px=!_duoHudOn() && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=_duoHudOn() || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
-    const _hy=_gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6,Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _lcDv=this.type==='loooongcat' ? _lcDivePos(this) : null;   // 🐱 Long Cat đang chui cổng: thanh máu đi theo hình mèo
+    const _hy=_lcDv ? _lcDv.y-this._lcGhost.dh*0.5-22 : _gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6,Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
@@ -7579,8 +7581,8 @@ class Fighter {
     if(this._hpTrail===undefined) this._hpTrail=this.hp;   // vệt sáng tụt từ từ phía sau (kiểu fighting game)
     if(this._hpTrail>this.hp) this._hpTrail-=Math.max(1.5,(this._hpTrail-this.hp)*0.10);
     if(this._hpTrail<this.hp) this._hpTrail=this.hp;
-    this._hbLast={x:this.x, hy:_hy, bw, h:hbH, n:hbN};   // ♾️ nhớ vị trí thanh máu (Infinite Void vẽ lại thanh máu trên lãnh địa)
-    _hpBarPaint(this.x,_hy,bw,hbH,{hp:this.hp, max:this.maxHp, trail:this._hpTrail, num:hbN, sh:this._wzShield||0, ncol:(this.hp>this.maxHp || (this._wzShield||0)>0)?'#bbdefb':'#ffffff',   // vượt máu tối đa (khiên, vd Maxwell ăn steak): số xanh nhạt + đoạn xanh nối thêm
+    this._hbLast={x:_lcDv?_lcDv.x:this.x, hy:_hy, bw, h:hbH, n:hbN};   // ♾️ nhớ vị trí thanh máu (Infinite Void vẽ lại thanh máu trên lãnh địa)
+    _hpBarPaint(_lcDv?_lcDv.x:this.x,_hy,bw,hbH,{hp:this.hp, max:this.maxHp, trail:this._hpTrail, num:hbN, sh:this._wzShield||0, ncol:(this.hp>this.maxHp || (this._wzShield||0)>0)?'#bbdefb':'#ffffff',   // vượt máu tối đa (khiên, vd Maxwell ăn steak): số xanh nhạt + đoạn xanh nối thêm
       shield:Math.min(1,Math.max(0,this.hp-this.maxHp)/this.maxHp+((this._wzShield||0)>0?this._wzShield/this.maxHp:0)),   // + khiên Wizard lúc hô YSNP
       col:(this.type==='catexe' && _cxNR(this)) ? '#1e5bff' : ffa3Ctx ? _teamColor(this.team) : _hpCol(this.hp/this.maxHp)});
     if(!_gcBigBar) _cdPaint(this,bx,_hy+hbH+hbH*0.45,bw);   // ⏱️ thanh hồi chiêu

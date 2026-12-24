@@ -341,7 +341,7 @@ huhcat: [
   bananacat:   [{ field:'attackAvatarUrl', label:'Đánh thường', emoji:'👊', color:'#42a5f5' }],
   suscat:      [{ field:'attackAvatarUrl', label:'Đánh thường', emoji:'👊', color:'#42a5f5' }],
   nyancat:     [{ field:'attackAvatarUrl', label:'Đánh thường', emoji:'👊', color:'#42a5f5' }],
-  loooongcat:  [], // con rắn vẽ từ 3 ảnh dựng sẵn LC_TAIL/BODY/HEAD (assets/img/loooongcat), không cho upload tư thế
+  loooongcat:  [], // con rắn 2D: đầu LC_HEAD2 + thân vẽ bằng code (js/game/56-loooongcat.js), không cho upload tư thế
   flyingcat:   [{ field:'attackAvatarUrl', label:'Đánh thường', emoji:'👊', color:'#42a5f5' }],
   snoozecat:   [{ field:'attackAvatarUrl', label:'Đánh thường', emoji:'👊', color:'#42a5f5' }],
   depressedcat:[{ field:'attackAvatarUrl', label:'Đánh thường', emoji:'👊', color:'#42a5f5' }],
