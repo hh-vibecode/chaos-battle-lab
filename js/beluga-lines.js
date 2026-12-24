@@ -56,6 +56,11 @@ const BL_SIT = {
     { when: e => mtPieces.some(p => p.own === e && !p.gone && p.t === 'N'), say: ['is that a horse or a knight'] },
     { when: e => mtPieces.some(p => p.own === e && !p.gone && p.t === 'Q'), say: ['pls dont move the queen at me'] },
   ],
+  lasercat: [
+    { when: e => typeof lzBeams !== 'undefined' && lzBeams.some(b => b.f === e), say: ['ow ow ow my face is hot', 'how did it go around the corner', 'pls look at smth else'], red: ['🤬👁️ STOP LOOKING AT ME', '😡🔴 aimbot eyes reported'] },
+    { when: e => !!(e._lz && e._lz.off > 0), say: ['oh the lights went out', 'did i break ur eyes'], red: ['😂🔌 ur eyes ran out of battery', '🤡💡 one slap and the lights go off'] },
+    { when: e => !!(e._lz && e._lz.rem < 50), say: ['why r ur eyes getting brighter', 'uh is that thing loading'] },
+  ],
   floppa: [
     { when: e => !!(e._fp && e._fp.eat), say: ['why r u eating in the middle of a fight', 'can i have one pelmeni', 'do u rly eat pelmeni'], red: ['🤬🥟 stop eating and FIGHT me', '😤🍲 bro is snacking while i lose'] },
     { when: e => !!(e._fp && e._fp.fury), say: ['pls dont slap me 4 times', 'why is the big cat running at me'], red: ['💢🐾 4 SLAPS?? who balanced this'] },
@@ -147,6 +152,7 @@ const BL_RED = {
   crazedbattlecat: ['⏰🤡 late and still losing', '💀🚪 needs a door to fight', '😂😵 go to sleep loser'],
   unchillguy: ['🐺🤡 anger issues final boss', '💀🧘 go touch grass and breathe', '😂👖 ripped pants loser'],
   mitten: ['😼🤬 ur a bot not a cat', '💀🤡 cheating with an engine', '😡♟️ go back to chess.com'],
+  lasercat: ['🔴🤡 pink eye andy', '💀👀 all glare no skill', '😂🐧 fat penguin with a flashlight'],
   floppa: ['🐈🤡 big ears small brain', '💀😾 caracal with no skill', '😂🥟 pelmeni addict'],
   jotarocat: ['⭐🤡 ur stand does all the work', '💀⏱️ stopping time to cheat', '😂🧢 nice hat loser'],
   chiyochichi: ['🟡🤡 floating orange blob', '💀🏊 swimming in air lol', '😂😺 hello everyloser'],

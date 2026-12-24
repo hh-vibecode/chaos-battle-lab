@@ -366,6 +366,7 @@ class Fighter {
     if(this.type==='mitten') _mtTick(this);   // ♟️ quân cờ hiện · cả bàn đi nước · GRANDMASTER (js/mitten.js)
     if(this.type==='crazydavecat') _cdvTick(this);   // 🍳 mặt trời rơi · mua cây · gõ nồi (js/crazydavecat.js)
     if(this.type==='unchillguy') _ucTick(this);   // 🐺 Chill Guy dậm đất hoá chaos · cào · tốc biến · CRASHOUT (js/unchillguy.js)
+    if(this.type==='lasercat') _lzTick(this);   // 🔴 nạp 2s → 2 tia zigzag từ mắt (js/lasercat.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
     if(this.type==='wizardcat') _wzTick(this);   // 🧙 phép nhỏ ngẫu nhiên · ngọc · hoà ngọc · phép to (js/wizardcat.js)   // 🐕🦊 hợp đồng Quỷ Cáo: dấu cáo 5s/lần, trả giá, chặn khiên
@@ -1946,6 +1947,7 @@ class Fighter {
     if(this.type==='mitten') return;   // ♟️ không đánh thường — quân cờ đánh (_mtWorldTick)
     if(this.type==='crazydavecat') return;   // 🍳 cây đánh hộ (_cdvPlantTick), Dave chỉ gõ nồi khi chạm
     if(this.type==='unchillguy') return;   // 🐺 đánh bằng _ucTick
+    if(this.type==='lasercat') return;   // 🔴 chỉ bắn laser bằng _lzTick
     if(this.type==='floppa') return;   // 🐈 đòn chạm / Fury đánh bằng _fpTick
     if(this.type==='chiyochichi') return;   // 🟡 đánh bằng _cyTick
     if(this.type==='robbierotten') return;   // 🎺 đánh bằng _robTick (theo lời bài)
@@ -4886,6 +4888,7 @@ class Fighter {
       }
     }
     // 📊 thống kê trận đấu: dame gây ra + số đòn (không tính DOT là 1 "đòn") theo TEAM của người gây dame — dùng cho bảng so sánh cuối trận
+    if(this.type==='lasercat' && dmg>0 && !isBurn && !isDot && attacker && attacker!==this) _lzHurt(this);   // 🔴 bị địch đánh: mắt tắt, nạp lại 2s
     if(attacker && attacker.team!=null && dmg>0){ _matchStats[attacker.team].dmg+=dmg; if(!isBurn) _matchStats[attacker.team].hits++; }
     if((duoCtx||fanCtx) && attacker && dmg>0){ const _duoAtkF=_duoResolveAttacker(attacker); if(_duoAtkF) _duoAtkF._duoDealt=(_duoAtkF._duoDealt||0)+dmg; }
     // 🥊 chống kẹt nảy tường: hễ chạm được địch (gây dame) → reset streak nảy tường không trúng của kẻ tấn công
@@ -5080,6 +5083,7 @@ class Fighter {
     if(this.type==='chiyochichi'){ _cyMeteorDraw(this); const _cp=_cyPose(this); if(_cp){ scaleX*=_cp[0]; scaleY*=_cp[1]; offX+=_cp[2]; offY+=_cp[3]; rotation+=_cp[4]; } }   // 🟡 lơ lửng nhún · HELLO nâng lên · lao thiên thạch chúi đầu
     if(this.type==='jotarocat'){ const _jp=_jtPose(this); if(_jp){ scaleX*=_jp[0]; scaleY*=_jp[1]; offX+=_jp[2]; offY+=_jp[3]; rotation+=_jp[4]; } }   // ⭐ ưỡn người lúc hô · chúi tới lúc lướt / đấm
     if(this._jtFly) rotation+=this._jtFly.rot||0;   // ⭐ bị Star Platinum đấm bay: lộn vòng
+    if(this.type==='lasercat'){ const _lq=_lzPose(this); if(_lq){ scaleX*=_lq[0]; scaleY*=_lq[1]; offX+=_lq[2]; offY+=_lq[3]; rotation+=_lq[4]; } }   // 🔴 gồng nạp · giật lùi rồi chúi về phía địch lúc bắn
     if(this.type==='floppa'){ const _fq=_fpPose(this); if(_fq){ scaleX*=_fq[0]; scaleY*=_fq[1]; offX+=_fq[2]; offY+=_fq[3]; rotation+=_fq[4]; } }   // 🐈 chồm tát · cúi ăn · ngẩng meow
     if(this.type==='crazydavecat'){ const _cq=_cdvPose(this); if(_cq){ scaleX*=_cq[0]; scaleY*=_cq[1]; offX+=_cq[2]; offY+=_cq[3]; rotation+=_cq[4]; } }   // 🍳 nhún lúc nhặt mặt trời · bổ người gõ nồi
     if(this.type==='unchillguy'){ const _uq=_ucPose(this); if(_uq){ scaleX*=_uq[0]; scaleY*=_uq[1]; offX+=_uq[2]; offY+=_uq[3]; rotation+=_uq[4]; } }   // 🐺 dồn người theo hướng đòn · thân nghiêng theo đường lao
@@ -5688,6 +5692,7 @@ class Fighter {
     } else if(this.type==='chiyochichi' && CY_IMG.body.naturalWidth){ img=_cyFrame(this);   // 🟡 thân + 2 tay rời xoay quanh vai (bơi / vẫy tát / vả)
     } else if(this.type==='mitten' && MT_IMG.idle.naturalWidth){ img=_mtFrame(this);   // ♟️ "dehydrated Mittens" (LEVY CHILL) · GRANDMASTER mắt đỏ
     } else if(this.type==='unchillguy' && UC_IMG.CHILL.naturalWidth){ img=_ucFrame(this);   // 🐺 Chill Guy thường → bóng mực → chaos
+    } else if(this.type==='lasercat' && LZ_IMG.idle.naturalWidth){ img=_lzFrame(this);   // 🔴 mắt đỏ dần theo mức nạp
     } else if(this.type==='floppa' && FP_IMG.idle.naturalWidth){ img=_fpFrame(this);   // 🐈 ảnh gốc: thường · há miệng (meow / ăn) · nhe nanh (đánh)
     } else if(this.type==='robbierotten' && ROB_IMG.point.naturalWidth){ img=_robFrame(this);   // 🎺 3 khung hát đổi theo phách · khung đòn lời bài
     } else if(this.type==='wizardcat' && WZ_IMG.idle.naturalWidth){ img=_wzFrame(this);   // 🧙 đứng / giơ gậy niệm phép
@@ -5895,6 +5900,7 @@ class Fighter {
       const _avMul = (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
                    : this.type==='crazydavecat' ? CDV_VIS   // 🍳 ảnh rộng vì cán nồi → phóng bù cho thân đúng cỡ
                    : (this.type==='unchillguy' && img && img._ucv) ? UC_VIS   // 🐺 khung chung chừa chỗ cho bờm / tay vươn → phóng bù
+                   : this.type==='lasercat' ? LZ.VIS   // 🔴
                    : (this.type==='mitten' && img && img._mtv) ? MT_VIS_MUL : (this.type==='floppa' && img && img._fpv) ? FP_VIS_MUL   // 🐈 ảnh bán thân 2 tai xoè rộng → phóng cho đầu bằng cỡ meme khác
                    : (this.type==='wizardcat' && img===WZ_IMG.cast) ? WZ_CAST_MUL   // 🧙 khung giơ gậy cao hơn → thân bằng khung đứng
                    : (this.type==='bruceleecat' && img && img._kfv) ? KF_VIS   // 🥋 khung clip dọc cao → bù cho thân cỡ meme

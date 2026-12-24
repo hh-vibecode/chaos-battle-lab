@@ -8,7 +8,7 @@ const CHAR_VFX = {
 // 💥 Char TỰ CÓ hiệu ứng riêng lúc gây dame (playVFX riêng ngay tại chỗ đánh) HOẶC gây hiệu ứng lên địch
 // (thiêu đốt / độc) → KHÔNG vẽ thêm impact mặc định nữa, tránh 2 hiệu ứng chồng lên nhau che mất đòn riêng.
 // Cùng khuôn mẫu với CHARS_OWN_SOUND ngay bên dưới.
-const CHARS_OWN_HIT_VFX = new Set(['crazydavecat','unchillguy','mitten','floppa','jotarocat','normallarry','wizardcat','shieldcat','steve','epicsaxguy', 'loadingcat',   // 🏹 Loading Cat: dư âm đỏ riêng (_laHitFx)
+const CHARS_OWN_HIT_VFX = new Set(['lasercat','crazydavecat','unchillguy','mitten','floppa','jotarocat','normallarry','wizardcat','shieldcat','steve','epicsaxguy', 'loadingcat',   // 🏹 Loading Cat: dư âm đỏ riêng (_laHitFx)
 
   'bibilabu','drivercat','grumpycat','loooongcat','catvader','chillguy','capybara','holycat','evillarry','infinitydoge',
   'feuerkatze','coughcat','rubikcat','mosquitoviolin','pianocat','electricguitarcat','damdamdidi','bongocat',
@@ -17,7 +17,7 @@ const CHARS_OWN_HIT_VFX = new Set(['crazydavecat','unchillguy','mitten','floppa'
 // đụng độ char khác cũng đang phát nhạc dài, tránh 2 bài chồng lên nhau. KHÔNG đụng tới SFX ngắn (Yelling
 // Women, hit sound...) vì mấy cái đó không nằm trong nhánh check này.
 const MUSIC_LOOP_CHARS = new Set(['pianocat','electricguitarcat','mosquitoviolin','damdamdidi','violinbee']);
-const CHARS_OWN_SOUND = new Set(['crazydavecat','crazedbattlecat','unchillguy','robbierotten','mitten','floppa','jotarocat','normallarry','wizardcat','shieldcat','steve','bruceleecat','gigachadcat','meowl','battlecat','angrycat','loooongcat','duolingo','azel','poordog','ninjacat','morsecat','alottadameguy','cornelius','epicsaxguy','yuki','infinitydoge','mosquitoviolin','popcat','holycat','screamcat','flyingcat','beluga','thevoid','huhcat','applecat','cheems','pakistanguy','spidercat',
+const CHARS_OWN_SOUND = new Set(['lasercat','crazydavecat','crazedbattlecat','unchillguy','robbierotten','mitten','floppa','jotarocat','normallarry','wizardcat','shieldcat','steve','bruceleecat','gigachadcat','meowl','battlecat','angrycat','loooongcat','duolingo','azel','poordog','ninjacat','morsecat','alottadameguy','cornelius','epicsaxguy','yuki','infinitydoge','mosquitoviolin','popcat','holycat','screamcat','flyingcat','beluga','thevoid','huhcat','applecat','cheems','pakistanguy','spidercat',
   'feuerkatze','uiacat','loooongcat','catvader','kingcheems','kermit','mewingcat','smartguy','hecker','evillarry','suscat','flowercat','depressedcat','damdamdidi','pianocat','electricguitarcat','bongocat',
   'vampirecat','mlemcat','violinbee','bruceleecat']);   // 🥋 Bruce Lee: mực thuỷ mặc riêng (_kfDrawOver)
 // tìm Image trong kho theo tên hiển thị (đã có _cols/_rows/_frames/_additive sẵn)

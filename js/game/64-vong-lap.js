@@ -1031,6 +1031,7 @@ function loop(){
       _cmWorldTick();    // 🎖️ oanh kích hồi tưởng Commander Cat: máy bay / pháo / minigun / lựu đạn / vùng lửa
       _mtWorldTick();   // ♟️ quân cờ: báo ô đỏ → trượt → trúng, phong hậu
       _ucWorldTick();   // 🐺 nét mực + đá văng + địch bị đá bay vào tường (Unchill Guy)
+      _lzWorldTick();   // 🔴 tia zigzag bay tới + đốm nóng (Laser Cat)
       _fpWorldTick();   // 🐈 hiệu ứng Floppa + đếm lùi Dấu Vuốt
       _jtWorldTick();   // ⭐ The World: đóng băng · lướt Naoya · tay ORA · bay ra ngoài sân
       _cyWorldTick();   // 🟡 bong bóng bay · mảnh sàn văng · bụi
@@ -1102,6 +1103,7 @@ function loop(){
   _tgDarkDraw();       // 💡 Trollge: đèn chập chờn — tắt phụt mỗi 1s (chỉ còn 2 mắt), thanh máu vẽ lại nổi trên
   _mtDrawOver();       // ♟️ danh hiệu ELO 1 / GRANDMASTER · tia trúng · PROMOTION
   _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
+  _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
   if(typeof EFK!=='undefined') EFK.draw();   // 🎆 hiệu ứng Effekseer (cộng sáng trên meme) — không có hiệu ứng nào sống thì bỏ qua

@@ -522,6 +522,14 @@
 - Đòn: vả vuốt 90 (hồi 0.5s, VĂNG địch lực 13 + khựng hình 3 nhịp; vết cào GORE: 3 nhát rách mép răng cưa, lòng thâm, máu phun + nhỏ giọt + vũng máu trên sàn; tiếng `tg_claw` = myinstants 'wolverine claws') · TÓM & QUẬT 160 mỗi 5s (0.87s, địch hard CC `_tgHeld` ghim đúng lòng vuốt, quật làm hố sàn Blender + tiếng hét jumpscare `tg_scare`) · địch đứng xa >3s thì lao qua sàn vồ.
 - Cân (10/12 tối, bản 3 dạng): 10/10 thắng Huh Cat, trận nào cũng LẬT KÈO, thắng sát còn 8–212 máu → mạnh; chờ anh quyết có giảm không.
 
+## 🔴 Laser Cat (`lasercat`, anh 24/12/2026) — `js/lasercat.js` (khối `LZ_*` / `_lz*`)
+- Nguồn: gif anh gửi https://tenor.com/vi/view/fat-cat-laser-eyes-angry-cat-cyclops-nara-gif-26030753 (mèo tuxedo béo đứng 2 chân, mắt đỏ bắn 2 tia). Ảnh `LZ_IDLE` = GPT phóng nét trung thành từ khung đầu gif (lúc mắt chưa rực), cũng là avatar.
+- Cơ chế anh chốt: laser từ mắt theo hình ZIGZAG mỗi 2s ("như Apocalypse của DC" → hiểu là OMEGA BEAM của Darkseid, hành tinh Apokolips) · bị địch đánh thì nạp lại 2s · không bị đánh thì bắn tiếp. Không có đòn nào khác.
+- TỰ ĐẶT: 2 tia / loạt, mỗi tia 200 dame, bay 0.3s, tia 2 tới sau 0.1s, luôn tìm tới địch · cháy / độc KHÔNG bắt nạp lại · choáng / khống chế = tạm ngừng nạp · tia đã bắn vẫn bay tiếp khi bị đánh.
+- Hình: mắt đỏ dần theo mức nạp (vẽ thẳng lên khung ảnh, chỉ trong thân), bị đánh thì tắt phụt. Tia = shader (`LZ_FS`) khoảng cách tới đường gãy khúc + nhiễu lách tách; 5 khớp, địch ở sát còn 3 khớp. Hình hạ xuống `DY` + chừa mép trên để thanh máu không che mắt.
+- Tiếng: `lz_beam` (myinstants Plankton Eye Laser) · `lz_charge` (Laser beam charge and shoot, giây cuối lúc nạp).
+- Cân (24/12): Popcat bất tử 800 dame/25s · Huh Cat 0/3 (Huh Cat đánh liên tục nên cả trận bắn được ~1 loạt) · Chiyo-chichi 3/3. Con này kèo lệch theo đối thủ: gặp con đánh dồn thì tịt, gặp con đánh thưa thì mạnh.
+
 ## 🟡 Chiyo-chichi (`chiyochichi`, anh 12/12/2026) — `js/chiyochichi.js` (khối `CY_*` / `_cy*`)
 - Nguồn: Short anh gửi `KJJJplS8A6s` (cảnh mơ Azumanga Daioh). ẢNH (anh 12/12 tối: "mờ thế, upscale toàn bộ"): vẽ lại TRUNG THÀNH bằng GPT (`ve-anh-gpt`, ref = khung clip đã upscale Real-ESRGAN anime)
   → `CY_BODY` + `CY_ARM_L/R` (tách tay theo mép thân nội suy qua vai; vai = `CY_RIG` trong js) · `CY_CLOSE` cận mặt (GPT + Real-ESRGAN ×2) · `CY_OMG` mặt hét "Oh my god" (GPT, xoá phông).

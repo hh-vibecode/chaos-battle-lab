@@ -2437,6 +2437,7 @@
     "film-fin1c7",
     "film-fin1f1",
     "floppa",
+    "lasercat",
     "wizardcat"
    ],
    "tai": [
@@ -5043,6 +5044,30 @@
    "nhac": false,
    "dung": [
     "mitten"
+   ],
+   "tai": null
+  },
+  "lz_beam": {
+   "file": "assets/audio/lz_beam.mp3",
+   "dai": 0.68,
+   "moTa": "",
+   "loai": "năng lượng",
+   "chu": "lz",
+   "nhac": false,
+   "dung": [
+    "lasercat"
+   ],
+   "tai": null
+  },
+  "lz_charge": {
+   "file": "assets/audio/lz_charge.mp3",
+   "dai": 1.12,
+   "moTa": "",
+   "loai": "năng lượng",
+   "chu": "lz",
+   "nhac": false,
+   "dung": [
+    "lasercat"
    ],
    "tai": null
   },
