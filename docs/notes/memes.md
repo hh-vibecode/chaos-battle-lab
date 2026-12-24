@@ -109,17 +109,21 @@
   Kiểm: `find . -type f -flags +dataless | wc -l`; tải lại: `brctl download <file>` từng file. Đã khuyên anh tắt Optimize Mac Storage / chuyển repo ra khỏi Desktop.
 
 ### 🥊💥 SMASH ≥1500 — LÀM LẠI 24/12 (chiều) · `js/boxingcat-smash.js` (`BXG*` máy dựng hình, `BXS*` / `_bxs*` cảnh)
-- Bản 1 (sáng 24/12, 4 tư thế GPT vẽ) anh chê "vừa lệch form vừa k đẹp": GPT biến mèo thành thân người. Bài học: cú đấm của Boxing Cat = đúng ẢNH GỐC (avatar phóng nét `BX_S_GOC.webp`), chỉ dựng ánh sáng + máy quay quanh nó. 4 ảnh cũ đã xoá.
+- Bản 1 (sáng 24/12, 4 tư thế GPT vẽ) anh chê "vừa lệch form vừa k đẹp": GPT biến mèo thành thân người. Bản 2 dùng nguyên avatar để đấm → anh chê "sao lại xài tư thế nguyên bản để đấm".
+- ✅ **CHỐT (24/12 chiều)**: 2 DÁNG RIÊNG vẽ từ ảnh gốc, vẫn là THÂN MÈO thật: `BX_S_LAY` (thu tay lấy đà, nhìn máy) → `BX_S_DAM` (đấm thẳng, xoay vai, dồn chân trước). Toạ độ mắt / nắm đấm: `BXS_G.L` / `BXS_G.P`.
+  - Nắm đấm phải LAO TỚI và CẮM vào mặt (thấy đường đi), địch gập quanh nắm đấm rồi văng CẢ NGƯỜI theo quán tính (`BXS_FS.BAY`: lộn vòng đều, nhoè chuyển động). ⛔ Không biến địch thành sợi chỉ / dải uốn éo.
+  - Vệt bay = 1 vệt THẲNG kiểu bên Mặt Trăng (anh: "vệt ấy đẹp"): `BXS_FS.GIO`, lõi trắng + vòng sốc trên nền đêm; nền trắng thì đuôi sao chổi đỏ.
+  - ⛔ ≥1500 KHÔNG VỠ SÂN (cả 2 bản, kết liễu hay không): không nứt, không sập, không phá viền. 1000–1499 vẫn vỡ như cũ.
 - 1000–1499 vẫn là khung ghép cũ. ≥1500 có **2 BẢN** (anh: "pick 1 cái uno mà học" + "làm 1 phiên bản m tự nghĩ"), cùng mốc giờ `BXD` (phách You Say Run, 514ms) → trận, seed, độ dài không đổi:
-  - **Bản B "TO THE MOON"** (Claude tự nghĩ): sân tối dần, tay mèo vươn tới, CHẠM NHẸ vào mặt địch → vụt khỏi Trái Đất, xuyên tầng mây → tới Mặt Trăng, "tink" 1 chấm bé xíu → IM ĐÚNG 1 PHÁCH (nhạc dừng thật) → Mặt Trăng lõm nguyên DẤU CHÂN MÈO. Về sân: sàn sập từ tâm, Mặt Trăng dấu chân treo trên trời tới hết trận (`bxTrang`).
-  - **Bản A "KIỂU UNO"** (học hiệu ứng clip `unm-trang` trong Lab, không lấy hình người): nét mực + mắt đỏ kéo vệt → hình thoi sáng, 2 bóng đen, 1 sợi đỏ → bóng địch nứt lưới đỏ → vệt đỏ bay vào mây xoáy → im → trời nổ trắng, mèo đứng tỉnh bơ.
-- Chọn bản: `_bxDeathStart` → `bxDeath.ban` (cú kết liễu trận 1vs1 = B, còn lại = A). Quay muốn ép: `--inject` 1 dòng `window._bxsEp='A'` / `'B'`.
+  - **Bản B "TO THE MOON"** (Claude tự nghĩ): mèo thu tay lấy đà → nắm đấm lao vào ĐẤM THẲNG vào mặt địch, địch bị hất lên → vụt khỏi Trái Đất, xuyên tầng mây → tới Mặt Trăng, "tink" 1 chấm bé xíu → IM ĐÚNG 1 PHÁCH (nhạc dừng thật) → Mặt Trăng lõm nguyên DẤU CHÂN MÈO. Về sân (còn nguyên): Mặt Trăng dấu chân treo góc trời cạnh tên tới hết trận (`bxTrang`).
+  - **Bản A "KIỂU UNO"** (học hiệu ứng clip `unm-trang` trong Lab, không lấy hình người): nét mực + mắt đỏ kéo vệt, lao tới → hình thoi sáng, nắm đấm cắm vào mặt, bóng địch nứt lưới đỏ → địch văng chéo lên TRỜI, bay vào mắt bão → trời nổ trắng, mèo đứng tỉnh bơ.
+- Chọn bản: `_bxDeathStart` → `bxDeath.ban` (cú kết liễu trận 1vs1 = A hoặc B theo seed, khoảng nửa nửa — anh "lưu cả 2 option cho đa dạng"; còn lại = A). Quay muốn ép: `--inject` 1 dòng `window._bxsEp='A'` / `'B'`.
 - 📸 Soát nhanh không cần quay: `tools/x/match-shot.js <thư mục> --p <địch>:boxingcat --arena noel --at 3.6,4.1,…` + `--do "3:(…)"` ép cú đấm: đặt 2 con sát nhau, `Object.assign(f._bx,{st:'warm',t:0,inc:10,dmg:1560,w:1,dodge:2}); _bxPunch(f,u)` (ms trong cảnh = (giây − 3) × 1000). Khung đầu trắng = ảnh chưa kịp nạp do chạy dồn, không phải lỗi.
 - Điểm chạm `_bxsEnemy`: đo trên chính ảnh địch, mỗi hàng lấy mảng thân LỚN NHẤT (bỏ gậy / kiếm / tay giơ), con có CỔ thì chỉ đo phần đầu; đầu bé thì phóng to (`to`). Đã soát bằng bảng 112 meme. Azel có điểm riêng + bỏ 2 bàn tay.
 - Máy dựng `BXG`: WebGL2, ảnh HDR → quầng sáng 7 tầng → ống kính (tán sắc, nhoè, hạt phim), khung CỐ ĐỊNH cỡ; hết cảnh trả bộ nhớ card (`_bxgDon`). Máy không có WebGL2 / lỗi shader → `_bxsLui` (bản gọn), trận không dừng. Shader: đừng `pow(số âm, 2.)` (Windows ra NaN) → `sq()`.
 - Mặt Trăng `BX_MOON.webp` nướng từ dữ liệu công khai NASA SVS "CGI Moon Kit". `bx_tap`, `bx_tink` Claude tự tổng hợp (không lấy ở đâu).
 - 🧹🔇 Cú kết liễu: nắm đấm chạm mặt là nhạc riêng của đối thủ tắt phụt; dưới màn trắng `_bxsDonSan` xoá tia / hạt / chữ còn đứng hình của đối thủ + tắt chớp đỏ (không thì trắng tan ra lòi laser kẹt giữa sân). Bản B: ra vũ trụ là NGẮT hết (nhạc, đuôi nổ) rồi mới "tink" → "im" phải đo ra im thật, đừng tin mỗi hình.
-- 👥 (24/12) Team Battle 3vs3: cú kết liễu chỉ sập cả sân khi đó là đối thủ CUỐI (`conNua`), con giữa chừng thì sàn thủng lỗ thôi; trận 3vs3 chờ cảnh chạy xong mới dừng (`_bxCanh`, js/game/64-vong-lap.js).
+- 👥 (24/12) Team Battle 3vs3: (cú 1000–1499) kết liễu chỉ sập cả sân khi đó là đối thủ CUỐI (`conNua`), con giữa chừng thì sàn thủng lỗ thôi; trận 3vs3 chờ cảnh chạy xong mới dừng (`_bxCanh`, js/game/64-vong-lap.js).
 - 🛑 RAM: hiệu ứng méo khung có cỡ tính theo mức phóng máy (`_azWarp`…) + cảnh phóng nhanh = card đồ hoạ xin lại mảng lớn mỗi khung (~450 MB / khung, máy quay bị dừng). Cảnh mới phóng máy mạnh → tắt các hiệu ứng đó trong lúc phóng.
 - 🔊 (anh 24/12) You Say Run 0.8 → 0.96 (+20%). Nhạc Azel hạ còn 60% khi đấu Boxing Cat (`AZ_VS_BX` js/game/16-azel.js; máy quay đọc `SND_MUSIC_BOOST.azel_beat`).
 

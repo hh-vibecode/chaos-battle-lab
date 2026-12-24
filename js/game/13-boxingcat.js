@@ -176,7 +176,7 @@ function _bxDeathStart(f,u,dmg,a,hx,hy){ _bxdPlateLoad(); _bxsLoad();
   bxDeath={f,u,dmg,a,x:hx,y:hy,t0:performance.now(),ev:{},mir:u.x<f.x,eS:u._lastSprite?{...u._lastSprite}:null,   // eS: ảnh đối thủ lúc bị đấm → vẽ vào ô bao cát của khung ghép
     island:dmg>=(u.hp||0) && !others.length && !conNua && !duoCtx && !ffa3Ctx && !fanCtx && !bossCtx};   // 🏝️ 1vs1 kết liễu: chấn vỡ CẢ SÂN, chỉ còn Boxing Cat trên 1 mảnh sân · mir: Boxing Cat bên phải → lật khung ghép
   bxDeath.s=dmg>=BXS_DMG;   // 🥊💥 (anh 24/12) ≥1500: cảnh SMASH riêng (js/boxingcat-smash.js)
-  bxDeath.ban=window._bxsEp||(bxDeath.island?'B':'A');   // 2 bản: cú kết liễu 1vs1 = B (To the Moon, Mặt Trăng dấu chân mèo treo tới hết trận) · còn lại = A (kiểu UNO)
+  bxDeath.ban=window._bxsEp||(bxDeath.island && _bxH(tick*7+Math.round(hx)*3+Math.round(hy))>=0.5?'B':'A');   // 2 bản, cú KẾT LIỄU 1vs1 ra 1 trong 2 theo seed trận (anh 24/12 "lưu cả 2 option cho đa dạng"): B = To the Moon · A = hất bay lên trời; chưa chết thì luôn A
   _bxChgStop(f);
   // 🎵 (anh 30/11 "phát cho tới hết, cho tới khi dừng hẳn") cú này KẾT THÚC TRẬN → đoạn cao trào You Say Run (bx_ysr_drop 19s) phát HẾT FILE, không bị cắt,
   //    qua cả lúc hết trận (stopAllBattleMusic(true) giữ lại — như nhạc theme Friend), chỉ tắt khi ra menu / vào trận mới.
@@ -192,15 +192,12 @@ function _bxDeathTick(){ if(bxIsle && bxIsle.f && !bxIsle.f.dead){ const f=bxIsl
   if(D.s){ if(ms<BXS.cut) f._bxHk=1;   // vẫn dáng gồng, mắt rực
     at('gio',BXD.white,()=>playSample('se_big_explode',0.7,0.5));
     if(D.island) at('tat',BXS.hit,()=>{ _stopFighterSfx(u); if(u._azAudio) _azStop(u); });   // 🔇 cú kết liễu: nắm đấm chạm mặt là nhạc riêng của đối thủ tắt phụt (Azel…) → chỉ còn You Say Run
-    if(D.ban==='B'){ at('cham',BXS.hit,()=>playSample('bx_tap',1.0));   // chạm 1 cái nhẹ hều
+    if(D.ban==='B'){ at('lao',BXS_LAO+30,()=>playSample('se_whoosh_fast',1.0)); at('cam',BXS.hit,()=>{ playSample('cine_strongpunch',1.0); playSample('se_impact_stop',0.8); });   // đấm THẬT vào mặt
       at('lang',BXD.still,()=>{ const a=f._bxMus; if(a && !a.paused){ D.mu={a,p:a.currentTime,t:ms}; try{ a.pause(); }catch(e){} } });   // ra ngoài vũ trụ: im bặt đúng 1 phách
       at('tink',2285,()=>playSample('bx_tink',0.5));   // bé xíu giữa khoảng im (kém cú BÙM ~11 dB) → BÙM mới to
       if(D.mu && ms>=BXD.boom){ const M=D.mu; D.mu=null; try{ M.a.currentTime=M.p+(ms-M.t)/1000*(M.a.playbackRate||1); M.a.play().catch(()=>{}); }catch(e){} } }   // BÙM: nhạc vào lại đúng phách
     else { at('muc',BXD.toon,()=>playSample('se_impact_stop',0.6)); at('lao',826,()=>playSample('se_whoosh_fast',1.0)); at('cam',BXS.hit,()=>{ playSample('cine_strongpunch',1.0); playSample('se_super_hit',1.0); playSample('se_impact_stop',0.8); }); }
-    at('vo',BXS.ve,()=>{   // 🏝️ dưới màn trắng: sân còn NGUYÊN nhưng đã mất viền → trắng tan → nứt → sập từ tâm ra (dư chấn tới muộn)
-      if(D.ban==='B') _bxsTrangTreo(D);
-      if(D.isl){ const K=D.isl; _bxsDonSan(f); _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:15,keep:K,giu:true,ripple:false}); bxIsle=K.I; } else _floorShatter(D.x,D.y,W*0.3,{n:26,hold:330,crack:15,ripple:false}); });
-    at('sap',BXS.ve+257,()=>{ playSample('se_rock_break',0.8,0.7); playSample('se_tremor',0.6,1.4); addShake(12,22); }); }
+    at('vo',BXS.ve,()=>{ if(D.ban==='B') _bxsTrangTreo(D); if(D.island) _bxsDonSan(f); }); }   // ⛔ (anh 24/12) ≥1500 KHÔNG vỡ sân nữa: trắng tan ra là sân còn nguyên
   at('blk',BXD.blk,()=>{ if(D.s){ f.actionState='attack'; f.actionTimer=200; return; } playSample('cine_strongpunch',1.0); playSample('ed_hit5',0.7,0.3); f.actionState='attack'; f.actionTimer=200; });
   at('zap',BXD.toon,()=>{ if(!D.s) playSample('bc_zap',0.5,(BXD.white-BXD.toon)/1000); });
   const im=D.s && D.ban==='B';   // 🌑 To the Moon: ra vũ trụ là im bặt → đuôi cú smash + sóng xung kích ngắt đúng lúc đó (mốc still), để cú "tink" nghe rõ
@@ -212,12 +209,13 @@ function _bxDeathTick(){ if(bxIsle && bxIsle.f && !bxIsle.f.dead){ const f=bxIsl
   at('boom',BXD.boom,()=>{ playSample('bx_boom',1.0); playSample('bx_pu_boom',0.9);   // ⑤ BÙM phách 4 (anh 30/11 "nổ khác lực hơn"): bx_boom = super-explosion + nuke-bomb (myinstants) trộn 2 lớp, KHÔNG chuẩn hoá (to ngang nhạc) + đuôi va chạm Plus Ultra
    // ⑤ BÙM
     if(D.s) bxSmash={t0:D.t0+BXD.boom,f,x:D.x,y:D.y,dai:D.island?3.6:1.6};   // 🌪️ vòm nổ + cột lốc áp suất
-    if(!D.s || !D.island) bxQuake.push({x:D.x,y:D.y,t:0,f}); addShake(24,40); koZoom=Math.max(koZoom,0.6);
-    if(D.island && !u.dead){   // 🏝️ SÀN VỠ lần lượt từ tâm ra (mảnh cắt từ chính mặt sàn, rơi xuống vũ trụ, không liền lại) — sàn + móng + rào biến mất, chỉ còn NỀN + mảnh dưới chân Boxing Cat
+    if(!D.s) bxQuake.push({x:D.x,y:D.y,t:0,f}); addShake(24,40); koZoom=Math.max(koZoom,0.6);
+    if(D.s && D.island && !u.dead){ const n0=deathShards.length; f.vx=0; f.vy=0; _susEject(u,f); deathShards.length=n0; }   // SMASH kết liễu: địch đã bay khỏi sân (không rơi mảnh ảnh lại), sân nguyên vẹn
+    else if(D.island && !u.dead){   // 🏝️ SÀN VỠ lần lượt từ tâm ra (mảnh cắt từ chính mặt sàn, rơi xuống vũ trụ, không liền lại) — sàn + móng + rào biến mất, chỉ còn NỀN + mảnh dưới chân Boxing Cat
       const K={x:f.x,y:f.y+f.size*0.55,r:f.size*1.45};   // mảnh sân giữ lại: dưới chân Boxing Cat SAU cú lao
-      const n0=deathShards.length; if(!D.s) _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:K}); f.vx=0; f.vy=0; _susEject(u,f); if(D.s) deathShards.length=n0;   // SMASH: địch đã bay khỏi sân, không rơi mảnh ảnh lại
+      _floorShatter(D.x,D.y,Math.hypot(W,H)*1.1,{n:44,hold:1e6,crack:4,keep:K}); f.vx=0; f.vy=0; _susEject(u,f);
       const sd=(tick*7)%997, P=[]; for(let i=0;i<12;i++){ const an=i/12*6.283, rr=K.r*(0.9+0.3*_bxH(sd+i)); P.push([Math.cos(an)*rr*1.1,Math.sin(an)*rr*0.5]); }
-      const I={x:K.x,y:K.y,r:K.r,P,sd,f,fx:f.x,fy:f.y}; if(D.s){ I.fl=D.mir; K.I=I; D.isl=K; } else bxIsle=I; }
+      const I={x:K.x,y:K.y,r:K.r,P,sd,f,fx:f.x,fy:f.y}; bxIsle=I; }
     else { if(!D.s) _floorShatter(D.x,D.y,W*0.3,{n:26,hold:330,crack:4});
       if(!u.dead){ u.takeDamage(D.dmg,f); u.vx=Math.cos(D.a)*20; u.vy=Math.sin(D.a)*20; if(u.stun!==undefined) u.stun=Math.max(u.stun||0,BX_STUN_T); } } });
   if(!D.s) at('rock',BXD.boom+150,()=>{ playSample('se_rock_break',0.8,0.7); playSample('se_tremor',0.6,1.4); });
