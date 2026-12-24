@@ -162,7 +162,8 @@ function _cyUltStep(f, B) { const U = B.ult; U.t++; const t = U.t, u = _cyU(); f
 function _cyImpact(f, B, U) { const u = _cyU(); U.hit = true; U.end = U.t + 14; f._cyAir = false;
   const bx = _cyBox(f); f.x = Math.max(bx.x0, Math.min(bx.x1, f.x)); f.y = Math.max(bx.y0, Math.min(bx.y1, f.y));
   const R = f.size * 2.4;
-  for (const o of _cyFoes(f)) { if (Math.hypot(o.x - f.x, o.y - f.y) < R + (o.size || 20)) { _cyHit(f, o, CY.ULT_DMG); _cyKB(f, o, 18); if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 24); } }
+  for (const o of _cyFoes(f)) { if (Math.hypot(o.x - f.x, o.y - f.y) < R + (o.size || 20)) { _lcProjHit = o.type === 'loooongcat'; try { _cyHit(f, o, CY.ULT_DMG); } finally { _lcProjHit = false; }   // ☄️ (anh 24/12) rơi từ TRÊN TRỜI xuống → thân rắn Long Cat nằm dưới sàn KHÔNG đỡ được (các đòn khác vẫn bị thân chặn)
+    _cyKB(f, o, 18); if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 24); } }
   f.hp = 1;   // 🩸 đâm xong còn đúng 1 máu (anh 12/12)
   const fy = f.y + f.size * 0.9, sd = 6 * ((U.t * 7 + Math.round(f.x)) % 97) + ((Math.round(f.y) & 1) ? 3 : 5);
   if (typeof _fdAdd === 'function') _fdAdd('pit', f.x, fy, W * 0.17, sd);   // 🪨 vỡ 1 MẢNG LỚN: pit Blender to (pit_41 / pit_72)
