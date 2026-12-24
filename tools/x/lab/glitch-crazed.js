@@ -29,9 +29,8 @@
       const P = CBC_PORTAL_IMG, H1 = ch * 0.36, w1 = H1 * P.naturalWidth / P.naturalHeight, px = cw * 0.5, py = ch * 0.235; g.drawImage(P, px - w1 / 2, py - H1 / 2, w1, H1);
       const bc = fighters.find(f => f.type === 'battlecat'), S = bc && bc._lastSprite, by = ch * 0.76, bh = ch * 0.17;
       shadow(g, px, by, bh * 0.62); if (S && S.img) { const w = bh * S.sw / S.sh, dy = Math.sin(t * 60) * cw * 0.002; g.drawImage(S.img, S.sx, S.sy, S.sw, S.sh, px - w / 2 + dy, by - bh, w, bh); }
-      const k = E(t / 0.34), im = CBC_HAND_IMG[0], hh = ch * 0.2, w = hh * im.naturalWidth / im.naturalHeight, y0 = py + H1 * 0.03, ex = px + cw * 0.02, ey = y0 + (by - bh * 1.02 - hh * 0.9 - y0) * k, wr = w * 0.225;
-      g.lineCap = 'round'; for (const [c, e] of [['rgba(255,232,150,0.35)', cw * 0.02], ['#ffe896', cw * 0.008], ['#100e12', 0]]) { g.strokeStyle = c; g.beginPath(); g.lineWidth = wr + e; g.moveTo(px, y0); g.quadraticCurveTo(px - cw * 0.09 * k, (y0 + ey) / 2, ex, ey + hh * 0.05); g.stroke(); }
-      g.save(); g.translate(ex, ey); g.rotate(Math.sin(t * 22) * 0.04); g.drawImage(im, -w / 2, 0, w, hh); g.restore();
+      const k = E(t / 0.34), hw = ch * 0.031 * (0.35 + 0.65 * k), a = [px + cw * 0.005, py + H1 * 0.10], ex = px - cw * 0.012 + Math.sin(t * 22) * cw * 0.004, ey = a[1] + (by - bh * 1.02 - ch * 0.128 - a[1]) * k, b1 = [a[0] - cw * 0.11 * k, a[1] + (ey - a[1]) * 0.30], b2 = [ex - cw * 0.03 * k, a[1] + (ey - a[1]) * 0.62], Q = [];   // 1 cánh liền chui ra từ lòng cổng (hàm dùng chung với game)
+      for (let i = 0; i <= 40; i++) { const u = i / 40, v = 1 - u; Q.push([0, 1].map(j => v * v * v * a[j] + 3 * v * v * u * b1[j] + 3 * v * u * u * b2[j] + u * u * u * [ex, ey][j])); } if (k > 0.02) _cbcArmDraw(g, Q, hw * 0.3, hw, true, H1 * 0.27);
     } else { const s = cw * 0.098;   // 5 quân đứng sau, con chính đứng trước
       unit(g, 'bomb', cw * 0.5, ch * 0.535, s * 0.95, t); unit(g, 'spit', cw * 0.79, ch * 0.625, s * 1.05, t); unit(g, 'slam', cw * 0.21, ch * 0.625, s * 1.05, t, 1);
       unit(g, 'block', cw * 0.17, ch * 0.79, s * 0.95, t, 1); unit(g, 'rush', cw * 0.83, ch * 0.79, s * 0.95, t);
