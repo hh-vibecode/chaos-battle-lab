@@ -87,6 +87,12 @@ Phim có sẵn: `war`, `l2e2`, `l2e3` (bảng `FILMS` đầu file). Phim dựng 
 2vs2: DÙNG `render-match.js out.mp4 --a k1,k2 --b k3,k4 [--win a|b|any] [--domain 4.5] [--inject f.js]` (11/11: có nhạc ảo → meme nhạc như Azel/Guitar/Muỗi khớp tiếng; chọn trận đội thắng còn ít máu nhất). `render-duo.js` cũ cho nhạc chạy giờ thật → meme nhạc lệch tiếng, đừng dùng.
 Đấu 4 (LAST ONE STANDING): `render-match.js out.mp4 --ffa k1,k2,k3,k4 --win <key|any>` (chạy thử có tính cả cảnh kết → con thắng chắc chắn sống tới cuối video). Boss Raid: `tools/render-boss.js out.mp4 [--sec 13]`.
 
+## 🩹 VÁ 1 ĐOẠN vào video đã quay (anh 24/12 "nhờ m sửa hộ vì m có công cụ mà")
+Anh chỉ ra 1 khung / 1 đoạn lỗi hình và nói "k cần xuất lại" = KHÔNG quay lại cả trận, nhưng PHẢI sửa thẳng vào video cho anh (không đưa 1 tấm ảnh bắt anh tự ghép).
+1. `python3 tools/x/va-doan.py --khoa "<video>.mp4"` → chọn a, b = 2 khung khoá bao quanh chỗ lỗi.
+2. `render-match out/va/moi.mp4 …` đúng seed / sân / `--inject` / `--w` / `--ofps` cũ + `--khung a-b` (~2 phút).
+3. `python3 tools/x/va-doan.py "<video>.mp4" out/va/moi.mp4 a "<video ra>.mp4"` → khung khác, tiếng, chỗ anh cắt bằng QuickTime giữ nguyên byte. Soát bằng `psnr` + xem dải khung. Ra file mới cạnh bản cũ, không đè.
+
 ## Theo dõi + báo anh
 - Chạy nền, đọc log định kỳ: render-cine in `khung i/N` mỗi 10 khung; render-match in `thử #k`, `⏱️ chạy thử mất…`, rồi `Ns video`.
 - Ước thời gian từ tốc độ vài phút đầu rồi báo anh; xong gửi đường dẫn file + thời lượng + seed (trận đấu).

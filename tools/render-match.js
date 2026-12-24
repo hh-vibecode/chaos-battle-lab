@@ -72,6 +72,7 @@ const TAIL = +opt('--tail', 10);   // quay thêm tối đa bao nhiêu giây sau 
 //   --par N : chạy thử N trận CÙNG LÚC (mỗi trận 1 tab riêng, seed + đồng hồ ảo riêng → kết quả y hệt chạy lần lượt). Mặc định 1 = như cũ.
 //   --hw    : (chỉ macOS) nén video bằng chip phần cứng VideoToolbox thay libx264 — nhanh hơn nhiều, file to hơn chút.
 //   --preset: preset libx264 khi không dùng --hw (mặc định medium; 'fast'/'veryfast' nhanh hơn, chất lượng giảm nhẹ).
+const KH = opt('--khung', null) ? opt('--khung').split('-').map(Number) : null;   // 🩹 --khung 250-637 (24/12): CHỈ quay các khung này (đếm từ 0, theo --ofps), chỉ hình, không tiếng, không ghi lịch sử — để VÁ 1 đoạn vào video đã quay (tools/x/va-doan.py)
 const PAR = Math.max(1, +opt('--par', 1)), HW = args.includes('--hw') && process.platform === 'darwin', PRESET = opt('--preset', 'medium');
 const VENC = HW ? ['-c:v', 'h264_videotoolbox', '-b:v', '25M', '-maxrate', '35M', '-bufsize', '50M', '-allow_sw', '1'] : ['-threads', opt('--thr', '0'), '-c:v', 'libx264', '-preset', PRESET, '-crf', '17'];   // --thr 4: nén ít luồng → nhẹ RAM ~1–2 GB (trận nặng như DEATH PUNCH hay bị ram-guard dừng, 03/12), chất lượng y hệt
 const STEP = core.STEP;   // chạy n khung theo đồng hồ ảo — lõi chung tools/x/match-core.js
@@ -129,18 +130,19 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   const rc = await pg.evaluate(() => { const r = document.getElementById('arena').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
   const tmpV = OUT + '.video.mp4';
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(OFPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${VW}:${VH}:flags=lanczos`, ...VENC, '-pix_fmt', 'yuv420p', '-r', String(OFPS), tmpV], { stdio: ['pipe', 'inherit', 'inherit'] });
-  let i = 0, hold = 0;
+  let i = 0, hold = 0, kc = -1;
   for (;;) {
     const fin = await pg.evaluate(STEP, { n: 1, FPS, stopAt: Math.round(TAIL * FPS), DOMAIN }); if (fin === null) { await new Promise(r => setTimeout(r, 15)); continue; }   // 👥 Team Battle đang nạp ảnh quân mới: không chụp
     i++;
     // 🎞️ game chạy 1 tick/khung (luật game = 60 tick/s) → GIẢ LẬP luôn 60, video xuất OFPS (mặc định 50 — anh chốt 3/11): chỉ chụp khung nào sang ô 1/50s mới (bỏ đều 1/6)
-    if (Math.floor(i * OFPS / FPS) > Math.floor((i - 1) * OFPS / FPS)) { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, clip: { ...rc, scale: 1 }, optimizeForSpeed: true });
+    if (Math.floor(i * OFPS / FPS) > Math.floor((i - 1) * OFPS / FPS) && (++kc, !KH || kc >= KH[0])) { if (KH && kc > KH[1]) break; const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, clip: { ...rc, scale: 1 }, optimizeForSpeed: true });
       if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); }
     if (i % 600 === 0) console.log(`  ${(i / FPS).toFixed(0)}s video · ${((Date.now() - T0) / 1000).toFixed(0)}s`);
     if (fin && ++hold > FPS * 0.6) break;   // trận dừng hẳn (zoom con thắng xong) → giữ khung cuối 0.6s
     if (i > MAXSEC * FPS) break;
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  if (KH) { fs.renameSync(tmpV, OUT); await br.close(); srv.close(); console.log(`🩹 ${OUT}: khung ${KH[0]}–${KH[1]} · mất ${((Date.now() - T0) / 1000).toFixed(0)}s`); process.exit(0); }
   const res = await pg.evaluate(RESULT), info = await pg.evaluate(() => ({ aud: __aud, lufs: SND_LUFS, music: [...SND_MUSIC], mc: fighters.some(f => f.type === 'morsecat') ? localStorage.getItem('cbs_mc_said') : null }));
   { const tl = await pg.evaluate(() => window.__tl || null); if (tl) { fs.writeFileSync(OUT + '.tl.json', JSON.stringify(tl)); console.log(`📈 dòng thời gian trận → ${path.basename(OUT)}.tl.json (${tl.length} khung)`); } }   // --inject tools/x/tl-inject.js (cho short-open.py)
   if (info.mc) { fs.writeFileSync(MC_SAID_F, JSON.stringify(JSON.parse(info.mc), null, 1)); console.log('📡 Morse Cat: đã nhớ câu đã gõ → tools/x/morse-said.json'); }
