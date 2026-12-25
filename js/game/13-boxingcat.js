@@ -329,7 +329,7 @@ const BX_DODGE_N=2;
 //    🎵 (anh 30/11) tích đủ 1000 (DEATH PUNCH sẵn sàng) → đổi sang You Say Run (All Might) · lúc cutscene → đoạn DỒN (nhịp dồn rơi đúng khung tranh 4 tông), phát hết bài rồi mới về nostalgia
 let _bxEndMus=null;   // 🎵 You Say Run của cú DEATH PUNCH kết thúc trận — sống qua lúc hết trận, tắt khi ra menu / trận mới (stopAllBattleMusic không keepFr)
 function _bxMusic(f){ if(f._bxFin && !bxDeath && fighters.some(o=>!o.dead && o.team!==f.team)){ f._bxFin=false; f._bxDropT=0; }   // địch vẫn sống sau cutscene → trận chưa hết, về nhạc thường
-  const B=f._bx, mine=!!(bxDeath && bxDeath.f===f), on=(!f.dead && B && B.st!=='wait') || mine || (f._bxFin && f._bxMusK==='drop');
+  const B=f._bx, mine=!!(bxDeath && bxDeath.f===f), on=!(bjDuel && bjDuel.b===f) && ((!f.dead && B && B.st!=='wait') || mine || (f._bxFin && f._bxMusK==='drop'));   // ⚔️ đọ tay với Jotaro: nhạc Boxing tắt hẳn, chỉ còn Golden Wind
   if(f._bxFin && f._bxOldT && !mine && !f.dead && B && B.st!=='wait' && performance.now()>=f._bxOldT){ f._bxOldT=0; _sndRngKeep('bx_nostalgia'); }   // 🎲 bản cũ đổi về nostalgia ở đây (1 lần rút số) — giữ trận seed cũ y hệt
   const want=!on ? null : (mine || performance.now()<(f._bxDropT||0)) ? 'drop' : (B.st==='warm' && B.dmg>=BXD_DMG) ? 'ysr' : 'nos';
   // 🎵 (anh 04/12 "nhạc phần gồng 800 phát không đều") lúc GIỮ LỰC ≥800 tiếng gồng Plus Ultra phát MỘT MÌNH: tạm dừng nhạc nền, hết gồng thì chạy tiếp (pause / play không rút số ngẫu nhiên → trận không đổi)

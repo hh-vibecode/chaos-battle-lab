@@ -5337,7 +5337,6 @@
    "chu": "jt",
    "nhac": true,
    "dung": [
-    "boxing-jotaro",
     "jotarocat"
    ],
    "tai": null
@@ -7598,6 +7597,18 @@
    "chu": null,
    "nhac": false,
    "dung": [],
+   "tai": null
+  },
+  "bj_goldenwind": {
+   "file": "assets/audio/bj_goldenwind.mp3",
+   "dai": 8.57,
+   "moTa": "🎵 Golden Wind (il vento d'oro, Yugo Kanno, giây 232.0–240.5) — nhạc đọ tay Boxing × Jotaro (anh 25/12)",
+   "loai": "nhạc",
+   "chu": "bj",
+   "nhac": true,
+   "dung": [
+    "boxing-jotaro"
+   ],
    "tai": null
   },
   "bj_dodo": {

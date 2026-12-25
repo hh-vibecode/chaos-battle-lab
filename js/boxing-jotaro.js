@@ -1,10 +1,12 @@
 // ⚔️ KÈO ĐỊNH MỆNH: BOXING CAT × JOTARO CAT — "ĐỌ TAY" (anh 25/12) — khối BJ* / _bj*
-// Khi CẢ HAI cùng cầm cú kết liễu: Boxing đã tích đủ dame hạ Jotaro (dmg ≥ máu còn) VÀ Boxing dưới 200 máu (ngưỡng ORA ORA của Jotaro) → không ai ra đòn trước được:
+// Khi CẢ HAI cùng cầm cú kết liễu: Boxing đã tích đủ dame hạ Jotaro (dmg ≥ máu còn) VÀ Boxing còn ≤200 máu (ăn 1 cú The World nữa là chết) → không ai ra đòn trước được:
 //   ① khung truyện đối mặt (Boxing nhìn từ sau lưng, lửa xanh · Jotaro thả bước tới · ドドドド) → ② 2 cặp mắt → ③ đọ tay: hai bức tường nắm đấm lao vào nhau
 //   → ④ cả hai thu tay, im → ⑤ 2 nắm đấm cuối chạm nhau, không gian nứt như kính → ⑥ kính vỡ, về lại sân: 2 nắm đấm vẫn ghim nhau, CHẤN ĐỘNG quét hết map, sàn rào nát sạch
 //   → ⑦ vết nứt từ nắm đấm lan khắp 2 thân → cùng TAN VỠ = HOÀ → ⑧ chữ WORTHY OPPONENT đập vào kiểu K.O game đối kháng.
-// Máy dựng hình BXG dùng chung với cú SMASH (js/boxingcat-smash.js, nạp trước file này). Mốc giờ bám nhạc jt_theme (nhấn ở 0.55 · 0.9 · 1.4 · 2.25 · 2.65 · 3.0 · 4.0 · 4.42 giây của file), nhạc vào ở BJ.mu.
-const BJ = { mu: 400, trang: 110, mat: 1300, oral: 1800, thu: 4400, cham: 4820, nut: 4930, vo: 5440, song: 5640, nutT: 5880, tan: 6720, chu: 240, bay: 1000, nhan: [2650, 3050, 3400] };
+// Máy dựng hình BXG dùng chung với cú SMASH (js/boxingcat-smash.js, nạp trước file này). 
+// 🎵 (anh 25/12 "xài goldenwind cho phần đọ chiêu, mute nhạc boxing luôn") nhạc = Il vento d'oro (Yugo Kanno, giây 232.0–240.5 của bản gốc, 134.8 nhịp / phút → 1 phách 445ms), phát từ BJ.trang: piano dịu lúc đối mặt → nhạc BUNG đúng BJ.oral (1400) → phách = 1400 + 445k:
+//   nhan 2290 · 2735 · 3175 · chạm nắm đấm 4070 · chấn động 4960 (phách mạnh) · tan 5855 · chữ OPPONENT đập xuống 6285 (phách mạnh). Đổi mốc nào cũng phải rơi vào phách.
+const BJ = { trang: 110, mat: 960, oral: 1400, thu: 3640, cham: 4070, nut: 4180, vo: 4760, song: 4960, nutT: 5190, tan: 5855, chu: 200, bay: 1000, nhan: [2290, 2735, 3175] };
 const BJ_IMG = {}; let bjDuel = null;
 function _bjLoad() { if ('lung' in BJ_IMG) return; for (const [k, u] of [['lung', 'BJ_LUNG'], ['buoc', 'BJ_BUOC'], ['tbx', 'BJ_TAY_BX'], ['tjt', 'BJ_TAY_JT']]) { BJ_IMG[k] = null; const im = new Image(); im._noMask = true; im.onload = () => { BJ_IMG[k] = im; }; im.src = 'assets/img/kdinh/' + u + '.webp'; } _bxsLoad(); }
 const _bjReady = () => !!(BJ_IMG.lung && BJ_IMG.buoc && BJ_IMG.tbx && BJ_IMG.tjt && BXS_IMG.L && BXS_IMG.P && _jtOk(JT_IMG.atk) && _jtOk(JT_IMG.stand) && _jtOk(JT_IMG.cf));
@@ -14,7 +16,9 @@ const _bjH = n => { const v = Math.sin(n * 91.7 + 47.3) * 24634.6345; return v -
 // đủ điều kiện chưa (chỉ hỏi, không bắt đầu)
 function _bjDu(b, j) { if (bjDuel || bxDeath || !b || !j || b.type !== 'boxingcat' || j.type !== 'jotarocat' || b.team === j.team || b.dead || j.dead) return false;
   if (duoCtx || ffa3Ctx || fanCtx || bossCtx || tbBattleCtx || rtBattleCtx || fighters.filter(o => !o.dead).length !== 2) return false;   // chỉ 1vs1
-  const B = b._bx; return !!(B && B.st === 'warm' && B.dmg >= j.hp && b.hp > 0 && b.hp < JT.ULT_HP); }
+  const B = b._bx; return !!(B && B.st === 'warm' && B.dmg >= j.hp && b.hp > 0 && b.hp <= JT.TW_DMG); }
+let bjCho = null;   // {b, j, t}: The World vừa đẩy Boxing xuống ngưỡng tử → chờ ≥0.35s (thấy cú đấm trúng + máu tụt), Boxing VỪA tích đủ dame kết liễu là vào đọ tay ngay, không đợi lượt hô sau
+function _bjHen(b, j) { if (b && j && b.type === 'boxingcat' && j.type === 'jotarocat' && !b.dead && b.hp > 0 && b.hp <= JT.TW_DMG) bjCho = { b, j, t: 21, tk: tick }; }
 function _bjTry(b, j) { if (bjDuel) return bjDuel.b === b && bjDuel.j === j;   // hai bên ra tay CÙNG 1 nhịp: bên kia đã mở đọ tay thì cú này cũng bị giữ lại
   if (jtStop) return !!(jtStop.bj && jtStop.f === j && jtStop.e === b);   // Jotaro đang hô The World để vào đọ tay → giữ cú đấm lại chờ hô xong
   if (!_bjDu(b, j)) return false;
@@ -23,12 +27,13 @@ function _bjTry(b, j) { if (bjDuel) return bjDuel.b === b && bjDuel.j === j;   /
   playSample('se_impact_stop', 1.0); return true; }
 
 // ───────── TICK (chạy cả lúc trận đứng hình, cạnh _bxDeathTick)
-function _bjTick() { const D = bjDuel; if (!D) return; if (!fighters.includes(D.b)) { bjDuel = null; return; } const ms = performance.now() - D.t0, E = D.ev, at = (k, t, fn) => { if (!E[k] && ms >= t) { E[k] = true; fn(); } };
+function _bjTick() { if (bjCho && bjCho.tk !== tick) { const c = bjCho; c.tk = tick; if (bjDuel || jtStop || c.b.dead || c.j.dead || !fighters.includes(c.b)) bjCho = null; else if (--c.t <= 0 && _bjDu(c.b, c.j)) { bjCho = null; _bjTry(c.b, c.j); } }
+  const D = bjDuel; if (!D) return; if (!fighters.includes(D.b)) { bjDuel = null; return; } const ms = performance.now() - D.t0, E = D.ev, at = (k, t, fn) => { if (!E[k] && ms >= t) { E[k] = true; fn(); } };
   if (ms < BJ.tan) battleFreezeTimer = Math.max(battleFreezeTimer, 2);
-  at('do', BJ.trang, () => playSample('bj_dodo', 1.0)); at('mus', BJ.mu, () => { D.mus = playSample('jt_theme', 1.0); });
-  at('m1', BJ.mat, () => playSample('se_whoosh_fast', 0.6, 0.3)); at('m2', BJ.mat + 170, () => playSample('se_whoosh_fast', 0.6, 0.3));
-  at('o1', BJ.oral, () => { playSample('jt_oraora', 1.0, 2.05); playSample('cine_strongpunch', 0.9); }); at('o2', BJ.oral + 2050, () => playSample('jt_oraora', 1.0, (BJ.thu - BJ.oral - 2050) / 1000));
-  for (let i = 0; i < 12; i++) at('p' + i, BJ.oral + 40 + i * 214.7, () => playSample(i % 2 ? 'jt_punch' : 'se_punch_heavy', i % 4 === 0 ? 0.7 : 0.45, 0.25));   // đấm theo nốt móc đơn 139.7 BPM
+  at('do', BJ.trang, () => playSample('bj_dodo', 1.0)); at('mus', BJ.trang, () => { D.mus = playSample('bj_goldenwind', 1.0); });
+  at('m1', BJ.mat, () => playSample('se_whoosh_fast', 0.6, 0.3)); at('m2', BJ.mat + 220, () => playSample('se_whoosh_fast', 0.6, 0.3));
+  at('o1', BJ.oral, () => { playSample('jt_oraora', 1.0); playSample('cine_strongpunch', 0.9); });
+  for (let i = 0; i < 10; i++) at('p' + i, BJ.oral + 20 + i * 222.5, () => playSample(i % 2 ? 'jt_punch' : 'se_punch_heavy', i % 4 === 0 ? 0.7 : 0.45, 0.25));   // đấm theo nốt móc đơn 134.8 BPM
   at('thu', BJ.thu, () => playSample('se_whoosh_fast', 0.45, 0.35));
   at('cham', BJ.cham, () => { playSample('jt_orafin', 1.0); playSample('cine_strongpunch', 1.0); playSample('jt_punch', 1.0); playSample('bx_pu_smash', 0.9, 0.55); });
   at('nut', BJ.nut + 60, () => playSample('wz_ice', 0.8)); at('nut2', BJ.nut + 300, () => playSample('wz_ice', 1.0));
@@ -113,7 +118,7 @@ const _bjCua = (C, x, y) => { const c = Math.cos(C[2]), s = Math.sin(C[2]); x = 
 // ───────── ① KHUNG TRUYỆN
 function _bjTruyen(D, ms) { const S = _bxgFb('s', BXG.w, BXG.h), as = S.h / S.w, T = ms / 1000, k = _bxsR(ms, BJ.trang, BJ.mat), v = _bxsO(_bxsR(ms, BJ.trang, BJ.trang + 190)), z = 1.16 - 0.16 * v + 0.07 * k, X = [0.27, -0.21];
   _bxg('BJN', S, { t: T, T, C: [X[0] * z, X[1] * z] });
-  const DO = [[-0.355, -0.60, 0.335, -0.10, 0], [-0.075, -0.665, 0.250, 0.02, 215], [0.165, -0.70, 0.215, 0.06, 430], [0.375, -0.665, 0.185, 0.12, 645]];   // ドドドド đập vào từng chữ
+  const DO = [[-0.355, -0.60, 0.335, -0.10, 0], [-0.075, -0.665, 0.250, 0.02, 150], [0.165, -0.70, 0.215, 0.06, 300], [0.375, -0.665, 0.185, 0.12, 450]];   // ドドドド đập vào từng chữ
   for (const [x, y, w, a, d] of DO) { const q = (ms - BJ.trang - 90 - d) / 1000; if (q < 0) continue; const b = 1 + 1.1 * Math.exp(-q * 26), r = 0.0045 * Math.sin(q * 71 + d) * (0.35 + Math.exp(-q * 5)); _bjH_(S, 'dodo', [(x + r) * z, (y - r) * z, a + r, w * b * z], [0.5, 0.5], { al: Math.min(1, q * 30) }); }
   const bo = Math.sin(T * 5.2) * 0.006; _bjH_(S, 'buoc', [(X[0] - 0.035 * k) * z, (X[1] + 0.02 * k + bo) * z, -0.05 + 0.015 * k, 0.365 * (1 + 0.12 * k) * z], [0.5, 0.47], { vien: 3.2, ht: 0.8, ph: 0.50, sa: 1.05, sg: 0.92, ri: 0.55, rd: [0.018, -0.006], vc: [1.2, 1.0, 0.6] });
   const im = BJ_IMG.lung, ac = im.naturalHeight / im.naturalWidth, cam = [(-0.235 - 0.02 * k) * z, (0.245 + 0.015 * k) * z, -0.035 - 0.01 * k, 0.86 * (1 + 0.05 * k) * z], fo = [0.46, 0.48];
@@ -121,7 +126,7 @@ function _bjTruyen(D, ms) { const S = _bxgFb('s', BXG.w, BXG.h), as = S.h / S.w,
   _bjH_(S, 'lung', cam, fo, { vien: 3.6, ht: 0.85, ph: 0.53, sa: 1.25, sg: 0.95, to: [1.08, 1, 0.80], ri: 0.30, rd: [0.012, -0.010], vc: [0.5, 1.2, 1.5] });
   return _bxgPost(S, T, { c: [0.5 + X[0] * z, 0.5 - X[1] * z / as], ca: 0.003 + 0.02 * Math.exp(-(ms - BJ.trang) / 60), zb: 0.16 * Math.exp(-(ms - BJ.trang) / 45) + 0.10 * _bxsI(_bxsR(ms, BJ.mat - 90, BJ.mat)), ex: 1.12, bl: 0.05, vg: 0.22, gr: 0.05, cg: 0.45, sa: 1.12, trang: Math.exp(-(ms - BJ.trang) / 30) }); }
 // ───────── ② HAI CẶP MẮT
-function _bjMat(D, ms) { const S = _bxgFb('s', BXG.w, BXG.h), as = S.h / S.w, T = ms / 1000, dg = -0.20, k1 = _bxsO(_bxsR(ms, BJ.mat, BJ.mat + 130)), k2 = _bxsO(_bxsR(ms, BJ.mat + 170, BJ.mat + 300)), q = (ms - BJ.mat) / 500, n = [-Math.sin(dg), Math.cos(dg)], ep = _bxsI(_bxsR(ms, BJ.oral - 110, BJ.oral));
+function _bjMat(D, ms) { const S = _bxgFb('s', BXG.w, BXG.h), as = S.h / S.w, T = ms / 1000, dg = -0.20, k1 = _bxsO(_bxsR(ms, BJ.mat, BJ.mat + 130)), k2 = _bxsO(_bxsR(ms, BJ.mat + 220, BJ.mat + 350)), q = (ms - BJ.mat) / 500, n = [-Math.sin(dg), Math.cos(dg)], ep = _bxsI(_bxsR(ms, BJ.oral - 110, BJ.oral));
   _bxg('BJE', S, { t: T, T, k1, k2, dg });
   if (k1 > 0) _bjH_(S, 'L', [0.10 - 1.3 * (1 - k1) + 0.03 * q, -0.40, -0.10, 1.95 + 0.12 * q + 0.5 * ep], [0.745, 0.255], { cl: [-n[0], -n[1], 0.012, 1], vien: 3, ht: 0.7, ph: 0.42, sa: 1.2, sg: 1.05, ri: 0.5, rd: [-0.02, -0.01], vc: [0.4, 1.3, 1.7], mb: [0.10 * (1 - k1), 0] });
   if (k2 > 0) _bjH_(S, 'cf', [-0.10 + 1.3 * (1 - k2) - 0.03 * q, 0.40, 0.02, 1.22 + 0.10 * q + 0.35 * ep], [0.60, 0.47], { fx: -1, cl: [n[0], n[1], 0.012, 1], vien: 3, ht: 0.7, ph: 0.40, sg: 1.0, ri: 0.5, rd: [-0.02, -0.01], vc: [0.9, 0.5, 1.8], mb: [0.10 * (1 - k2), 0] });
@@ -239,4 +244,4 @@ function _bjScreen() { const D = bjDuel; if (!D) { if (_bjScreen.don) { _bjScree
   _bxsHud((w, h) => { if (ms < BJ.trang) { ctx.fillStyle = `rgba(255,255,255,${Math.pow(ms / BJ.trang, 2)})`; ctx.fillRect(0, 0, w, h); try { if (!BXG.hong && _bjReady() && _bxgInit()) { const n = D.n = (D.n || 0) + 1; for (const k of ['BJN', 'BJA', 'BJH', 'BJP', 'BJG', 'BJB', 'BJT', 'KINH'].slice(n * 2 - 2, n * 2)) _bxgPr(k); } } catch (e) { BXG.hong = true; } return; }
     let ok = false; try { if (!BXG.hong && _bjReady() && _bxgInit()) { if (ms < BJ.vo) D.im = ms < BJ.mat ? _bjTruyen(D, ms) : ms < BJ.oral ? _bjMat(D, ms) : ms < BJ.thu ? _bjDo(D, ms) : ms < BJ.cham ? _bjThu(D, ms) : _bjCham(D, ms); ok = !!(D.im || D.kinh); } } catch (e) { BXG.hong = true; console.warn('ĐỌ TAY: máy không dựng được cảnh, dùng bản gọn —', e.message); }
     ctx.imageSmoothingQuality = 'high'; if (!ok) { if (ms < BJ.vo) _bjLui(ms, w, h); return; } if (ms < BJ.nut) ctx.drawImage(D.im, 0, 0, w, h); else _bjKinh(D, ms, w, h); }); }
-function _bjReset() { bjDuel = null; }
+function _bjReset() { bjDuel = null; bjCho = null; }

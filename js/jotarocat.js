@@ -173,7 +173,8 @@ function _jtArmHit(p) { if (p.k !== 'arm' || p.done || p.t < p.hitAt) return; p.
 function _jtKBs(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _jtU(); o.vx = Math.cos(a) * k * u * 0.6; o.vy = Math.sin(a) * k * u * 0.6; if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 6); }
 function _jtKB(S, o, k) { if (!fighters.includes(o)) return; const a = Math.atan2(o.y - S.f.y, o.x - S.f.x); o._jtKBv = { a, k }; }   // lực đấm dồn lại — thời gian chạy lại mới bay
 // ▶️ thời gian chạy lại
-function _jtResume() { const S = jtStop; if (!S) return; jtStop = null; _jtFreeShots(); const u = _jtU();
+function _jtResume() { const S = jtStop; if (!S) return; jtStop = null; if (!S.ult && S.t >= JT.T_HIT && typeof _bjHen === 'function') _bjHen(S.e, S.f);   // ⚔️ (anh 25/12 'trận ngắn lại') cú The World vừa đẩy Boxing xuống ngưỡng tử → đọ tay luôn
+  _jtFreeShots(); const u = _jtU();
   for (const p of jtFx) if (p.hold) { p.rel = true; p.T = p.t + (p.k === 'frame' ? 10 : p.k === 'dent' ? 7 : 5); }
   if (S.t >= 0 && S.t < (S.ult ? JT.U_END : JT.T_END) - 8) jtFx.push({ k: 'flash', t: 0, T: 8, f: S.f });   // chỉ khi bị ngắt giữa chừng (bình thường màu đã về dần trong 8 tick cuối)
   for (const o of fighters) { if (!o._jtStopT) continue; o._jtStopT = 0; o._jtPin = null;

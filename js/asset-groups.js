@@ -1052,6 +1052,7 @@ window.ASSET_GROUP={
 "assets/img/kdinh/BJ_TAY_BX.webp": "boxingcat",
 "assets/img/kdinh/BJ_TAY_JT.webp": "boxingcat",
 "assets/audio/bj_dodo.mp3": "boxingcat",
+"assets/audio/bj_goldenwind.mp3": "boxingcat",
 "assets/audio/bx_pu_charge.mp3": "boxingcat",
 "assets/img/boxingcat/BX_DP_00.webp": "boxingcat",
 "assets/img/boxingcat/BX_DP_01.webp": "boxingcat",

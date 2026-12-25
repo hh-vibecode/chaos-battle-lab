@@ -4928,7 +4928,7 @@ function loop(){
         // ⏳ nếu nghi lễ của Evil Larry còn đang chạy thì PHẢI quay tiếp cho hết: chuỗi kết trận chỉ dài 222 tick
         // mà nghi lễ dài 260 → dừng sớm là sàn đứng im ở trạng thái tối thui và ngôi sao còn nguyên.
         if(frRem && !frRem.rec && !frRem.done && loop._koTimer>=223 && !(saWin && saWin.t<260) && !(hmWin && hmWin.t<260) && _camActive()) _frRecStart();   // 🐈‍⬛ cảnh thắng xong → cổng hắc ám vơ mảnh Friend
-        if(loop._koTimer<=222 || (saWin && saWin.t<260) || (hmWin && hmWin.t<260) || (frRem && frRem.rec && !frRem.done) || _elRitT>0 || _elSeize || _elEye || _elEyePend || frEgg || _egExitActive() || (bcStarT!=null && tick-bcStarT<BC_STAR_T+720)){ animId=requestAnimationFrame(loop); return; }   // 🥚 cảnh chân thân: chạy mãi, sàn chìm trong đêm // 12 vỡ tan + 30 chờ + 180 (3s) zoom
+        if(loop._koTimer<=(bjDuel?135:222) || (saWin && saWin.t<260) || (hmWin && hmWin.t<260) || (frRem && frRem.rec && !frRem.done) || _elRitT>0 || _elSeize || _elEye || _elEyePend || frEgg || _egExitActive() || (bcStarT!=null && tick-bcStarT<BC_STAR_T+720)){ animId=requestAnimationFrame(loop); return; }   // 🥚 cảnh chân thân: chạy mãi, sàn chìm trong đêm // 12 vỡ tan + 30 chờ + 180 (3s) zoom
       }
       // 🔇 hết zoom mới tắt nhạc. Gọi 2 lần cho chắc: nhạc loop riêng của vài nhân vật (Cough/Marmot/Maxwell/Nyan/
       // Mewing/Loading Cat...) tự play() lại được ngay trong update() của chính frame này.
