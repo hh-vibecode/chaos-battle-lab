@@ -5894,6 +5894,7 @@ class Fighter {
     if(this.type==='duolingo'){ const _e=_duoPick(this); if(_e.im && _e.im.naturalWidth) img=_e.im; }   // 🦉 dạng theo đồng hồ học muộn
     // 🧊 bị đóng băng (hard CC): giữ NGUYÊN ảnh lúc bị đóng — không đổi dáng/ảnh tấn công, ảnh động cũng đứng ở 1 khung (xem _frzIdx)
     if(_hardCC(this)||_bxsDung(this)){ if(!this._frzSel) this._frzSel=img; else img=this._frzSel; } else this._frzSel=null;
+    if(this.type==='boxingcat' && ((jtStop && jtStop.bj && jtStop.e===this && jtStop.t>=JT.BJ_MAT-1) || (bjDuel && bjDuel.b===this && !bjDuel.sd)) && BX_FR[JT_BXFR].naturalWidth) img=BX_FR[JT_BXFR];   // 👁️ (anh 25/12) Boxing PHÁ đóng băng The World: bật khỏi dáng đang đơ sang thế thủ, mắt đỏ (_jtMatDo)
     if(img){
       // Ricardo: thu nhỏ avatar lúc tấn công 15% | Screaming Marmot: GIF hét phóng to thêm 95% (1.5x rồi +30% nữa)
       if(_FR_TYPES.has(this.type) && (this._frBites||0)>0 && !((img._frames||1)>1)) img=_frBloody(img,Math.min(6,this._frBites));

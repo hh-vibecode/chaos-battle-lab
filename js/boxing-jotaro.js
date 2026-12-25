@@ -22,6 +22,9 @@ function _bjHen(b, j) { if (b && j && b.type === 'boxingcat' && j.type === 'jota
 function _bjTry(b, j) { if (bjDuel) return bjDuel.b === b && bjDuel.j === j;   // hai bên ra tay CÙNG 1 nhịp: bên kia đã mở đọ tay thì cú này cũng bị giữ lại
   if (jtStop) return !!(jtStop.bj && jtStop.f === j && jtStop.e === b);   // Jotaro đang hô The World để vào đọ tay → giữ cú đấm lại chờ hô xong
   if (!_bjDu(b, j)) return false;
+  _jtStart(j, _jtS(j), b); return !!(jtStop && jtStop.bj); }   // đủ điều kiện → Jotaro BUNG The World trước (hô → cầu phủ sân → lướt tới, js/jotarocat.js), xong mới _bjMo
+// mở cảnh đọ tay (gọi khi Jotaro đã lướt tới)
+function _bjMo(b, j) { if (bjDuel || !b || !j || b.dead || j.dead) return false;
   bjDuel = { b, j, t0: performance.now(), ev: {} }; _bjLoad(); battleFreezeTimer = Math.max(battleFreezeTimer, 2);
   _bxChgStop(b); if (b._bxMus) { try { b._bxMus.pause(); _longSfx.delete(b._bxMus); } catch (e) {} b._bxMus = null; } b._bxMusK = null; if (j._jt) j._jt.ora = null;
   playSample('se_impact_stop', 1.0); return true; }
@@ -47,7 +50,8 @@ function _bjTick() { if (bjCho && bjCho.tk !== tick) { const c = bjCho; c.tk = t
 // đứng ghim nắm đấm giữa sân (bày lúc màn đang bị cảnh cận che): Boxing khung TUNG ĐẤM, Jotaro + Stand vươn tay (Stand + tay do _bjThan vẽ)
 function _bjDung(D) { const b = D.b, j = D.j, f = D.sd || (D.sd = j.x >= b.x ? 1 : -1); if (!D.C) { _bxsDonSan(b); b._bx.dodge = 0; b._bx.st = 'rest'; b._bx.t = 999; b._bx.dmg = BX_BASE; D.C = { x: W / 2 - f * W * 0.075, y: H / 2 + H * 0.03 }; b.x = D.C.x - f * W * 0.13; b.y = D.C.y; j.x = D.C.x + f * W * 0.30; j.y = D.C.y + H * 0.05; }
   b.vx = b.vy = j.vx = j.vy = 0; j._lastFacingLeft = f > 0; if (j._jt) { j._jt.a = 0; j._jt.hold = 0; j._jt.ora = null; } }
-function _bjCam() { const D = bjDuel; if (!D) return false; const ms = performance.now() - D.t0; if (ms < BJ.trang) return false; const g = D.C && ms > BJ.song + 330, Z = !g ? 1 : ms < BJ.tan ? 1.42 + 0.22 * _bxsR(ms, BJ.nutT, BJ.tan) : 1.5, k = g ? 0.13 : 0.3; if (g && !D.mx) { D.mx = (D.b.x + D.j.x) / 2; D.my = (D.b.y + D.j.y) / 2; } _camZ += (Z - _camZ) * k; _camX += ((g ? D.mx : W / 2) - _camX) * k; _camY += ((g ? D.my : H / 2) - _camY) * k; return true; }   // kính vỡ: toàn sân cho thấy sóng quét · hai con nứt: máy áp sát
+function _bjCam() { const D = bjDuel; if (!D) { const S = jtStop; if (!S || !S.bj || S.t < JT.BJ_L1 - 8 || !S.e) return false; const k = 0.17; _camZ += (1.8 - _camZ) * k; _camX += (S.e.x + (S.f.x - S.e.x) * 0.42 - _camX) * k; _camY += (S.e.y - S.e.size * 0.35 - _camY) * k; return true; }   // 👁️ máy đẩy sát mắt Boxing lúc nó phá đóng băng
+  const ms = performance.now() - D.t0; if (ms < BJ.trang) return false; const g = D.C && ms > BJ.song + 330, Z = !g ? 1 : ms < BJ.tan ? 1.42 + 0.22 * _bxsR(ms, BJ.nutT, BJ.tan) : 1.5, k = g ? 0.13 : 0.3; if (g && !D.mx) { D.mx = (D.b.x + D.j.x) / 2; D.my = (D.b.y + D.j.y) / 2; } _camZ += (Z - _camZ) * k; _camX += ((g ? D.mx : W / 2) - _camX) * k; _camY += ((g ? D.my : H / 2) - _camY) * k; return true; }   // kính vỡ: toàn sân cho thấy sóng quét · hai con nứt: máy áp sát
 
 // ═════════ HÌNH ═════════ gốc giữa màn · đơn vị = bề ngang màn · y xuống
 // ----- lớp nhân vật: ảnh gốc + viền mực, gạch bóng kiểu truyện, viền sáng, nhoè theo hướng đấm. cam x,y,góc,bề ngang · fo điểm neo trên ảnh · fx −1 = lật

@@ -97,6 +97,7 @@
 
 ## 🥊 Boxing Cat làm lại hình + VFX (15/11/2026) — khối `BX_*` / `_bx*` trong js/game.js
 - Giữ cơ chế tích dame cũ. VFX cũ (quả cầu chấn động + nứt kính Râu Trắng, `_bxFxAt`) nay CHỈ của Gigachad; Boxing Cat dùng `_bxAuraDraw` (hào quang shader cam → đỏ → thêm lửa đen),
+- 🌍 (anh 25/12, duyệt) Cú 500–999 dame = GURA GURA kiểu Râu Trắng (`js/boxing-gura.js`, `BQ` / `_bq*`, shader `GURA`): quả cầu trong bọc nắm đấm → không khí nứt như kính kín màn, sân nghiêng theo hướng đấm → 0.33s sau sóng quét ra, tới đâu CẠNH SÂN vỡ tới đó (đủ 4 cạnh, vỡ tới hết trận). Chỉ hình + tiếng, chạy trong `_bqIm` nên KHÔNG rút số ngẫu nhiên của trận (seed cũ giữ nguyên). Máy không có WebGL2 → về bản cũ `_bxFxAt`.
   vòng cảnh báo đập nhịp tim + tàn lửa + mốc ≥250 chữ ゴゴゴ & viền màn đỏ; cú đấm `_bxPunchFx` (vệt nắm đấm, `BX_IMPACT` ảnh GPT nền đen cộng sáng, vạch tốc độ mảnh, ≥180 sóng bóp méo `_bxShockPost`, ≥250 khung đảo màu 2 khung).
   Bản đầu VFX đấm to che kín sân → đã thu nhỏ (anh không thích đau mắt).
 - Anh thêm: mỗi lượt tích có 2 lần NÉ (`_bxBlink`: dịch chuyển tới điểm xa địch nhất, lưới 7×7) → hết 2 lần né thì chuông `bx_bell` (ting ting ting) → lần 3 địch vào tầm mới ăn đấm. Dame tích đủ KẾT LIỄU con trong tầm (dame ≥ máu còn) → bỏ qua né, đấm luôn.

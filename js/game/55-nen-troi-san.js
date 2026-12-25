@@ -816,7 +816,7 @@ function _camUpdate(){
   if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?1:SOLO_CAM_Z; _camInit=true; }
   if(typeof _jtCam==='function' && _jtCam()) return;   // ⭐ Jotaro Cat đấm địch văng xuyên viền: máy lùi rộng thấy cả sân + con đang bay
   if(typeof _cyCam==='function' && _cyCam()) return;   // ☄️ Chiyo-chichi vút lên trời / lao xuống: máy quay theo sát (sân tụt khỏi khung rồi trồi lại)
-  if(bjDuel && _bjCam()) return;   // ⚔️ Boxing × Jotaro
+  if((bjDuel || (jtStop && jtStop.bj)) && _bjCam()) return;   // ⚔️ Boxing × Jotaro
   if(bxDeath && bxDeath.s && _bxsCam(performance.now()-bxDeath.t0)) return;   // 🥊💥 SMASH ≥1500
   if(bxDeath){ const ms=performance.now()-bxDeath.t0, a=bxDeath.f, b=bxDeath.u;   // 💀🥊 DEATH PUNCH: đẩy sát 2 con (cùng góc sân) → tới CHỚP kéo ra toàn sân thấy cả sân vỡ
     if(ms<BXD.boom){ const p=Math.max(a.size,b.size||40)*2.2, x0=Math.min(a.x,b.x)-p, x1=Math.max(a.x,b.x)+p, y0=Math.min(a.y,b.y)-p*1.2, y1=Math.max(a.y,b.y)+p;

@@ -4854,6 +4854,7 @@ function loop(){
   if(typeof _jtScreen==='function') _jtScreen();   // ⭐ Jotaro Cat: cutscene chiêu kết liễu phủ kín màn
   if(typeof _cyScreen==='function') _cyScreen();
   if(typeof _cgdScreen==='function') _cgdScreen();   // ⚔️🖤 kèo Chill Guy × Depressed: khung nộ đen kiểu Gon · trắng xoá lúc va chạm (phủ kín màn)   // ☄️ Chiyo-chichi: cận mặt 'I wish I were a bird' phủ kín màn · loé lúc đâm   // 👁️ Chibaku Tensei: cutscene mắt Rinnegan 0.5s phủ kín màn (không thanh máu / chữ trận)
+  _bqScreen();   // 🌍 Boxing Cat ≥500: không khí nứt + sóng chấn động (cả khung)
   _bjScreen();   // ⚔️ Boxing × Jotaro ĐỌ TAY: phủ kín màn → vỡ kính
   _bxDeathScreen();   // 💀 Boxing Cat DEATH PUNCH: khung ghép phủ kín màn (toạ độ màn hình)
   _btcGodScreen();   // ☝️🎨 Cat God: cutscene bích hoạ Sáng tạo Adam phủ kín màn (toạ độ màn hình)

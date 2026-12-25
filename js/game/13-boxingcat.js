@@ -119,7 +119,7 @@ function _bxHoldFloor(){ for(const f of fighters){ if(f.type!=='boxingcat' || f.
 function _bxPunchFx(f,hx,hy,a,dmg){ const tier=_bxTierB(dmg);
   // 💥 (anh 21/12) ≥500: THAY sóng âm phá rào + vỡ sàn (Ver 618) bằng hiệu ứng CHẤN VỠ KHÔNG GIAN Râu Trắng CŨ của chính Boxing Cat (trước 15/11, sau đó Gigachad cũ dùng):
   //    nền tối lại, quả cầu chấn động trong suốt, đá vụn văng, vết nứt không khí trắng xuyên cả màn + tiếng bx_whitebeard — đúng bậc nặng nhất của _bxFxAt (bản Boxing Cat, không phải bản thu nhỏ của Gigachad)
-  if(tier===4){ _bxFxAt(f,hx,hy,a,Math.max(250,dmg)); return; }
+  if(tier===4){ _bxFxAt(f,hx,hy,a,Math.max(250,dmg)); _bqStart(f,hx,hy,a); return; }   // 🌍 (anh 25/12) + nứt kính cả màn, sân nghiêng, sóng phá đủ 4 cạnh — js/boxing-gura.js
   // 🔊 tiếng đấm NẶNG DẦN theo dame (anh dặn 15/11 — bỏ tiếng Râu Trắng cũ, giờ là của Gigachad) · cú nặng xếp 2–3 lớp
   if(tier===0) playSample('se_punch_high',0.95);
   else if(tier===1) playSample('se_punch_heavy',1.0);
@@ -397,7 +397,7 @@ function _bxPunchFxDraw(F,k){
 // 🌊 cú đấm ≥180: sóng BÓP MÉO không gian quanh điểm đấm (vẽ đè lên khung đã có) — gọi ngay sau _bxFxDraw
 // 🔊 sóng chấn động ≥500: lan từ điểm đấm ra hết sân trong ~0.75s; đoạn rào nào (trên / trái / phải) sóng chạm tới thì vỡ + vài mảng sàn nứt theo đường sóng
 function _bxQuakeTick(){
-  for(let i=bxQuake.length-1;i>=0;i--){ const Q=bxQuake[i]; Q.t++; const R=Q.t*Math.hypot(W,H)/45, N=GC_EDGE_N;
+  for(let i=bxQuake.length-1;i>=0;i--){ const Q=bxQuake[i]; Q.t++; if(Q.gura){ _bqIm(()=>_bqTick(Q)); if(Q.t>BQ.het) bxQuake.splice(i,1); continue; } const R=Q.t*Math.hypot(W,H)/45, N=GC_EDGE_N;
     for(let j=0;j<N;j++){ const a=(j+0.5)*W/N, b=(j+0.5)*H/N;
       if(Math.hypot(a-Q.x,0-Q.y)<R) _gcEdgeBreak('t',j,Q.f);
       if(Math.hypot(0-Q.x,b-Q.y)<R) _gcEdgeBreak('l',j,Q.f);
@@ -406,7 +406,7 @@ function _bxQuakeTick(){
     else if(Q.t===14 || Q.t===26){ const an=_bxH(Q.t+Q.x)*Math.PI*2, rr=R*0.7; _floorShatter(Math.max(20,Math.min(W-20,Q.x+Math.cos(an)*rr)), Math.max(20,Math.min(H-20,Q.y+Math.sin(an)*rr)), W*0.08, {n:9,hold:300}); }
     if(Q.t>60) bxQuake.splice(i,1); } }
 function _bxQuakeDraw(){
-  for(const Q of bxQuake){ if(Q.bj) continue; const k=Q.t/60, Rm=Math.hypot(W,H);   // bj = đọ tay Boxing × Jotaro: sóng riêng (_bjSong)
+  for(const Q of bxQuake){ if(Q.bj || Q.gura) continue; const k=Q.t/60, Rm=Math.hypot(W,H);   // bj = đọ tay Boxing × Jotaro: sóng riêng (_bjSong)
     ctx.save(); if(bxIsle){ if(Q.t<14){ const V=_bxdView(); ctx.fillStyle=`rgba(255,255,255,${0.92*Math.pow(1-Q.t/14,1.6)})`; ctx.fillRect(V.x0-10,V.y0-10,V.x1-V.x0+20,V.y1-V.y0+20); } }   // cả sân vỡ: loé KÍN MÀN rồi tắt dần, vòng sóng không bị cắt
     else { ctx.beginPath(); ctx.rect(-W*0.1,-H*0.1,W*1.2,H*1.2); ctx.clip(); }
     if(Q.t<=3 && !bxIsle){ ctx.fillStyle=`rgba(255,255,255,${0.85-Q.t*0.25})`; ctx.fillRect(-W,-H,W*3,H*3); }   // loé trắng lúc nổ
@@ -458,9 +458,10 @@ function _bxFxDraw(){
   for(let i=bxFx.length-1;i>=0;i--){ const F=bxFx[i]; F.t++; if(F.t>F.T){ bxFx.splice(i,1); continue; } const k=F.t/F.T, grow=Math.min(1,F.t/5), fade=1-Math.max(0,(k-0.5)/0.5);
     if(F.k==='p'){ if(!F.nd) _bxPunchFxDraw(F,k); continue; }   // nd = chỉ BÓP MÉO không gian (sóng âm DEATH PUNCH), không vẽ ảnh nổ / vạch
     ctx.save(); if(F.dark){ ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); }   // 🗿 VFX Gigachad khổng lồ (dark=false) không cắt theo sân — nắm đấm có thể ở ngoài sân
-    if(F.tier>=3 && F.dark){ const dk=0.42*(F.t<6?F.t/6:1)*fade; ctx.fillStyle=`rgba(0,0,10,${dk})`; ctx.fillRect(0,0,W,H); }   // nền tối lại cho vết nứt sáng nổi bật
+    if(F.tier>=3 && F.dark && !(F.gura && !BXG.hong)){ const dk=0.42*(F.t<6?F.t/6:1)*fade; ctx.fillStyle=`rgba(0,0,10,${dk})`; ctx.fillRect(0,0,W,H); }   // nền tối lại cho vết nứt sáng nổi bật
     ctx.translate(F.x,F.y);
     const R=F.R*(0.55+0.45*grow)*(1+0.12*k);
+    if(F.gura && !BXG.hong){ F.deb.forEach((d,j)=>{ d.x+=d.vx*2.6; d.y+=d.vy*2.6; d.rot+=d.vr; _fdChunk('floor',j,d.x,d.y,d.s*2.1,d.rot,fade); }); ctx.restore(); continue; }   // 🌍 GURA: cầu + nứt vẽ bằng shader, ở đây chỉ còn đá thật văng
     // quả cầu chấn động: trong suốt, mép sáng, có vệt phản chiếu như kính
     const gb=ctx.createRadialGradient(0,0,R*0.2,0,0,R); gb.addColorStop(0,`rgba(255,255,255,${0.10*fade})`); gb.addColorStop(0.78,`rgba(235,242,255,${0.22*fade})`); gb.addColorStop(0.93,`rgba(255,255,255,${0.55*fade})`); gb.addColorStop(1,'rgba(255,255,255,0)');
     ctx.fillStyle=gb; ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fill();
