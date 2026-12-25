@@ -11,10 +11,13 @@ const _bjReady = () => !!(BJ_IMG.lung && BJ_IMG.buoc && BJ_IMG.tbx && BJ_IMG.tjt
 const _bjH = n => { const v = Math.sin(n * 91.7 + 47.3) * 24634.6345; return v - Math.floor(v); };
 
 // ───────── ĐIỀU KIỆN: gọi từ _bxPunch (Boxing sắp đấm) và _jtStart (Jotaro sắp dừng thời gian) — ai ra tay trước cũng thành đọ tay
-function _bjTry(b, j) { if (bjDuel) return bjDuel.b === b && bjDuel.j === j;   // hai bên ra tay CÙNG 1 nhịp: bên kia đã mở đọ tay thì cú này cũng bị giữ lại
-  if (bxDeath || jtStop || !b || !j || b.type !== 'boxingcat' || j.type !== 'jotarocat' || b.team === j.team || b.dead || j.dead) return false;
+// đủ điều kiện chưa (chỉ hỏi, không bắt đầu)
+function _bjDu(b, j) { if (bjDuel || bxDeath || !b || !j || b.type !== 'boxingcat' || j.type !== 'jotarocat' || b.team === j.team || b.dead || j.dead) return false;
   if (duoCtx || ffa3Ctx || fanCtx || bossCtx || tbBattleCtx || rtBattleCtx || fighters.filter(o => !o.dead).length !== 2) return false;   // chỉ 1vs1
-  const B = b._bx; if (!B || B.st !== 'warm' || B.dmg < j.hp || !(b.hp > 0 && b.hp < JT.ULT_HP)) return false;
+  const B = b._bx; return !!(B && B.st === 'warm' && B.dmg >= j.hp && b.hp > 0 && b.hp < JT.ULT_HP); }
+function _bjTry(b, j) { if (bjDuel) return bjDuel.b === b && bjDuel.j === j;   // hai bên ra tay CÙNG 1 nhịp: bên kia đã mở đọ tay thì cú này cũng bị giữ lại
+  if (jtStop) return !!(jtStop.bj && jtStop.f === j && jtStop.e === b);   // Jotaro đang hô The World để vào đọ tay → giữ cú đấm lại chờ hô xong
+  if (!_bjDu(b, j)) return false;
   bjDuel = { b, j, t0: performance.now(), ev: {} }; _bjLoad(); battleFreezeTimer = Math.max(battleFreezeTimer, 2);
   _bxChgStop(b); if (b._bxMus) { try { b._bxMus.pause(); _longSfx.delete(b._bxMus); } catch (e) {} b._bxMus = null; } b._bxMusK = null; if (j._jt) j._jt.ora = null;
   playSample('se_impact_stop', 1.0); return true; }

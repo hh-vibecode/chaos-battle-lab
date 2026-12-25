@@ -4,7 +4,7 @@
 //   • ORA: địch lại gần → Stand đánh cận chiến: tay Star Platinum (nét anime JoJo) phóng ra đấm 3 cú + tiếng "ORA!" + tiếng đấm JoJo.
 //     Stand lúc lơ lửng GIỮ NGUYÊN là Stand mèo (không đổi mặt); chỉ lúc đấm mới mọc TAY hiệu ứng Star Platinum (anh 14/12).
 //     (anh 14/12 tối) Stand chỉ có NỬA NGƯỜI, thân dưới tan dần: 2 dáng — ưỡn ngực gồng tay sau lưng Jotaro · lao tới lúc đấm.
-//   • THE WORLD mỗi 6s: dừng thời gian chuẩn anime (quả cầu lan ra, trong cầu ĐẢO MÀU → cầu co về → thế giới đứng yên xám tím,
+//   • THE WORLD (lần đầu 2.5s, rồi cứ 5.5s một lần — anh 25/12, trước là 6s): dừng thời gian chuẩn anime (quả cầu lan ra, trong cầu ĐẢO MÀU → cầu co về → thế giới đứng yên xám tím,
 //     chỉ Jotaro + Stand còn màu) → LƯỚT KIỂU NAOYA (nhảy cóc từng khung 24 hình/giây, mỗi bước để lại 1 ẢO ẢNH, KHÔNG khung / ô vuông — như bản Sans anh duyệt 20/11)
 //     ra sau lưng địch → Stand đấm mạnh, mặt địch LÚN vào theo nắm đấm (giữ nguyên vết lún tới lúc thời gian chạy lại) → thời gian chạy lại → địch bay.
 //   • Lần THE WORLD thứ 3 (rồi 6, 9…): dừng thời gian → "Yare yare daze" trong thế giới đứng yên → nhạc Jotaro's Theme vào đúng lúc lướt
@@ -15,7 +15,7 @@
 // ⚠️ S.t đếm 60 / giây THẬT (theo tick), còn các đếm khác (tw, cd, jtFx) theo bước logic 72 / giây (GAME_SPEED × TIME_SCALE = 1.2).
 const JT = { FIRST: 40, CALL: 47,   // hô "Star Platinum: The World!" (giọng Jotaro, KHÔNG phải ZA WARUDO của DIO) — vế 'The World' ở 0.77s → quả cầu lan ra ngay sau đó · (anh 15/12 khuya 'jotaro nói nhanh quá, chỉnh speed về chuẩn') BỎ bản tăng tốc 1.41×, file + mốc về tốc độ gốc
   ORA_CD: 100, ORA_T: 66, ORA_ARMS: [6, 22, 40], ORA_DMG: [50, 50, 50], ORA_STAY: 9, ORA_KB: 4, ORA_FKB: 12, ORA_REACH: 3.2,   // (anh 14/12 'nhanh quá, cú chốt phải có độ trễ') 2 cú dẫn → cú 3 CHỐT: tay ghim trên người địch 9 bước rồi địch mới bật ra · hồi 1.2s · Stand với xa ~3.2 tầm cận chiến
-  TW_CD: 360, TW_FIRST: 240, TW_DMG: 200, TW_KB: 34, ULT_HP: 200,   // (anh 14/12 tối) mọi The World 200 · chiêu cuối CHỈ khi địch dưới 200 máu                                  // The World mỗi 6s · cú đấm 150
+  TW_CD: 232, TW_FIRST: 141, TW_DMG: 200, TW_KB: 34, ULT_HP: 200,   // (anh 14/12 tối) mọi The World 200 · chiêu cuối CHỈ khi địch dưới 200 máu                                  // (anh 25/12) lần ĐẦU ở 2.5s từ lúc vào trận · rồi cứ 5.5s một lần TÍNH CẢ lúc dùng chiêu (2.3s dùng + 3.2s hồi, 72 bước / giây) · cú đấm 200
   // The World thường (tick, tính từ chữ 'The World' trong câu hô ~0.78s) — (anh 14/12 tối) HIỆU ỨNG ĐÓNG BĂNG CHẠY CÙNG TIẾNG: cầu lan 0–50 (hết giọng) · co về 50–148 (tiếng đóng băng tới hết file)
   //   → HẾT tiếng mới TELE (biến mất → hiện ngay, tiếng tele_anime, anh 14/12 tối: bỏ lướt ảo ảnh cũ) ra TRƯỚC MẶT địch 150 · Stand bung · ĐẤM MẠNH 160 → thời gian chạy lại NGAY, địch bị đẩy văng
   T_OUT: 30, T_IN: 64, T_D0: 80, T_D1: 80, T_HIT: 88, T_RS: 88, T_END: 89,   // (anh 18/12 'lâu quá') giọng hết ~46 · cầu lan 0–30, co về 30–64 (xong trước) · tiếng đóng băng CẮT còn 0.5s sau giọng (file 2.05s, tắt dần) · tele 80 · ĐẤM 88 = 0.7s sau khi nói xong
@@ -78,10 +78,11 @@ function _jtOraStep(f, B) { const O = B.ora; O.t++; const e = O.e;
   if (O.t >= JT.ORA_T) B.ora = null; }
 
 // ⏱️ THE WORLD bắt đầu
-function _jtStart(f, B, e) { if (typeof _bjTry === 'function' && _bjTry(e, f)) return;   // ⚔️ kèo định mệnh với Boxing Cat → ĐỌ TAY
+function _jtStart(f, B, e) { if (typeof bjDuel !== 'undefined' && bjDuel) return;
   B.n++; B.tw = JT.TW_CD; B.ora = null;
-  const ult = fighters.includes(e) && e.hp < JT.ULT_HP;   // (anh 14/12 tối) chiêu cuối CHỈ khi địch dưới 200 máu (tổng 200 → chắc chắn hạ gục)
-  jtStop = { f, t: ult ? 0 : -JT.CALL, ult, e, x0: f.x, y0: f.y, dest: null, hop: 0 };   // t < 0: đang hô, thời gian chưa dừng · chiêu cuối KHÔNG hô (anh 14/12 tối) → dừng ngay
+  const bj = typeof _bjDu === 'function' && _bjDu(e, f);   // ⚔️ (anh 25/12) kèo với Boxing Cat: Jotaro HÔ "Star Platinum: The World!" xong mới vào ĐỌ TAY
+  const ult = !bj && fighters.includes(e) && e.hp < JT.ULT_HP;   // (anh 14/12 tối) chiêu cuối CHỈ khi địch dưới 200 máu (tổng 200 → chắc chắn hạ gục)
+  jtStop = { f, t: ult ? 0 : -JT.CALL, ult, e, x0: f.x, y0: f.y, dest: null, hop: 0, bj };   // t < 0: đang hô, thời gian chưa dừng · chiêu cuối KHÔNG hô (anh 14/12 tối) → dừng ngay
   f.vx = 0; f.vy = 0; f._lastFacingLeft = e.x < f.x;
   if (!ult) playSample('jt_spcall', 1.0);   // câu hô + tiếng đóng băng (hết file = lúc tele)
 }
@@ -108,6 +109,7 @@ function _jtWorldTick() {
   const S = jtStop;
   if (S && S.t >= 0 && (!S.e || S.e.dead) && !S.e?._jtKill) { const n = _jtTarget(S.f, true); if (n) S.e = n; else _jtResume(); }   // địch đổi / chết giữa chừng
   if (jtStop) { const S = jtStop, nw = S.tk !== tick; if (nw) { S.tk = tick; S.t++; } const f = S.f, e = S.e, t = S.t, u = _jtU();
+    if (S.bj && t >= 0) { jtStop = null; if (_bjTry(e, f)) return; jtStop = S; S.bj = false; }   // hô xong → đọ tay (hết đủ điều kiện thì đánh The World như thường)
     if (t === 0) addShake(6, 10);
     if (t === 3) _jtFreezeAll(S);
     if (t > 3) for (const o of fighters) if (o._jtStopT && o._jtPin && !o._jtFly) { o.x = o._jtPin.x; o.y = o._jtPin.y; o.vx = 0; o.vy = 0; o.stun = Math.max(o.stun || 0, 2); }
