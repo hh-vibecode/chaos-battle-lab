@@ -17,6 +17,7 @@ function _bxTier(d){ return d>=250?3:d>=180?2:d>=100?1:0; }   // (bậc VFX Râu
 function _bxTierB(d){ return d>=500?4:_bxTier(d); }   // 🥊 Boxing Cat: thêm mốc ≥500 = ĐẤM CHẤN ĐỘNG (anh dặn 15/11)
 function _bxPunch(f,u){   // tung cú đấm đã tích vào u (fighter hoặc quân triệu hồi)
   const B=f._bx, dmg=B.dmg, a=Math.atan2(u.y-f.y,u.x-f.x), tier=_bxTier(dmg), hx=u.x-Math.cos(a)*u.size*0.6, hy=u.y-Math.sin(a)*u.size*0.6;
+  if(_bjTry(f,u)) return;   // ⚔️ kèo định mệnh Boxing × Jotaro: cả hai cùng cầm cú kết liễu → ĐỌ TAY (js/boxing-jotaro.js)
   if(dmg>=BXD_DMG && !bxDeath && fighters.includes(u)){ _bxDeathStart(f,u,dmg,a,hx,hy); B.dodge=0; B.st='rest'; B.t=BX_REST; B.dmg=BX_BASE; f.actionState='attack'; f.actionTimer=14; return; }   // 💀 DEATH PUNCH
   if(fighters.includes(u)) u.takeDamage(dmg,f); else _summonTakeDamage(u,dmg,f);
   const kb=Math.min(20,4+dmg*0.035); u.vx=(u.vx||0)+Math.cos(a)*kb; u.vy=(u.vy||0)+Math.sin(a)*kb;
@@ -302,6 +303,7 @@ function _bxdEnemyArt(D,sl){ const key=sl.style+'|'+(sl.pal||[]).join(';')+'|'+(
   return D.art[key]={c,bw,bh,pad}; }
 function _bxTick(f){   // gọi trong doAbility
   const B=f._bx||(f._bx={st:'wait',t:BX_START,inc:BX_INC0,dmg:BX_BASE,w:0});
+  if(fighters.some(o=>o.type==='jotarocat')) _bjLoad();
   _bxdPlateLoad(); _bxsLoad();   // 💀 tải sẵn 36 khung ghép DEATH PUNCH + 4 tư thế SMASH
   _bxMusic(f);
   if(B.st==='wait'||B.st==='rest'){ if(--B.t<=0){ B.st='warm'; B.dmg=BX_BASE; B.w=0; } return; }
@@ -404,7 +406,7 @@ function _bxQuakeTick(){
     else if(Q.t===14 || Q.t===26){ const an=_bxH(Q.t+Q.x)*Math.PI*2, rr=R*0.7; _floorShatter(Math.max(20,Math.min(W-20,Q.x+Math.cos(an)*rr)), Math.max(20,Math.min(H-20,Q.y+Math.sin(an)*rr)), W*0.08, {n:9,hold:300}); }
     if(Q.t>60) bxQuake.splice(i,1); } }
 function _bxQuakeDraw(){
-  for(const Q of bxQuake){ const k=Q.t/60, Rm=Math.hypot(W,H);
+  for(const Q of bxQuake){ if(Q.bj) continue; const k=Q.t/60, Rm=Math.hypot(W,H);   // bj = đọ tay Boxing × Jotaro: sóng riêng (_bjSong)
     ctx.save(); if(bxIsle){ if(Q.t<14){ const V=_bxdView(); ctx.fillStyle=`rgba(255,255,255,${0.92*Math.pow(1-Q.t/14,1.6)})`; ctx.fillRect(V.x0-10,V.y0-10,V.x1-V.x0+20,V.y1-V.y0+20); } }   // cả sân vỡ: loé KÍN MÀN rồi tắt dần, vòng sóng không bị cắt
     else { ctx.beginPath(); ctx.rect(-W*0.1,-H*0.1,W*1.2,H*1.2); ctx.clip(); }
     if(Q.t<=3 && !bxIsle){ ctx.fillStyle=`rgba(255,255,255,${0.85-Q.t*0.25})`; ctx.fillRect(-W,-H,W*3,H*3); }   // loé trắng lúc nổ

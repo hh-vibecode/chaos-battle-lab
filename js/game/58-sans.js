@@ -961,6 +961,7 @@ function updateShake(){
   if(frSeq) for(const _f of fighters) if(_f.type==='depressedcat' && !_f.dead && _f!==frSeq.owner) _f._dpLamentTick();   // 😿 trận đứng hình vì Friend tắt đèn: kêu than vẫn chạy tiếp
   _smPreTick();    // 💧 màn đứng hình + giọt nước trước khi kết liễu
   _egAwakenTick(); // 😈 Evil Gary đủ 5 cánh sao: đứng hình, quỷ bung cánh, lãnh địa lan ra
+  _bjTick();       // ⚔️ Boxing × Jotaro: ĐỌ TAY (đứng hình cả trận)
   _bxDeathTick();  // 💀 Boxing Cat DEATH PUNCH (đứng hình cả trận)
   _btcGodTick();   // 🐱 Cat God: UNCREATION (đứng hình, chạm ngón tay, xoá sổ đối thủ)
   _psTick();       // 🌀 Depressed Cat — Shinra Tensei

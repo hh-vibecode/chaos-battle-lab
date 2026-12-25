@@ -4474,6 +4474,7 @@ class Fighter {
   }
 
   takeDamage(...args){
+    if(bjDuel && !bjDuel.xong && (bjDuel.b===this || bjDuel.j===this)) return;   // ⚔️ đang ĐỌ TAY: không ai mất máu vì chuyện khác, 2 con cùng tan ở cú cuối
     if(typeof jtStop!=='undefined' && jtStop && jtStop.f===this && jtStop.t>=0) return;   // ⭐ Jotaro Cat đang dừng thời gian: thế giới đứng yên, không gì chạm được Jotaro
     if(this._realType){ const rt=this._realType; this._realType=null; this.type=rt;   // 🔒 đang khoá: xử lý dame dưới đúng loại thật
       try{ return this._takeDamageCore(...args); } finally { this.type='__locked__'; this._realType=rt; } }
@@ -5176,7 +5177,8 @@ class Fighter {
     if(this.type==='gigachad' && this.attackAvatarTimer>0 && GC_PUNCH.naturalWidth && _gcBig(this)) facingLeft=this._gcPunchDir ? this._gcPunchDir<0 : shouldFaceLeft;   // khoá theo hướng cú đấm vừa tung (địch gần nhất có thể đổi giữa chừng, vd Infinity Doge tách đôi)   // 🗿 ảnh đấm đánh sang PHẢI → lật về phía địch
     if(this.type==='alottadameguy' && LD_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
     if(this.type==='arabiccat' && AR_FR[0].naturalWidth) facingLeft=shouldFaceLeft;   // 🐱 tay xoa đèn thò về bên PHẢI ảnh → lật về phía địch
-    if(this.type==='boxingcat' && bxDeath && bxDeath.f===this) facingLeft = bxDeath.s && performance.now()-bxDeath.t0>=BXS.ve ? bxDeath.mir : bxDeath.u.x > this.x; else if(this.type==='boxingcat' && bxIsle && bxIsle.f===this && bxIsle.fl!=null) facingLeft=bxIsle.fl;   // 💀🥊 khung TUNG ĐẤM BX_V_25: nắm đấm ở mép TRÁI ảnh → địch bên phải thì lật, để nắm đấm luôn cắm về phía địch
+    if(bjDuel && bjDuel.sd && (bjDuel.b===this || bjDuel.j===this)) facingLeft = bjDuel.sd>0;   // ⚔️ đọ tay: ghim nắm đấm nhìn nhau (khung TUNG ĐẤM nắm đấm ở mép TRÁI ảnh)
+    else if(this.type==='boxingcat' && bxDeath && bxDeath.f===this) facingLeft = bxDeath.s && performance.now()-bxDeath.t0>=BXS.ve ? bxDeath.mir : bxDeath.u.x > this.x; else if(this.type==='boxingcat' && bxIsle && bxIsle.f===this && bxIsle.fl!=null) facingLeft=bxIsle.fl;   // 💀🥊 khung TUNG ĐẤM BX_V_25: nắm đấm ở mép TRÁI ảnh → địch bên phải thì lật, để nắm đấm luôn cắm về phía địch
     if(this.type==='scaredhamster' && _hmPose(this).img) facingLeft=_hmPose(this).flip;   // 🐹 khung chạy ngang quay mặt PHẢI → lật theo hướng chạy
     if(_arIsChick(this)) facingLeft = (this.vx||0)<0;   // 🐔 con gà Wind Guy quay đầu PHẢI → lật theo hướng đang chạy   // 🪚 khung dựng sẵn quay mặt PHẢI   // 🔔 khung hoạt ảnh dựng sẵn quay mặt PHẢI
     if(_pdSprawled(this) && this._pdSprawl.flip!=null) facingLeft=this._pdSprawl.flip;   // 🍌 đang nằm ngửa: giữ nguyên hướng ảnh lúc ngã (lật ảnh giữa chừng là mặt úp xuống đất)
@@ -5707,7 +5709,7 @@ class Fighter {
       if(this._bxTk!==tick){ this._bxTk=tick; if(!_bxCC){ if(_bxw || this._bxA%_bxL!==0) this._bxA++; else this._bxA=0; } }
       let _bxT=this._bxA%_bxL, _bxI=0; while(_bxI<BX_DUR.length-1 && _bxT>=BX_DUR[_bxI]){ _bxT-=BX_DUR[_bxI]; _bxI++; }   /* khung nét giữ lâu, khung nhoè lướt nhanh */ img=BX_FR[_bxI].naturalWidth?BX_FR[_bxI]:BX_FR[0];
       if(_bxHoldK(this)>0 && BX_FR[BX_HOLD_FR].naturalWidth) img=BX_FR[BX_HOLD_FR];   // 💪 ≥800: thôi đấm gió, ĐỨNG YÊN dáng tụ lực tới lúc chạm địch (anh 30/11)
-      if(bxDeath && bxDeath.f===this && !(bxDeath.s && performance.now()-bxDeath.t0>=BXS.ve)) img=BX_FR[bxDeath.s && performance.now()-bxDeath.t0<BXS.cut ? BX_HOLD_FR : 24];   // 💀 DEATH PUNCH: ĐỨNG HÌNH ở khung ĐANG TUNG ĐẤM (BX_V_25, anh chỉ 30/11) suốt cutscene — bóng / toon chụp đúng dáng này
+      if(bxDeath && bxDeath.f===this && !(bxDeath.s && performance.now()-bxDeath.t0>=BXS.ve)) img=BX_FR[bxDeath.s && performance.now()-bxDeath.t0<BXS.cut ? BX_HOLD_FR : 24]; if(bjDuel && bjDuel.sd && bjDuel.b===this) img=BX_FR[24];   // ⚔️ đọ tay · 💀 DEATH PUNCH: ĐỨNG HÌNH ở khung ĐANG TUNG ĐẤM (BX_V_25, anh chỉ 30/11) suốt cutscene — bóng / toon chụp đúng dáng này
     } else if(this.type==='slapcat' && (this._slapFreeze||0)>0){
       // 🐈 CHỈ chạy animation trong đúng 0.5s lúc vả (avatar → Khung 2 → Khung 3, chạy hết đúng 1 lượt).
       // Ngoài lúc đó đứng yên ở avatar như mọi meme bình thường.

@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-24",
+ "ngay": "2026-12-25",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -1656,6 +1656,7 @@
    "chu": "death",
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "raid-friend"
    ],
    "tai": [
@@ -3107,6 +3108,7 @@
    "chu": "wz",
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "wizardcat"
    ],
    "tai": null
@@ -4825,6 +4827,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "film-fin1c4",
     "film-fin1c6"
    ],
@@ -5259,6 +5262,7 @@
    "chu": "jt",
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "jotarocat"
    ],
    "tai": null
@@ -5271,6 +5275,7 @@
    "chu": "jt",
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "jotarocat"
    ],
    "tai": null
@@ -5319,6 +5324,7 @@
    "chu": "jt",
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "jotarocat"
    ],
    "tai": null
@@ -5331,6 +5337,7 @@
    "chu": "jt",
    "nhac": true,
    "dung": [
+    "boxing-jotaro",
     "jotarocat"
    ],
    "tai": null
@@ -7593,6 +7600,18 @@
    "dung": [],
    "tai": null
   },
+  "bj_dodo": {
+   "file": "assets/audio/bj_dodo.mp3",
+   "dai": 1.07,
+   "moTa": "⚔️ ドドドド menacing của kèo Boxing × Jotaro (myinstants menacing-sfx)",
+   "loai": "?",
+   "chu": "bj",
+   "nhac": false,
+   "dung": [
+    "boxing-jotaro"
+   ],
+   "tai": null
+  },
   "bx_bell": {
    "file": "assets/audio/bx_bell.mp3",
    "dai": 1.85,
@@ -7600,7 +7619,9 @@
    "loai": "?",
    "chu": "bx",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "boxing-jotaro"
+   ],
    "tai": null
   },
   "bx_nostalgia": {
@@ -7650,7 +7671,9 @@
    "loai": "va chạm",
    "chu": "bx",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "boxing-jotaro"
+   ],
    "tai": null
   },
   "bx_tap": {
@@ -7680,7 +7703,9 @@
    "loai": "nổ",
    "chu": "bx",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "boxing-jotaro"
+   ],
    "tai": null
   },
   "bx_pu_charge": {
@@ -8745,6 +8770,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "chilldp",
     "film-fin1c4",
     "film-fin1c6",
@@ -8769,6 +8795,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "chiyochichi",
     "crazedbattlecat",
     "film-fin1c6",
@@ -8920,6 +8947,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "film-fin1",
     "film-fin1c4",
     "film-fin1c7",
@@ -9058,6 +9086,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "boxing-jotaro",
     "crazedbattlecat",
     "film-fin1f1",
     "robbierotten"

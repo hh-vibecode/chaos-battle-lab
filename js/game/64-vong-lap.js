@@ -4822,7 +4822,7 @@ function loop(){
   // không phải hiệu ứng nền.
   _susDarkDraw();   // 💡 Sus Cat: imposter vàng phá điện — sân tối om
   _dogeFxDraw();   // 🐕 hiệu ứng biến hình / BONK của Doge
-  _bxQuakeTick(); _bxFxDraw(); _bxQuakeDraw(); _bxShockPost(); _bxDeathWorld();     // 🥊 Boxing Cat: VFX tích dame + cú đấm + sóng chấn động ≥500 (Gigachad: cú đấm Râu Trắng)
+  _bxQuakeTick(); _bxFxDraw(); _bxQuakeDraw(); _bxShockPost(); _bxDeathWorld(); _bjThan();     // 🥊 Boxing Cat: VFX tích dame + cú đấm + sóng chấn động ≥500 (Gigachad: cú đấm Râu Trắng)
   if(njSmoke.length) _njSmokeTickDraw();   // 💨 khói Ninja Cat (cũ)
   if(njKamui.length) _njKamuiTickDraw();   // 🌀 Kamui của Ninja Cat (hút vào / nhả ra)
   for(const _f of fighters){ if(_f.dead) continue;
@@ -4854,6 +4854,7 @@ function loop(){
   if(typeof _jtScreen==='function') _jtScreen();   // ⭐ Jotaro Cat: cutscene chiêu kết liễu phủ kín màn
   if(typeof _cyScreen==='function') _cyScreen();
   if(typeof _cgdScreen==='function') _cgdScreen();   // ⚔️🖤 kèo Chill Guy × Depressed: khung nộ đen kiểu Gon · trắng xoá lúc va chạm (phủ kín màn)   // ☄️ Chiyo-chichi: cận mặt 'I wish I were a bird' phủ kín màn · loé lúc đâm   // 👁️ Chibaku Tensei: cutscene mắt Rinnegan 0.5s phủ kín màn (không thanh máu / chữ trận)
+  _bjScreen();   // ⚔️ Boxing × Jotaro ĐỌ TAY: phủ kín màn → vỡ kính
   _bxDeathScreen();   // 💀 Boxing Cat DEATH PUNCH: khung ghép phủ kín màn (toạ độ màn hình)
   _btcGodScreen();   // ☝️🎨 Cat God: cutscene bích hoạ Sáng tạo Adam phủ kín màn (toạ độ màn hình)
   _feBoomScreen();   // 💣 Giant Friend bom vĩ thú chạm meme: cutscene vòm nổ phủ kín màn

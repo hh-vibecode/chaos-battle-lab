@@ -78,7 +78,8 @@ function _jtOraStep(f, B) { const O = B.ora; O.t++; const e = O.e;
   if (O.t >= JT.ORA_T) B.ora = null; }
 
 // ⏱️ THE WORLD bắt đầu
-function _jtStart(f, B, e) { B.n++; B.tw = JT.TW_CD; B.ora = null;
+function _jtStart(f, B, e) { if (typeof _bjTry === 'function' && _bjTry(e, f)) return;   // ⚔️ kèo định mệnh với Boxing Cat → ĐỌ TAY
+  B.n++; B.tw = JT.TW_CD; B.ora = null;
   const ult = fighters.includes(e) && e.hp < JT.ULT_HP;   // (anh 14/12 tối) chiêu cuối CHỈ khi địch dưới 200 máu (tổng 200 → chắc chắn hạ gục)
   jtStop = { f, t: ult ? 0 : -JT.CALL, ult, e, x0: f.x, y0: f.y, dest: null, hop: 0 };   // t < 0: đang hô, thời gian chưa dừng · chiêu cuối KHÔNG hô (anh 14/12 tối) → dừng ngay
   f.vx = 0; f.vy = 0; f._lastFacingLeft = e.x < f.x;
