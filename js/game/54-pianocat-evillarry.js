@@ -61,6 +61,9 @@ const EL_SAC={
   keo:{ BURST:8, LIFT:30, YANK:64, HIT:72, END:72 },
   xe: { BURST:8, LIFT:30, IN:32, GRAB:50, TEAR:66, SINK:98, END:128, HIT:66 },
 };
+// 🗿 (anh 26/12) nạn nhân KHỔNG LỒ trong kiểu 'xe' (Gigachad Titan…): 4 xúc tu từ 4 góc cuốn CỔ · 2 TAY · CHÂN → kéo căng nứt da lộ thịt → xé tan 4 mảnh → lôi mất khỏi màn.
+//   Có meme cỡ thường chung đội thì con đó bị xé đôi TRƯỚC (nhịp 'xe'), con khổng lồ tiếp liền sau (EL_BIG_T2)
+const EL_BIG_T1={ BURST:8, LIFT:30, IN:32, GRAB:52, TEAR:80, SINK:98, END:126, HIT:80 }, EL_BIG_T2={ BURST:8, LIFT:30, IN:62, GRAB:82, TEAR:110, SINK:128, END:156, HIT:110 };
 const EL_SAC_MODES=Object.keys(EL_SAC);
 // chọn kiểu cho từng video: URL ?elsac=xe · window.EL_SAC_MODE='xe' (kịch bản --inject) · không chọn → băm theo nhịp trận (KHÔNG Math.random → seed đã lọc giữ nguyên)
 function _elSacMode(){ let m=null; try{ m=new URLSearchParams(location.search).get('elsac'); }catch(e){}
@@ -151,10 +154,14 @@ function _elSeizeStart(by){
   const mode=_elSacMode(), T=EL_SAC[mode];
   _elSeize={ t:0, by, flash:0, mode, T, ritT:null, vic:vic.map((u,i)=>{ const sz=Math.max(16,u.size||28);
     const lift=Math.max(sz*0.8, Math.min(sz*3.0, H*0.34, u.y-sz*1.4));   // (anh 21/12) nhấc CAO hơn (tới ×3 cỡ meme) nhưng không lọt qua mép trên sàn
-    return { u, x0:u.x, y0:u.y, x:u.x, y:u.y+sz*1.0, s:sz, lift, seed:i*37+11, meme:fighters.includes(u) }; }) };   // x,y = tâm hố (ngay dưới chân)
-  for(const v of vic) v._elSeized=true;   // khống chế cứng → ảnh đứng 1 khung (_hardCC)
-  playSample('l2p_tentacle',0.85,T.HIT/60+0.15);   // xúc tu trồi (tiếng riêng, chưa meme nào dùng) — ngắt ngay sau cú giật / cú xé
-  playSample('l2p_rumble',0.6,T.END/60+0.3);       // 😰 (anh 21/12 "áp lực hơn") đất gầm trầm suốt pha xúc tu
+    return { u, x0:u.x, y0:u.y, x:u.x, y:u.y+sz*1.0, s:sz, lift, seed:i*37+11, meme:fighters.includes(u), T }; }) };   // x,y = tâm hố (ngay dưới chân)
+  if(mode==='xe'){ const V=_elSeize.vic; for(const v of V) v.big=_elBigOf(v.u); const two=V.some(v=>v.meme && !v.big);
+    for(const v of V) if(v.big){ v.T=two?EL_BIG_T2:EL_BIG_T1; v.lift=0; if(v.big.titan) v.s*=0.8; v.y=v.big.by-v.s*1.3*EL_PIT*0.42*1.25; if(v.big.titan) v.u._elHide=true; }
+    if(V.some(v=>v.big)){ const TT=V.map(v=>v.T).reduce((a,b)=>b.END>a.END?b:a); _elSeize.T={...T, END:TT.END, TEAR:TT.TEAR, HIT:TT.TEAR}; } }
+  const T1=_elSeize.T;
+  for(const v of vic){ v._elSeized=true; v.flash=0; v._hitFl=0; }   // khống chế cứng → ảnh đứng 1 khung (_hardCC)
+  playSample('l2p_tentacle',0.85,T1.HIT/60+0.15);   // xúc tu trồi (tiếng riêng, chưa meme nào dùng) — ngắt ngay sau cú giật / cú xé
+  playSample('l2p_rumble',0.6,T1.END/60+0.3);       // 😰 (anh 21/12 "áp lực hơn") đất gầm trầm suốt pha xúc tu
   battleFreezeTimer=Math.max(battleFreezeTimer,2);
 }
 // 💥 (kiểu 'keo') GIẬT XUỐNG: 6666 sát thương chuẩn cho mọi nạn nhân + mở pha hút mảnh vỡ
@@ -170,17 +177,18 @@ function _elSacrifice(S){
   _elRitStart(S,62);   // con số khổng lồ đợi chữ 6666 tan gần hết (6666 sống 90 khung)
 }
 // 🩸 (kiểu 'xe') XÉ ĐÔI: chụp khung ảnh đang hiện của nạn nhân → 6666 → chết thì KHÔNG vỡ mảnh (_elTorn), 2 nửa do _elXeDraw vẽ
-function _elTear(S){
+function _elTear(S,T){
+  const last=T.TEAR>=S.T.TEAR;   // còn con khổng lồ xé sau thì chữ 6666 lần này tắt sớm
   S.flash=3; addShake(22,30); koZoom=Math.max(koZoom,1); arenaShock=Math.max(arenaShock||0,1);
   playSample('cine_flesh',1.0); playSample('larry_hit',1.0);
-  floatTexts.push({x:W/2,y:H/2,text:'6666',color:'#b71c1c',life:90,huge:true});
-  for(const v of S.vic){ const u=v.u, L=u._lastSprite; v.tx=u.x; v.ty=u.y;
+  floatTexts.push({x:W/2,y:H/2,text:'6666',color:'#b71c1c',life:last?90:40,huge:true});
+  for(const v of S.vic){ if(v.T!==T) continue; const u=v.u, L=v.big ? v.big.L : u._lastSprite; v.tx=u.x; v.ty=u.y;
     if(L && L.img && (L.img.naturalWidth||L.img.width)) v.L={ img:L.img, sx:L.sx, sy:L.sy, sw:L.sw, sh:L.sh, dw:L.dw, dh:L.dh, fl:(L.fl!==undefined?L.fl:L.flip) };
     u._elTorn=!!v.L; u._elSeized=false;
     if(u.type==='chillguy'){ u._cgInvT=0; u._cgSaveUsed=true; }   // 😎 …nhưng vẫn bị xé đôi: cú xé phá bất tử, không cho thoát chết lần nữa
-    if(!u.dead && u.hp>0) u.takeDamage(6666, S.by, false, false, '', null, false, true);
-    if((u.dead || u.hp<=0) && v.L){ v.torn=true; spawnParticles(u.x,u.y,'#b71c1c',16,false,true); spawnParticles(u.x,u.y,'#000000',8,false,true); }
-    else { u._elTorn=false; v.free=true; u.x=v.x0; u.y=v.y0; }   // sống sót (bất tử…) / không chụp được ảnh: rơi về chỗ cũ, phần còn lại như kiểu thường
+    { const n0=floatTexts.length; if(!u.dead && u.hp>0) u.takeDamage(6666, S.by, false, false, '', null, false, true); if(v.big) for(let i=n0;i<floatTexts.length;i++) if(floatTexts[i].isDmg) floatTexts[i].text='6666'; }   // Titan giảm 35% dame: vẫn hiện đúng số hiến tế 6666, không hiện số lẻ 4333
+    if((u.dead || u.hp<=0) && v.L){ v.torn=true; if(v.big) for(const [a,b] of [[-0.2,-0.12],[0.22,-0.12],[-0.05,0],[0.1,0.02]]) spawnParticles(v.big.cx(u)+a*L.dw,v.big.cy(u)+b*L.dh,'#a31212',12,false,true); spawnParticles(u.x,u.y,'#b71c1c',16,false,true); spawnParticles(u.x,u.y,'#000000',8,false,true); }
+    else { u._elTorn=false; u._elHide=false; v.free=true; u.x=v.x0; u.y=v.y0; }   // sống sót (bất tử…) / không chụp được ảnh: rơi về chỗ cũ, phần còn lại như kiểu thường
   }
 }
 // 😎 (anh 21/12) kiểu 'xe': Chill Guy bị xúc tu nhấc bổng → bung bất tử của nó (y như lúc thoát chết: lửa đỏ, "NOT TODAY.", sét)
@@ -205,8 +213,8 @@ function _elRitStart(S,soulDelay){
   if(_elSurv.length) _elEyePend={ target:_elSurv[0] };
 }
 // độ NHẤC (0..1) của nạn nhân theo khung: trồi → bê bổng lên → lơ lửng giãy → (keo) giật tuột xuống · (xe) giữ trên cao tới lúc xé
-function _elLiftK(S){
-  const t=S.t, T=S.T;
+function _elLiftK(S,T){
+  const t=S.t;
   if(t<T.BURST) return 0;
   if(t<T.LIFT) return _elEaseBack((t-T.BURST)/(T.LIFT-T.BURST))*1.0;
   if(S.mode==='xe') return 1+0.04*Math.sin((t-T.LIFT)*0.35);
@@ -218,27 +226,28 @@ function _elLiftK(S){
 function _elSeizeTick(){
   const S=_elSeize; if(!S) return;
   if(S.flash>0) S.flash--;
-  const T=S.T, t=S.t, xe=S.mode==='xe';
-  if(t<T.END){
+  const T0=S.T, t=S.t, xe=S.mode==='xe';
+  if(t<T0.END){
     battleFreezeTimer=Math.max(battleFreezeTimer,2);
-    const k=_elLiftK(S), sw=(t>=T.LIFT && t<(xe?T.GRAB:T.YANK)) ? Math.sin((t-T.LIFT)*0.16) : 0;
-    const strain=(xe && t>=T.GRAB && t<T.TEAR) ? (t-T.GRAB)/(T.TEAR-T.GRAB) : 0;   // kéo căng: rung mạnh dần
-    for(const v of S.vic){ if(v.torn || v.free) continue; v.u.vx=0; v.u.vy=0;
-      v.u.x=v.x0+sw*v.s*0.14+(strain>0 ? (_elH(t*3.1+v.seed)-0.5)*v.s*0.18*strain : 0); v.u.y=v.y0-v.lift*k; }
-    if(t===T.BURST){ S.flash=3; addShake(10,16); }                   // ⬛⬜ khung âm bản lúc xúc tu trồi
-    if(!xe && t===T.YANK) playSample('l2p_whoosh',0.7,0.5);           // vút xuống
+    for(const v of S.vic){ if(v.torn || v.free) continue; const T=v.T;
+      const k=_elLiftK(S,T), sw=(t>=T.LIFT && t<(xe?T.GRAB:T.YANK)) ? Math.sin((t-T.LIFT)*0.16) : 0;
+      const strain=(xe && t>=T.GRAB && t<T.TEAR) ? (t-T.GRAB)/(T.TEAR-T.GRAB) : 0, a=v.big?0.03:0.14;   // kéo căng: rung mạnh dần · con khổng lồ gần như không lắc
+      v.u.vx=0; v.u.vy=0; v.u.flash=0; v.u._hitFl=0; v.u.x=v.x0+sw*v.s*a+(strain>0 ? (_elH(t*3.1+v.seed)-0.5)*v.s*(v.big?0.09:0.18)*strain : 0); v.u.y=v.y0-v.lift*k; }
+    if(t===T0.BURST){ S.flash=3; addShake(10,16); }                   // ⬛⬜ khung âm bản lúc xúc tu trồi
+    if(!xe && t===T0.YANK) playSample('l2p_whoosh',0.7,0.5);           // vút xuống
     if(xe){
-      if(t===T.LIFT) _elCgPop(S);                                     // 😎 (anh 21/12) Chill Guy nổ bất tử ngay lúc bị nhấc bổng…
-      if(t===T.IN) playSample('l2p_whoosh',0.6,0.45);                 // 2 xúc tu lao vào từ 2 mép màn
-      if(t===T.GRAB) addShake(8,10);                                  // tóm đầu + đuôi
-      if(t>T.GRAB && t<T.TEAR && t%3===0) addShake(2+5*strain,4);
-      if(t===T.TEAR) _elTear(S);
-      if(t===T.SINK) playSample('l2p_whoosh',0.7,0.5);                // lôi tuột xuống hố
+      if(t===T0.LIFT) _elCgPop(S);                                     // 😎 (anh 21/12) Chill Guy nổ bất tử ngay lúc bị nhấc bổng…
+      for(const T of new Set(S.vic.map(v=>v.T))){ const big=T===EL_BIG_T1||T===EL_BIG_T2;
+        if(t===T.IN) playSample('l2p_whoosh',0.6,0.45);                 // xúc tu lao vào từ mép màn
+        if(t===T.GRAB){ addShake(big?12:8,10); if(big) for(const v of S.vic) if(v.big && v.T===T){ if(v.big.titan) playSample('gigachad_roar',0.7,1.1); } }   // tóm chặt (Titan gầm)
+        if(t>T.GRAB && t<T.TEAR && t%3===0) addShake((big?3:2)+5*(t-T.GRAB)/(T.TEAR-T.GRAB),4);
+        if(t===T.TEAR) _elTear(S,T);
+        if(t===T.SINK) playSample('l2p_whoosh',0.7,0.5); }              // lôi tuột xuống hố / kéo mất khỏi màn
     }
   }
   S.t++;
-  if(!xe && S.t===T.HIT) _elSacrifice(S);
-  if(xe && S.t===T.END) _elRitStart(S,0);
+  if(!xe && S.t===T0.HIT) _elSacrifice(S);
+  if(xe && S.t===T0.END) _elRitStart(S,0);
 }
 function _elEaseBack(k){ const c=1.9; k=Math.max(0,Math.min(1,k)); return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2); }
 // độ mở hố: mở 10 khung đầu, khép khi sao mờ (62%→92% nghi lễ)
@@ -297,7 +306,7 @@ function _elHalf(L, x, y, rot, sc, top, seed){
 }
 // 🐙 (kiểu 'xe') 2 xúc tu từ 2 mép màn + 2 nửa meme — lớp trước (đè lên meme)
 function _elXeDraw(S, v){
-  const T=S.T, t=S.t, u=v.u, s=v.s;
+  const T=v.T, t=S.t, u=v.u, s=v.s; if(v.big) return _elBigDraw(S,v);
   if(t<T.IN || v.free) return;
   const Lr=v.L || u._lastSprite, dh=(Lr && Lr.dh) || s*2;
   const cv=_fxCoverRect(1.05), eL=cv[0]-s*0.6, eR=cv[0]+cv[2]+s*0.6;
@@ -339,6 +348,77 @@ function _elXeDraw(S, v){
     const i0=Math.min(M-2, Math.floor(sinkK*M));   // lôi xuống: gốc trượt dần về phía đầu (đuôi xúc tu chui theo vào hố)
     _elStrip(pts, i=>s*0.46*Math.pow(1-i/M,0.5)*(t>=T.GRAB?1:0.85)+1.6, side, '#16060c', '#c62828', i0);
   }
+  ctx.restore();
+}
+// 🗿 (anh 26/12) CON KHỔNG LỒ: Gigachad Titan (ảnh vẽ riêng 792×910, có sẵn lớp THỊT cùng khung) hoặc meme nào đang vẽ cao quá 45% sân
+function _elBigOf(u){
+  if(!fighters.includes(u)) return null;
+  if(u._gt && typeof GT_IMG!=='undefined' && GT_IMG.SKIN.naturalWidth){ _gtHome(u._gt); u._gt.atk=null; const o=_gtOrigin(u), k=o.s, dh=GT_SPR.H*k, ox=o.x+GT_SPR.W*k/2-u.x, oy=o.y+dh/2-u.y;
+    return { titan:true, L:{ img:GT_IMG.SKIN, sx:0, sy:0, sw:GT_IMG.SKIN.naturalWidth, sh:GT_IMG.SKIN.naturalHeight, dw:GT_SPR.W*k, dh, fl:false }, cx:f=>f.x+ox, cy:f=>f.y+oy, by:_gtBase(u), hip:_gtBase(u)-u.y-dh*0.17 }; }
+  const L=u._lastSprite; if(!L || !L.img || !(L.dh>H*0.45)) return null;
+  return { L:{ img:L.img, sx:L.sx, sy:L.sy, sw:L.sw, sh:L.sh, dw:L.dw, dh:L.dh, fl:(L.fl!==undefined?L.fl:L.flip) }, cx:f=>f.x, cy:f=>f.y, by:u.y+L.dh*0.45, hip:L.dh*0.26 };
+}
+// 4 mảnh theo tỉ lệ khung ảnh: g = chỗ xúc tu cuốn · hw = nửa bề ngang chỗ đó · d = hướng bị giật · e = góc màn xúc tu thò vào [bên, cao × H] · r = xoay
+const EL_BIG_P=[
+  { k:'CO',   g:[0.435,0.275], hw:0.085, d:[-0.38,-0.92], e:[-1,-0.10], r:-0.34 },
+  { k:'TRAI', g:[0.085,0.665], hw:0.085, d:[-0.95,0.18],  e:[-1,0.86],  r:0.42 },
+  { k:'PHAI', g:[0.862,0.610], hw:0.085, d:[0.95,-0.22],  e:[1,0.10],   r:-0.40 },
+  { k:'CHAN', g:[0.490,0.850], hw:0.225, d:[0.42,0.80],   e:[1,1.02],   r:0.26 },
+];
+const EL_BIG_CUT={ L:[[0.215,-0.1],[0.232,0.35],[0.245,1.1]], R:[[0.70,-0.1],[0.755,0.5],[0.722,0.76],[0.725,1.1]], N:[[-0.1,0.475],[0.45,0.455],[1.1,0.49]] };   // 3 đường xé: vai trái · vai phải · ngang bụng
+function _elCutLine(P,seed,off,horiz){   // đường xé răng cưa (băm) · off = dời ra theo phương vuông góc
+  const o=[]; for(let i=0;i<P.length-1;i++) for(let j=0;j<9;j++){ const q=j/9, n=i*9+j, z=(n%2?1:-1)*0.010+(_elH(seed+n*1.7)-0.5)*0.030+off; o.push([P[i][0]+(P[i+1][0]-P[i][0])*q+(horiz?0:z), P[i][1]+(P[i+1][1]-P[i][1])*q+(horiz?z:0)]); }
+  o.push(P[P.length-1]); return o; }
+function _elBigCut(v){   // dựng sẵn 4 mảnh 1 lần: lớp THỊT rộng hơn ở mép xé, da phủ lên trên
+  const B=v.big, L=B.L, kk=Math.min(2,900/L.dh), w=Math.ceil(L.dw*kk), h=Math.ceil(L.dh*kk), m=Math.round(h*0.04);
+  if(B.titan && GT_IMG.MUSCLE.naturalWidth){ const c=document.createElement('canvas'), g=c.getContext('2d'), M=GT_LAYER.MUSCLE, q=w/GT_SPR.W; c.width=w; c.height=h; g.drawImage(GT_IMG.MUSCLE,M[0]*q,M[1]*q,M[2]*q,M[3]*q); g.globalCompositeOperation='source-atop'; g.fillStyle='rgba(120,0,12,0.42)'; g.fillRect(0,0,w,h); g.globalCompositeOperation='destination-in'; g.drawImage(L.img,L.sx,L.sy,L.sw,L.sh,0,0,w,h); B.mus=c; }   // lớp cơ, chỉ trong bóng thân (không lòi viền cam ra ngoài)
+  const tam=(P,thit)=>{
+    const c=document.createElement('canvas'); c.width=w+m*2; c.height=h+m*2; const g=c.getContext('2d'); g.translate(m,m);
+    const half=(cut,sg,horiz,off,seed)=>{ const l=_elCutLine(EL_BIG_CUT[cut],seed,sg*-off,horiz); g.beginPath(); l.forEach(([x,y],i)=>i?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h));
+      if(horiz){ g.lineTo(1.3*w,(sg>0?1.3:-0.3)*h); g.lineTo(-0.3*w,(sg>0?1.3:-0.3)*h); } else { g.lineTo((sg>0?1.3:-0.3)*w,1.3*h); g.lineTo((sg>0?1.3:-0.3)*w,-0.3*h); } g.closePath(); g.clip(); };
+    const clip=(off,sd)=>{ if(P.k==='TRAI') half('L',-1,false,off,v.seed+sd); else if(P.k==='PHAI') half('R',1,false,off,v.seed+9+sd); else { half('L',1,false,off,v.seed+sd); half('R',-1,false,off,v.seed+9+sd); half('N',P.k==='CO'?-1:1,true,off,v.seed+21+sd); } };
+    const anh=()=>{ g.save(); if(L.fl){ g.translate(w,0); g.scale(-1,1); } g.drawImage(L.img,L.sx,L.sy,L.sw,L.sh,0,0,w,h); g.restore(); };
+    if(!thit){ clip(0,0); anh(); return c; }
+    clip(0.030,40);   // thịt đỏ thò ra ngoài mép da
+    if(B.mus) g.drawImage(B.mus,0,0); else { anh(); g.globalCompositeOperation='source-atop'; g.fillStyle='#7d0c10'; g.fillRect(-m,-m,w+2*m,h+2*m); }
+    return c; };
+  B.kk=kk; B.m=m; B.pc=EL_BIG_P.map(P=>[tam(P,true),tam(P,false)]);
+}
+// 1 xúc tu to từ mép màn E tới chỗ nắm G (đang vươn rE 0..1) rồi CUỐN 2 vòng quanh khúc thân (chỉ vẽ nửa vòng phía trước) — ax = góc trục khúc thân
+function _elBigArm(E,G,side,rE,wd,hw,rot,wrap,seed){
+  const N=24, ph=_elAnimF*0.15+seed, rx=Math.cos(rot), ry=Math.sin(rot), sx=E[0]<G[0]?-1:1, W1=[G[0]+rx*hw*sx, G[1]+ry*hw*sx];   // tới MÉP khúc thân phía gốc xúc tu
+  const tx=E[0]+(W1[0]-E[0])*rE, ty=E[1]+(W1[1]-E[1])*rE, dx=tx-E[0], dy=ty-E[1], dl=Math.hypot(dx,dy)||1, nx=-dy/dl, ny=dx/dl, pts=[];
+  for(let i=0;i<=N;i++){ const q=i/N, b=Math.sin(q*Math.PI)*dl*0.10*side+Math.sin(q*Math.PI*2.4-ph)*wd*0.7*Math.sin(q*Math.PI); pts.push([E[0]+dx*q+nx*b, E[1]+dy*q+ny*b, 0]); }
+  for(let i=0;i<=N;i++){ const a=pts[Math.min(N,i+1)], b=pts[Math.max(0,i-1)]; pts[i][2]=Math.atan2(a[1]-b[1],a[0]-b[0]); }
+  _elStrip(pts, i=>wd*(1-0.42*i/N)*(rE<1?1-0.75*Math.pow(i/N,3):1)+1.5, side, '#16060c');
+  for(let r=0;r<2;r++){ const k=Math.max(0,Math.min(1,wrap*2-r)); if(k<=0) continue; const w=wd*(0.56-0.12*r), off=(r-0.4)*w*2.05, cx=G[0]-ry*off, cy=G[1]+rx*off, A=[], M=14;
+    for(let i=0;i<=M;i++){ const a=Math.PI*(r%2?1-i/M*k:i/M*k), c=(sx>0?1:-1)*Math.cos(a)*(hw+w*0.25), z=Math.sin(a)*w*0.75; A.push([cx+rx*c-ry*z, cy+ry*c+rx*z, 0]); }
+    for(let i=0;i<=M;i++){ const a=A[Math.min(M,i+1)], b=A[Math.max(0,i-1)]; A[i][2]=Math.atan2(a[1]-b[1],a[0]-b[0]); }
+    _elStrip(A, i=>w*(r===1?1-0.35*i/M:1), r%2?-1:1, '#16060c'); }
+}
+// than=true: chỉ vẽ THÂN đang bị kéo căng (gọi từ _gtDraw = đúng thứ tự lớp meme, con cỡ thường đứng trước vẫn nằm trên) · còn lại (lớp trước): xúc tu, và cả 4 mảnh khi đã xé
+function _elBigBody(u){ const S=_elSeize, v=S && S.vic.find(v=>v.u===u && v.big); if(v) _elBigDraw(S,v,true); }
+function _elBigDraw(S,v,than){
+  const T=v.T, t=S.t, u=v.u, B=v.big, L=B.L; if((t<T.IN && !u._elHide) || v.free) return; if(!B.pc) _elBigCut(v);
+  const cv=_fxCoverRect(1.05), wd=H*0.052, CX=v.torn?v.tcx:(v.tcx=B.cx(u)), CY=v.torn?v.tcy:(v.tcy=B.cy(u));
+  if(v.torn && t>=T.END) return;
+  const st=t<T.GRAB?0:Math.min(1,(t-T.GRAB)/(T.TEAR-T.GRAB)), rE=1-Math.pow(1-Math.max(0,Math.min(1,(t-T.IN)/(T.GRAB-T.IN-4))),3), wrap=Math.max(0,Math.min(1,(t-(T.GRAB-6))/10));
+  const e0=v.torn?Math.min(1,(t-T.TEAR)/7):0, e=v.torn?1-Math.pow(1-e0,3)+0.10*Math.sin(e0*Math.PI):0, q0=v.torn&&t>=T.SINK?Math.min(1,(t-T.SINK)/(T.END-T.SINK-2)):0, q=q0*q0*(1.6-0.6*q0);
+  const veThan=v.torn || (B.titan && u._elHide), P=EL_BIG_P.map((p,i)=>{ const E=[p.e[0]<0?cv[0]-wd*2:cv[0]+cv[2]+wd*2, H*p.e[1]], gx=(p.g[0]-0.5)*L.dw, gy=(p.g[1]-0.5)*L.dh;
+    const tr=v.torn&&!q0?(_elH(t*2.3+i*9+v.seed)-0.5)*H*0.006:0, off=H*(veThan?0.020*st*st*(v.torn?1:1)+0.115*e:0), r=p.r*(0.05*st*st*(veThan?1:0)+0.62*e+0.9*q);
+    let x=CX+gx+p.d[0]*off+tr, y=CY+gy+p.d[1]*off; const ex=E[0]+p.e[0]*L.dw*0.75, ey=E[1]; x+=(ex-x)*q; y+=(ey-y)*q; return { p, E, G:[x,y], gx, gy, r }; });
+  ctx.save();
+  if(veThan && (than || v.torn)){ ctx.save(); if(!v.torn){ const rx=v.s*1.3*EL_PIT*Math.max(0.35,_elPitOpen(S)); ctx.beginPath(); ctx.rect(CX-W*2,CY-H*2,W*4,v.y-CY+H*2); ctx.rect(CX-W*2,v.y-1,v.x-rx-CX+W*2,H*2); ctx.rect(v.x+rx,v.y-1,W*2,H*2); ctx.ellipse(v.x,v.y,rx,rx*0.42,0,0,Math.PI*2); ctx.clip('nonzero'); }   // chân chìm trong miệng hố
+    if(!v.torn && B.mus) ctx.drawImage(B.mus,CX-L.dw/2,CY-L.dh/2,L.dw,L.dh);   // da nứt ra thấy lớp cơ bên dưới
+    if(st<=0 && !v.torn) ctx.drawImage(L.img,L.sx,L.sy,L.sw,L.sh,CX-L.dw/2,CY-L.dh/2,L.dw,L.dh);   // chưa kéo: thân lành
+    else for(const lop of [0,1]) for(const i of [3,1,2,0]){ const o=P[i], K=1/B.kk, C=B.pc[i][lop]; ctx.save(); ctx.translate(o.G[0],o.G[1]); ctx.rotate(o.r); ctx.drawImage(C,-o.gx-L.dw/2-B.m*K,-o.gy-L.dh/2-B.m*K,C.width*K,C.height*K); ctx.restore(); }   // thịt của cả 4 mảnh trước, da sau
+    ctx.restore();
+    if(!v.torn){ const rx=v.s*1.3*EL_PIT*_elPitOpen(S); ctx.strokeStyle='#e0251b'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(v.x,v.y,rx+1.5,rx*0.42+1,0,0,Math.PI); ctx.stroke(); }   // vành hố phía trước đè lên chân
+    if(v.torn){   // 🩸 máu kéo giọt từ mép xé + ♨️ hơi nóng Titan bốc ra
+      const g=t-T.TEAR; for(const o of P) for(let j=0;j<9;j++){ const a=_elH(v.seed+j*3.7+o.gx), ph=((g+j*4)%22)/22, ix=(o.p.k==='TRAI'?0.13:o.p.k==='PHAI'?-0.12:(a-0.5)*0.42)*L.dw, iy=(o.p.k==='CO'?0.19:o.p.k==='CHAN'?-0.36:(-0.42+0.3*a))*L.dh, c=Math.cos(o.r), z=Math.sin(o.r), x=o.G[0]+ix*c-iy*z, y=o.G[1]+ix*z+iy*c;
+        ctx.globalAlpha=(1-ph)*(1-q0); ctx.fillStyle=j%3?'#8e0000':'#c41c1c'; ctx.beginPath(); ctx.ellipse(x+(a-0.5)*H*0.02,y+ph*ph*H*0.16,H*0.0035*(1+a),H*0.0075*(1+a),0,0,Math.PI*2); ctx.fill(); }
+      ctx.globalAlpha=1; } }
+  if(t>=T.IN && !than) P.forEach((o,i)=>_elBigArm(o.E,o.G,(i%2?1:-1),rE,wd,o.p.hw*L.dw,o.r,wrap,i*2.1));
   ctx.restore();
 }
 // 🔢 CON SỐ KHỔNG LỒ = tổng số mạng đã hiến tế (anh 21/12) — số CŨ đập xuống giữa sân → đứng 0.6s → (anh 21/12 "phải có chuyển động biến từ số 1 => 2")
@@ -403,17 +483,21 @@ function _elSoulDraw(){
     ctx.globalAlpha=al*lit*Math.sin(ph*Math.PI)*0.9; ctx.fillStyle=i%3?'#ffb03a':'#ff5a1a'; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
   ctx.restore();
 }
+function _elVien(t,hitT,press,all){   // 😰 viền sân tối đỏ khép vào, đập theo NHỊP TIM (nhanh dần tới cú hiến tế) · all = phủ cả khung nhìn (có con khổng lồ tràn khỏi sân), vẽ DƯỚI nó cho rõ mặt
+  if(press<=0.01) return; const bpm=90+70*Math.min(1,t/Math.max(1,hitT)), ph=(_elAnimF/60*bpm/60)%1, beat=Math.exp(-ph*6);
+  ctx.save(); const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.hypot(W,H)*0.58);
+  vg.addColorStop(0,'rgba(90,0,0,0)'); vg.addColorStop(1,`rgba(70,0,8,${(0.5+0.3*beat)*press*(all?0.7:1)})`); ctx.fillStyle=vg; if(all){ const c=_fxCoverRect(1.1); ctx.fillRect(c[0],c[1],c[2],c[3]); } else ctx.fillRect(0,0,W,H); ctx.restore(); }
 // 🐙 vẽ hố + xúc tu. front=false: bóng xúc tu khổng lồ + hố + xúc tu phụ + THÂN xúc tu chính + nửa vòng quấn phía sau (dưới meme)
 //                   front=true : nửa vòng quấn PHÍA TRƯỚC ngang hông + đầu xúc tu cuộn (đè lên meme) + (xe) 2 xúc tu mép màn + 2 nửa
 //                                + viền màn đỏ đập theo nhịp tim + khung âm bản + con số khổng lồ
 function _elTentDraw(front){
   const S=_elSeize; if(!S){ if(front) _elSoulDraw(); return; }
   const t=S.t, T=S.T, xe=S.mode==='xe', open=_elPitOpen(S), hitT=xe?T.TEAR:T.HIT;
-  const up = t<T.BURST ? 0 : (t<hitT ? Math.min(1,(t-T.BURST)/6) : Math.max(0, 1-(t-hitT)/(xe?20:14)));   // trồi vọt 6 khung · rút (keo 14 / xe 20 khung)
+  const upOf = hitT => t<T.BURST ? 0 : (t<hitT ? Math.min(1,(t-T.BURST)/6) : Math.max(0, 1-(t-hitT)/(xe?20:14)));   // trồi vọt 6 khung · rút (keo 14 / xe 20 khung)
   const press = t<T.BURST ? 0.5*t/T.BURST : (t<T.END ? 1 : Math.max(0,1-(t-T.END)/40));   // độ "áp lực" của cảnh
   ctx.save();
-  if(!front) _elDread(press);
-  for(const v of S.vic){
+  if(!front){ _elDread(press); if(S.vic.some(v=>v.big)) _elVien(t,hitT,press,true); }
+  for(const v of [...S.vic].sort((a,b)=>(b.big?1:0)-(a.big?1:0))){   // con khổng lồ vẽ trước, con cỡ thường đè lên
     const rx=v.s*1.3*EL_PIT*open, ry=rx*0.42;
     if(!front && rx>0.5){   // HỐ: vũng xoáy tối trong vành đỏ
       const g=ctx.createRadialGradient(v.x,v.y,0,v.x,v.y,rx*2.1);   // ánh đỏ hắt lên từ lòng hố
@@ -426,8 +510,8 @@ function _elTentDraw(front){
         ctx.beginPath(); ctx.ellipse(v.x,v.y,rx*(0.72-r*0.3),ry*(0.72-r*0.3),0,a0,a0+Math.PI*1.2); ctx.stroke(); }
     }
     if(front && xe) _elXeDraw(S,v);
-    if(up<=0.01) continue;
-    const u=v.u, s=v.s, held=!(xe && (v.torn || t>=T.TEAR));
+    const up=upOf(xe?v.T.TEAR:hitT); if(up<=0.01) continue;
+    const u=v.u, s=v.s, held=!(xe && (v.torn || t>=v.T.TEAR));
     if(!front){
       // xúc tu PHỤ: 5 cái, ngoe nguẩy quanh miệng hố (không chạm nạn nhân) — (anh 21/12) to gần gấp đôi
       for(let k=0;k<EL_TENTS.length;k++){
@@ -440,9 +524,9 @@ function _elTentDraw(front){
       }
     }
     // xúc tu CHÍNH: thân TO (anh 21/12, ~1.75× bản cũ) từ lòng hố vọt lên ôm ngang hông nạn nhân, lắc theo nạn nhân
-    const hy=(held?u.y:(v.ty||u.y))+s*0.28, hx=held?u.x:(v.tx||u.x);   // chỗ quấn = ngang hông
+    const hy=(held?u.y:(v.ty||u.y))+(v.big?v.big.hip:s*0.28), hx=held?u.x:(v.tx||u.x);   // chỗ quấn = ngang hông
     const topY=v.y+(hy-v.y)*up, N=20, ph=_elAnimF*0.12+v.seed;
-    const wrx=s*0.74, wry=s*0.28, ww=s*0.32;                          // vòng quấn (elip quanh hông) + bề dày
+    const wrx=v.big?v.big.L.dw*0.235:s*0.74, wry=v.big?wrx*0.26:s*0.28, ww=s*(v.big?0.26:0.32);                          // vòng quấn (elip quanh hông) + bề dày
     if(!front){
       const pts=[];
       for(let i=0;i<=N;i++){ const q=i/N, y=v.y+(topY-v.y)*q, x=v.x+(hx-v.x)*q*q+Math.sin(q*Math.PI*1.4+ph)*s*0.36*(1-q)*q*2.2; pts.push([x,y,0]); }
@@ -466,10 +550,7 @@ function _elTentDraw(front){
   }
   ctx.restore();
   if(front){
-    if(press>0.01){   // 😰 viền sân tối đỏ khép vào, đập theo NHỊP TIM (nhanh dần tới cú hiến tế)
-      const bpm=90+70*Math.min(1,t/Math.max(1,hitT)), ph=(_elAnimF/60*bpm/60)%1, beat=Math.exp(-ph*6);
-      ctx.save(); const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.hypot(W,H)*0.58);
-      vg.addColorStop(0,'rgba(90,0,0,0)'); vg.addColorStop(1,`rgba(70,0,8,${(0.5+0.3*beat)*press})`); ctx.fillStyle=vg; ctx.fillRect(0,0,W,H); ctx.restore(); }
+    if(!S.vic.some(v=>v.big)) _elVien(t,hitT,press);
     if(S.flash>0){   // ⬛⬜ KHUNG ÂM BẢN (như video mẫu: khung đen trắng lúc trồi + lúc lôi xuống / xé) — đảo màu cả khung
       ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='difference'; ctx.fillStyle='#ffffff';
       ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);

@@ -279,7 +279,7 @@ function _gtSkin(f, o, G) {
   _gtSkinAt(o, G.lean, G.lx, 1, _gtPoseKey(A), !!(A && A.k === 'punch' && A.dir < 0));
 }
 function _gtDraw(f) {   // gọi trong draw() của Fighter (toạ độ sân), thân thường vẽ trong suốt (TG_BLANK)
-  const G = f._gt; if (!G || f.dead) return;
+  const G = f._gt; if (!G || f.dead) return; if (f._elHide && _elSeize) { _elBigBody(f); return; }   // _elHide: đang bị xúc tu Evil Larry kéo căng, thân do _elBigDraw vẽ
   if (G.ph !== 'morph') _gtPose(f);
   const o = _gtOrigin(f), s = o.s, W0 = GT_SPR.W * s, H0 = GT_SPR.H * s;
   let top = o.y;

@@ -610,6 +610,7 @@
 ## 😈 Evil Larry — kiểu hiến tế + SỔ SỐ MẠNG (anh 21/12)
 - Hiến tế có nhiều KIỂU (`EL_SAC` trong js/game.js), anh chọn từng video: `keo` = xúc tu nhấc bổng rồi giật tuột xuống hố · `xe` = xúc tu trói nhấc lên, 2 xúc tu từ 2 mép màn nắm đầu + đuôi XÉ ĐÔI, khựng, lôi cả 2 nửa xuống hố.
   Chọn: URL `?elsac=xe` (match-shot `--qs elsac=xe`) hoặc `window.EL_SAC_MODE='xe'` trong kịch bản `--inject`. Không chọn → máy tự băm theo nhịp trận (không đổi seed).
+- 🗿 (anh 26/12) Nạn nhân KHỔNG LỒ trong kiểu `xe` (Gigachad Titan, hoặc meme nào đang vẽ cao > 45% sân): 4 xúc tu từ 4 góc cuốn CỔ · 2 TAY · CHÂN → kéo căng nứt da lộ thịt (lớp `GT_MUSCLE`) → xé tan 4 mảnh → mỗi xúc tu lôi 1 mảnh ra khỏi màn. Có meme cỡ thường chung đội (vd Gigacat) thì con đó bị xé đôi TRƯỚC rồi mới tới con khổng lồ (`EL_BIG_T2`). Code: `_elBigOf` / `_elBigCut` / `_elBigDraw`, chỗ cuốn + đường xé: `EL_BIG_P`, `EL_BIG_CUT`.
 - Xúc tu to gần gấp đôi bản 20/12; pha xúc tu có áp lực: máy đẩy từ từ vào nạn nhân, viền sân đỏ đập theo nhịp tim, bóng xúc tu khổng lồ ngoe nguẩy từ 4 mép, tiếng đất gầm `l2p_rumble`.
 - 🔢 CON SỐ KHỔNG LỒ (font Metal Mania rực lửa shader, số cũ đập xuống rồi CUỘN đếm lên số mới) sau hiến tế = TỔNG số mạng Larry đã hiến tế QUA CÁC VIDEO = `EL_SOULS_BASE` + số meme chết trận này (không đếm quân triệu hồi). Chữ 6666 vẫn giữ.
   ⚠️ SỔ: quay xong 1 video Larry hiến tế thành công → CỘNG số nạn nhân trận đó vào `EL_SOULS_BASE` rồi phát hành, ghi 1 dòng dưới đây. Quay lại video cũ: `?elsouls=N` / `window.EL_SOULS=N`.

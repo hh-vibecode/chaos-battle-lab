@@ -896,7 +896,7 @@ function _camUpdate(){
     // 😰 (anh 21/12 "áp lực hơn") pha xúc tu: máy ĐẨY TỪ TỪ vào nạn nhân (zoom ~1.15, lệch 40% về phía nạn nhân), xong thì lùi về giữa sàn
     const S=_elSeize; let zt=1, tx=W/2, ty=H/2;
     if(S && S.t<S.T.END && S.vic.length){ const k=Math.min(1,S.t/24); let mx=0, my=0; for(const v of S.vic){ mx+=v.x0; my+=v.y0-v.lift*0.55; } mx/=S.vic.length; my/=S.vic.length;
-      zt=1+0.15*k; tx=W/2+(mx-W/2)*0.4*k; ty=H/2+(my-H/2)*0.4*k; }
+      const big=S.vic.some(v=>v.big); zt=big ? 1-0.14*k : 1+0.15*k; if(big) my=H*0.36; tx=W/2+(mx-W/2)*0.4*k; ty=H/2+(my-H/2)*0.4*k; }
     _camZ+=(zt-_camZ)*0.06; _camX+=(tx-_camX)*0.06; _camY+=(ty-_camY)*0.06;
     return;
   }
