@@ -971,10 +971,10 @@ function loop(){
   _cmDrawUnder(); // 🎖️ sàn sepia + tối sầm + chớp lửa hắt sàn + vết cháy / vùng lửa (Commander hồi tưởng) — DƯỚI meme
   if(nlRew){
     _nlRewPlay();   // 📺◀◀ Larry REWIND: cả sân chạy lùi từng nhịp (không chạy logic trận)
-    fighters.forEach(f=>f.draw());
+    _lzDrawUnder(); fighters.forEach(f=>f.draw());
   } else if(hitStopFrames > 0){
     hitStopFrames--; // micro freeze cho cú nặng → chỉ vẽ, không update
-    fighters.forEach(f=>f.draw());
+    _lzDrawUnder(); fighters.forEach(f=>f.draw());
   } else if(battleFreezeTimer > 0){
     battleFreezeTimer--;
     fighters.forEach(f=>{
@@ -998,7 +998,7 @@ function loop(){
     _sxFreezeTick();   // 💀 24 khung hình của Sans chạy TRONG lúc đóng băng do chính nó gây ra
     _rbFinisherTick(); // 🟨 hố đen Rubik Cat vẫn phải tự chạy tiếp trong lúc màn hình đang đóng băng do chính nó gây ra
     for(const _lcf of fighters) if(_lcf.type==='loooongcat' && !_lcf.dead && _lcf._lcPC) _lcSqueeze(_lcf);   // 🐱 đóng băng (vd Doge biến hình phình to) vẫn giữ địch không lấn vào thân Long Cat
-    fighters.forEach(f=>f.draw());
+    _lzDrawUnder(); fighters.forEach(f=>f.draw());
   } else {
     // GAME_SPEED accumulator: chạy đúng số lượng update cần thiết mỗi frame
     _gameTickAccum += GAME_SPEED * TIME_SCALE;
@@ -1064,6 +1064,7 @@ function loop(){
       _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
       _gameTickAccum -= 1;
     }
+    _lzDrawUnder();   // 🔴 đoạn tia Laser Cat vòng sau lưng: vẽ SAU khi cập nhật vị trí, NGAY TRƯỚC nhân vật (vẽ sớm hơn là lệch khỏi góc nối)
     (fighters.some(f=>f._mk||f._uc) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk&&!_ucFront(f)),fighters.filter(f=>_ucFront(f))) : fighters).forEach(f=>f.draw());   // 🐺 Unchill Guy đang ra đòn: vẽ nổi trên địch   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
   }
   _elTentDraw(true);   // 🐙 Evil Larry: xúc tu phía trước quấn ngang người nạn nhân (trên meme)

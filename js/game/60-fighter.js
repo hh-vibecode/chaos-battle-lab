@@ -6142,6 +6142,7 @@ class Fighter {
         }
       }
       if(img && !_lcRibbon && !_fanBall) this._lastSprite={img,sx:_sx,sy:_sy,sw:_sw,sh:_sh,dw,dh,flip:!!this._lastFacingLeft,jm:(jtStop||jtFx.length)?ctx.getTransform():null};   // cho hiệu ứng nhoè dịch chuyển
+      if(this.type==='lasercat') this._lzXf={m:ctx.getTransform(), dw, dh};   // 🔴 vị trí THẬT của 2 mắt → gốc tia laser (_lzEyes)
       if(this.type==='friendeldritch' && this._feBomb && !_lcRibbon && !_fanBall) _feHandsArm(this);   // 🖐️ 2 cánh tay bóng tối mọc từ vai (đè đứt viền trắng chỗ tay chui ra)
       // 🔪 KNIFE CAT: avatar chính KHÔNG có dao → vẽ con dao phay (đúng con dao đang ném) vào tay; dao đang bay thì tay trống
       if(this.type==='alottadameguy' && !this.dead && !_lcRibbon && !_fanBall && LD_FR.includes(img)) _ldDrawProps(this,img,dw,dh);   // 🪚 cưa máy + dây giật + khói, tay vẽ đè lên tay cầm

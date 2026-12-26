@@ -528,6 +528,8 @@
 - Cơ chế anh chốt: laser từ mắt theo hình ZIGZAG mỗi 2s ("như Apocalypse của DC" → hiểu là OMEGA BEAM của Darkseid, hành tinh Apokolips) · bị địch đánh thì nạp lại 2s · không bị đánh thì bắn tiếp. Không có đòn nào khác.
 - TỰ ĐẶT: 2 tia / loạt, mỗi tia 200 dame, bay 0.3s, tia 2 tới sau 0.1s, luôn tìm tới địch · cháy / độc KHÔNG bắt nạp lại · choáng / khống chế = tạm ngừng nạp · tia đã bắn vẫn bay tiếp khi bị đánh.
 - Hình: mắt đỏ dần theo mức nạp (vẽ thẳng lên khung ảnh, chỉ trong thân), bị đánh thì tắt phụt. Tia = shader (`LZ_FS`) khoảng cách tới đường gãy khúc + nhiễu lách tách; 5 khớp, địch ở sát còn 3 khớp. Hình hạ xuống `DY` + chừa mép trên để thanh máu không che mắt.
+- 🔴 (anh 26/12, gửi ảnh mẫu Darkseid) TIA LÀM LẠI: 2 tia chạy SONG SONG cùng 1 đường (`_lzPair`, cách nhau 2×`HALF`), đoạn thẳng nét sạch, góc vát: ra 1 bên → quặt về vòng SAU LƯNG (vẽ dưới nhân vật, `_lzDrawUnder`) → bẻ góc → lao tới địch, địch xa thêm khúc chữ Z (`_lzZ`, tính lại theo chỗ địch). Bản cũ soi gương đan chéo + rung như sét = bỏ. Hình to thêm 10% (`VIS` 1.1, vùng ăn đòn giữ nguyên). Tia giữ trên màn lâu hơn (0.16 → 0.28s).
+  ⚠️ Lỗi đã sửa: tia lệch khỏi mắt vì `_lastSprite` bị ghi đè cuối `draw()` làm mất `xf` → meme mới cần điểm bám trên thân thì tự lưu phép biến đổi riêng (như `_lzXf`). Lớp vẽ dưới nhân vật phải gọi NGAY TRƯỚC lúc vẽ nhân vật, sớm hơn là lệch 1 nhịp.
 - Tiếng: `lz_beam` (myinstants Plankton Eye Laser) · `lz_charge` (Laser beam charge and shoot, giây cuối lúc nạp).
 - Cân (24/12): Popcat bất tử 800 dame/25s · Huh Cat 0/3 (Huh Cat đánh liên tục nên cả trận bắn được ~1 loạt) · Chiyo-chichi 3/3. Con này kèo lệch theo đối thủ: gặp con đánh dồn thì tịt, gặp con đánh thưa thì mạnh.
 
