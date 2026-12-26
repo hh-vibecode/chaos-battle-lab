@@ -28,7 +28,7 @@ function _lzStopCharge(B) { if (B.au) { try { B.au.pause(); } catch (e) {} B.au 
 // ───────── TICK (gọi trong _updateCore, chạy cả lúc choáng → tự kiểm khống chế)
 function _lzTick(f) { const B = _lzS(f);
   if (f.dead) { _lzStopCharge(B); return; }
-  { const u = _lzU(), y0 = f.size + 27 * u, y1 = H - f.size - 24 * u; if (f.y < y0) { f.y = y0; f.vy = Math.abs(f.vy || 0); } else if (f.y > y1) { f.y = y1; f.vy = -Math.abs(f.vy || 0); } }   // thân cao: chừa chỗ trên đầu cho thanh máu (mắt luôn thấy) + chân không thò ra ngoài sân
+  { const u = _lzU(), y0 = f.size + 27 * u, y1 = H - f.size - 43 * u; if (f.y < y0) { f.y = y0; f.vy = Math.abs(f.vy || 0); } else if (f.y > y1) { f.y = y1; f.vy = -Math.abs(f.vy || 0); } }   // thân cao: chừa chỗ trên đầu cho thanh máu (mắt luôn thấy) + chân + 5 con mắt đếm nấc không thò ra ngoài sân
   if ((f._introLock || 0) > 0) return;
   const cc = (typeof _hardCC === 'function' && _hardCC(f)) || (f.stun || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0);
   if (B.U) { _lzUltTick(f, B, cc); return; }
@@ -63,7 +63,7 @@ function _lzUltTick(f, B, cc) { const U = B.U, wd = _lzT(LZ.U_WIND), T = _lzT(LZ
     lzHits.push({ e: o, dx: 0, dy: 0, t: 0, T: _lzT(0.4), sd: U.t % 13, big: 1 }); playSample('hit_heavy', 0.45, 0.3); addShake(7, 9); }
   lzBurn.push({ x: x0 + c * L, y: y0 + q * L, t: 0, id: U }); }
 
-function _lzFire(f, B, e) { B.rem = _lzT(LZ.CHARGE_S); B.shot = _lzT(LZ.FLY_S + LZ.GAP_S + LZ.HOLD_S); B.au = null; f._lastFacingLeft = e.x < f.x; const n = B.n++; B.heat = Math.min(LZ.HEAT_MAX, B.heat + 1);
+function _lzFire(f, B, e) { B.rem = _lzT(LZ.CHARGE_S); B.shot = _lzT(LZ.FLY_S + LZ.GAP_S + LZ.HOLD_S); B.au = null; f._lastFacingLeft = e.x < f.x; const n = B.n++; B.heat = Math.min(LZ.HEAT_MAX, B.heat + 1); B.heatT = tick;
   lzBeams.push({ f, e, t: 0, seed: n * 7 + f.team * 3 + 1, fx: f.x, fy: f.y, pts: _lzPath(f, e, n), tia: [-1, 1].map(s => ({ s, hit: false })) });
   playSample('lz_beam', 0.75); }
 
@@ -177,9 +177,19 @@ function _lzDrawEyes(f) { const B = f._lz; if (!B || f.dead || !f._lzXf) return;
   for (const [x, y] of ey) spot(x, y, (3 + 8 * k) * u * pu, 0.35 + 0.5 * k, 1.25);
   if (lv > 3.6) { const b = Math.min(1, (lv - 3.6) / 1.4); spot((ey[0][0] + ey[1][0]) / 2, (ey[0][1] + ey[1][1]) / 2, 4.6 * u * pu, 0.9 * b, 2.2 + 3.4 * b); }
   ctx.restore(); }
+// 👁️👁️👁️👁️👁️ (anh 26/12 "thêm mốc nấc skill để mn theo dõi") 5 con mắt dưới chân = 5 nấc nhiệt: bắn 1 loạt sáng 1 con · đủ 5 thì cả hàng rực + nhịp · xả OPTIC BLAST thì tắt dần theo thời gian còn lại
+function _lzDrawPips(f) { const B = f._lz; if (!B || f.dead || (typeof koWinner !== 'undefined' && koWinner)) return; const u = f.size / 46, N = LZ.HEAT_MAX, gap = 21 * u, rw = 8.7 * u, rh = 5.8 * u, y = f.y + f.size * 1.8, U = B.U, full = B.heat >= N, wd = _lzT(LZ.U_WIND);
+  const on = U && U.t > wd ? N * (1 - (U.t - wd) / _lzT(LZ.U_S)) : B.heat, eye = (x, w, h) => { ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x, y - h * 1.9, x + w, y); ctx.quadraticCurveTo(x, y + h * 1.9, x - w, y); ctx.closePath(); };
+  ctx.save(); ctx.lineJoin = 'round';
+  for (let i = 0; i < N; i++) { const lit = Math.max(0, Math.min(1, on - i)), age = tick - (B.heatT ?? -99), pop = !U && i === B.heat - 1 && age >= 0 && age < 12 ? 1 + 0.55 * (1 - age / 12) : 1, k = pop * (full ? 1.08 + 0.08 * Math.sin(tick * 0.3) : 1), x = f.x + (i - (N - 1) / 2) * gap, w = rw * k, h = rh * k;
+    if (lit > 0.05) { const g = ctx.createRadialGradient(x, y, 0, x, y, w * 1.9); g.addColorStop(0, `rgba(255,30,50,${(full ? 0.75 : 0.45) * lit})`); g.addColorStop(1, 'rgba(255,0,30,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, w * 1.9, 0, Math.PI * 2); ctx.fill(); }
+    eye(x, w, h); ctx.lineWidth = 3.4 * u; ctx.strokeStyle = '#0b0b12'; ctx.stroke(); ctx.fillStyle = '#34323f'; ctx.fill();
+    if (lit > 0.05) { ctx.globalAlpha = lit; ctx.fillStyle = '#ff1c38'; ctx.fill(); ctx.fillStyle = full ? '#fff4ee' : '#ffb9b4'; ctx.beginPath(); ctx.ellipse(x, y, w * (full ? 0.42 : 0.26), h * 0.72, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+    else { ctx.fillStyle = '#15141c'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.2, h * 0.66, 0, 0, Math.PI * 2); ctx.fill(); } }
+  ctx.restore(); }
 function _lzDrawUnder() { const U = fighters.find(f => f.type === 'lasercat' && !f.dead && f._lz && f._lz.U); if (U) { const z = U._lz.U, a = 0.42 * Math.min(1, z.t / _lzT(LZ.U_WIND)) * (z.t > _lzT(LZ.U_WIND + LZ.U_S) - 8 ? 0.5 : 1); ctx.save(); ctx.fillStyle = `rgba(18,0,14,${a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }   // sân tối đi cho tia nổi
   _lzDrawBurn(); for (const b of lzBeams) _lzDrawBeam(b, true); }   // đoạn vòng sau lưng (gọi trước khi vẽ nhân vật)
-function _lzDrawOver() { const C = fighters.filter(f => f.type === 'lasercat'); for (const f of C) _lzDrawEyes(f); for (const f of C) _lzDrawUlt(f); if (!lzBeams.length && !lzHits.length) return;
+function _lzDrawOver() { const C = fighters.filter(f => f.type === 'lasercat'); for (const f of C) { _lzDrawEyes(f); _lzDrawPips(f); } for (const f of C) _lzDrawUlt(f); if (!lzBeams.length && !lzHits.length) return;
   for (const b of lzBeams) _lzDrawBeam(b, false);
   if (typeof VfxGL === 'undefined' || !VfxGL.shader || !VfxGL.init()) return; const T = ctx.getTransform(), sc = Math.hypot(T.a, T.b) || 1;
   for (const q of lzHits) { const z = (q.e.size || 20) * (q.big ? 2.6 : 1.5), n = Math.max(48, Math.min(512, Math.round(z * sc))), im = VfxGL.shader('lz_HOT', LZ_HOT, n, n, { k: q.t / q.T, sd: q.sd % 13 }); if (im) ctx.drawImage(im, q.e.x + q.dx - z / 2, q.e.y + q.dy - z / 2, z, z); } }
