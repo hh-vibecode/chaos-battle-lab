@@ -58,7 +58,7 @@ const BL_SIT = {
   ],
   spidercat: [
     { when: (e, b) => !!b._swKen, say: ['mmf mmmf mmf', 'who turned me into a burrito', 'its kinda warm in here'], red: ['🤬🕸️ UNWRAP ME RIGHT NOW', '💢🌯 im not ur lunch'] },
-    { when: (e, b) => (b._swN || 0) >= 8, say: ['why is there so much string on me', 'uh i think im almost wrapped'] },
+    { when: (e, b) => (b._swN || 0) >= 8, say: ['why do the dots under me keep filling up', 'uh something bad happens at 10 right'] },
     { when: (e, b) => _swSlowMul(b) < 1, say: ['ew my foot is stuck', 'who left string on the floor', 'why is the floor sticky'], red: ['😡🕸️ clean ur house bro', '🤮🧵 string on my shoes again'] },
   ],
   lasercat: [

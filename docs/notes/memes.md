@@ -525,10 +525,11 @@
 
 ## 🕷️ Spider Cat (`spidercat`) — VFX làm lại 26/12/2026: TƠ NHỆN (`js/spidercat.js`, khối `SW_*` / `_sw*`)
 - Bỏ sét tím kiểu Savitar (rối thành búi mỗi lần đổi hướng, 8s đầu không có gì). Dame / tốc độ gốc giữ nguyên.
-- Đập tường = để lại 1 sợi tơ nối từ chỗ đập trước (`_swWall`, tối đa 14 sợi, 2 sợi kề nhau tự đan tơ ngang ở góc) + luôn kéo 1 sợi tơ sống. Va trúng ai = cả mạng rung (`_swHit`) + người đó dính mảng tơ ~1.2s. Nhanh hơn meme thường = thân kéo vệt đen liền (shader `SW_VET`); nhanh gấp ~2 = không khí trước mặt bị bẻ cong (`SW_GIO`).
+- Đập tường = để lại 1 sợi tơ nối từ chỗ đập trước (`_swWall`, tối đa 14 sợi, 2 sợi kề nhau tự đan tơ ngang ở góc) + luôn kéo 1 sợi tơ sống. Va trúng ai = cả mạng rung (`_swHit`). Nhanh hơn meme thường = thân kéo vệt đen liền (shader `SW_VET`); nhanh gấp ~2 = không khí trước mặt bị bẻ cong (`SW_GIO`).
 - Mạng tơ là lớp MẶT SÀN (`_swDrawFloor`): sàn vỡ thì tơ mất theo.
 - 🕸️ DÍNH TƠ (anh 26/12): địch (cả quân triệu hồi) chạm sợi nào thì sợi đó bám vào người, bị kéo căng thành chữ V tới khi bứt ra bật rung; còn bám = chậm 15% (`SW.SLOW`, `_swSlowMul` trong moveLogic).
 - 🧵 KÉN TƠ (anh 26/12): cứ 10 lần bị Spider Cat va trúng → bọc kén, đứng im 1s (`_swKen`, khống chế cứng trong `_hardCC`, không ra chiêu được; đang trong kén thì không đếm tiếp). 10 hạt trắng dưới chân địch = số lần đã trúng. Tiếng `sw_thwip` (myinstants "Web Thwip!"). Ý "bắn ná" cũ: BỎ, anh đã thay bằng kén.
+- ⛔ (anh 26/12 tối) KHÔNG vẽ tơ dính trên người địch mỗi lần bị va (đã bỏ). Kén vẽ phẳng kiểu quả bóng bị chê "fake" → kén = shader `SW_KEN` bó sát đúng dáng ảnh địch (`_swKenSrc` lấy bóng thân làm độ cao, sợi mảnh quấn chéo, có sáng tối), chừa mặt. Vật quấn / phủ lên meme ảnh thật sau này làm kiểu này.
 - Cân 26/12: Huh Cat thắng 4/6; Popcat bất tử 25s = 21 / 923 / 932 / 43 dame → rất THẤT THƯỜNG, trận nào đầu trận ít đập tường là gần như không lên được tốc (có từ trước, chưa sửa, chờ anh).
 
 ## 🔴 Omega Cat (key `lasercat`, anh 24/12/2026; 26/12 đổi tên từ Laser Cat) — `js/lasercat.js` (khối `LZ_*` / `_lz*`)
