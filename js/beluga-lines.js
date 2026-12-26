@@ -56,6 +56,11 @@ const BL_SIT = {
     { when: e => mtPieces.some(p => p.own === e && !p.gone && p.t === 'N'), say: ['is that a horse or a knight'] },
     { when: e => mtPieces.some(p => p.own === e && !p.gone && p.t === 'Q'), say: ['pls dont move the queen at me'] },
   ],
+  spidercat: [
+    { when: (e, b) => !!b._swKen, say: ['mmf mmmf mmf', 'who turned me into a burrito', 'its kinda warm in here'], red: ['🤬🕸️ UNWRAP ME RIGHT NOW', '💢🌯 im not ur lunch'] },
+    { when: (e, b) => (b._swN || 0) >= 8, say: ['why is there so much string on me', 'uh i think im almost wrapped'] },
+    { when: (e, b) => _swSlowMul(b) < 1, say: ['ew my foot is stuck', 'who left string on the floor', 'why is the floor sticky'], red: ['😡🕸️ clean ur house bro', '🤮🧵 string on my shoes again'] },
+  ],
   lasercat: [
     { when: e => typeof lzBeams !== 'undefined' && lzBeams.some(b => b.f === e), say: ['ow ow ow my face is hot', 'how did it go around the corner', 'pls look at smth else'], red: ['🤬👁️ STOP LOOKING AT ME', '😡🔴 aimbot eyes reported'] },
     { when: e => !!(e._lz && e._lz.U), say: ['WHY IS IT SO BIG NOW', 'pls put ur glasses back on', 'he is not even aiming'], red: ['😱🔴 SOMEBODY CLOSE HIS EYES', '🤡🕶️ bro lost his glasses'] },

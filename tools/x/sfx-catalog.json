@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-25",
+ "ngay": "2026-12-26",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -2461,7 +2461,8 @@
     "chibaku",
     "crazedbattlecat",
     "film-fin1f1",
-    "joninn"
+    "joninn",
+    "lasercat"
    ],
    "tai": [
     "Explosion 37%",
@@ -5071,6 +5072,30 @@
    "nhac": false,
    "dung": [
     "lasercat"
+   ],
+   "tai": null
+  },
+  "lz_optic": {
+   "file": "assets/audio/lz_optic.mp3",
+   "dai": 2.4,
+   "moTa": "",
+   "loai": "?",
+   "chu": "lz",
+   "nhac": false,
+   "dung": [
+    "lasercat"
+   ],
+   "tai": null
+  },
+  "sw_thwip": {
+   "file": "assets/audio/sw_thwip.mp3",
+   "dai": 0.91,
+   "moTa": "",
+   "loai": "?",
+   "chu": "sw",
+   "nhac": false,
+   "dung": [
+    "spidercat"
    ],
    "tai": null
   },
@@ -7704,7 +7729,9 @@
    "loai": "?",
    "chu": "bx",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "jotarocat"
+   ],
    "tai": null
   },
   "bx_pu_boom": {
@@ -7715,6 +7742,7 @@
    "chu": "bx",
    "nhac": false,
    "dung": [
+    "boxing-gura",
     "boxing-jotaro"
    ],
    "tai": null
@@ -8958,12 +8986,14 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "boxing-gura",
     "boxing-jotaro",
     "film-fin1",
     "film-fin1c4",
     "film-fin1c7",
     "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1f3",
+    "jotarocat"
    ],
    "tai": [
     "Breaking 63%",

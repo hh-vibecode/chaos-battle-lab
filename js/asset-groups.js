@@ -968,6 +968,7 @@ window.ASSET_GROUP={
 "assets/img/flowercat/FW_KICK.webp": "flowercat",
 "assets/audio/loading_sound.mp3": "loadingcat",
 "assets/audio/loading_arrow_fly.mp3": "loadingcat",
+"assets/audio/sw_thwip.mp3": "spidercat",
 "assets/audio/spidercat_hit.mp3": "spidercat",
 "assets/audio/violin_sad.mp3": "mosquitoviolin",
 "assets/audio/violin_1.mp3": "mosquitoviolin",

@@ -374,11 +374,11 @@ function _bounceFighters(){
           sp.vx=dx0*_kb; sp.vy=dy0*_kb;
           sp._spiderHitCD=12;
           if(sp.actionState!==undefined){ sp.actionState='attack'; sp.attackAvatarTimer=14; }
-          { const _spk=_spK(sp); addShake(6-3*_spk,9-3*_spk); spawnParticles(sp.x,sp.y,_spk>0.3?'#ffd740':'#4a148c',10,false,true); }
+          { const _spk=_spK(sp); addShake(6-3*_spk,9-3*_spk); spawnParticles(sp.x,sp.y,_spk>0.3?'#ece6ff':'#4a148c',10,false,true); }
           playSample('spidercat_hit',0.28);
           if(other.team!==sp.team && !other.dead && (other.hp===undefined||other.hp>0) && typeof other.takeDamage==='function'){
             const _spDmg=Math.round(20+(sp.topSpeed-(sp._spiderBaseSpeed||1)));
-            other.takeDamage(_spDmg, sp);
+            other.takeDamage(_spDmg, sp); _swHit(sp,other);   // 🕸️ mạng rung + dính tơ
             sp.hp=Math.min(sp.maxHp,sp.hp+10); _healFloat(sp.x,sp.y,sp.size,10,sp); // hiện cả khi đang đầy máu
           }
         }

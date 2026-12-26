@@ -895,10 +895,7 @@ function _flowerStartTranscend(fc){   // (anh 15/12) chuỗi mới: hoa nở + b
   _fcBloomStart(fc);
 }
 function _flowerSeqTick(){ _fcBloomTick(); }
-// ═══════════════════ 🕷️⚡ SPIDER CAT — SÉT TỐC ĐỘ KIỂU SAVITAR (chỉ phần vẽ) ═══════════════════
-//   Không còn dải vệt dài bám theo. Thay bằng các TIA SÉT ĐEN (cùng màu nó; dáng kiểu Savitar, The Flash) quất dài về phía sau dọc
-//   đường chạy + lách tách quanh thân. Chậm như meme thường thì KHÔNG có tia nào; nhanh hơn meme thường ~20% mới có 1–2 tia,
-//   càng nhanh càng nhiều tia (tối đa 6, mọc từ 2 tay, 2 chân, đầu, khuỷu, kéo vệt song song về sau). Đổi hình mỗi 2 khung cho lách tách.
+// 🕷️ SPIDER CAT: phần vẽ (tơ, vệt tốc độ) nằm ở js/spidercat.js (sét tím kiểu Savitar bỏ 26/12); 2 hàm đo tốc độ dưới đây vẫn dùng
 function _spK(f){ const v=Math.hypot(f.vx||0,f.vy||0); return Math.max(0,Math.min(1,(v-5)/14)); }   // (dùng cho dáng chúi người)
 function _spRatio(f){ return (f.topSpeed||0)/(5*MOVE_MULT); }   // tốc độ so với 1 meme thường
 // 📡 bíp Morse thật: [tên, độ dài (khung 60fps)] — mỗi lần gõ chọn ngẫu nhiên 1 kiểu cho đỡ lặp; miệng mở đúng bằng độ dài tiếng
@@ -929,47 +926,6 @@ function _mcDrawHud(f){ const MC=f._mc; if(!MC) return;
   ctx.shadowColor='#69f0ae'; ctx.shadowBlur=6; ctx.fillStyle='#e8fff0';
   let cx=x-((MC.code.length-1)*12)/2+from*12; for(const c of syms){ if(c==='.'){ ctx.beginPath(); ctx.arc(cx,y+9,2.6,0,Math.PI*2); ctx.fill(); } else { ctx.beginPath(); ctx.roundRect(cx-5,y+7,10,4,2); ctx.fill(); } cx+=12; }
   ctx.restore(); }
-function _spBoltN(f){ const r=_spRatio(f); return r<1.2 ? 0 : Math.min(6, 1+Math.floor((r-1.2)*3.5)); }   // tối đa 6 tia (nhiều quá rối + lag)
-function _spDrawBolt(P,w,a){   // ⚡ SÉT ĐEN NEON: quầng tím neon cộng sáng (lighter) → viền neon sáng gắt → lõi ĐEN sắc cạnh đè giữa
-  const path=()=>{ ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); };
-  ctx.globalCompositeOperation='lighter'; ctx.lineJoin='round'; ctx.lineCap='round';
-  path(); ctx.strokeStyle=`rgba(150,60,255,${0.16*a})`; ctx.lineWidth=w*6; ctx.stroke();
-  path(); ctx.strokeStyle=`rgba(175,90,255,${0.35*a})`; ctx.lineWidth=w*3; ctx.stroke();
-  path(); ctx.strokeStyle=`rgba(225,175,255,${0.95*a})`; ctx.lineWidth=w*1.7; ctx.stroke();   // viền neon
-  ctx.globalCompositeOperation='source-over'; ctx.lineJoin='miter'; ctx.lineCap='butt';
-  path(); ctx.strokeStyle=`rgba(4,0,10,${a})`; ctx.lineWidth=w*0.85; ctx.stroke(); }   // lõi đen sắc nét
-// răng cưa thật: chia đôi từng đoạn, đẩy điểm giữa lệch ngang ngẫu nhiên theo độ dài đoạn (midpoint displacement), lặp 2 lần
-function _spJag(P,amp){ amp=amp||0.45; for(let it=0;it<2;it++){ const Q=[P[0]];
-  for(let i=1;i<P.length;i++){ const [x0,y0]=P[i-1], [x1,y1]=P[i], dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, o=(Math.random()-0.5)*L*amp;
-    Q.push([(x0+x1)/2-dy/L*o, (y0+y1)/2+dx/L*o], P[i]); } P=Q; } return P; }
-// gốc tia bám khắp thân (toạ độ theo ảnh, đơn vị = s): 2 tay giơ, 2 chân, đầu, bụng — tia rải rộng thay vì tụ 1 chỗ
-const SP_ROOTS=[[0.76,-0.62],[-0.7,-0.95],[-0.79,0.92],[0.31,0.92],[0.18,-0.7],[-0.75,-0.44]];   // 2 tay, 2 chân, đầu, khuỷu (đơn vị = s)
-// 🏃⚡ kiểu Flash/Savitar: mọi tia đều KÉO VỆT VỀ SAU song song theo đường chạy, xếp đều thành từng làn cắt ngang thân,
-//   gốc mọc từ tay/chân/đầu rồi nhập làn; răng cưa nhỏ đều, đầu đậm → đuôi mảnh dần và mờ đi. Không còn tia lách tách bắn lung tung.
-function _spSpeedFx(f,s,rot,flip){
-  const T=f._spTrail||(f._spTrail=[]);
-  T.push([f.x,f.y]); if(T.length>16) T.shift();
-  const n=_spBoltN(f); if(!n || T.length<5) { f._spBolts=null; return; }
-  const k=Math.min(1,0.6+n*0.07), W=s*0.05;
-  if(!f._spBolts || (f._spBoltT=(f._spBoltT||0)+1)%3===0){ f._spBolts=[]; f._spB0=[f.x,f.y];
-    const cr=Math.cos(rot||0), sr=Math.sin(rot||0), fx=flip?-1:1;
-    const L0=T[T.length-1], L1=T[Math.max(0,T.length-4)], md=Math.hypot(L0[0]-L1[0],L0[1]-L1[1])||1, px=-(L0[1]-L1[1])/md, py=(L0[0]-L1[0])/md;   // pháp tuyến hướng chạy
-    const R=SP_ROOTS.slice(0,n).map(([lx,ly])=>{ const jx=lx*fx*s, jy=ly*s, ox=jx*cr-jy*sr, oy=jx*sr+jy*cr; return {ox,oy,lat:ox*px+oy*py}; }).sort((a,b)=>a.lat-b.lat);
-    R.forEach((r,i)=>{ const lane=((i+0.5)/n-0.5)*2*s*0.8;   // làn đều nhau cắt ngang thân
-      const P=[[f.x+r.ox,f.y+r.oy]], len=Math.min(T.length-2, 9+(i%3)*2);
-      for(let j=2;j<=len+1;j++){ const q=T[T.length-j], q2=T[T.length-j-1]||q, dx=q[0]-q2[0], dy=q[1]-q2[1], d=Math.hypot(dx,dy)||1, nx=-dy/d, ny=dx/d;
-        const u=j/(len+1), l=lane*(1+0.25*u)+(Math.random()-0.5)*s*0.14;   // nhập làn, đuôi xoè nhẹ
-        P.push([q[0]+nx*l, q[1]+ny*l]); }
-      f._spBolts.push({P:_spJag(P,0.28),w:W*(i%2?0.85:1),fl:0.85+Math.random()*0.15}); }); }
-  ctx.save();
-  const hg=ctx.createRadialGradient(f.x,f.y,s*0.4,f.x,f.y,s*1.3); hg.addColorStop(0,'rgba(120,50,220,0)'); hg.addColorStop(0.7,`rgba(120,50,220,${0.12*k})`); hg.addColorStop(1,'rgba(120,50,220,0)');
-  ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(f.x,f.y,s*1.3,0,Math.PI*2); ctx.fill();
-  ctx.translate(f.x-f._spB0[0], f.y-f._spB0[1]);   // giữ tia dính theo thân giữa 2 lần đổi hình
-  for(const b of f._spBolts){ const fk=k*b.fl*(0.85+Math.random()*0.15), N=b.P.length, C=4;
-    for(let c=0;c<C;c++){ const i0=Math.floor(c*(N-1)/C), i1=Math.floor((c+1)*(N-1)/C); if(i1<=i0) continue;   // chia 4 khúc: đầu đậm → đuôi mảnh, mờ
-      const u=c/C; _spDrawBolt(b.P.slice(i0,i1+1), b.w*(1-0.55*u), fk*(1-0.75*u)); } }
-  ctx.restore();
-}
 // ═══════════════════ 🌸 FLOWER CAT — KHAI SÁNG VŨ TRỤ (chỉ phần vẽ, thời gian/dame giữ nguyên) ═══════════════════
 //   meme: con mèo cầm hoa được KHAI SÁNG → cả sân hoá vũ trụ (tinh vân, thiên hà xoắn, sao lao vút kiểu warp),
 //   mèo toả hào quang, sóng não lan ra → mốc nứt vỡ: ký hiệu ∞ khổng lồ vẽ bằng ánh sáng + đường hầm vô cực thu vào tâm

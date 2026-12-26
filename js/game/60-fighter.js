@@ -1695,7 +1695,7 @@ class Fighter {
     const effectiveTop = _mvSpd * ((this.type==='uiacat' && this.oiiaSpinTimer>0)
       ? this.topSpeed * 4.0
       : this._screamPushed ? this.topSpeed * 8  // giữ nguyên vận tốc scream push, không cap
-      : this.topSpeed) * slowMult * _soloMoveMul() * (this.type==='poordog'?PD_SPD:1) * ((this.type==='mechaniccat'&&this._gd&&this._gd.on)?0.6:1);   // 🥣 Poor Dog lê bước rất chậm
+      : this.topSpeed) * slowMult * _soloMoveMul() * (this.type==='poordog'?PD_SPD:1) * ((this.type==='mechaniccat'&&this._gd&&this._gd.on)?0.6:1) * _swSlowMul(this);   // 🕸️ dính tơ Spider Cat: −15%   // 🥣 Poor Dog lê bước rất chậm
     // 🔦 Supreme Cat: có spotlight → đi thẳng tới đó; đứng vào rồi thì đứng YÊN giữa vòng sáng (ngoại lực vẫn đẩy được, tắt dần)
     if(this.type==='supremearbiter' && this._saSpot){ const sp=this._saSpot, dx=sp.x-this.x, dy=sp.y-this.y, d=Math.hypot(dx,dy)||1;
       if(this._saOnSpot){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx+dx*0.12; this.y+=this.vy+dy*0.12; return; }
@@ -1871,12 +1871,12 @@ class Fighter {
     // (đo được 600 lần chạm tường/10s = 60 lần/giây). Mỗi lần nảy đẻ 8 hạt + 1 tiếng động, dẫn tới ~39.000 hạt
     // còn sống sau 60s — đó mới là thứ làm tụt fps, không phải bản thân tốc độ.
     const _spiderWall=()=>{ if(this.type==='spidercat'){
-      this.vx*=2.6; this.vy*=2.6; this.topSpeed=(this.topSpeed||1)+0.4;
+      this.vx*=2.6; this.vy*=2.6; this.topSpeed=(this.topSpeed||1)+0.4; _swWall(this);   // 🕸️ giăng tơ
       const _spNow=performance.now();
       if(!this._spWallFxT || _spNow-this._spWallFxT>90){ // tối đa ~11 lần/giây, thay vì 60
         this._spWallFxT=_spNow;
         const _spk=_spK(this); addShake(5*(1-_spk)+1,8*(1-_spk)+3);   // nhanh thì gần như không rung màn hình
-        if(_spk>0.3) spawnParticles(this.x,this.y,'#ffd740',5,false,true); else spawnParticles(this.x,this.y,'#4a148c',8,false,true);
+        if(_spk>0.3) spawnParticles(this.x,this.y,'#ece6ff',5,false,true); else spawnParticles(this.x,this.y,'#4a148c',8,false,true);
         playSample('spidercat_hit',0.28);
       }
     } };
@@ -5552,7 +5552,6 @@ class Fighter {
     }
     if(this.type==='doorbellchud' && (this._dcShoutT||0)>0){ const _j=this.size*0.045; offX+=(Math.random()-0.5)*_j*2; offY+=(Math.random()-0.5)*_j; }   // 😡 hét: run bần bật
     if(this.type==='doorbellchud' || this.type==='scootercat') this._dcW0=ctx.getTransform().inverse();   // 🔔 ma trận màn hình → toạ độ sân (cho chuông/dây vẽ trong hệ riêng của thân)
-    if(this.type==='spidercat' && !this.dead) _spSpeedFx(this,s,rotation,facingLeft);   // 🕷️⚡ vệt tốc độ kiểu The Flash (vẽ SAU lưng thân)
     if(this.type==='doge' && !this.dead){   // 🐕 hoạt ảnh Doge: phồng cơ lúc biến hình, thở/gồng/bước nặng, vung búa, xì hơi
       if(this.dogeBuffed) _dogeAura(this,s);
       const _dg=_dogeAnim(this); offX+=_dg.ox; offY+=_dg.oy; rotation+=_dg.rot; scaleX*=_dg.sx; scaleY*=_dg.sy; }
@@ -7639,7 +7638,7 @@ class Fighter {
     // 💬 bong bóng thoại — vẽ cho MỌI nhân vật có this._cgSay (Chill Guy, Fine Dog...), xem _drawSayBubble()
     this._drawSayBubble(s);
     // VFX sao choáng (dùng chung mọi nhân vật gây stun) — vẽ SAU CÙNG (sau thanh máu) để không bao giờ bị đè che mất
-    const _fakeStun = ((this._jtStopT||0)>0)||!!this._jtFly||((this._mwlTrance||0)>0)||((this._flatT||0)>0)||((this._popCoughT||0)>0)||((this._mlemFreezeT||0)>0)||(this._fkCough>0)||((this._cnCookT||0)>0)||((this._fkSaluteNow||0)>0)||(this.type==='germancat'&&this.germanSpeechTimer>0)||(this.type==='snoozecat'&&this.snoozeActive>0)||(this.type==='thevoid'&&this.stun<=10)||(this.type==='bananacat'&&(this._cryTimer||0)>0)||this._rrDanceT>0||_arIsChick(this)||_arIsStone(this);   // 🐔 đang là gà: không hiện sao choáng
+    const _fakeStun = !!this._swKen||((this._jtStopT||0)>0)||!!this._jtFly||((this._mwlTrance||0)>0)||((this._flatT||0)>0)||((this._popCoughT||0)>0)||((this._mlemFreezeT||0)>0)||(this._fkCough>0)||((this._cnCookT||0)>0)||((this._fkSaluteNow||0)>0)||(this.type==='germancat'&&this.germanSpeechTimer>0)||(this.type==='snoozecat'&&this.snoozeActive>0)||(this.type==='thevoid'&&this.stun<=10)||(this.type==='bananacat'&&(this._cryTimer||0)>0)||this._rrDanceT>0||_arIsChick(this)||_arIsStone(this);   // 🐔 đang là gà: không hiện sao choáng
     if(this.stun>0 && !_fakeStun && STUN_VFX_IMG.complete && STUN_VFX_IMG.naturalWidth){
       const _stCols=STUN_VFX_IMG._cols, _stRows=STUN_VFX_IMG._rows, _stFrames=STUN_VFX_IMG._frames;
       const _stFw=STUN_VFX_IMG.naturalWidth/_stCols, _stFh=STUN_VFX_IMG.naturalHeight/_stRows;

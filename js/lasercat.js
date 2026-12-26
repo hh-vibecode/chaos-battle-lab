@@ -6,7 +6,7 @@
 //   • Đủ 5 nấc → OPTIC BLAST kiểu Cyclops: gồng → 1 luồng tia to quét loạn nửa sân phía địch, lướt qua ai người đó ăn dame nặng. Xong thì mắt nguội về nấc 0.
 // Đồng hồ = bước logic (_egTps() / giây). Logic KHÔNG đọc gì từ phần vẽ, phần vẽ không dùng Math.random.
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const LZ = { CHARGE_S: 1.2, DMG: 45, HEAT_MAX: 5, U_WIND: 0.5, U_S: 2.0, U_DMG: 120, U_GAP: 0.3, U_AMP: 1.36, U_HW: 21,   // U_* = OPTIC BLAST: gồng · quét (giây) · dame mỗi lần lướt qua · 1 mục tiêu cách nhau tối thiểu · góc quét mỗi bên (rad, ~78° → nửa sân) · nửa bề rộng tia
+const LZ = { CHARGE_S: 1.2, DMG: 40, HEAT_MAX: 5, U_WIND: 0.5, U_S: 2.0, U_DMG: 60, U_GAP: 0.3, U_AMP: 1.36, U_HW: 21,   // U_* = OPTIC BLAST: gồng · quét (giây) · dame mỗi lần lướt qua · 1 mục tiêu cách nhau tối thiểu · góc quét mỗi bên (rad, ~78° → nửa sân) · nửa bề rộng tia
    FLY_S: 0.3, GAP_S: 0.1, HOLD_S: 0.28, FADE_S: 0.2, LV: 10, VIS: 1.1, HALF: 5.5, DY: 0.28,   // DY = hạ hình xuống (× size) cho thanh máu không đè lên mắt · VIS = hình to thêm 10% (anh 26/12, vùng ăn đòn giữ nguyên) · DMG = mỗi tia (1 loạt 2 tia) · GAP = tia 2 tới sau tia 1 · HALF = nửa khoảng cách 2 tia (đơn vị sân)
   EYE: [[0.424, 0.138], [0.571, 0.143]], EYE_R: 0.027 };   // tâm 2 mắt + bán kính mắt, theo tỉ lệ ảnh LZ_IDLE
 const LZ_IMG = { idle: new Image() };

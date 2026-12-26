@@ -185,7 +185,7 @@ const CHAR_BLURB = {
   kingcheems: "Fires a golden laser, then at low health summons two sword-wielding knights and heals them instead of attacking.",
   kermit: "Blasts sound waves that push the enemy away; at low health it turns to the dark side and draws a double-bladed saber.",
   coughcat: "Coughs out toxic germs that scatter across the floor; stepping on one poisons you permanently, worse each time.",
-  spidercat: "Starts very slow, but every collision launches it further and permanently raises its speed.",
+  spidercat: "Starts very slow, but every bounce makes it permanently faster and leaves a strand of web that slows enemies by 15%. Every 10 hits, it wraps the enemy in a cocoon for 1 second.",
   flowercat: "Flowery drops a flower, then kicks it home with a JARONA — when it reaches Flower Cat, a giant flower blooms and petals blast every enemy.",
   loadingcat: "While loading, it whistles a Yondu-style Yaka arrow that swoops around and pierces through enemies, looping back for every new hit. Then it walks around with the arrow stuck in a wall.",
   sans: "Has only 1 HP but dodges the first 25 hits of anything: melee, bullets, homing shots, beams, blasts, auras, fire and poison all MISS. Every 4s he summons Gaster Blasters, one more each time; they lock where you stand, charge 1s and fire a huge white beam for 100 that sets you on blue fire. After 8 seconds the world shatters, he plays Megalovania on his trombone with a band.",

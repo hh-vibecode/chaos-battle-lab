@@ -928,6 +928,7 @@ function loop(){
   _azDrawUnder(); // 🍳 chảo / đĩa của Azel — DƯỚI chân meme
   _dlDrawPool();  // 💧 vũng nước dãi + vây cá mập (Drooling Cat) — nằm DƯỚI chân meme
   _wcRainUnder(); // 🌧️ sàn ướt + gợn mưa + quầng sét (Wet Cat) — nằm DƯỚI chân meme
+  _swDrawFloor(); // 🕸️ mạng nhện Spider Cat (mặt sàn, dưới meme)
   _spkDraw();     // 👏 chông bọc 4 tường (có Clapping Cat trong trận)
   _clpBallDraw(); // 👏 bóng chông lăn qua lại
   _egDrawTrails();  // 🌑 vệt bóng đêm linh hồn lết qua
@@ -971,10 +972,10 @@ function loop(){
   _cmDrawUnder(); // 🎖️ sàn sepia + tối sầm + chớp lửa hắt sàn + vết cháy / vùng lửa (Commander hồi tưởng) — DƯỚI meme
   if(nlRew){
     _nlRewPlay();   // 📺◀◀ Larry REWIND: cả sân chạy lùi từng nhịp (không chạy logic trận)
-    _lzDrawUnder(); fighters.forEach(f=>f.draw());
+    _lzDrawUnder(); _swDrawUnder(); fighters.forEach(f=>f.draw());
   } else if(hitStopFrames > 0){
     hitStopFrames--; // micro freeze cho cú nặng → chỉ vẽ, không update
-    _lzDrawUnder(); fighters.forEach(f=>f.draw());
+    _lzDrawUnder(); _swDrawUnder(); fighters.forEach(f=>f.draw());
   } else if(battleFreezeTimer > 0){
     battleFreezeTimer--;
     fighters.forEach(f=>{
@@ -998,7 +999,7 @@ function loop(){
     _sxFreezeTick();   // 💀 24 khung hình của Sans chạy TRONG lúc đóng băng do chính nó gây ra
     _rbFinisherTick(); // 🟨 hố đen Rubik Cat vẫn phải tự chạy tiếp trong lúc màn hình đang đóng băng do chính nó gây ra
     for(const _lcf of fighters) if(_lcf.type==='loooongcat' && !_lcf.dead && _lcf._lcPC) _lcSqueeze(_lcf);   // 🐱 đóng băng (vd Doge biến hình phình to) vẫn giữ địch không lấn vào thân Long Cat
-    _lzDrawUnder(); fighters.forEach(f=>f.draw());
+    _lzDrawUnder(); _swDrawUnder(); fighters.forEach(f=>f.draw());
   } else {
     // GAME_SPEED accumulator: chạy đúng số lượng update cần thiết mỗi frame
     _gameTickAccum += GAME_SPEED * TIME_SCALE;
@@ -1031,6 +1032,7 @@ function loop(){
       _cmWorldTick();    // 🎖️ oanh kích hồi tưởng Commander Cat: máy bay / pháo / minigun / lựu đạn / vùng lửa
       _mtWorldTick();   // ♟️ quân cờ: báo ô đỏ → trượt → trúng, phong hậu
       _ucWorldTick();   // 🐺 nét mực + đá văng + địch bị đá bay vào tường (Unchill Guy)
+      _swWorldTick();   // 🕸️ địch chạm tơ Spider Cat: dính nhẹ, −15% tốc
       _lzWorldTick();   // 🔴 tia zigzag bay tới + đốm nóng (Laser Cat)
       _fpWorldTick();   // 🐈 hiệu ứng Floppa + đếm lùi Dấu Vuốt
       _jtWorldTick();   // ⭐ The World: đóng băng · lướt Naoya · tay ORA · bay ra ngoài sân
@@ -1064,7 +1066,7 @@ function loop(){
       _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
       _gameTickAccum -= 1;
     }
-    _lzDrawUnder();   // 🔴 đoạn tia Laser Cat vòng sau lưng: vẽ SAU khi cập nhật vị trí, NGAY TRƯỚC nhân vật (vẽ sớm hơn là lệch khỏi góc nối)
+    _lzDrawUnder(); _swDrawUnder();   // 🔴 đoạn tia Laser Cat vòng sau lưng: vẽ SAU khi cập nhật vị trí, NGAY TRƯỚC nhân vật (vẽ sớm hơn là lệch khỏi góc nối)
     (fighters.some(f=>f._mk||f._uc) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk&&!_ucFront(f)),fighters.filter(f=>_ucFront(f))) : fighters).forEach(f=>f.draw());   // 🐺 Unchill Guy đang ra đòn: vẽ nổi trên địch   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
   }
   _elTentDraw(true);   // 🐙 Evil Larry: xúc tu phía trước quấn ngang người nạn nhân (trên meme)
@@ -1104,6 +1106,7 @@ function loop(){
   _tgDarkDraw();       // 💡 Trollge: đèn chập chờn — tắt phụt mỗi 1s (chỉ còn 2 mắt), thanh máu vẽ lại nổi trên
   _mtDrawOver();       // ♟️ danh hiệu ELO 1 / GRANDMASTER · tia trúng · PROMOTION
   _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
+  _swDrawOver();       // 🕸️ mảng tơ dính trên người bị Spider Cat va
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
