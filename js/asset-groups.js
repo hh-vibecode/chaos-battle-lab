@@ -334,6 +334,7 @@ window.ASSET_GROUP={
 "assets/img/lasercat/LZ_IDLE.webp": "lasercat",
 "assets/audio/lz_beam.mp3": "lasercat",
 "assets/audio/lz_charge.mp3": "lasercat",
+"assets/audio/lz_optic.mp3": "lasercat",
 "assets/avatars/floppa/avatarUrl.webp": "floppa",
 "assets/avatars/floppa/thumb.webp": "critical",
 "assets/img/floppa/FP_IDLE.webp": "floppa",

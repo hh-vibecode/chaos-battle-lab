@@ -58,7 +58,9 @@ const BL_SIT = {
   ],
   lasercat: [
     { when: e => typeof lzBeams !== 'undefined' && lzBeams.some(b => b.f === e), say: ['ow ow ow my face is hot', 'how did it go around the corner', 'pls look at smth else'], red: ['🤬👁️ STOP LOOKING AT ME', '😡🔴 aimbot eyes reported'] },
-    { when: e => !!(e._lz && e._lz.off > 0), say: ['oh the lights went out', 'did i break ur eyes'], red: ['😂🔌 ur eyes ran out of battery', '🤡💡 one slap and the lights go off'] },
+    { when: e => !!(e._lz && e._lz.U), say: ['WHY IS IT SO BIG NOW', 'pls put ur glasses back on', 'he is not even aiming'], red: ['😱🔴 SOMEBODY CLOSE HIS EYES', '🤡🕶️ bro lost his glasses'] },
+    { when: e => !!(e._lz && e._lz.heat >= 4), say: ['ur eyes r getting rly red', 'i think he is about to sneeze lasers'] },
+    { when: e => !!(e._lz && e._lz.off > 0 && e._lz.heat < 2), say: ['oh the lights went out', 'did i break ur eyes'], red: ['😂🔌 ur eyes ran out of battery', '🤡💡 one slap and the lights go off'] },
     { when: e => !!(e._lz && e._lz.rem < 50), say: ['why r ur eyes getting brighter', 'uh is that thing loading'] },
   ],
   floppa: [
