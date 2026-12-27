@@ -453,7 +453,7 @@ function _ftFollow(ft, u){
   if(u && u.x!==undefined){
     ft.follow=u;
     ft.fox=(Math.random()-0.5)*18;         // lệch ngang ngẫu nhiên để nhiều số không chồng khít lên nhau
-    ft.foy=-((u.size||0)+(duoCtx?8:50));   // số dame bật lên TRÊN số máu
+    ft.foy=-((u.size||0)+(_duoHudOn()?8:50));   // số dame bật lên TRÊN số máu
     ft.x=u.x+ft.fox; ft.y=u.y+ft.foy;
   }
   return ft;

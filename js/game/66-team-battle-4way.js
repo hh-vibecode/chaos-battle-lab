@@ -173,8 +173,8 @@ const DUO_N = 4; // 2vs2: slot 0-1 = team xanh (team 0), slot 2-3 = team đỏ (
 let _duoTeamA = 2;
 function _duoTeamOfSlot(i){ return i<_duoTeamA?0:1; }
 // 🩸 (anh 12/12 "1vs2 để thanh máu bình thường") ĐỘI LỆCH: KHÔNG dùng HUD 2vs2 — thanh máu trên đầu + tiêu đề 2 dòng như 1vs1 (tên cùng đội nối " & ")
-function _duoLech(){ return !!duoCtx && _duoTeamA*2!==((picks||[]).length||DUO_N); }
-function _duoHudOn(){ return !!duoCtx && !_duoLech(); }
+// 🩸 (anh 27/12 "cho máu trên đầu bọn nó, để HUD khó nhìn", "bỏ HUD đi") 2vs2 ĐỦ NGƯỜI cũng vậy: bỏ hẳn bảng HUD 4 ô, máu + số trên đầu từng con, tiêu đề 2 dòng tên đội. Chỉ Friend Raid còn thanh trong sân kiểu cũ (có HUD riêng _rfHud).
+function _duoHudOn(){ return !!duoCtx && _rfOn(); }
 let _duoPickedIdxs = [];
 let _ffa3Powerup = null; // {x,y,type:'heal'|'dmg',spawnT} — hộp ĐANG thật sự rơi, có thể nhặt được, tối đa 1 cái
 let _ffa3Telegraph = null; // {x,y,type} — chốt trước vị trí+loại hộp SẮP rơi, hiện dấu hiệu cảnh báo 3s trước khi thành _ffa3Powerup thật

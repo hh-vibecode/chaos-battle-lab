@@ -326,7 +326,7 @@ function _jtDrawOver() {
   for (const p of jtFx) if (p.k === 'spark') _jtSparkDraw(p);
   for (const p of jtFx) if (p.k === 'kana') _jtKanaDraw(p);
   if (S && S.bj && S.t >= JT.BJ_MAT - 1) _jtMatDo(S); else if (!S && bjDuel && !bjDuel.sd && performance.now() - bjDuel.t0 < BJ.trang + 40) _jtMatDo({ e: bjDuel.b, f: bjDuel.j, t: JT.BJ_END });   // mắt đỏ giữ tới lúc loé sang khung pose
-  if (S && look && (look.grey > 0 || look.inv) && !(typeof duoCtx !== 'undefined' && duoCtx)) for (const o of fighters) {   // luật: thanh máu không biến mất → vẽ lại nổi trên
+  if (S && look && (look.grey > 0 || look.inv) && !_duoHudOn()) for (const o of fighters) {   // luật: thanh máu không biến mất → vẽ lại nổi trên
     const hb = o._hbLast; if (!hb || o.dead) continue;
     _hpBarPaint(hb.x, hb.hy, hb.bw, hb.h, { hp: Math.max(0, o.hp), max: o.maxHp, trail: Math.max(o.hp, o._hpTrail || o.hp), num: hb.n, sh: o._wzShield || 0, ncol: (o._wzShield || 0) > 0 ? '#bbdefb' : '#ffffff', col: (typeof ffa3Ctx !== 'undefined' && ffa3Ctx) ? _teamColor(o.team) : _hpCol(Math.max(0, o.hp) / o.maxHp) });
     if (typeof _cdPaint === 'function') _cdPaint(o, hb.x - hb.bw / 2, hb.hy + hb.h + hb.h * 0.45, hb.bw); } }

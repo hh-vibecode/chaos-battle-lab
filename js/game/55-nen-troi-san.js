@@ -381,84 +381,6 @@ function _floorFxRipple(){ if(!window.VfxGL || !VfxGL.fx) return; const cv=ctx.c
 // riêng nó đã chiếm hơn nửa thời gian 1 frame. Chữ chỉ đổi khi đổi nhân vật/cỡ sàn nên bake là chuẩn.
 // Blit theo TỪNG DẢI (tiêu đề / watermark / info) chứ không blit cả tấm: ruột tấm toàn vùng trong suốt,
 // blit cả tấm là bắt máy trộn alpha cho ~400k pixel vô ích mỗi frame.
-// 🏆 HUD 4 NGƯỜI ở đầu khung — DÙNG CHUNG cho 2vs2 và LAST ONE STANDING: 2 người/hàng, mỗi người
-// [avatar][tên + thanh máu], ⚔ ghim đúng trục giữa sàn. Toạ độ tính ở DUY NHẤT chỗ này để lớp nền (bake 1
-// lần, xem _paintHud) và phần máu (vẽ live mỗi frame, xem _camDrawWorldUI) không bao giờ lệch nhau.
-const HUD_L={ av:0.125, bw:0.30, gap:0.022, mep:0.045, rows:[-0.295,-0.145], ns:0.040, bh:0.030 };
-// 2vs2 xếp theo ĐỘI: nguyên CỘT TRÁI là đội 1 (slot 0,1), cột phải là đội 2 (slot 2,3) — nhìn phát ra ngay
-// ai cùng phe. LAST ONE STANDING đánh loạn, không có phe, nên cứ xếp tuần tự 2 người/hàng.
-function _hudSlotOrder(){ if(!duoCtx) return [0,1,2,3]; const n=(picks||[]).length||DUO_N, L=[], R=[], o=[]; for(let i=0;i<n;i++) (_duoTeamOfSlot(i)===0?L:R).push(i); for(let r=0;r<2;r++){ o.push(L[r]==null?-1:L[r], R[r]==null?-1:R[r]); } return o; }   // 👥 cột trái = đội trái, cột phải = đội phải (đội lệch: ô trống = -1)
-// Đội của 1 slot — PHẢI lấy theo team THẬT chứ không phải theo chỉ số slot: 2vs2 có 2 người chung 1 màu
-// (team 0,0,1,1), lấy nhầm theo slot là 4 người ra 4 màu khác nhau. Màn chờ chưa có fighters nên suy ra sẵn.
-function _hudTeamOf(i){
-  const f=fighters.find(x=>x.slotIdx===i);
-  if(f) return f.team;
-  return duoCtx ? _duoTeamOfSlot(i) : i;
-}
-function _hudSlots(){
-  const AV=W*HUD_L.av, BW=W*HUD_L.bw, GAP=W*HUD_L.gap, MEP=W*HUD_L.mep;
-  const _ord=_hudSlotOrder(), out=[];
-  for(let _k=0;_k<4;_k++){
-    const i=_ord[_k], left=(_k%2)===0, cy=W*HUD_L.rows[_k>>1]; if(i<0) continue;   // 👥 đội lệch: bỏ ô trống
-    // khối [tên + thanh máu] nằm phía TRONG (sát kiếm), avatar đẩy ra phía NGOÀI — 2 bên soi gương nhau
-    const bx = left ? (W/2-MEP-BW) : (W/2+MEP);
-    const ax = left ? (bx-GAP-AV) : (bx+BW+GAP);
-    out.push({ i, left, cy, avX:ax, avY:cy-AV/2, avS:AV,
-               barX:bx, barY:cy+W*0.007, barW:BW, barH:W*HUD_L.bh,
-               nameY:cy-W*0.027, nameCX:bx+BW/2 });
-  }
-  return out;
-}
-// LỚP NỀN của HUD (avatar + tên + rãnh thanh máu). Nằm trong tấm bake nên chỉ vẽ lại khi đổi nhân vật hoặc
-// khi có người gục (cache key có kèm trạng thái sống/chết, xem _camDrawWorldUI).
-function _paintHud(c){
-  const NS=Math.round(W*HUD_L.ns);
-  const _ks=Math.max(Math.round(NS*1.45), Math.round(W*0.050));
-  c.save();
-  c.textBaseline='middle'; c.lineJoin='round';
-  for(const s of _hudSlots()){
-    const ch=getSlotChar(s.i)||{};
-    const f=fighters.find(x=>x.slotIdx===s.i);
-    const _chet=!!(f&&f.dead);
-    const _c=_chet?'#8a8a8a':_teamColor(_hudTeamOf(s.i));   // gục rồi thì cả khối chuyển xám
-    // khung avatar
-    c.save();
-    c.beginPath(); c.roundRect(s.avX,s.avY,s.avS,s.avS,s.avS*0.18);
-    c.fillStyle='rgba(12,20,34,0.72)'; c.fill();
-    c.lineWidth=Math.max(2,W*0.0062); c.strokeStyle=_c; c.stroke();
-    c.clip();
-    if(_chet) c.globalAlpha=0.45;
-    const img=avatarImgs[s.i], _box=s.avS*0.80;
-    if(img && img.complete && img.naturalWidth>0){
-      const cr=img._crop;
-      const sx=cr?cr.sx:0, sy=cr?cr.sy:0, sw=cr?cr.sw:img.naturalWidth, sh=cr?cr.sh:img.naturalHeight;
-      const asp=sw/sh, dw=asp>=1?_box:_box*asp, dh=asp>=1?_box/asp:_box;
-      c.drawImage(img,sx,sy,sw,sh, s.avX+(s.avS-dw)/2, s.avY+(s.avS-dh)/2, dw,dh);
-    } else {
-      // emoji nằm ở CHAR_DEFS chứ không phải trên chính entry roster (xem rtCharEmoji) — lấy sai chỗ là cả 4 ô
-      // ra cùng một mặt mèo mặc định.
-      const _em=(f&&f.emoji) || (CHAR_DEFS[ch.charKey]&&CHAR_DEFS[ch.charKey].emoji) || '❓';
-      c.font=`${Math.round(s.avS*0.62)}px serif`; c.textAlign='center';
-      c.fillStyle='#fff'; c.fillText(_em, s.avX+s.avS/2, s.avY+s.avS/2);
-    }
-    c.restore();
-    // tên — tự co cho vừa ĐÚNG bề ngang thanh máu bên dưới
-    const _nm=_nameParts(ch.name||'').main;
-    let _ns=NS;
-    for(;_ns>6;_ns--){ c.font=`bold ${_ns}px "Press Start 2P",monospace`; if(c.measureText(_nm).width<=s.barW) break; }
-    c.textAlign='center'; c.lineWidth=Math.max(3,_ns*0.34); c.strokeStyle='#000';
-    c.strokeText(_nm, s.nameCX, s.nameY); c.fillStyle=_c; c.fillText(_nm, s.nameCX, s.nameY);
-    // RÃNH thanh máu (ruột máu vẽ live mỗi frame ở _camDrawWorldUI)
-    c.beginPath(); c.roundRect(s.barX,s.barY,s.barW,s.barH,s.barH/2);
-    c.fillStyle='rgba(10,16,28,0.85)'; c.fill();
-    c.lineWidth=Math.max(2,W*0.0052); c.strokeStyle=_c; c.stroke();
-  }
-  c.font=`${_ks}px serif`; c.textAlign='center';
-  c.lineWidth=Math.max(3,_ks*0.2); c.strokeStyle='#000';
-  for(const r of [0,1]){ const cy=W*HUD_L.rows[r];
-    c.strokeText('⚔', W/2, cy); c.fillStyle='#fff'; c.fillText('⚔', W/2, cy); }
-  c.restore();
-}
 // 👥 (anh 06/12) Team Battle 3vs3 khung dọc — tiêu đề kiểu mẫu anh gửi: 2 cột 3 khung tên ĐỀU NHAU (đội 1 bên trái, đội 2 bên phải), "VS" giữa,
 //    chữ pixel Press Start 2P, khung màu theo meme (pha về tông vừa, chữ đen), viền đen + bóng đổ; con đã thua → khung + chữ XÁM.
 function _tbMix(hex,to,k){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(hex.length===4?'#'+[...hex.slice(1)].map(x=>x+x).join(''):hex), B=p(to);
@@ -484,10 +406,10 @@ function _tbHeaderPaint(c,maxW){ const R=tbState.rosters, vsW=W*0.13, bw=Math.mi
   c.restore(); }
 function _camPaintWorldUI(c, ctaOn){
   // ⭐ Fan Battle: 1 tên ở trên, dấu ⚔, rồi 3 tên xếp dọc phía dưới. 1vs1 vẫn đúng 2 dòng như cũ.
-  const _lech=_duoLech(), _NP=fanCtx?(1+_fanFoeN):ffa3Ctx?4:_lech?((picks||[]).length||DUO_N):2;   // 🏆 LAST ONE STANDING: đủ 4 tên cho tiêu đề (đã bỏ HUD)
+  const _lech=!!duoCtx, _NP=fanCtx?(1+_fanFoeN):ffa3Ctx?4:_lech?((picks||[]).length||DUO_N):2;   // 🏆 LAST ONE STANDING: đủ 4 tên cho tiêu đề (đã bỏ HUD)
   const _ps=[]; for(let i=0;i<_NP;i++) _ps.push(_nameParts((getSlotChar(i)||{}).name||''));
   let _p1=_ps[0], _p2=_ps[1]||{main:'',title:''};
-  if(_lech){ const _j=k=>({main:_ps.filter((_,i)=>_duoTeamOfSlot(i)===k).map(q=>q.main).join(' & '), title:''}); _p1=_j(0); _p2=_j(1); }   // 👥 đội lệch: 2 dòng tên như 1vs1
+  if(_lech){ const _j=k=>({main:_ps.filter((_,i)=>_duoTeamOfSlot(i)===k).map(q=>q.main).join(' & '), title:''}); _p1=_j(0); _p2=_j(1); }   // 👥 2vs2 / đội lệch: 2 dòng tên như 1vs1
   // ⭐ 2vs2: tiêu đề ghi RÕ TÊN THẬT của 2 người mỗi đội (nối bằng "&"), không dùng nhãn chung "TEAM 1/2" nữa
   // (user: "ghi rõ ra 2 thằng nào đấu 2 thằng nào chứ, k đc ghi team 1 team 2 đâu") — tái dùng NGUYÊN layout
   // 2 dòng của Solo bên dưới, chỉ đổi phần chữ hiển thị.
@@ -538,9 +460,7 @@ function _camPaintWorldUI(c, ctaOn){
     c.lineWidth=Math.max(3,_ks*0.2); c.strokeStyle='#000';
     c.strokeText('⚔', W/2, cy); c.fillStyle='#fff'; c.fillText('⚔', W/2, cy);
     c.font=`bold ${_fs}px "Press Start 2P",monospace`; };
-  if(duoCtx && !_lech){
-    _paintHud(c);   // 2vs2: avatar + tên + thanh máu, 2 người/hàng (xem _hudSlots)
-  } else if(ffa3Ctx){   // 🏆 LAST ONE STANDING (anh dặn 11/11): BỎ HUD, máu về thanh trên đầu · đầu khung chỉ còn 4 cái tên, mỗi tên đúng MÀU thanh máu của nó
+  if(ffa3Ctx){   // 🏆 LAST ONE STANDING (anh dặn 11/11): BỎ HUD, máu về thanh trên đầu · đầu khung chỉ còn 4 cái tên, mỗi tên đúng MÀU thanh máu của nó
     // căn giữa CẢ HÀNG (tên a + ⚔ + tên b) và tự co cho vừa khung — căn quanh ⚔ ở W/2 thì tên trái dài ("Morse Code Cat") tràn ra mép
     const _row=(a,b,cy)=>{ let _fsR=Math.round(_fs*0.62), _wa, _wb, _gap;
       for(;;_fsR--){ c.font=`bold ${_fsR}px "Press Start 2P",monospace`;
@@ -556,10 +476,12 @@ function _camPaintWorldUI(c, ctaOn){
     _tbHeaderPaint(c,_maxW);   // 👥 Team Battle 3vs3: 2 cột khung tên + VS
   } else if(!fanCtx){
     _uiNameFs=_fs;   // 🌼 Flowery đứng trên mặt chữ dòng tên dưới (js/flowery.js, chỉ để vẽ)
-    _line(_t1, -W*0.30, _teamColor(0));
+    // 👥 2vs2 (anh 27/12): 2 tên đội dài ngắn khác nhau → mỗi dòng tự to hết cỡ của nó, không bị dòng dài kéo nhỏ theo
+    const _doi=(txt,cy,col)=>{ const _f0=_fs; for(_fs=Math.round(W*0.062);_fs>8;_fs--){ c.font=`bold ${_fs}px "Press Start 2P",monospace`; if(c.measureText(txt).width<=_maxW) break; } _line(txt,cy,col); _fs=_f0; c.font=`bold ${_fs}px "Press Start 2P",monospace`; };
+    if(_lech) _doi(_t1, -W*0.30, _teamColor(0)); else _line(_t1, -W*0.30, _teamColor(0));
     _sub(_p1.title, -W*0.30+_fs*0.80, _teamColor(0));
     _kiem(_p1.title ? -W*0.205+_fs*0.28 : -W*0.205);   // tên trên có biệt danh → kiếm xuống giữa khe (biệt danh ↔ tên dưới), không đè chữ biệt danh (07/12)
-    _line(_t2, -W*0.11, _teamColor(1));
+    if(_lech) _doi(_t2, -W*0.11, _teamColor(1)); else _line(_t2, -W*0.11, _teamColor(1));
     _sub(_p2.title, -W*0.11+_fs*0.80, _teamColor(1));
   } else {
     // ⭐ 1 ĐẤU 3 — chỉ 2 DÒNG cho gọn: tên fan ở trên, rồi ⚔, rồi GỘP 3 đối thủ vào ĐÚNG MỘT DÒNG
@@ -756,35 +678,6 @@ function _camDrawWorldUI(){
   _gcTitleShardsDraw();
   _cdvShopDraw();   // 🍳 7 thẻ hạt giống của Crazy Dave Cat (cùng chỗ bảng giá Battle Cat)
   _btcShopDraw();   // 🏪 (anh 03/12) có Battle Cat → chỗ CTA cũ là bảng giá 7 con mèo
-  // 🩸 RUỘT thanh máu HUD: đổi từng frame nên KHÔNG bake được — vẽ đè lên rãnh đã bake. Chỉ là mấy cái
-  // roundRect nên rẻ. Màn chờ "PRESS TO START" chưa có fighters → hiện đầy máu cho đúng cảnh trước trận.
-  if(_duoHudOn()){
-    for(const _s of _hudSlots()){
-      const _f=fighters.find(x=>x.slotIdx===_s.i);
-      const _pct=_f ? Math.max(0,Math.min(1,_f.hp/_f.maxHp)) : 1;
-      const _pd=Math.max(1.5,W*0.004), _iw=(_s.barW-_pd*2)*_pct, _ih=_s.barH-_pd*2;
-      if(_iw>0.5){
-        // 2 người bên phải soi gương: máu tụt dần về phía mép ngoài, y kiểu game đối kháng
-        const _x=_s.left ? (_s.barX+_pd) : (_s.barX+_s.barW-_pd-_iw);
-        ctx.beginPath(); ctx.roundRect(_x, _s.barY+_pd, _iw, _ih, Math.min(_ih/2,_iw/2));
-        // máu tô ĐÚNG MÀU VIỀN của chính con đó (không còn xanh lá/vàng/đỏ theo % nữa) — 4 con trên sàn thì
-        // màu là thứ duy nhất phân biệt được ai với ai
-        ctx.fillStyle=_teamColor(_hudTeamOf(_s.i));
-        ctx.fill();
-      }
-      // 🔢 SỐ máu — chỉ hiện ở 4 thanh HUD trên đầu màn (KHÔNG hiện trong sân, xem đoạn vẽ thanh máu nổi trên đầu meme).
-      // LAST ONE STANDING / 2vs2 đều đồng loạt 2000 máu — chưa vào trận thì hiện đầy 2000 cho đúng cảnh trước trận.
-      const _hpShow=_f ? Math.max(0,Math.round(_f.hp)) : (_duoTeamA*2===((picks||[]).length||DUO_N) ? 2000 : ((CHAR_DEFS[(getSlotChar(_s.i)||{}).charKey]||{}).hp||1000));   // ⚖️ đội lệch: máu gốc
-      ctx.save();
-      ctx.font=`bold ${Math.round(_s.barH*0.62)}px "Press Start 2P",monospace`;
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.lineWidth=Math.max(2,_s.barH*0.16); ctx.strokeStyle='#000';
-      ctx.strokeText(String(_hpShow), _s.barX+_s.barW/2, _s.barY+_s.barH/2);
-      ctx.fillStyle='#fff';
-      ctx.fillText(String(_hpShow), _s.barX+_s.barW/2, _s.barY+_s.barH/2);
-      ctx.restore();
-    }
-  }
   _camDrawFrameGuide();
 }
 // 📏 ĐƯỜNG KẺ MỜ đánh dấu KHUNG 9:16 đang áp dụng (mép ngoài cùng của video) + đường giữa, để soi xem sàn

@@ -1960,7 +1960,7 @@ function _hpBarPixel(cx,hy,bw,h,o){
     else { R(0,0,f,5,o.col?o.col:P[1]); R(0,0,f,1,o.col?'rgba(255,255,255,0.45)':P[2]); R(0,4,f,1,o.col?'rgba(0,0,0,0.3)':P[0]); } }
   { const s=Math.round(n*Math.max(0,Math.min(1,(o.sh||0)/o.max))); if(s>0){ const st=Math.min(f,n-s); R(st,0,s,5,'#42a5f5'); R(st,0,s,1,'#bbdefb'); R(st,4,s,1,'#1565c0'); } }   // 🛡️ (anh 12/12) KHIÊN = đoạn XANH nối ngay sau máu (đầy máu thì phủ phần cuối thanh), co lại khi bị đánh
   if(!o.num) return;
-  const fd=Math.max(8,Math.round(o.num*0.62*K/8)*8), fs=fd/K, u=(fd/8)/K, t2=String(Math.ceil(o.hp+(o.sh||0)));   // số = máu + khiên   // Press Start 2P vẽ trên lưới 8 ô → cỡ chữ = bội số 8 điểm ảnh, 1 ô chữ = fd/8 điểm ảnh
+  const fd=Math.max(8,duoCtx?Math.round(ctx.canvas.width*0.02/8)*8:0,Math.round(o.num*0.62*K/8)*8) /* 👥 (27/12) 2vs2: máy lùi xa (Titan…) số máu vẫn giữ cỡ đọc được */, fs=fd/K, u=(fd/8)/K, t2=String(Math.ceil(o.hp+(o.sh||0)));   // số = máu + khiên   // Press Start 2P vẽ trên lưới 8 ô → cỡ chữ = bội số 8 điểm ảnh, 1 ô chữ = fd/8 điểm ảnh
   ctx.font=`${fs}px "Press Start 2P",monospace`; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
   const w2=Math.round(ctx.measureText(t2).width*K/(fd/8))*(fd/8)/K, tx=sx(cx-w2/2), ty=sy(y0-q*1.6);
   ctx.fillStyle='#0b0b12'; for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[1,2],[2,2]]) ctx.fillText(t2,tx+dx*u,ty+dy*u);   // viền đúng 1 ô chữ quanh mọi phía + bóng 1 ô

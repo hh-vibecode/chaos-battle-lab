@@ -189,7 +189,7 @@ function _tgDarkDraw() {
     }
     ctx.restore();
     if (typeof _wzGlowOverDark === 'function') _wzGlowOverDark();   // ⚡ (12/12) nguồn sáng (vết nứt / cột sáng YSNP của Wizard) xuyên qua bóng tối
-    if (!duoCtx) for (const o of fighters) {   // luật: thanh máu không biến mất → vẽ lại NỔI trên lớp tối
+    if (!_duoHudOn()) for (const o of fighters) {   // luật: thanh máu không biến mất → vẽ lại NỔI trên lớp tối
       const hb = o._hbLast; if (!hb || o.dead) continue;
       _hpBarPaint(hb.x, hb.hy, hb.bw, hb.h, { hp: Math.max(0, o.hp), max: o.maxHp, trail: Math.max(o.hp, o._hpTrail || o.hp), num: hb.n, sh: o._wzShield || 0, ncol: (o._wzShield || 0) > 0 ? '#bbdefb' : '#ffffff', col: ffa3Ctx ? _teamColor(o.team) : _hpCol(Math.max(0, o.hp) / o.maxHp) });
       if (typeof _cdPaint === 'function') _cdPaint(o, hb.x - hb.bw / 2, hb.hy + hb.h + hb.h * 0.45, hb.bw);

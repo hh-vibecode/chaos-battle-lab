@@ -5971,7 +5971,8 @@ class Fighter {
       if(this.type==='unchillguy' && img && img._ucv){ this._visHalf=dh*_ucTop(this); } else   // 🐺 thanh máu đứng yên trên đỉnh thân, không nhảy theo khung
       if(this._gt && this._gtHalf!=null){ this._visHalf=this._gtHalf; } else   // 🗿 Titan: thanh máu trên đỉnh đầu
       if(this._tg && this._tgHalf!=null){ this._visHalf=this._visHalf ? this._visHalf+(this._tgHalf-this._visHalf)*0.25 : this._tgHalf; } else   // 👹 Trollge: thanh máu trên đỉnh con quái (tính ở _tgDraw)
-      { const _hh=dh*Math.abs(scaleY||1)/2; this._visHalf=this._visHalf ? this._visHalf+(_hh-this._visHalf)*0.15 : _hh; }   // 🩸 nửa chiều cao HÌNH thật (mượt) → thanh máu nằm trên đỉnh hình, không đè người (anh 04/12)
+      { const _hh=dh*Math.abs(scaleY||1)/2*(this.type==='electricguitarcat' && _egIsPose(img) ? 0.7 : 1);   // 🎸 ô ảnh chơi đàn trống ~15% phía trên → thanh máu bám đúng đỉnh đầu, không bay lơ lửng
+        this._visHalf=this._visHalf ? this._visHalf+(_hh-this._visHalf)*0.15 : _hh; }   // 🩸 nửa chiều cao HÌNH thật (mượt) → thanh máu nằm trên đỉnh hình, không đè người (anh 04/12)
       if(this.type==='shieldcat') this._shcXf={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 🛡️ khung vừa vẽ → miệng (chữ A) + mặt khiên (tia keng)
       if(this.type==='normallarry') this._nlVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};   // 📺 đầu điều khiển (đèn hồng ngoại)
       if(this.type==='wizardcat') this._wzVis={x:this.x+offX, y:this.y+offY-_bounce, w:dw*scaleX, h:dh*scaleY, fl:facingLeft};
@@ -7408,7 +7409,8 @@ class Fighter {
     // HP bar — pill shape, smaller
     const _saNoBar=!!((saWin && saWin.f===this) || (hmWin && (hmWin.f===this || hmWin.fr===this)) || (psCine && psCine.f===this)); if(_saNoBar){ ctx.save(); ctx.globalAlpha=0; }   // ⚡😼 cảnh "Pathetic.": ẩn thanh máu khỏi mặt
     const _gcBigBar=this.type==='gigachad' && _gcBig(this);   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
-    const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : (this._feBomb && this._feBomb.ph==='chg' && this._feBomb.S0) ? this._feBomb.S0 : (this.type==='unchillguy' && this._uc && this._uc.form) ? (this._uc.S0||s) : s;   // 🐺 chaos to gấp đôi nhưng thanh máu giữ cỡ thường, không che mặt · 💣 Giant Friend tụ bom: hitbox phình ×1.7 nhưng thanh máu giữ cỡ cũ
+    const barSize = _gcBigBar ? Math.min(s,(this._gcBaseSize||s)*GIGACHAD_BIG_MUL) : (this._feBomb && this._feBomb.ph==='chg' && this._feBomb.S0) ? this._feBomb.S0 : (this.type==='unchillguy' && this._uc && this._uc.form) ? (this._uc.S0||s) : (this._spawnSize && this.size<this._spawnSize*0.95 && !this._rbShrinkFrac) ? s/this.size*this._spawnSize*0.95 : s;   // 🩸 (anh 27/12 "khó nhìn") bị Gigachad làm teo người: thanh máu + số KHÔNG teo theo
+      // 🐺 chaos to gấp đôi nhưng thanh máu giữ cỡ thường, không che mặt · 💣 Giant Friend tụ bom: hitbox phình ×1.7 nhưng thanh máu giữ cỡ cũ
     const _mH=2*barSize*_visK(), _px=!_duoHudOn() && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=_duoHudOn() || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
     const _lcDv=this.type==='loooongcat' ? _lcDivePos(this) : null;   // 🐱 Long Cat đang chui cổng: thanh máu đi theo hình mèo
