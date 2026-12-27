@@ -87,7 +87,7 @@ function _jtStart(f, B, e) { if (typeof bjDuel !== 'undefined' && bjDuel) return
   f.vx = 0; f.vy = 0; f._lastFacingLeft = e.x < f.x;
   if (!ult) jtStop.snd = playSample('jt_spcall', 1.0);   // câu hô + tiếng đóng băng (hết file = lúc tele)
 }
-function _jtFreezeAll(S) { for (const o of fighters) { if (o === S.f || o.dead) continue; if (!o._jtStopT) { o._jtPin = { x: o.x, y: o.y }; } o._jtStopT = 9999; o.stun = Math.max(o.stun || 0, 2); } }
+function _jtFreezeAll(S) { for (const o of fighters) { if (o === S.f || o.dead || _bmChan(o)) continue; if (!o._jtStopT) { o._jtPin = { x: o.x, y: o.y }; } o._jtStopT = 9999; o.stun = Math.max(o.stun || 0, 2); } }
 // đạn đang bay cũng đứng giữa không trung (giữ hướng, không hết hạn), thời gian chạy lại thì bay tiếp
 function _jtFreezeShots() { for (const p of projectiles) { if (!p._jtV) p._jtV = { x: p.x, y: p.y, vx: p.vx || 0, vy: p.vy || 0 }; const V = p._jtV; p.x = V.x; p.y = V.y; p.vx = V.vx * 1e-4; p.vy = V.vy * 1e-4; if (p.life > 0) p.life++; } }
 function _jtFreeShots() { for (const p of projectiles) if (p._jtV) { p.vx = p._jtV.vx; p.vy = p._jtV.vy; p._jtV = null; } }
@@ -122,14 +122,15 @@ function _jtWorldTick() {
     if (S.bj && nw && t === JT.BJ_MAT) { playSample('bx_tink', 0.9); playSample('cine_deep_impact', 0.7, 0.8); } if (S.bj && nw && t === JT.BJ_PHA) { playSample('se_glass', 0.45, 0.6); addShake(6, 10); }
     if (t === 0) addShake(6, 10);
     if (t === 3) _jtFreezeAll(S);
+    if (t > 3 && !S.bj) { for (const o of fighters) if (o !== f) _bmChan(o); if (S.ult && t >= JT.U_R0 && t < JT.U_FIN && _bmXa(f, e)) { _jtResume(); return; } }   // 🥊 (anh 27/12) Boxing Cat miễn khống chế: vẫn cử động, mắt đỏ suốt lúc thời gian dừng · né khỏi tầm Stand → chiêu cuối hụt
     if (t > 3) for (const o of fighters) if (o._jtStopT && o._jtPin && !o._jtFly) { o.x = o._jtPin.x; o.y = o._jtPin.y; o.vx = 0; o.vy = 0; o.stun = Math.max(o.stun || 0, 2); }
     if (t >= 3) { _jtFreezeShots(); const P = S.pins || (S.pins = new Map()); for (const o of [...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : []), ...(typeof uiaClones !== 'undefined' ? uiaClones : [])]) { if (!o || fighters.includes(o)) continue; const q = P.get(o); if (!q) P.set(o, { x: o.x, y: o.y }); else { o.x = q.x; o.y = q.y; if (o.vx) o.vx = 0; if (o.vy) o.vy = 0; } } }   // quân + phân thân cũng đứng yên tại chỗ
     if (!nw) { /* ⏱️ game chạy 1.2 bước / tick → chỉ đếm theo TICK (60 / giây thật) cho khớp nhạc + tiếng */ }
     else if (S.bj) { /* ⚔️ không tele, không đấm: lướt ở _jtLuot rồi vào đọ tay */ }
     else if (!S.ult) {
       _jtTele(S, JT.T_D0);
-      if (t === JT.T_HIT - 3 && e && !e.dead) jtFx.push({ k: 'arm', f, e, dx: 0, dy: -e.size * 0.15, ro: 0, t: 0, T: JT.T_END - JT.T_HIT + 3, hitAt: 3, big: true, hold: true });
-      if (t === JT.T_HIT && e && !e.dead) { { const sd = e.x >= f.x ? 1 : -1; jtFx.push({ k: 'kana', x: Math.max(W * 0.14, Math.min(W * 0.86, e.x + sd * e.size * 2.3)), y: _jtKY(e, e.y - e.size * 0.5), a: -0.14, t: 0, T: 34, s: 1.4, inv: false, w: 'オラァ!' }); } _jtHit(f, e, JT.TW_DMG, true); _jtKB(S, e, JT.TW_KB); playSample('jt_punch', 1.0); addShake(10, 12); }   // (anh 14/12 tối) đúng tiếng Jotaro punch, đấm xong thời gian chạy lại luôn
+      if (t === JT.T_HIT - 3 && e && !e.dead && !_bmXa(f, e)) jtFx.push({ k: 'arm', f, e, dx: 0, dy: -e.size * 0.15, ro: 0, t: 0, T: JT.T_END - JT.T_HIT + 3, hitAt: 3, big: true, hold: true });
+      if (t === JT.T_HIT && e && !e.dead && !_bmXa(f, e)) { { const sd = e.x >= f.x ? 1 : -1; jtFx.push({ k: 'kana', x: Math.max(W * 0.14, Math.min(W * 0.86, e.x + sd * e.size * 2.3)), y: _jtKY(e, e.y - e.size * 0.5), a: -0.14, t: 0, T: 34, s: 1.4, inv: false, w: 'オラァ!' }); } _jtHit(f, e, JT.TW_DMG, true); _jtKB(S, e, JT.TW_KB); playSample('jt_punch', 1.0); addShake(10, 12); }   // (anh 14/12 tối) đúng tiếng Jotaro punch, đấm xong thời gian chạy lại luôn
       if (t >= JT.T_END) _jtResume();
     } else {
       if (t === JT.U_YARE) playSample('jt_yare', 1.0);
@@ -170,7 +171,7 @@ function _jtWorldTick() {
     p.t++; if (p.k === 'arm') _jtArmHit(p);
     if (p.lock) { const e = p.e;   // 👊 cú chốt combo: nắm đấm ghim trên người địch vài bước (khựng) rồi địch mới bật ra
       if (!e || e.dead || jtStop || p.f.dead) p.lock = false;
-      else if (p.t < p.hitAt + p.stay) { e.vx = 0; e.vy = 0; if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 2); }
+      else if (p.t < p.hitAt + p.stay && !_bmOn(e)) { e.vx = 0; e.vy = 0; if (fighters.includes(e)) e.stun = Math.max(e.stun || 0, 2); }
       else { p.lock = false; _jtKBs(p.f, e, JT.ORA_FKB); } }
     if (p.t >= p.T) jtFx.splice(i, 1); } }
 // tay chạm địch: cú thường gây dame + vết lún nhỏ; tay liên thanh chỉ để nhìn (dame theo nhịp nhạc); cú lớn: vết lún to giữ tới lúc chạy lại
@@ -188,7 +189,7 @@ function _jtResume() { const S = jtStop; if (!S) return; jtStop = null; if (!S.u
   _jtFreeShots(); const u = _jtU();
   for (const p of jtFx) if (p.hold) { p.rel = true; p.T = p.t + (p.k === 'frame' ? 10 : p.k === 'dent' ? 7 : 5); }
   if (!S.bj && S.t >= 0 && S.t < (S.ult ? JT.U_END : JT.T_END) - 8) jtFx.push({ k: 'flash', t: 0, T: 8, f: S.f });   // chỉ khi bị ngắt giữa chừng (bình thường màu đã về dần trong 8 tick cuối)
-  for (const o of fighters) { if (!o._jtStopT) continue; o._jtStopT = 0; o._jtPin = null;
+  for (const o of fighters) { if (!o._jtStopT && !(_bmOn(o) && (o._jtKill || o._jtKBv))) continue; o._jtStopT = 0; o._jtPin = null;
     const K = o._jtKBv; o._jtKBv = null;
     if (o._jtKill && !o.dead) { const a = K ? K.a : Math.atan2(o.y - S.f.y, o.x - S.f.x), sp = JT.FLY_SPD * u;   // 💀 hết máu: đấm văng xuyên viền sân bay ra ngoài
       o._jtFly = { x: o.x, y: o.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, br: false, rot: 0, sp: JT.FLY_SPIN * (Math.cos(a) < 0 ? -1 : 1), src: S.f }; playSample('se_whoosh_fast', 0.8, 0.5); continue; }

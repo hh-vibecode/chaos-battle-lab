@@ -156,6 +156,7 @@ function _ccWorldTick(){
     const K=ccKibs.find(q=>q.st==='lay' && Math.hypot(q.tx-u.x,q.ty-u.y)<=u.size*0.75+r); if(!K) continue;
     ccKibs.splice(ccKibs.indexOf(K),1);
     const full=u.type==='crunchycat', S=_ccEatS(u), T=Math.max(2,Math.round(S*_acTps())); if(!full) u._ccNext=tick+Math.round(CC_FOE_CD_S*_acTps());
+    if(_bmChan(u)){ _ccFinish(u,{t:T,T,i:K.i,full}); continue; }   // 🥊 Boxing Cat miễn khống chế: nuốt chửng, không đứng lại ăn
     u._ccEat={t:0,T,i:K.i,full,snd:full?playSample('cc_nom',1.0,Math.min(1.8,S)):playSample('cc_gulp',0.7)}   /* anh 18/11: tiếng nhai hạt rau ráu là CỦA Crunchy — meme khác chỉ 'khợp' 1 cái */; u.vx=0; u.vy=0; } }
 // hạt nằm trên sàn (dưới meme)
 function _ccDrawUnder(){ if(!ccKibs.length && !ccFx.length) return; const r=_ccR();

@@ -96,7 +96,7 @@ function _nlSnapObj(o){ const p=Object.assign({},o); let n=null;
     if(Array.isArray(v)){ if(v.length<=256) (n||(n=[])).push([v,v.slice()]); }
     else if(Object.getPrototypeOf(v)===Object.prototype) (n||(n=[])).push([v,Object.assign({},v)]); }
   return {o,p,n}; }
-function _nlRestoreObj(r){ const o=r.o, p=r.p;
+function _nlRestoreObj(r){ const o=r.o, p=r.p; if(_bmChan(o)) return;   // 🥊 Boxing Cat miễn khống chế: không bị tua ngược
   for(const k of Object.keys(o)) if(!(k in p) && !NL_REW_SKIP.has(k)) delete o[k];
   for(const k in p) if(!NL_REW_SKIP.has(k)) o[k]=p[k];
   if(r.n) for(const [v,c] of r.n){ if(Array.isArray(v)){ v.length=0; for(const x of c) v.push(x); } else { for(const k of Object.keys(v)) if(!(k in c)) delete v[k]; Object.assign(v,c); } } }

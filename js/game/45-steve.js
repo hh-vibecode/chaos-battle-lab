@@ -140,7 +140,7 @@ function _stvMinionHit(k,e){ const src=k.owner||k;
   k.cooldown=STV_JOCKEY_CD; k._atkTimer=10; }
 // 🌌 bay lên trời rồi rơi xuống NẰM NGANG 1s (Ngọc Ender: dịch chuyển lên cao · Golem: tung lên)
 function _stvFlyUp(o,src,kind,dmg,dir){ if(!o || o.dead || o.hp<=0) return;
-  if(!fighters.includes(o)){ _mwlHit(o,dmg,src); return; }
+  if(!fighters.includes(o) || _bmChan(o)){ _mwlHit(o,dmg,src); return; }
   o._stvFly={t0:tick,T:STV_FLY_T,k:kind,H:(o.size||45)*(kind==='pearl'?7:4.5),src,dmg,dir:dir||1};
   o.vx=0; o.vy=0; if(o.stun!==undefined) o.stun=Math.max(o.stun||0,STV_FLY_T+STV_LIE_T);
   if(kind==='pearl'){ playSample('stv_tp',0.8); for(let i=0;i<14;i++) particles.push({x:o.x+(Math.random()-0.5)*o.size*1.4,y:o.y+(Math.random()-0.5)*o.size*1.6,vx:(Math.random()-0.5)*1.5,vy:-0.5-Math.random()*1.5,color:i%2?'#cc00fa':'#e0a0ff',gravity:-0.02,life:22+Math.random()*12,maxLife:34,size:2+Math.random()*2.5}); } }
@@ -293,7 +293,9 @@ function _gkTransform(f){ const G=f._gk; G.form='giga'; G.base=f.size; G.grow=GK
   floatTexts.push({x:f.x,y:f.y-f.size*2-30,text:'GIGACAT',color:'#f3e9dc',life:80,huge:true});
 }
 // 🤜 tóm địch → nhấc qua đầu → ném vào tường đối diện
-function _gkGrabStart(f,G,e){ G.ph='grab'; G.t=0; G.tgt=e; G.dir=Math.sign(e.x-f.x)||1; e._gkHeld=f; e.vx=0; e.vy=0; _gkMeowBig(f); }
+function _gkGrabStart(f,G,e){
+  if(_bmChan(e)){ e.takeDamage(GK_GRAB_DMG,f); playSample('hit_heavy',0.7,0.4); addShake(8,10); G.ph=null; G.cdG=GK_CD; G.cdS=Math.max(G.cdS,GK_SLAB_AFTER_GRAB); return; }   // 🥊 Boxing Cat miễn khống chế: không nhấc được, ăn thẳng dame
+  G.ph='grab'; G.t=0; G.tgt=e; G.dir=Math.sign(e.x-f.x)||1; e._gkHeld=f; e.vx=0; e.vy=0; _gkMeowBig(f); }
 // 🪨 nhổ sàn: chọn chỗ ngay trước mặt (phía địch), khoét hố lõi, nhấc mảnh sàn
 function _gkSlabStart(f,G,t){ G.ph='crouch'; G.t=0; G.tgt=t; G.dir=Math.sign(t.x-f.x)||1; _gkMeowBig(f);
   const a=Math.atan2(t.y-f.y,t.x-f.x), dd=f.size*0.9, sz=Math.max(26,f.size*0.55);

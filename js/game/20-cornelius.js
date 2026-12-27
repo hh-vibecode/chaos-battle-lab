@@ -61,6 +61,7 @@ const CN_FOOD_KIND=[                       // [màu, kiểu vẽ, số lượng]
 function _cnBowl(c,lx){ const u=lx/c.R; return c.D*(1-u*u); }
 function _cnStartCook(f,e){
   e._cnReady=false; e._cnHits=0;
+  if(_bmChan(e)){ e.takeDamage(CN_COOK_DMG,f); addShake(8,12); return; }   // 🥊 Boxing Cat miễn khống chế: không bị xóc chảo, ăn thẳng dame
   const R=Math.max(e.size*1.7, 64);
   // 🍳 cán chảo quay về PHÍA Cornelius đang đứng (ảnh gốc cán nằm bên TRÁI → Cornelius ở bên phải thì lật chảo)
   const c={ f, e, t:0, x:e.x, y:e.y+e.size*0.35, R, D:R*0.2, ox:0, oy:0, pox:0, poy:0, ppox:0, ppoy:0, tilt:0, fl:(f.x>e.x?-1:1),

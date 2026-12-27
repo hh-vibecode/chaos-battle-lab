@@ -320,6 +320,7 @@ class Fighter {
   //    đếm ngược vỡ tượng) vẫn chạy. Ăn dame thì tạm trả lại đúng loại thật (takeDamage bên dưới) để hồi sinh/biến hình vẫn đúng.
   update(){
     if(!this.dead && (this._jtFly || (this._jtStopT||0)>0)){ this.vx=this.vy=0; this.flash=Math.max(0,this.flash-1); if(this._hitFl>0) this._hitFl--; return; }   // ⏱️ Jotaro dừng thời gian / đang bị đấm bay: KHÔNG chạy gì hết (không chiêu, không đếm giờ, không đi — kể cả meme có chiêu chạy lúc choáng) (anh 14/12)
+    if(_bmCard(this)){ this.vx=this.vy=0; return; }   // 🥊 cutscene Jotaro phủ kín màn: đứng chờ
     if(this.type==='loooongcat') _lcCCFree(this);   // 🐱 Long Cat miễn nhiễm mọi khống chế (anh dặn 15/11)
     if((this._nlPauseT||0)>0 || (this._nlRewT||0)>0){ if(this._nlPauseT>0) this._nlPauseT--; if(this._nlRewT>0) this._nlRewT--; this.vx=this.vy=0; return; }
     if(this._xcPin){ if(this._xcPin.dead || !this._xcPin._xc) this._xcPin=null; else { this.vx=this.vy=0; return; } }   // ⚔️ Excalibur gồng tới giây 3: địch bị ÁP CHẾ đứng yên tới nhát chém   // 📺 Larry: PAUSE = đứng hình hẳn · REWIND: vị trí do _nlRewTick cầm
@@ -1680,7 +1681,8 @@ class Fighter {
     const _bkSpd = (this.type==='berserkcat') ? Math.max(0, 1-_bkStacks(this)/100) : 1.0;
     // 💦 vũng nước đen Drooling Cat: địch đứng trong vũng sa lầy còn 20% tốc, chính chủ đứng trong thì +80% tốc
     const _wcSpd = (this.type==='scootercat' ? SC_SPD*(this._scRage?SC_RAGE_SPD:1) : 1);   // 🛵 Scooter Cat +20% tốc (dưới 50% máu thêm ×1.5)
-    const slowMult = ((this._slowTimer>0) ? 0.75 : 1.0) * (((this._ldSawSlowT||0)>0) ? LD_SLOW : 1) * _depressSlow * _iceSlow * _mwSlow * _drSlow * _cvSlow * _pgSlow * _sgSlow * _esgSlow * _mwSteakBuff * _rbHasteBuff * _slDomSpd * _ffa3SpdBuff * _mlemSlowMul(this) * _soulSlowMul(this) * _saSlowMul(this) * _vampBatSpd * _tfNightSpd * _tfHoldSpd * _bkSpd * _wcSpd * _cmSlow(this);   // 🎖️ Commander đang hồi tưởng: còn 10% tốc
+    const _slowMult0 = ((this._slowTimer>0) ? 0.75 : 1.0) * (((this._ldSawSlowT||0)>0) ? LD_SLOW : 1) * _depressSlow * _iceSlow * _mwSlow * _drSlow * _cvSlow * _pgSlow * _sgSlow * _esgSlow * _mwSteakBuff * _rbHasteBuff * _slDomSpd * _ffa3SpdBuff * _mlemSlowMul(this) * _soulSlowMul(this) * _saSlowMul(this) * _vampBatSpd * _tfNightSpd * _tfHoldSpd * _bkSpd * _wcSpd * _cmSlow(this);   // 🎖️ Commander đang hồi tưởng: còn 10% tốc
+    const slowMult = _bmOn(this) ? Math.max(1,_slowMult0) : _slowMult0;   // 🥊 Boxing Cat sau cú ≥500: không bị làm chậm
     // 🎵 mấy con nhạc sĩ (Piano/Guitar/Violin/Bongo dùng chung _pianoAudio, Damdam Didi dùng _dddMusic): dính
     // slow thì bài hát cũng CHƠI CHẬM LẠI theo đúng tỉ lệ — chỉ chậm đi, không tăng tốc dù đang haste (min(1,...)).
     // Một số bài có tốc phát GỐC riêng nhanh/chậm hơn bình thường (vd piano_giorno +15%, xem PIANO_CFG.rate) —
@@ -2336,7 +2338,7 @@ class Fighter {
     // 😏 TROLL FACE: chạm được ai là ĐỔI DẠNG + NUỐT thẳng vào trong người (xem đồng hồ ngậm ở update(),
     // và _tfSpitOut() lo phần nhổ ra). Đang ngậm ai rồi thì không nuốt thêm.
     if(this.type==='trollface' && !this.dead && !this._tfNightmare && !this._tfVictim && touching && e && !e.dead
-       && !e._tfSwallowed && !e._lbLeap && !_ccImmune(e) && (this._tfCD||0)<=0){   // 🏀 (anh 30/11) LeSunshine đang bay úp rổ: cú úp rổ ĐẬP XUỐNG gây dame trước, xong mới nuốt được
+       && !e._tfSwallowed && !e._lbLeap && (this._tfCD||0)<=0 && !_ccChan(e)){   // 🏀 (anh 30/11) LeSunshine đang bay úp rổ: cú úp rổ ĐẬP XUỐNG gây dame trước, xong mới nuốt được
       this._tfVictim=e; this._tfSwallowT=90; this._tfDmgT=60;   // (anh 30/11) ngậm 1.5s (trước 2s)
       this._tfMorphT=30+Math.floor(Math.random()*13);   // 😈 ảnh DẠNG NUỐT chỉ hiện 0.5–0.7s rồi trả về avatar thường
       this._tfMorphMax=this._tfMorphT;

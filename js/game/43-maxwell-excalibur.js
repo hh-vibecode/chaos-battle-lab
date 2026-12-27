@@ -63,7 +63,7 @@ function _xcTick(f){ const X=f._xc; if(!X) return true; X.t++; const sz=f.size;
     if(k<0.5 && X.t%2===0){ const a=Math.random()*Math.PI*2, r=sz*(0.6+Math.random()*1.8); mxXcFx.push({k:'ember',x:f.x+Math.cos(a)*r,y:f.y+sz*0.4+Math.sin(a)*r*0.4,vx:(Math.random()-0.5)*0.4,vy:-0.5-Math.random()*0.9,dr:1,t:0,T:40+Math.random()*30}); }
     if(k>0.3 && X.t%5===0 && mxXcFx.filter(p=>p.k==='rock' && p.own===f && !p.thrown).length<16){ const a=Math.random()*Math.PI*2, r=sz*(1+Math.random()*1.6);
       mxXcFx.push({k:'rock',own:f,x:f.x+Math.cos(a)*r,y:f.y+sz*0.6+Math.sin(a)*r*0.4,z:0,zt:sz*(0.4+Math.random()*1.1),vx:0,vy:0,vz:0,thrown:false,rot:Math.random()*6,vr:(Math.random()-0.5)*0.05,t:0,T:1e9,s:sz*(0.07+Math.random()*0.09)}); }
-    if(X.t>=XC_PIN_AT) for(const o of fighters) if(o.team!==f.team && !o.dead && !o._xcPin){ o._xcPin=f; o.vx=0; o.vy=0; _stopFighterSfx(o); }   // (anh 07/12) giây thứ 3: địch bị ÁP CHẾ đứng yên
+    if(X.t>=XC_PIN_AT) for(const o of fighters) if(o.team!==f.team && !o.dead && !o._xcPin && !_bmChan(o)){ o._xcPin=f; o.vx=0; o.vy=0; _stopFighterSfx(o); }   // (anh 07/12) giây thứ 3: địch bị ÁP CHẾ đứng yên
     if(X.t>=XC_CHG){ X.ph='slash'; X.t=0; X.r0=-(X.fl?-1:1)*0.55; } }
   else if(X.ph==='slash'){
     if(X.t===XC_WIND){ const e=_findClosestEnemy(f.team,f.x,f.y); X.ang=e?Math.atan2(e.y-f.y,e.x-f.x):(X.fl?Math.PI:0);

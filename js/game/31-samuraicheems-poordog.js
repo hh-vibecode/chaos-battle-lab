@@ -84,7 +84,7 @@ function _pdFrame(f){ const P=f._pd; if(!P) return 0;
   if(P.st==='lie') return Math.min(4,Math.floor(P.t/PD_DOWN_T*5));
   return P.t<PD_UP_T && P.was ? Math.max(0,4-Math.floor(P.t/PD_UP_T*5)) : 0; }
 function _pdHit(u,base,dog,fx){ if(!u || u.dead || !(u.hp>0)) return; const d=Math.round(base*_pdMul(u)); u.takeDamage(d, dog, false, false, '', fx||null); }
-function _pdSprawl(u,dur,dir,air){ air=air||0; const _fl=u._lastShouldFaceLeft; u._pdSprawl={t0:tick,dur:dur+air,air,dir:_fl==null?(dir||1):(_fl?1:-1),flip:u._lastFacingLeft};   /* dir: mặt nhìn trái → đổ ngửa sang PHẢI (xoay +90°), mặt nhìn phải → đổ sang TRÁI ⇒ mặt luôn ngửa lên trời */ if(u.stun!==undefined) u.stun=Math.max(u.stun||0,dur+air); }   // air = số tick bay người lên trước khi đập lưng xuống
+function _pdSprawl(u,dur,dir,air){ if(_bmChan(u)) return; air=air||0; const _fl=u._lastShouldFaceLeft; u._pdSprawl={t0:tick,dur:dur+air,air,dir:_fl==null?(dir||1):(_fl?1:-1),flip:u._lastFacingLeft};   /* dir: mặt nhìn trái → đổ ngửa sang PHẢI (xoay +90°), mặt nhìn phải → đổ sang TRÁI ⇒ mặt luôn ngửa lên trời */ if(u.stun!==undefined) u.stun=Math.max(u.stun||0,dur+air); }   // air = số tick bay người lên trước khi đập lưng xuống
 function _pdFoes(dog){ return fighters.filter(o=>o.team!==dog.team && !o.dead); }
 function _pdTarget(dog){ let b=null,bd=1e9; for(const o of _pdFoes(dog)){ const d=Math.hypot(o.x-dog.x,o.y-dog.y); if(d<bd){ bd=d; b=o; } } return b; }
 // 💸 karma: ai đánh Poor Dog lúc nó đang nằm → mất đúng số máu nó mất

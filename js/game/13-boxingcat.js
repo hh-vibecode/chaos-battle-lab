@@ -17,7 +17,9 @@ function _bxTier(d){ return d>=250?3:d>=180?2:d>=100?1:0; }   // (bậc VFX Râu
 function _bxTierB(d){ return d>=500?4:_bxTier(d); }   // 🥊 Boxing Cat: thêm mốc ≥500 = ĐẤM CHẤN ĐỘNG (anh dặn 15/11)
 function _bxPunch(f,u){   // tung cú đấm đã tích vào u (fighter hoặc quân triệu hồi)
   const B=f._bx, dmg=B.dmg, a=Math.atan2(u.y-f.y,u.x-f.x), tier=_bxTier(dmg), hx=u.x-Math.cos(a)*u.size*0.6, hy=u.y-Math.sin(a)*u.size*0.6;
+  _bmPhaTW(f,u);   // ⏱️ (anh 27/12) đã miễn khống chế: đấm trúng Jotaro lúc thời gian dừng → phá The World
   if(_bjTry(f,u)) return;   // ⚔️ kèo định mệnh Boxing × Jotaro: cả hai cùng cầm cú kết liễu → ĐỌ TAY (js/boxing-jotaro.js)
+  if(dmg>=BM.DMG) _bmBat(f);   // 🔴 (anh 27/12) tung trúng 1 cú ≥500 → từ đây MIỄN MỌI KHỐNG CHẾ, dính thì mắt đỏ (js/boxing-mien.js)
   if(dmg>=BXD_DMG && !bxDeath && fighters.includes(u)){ _bxDeathStart(f,u,dmg,a,hx,hy); B.dodge=0; B.st='rest'; B.t=BX_REST; B.dmg=BX_BASE; f.actionState='attack'; f.actionTimer=14; return; }   // 💀 DEATH PUNCH
   if(fighters.includes(u)) u.takeDamage(dmg,f); else _summonTakeDamage(u,dmg,f);
   const kb=Math.min(20,4+dmg*0.035); u.vx=(u.vx||0)+Math.cos(a)*kb; u.vy=(u.vy||0)+Math.sin(a)*kb;
@@ -79,7 +81,7 @@ function _bxHoldPost(f,img,dw,dh){
   ctx.save(); ctx.globalAlpha*=Math.min(0.9,hk*1.1); ctx.drawImage(c,(FB.x0-0.5)*dw,(FB.y0-0.5)*dh,(FB.x1-FB.x0)*dw,(FB.y1-FB.y0)*dh); ctx.restore();
   ctx.save(); ctx.globalCompositeOperation='lighter';   // 👀 2 mắt sáng xanh trắng trong bóng tối + vệt loé ngang mảnh
   const br=0.85+0.15*Math.sin(tick*0.09);
-  for(const [u,v] of BX_HOLD_EYE){ const x=(u-0.5)*dw, y=(v-0.5)*dh, r=dh*0.085*br;
+  if(!_bmRed(f)) for(const [u,v] of BX_HOLD_EYE){ const x=(u-0.5)*dw, y=(v-0.5)*dh, r=dh*0.085*br;
     const gr=ctx.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(255,255,255,${hk})`); gr.addColorStop(0.12,`rgba(235,250,255,${hk})`); gr.addColorStop(0.35,`rgba(120,210,255,${0.6*hk})`); gr.addColorStop(1,'rgba(40,140,255,0)');
     ctx.fillStyle=gr; ctx.fillRect(x-r,y-r,2*r,2*r);
     ctx.fillStyle=`rgba(200,240,255,${0.7*hk*br})`; ctx.beginPath(); ctx.ellipse(x,y,dw*0.12*br,dh*0.007,0,0,Math.PI*2); ctx.fill(); }

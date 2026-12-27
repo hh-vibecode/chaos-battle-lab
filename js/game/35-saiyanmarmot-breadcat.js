@@ -336,7 +336,7 @@ function _bcBangDraw(p){ const t=p.t, u=t/p.T, x=p.x, y=p.y;
     ctx.beginPath(); ctx.arc(x,y,rr,0,Math.PI*2); ctx.stroke(); }   // sóng xung kích
   ctx.restore(); }
 function _mmIsBusy(f){ const M=f._mm; return !!M && (M.charge>0 || M.tf>0 || M.hold); }
-function _mmCanLaunch(u){ return !(u._snHeld || u._mk || u.type==='loooongcat' || u.type==='evillarry' || u.type==='chonkydog' || (u.type==='berserkcat' && u.hp<u.maxHp*0.3)
+function _mmCanLaunch(u){ return !_bmChan(u) && !(u._snHeld || u._mk || u.type==='loooongcat' || u.type==='evillarry' || u.type==='chonkydog' || (u.type==='berserkcat' && u.hp<u.maxHp*0.3)
   || u._tfSwallowed || (u._dawaeExecT||0)>0 || u._njGen || u._mmHeld || u._acHeld); }   // mấy con miễn đẩy lùi / đang bị skill khác cầm
 function _mmTick(f){
   const M=f._mm||(f._mm={walk:0,charge:0,n:0,ssj:false,tf:0,cd:0,hold:false});
@@ -365,7 +365,7 @@ function _mmAttack(f,e,touching){
   if((f._mmPushCD||0)>0) return;
   const a=Math.atan2(e.y-f.y,e.x-f.x);
   e.takeDamage(MM_PUSH_DMG,f);
-  if(!e.dead && _mmCanLaunch(e)){ e.vx=(e.vx||0)+Math.cos(a)*MM_PUSH_KB; e.vy=(e.vy||0)+Math.sin(a)*MM_PUSH_KB; }
+  if(!e.dead && (_bmOn(e) || _mmCanLaunch(e))){ e.vx=(e.vx||0)+Math.cos(a)*MM_PUSH_KB; e.vy=(e.vy||0)+Math.sin(a)*MM_PUSH_KB; }
   f._mmPushCD=MM_PUSH_CD; f.actionState='attack'; f.actionTimer=12; f._mmShove=tick;
   spawnParticles((f.x+e.x)/2,(f.y+e.y)/2,'#d7ccc8',6,false,true); addShake(3,5);
 }

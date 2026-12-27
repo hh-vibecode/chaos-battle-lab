@@ -189,7 +189,7 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
     case 'fire+water': {   // 🫧 BONG BÓNG SÔI (anh 10/12, thay cột hơi): bọc địch trong bong bóng nước → nhấc lên lơ lửng (khống chế cứng) → nước sôi dần hồng đỏ → NỔ
       if (live && t < WZ.BUB_GO) { G.tx = G.e.x; G.ty = G.e.y; }
       if (t === WZ.BUB_GO) { _wzRelease(f, G, [255, 170, 200]);
-        if (live) { const o = G.e, held = fighters.includes(o), sz = o.size || 24, L = o._lastSprite, ext = L && L.dw ? Math.max(Math.abs(L.dw), Math.abs(L.dh)) : sz * 2, dh = L && L.dh ? Math.abs(L.dh) : sz * 2,
+        if (live) { const o = G.e, held = fighters.includes(o) && !_bmChan(o), sz = o.size || 24, L = o._lastSprite, ext = L && L.dw ? Math.max(Math.abs(L.dw), Math.abs(L.dh)) : sz * 2, dh = L && L.dh ? Math.abs(L.dh) : sz * 2,
           b = { f, o, t: 0, x: o.x, y: o.y, s: sz, held, R: ext * 0.6, cy0: o.y + sz * 0.95 - dh * 0.5 };   // cầu to theo CỠ ẢNH meme đang vẽ, tâm = giữa ảnh
           wzBubs.push(b); if (held) o._wzBub = b; playSample('wz_wave', 0.45, 0.5); } }
       if (t >= WZ.BUB_END) _wzBigEnd(f, B); break; }
@@ -227,7 +227,7 @@ function _wzBigStep(f, B) { const G = B.big; G.t++; const t = G.t, u = _wzU();
     case 'earth+earth': {   // 🧙‍♂️ YOU SHALL NOT PASS (anh 09/12): hô → "PASS!" CHƯỞNG mạnh xuống sàn → sóng xung kích lao về phía địch (gây dame) → vết nứt lớn lan theo đúng đường sóng
       if (t < WZ.YS_SLAM && G.px != null) { f.x = G.px; f.y = G.py; f.stun = 0; }   // 🛡️ đang hô: đứng vững (không bị đẩy lùi / choáng)
       if (t === WZ.YS_SLAM) _wzYsGuardOff(f);
-      if (t >= WZ.YS_ROOT && t < WZ.YS_SLAM && live && !G.re) { G.re = G.e; G.rx = G.e.x; G.ry = G.e.y; G.rt = t; G.e._wzRoot = f; }   // 🌿 dây leo tóm mục tiêu tại chỗ nó đang đứng
+      if (t >= WZ.YS_ROOT && t < WZ.YS_SLAM && live && !G.re && !_bmChan(G.e)) { G.re = G.e; G.rx = G.e.x; G.ry = G.e.y; G.rt = t; G.e._wzRoot = f; }   // 🌿 dây leo tóm mục tiêu tại chỗ nó đang đứng
       if (t === WZ.YS_SLAM && G.re) { G.re._wzRoot = null; G.rEnd = t; }   // chưởng: dây đứt
       if (t === WZ.YS_SLAM) { f._lastFacingLeft = G.dx < 0;   // (anh 12/12) KHÔNG ngắm lại: nứt đúng đường đã lan lúc hô
         const x1 = G.x1, y1 = G.y1, L = G.L;

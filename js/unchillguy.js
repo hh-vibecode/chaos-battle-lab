@@ -38,7 +38,7 @@ function _ucBox(f) { const m = f.size * 1.05 + 3 * _ucU(); return { x0: m, x1: W
 function _ucClamp(f, x, y) { const b = _ucBox(f); return [Math.max(b.x0, Math.min(b.x1, x)), Math.max(b.y0, Math.min(b.y1, y))]; }
 function _ucReach(f, e) { return f.size + (e.size || 20); }
 function _ucDmg(f, e, d) { if (f._uc && f._uc.form) d = Math.round(d * UC.CHAOS_K); if (fighters.includes(e)) e.takeDamage(d, f); else if (typeof _summonTakeDamage === 'function') _summonTakeDamage(e, d, f); }
-function _ucSoftStun(e, n) { if (fighters.includes(e) && !(typeof _ccImmune === 'function' && _ccImmune(e))) e.stun = Math.max(e.stun || 0, n); }
+function _ucSoftStun(e, n) { if (fighters.includes(e) && !(typeof _ccChan === 'function' && _ccChan(e))) e.stun = Math.max(e.stun || 0, n); }
 function _ucSet(B, pose, n) { B.pose = pose; B.poseT = n; }
 function _ucFace(B, dx) { if (Math.abs(dx) > 0.5) B.fl = dx < 0; }
 
@@ -103,7 +103,7 @@ function _ucOpen(f, B) { B.t++; f.vx = f.vy = 0; const e = _ucTarget(f); if (e) 
 function _ucGone(f) { const A = f && f._uc && f._uc.act; return !!(A && A.k === 'howl' && (A.ph === 'cut' || (A.ph === 'out' && A.t > 4))); }
 function _ucHowl(f, B, e) { B.howl = _ucT(UC.HOWL_S); B.crash = Math.max(B.crash, _ucT(UC.HOWL_T + UC.OUT_T + UC.CUT_T * 3 + UC.BACK_T + 0.5)); B.act = { k: 'howl', ph: 'howl', t: 0, e, n: 0 }; _ucFace(B, e.x - f.x); B.a = Math.atan2(e.y - f.y, e.x - f.x); B.pose = null; B.poseT = 0;
   playSample('uc_howl', 1.0); ucFx.push({ k: 'wail', f, t: 0, T: _ucT(0.2 + 1), sp: _ucM(B) });
-  if (fighters.includes(e) && !(typeof _ccImmune === 'function' && _ccImmune(e))) e._ucFear = { own: f, x: e.x, y: e.y, t: 0 }; }
+  if (fighters.includes(e) && !(typeof _ccChan === 'function' && _ccChan(e))) e._ucFear = { own: f, x: e.x, y: e.y, t: 0 }; }
 function _ucHowlStep(f, B) { const A = B.act, e = A.e; A.t++; f.vx = f.vy = 0; const go = ph => { A.ph = ph; A.t = 0; }, ok = _ucFoeOk(e, f);
   if (A.ph === 'howl') { if (A.t % 7 === 1) addShake(3, 4); if (!ok) { B.act = null; return; } if (A.t >= _ucT(UC.HOWL_T)) { go('out'); playSample('uc_dash', 0.7); } return; }
   if (A.ph === 'out') { if (A.t >= _ucT(UC.OUT_T)) go('cut'); return; }
@@ -132,7 +132,7 @@ function _ucCrashStep(f, B) { const A = B.act, e = A.e; A.t++; f.vx = f.vy = 0;
     _ucLaunch(f, e, a); B.act = null; } }
 // địch bị đá bay (khống chế cứng, tối đa ~0.5s) → đập tường
 function _ucLaunch(f, e, a) { if (e.dead || e.hp <= 0) return;
-  const imm = !fighters.includes(e) || (typeof _ccImmune === 'function' && _ccImmune(e)) || HR_IMMUNE.has(e.type) || (typeof _hardCC === 'function' && _hardCC(e)) || (typeof bossCtx !== 'undefined' && bossCtx) || (e.type === 'gigachad' && _gcBig(e)) || e._gt || e._tg;
+  const imm = !fighters.includes(e) || (typeof _ccChan === 'function' && _ccChan(e)) || HR_IMMUNE.has(e.type) || (typeof _hardCC === 'function' && _hardCC(e)) || (typeof bossCtx !== 'undefined' && bossCtx) || (e.type === 'gigachad' && _gcBig(e)) || e._gt || e._tg;
   if (imm) { _ucDmg(f, e, UC.WALL); return; }   // con không đẩy được: ăn thẳng phần dame tường
   e._ucFly = { own: f, a, t: 0, dir: Math.cos(a) >= 0 ? 1 : -1 }; e.vx = e.vy = 0; }
 

@@ -109,6 +109,11 @@
 - ⚠️ iCloud trên Mac: Desktop đồng bộ iCloud + "Optimize Mac Storage" → iCloud DỌN file của repo (cả .git) thành file rỗng tải-khi-cần → trang game mở treo, git/release treo.
   Kiểm: `find . -type f -flags +dataless | wc -l`; tải lại: `brctl download <file>` từng file. Đã khuyên anh tắt Optimize Mac Storage / chuyển repo ra khỏi Desktop.
 
+### 🥊🔴 MIỄN KHỐNG CHẾ sau cú ≥500 (anh 27/12) · `js/boxing-mien.js` (`BM` / `_bm*`)
+- Tung trúng 1 cú ≥500 (kể cả DEATH PUNCH / SMASH / đấm quân triệu hồi) → `f._bxImm`: miễn mọi khống chế + làm chậm tới hết trận, kể cả The World, Pause / Mute / tua ngược của Larry. Có chiêu định khống chế → mắt đỏ rực 0,8s (đo mắt từng khung `BM_MAT`), vẽ nổi trên lớp xám The World.
+- Cách chặn: mỗi trường khống chế trên người Boxing là 1 cửa chặn (setter). Khống chế MỚI → thêm tên trường vào `BM_SO` / `BM_VAT`; chiêu tự kéo vị trí địch → hỏi `_bmChan(e)` (hoặc `_ccChan(e)`) lúc bắt đầu tóm.
+- Claude tự chọn (anh chưa nói): chiêu tóm không giữ được nhưng VẪN ăn dame · đẩy lùi thường vẫn có · đấm trúng Jotaro lúc thời gian dừng → phá The World · né khỏi tầm Stand thì The World / ORA ORA hụt · chiêu XOÁ SỔ (Evil Larry hiến tế, Chibaku, Bread Paradox…) KHÔNG miễn · ĐỌ TAY giữ nguyên.
+
 ### 🥊💥 SMASH ≥1500 — LÀM LẠI 24/12 (chiều) · `js/boxingcat-smash.js` (`BXG*` máy dựng hình, `BXS*` / `_bxs*` cảnh)
 - Bản 1 (sáng 24/12, 4 tư thế GPT vẽ) anh chê "vừa lệch form vừa k đẹp": GPT biến mèo thành thân người. Bản 2 dùng nguyên avatar để đấm → anh chê "sao lại xài tư thế nguyên bản để đấm".
 - ✅ **CHỐT (24/12 chiều)**: 2 DÁNG RIÊNG vẽ từ ảnh gốc, vẫn là THÂN MÈO thật: `BX_S_LAY` (thu tay lấy đà, nhìn máy) → `BX_S_DAM` (đấm thẳng, xoay vai, dồn chân trước). Toạ độ mắt / nắm đấm: `BXS_G.L` / `BXS_G.P`.

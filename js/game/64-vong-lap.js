@@ -1112,6 +1112,7 @@ function loop(){
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
   if(typeof EFK!=='undefined') EFK.draw();   // 🎆 hiệu ứng Effekseer (cộng sáng trên meme) — không có hiệu ứng nào sống thì bỏ qua
   _jtDrawOver();       // ⭐ vết lún · thế giới xám đứng yên · quả cầu đảo màu · khung phim Naoya · tay Star Platinum (vẽ SAU CÙNG lớp trận, thanh máu vẽ lại nổi)
+  _bmDraw();           // 🔴 Boxing Cat miễn khống chế: mắt đỏ rực, nổi trên cả lớp xám The World
   _laDrawHits();       // ✨ nhát sáng lúc mũi tên Yaka của Loading Cat trúng địch
 
   // ===== GERMAN SOLDIERS update + draw =====

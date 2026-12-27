@@ -107,7 +107,7 @@ function _jyWorldTick() {
     for (const u of fighters) {
       if (T.fade || u.dead || u.team === T.team || T.hit.has(u) || u._untarget || Math.hypot(u.x - T.x, u.y - T.y) > T.R + u.size * 0.6) continue;
       T.hit.add(u); u.takeDamage(JY.T_DMG, o);
-      if (!u.dead && !(typeof _ccImmune === 'function' && _ccImmune(u))) { u._jyAir = { t: 0, air: JY.T_AIR, T: JY.T_AIR + JY.T_STUN }; u._jyAirDir = T.vx >= 0 ? 1 : -1; u.stun = Math.max(u.stun || 0, JY.T_AIR + JY.T_STUN); u.vx = 0; u.vy = 0; }
+      if (!u.dead && !(typeof _ccChan === 'function' && _ccChan(u))) { u._jyAir = { t: 0, air: JY.T_AIR, T: JY.T_AIR + JY.T_STUN }; u._jyAirDir = T.vx >= 0 ? 1 : -1; u.stun = Math.max(u.stun || 0, JY.T_AIR + JY.T_STUN); u.vx = 0; u.vy = 0; }
     }
     for (const u of _summonFoes(T.team)) { if (T.hit.has(u) || Math.hypot(u.x - T.x, u.y - T.y) > T.R + (u.size || 20)) continue; T.hit.add(u); _summonTakeDamage(u, JY.T_DMG, o); }
     if (T.left <= 0 || T.x < -T.R || T.x > W + T.R || T.y < -T.R || T.y > H + T.R) { T.fade = (T.fade || 0) + 1; if (T.fade > 12) jyTor.splice(i, 1); }
