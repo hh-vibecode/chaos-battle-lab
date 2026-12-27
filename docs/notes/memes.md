@@ -530,7 +530,8 @@
 - 🕸️ DÍNH TƠ (anh 26/12): địch (cả quân triệu hồi) chạm sợi nào thì sợi đó bám vào người, bị kéo căng thành chữ V tới khi bứt ra bật rung; còn bám = chậm 15% (`SW.SLOW`, `_swSlowMul` trong moveLogic).
 - 🧵 KÉN TƠ (anh 26/12): cứ 10 lần bị Spider Cat va trúng → bọc kén, đứng im 1s (`_swKen`, khống chế cứng trong `_hardCC`, không ra chiêu được; đang trong kén thì không đếm tiếp). 10 hạt trắng dưới chân địch = số lần đã trúng. Tiếng `sw_thwip` (myinstants "Web Thwip!"). Ý "bắn ná" cũ: BỎ, anh đã thay bằng kén.
 - ⛔ (anh 26/12 tối) KHÔNG vẽ tơ dính trên người địch mỗi lần bị va (đã bỏ). Kén vẽ phẳng kiểu quả bóng bị chê "fake" → kén = shader `SW_KEN` bó sát đúng dáng ảnh địch (`_swKenSrc` lấy bóng thân làm độ cao, sợi mảnh quấn chéo, có sáng tối), chừa mặt. Vật quấn / phủ lên meme ảnh thật sau này làm kiểu này.
-- Cân 26/12: Huh Cat thắng 4/6; Popcat bất tử 25s = 21 / 923 / 932 / 43 dame → rất THẤT THƯỜNG, trận nào đầu trận ít đập tường là gần như không lên được tốc (có từ trước, chưa sửa, chờ anh).
+- Cân 26/12: Huh Cat thắng 4/6; Popcat bất tử 25s = 21 / 923 / 932 / 43 dame → rất THẤT THƯỜNG, trận nào đầu trận ít đập tường là gần như không lên được tốc (có từ trước). ⛔ (anh 27/12 "ai lại tăng tốc spider") GIỮ tốc đầu trận chậm như gốc, không tăng, không đề xuất lại.
+- ⚔️ (27/12) Spider vs Boxing Cat: Boxing thắng 40/40 seed (cả 2 thứ tự đứng) → anh bỏ trận này. Spider vs Unchill Guy: Spider thắng 20/20.
 
 ## 🔴 Omega Cat (key `lasercat`, anh 24/12/2026; 26/12 đổi tên từ Laser Cat) — `js/lasercat.js` (khối `LZ_*` / `_lz*`)
 - Nguồn: gif anh gửi https://tenor.com/vi/view/fat-cat-laser-eyes-angry-cat-cyclops-nara-gif-26030753 (mèo tuxedo béo đứng 2 chân, mắt đỏ bắn 2 tia). Ảnh `LZ_IDLE` = GPT phóng nét trung thành từ khung đầu gif (lúc mắt chưa rực), cũng là avatar.
@@ -616,6 +617,7 @@
   ⚠️ SỔ: quay xong 1 video Larry hiến tế thành công → CỘNG số nạn nhân trận đó vào `EL_SOULS_BASE` rồi phát hành, ghi 1 dòng dưới đây. Quay lại video cũ: `?elsouls=N` / `window.EL_SOULS=N`.
   - 21/12: anh báo trước giờ mới hiến tế 1 con → `EL_SOULS_BASE=1` (video tới hiện 2).
   - 21/12: quay "Evil Larry vs Chill Guy" seed 2 (hiện số 2) → `EL_SOULS_BASE=2` (video tới hiện 3). Quay lại đúng video này: `?elsouls=1`.
+  - 27/12: quay "Gigachad & Gigacat vs Electric Guitar Cat & Evil Larry" seed 10 (`--song electricguitarcat=guitar_aot --inject tools/x/lab/steer-el-xe.js`, hiện 2 → 4) → `EL_SOULS_BASE=4` (video tới hiện 5). Quay lại đúng video này: `window.EL_SOULS=2`.
 - 😎 (anh 21/12) Chill Guy trong kiểu `xe`: vừa bị nhấc bổng là BUNG BẤT TỬ (chớp âm bản, "NOT TODAY.", sét — dùng luôn lượt bất tử 1 lần/trận) nhưng cú xé vẫn phá bất tử → xé đôi (`_elCgPop` / `_elTear`). Kiểu `keo` giữ như cũ (Chill Guy thoát chết, con mắt mở). Kịch bản quay: `--inject tools/x/lab/steer-el-xe.js`.
 
 ## 🐈 Floppa (`floppa`, anh 21/12/2026) — `js/floppa.js` (khối `FP_*` / `_fp*`)
@@ -730,3 +732,7 @@
   Dựng lại: `tools/x/battlecats/` (main.ts gói bằng esbuild từ mã nguồn mở battlecatsinfo; `job_*.js` chọn quân / khung; `sheet.js` ra lưới khung; `merge.py` đo + xuất webp). Lớp sáng cộng (glow) phải đổi độ sáng → độ trong, không thì ra khung đen.
 - ✋ TAY BILL CIPHER = TAY GỐC cắt từ tập phim Gravity Falls S1E19 (anh: "xài tay của bill cipher đi, rảnh vẽ lại chi"), ảnh `BILL_OPEN / BILL_HOLD`; nét bàn tay gốc đã trích thành đường bao `CBC_ARM_OUT`. (anh 24/12 "phải chuẩn từ 1 cánh, k có nối", "cảm giác n chui ra từ cổng thôi") Tay = 1 ĐƯỜNG BAO LIỀN `_cbcArmDraw` (gốc → cổ tay → ngón, viền kem 1 mạch), gốc nhỏ + chìm dần vào lòng cổng, không gắn vào người Bill, quân nằm trong lòng bàn tay; glitch-crazed.js gọi cùng hàm. ⛔ Không dán ảnh bàn tay đè lên nét cánh tay. Bill gốc tay đen, KHÔNG găng. ⛔ Nhân vật hoạt hình có sẵn → lấy hình gốc, KHÔNG vẽ lại bằng GPT.
 - Đo 23/12 (5 trận): Popcat vô hạn máu 965 + 1078 dame / 25s · Huh Cat thắng 3/3 (23.2–27.1s, còn 370–640 máu; seed 3 lật kèo 11.5s).
+
+## 🏷️ Tên đặt cho video (anh 27/12)
+- `chonkydog` = **Chonky Gut Boi** (đúng tên hiện trong trận), KHÔNG đặt "Chonky Dog". Leaderboard đã nhận cả 2 tên.
+- Đặt tên file video theo TÊN HIỆN TRONG TRẬN. Riêng Spider Cat trong trận hiện "Spider Cat (ЪУЪ)" (tên gốc meme), tên file chỉ ghi "Spider Cat".
