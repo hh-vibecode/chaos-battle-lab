@@ -344,7 +344,9 @@
    "loai": "va chạm",
    "chu": "wg",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "willemdafoe"
+   ],
    "tai": [
     "Bang 26%",
     "Smash, crash 10%",
@@ -1096,7 +1098,9 @@
    "loai": "năng lượng",
    "chu": "gf",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "willemdafoe"
+   ],
    "tai": null
   },
   "gf_boom": {
@@ -1227,7 +1231,9 @@
    "loai": "năng lượng",
    "chu": "king",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "willemdafoe"
+   ],
    "tai": [
     "Sound effect 28%",
     "Music 21%",
@@ -2300,6 +2306,7 @@
    "chu": "ar",
    "nhac": false,
    "dung": [
+    "willemdafoe",
     "wizardcat"
    ],
    "tai": [
@@ -2496,7 +2503,8 @@
    "dung": [
     "crazedbattlecat",
     "floppa",
-    "sungjinchad"
+    "sungjinchad",
+    "willemdafoe"
    ],
    "tai": [
     "Sound effect 19%",
@@ -2994,7 +3002,9 @@
    "loai": "?",
    "chu": "cm",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "willemdafoe"
+   ],
    "tai": null
   },
   "cm_minigun": {
@@ -3453,7 +3463,9 @@
    "loai": "năng lượng",
    "chu": "mc",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "willemdafoe"
+   ],
    "tai": [
     "Bang 50%",
     "Sound effect 28%",
@@ -5180,6 +5192,138 @@
    ],
    "tai": null
   },
+  "wd_look": {
+   "file": "assets/audio/wd_look.mp3",
+   "dai": 1.07,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_fall": {
+   "file": "assets/audio/wd_fall.mp3",
+   "dai": 0.68,
+   "moTa": "",
+   "loai": "rơi",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_smash": {
+   "file": "assets/audio/wd_smash.mp3",
+   "dai": 1.02,
+   "moTa": "",
+   "loai": "va chạm",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_horn": {
+   "file": "assets/audio/wd_horn.mp3",
+   "dai": 1.57,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_braam": {
+   "file": "assets/audio/wd_braam.mp3",
+   "dai": 2.06,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_plane": {
+   "file": "assets/audio/wd_plane.mp3",
+   "dai": 1.36,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_hark": {
+   "file": "assets/audio/wd_hark.mp3",
+   "dai": 1.96,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_zeep": {
+   "file": "assets/audio/wd_zeep.mp3",
+   "dai": 1.57,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_laugh": {
+   "file": "assets/audio/wd_laugh.mp3",
+   "dai": 2.77,
+   "moTa": "",
+   "loai": "giọng",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_sci": {
+   "file": "assets/audio/wd_sci.mp3",
+   "dai": 2.77,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_door": {
+   "file": "assets/audio/wd_door.mp3",
+   "dai": 0.81,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
   "sj_beat": {
    "file": "assets/audio/sj_beat.mp3",
    "dai": 29.6,
@@ -6050,7 +6194,8 @@
     "film-fin1c6",
     "film-fin1f2",
     "film-fin1f3",
-    "jotarocat"
+    "jotarocat",
+    "willemdafoe"
    ],
    "tai": [
     "Whoosh, swoosh, swish 56%",
@@ -6382,7 +6527,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1f1"
+    "film-fin1f1",
+    "willemdafoe"
    ],
    "tai": [
     "Chink, clink 24%",
@@ -7302,7 +7448,8 @@
    "chu": "thunder",
    "nhac": false,
    "dung": [
-    "film-fin1f1"
+    "film-fin1f1",
+    "willemdafoe"
    ],
    "tai": [
     "Thunder 42%",
@@ -8845,7 +8992,8 @@
     "film-fin1c7",
     "film-fin1f1",
     "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1f3",
+    "willemdafoe"
    ],
    "tai": [
     "Whoosh, swoosh, swish 26%",
@@ -8863,7 +9011,9 @@
    "loai": "vỡ",
    "chu": null,
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "willemdafoe"
+   ],
    "tai": [
     "Explosion 64%",
     "Burst, pop 18%",
@@ -9036,6 +9186,7 @@
    "nhac": false,
    "dung": [
     "germancat",
+    "willemdafoe",
     "wizardcat"
    ],
    "tai": [
@@ -9182,7 +9333,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1f3"
+    "film-fin1f3",
+    "willemdafoe"
    ],
    "tai": null
   },

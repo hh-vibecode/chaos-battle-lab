@@ -970,6 +970,7 @@ function loop(){
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
   _mwlDrawUnder(); // 🦉 bóng đổ lúc bay · dấu chân cú
   _fdDraw();       // 🪨 vết vỡ sàn đá (Blender) — viền gãy, sóng chấn…
+  _wdDrawUnder();   // 😱 Willem Dafoe: lỗ sàn, góc bị chém, bóng vật rơi, con mắt trời
   _gkDrawUnder();  // 😼🕳️ hố lõi đá sau khi bị nhổ lớp mặt sàn
   _stvDrawUnder(); // ⛏️ lỗ đào trên sàn · vũng dung nham · chân đèn hiệu
   _bbDrawUnder();  // 🐕🦊 lỗ triệu hồi + đầu Doge há mõm (dưới meme)
@@ -1068,6 +1069,7 @@ function loop(){
       _rfWorldTick();    // 👁️ Friend Raid: 2 tay bóng tối / chuyển phase / chiêu phase 2
       _mmWorldTick();    // 🦫 Saiyan Marmot: giữ / bắn bay / ghim tường / văng khỏi sàn — chốt vị trí SAU va chạm thân
       _cdvWorldTick();   // 🍳 mặt trời · cây · nấm nổ · mép mảng sàn 60% (SAU mọi lực đẩy)
+      _wdWorldTick();    // 😱 6 sự kiện khủng bố + chặn không đứng trên chỗ mất sàn
       _mkWorldTick();    // 📡 Morse chúa tể: ghim đầu ở mép sàn + dấu Morse chạy / chạm địch
       _fkHoGhim();       // 😷 quân triệu hồi đang ho: đứng tại chỗ, rung theo cơn ho
       _arPinAll();       // 🗿 tượng: ghim cứng sau MỌI lực của tick này
@@ -1117,6 +1119,7 @@ function loop(){
   _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
   _swDrawOver();       // 🕸️ mảng tơ dính trên người bị Spider Cat va
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
+  _wdDrawOver();       // 😱 vật rơi, nổ, Alien Cat, mỏ neo, tia
   _sjDrawOver();       // 🕶️ bóng phía trước · thanh aura dưới chân · chữ MOG / ARISE
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)

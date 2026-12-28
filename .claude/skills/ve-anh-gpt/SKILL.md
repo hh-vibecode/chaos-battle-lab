@@ -17,6 +17,7 @@ description: Claude TỰ VẼ ẢNH bằng GPT Image qua Codex CLI (gói ChatGPT
 Anh vẫn là người duyệt cuối; ảnh anh tự vẽ gửi tới thì dùng ảnh anh, không vẽ đè.
 
 ## ⛔ KHÔNG PHÁ VỠ NGUYÊN GỐC MEME (anh dặn 9/11)
+- 🚫 (anh 28/12, THAY việc tự vẽ thêm tư thế) HẠN CHẾ vẽ lại meme + tư thế: "nó làm hỏng nguyên tác meme". Mặc định = ẢNH GỐC tách nền; cần cầm đồ thì vẽ riêng món đồ rồi đặt lên ảnh gốc. Chỉ vẽ tư thế khi anh bảo.
 - BẢN CHẤT: vẽ lại CHỈ được đổi **GÓC NHÌN** và **TƯ THẾ**. Mọi thứ khác giữ y ảnh gốc; KHÔNG vẽ thêm chi tiết nào anh không yêu cầu
   (phụ kiện, vết / hoa văn mới, màu mới, trang trí, hiệu ứng, đồ vật nền).
 - Giữ đúng mặt, dáng, cơ thể, màu, đồ vật của meme gốc. KHÔNG thêm tay / ngón / chân người, không thêm chi thừa, không thêm quần áo / đạo cụ ngoài ảnh gốc

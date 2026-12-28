@@ -9,6 +9,14 @@
 
 const _blT = () => (typeof tick === 'number' ? tick : 0);
 const BL_SIT = {
+  willemdafoe: [
+    { when: e => wdEv.some(q => q.f === e && q.k === 'tau' && q.ra > 0), say: ['why is there a green cat with a gun', 'did that cat just come out of a rocket'], red: ['🤬👽 WHO GAVE THE ALIEN A GUN'] },
+    { when: e => wdEv.some(q => q.f === e && q.k === 'mat' && q.t > 40), say: ['the sky is looking at me', 'can u ask the sky to blink'], red: ['😱👁️ TELL THE SKY TO STOP STARING'] },
+    { when: (e, b) => !!b._wdMoc, say: ['why am i on a boat hook', 'im not a fish'], red: ['🤬⚓ LET GO OF ME U STUPID BOAT'] },
+    { when: e => !!(e._wd && e._wd.look > 0), say: ['oh no hes looking up again', 'dont look up pls', 'what is it this time'], red: ['🤬☄️ STOP LOOKING UP', '😱☝️ LOOK DOWN FOR ONCE'] },
+    { when: () => wdCuts.length > 0, say: ['where did the corner go', 'who cut the floor'], red: ['🤬🗡️ I LIKED THAT CORNER'] },
+    { when: () => wdHoles.length > 0, say: ['there is a hole in the floor', 'can we fix the hole'] },
+  ],
   sungjinchad: [
     { when: e => !!(e._sj && e._sj.emb > 0), say: ['bro just lost all his aura', 'that was so embarrassing for u'], red: ['😂📉 MINUS 9999 AURA LOSER'] },
     { when: (e, b) => sjSh.some(s => s.f === e && s.src === b && s.q == null && s.ph === 'fight'), say: ['why is there a purple me', 'why am i hitting me', 'can i keep the shadow one'], red: ['🤬👤 TELL MY SHADOW TO STOP'] },
@@ -93,6 +101,7 @@ function _blRedPick(b, e) {
   const fr = arr.filter(x => !u.has(x)); if (!fr.length) return null; const x = fr[Math.floor(Math.random() * fr.length)]; u.add(x); return x; }
 
 const BL_RED = {
+  willemdafoe: ['😡☝️ THERE IS NOTHING UP THERE', '🤡🙄 even his own sky hates him', '💢😱 U BRING BAD LUCK MISTER'],
   sungjinchad: ['😡🕶️ TURN AROUND AND FIGHT', '🤡📉 fake aura detected', '💢🧍 STANDING IS NOT A SKILL'],
   popcat: ['🤡💀 ur whole moveset is opening ur mouth', '😤👄 pop pop pop shut UP', '🤮💢 mouth breather gameplay fr'],
   ricardo: ['🤮🕺 put a shirt on ur losing', '💀🤡 dancing wont save u bozo', '😡💃 stop twerking and fight'],

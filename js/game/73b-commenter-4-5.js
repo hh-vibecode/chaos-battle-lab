@@ -47,8 +47,8 @@ function _cmyHelper(f){   // reng đủ 6 lần: 1 meme ngẫu nhiên nhảy và
   playSample('ar_clone',0.45,0.5); floatTexts.push({x:m.x,y:m.y-m.size-40,text:`${_nameParts(pk.name||'Meme').main} joins!`,color:'#ffd54f',life:75,big:true}); }
 function _cmyHelperDraw(m){ const im=m.img, R=m.size; if(!im || !im.complete || !im.naturalWidth) return;
   const k=Math.min(2.15*R/im.naturalHeight,2.5*R/im.naturalWidth), w=im.naturalWidth*k, h=im.naturalHeight*k, a=tick-(m._born||0), hard=(m.stun||0)>0;
-  const drop=a<16?-(1-_eo(a/16))*170:0, sq=a>=16&&a<26?Math.sin((a-16)/10*Math.PI)*0.16:0, st=hard?0:Math.sin(tick*0.2+R);
-  ctx.save(); ctx.translate(m.x,m.y+R);
+  const drop=a<16?-(1-_eo(a/16))*170:0, sq=a>=16&&a<26?Math.sin((a-16)/10*Math.PI)*0.16:0, st=hard?0:Math.sin(tick*0.2+R), dY=Math.max(0,h+38-(m.y+R)); m.hpBarDy=Math.max(0,h-R*2)-dY;   // 📐 sát mép trên: dời hình xuống cho khỏi cắt đầu
+  ctx.save(); ctx.translate(m.x,m.y+R+dY);
   ctx.globalAlpha=0.22; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(0,0,R*0.75,R*0.18,0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
   ctx.strokeStyle=_teamColor(m.team); ctx.lineWidth=2.5; ctx.beginPath(); ctx.ellipse(0,0,R*0.85,R*0.22,0,0,Math.PI*2); ctx.stroke();   // vòng dưới chân màu đội: phân biệt phe
   ctx.translate(0,drop); ctx.rotate(st*0.05); const fl=(m._fd==='left')===!!m._facingRight; ctx.scale((fl?-1:1)*(1+sq),1-sq); ctx.drawImage(im,-w/2,-h,w,h); ctx.restore(); }
@@ -75,7 +75,7 @@ function _cmyHold(f){ if(f._cmyFx && fanFx.includes(f._cmyFx)) return;   // 1 hi
       if(q.st==='live'){
         if(o._cmyRingT>0) o._cmyRingT--;
         const want=o.x+o.size*2.4>W?-1:o.x-o.size*2.4<0?1:q.want||1; q.want=want; q.sd+=(want-q.sd)*0.15;
-        q.bx=o.x+q.sd*o.size*1.68; q.by=o.y-o.size*0.8;
+        q.bx=o.x+q.sd*o.size*1.68; q.by=Math.max(o.y-o.size*0.8,o.size*0.62);
         if(o.dead){ const foes=fighters.filter(u=>u.team!==o.team && !u.dead); if(!foes.length) return false;
           q.tg=foes.reduce((a,b)=>Math.hypot(b.x-o.x,b.y-o.y)<Math.hypot(a.x-o.x,a.y-o.y)?b:a); q.cx=o.x; q.cy=o.y; q.st='run'; q.n=0; q.face=1; playSample('ny_boing',0.5,0.5); }
         return true; }
@@ -118,8 +118,8 @@ function _gbsGlass(x,y,rot,w){ const p=w/20; ctx.save(); ctx.translate(x,y); ctx
 function _gbsSpawn(f){ const m=_fanMinion(f,{kind:'gbs', hp:GBS_HP, dmg:GBS_HIT, hitCD:Math.round(1.0*_fanTps()), size:f.size*0.56, spd:1.1, onDeath:_gbsBoom});
   m._born=tick; m._gbT=0; m._gbEvo=0; m._gbRoll=Math.random()<0.45; m._gbSd=(tick*7)%97; m.hpBarDy=m.size*1.15; m.drawFn=_gbsDraw; playSample('gb_gub',0.8); }
 function _gbsDraw(m){ const R=m.size, a=tick-m._born, H0=R*2.95*(1+0.16*(m._gbK||0)), A=_fanImg('gb_gubby'), B=_fanImg('gb_evil'); if(!A.complete || !A.naturalWidth || !B.complete || !B.naturalWidth) return;
-  const hard=(m.stun||0)>0, ph=hard?0:tick*0.24+m._gbSd, hop=hard?0:Math.abs(Math.sin(ph))*R*0.42, sq=hard?0:(1-Math.min(1,Math.abs(Math.sin(ph))*3))*0.12, pop=a<14?_eo(a/10)*(1+0.18*Math.sin(Math.min(1,a/14)*Math.PI)):1, k=m._gbK||0, ev=m._gbEvo>0&&k<1, sh=ev?Math.sin(tick*2.9)*R*0.12:0;
-  ctx.save(); ctx.translate(m.x+sh,m.y+R);
+  const hard=(m.stun||0)>0, ph=hard?0:tick*0.24+m._gbSd, hop=hard?0:Math.abs(Math.sin(ph))*R*0.42, sq=hard?0:(1-Math.min(1,Math.abs(Math.sin(ph))*3))*0.12, pop=a<14?_eo(a/10)*(1+0.18*Math.sin(Math.min(1,a/14)*Math.PI)):1, k=m._gbK||0, ev=m._gbEvo>0&&k<1, sh=ev?Math.sin(tick*2.9)*R*0.12:0, dY=m._dY=Math.max(0,H0+R*0.42+38-(m.y+R)); m.hpBarDy=H0-R*1.58-dY;   // 📐 (28/12) sát mép trên: CHỈ hình + thanh máu dời xuống cho đầu khỏi bị cắt, thanh máu luôn trên chóp tai (không đụng vị trí thật → không đổi seed)
+  ctx.save(); ctx.translate(m.x+sh,m.y+R+dY);
   ctx.globalAlpha=0.24; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(0,0,R*(0.8-hop/R*0.4),R*0.18,0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
   ctx.translate(0,-hop); ctx.rotate(hard?0:Math.sin(ph)*0.09); ctx.scale(pop*(1+sq),pop*(1-sq)); const w=H0*A.naturalWidth/A.naturalHeight;
   if(k<1) ctx.drawImage(A,-w/2,-H0,w,H0);
@@ -128,10 +128,10 @@ function _gbsDraw(m){ const R=m.size, a=tick-m._born, H0=R*2.95*(1+0.16*(m._gbK|
 function _gbsEvolve(f){ for(const m of mspClones){ if(m.owner!==f || m.kind!=='gbs' || m.dead || m.hp<=0) continue; m._gbT++;
     if(m._gbRoll && !m._gbEvo && m._gbT>=1.0*_fanTps()){ m._gbEvo=1; playSample('gb_evil',0.95); }
     if(m._gbEvo && m._gbK!==1){ m._gbK=Math.min(1,m._gbEvo++/GBS_EVO_T); if(m._gbK>=1){ m._gbK=1; m.evil=true; m.dmg=GBS_HIT*2; floatTexts.push({x:m.x,y:m.y-m.size*2.6,text:'EVIL GUBBY',color:'#ff1744',life:55,big:true}); } } } }
-function _gbsBoom(m){ const ev=!!m.evil, R=ev?105:88, x=m.x, y=m.y, sd=m._gbSd||1;
+function _gbsBoom(m){ const ev=!!m.evil, R=ev?105:88, x=m.x, y=m.y, yv=y+(m._dY||0)*0.5, sd=m._gbSd||1;
   for(const u of _fanFoesOf({team:m.team})) if(Math.hypot(u.x-x,u.y-y)<R+(u.size||20)) u.takeDamage(ev?GBS_BOOM*2:GBS_BOOM, m.owner||null);
   playSample('kn_explode_crunch',ev?0.55:0.4,0.7); addShake(ev?7:4,8);
-  fanFx.push({ t:0, T:32, draw(q){ if(ev) _cmBoomFx(x,y,R*1.4,q.t/q.T,sd*0.37,[1,0.82,0.75],[0.95,0.06,0.12],[0.1,0.09,0.11]); else _cmBoomFx(x,y,R*1.4,q.t/q.T,sd*0.37,[1,0.98,0.85],[1,0.68,0.25],[0.93,0.92,0.96]); } }); }   // nổ thành bụi lông: trắng · evil = đen lõi đỏ
+  fanFx.push({ t:0, T:32, draw(q){ if(ev) _cmBoomFx(x,yv,R*1.4,q.t/q.T,sd*0.37,[1,0.82,0.75],[0.95,0.06,0.12],[0.1,0.09,0.11]); else _cmBoomFx(x,yv,R*1.4,q.t/q.T,sd*0.37,[1,0.98,0.85],[1,0.68,0.25],[0.93,0.92,0.96]); } }); }   // nổ thành bụi lông: trắng · evil = đen lõi đỏ
 function _gbsThrow(f,t){ f._gbsOut=true; playSample('wg_axe_whoosh',0.4); const a=Math.atan2(t.y-f.y,t.x-f.x);
   fanFx.push({ t:0, o:f, x:f.x, y:f.y-f.size*0.2, a, back:false, hit:new Set(), tr:[],
     upd(q){ const o=q.o; if(!o || o.dead || !fighters.includes(o)){ if(o) o._gbsOut=false; return false; }

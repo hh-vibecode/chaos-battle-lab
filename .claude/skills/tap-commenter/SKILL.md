@@ -9,9 +9,10 @@ Kênh: @meme-autobattler, mục video dài. Tên video: `Commenter vs 3 Random M
 Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh thông báo `out/commenter-queue.html`). Khi bắt đầu tập mới: kéo lại comment 6+ tập
 (`D:/tools/yt-dlp/yt-dlp.exe --skip-download --write-comments` / Mac `python3 -m yt_dlp …`) xem có ai mới / ai sửa skill, rồi cập nhật hàng chờ.
 
-📍 (28/12/2026) TIẾN ĐỘ HÀNG CHỜ: Part 7 = #1 tanphamnhat969 · Part 8 = #2 RoxzagVax · Part 9 = #3 InaudibleDisc (đều đã đăng, đều thua) ·
-**Part 10 = #5 Goobythisgoobythatgoobysteak (anh chọn 28/12, Mac dựng → `docs/notes/viec-do-28-12-part10-goobysteak.md`) · Part 11 = #4 cinarmeydan8407: cả 2 đã có trong game, CHƯA quay** · kế tiếp #6 jamesxyruzsagayno9734 (code nháp).
-Cả hàng 24 người: tên đủ ở cuối file note Part 10 vừa nêu (xoá note đó thì chép danh sách sang đây). Người xin MỚI ở Part 7–9 (xếp sau 24 người đó): OscarDaCat799 · г0лу6_рок0ч ·
+📍 (28/12/2026) TIẾN ĐỘ HÀNG CHỜ: Part 7 = #1 tanphamnhat969 · Part 8 = #2 RoxzagVax · Part 9 = #3 InaudibleDisc (đã đăng) · Part 10 = #5 Goobythisgoobythatgoobysteak (Floppa × Morse Code Cat × Huh Cat) · Part 11 = #4 cinarmeydan8407 (Rick Roll × Duolingo × Capybaras, đối thủ Claude tự chọn) đã dựng xong, chờ anh đăng.
+Hàng chờ tiếp: #6 jamesxyruzsagayno9734 (nháp `docs/notes/commenter-6-cho.js`) · #7 00haiderwashacked · #8 PrincejoshEstoperez-u6r · #9 CoconutGolden · #10 X_x_Z-4-C-K_x_X · #11 Ar-mx5oq · #12 annasychla6084 · #13 ewilsonIsfluffyman ·
+#14 francescLinares-s6y2w · #15 aneslagha-bruh · #16 zarkoficial-g6w · #17 raulramos5000 · #18 RicharRomerRocaJustinian-kv9fw · #19 សួងតិចឡុង · #20 RaikhanYERMESHEVA-o7j · #21 Realsynth · #22 jmx4245 · #23 fantomnightmare2735 · #24 TheunknownYT160.
+Người xin MỚI ở Part 7–9 (xếp sau 24 người trên): OscarDaCat799 · г0лу6_рок0ч ·
 whatpfpisdis · lecheeseguy · Turtle719 · phucphamhuy-e3k · Z0anar102 · kalelbvm · baboon139 · xXTJOXx · RealBearAlpha5 · neaaa.dottxe · Crismiliard. zarkoficial-g6w + francescLinares (đã trong hàng) viết lại skill ở Part 8 / 7 → lấy bản mới.
 Quân con của commenter muốn có hình cắt rời riêng → đặt `m.drawFn`; ảnh đại diện là chữ → `noFlip: true` (mẫu: js/game/73b-commenter-4-5.js).
 
@@ -19,6 +20,8 @@ Quân con của commenter muốn có hình cắt rời riêng → đặt `m.draw
 
 ♻️ (anh 04/12) `fan-edit.py` DỰNG THEO ĐOẠN có bộ nhớ (`out/fan/<spec>.segs/`): mở đầu · từng khúc bản quay (kèm sticker trong khúc) · từng meme chèn. Sửa spec rồi chạy lại → chỉ dựng lại đoạn bị đổi, còn lại lấy bản cũ rồi nối (~1 phút thay vì ~10). `--fresh` = dựng lại hết. Comment quá dài tự thu nhỏ cho nhãn khiêu khích khỏi đè.
 🧹 Tập đã ĐĂNG công khai → xoá hết file của tập (out/fan/pN*, .segs, bản trên Desktop); tập LÊN LỊCH thì giữ (CLAUDE.md).
+
+🎨 (28/12) `fan-edit.py` đưa MỌI đoạn về 1 chuẩn màu (limited, bt709) — trước đó đoạn game full range nối với meme limited, trình phát dễ đổi màu ở chỗ nối.
 
 ## 0. Ảnh comment + số thứ tự (anh dặn 25/11)
 - Mỗi commenter trong `FAN_SKILLS` có `q` (số hàng chờ #1, #2…) hoặc `part` (đã lên tập P1…P6) — màn chọn commenter hiện badge số + 💬
@@ -116,7 +119,7 @@ nice -n 10 python3 tools/x/fan-edit.py out/fan/<key>.edit.json      # out = ~/De
   ✍️ (anh 05/12) Caption TỰ VIẾT theo diễn biến bánh quay (đã có marks) — linh hoạt, không câu mẫu. KHÔNG cần lượt nào cũng chèn: có thể quay 2–3 buff rồi chèn 1 meme gộp
   ("speed AND 2000 HP?? 💀"); đối thủ (commenter) gặp xui (Nothing / Nobody / 1 life) thì edit VUI, hả hê. ~3 meme / tập là vừa (anh 05/12 — trước ghi 4–5).
   Kho ít thì kéo thêm meme có tiếng (như them-27-11) thay vì lặp. Đã dùng: P8 = i mean alright · rock eyebrow · oh hell nah grandpa · WTF · chipi chipi cat · shocked-surprised;
-  P9 = scared dog · nnerrvous dog · mr incredible uncanny · laughing cat hehe · leo gif. (Các tập trước: let the game begin, berserk skeletons, willem dafoe, lone wolf, speed.)
+  P9 = scared dog · nnerrvous dog · mr incredible uncanny · laughing cat hehe · leo gif; P10 = sad hamster violin · willem dafoe gif · owen wilson wow; P11 = uuuuuuu (Moist) · hâhhahaa · crying black guy. (Các tập trước: let the game begin, berserk skeletons, willem dafoe, lone wolf, speed.)
 - **Kho meme + sound của anh (Mac)**: `~/Desktop/#memesource/` (anh gọi "meme source"; thư mục con `happy/`). Trong đó:
   `let the game begin.mp4` = Anchorman (có tiếng) · `nnerrvous dog.gif` = chó nâu hoảng · `scared dog.mp4` = chó trắng · `i mean alright.mp4` = anh ăn burger trong xe (có tiếng)
   · `willem-dafoe.gif` · `berserk-skeletons.gif` + `berserk-skeleton-meme.mp3` · `cat-cat-turning-head.gif` = mèo cam nhếch mép · `sus-cat-2…gif` = mèo cam ăn

@@ -122,7 +122,8 @@ def main():
         W, H = [int(v) for v in subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', rec], capture_output=True, text=True).stdout.strip().split(',')[:2]]
     except Exception: pass
     K = W / 1920.0; P = lambda v: int(round(v * K))
-    VENC = ['-threads', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
+    VENC = ['-threads', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', str(FPS)]
+    CVF = 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p'   # 🎨 (28/12) bản quay là full range / bt601, meme là limited → đưa MỌI đoạn về 1 chuẩn, nối không đổi màu
     AENC = ['-c:a', 'pcm_s16le', '-ar', str(SR), '-ac', '2']
     segs = []; LAB = {}   # nhãn từng đoạn (cho --segs)
     CACHE = os.path.splitext(os.path.abspath(sys.argv[1]))[0] + '.segs'; os.makedirs(CACHE, exist_ok=True); USED = set()
@@ -157,7 +158,7 @@ def main():
             if a >= 1: return im
             im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * max(0, a)))); return im
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                               '-f', 'lavfi', '-t', str(IN), '-i', 'anullsrc=r=%d:cl=stereo' % SR, '-map', '0:v', '-map', '1:a', '-t', str(IN)] + VENC + AENC + [INTRO + '.tmp.mkv'], stdin=subprocess.PIPE)
+                               '-f', 'lavfi', '-t', str(IN), '-i', 'anullsrc=r=%d:cl=stereo' % SR, '-map', '0:v', '-map', '1:a', '-t', str(IN), '-vf', CVF] + VENC + AENC + [INTRO + '.tmp.mkv'], stdin=subprocess.PIPE)
         for n in range(int(round(IN * FPS))):
             t = n / FPS; fr = base
             if t >= LA:
@@ -179,7 +180,7 @@ def main():
     def rec_piece(a, b, tag):
         sts = [x for x in stickers if a - 1e-6 <= x['at'] < b - 1e-6]
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-ss', '%.3f' % a, '-to', '%.3f' % b, '-i', rec]
-        if not sts: return cached(CACHE, tag, cmd + VENC + AENC + ['{OUT}'], USED)
+        if not sts: return cached(CACHE, tag, cmd + ['-vf', CVF] + VENC + AENC + ['{OUT}'], USED)
         fc = ''; vlast = '[0:v]'; am = ['[0:a]']
         for k, s in enumerate(sts):
             rt = s['at'] - a; m = X(s['media']); cmd += ['-ss', str(s.get('ss', 0)), '-t', str(s['dur']), '-i', m]
@@ -192,6 +193,7 @@ def main():
                 if snd == 'self': src = '[%d:a]' % idx
                 else: cmd += ['-i', X(snd)]; src = '[%d:a]' % (cmd.count('-i') - 1)
                 fc += '%saresample=%d,aformat=channel_layouts=stereo,volume=%s,adelay=%d|%d[sa%d];' % (src, SR, s.get('svol', 1.0), int(rt * 1000), int(rt * 1000), k); am.append('[sa%d]' % k)
+        fc += vlast + CVF + '[vz];'; vlast = '[vz]'
         fc += ''.join(am) + 'amix=inputs=%d:normalize=0:duration=first[a]' % len(am)
         return cached(CACHE, tag, cmd + ['-filter_complex', fc, '-map', vlast, '-map', '[a]'] + VENC + AENC + ['{OUT}'], USED)
     # 2b. cắt bản quay ở mốc full-insert, chen clip meme vào giữa
@@ -215,7 +217,7 @@ def main():
         if s.get('caption'):
             cp = os.path.join(CACHE, 'cap_%s.png' % _fp([s['caption'], W])); (os.path.exists(cp) or label_png(s['caption'], cp, 'black', 0, P(50), P(1100)))   # ảnh chữ giữ nguyên file → dấu vân tay đoạn không đổi
             cmd += ['-i', cp]; vf += '[mv];[mv][1:v]overlay=(W-w)/2:%s' % s.get('cap_y', 'H*0.80-h/2')
-        vf += '[v]'
+        vf += ',' + CVF + '[v]'
         ai = None; snd = s.get('sound', 'self')
         if snd == 'self' and has_audio(m): ai = '0:a'
         elif snd and snd != 'self': cmd += ['-i', X(snd)]; ai = '%d:a' % (cmd.count('-i') - 1)

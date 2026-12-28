@@ -368,6 +368,7 @@ class Fighter {
     if(this.type==='crazydavecat') _cdvTick(this);   // 🍳 mặt trời rơi · mua cây · gõ nồi (js/crazydavecat.js)
     if(this.type==='unchillguy') _ucTick(this);   // 🐺 Chill Guy dậm đất hoá chaos · cào · tốc biến · CRASHOUT (js/unchillguy.js)
     if(this.type==='lasercat') _lzTick(this);   // 🔴 nạp 2s → 2 tia zigzag từ mắt (js/lasercat.js)
+    if(this.type==='willemdafoe') _wdTick(this);   // 😱 nhìn lên → sự kiện khủng bố (js/willemdafoe.js)
     if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · Arise · lãnh địa (js/sungjinchad.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
@@ -1252,6 +1253,7 @@ class Fighter {
     if(this.type==='chiyochichi' && !(this._entryTimer>0)){ _cySwim(this); return; }   // (anh 20/12: đang nhập trận thì đứng như meme khác, không bơi vọt ra giữa sân) 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
     if(this.type==='crazydavecat') _cdvSteer(this);   // 🍳 chạy đi nhặt mặt trời
     if(this.type==='unchillguy'){ if(_ucMove(this)){ this.vx=0; this.vy=0; return; } _ucSteer(this); }   // 🐺 mở trận / tốc biến / CRASHOUT: _ucTick tự lo vị trí · còn lại áp sát địch
+    if(this.type==='willemdafoe' && _wdMove(this)){ this.vx*=0.6; this.vy*=0.6; return; }   // 😱 đang nhìn lên: chôn chân
     if(this.type==='sungjinchad' && _sjMove(this)){ this.vx=0; this.vy=0; return; }   // 🕶️ tự bước giật theo phách nhạc
     if(this.type==='floppa' && _fpMove(this)){ this.vx=0; this.vy=0; return; }   // 🐈 lao + tát / cúi ăn: _fpTick tự lo vị trí
     if(this.type==='robbierotten' && _robBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 🎺 đang lao tới / đang diễn chữ
@@ -1914,6 +1916,7 @@ class Fighter {
     if(this.type==='crazydavecat') return;   // 🍳 cây đánh hộ (_cdvPlantTick), Dave chỉ gõ nồi khi chạm
     if(this.type==='unchillguy') return;   // 🐺 đánh bằng _ucTick
     if(this.type==='lasercat') return;   // 🔴 chỉ bắn laser bằng _lzTick
+    if(this.type==='willemdafoe') return;   // 😱 đánh bằng _wdTick
     if(this.type==='sungjinchad') return;   // 🕶️ không tự đánh: bóng đánh thay
     if(this.type==='floppa') return;   // 🐈 đòn chạm / Fury đánh bằng _fpTick
     if(this.type==='chiyochichi') return;   // 🟡 đánh bằng _cyTick
@@ -5044,6 +5047,7 @@ class Fighter {
     if(this._jtFly) rotation+=this._jtFly.rot||0;   // ⭐ bị Star Platinum đấm bay: lộn vòng
     if(this.type==='lasercat'){ const _lq=_lzPose(this); if(_lq){ scaleX*=_lq[0]; scaleY*=_lq[1]; offX+=_lq[2]; offY+=_lq[3]; rotation+=_lq[4]; } }   // 🔴 gồng nạp · giật lùi rồi chúi về phía địch lúc bắn
     if((this._sjRutT||0)>0 && !(typeof _hardCC==='function' && _hardCC(this))){ const _rk=Math.sin(Math.min(1,this._sjRutT/36)*Math.PI); scaleY*=1+0.1*_rk; scaleX*=1-0.07*_rk; offX+=Math.sin(tick*1.9)*this.size*0.07*_rk; }   // 🕶️ bóng đang bị giật ra khỏi người
+    if(this.type==='willemdafoe'){ const _wq=_wdPose(this); if(_wq){ scaleX*=_wq[0]; scaleY*=_wq[1]; offX+=_wq[2]; offY+=_wq[3]; rotation+=_wq[4]; } }   // 😱 run, rướn cổ
     if(this.type==='sungjinchad'){ const _sq=_sjPose(this); if(_sq){ scaleX*=_sq[0]; scaleY*=_sq[1]; offX+=_sq[2]; offY+=_sq[3]; rotation+=_sq[4]; } }   // 🕶️ đổi dáng · liếc · phẩy tay · quê
     if(this.type==='floppa'){ const _fq=_fpPose(this); if(_fq){ scaleX*=_fq[0]; scaleY*=_fq[1]; offX+=_fq[2]; offY+=_fq[3]; rotation+=_fq[4]; } }   // 🐈 chồm tát · cúi ăn · ngẩng meow
     if(this.type==='crazydavecat'){ const _cq=_cdvPose(this); if(_cq){ scaleX*=_cq[0]; scaleY*=_cq[1]; offX+=_cq[2]; offY+=_cq[3]; rotation+=_cq[4]; } }   // 🍳 nhún lúc nhặt mặt trời · bổ người gõ nồi
@@ -5660,6 +5664,7 @@ class Fighter {
     } else if(this.type==='mitten' && MT_IMG.idle.naturalWidth){ img=_mtFrame(this);   // ♟️ "dehydrated Mittens" (LEVY CHILL) · GRANDMASTER mắt đỏ
     } else if(this.type==='unchillguy' && UC_IMG.CHILL.naturalWidth){ img=_ucFrame(this);   // 🐺 Chill Guy thường → bóng mực → chaos
     } else if(this.type==='lasercat' && LZ_IMG.idle.naturalWidth){ img=_lzFrame(this);   // 🔴 mắt đỏ dần theo mức nạp
+    } else if(this.type==='willemdafoe' && _wdFrame(this)){ img=_wdFrame(this);
     } else if(this.type==='sungjinchad' && _sjFrame(this)){ img=_sjFrame(this);
     } else if(this.type==='floppa' && FP_IMG.idle.naturalWidth){ img=_fpFrame(this);   // 🐈 ảnh gốc: thường · há miệng (meow / ăn) · nhe nanh (đánh)
     } else if(this.type==='robbierotten' && ROB_IMG.point.naturalWidth){ img=_robFrame(this);   // 🎺 3 khung hát đổi theo phách · khung đòn lời bài
@@ -5865,7 +5870,7 @@ class Fighter {
       if(_FR_TYPES.has(this.type) && (this._frBites||0)>0 && !((img._frames||1)>1)) img=_frBloody(img,Math.min(6,this._frBites));
       if(this._cxDents && this._cxDents.length && !((img._frames||1)>1)) img=_cxDented(this,img);   // 🥊 bị Cat.exe húc lúc lag: mặt méo lõm + bầm   // 🩸 răng Friend dính máu + vụn thịt, càng cắn nhiều càng đẫm
       if(this._nlMorph){ const _mi=_nlMorphFrame(this); if(_mi) img=_mi; }   // 🫠 Larry đang bẹo hình / nặn thành meme khác (khung dựng mỗi nhịp)
-      const _avMul = (this.type==='sungjinchad' && img && img._sjv) ? SJ.VIS*img._sjk : (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
+      const _avMul = (this.type==='willemdafoe' && img && img._wdv) ? WD.VIS : (this.type==='sungjinchad' && img && img._sjv) ? SJ.VIS*img._sjk : (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
                    : this.type==='crazydavecat' ? CDV_VIS   // 🍳 ảnh rộng vì cán nồi → phóng bù cho thân đúng cỡ
                    : (this.type==='unchillguy' && img && img._ucv) ? UC_VIS   // 🐺 khung chung chừa chỗ cho bờm / tay vươn → phóng bù
                    : this.type==='lasercat' ? LZ.VIS   // 🔴
@@ -6195,7 +6200,8 @@ class Fighter {
         _outCtx.globalCompositeOperation='source-in';
         _outCtx.fillStyle='#ff1744'; _outCtx.fillRect(0,0,dw,dh);
         _outCtx.globalCompositeOperation='source-over';
-        ctx.save(); ctx.globalAlpha=_rp; ctx.shadowColor='#ff1744'; ctx.shadowBlur=8;
+        ctx.save(); if(_fanBall){ ctx.beginPath(); ctx.arc(0,0,s*0.95,0,Math.PI*2); ctx.clip(); }   // ⭐ commenter = quả bóng: chỉ tô trong vòng tròn, không ra ô vuông ảnh đại diện
+        ctx.globalAlpha=_rp; ctx.shadowColor='#ff1744'; ctx.shadowBlur=8;
         ctx.drawImage(_outCanvas, 0,0,dw,dh, -dw/2,-dh/2, dw,dh);
         ctx.restore();
       }
@@ -6208,7 +6214,8 @@ class Fighter {
         _outCtx.globalCompositeOperation='source-in';
         _outCtx.fillStyle='#76ff03'; _outCtx.fillRect(0,0,dw,dh);
         _outCtx.globalCompositeOperation='source-over';
-        ctx.save(); ctx.globalAlpha=_pg; ctx.shadowColor='#76ff03'; ctx.shadowBlur=14;
+        ctx.save(); if(_fanBall){ ctx.beginPath(); ctx.arc(0,0,s*0.95,0,Math.PI*2); ctx.clip(); }   // ⭐ commenter = quả bóng: chỉ tô trong vòng tròn, không ra ô vuông ảnh đại diện
+        ctx.globalAlpha=_pg; ctx.shadowColor='#76ff03'; ctx.shadowBlur=14;
         ctx.drawImage(_outCanvas, 0,0,dw,dh, -dw/2,-dh/2, dw,dh);
         ctx.restore();
       }
