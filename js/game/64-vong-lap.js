@@ -948,6 +948,7 @@ function loop(){
   _cdvDrawUnder(); _cdvDrawPlants();  // 🍳 đám mây nấm + vệt băng + 7 cây (dưới meme: không che mặt)
   _ucDrawUnder();   // 🐺 vạch lao + nét mực toả quanh chỗ dậm (dưới meme)
   _robDrawUnder();     // 🎺 bộ 3 tay sai đứng SAU meme (không che thanh máu)
+  _sjDrawUnder();   // 🕶️ bóng đứng phía sau địch
   _njDrawUnder();   // 👁️ Mangekyou Sharingan sau lưng Ninja Cat
   _cvForceDraw();   // 🔴 aura Force của Catvader + đạn bị giữ
   _mmDrawUnder();   // 🦫 tường vỡ + đá vụn + vệt bay + hào quang Saiyan Marmot (dưới meme)
@@ -1034,6 +1035,7 @@ function loop(){
       _ucWorldTick();   // 🐺 nét mực + đá văng + địch bị đá bay vào tường (Unchill Guy)
       _swWorldTick();   // 🕸️ địch chạm tơ Spider Cat: dính nhẹ, −15% tốc
       _lzWorldTick();   // 🔴 tia zigzag bay tới + đốm nóng (Laser Cat)
+      _sjWorldTick();   // 🕶️ bóng của địch: rơi · đứng dậy · đánh · nuốt (Sung Jinchad)
       _fpWorldTick();   // 🐈 hiệu ứng Floppa + đếm lùi Dấu Vuốt
       _jtWorldTick();   // ⭐ The World: đóng băng · lướt Naoya · tay ORA · bay ra ngoài sân
       _cyWorldTick();   // 🟡 bong bóng bay · mảnh sàn văng · bụi
@@ -1108,6 +1110,7 @@ function loop(){
   _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
   _swDrawOver();       // 🕸️ mảng tơ dính trên người bị Spider Cat va
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
+  _sjDrawOver();       // 🕶️ bóng phía trước · thanh aura dưới chân · chữ MOG / ARISE
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
   if(typeof EFK!=='undefined') EFK.draw();   // 🎆 hiệu ứng Effekseer (cộng sáng trên meme) — không có hiệu ứng nào sống thì bỏ qua

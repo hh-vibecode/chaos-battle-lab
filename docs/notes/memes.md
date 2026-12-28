@@ -741,3 +741,12 @@
 ## 🏷️ Tên đặt cho video (anh 27/12)
 - `chonkydog` = **Chonky Gut Boi** (đúng tên hiện trong trận), KHÔNG đặt "Chonky Dog". Leaderboard đã nhận cả 2 tên.
 - Đặt tên file video theo TÊN HIỆN TRONG TRẬN. Riêng Spider Cat trong trận hiện "Spider Cat (ЪУЪ)" (tên gốc meme), tên file chỉ ghi "Spider Cat".
+
+## 🕶️ Sung Jin-Chad (`sungjinchad`, js/sungjinchad.js, khối SJ* / _sj*) — 28/12
+- Anh chốt 28/12: AURA FARM (quay mặt chỗ khác) · MOG · ARISE (bóng của CHÍNH đối thủ, cứ mất 250 máu 1 bóng, tối đa 4) · QUÊ "-9999 AURA" khi bị tóm / quật / hất ngã · đòn kết quay lưng bỏ đi. Tên viết đúng: "Sung Jin-Chad".
+- ẢNH GỐC = gif anh gửi (tenor 9784079221226254113): cằm nhọn dài vô tận, tay chỉ quai hàm. Khung 10 tách nền (birefnet) = `SJ_IDLE`; `SJ_NOJAW` = bỏ phần cằm, lúc MOG code vẽ cằm phóng dài đâm địch (Claude thêm theo meme). KHÔNG mượn ảnh Gigachad.
+- tenor.com bị mạng PC chặn, media1.tenor.com vẫn vào được: mã = base64url của số cuối link (8 byte) + `AAAAC` → `https://media1.tenor.com/m/<mã>/a.gif`.
+- Nhạc `sj_beat` 130 BPM + `sj_mog` / `sj_arise` / `sj_que` TỰ TỔNG HỢP (không Content ID, không nhạc / giọng anime); `sj_cam` = myinstants sword-slash-1. Đổi dáng 2 phách 1 lần, bị quê thì nhạc tắt rồi vào lại từ đầu.
+- Bóng không có máu, không ai đánh trúng. Đòn kết là dame thường, con có mạng 2 / bất tử vẫn dùng được.
+- Số Claude tự đặt. Đo 28/12: Popcat bất tử 1828 / 25s (cao vì Popcat không phá được hắn) · Huh Cat 2/2 (còn 100, 280) · Summoner Cat 2/2 · Boxing Cat 0/2 · Jotaro 0/2 (khống chế là khắc tinh) · Gigacat 0/2 (số cũ).
+- Ý tưởng anh CHƯA chốt: đội quân bóng nối qua từng video (hắn thắng con nào thì con đó vào đội quân ở đòn kết video sau).

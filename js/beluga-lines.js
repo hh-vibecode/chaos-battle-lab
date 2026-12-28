@@ -9,6 +9,11 @@
 
 const _blT = () => (typeof tick === 'number' ? tick : 0);
 const BL_SIT = {
+  sungjinchad: [
+    { when: e => !!(e._sj && e._sj.emb > 0), say: ['bro just lost all his aura', 'that was so embarrassing for u'], red: ['😂📉 MINUS 9999 AURA LOSER'] },
+    { when: (e, b) => sjSh.some(s => s.f === e && s.src === b && s.ph === 'fight'), say: ['why is there a purple me', 'why am i hitting me', 'can i keep the shadow one'], red: ['🤬👤 TELL MY SHADOW TO STOP'] },
+    { when: (e, b) => (b._sjMogT || 0) > 0, say: ['why cant i move he just looked at me', 'did u just poke me with ur chin'], red: ['🤬📐 PUT THAT CHIN AWAY'] },
+  ],
   robbierotten: [
     { when: (e, b) => !!b._robNet, say: ['im not a fish let me out', 'who threw a net on me'], red: ['🤬🕸️ LET ME OUT OF THE NET', '💢🎺 net spam is not a skill'] },
     { when: e => !!e._robNet, say: ['bro got caught in his own net', 'they threw it on u not me lol'], red: ['😂🕸️ ur own team netted u loser'] },
@@ -87,6 +92,7 @@ function _blRedPick(b, e) {
   const fr = arr.filter(x => !u.has(x)); if (!fr.length) return null; const x = fr[Math.floor(Math.random() * fr.length)]; u.add(x); return x; }
 
 const BL_RED = {
+  sungjinchad: ['😡🕶️ TURN AROUND AND FIGHT', '🤡📉 fake aura detected', '💢🧍 STANDING IS NOT A SKILL'],
   popcat: ['🤡💀 ur whole moveset is opening ur mouth', '😤👄 pop pop pop shut UP', '🤮💢 mouth breather gameplay fr'],
   ricardo: ['🤮🕺 put a shirt on ur losing', '💀🤡 dancing wont save u bozo', '😡💃 stop twerking and fight'],
   doge: ['🤡🐕 2013 called want ur meme back', '💀📉 such loser very bad wow', '😂🐶 much skill issue'],

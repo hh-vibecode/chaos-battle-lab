@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-26",
+ "ngay": "2026-12-28",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -2415,7 +2415,8 @@
    "nhac": false,
    "dung": [
     "crazedbattlecat",
-    "floppa"
+    "floppa",
+    "sungjinchad"
    ],
    "tai": [
     "Sound effect 19%",
@@ -2439,6 +2440,7 @@
     "film-fin1f1",
     "floppa",
     "lasercat",
+    "sungjinchad",
     "wizardcat"
    ],
    "tai": [
@@ -5099,6 +5101,66 @@
    ],
    "tai": null
   },
+  "sj_beat": {
+   "file": "assets/audio/sj_beat.mp3",
+   "dai": 29.6,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "sj",
+   "nhac": true,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
+  "sj_mog": {
+   "file": "assets/audio/sj_mog.mp3",
+   "dai": 0.65,
+   "moTa": "",
+   "loai": "?",
+   "chu": "sj",
+   "nhac": false,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
+  "sj_arise": {
+   "file": "assets/audio/sj_arise.mp3",
+   "dai": 1.02,
+   "moTa": "",
+   "loai": "?",
+   "chu": "sj",
+   "nhac": false,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
+  "sj_que": {
+   "file": "assets/audio/sj_que.mp3",
+   "dai": 0.76,
+   "moTa": "",
+   "loai": "?",
+   "chu": "sj",
+   "nhac": false,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
+  "sj_cam": {
+   "file": "assets/audio/sj_cam.mp3",
+   "dai": 0.42,
+   "moTa": "",
+   "loai": "?",
+   "chu": "sj",
+   "nhac": false,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
   "fp_meow1": {
    "file": "assets/audio/fp_meow1.mp3",
    "dai": 0.52,
@@ -7730,6 +7792,7 @@
    "chu": "bx",
    "nhac": false,
    "dung": [
+    "boxing-mien",
     "jotarocat"
    ],
    "tai": null
@@ -8715,7 +8778,8 @@
     "film-fin1c7",
     "film-fin1f1",
     "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1f3",
+    "sungjinchad"
    ],
    "tai": [
     "Whoosh, swoosh, swish 26%",
@@ -8790,7 +8854,8 @@
     "film-fin1c4",
     "film-fin1c7",
     "film-fin1f1",
-    "film-fin1f3"
+    "film-fin1f3",
+    "sungjinchad"
    ],
    "tai": [
     "Explosion 43%",
