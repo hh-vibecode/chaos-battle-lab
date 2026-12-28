@@ -749,6 +749,7 @@ function _camUpdate(){
     return;
   }
   if(_rfOn() && !_camFocus){ _camZ+=(1-_camZ)*0.2; _camX+=(W/2-_camX)*0.2; _camY+=(H/2-_camY)*0.2; return; }   // 👁️ Friend Raid: khung đứng yên
+  if(!_camFocus && _wdCam()) return;   // 😱 Willem Dafoe: sự kiện trên trời → máy ngửa lên thấy bầu trời phía trên sàn
   if(_camFocus){
     // 🏆 CUỐI TRẬN. Bên thắng có thể còn NHIỀU con (Commenter Battle thu phục được đồng minh, hoặc commenter
     // thua mà 2-3 con meme cùng sống). Bám đúng 1 con thì mấy con kia lọt ra ngoài khung, nên:

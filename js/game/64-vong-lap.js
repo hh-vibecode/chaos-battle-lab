@@ -69,6 +69,7 @@ function loop(){
     ctx.translate(-_camX,-_camY);
   }
   if(_camOn){
+    _wdSky();   // 😱 trận thiên giới / con mắt của Willem Dafoe: trên trời, SAU sàn + SAU tên trận
     if(cbcG) _cbcDrawPortal();   // ⏱️ cổng + đồng hồ Crazed Battle Cat ở NỀN (sau sàn)
     _floorDraw();   // 🪨 sân đá lơ lửng (tô riêng vì nền ngoài giờ là trời, khác màu sàn)
     _floorFxRipple(); _floorFxDraw();   // 🪨💥 sàn vỡ rơi xuống vũ trụ

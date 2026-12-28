@@ -1,16 +1,17 @@
 // 😱 ===== WILLEM DAFOE LOOKING UP (anh 28/12/2026) — khối WD* / _wd* =====
 // ẢNH GỐC = gif anh có sẵn (#memesource/willem-dafoe.gif, phim At Eternity's Gate 2018): 30 khung 20 hình / giây, chỉ tách nền + tăng sáng, KHÔNG vẽ lại mặt.
 // Anh dặn: cứ 5 giây hắn nhìn lên hoảng hốt cho HẾT gif, mỗi lần nhìn lên là 1 SỰ KIỆN KHỦNG BỐ rơi xuống. Mọi sự kiện TRUNG TÍNH: đánh TẤT CẢ, kể cả hắn, đồng đội, quân triệu hồi.
-//   1 tau    🛸 tàu cứu hộ đâm xuống → cửa mở → Alien Cat (ẢNH GỐC anh gửi: mèo con xanh lá 2 râu, không vẽ lại, chỉ thêm khẩu súng rời) chui ra bắn laze loạn xạ → chui lại vào tàu, phóng đi      (anh tả)
+//   1 tau    🛸 tàu cứu hộ đâm xuống → cửa mở → Alien Cat (ẢNH GỐC anh gửi: mèo con xanh lá 2 râu, không vẽ lại, chỉ thêm khẩu súng rời) bước ra bắn laze; mèo + tàu Ở LẠI TỚI HẾT TRẬN, là vật cản cứng      (anh tả)
 //   2 da     ☄️ thiên thạch to vỡ tan, chỗ rơi THỦNG sàn, gây dame + đẩy lùi                                         (anh tả)
 //   3 guom   ⚔️ giao tranh thiên giới → gươm RỰC LỬA khổng lồ kiểu Lucifer rơi xuống chém MẤT HẲN 1 góc sàn         (anh tả)
 //   4 bi     🎃 tàu lượn cánh dơi bay ngang 2 lượt rải bí ngô nổ (vai Green Goblin của Willem Dafoe)                (Claude thêm)
 //   5 neo    ⚓ mỏ neo khổng lồ cắm xuống rồi bị xích kéo lê, móc ai lôi người đó (phim The Lighthouse của ông)     (Claude thêm)
 //   6 mat    👁️ trời nứt ra 1 con mắt xanh đúng màu mắt ông: nhìn ai cũng CỨNG ĐƠ rồi quét tia cháy sàn            (Claude thêm)
+// (anh 28/12) SỰ KIỆN TRÊN TRỜI (trận thiên giới, tàu lượn, con mắt) nằm trên BẦU TRỜI PHÍA TRÊN SÀN, sau tên trận; máy quay ngửa lên cho thấy trời (_wdCam, _wdSky).
 // Bốc từ túi 6 sự kiện xáo sẵn → hết 6 cái mới lặp. Số dame trong WD là Claude TỰ ĐẶT.
 // Đồng hồ = bước logic (_egTps() bước / giây thật). Phần NHÌN không dùng Math.random (băm theo số thứ tự). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const WD = { EVERY_S: 5, FIRST_S: 0.6, LOOK_S: 1.5, IMP_S: 1.3, FALL_S: 0.5, VIS: 1.22, TOUCH: 90, TOUCH_S: 0.7,
-  TAU: 120, LAZE: 40, LAZE_N: 7, LAZE_S: 0.42, DA: 170, GUOM: 190, GUOM2: 130, GUOM3: 70, BI: 65, NEO: 110, MOC: 90, MAT: 120, SO_S: 0.95 };
+  TAU: 120, LAZE: 40, LAZE_N: 7, LAZE_S: 0.42, LAZE_S2: 2, DA: 170, GUOM: 190, GUOM2: 130, GUOM3: 70, BI: 65, NEO: 110, MOC: 90, MAT: 120, SO_S: 0.95 };
 const WD_KEYS = ['tau', 'da', 'guom', 'bi', 'neo', 'mat'];
 const WD_FR = []; for (let i = 0; i < 30; i++) { const im = new Image(); im._noMask = true; im._wdv = true; im.src = 'assets/img/willemdafoe/WD_F' + String(i).padStart(2, '0') + '.webp'; WD_FR.push(im); }
 const WD_IMG = {}; for (const k of ['POD1', 'POD2', 'METEOR', 'SWORD', 'ANCHOR', 'GLIDER', 'PUMPKIN', 'ALIEN', 'GUN']) { const im = new Image(); im._noMask = true; im.src = 'assets/img/willemdafoe/WD_' + k + '.webp'; WD_IMG[k] = im; }
@@ -39,7 +40,8 @@ function _wdTick(f) { const B = _wdS(f);
   if (B.cd <= 0 && !cc && !(typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0)) {   // 😱 nhìn lên
     B.cd = _wdT(WD.EVERY_S); B.look = _wdT(WD.LOOK_S); B.n++;
     if (!B.bag.length) { B.bag = WD_KEYS.slice(); for (let i = B.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [B.bag[i], B.bag[j]] = [B.bag[j], B.bag[i]]; } if (B.bag[B.bag.length - 1] === B.last) B.bag.unshift(B.bag.pop()); }
-    B.last = B.bag.pop(); playSample('wd_look', 0.6); _wdGoi(f, B.last); }
+    B.last = B.bag.pop(); if (B.last === 'tau' && wdEv.some(q => q.k === 'tau')) B.last = B.bag.length ? B.bag.pop() : 'da';   // tàu đang đậu trên sân: không gọi tàu thứ hai
+    playSample('wd_look', 0.6); _wdGoi(f, B.last); }
   // chạm người: hoảng quá quờ tay
   if (!cc && !st && B.tc <= 0) { let e = null, bd = 1e9; for (const o of _wdAll()) if (o.team !== f.team) { const d = Math.hypot(o.x - f.x, o.y - f.y) - (o.size || 20) - f.size; if (d < bd) { bd = d; e = o; } }
     if (e && bd <= MELEE_REACH * 2.6) { B.tc = _wdT(WD.TOUCH_S); B.tl = 12; B.ta = Math.atan2(e.y - f.y, e.x - f.x); e.takeDamage(WD.TOUCH, f); playSample('hit_light', 0.6, 0.25); } } }
@@ -60,10 +62,26 @@ function _wdVung(ev, x, y, R, d0, d1, m, st) { const L = _wdAll().filter(o => !e
 function _wdDich(ev) { const L = fighters.filter(_wdSong); return L.length ? L[Math.floor(Math.random() * L.length)] : ev.f; }   // trung tính: ai cũng có thể bị chọn
 function _wdNham(ev, m) { const o = _wdDich(ev); return [_wdC(o.x + (o.vx || 0) * 14, m, W - m), _wdC(o.y + (o.vy || 0) * 14, m, H - m)]; }
 
+// dời điểm rơi tới chỗ gần nhất còn trống: V = [[x,y,cách tối thiểu]…], C = cách mép góc đã bị chém
+function _wdTranh(P, V, C, x0, x1, y0, y1) { const ho = (x, y) => { let m = 1e9; for (const v of V) m = Math.min(m, Math.hypot(x - v[0], y - v[1]) - v[2]); if (C) for (const c of wdCuts) m = Math.min(m, c.d - x * c.nx - y * c.ny - C); return m; };
+  let bx = _wdC(P[0], x0, x1), by = _wdC(P[1], y0, y1); if (ho(bx, by) >= 0) return [bx, by]; let bd = 1e18; const N = 14;
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { const x = x0 + (x1 - x0) * i / N, y = y0 + (y1 - y0) * j / N, h = ho(x, y), d = h >= 0 ? Math.hypot(x - P[0], y - P[1]) : 1e6 - h * 1e3; if (d < bd) { bd = d; bx = x; by = y; } }
+  return [bx, by]; }
+const _wdTauQ = () => wdEv.find(q => q.k === 'tau' && q.x != null);
+// 🌌 BẦU TRỜI PHÍA TRÊN SÀN: máy quay ngửa lên, sàn lùi xuống nửa dưới khung
+const _wdTroiQ = () => wdEv.find(q => (q.k === 'mat' && q.t < _wdT(1.0 + WD.SO_S + 0.95)) || (q.k === 'guom' && q.t < _wdImp() + 8) || (q.k === 'bi' && q.t < _wdT(2.8)));
+function _wdKhung() { if (!_camActive()) return { trong: true, z: 1, y: H / 2, top: 0, cao: H * 0.5, w: W };   // trận commenter 16:9: khung hình = đúng mặt sàn, không có trời → vẽ sát mép trên khung
+  const u = _wdU(), vh = _viewH || H, z0 = (duoCtx || ffa3Ctx || fanCtx || bossCtx) ? 1 : SOLO_CAM_Z, day = 74 * u, z = Math.min(z0, vh / (H + day + 372 * u)); return { z, y: H + day - vh / z / 2, top: H + day - vh / z, cao: vh / z - H - day, w: (_viewW || W) / z }; }   // top (âm) = mép trên khung
+function _wdCam() { if (!_camActive() || !_wdTroiQ() || _wdKo()) return false; const K = _wdKhung(); _camZ += (K.z - _camZ) * 0.11; _camX += (W / 2 - _camX) * 0.11; _camY += (K.y - _camY) * 0.11; return true; }
+function _wdSky() { if (!wdEv.length) return; for (const q of wdEv) if (WD_EV[q.k].sky) { ctx.save(); WD_EV[q.k].sky(q, _wdKhung()); ctx.restore(); } }   // vẽ SAU sàn, SAU tên trận
+// 🧱 tàu + Alien Cat = vật cản cứng (_bounceFighters gọi)
+function _wdBodies(out) { const q = _wdTauQ(); if (!q || q.t < _wdImp()) return; const u = _wdU(), k = _wdK(q.t, _wdImp(), _wdImp() + _wdT(0.25)), B = (x, y, r) => out.push({ x, y, size: r, vx: 0, vy: 0, team: -9, hp: 0, dead: false, _gcmFix: true });
+  B(q.x, q.y + 22 * u, 60 * u * k); B(q.x, q.y - 34 * u, 36 * u * k); if (q.ra > 0.2) { const A = _wdAlienX(q); B(A[0], A[1] + A[2] * 0.12, 40 * u * A[3]); } }
+
 // ───────── SHADER riêng
 // 🔥 vật rơi cháy: lửa kéo từ đúng đường viền của vật (src = ảnh vật trên khung có chừa chỗ cho lửa)
 const WD_CHAY_FS = `uniform sampler2D src; uniform float t,len,sd,al,lat; uniform vec2 dir; uniform vec3 c0,c1,c2; void main(){ vec2 P=vec2(-dir.y,dir.x); float a1=dot(uv,P), b1=dot(uv,dir), f=0.;
-  float j=.5+.4*(h21(uv*913.+fract(t)*7.)-.5); for(int i=0;i<26;i++){ float k=(float(i)+j)/26.; vec2 q=uv-dir*len*k; q+=P*((vn(vec2(a1*10.+sd,b1*7.-t*3.4))-.5)*(.16+lat*.5)+(vn(vec2(a1*5.+sd,b1*17.-t*6.))-.5)*lat)*k; if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.) f=max(f,texture2D(src,q).a*(1.-k*.96)); }
+  float j=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))); for(int i=0;i<44;i++){ float k=(float(i)+j)/44.; vec2 q=uv-dir*len*k; q+=P*((vn(vec2(a1*10.+sd,b1*7.-t*3.4))-.5)*(.16+lat*.5)+(vn(vec2(a1*5.+sd,b1*17.-t*6.))-.5)*lat)*k; if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.) f=max(f,texture2D(src,q).a*(1.-k*.96)); }
   float n=fbm(vec2(a1*9.+sd,b1*4.5-t*2.6)), g=fbm(vec2(a1*21.,b1*10.-t*4.6)+sd); float g2=fbm(vec2(a1*16.-sd,b1*22.-t*8.)); float h=f*1.32-(1.-n)*.62-(1.-g)*.28-(1.-g2)*lat*.7; float a=smoothstep(.0,.16,h)*al;
   vec3 c=mix(c2,c1,smoothstep(.05,.34+lat*.5,h)); c=mix(c,c0,smoothstep(.5,.98,h)); gl_FragColor=vec4(c*a,a); }`;
 // 💥 cú rơi: đất đá phụt ra thành từng luồng theo hướng, lõi cháy nguội dần thành bụi
@@ -77,7 +95,7 @@ const WD_TIA_FS = `uniform float t,k,ar; uniform vec3 c; void main(){ float y=(u
 // ⚔️ thiên giới: mây cuộn bị 2 luồng sáng (vàng thánh, đỏ địa ngục) rọi từ trong ra, chớp ở chỗ 2 bên chạm nhau
 const WD_TROI_FS = `uniform float t,k,fl,ar; uniform vec2 a,b,m; void main(){ vec2 p=vec2(uv.x*ar,uv.y); vec2 w=vec2(fbm(p*1.7+t*.12),fbm(p*1.7+5.-t*.1)); float f=fbm(p*2.6+w*2.2-vec2(t*.1,0.)), g=fbm(p*7.+w*3.);
   float d=f*.7+g*.3; vec2 pa=vec2(a.x*ar,a.y), pb=vec2(b.x*ar,b.y), pm=vec2(m.x*ar,m.y); float la=length(p-pa), lb=length(p-pb), lm=length(p-pm); float th=1.-smoothstep(.35,.75,d);
-  vec3 c=vec3(.10,.08,.17)+vec3(.24,.2,.34)*pow(d,1.6); c+=vec3(1.,.78,.32)*(.07/(la+.05))*(.35+th); c+=vec3(1.,.16,.10)*(.07/(lb+.05))*(.35+th); c+=vec3(1.,.93,.8)*fl*(.16/(lm+.06))*(.4+th);
+  vec3 c=vec3(.10,.08,.17)+vec3(.24,.2,.34)*pow(d,1.6); c+=vec3(1.,.72,.26)*(.06/(la+.05))*exp(-la*2.2)*(.35+th); c+=vec3(1.,.13,.07)*(.065/(lb+.05))*exp(-lb*2.)*(.35+th); c+=vec3(1.,.93,.8)*fl*(.15/(lm+.06))*exp(-lm*1.3)*(.4+th);
   float an=atan(p.y-pm.y,p.x-pm.x), st=pow(max(0.,vn(vec2(an*4.,t*9.))-.35)*1.6,3.); c+=vec3(1.,.9,.65)*fl*st*smoothstep(.75,.05,lm); float ed=smoothstep(0.,.42,uv.y+(d-.5)*.55)*smoothstep(0.,.1,uv.x+(d-.5)*.16)*smoothstep(1.,.9,uv.x-(d-.5)*.16);
   float al=clamp(ed*k*1.15,0.,1.); gl_FragColor=vec4(min(c,vec3(1.))*al,al); }`;
 // 👁️ trời nứt ra con mắt: mí = mép rách của trời, lòng trắng đầy gân máu, tròng xanh băng, đồng tử co lại
@@ -130,26 +148,26 @@ const _wdImp = () => _wdT(WD.IMP_S), _wdFal = () => _wdT(WD.IMP_S - WD.FALL_S);
 const WD_EV = {
   // 🛸 TÀU CỨU HỘ
   tau: { tick(q) { const I = _wdImp(), F = _wdFal(), u = _wdU();
-      if (q.t === F) { [q.x, q.y] = _wdNham(q, 100 * u); q.y = Math.max(q.y, 130 * u); playSample('wd_fall', 0.6); }
+      if (q.t === F) { const m = 158 * u, o = _wdDich(q); [q.x, q.y] = _wdTranh([o.x + (o.vx || 0) * 14, o.y + (o.vy || 0) * 14], wdHoles.map(h => [h.x, h.y, h.r + 130 * u]), 135 * u, m, W - m, 166 * u, H - 166 * u); playSample('wd_fall', 0.6); }
       if (q.t === I) { _wdVung(q, q.x, q.y, 92 * u, WD.TAU, WD.TAU * 0.6, 2.9, 0); _fdAdd('pit', q.x, q.y + 40 * u, 58 * u, q.sd * 31); _wdFx({ k: 'no', x: q.x, y: q.y, R: 150 * u, C: WD_LUA, T: 46 }); _wdVang(q.x, q.y, 12, 4, 15, q.sd); playSample('wd_smash', 1); playSample('kn_boom_low', 0.7, 0.9); addShake(13, 16); }
       const t = q.t - I; if (t < 0) return true;
       if (t === _wdT(0.5)) playSample('wd_door', 0.8);
-      const T0 = _wdT(0.75), T1 = T0 + _wdT(0.32), N = _wdT(WD.LAZE_S); q.ra = _wdK(t, T0, T1); if (t === T0 + 4) playSample('wd_zeep', 0.8);
-      if (q.ax == null) { q.dirx = q.x < W * 0.5 ? 1 : -1; q.ax = q.x; }
-      const s = q.n || 0, T2 = T1 + 6 + N * WD.LAZE_N;
-      if (t >= T1 && t < T2 && (t - T1 - 6) >= s * N && s < WD.LAZE_N && !_wdKo()) { const L = _wdAll(), g = L.length ? L[Math.floor(Math.random() * L.length)] : null; q.n = s + 1;
-        if (g) { const A = _wdAlienX(q); q.ag = Math.atan2(g.y - (A[1] + A[2] * 0.36), g.x - A[0]); q.gi = 9; const M = _wdNong(q), sx = (_wdH(q.sd + s) - 0.5) * (g.size || 20) * 0.5; _wdFx({ k: 'tia', x: M[0], y: M[1], x1: g.x + sx, y1: g.y + sx * 0.6, T: 11, c: [1, 0.12, 0.1], w: 13 }); _wdFx({ k: 'no', x: g.x + sx, y: g.y + sx * 0.6, R: 34 * u, C: [[1, 1, 1], [1, 0.3, 0.2], [0.35, 0.05, 0.08]], T: 16 }); _wdHit(q, g, WD.LAZE, q.ax, q.y, 1, 0); playSample('mc_sfx_laser', 0.7, 0.35); addShake(3, 4); } }
-      if (q.gi > 0) q.gi--; if (t >= T2) { q.ve = _wdK(t, T2 + 6, T2 + _wdT(0.36)); }
-      const T3 = T2 + _wdT(0.6); if (t === T3) { playSample('cm_jet', 0.7, 1.2); _wdFx({ k: 'no', x: q.x, y: q.y + 60 * u, R: 105 * u, C: WD_LUA, T: 34 }); addShake(6, 10); }
-      q.up = Math.max(0, t - T3); return q.up < _wdT(0.75); },
-    under(q) { const I = _wdImp(), F = _wdFal(), u = _wdU(); if (q.x == null) return; if (q.t < I) { _wdBong(q.x, q.y + 66 * u, 104 * u, 0.55 * _wdK(q.t, F - 4, I)); return; } if (q.up > 0) { _wdBong(q.x, q.y + 66 * u, 96 * u * (1 - 0.5 * _wdK(q.up, 0, 30)), 0.5 * (1 - _wdK(q.up, 0, 30))); return; } _wdBong(q.x, q.y + 74 * u, 100 * u, 0.5); _wdTau(q); },
-    over(q) { const I = _wdImp(), F = _wdFal(), u = _wdU(); if (q.x == null) return;
-      if (q.t < I) { const k = _wdK(q.t, F, I); if (k > 0) { const d = (1 - k * k) * 640 * u; _wdChay(WD_IMG.POD1, q.x + d * 0.22, q.y - d, 164 * u, 173 * u, 0.2, q.sd, 1.1, WD_LUA, 1, 0.2); } return; }
-      if (q.up > 0) { const d = Math.pow(q.up / 9, 2.6) * 6 * u, h = 173 * u; ctx.save(); ctx.translate(q.x, q.y - d + h * 0.5); ctx.scale(1, -1); _wdSh('CHAY', WD_CHAY_FS, 0, -h * 0.02 + h * 0.32, 116 * u, h * 0.8, { t: tick / 60, len: 0.7, sd: q.sd, al: 1, dir: [0, 1], c0: WD_LUA[0], c1: WD_LUA[1], c2: WD_LUA[2] }, _wdVoi()); ctx.restore(); _wdTau(q, -d); return; }
-      if (q.ra > 0) _wdAlien(q); } },
+      const T0 = _wdT(0.75), T1 = T0 + _wdT(0.32); q.ra = _wdK(t, T0, T1); if (t === T0 + 4) playSample('wd_zeep', 0.8);
+      if (q.dirx == null) { q.dirx = q.x < W * 0.5 ? 1 : -1; q.ax = q.x; q.cd = 6; q.n = 0; }
+      if (q.gi > 0) q.gi--; if (t < T1 || _wdKo()) return true;   // hết trận: mèo + tàu vẫn đứng đó, chỉ thôi bắn
+      if (q.gi > 0) return true;   // tia còn sáng: súng giữ nguyên hướng
+      if (!_wdSong(q.g)) { const L = _wdAll(); q.g = L.length ? L[Math.floor(Math.random() * L.length)] : null; } const g = q.g; if (!g) return true;
+      const A = _wdAlienX(q), am = Math.atan2(g.y - (A[1] + A[2] * 0.36), g.x - A[0]); if (q.ag == null) q.ag = am; q.ag += Math.atan2(Math.sin(am - q.ag), Math.cos(am - q.ag)) * 0.3;   // súng lia theo mục tiêu
+      if (--q.cd > 0) return true;
+      q.ag = am; q.n++; q.cd = _wdT(q.n < WD.LAZE_N ? WD.LAZE_S : WD.LAZE_S2); q.gi = 9; const M = _wdNong(q), sx = (_wdH(q.sd + q.n) - 0.5) * (g.size || 20) * 0.5;
+      _wdFx({ k: 'tia', x: M[0], y: M[1], x1: g.x + sx, y1: g.y + sx * 0.6, T: 11, c: [1, 0.12, 0.1], w: 13 }); _wdFx({ k: 'no', x: g.x + sx, y: g.y + sx * 0.6, R: 34 * u, C: [[1, 1, 1], [1, 0.3, 0.2], [0.35, 0.05, 0.08]], T: 16 }); _wdHit(q, g, WD.LAZE, q.ax, q.y, 1, 0); playSample('mc_sfx_laser', 0.7, 0.35); addShake(3, 4);
+      q.g = null; return true; },
+    under(q) { const I = _wdImp(), F = _wdFal(), u = _wdU(); if (q.x == null) return; if (q.t < I) { _wdBong(q.x, q.y + 66 * u, 104 * u, 0.55 * _wdK(q.t, F - 4, I)); return; } _wdTau(q); if (q.ra > 0) _wdAlien(q); },
+    over(q) { const I = _wdImp(), F = _wdFal(), u = _wdU(); if (q.x == null || q.t >= I) return;
+      const k = _wdK(q.t, F, I); if (k > 0) { const d = (1 - k * k) * 640 * u; _wdChay(WD_IMG.POD1, q.x + d * 0.22, q.y - d, 164 * u, 173 * u, 0.2, q.sd, 1.1, WD_LUA, 1, 0.2); } } },
   // ☄️ THIÊN THẠCH
   da: { tick(q) { const I = _wdImp(), F = _wdFal(), u = _wdU();
-      if (q.t === F) { [q.x, q.y] = _wdNham(q, 96 * u); q.s = _wdH(q.sd) < 0.5 ? 1 : -1; playSample('wd_fall', 0.7); }
+      if (q.t === F) { [q.x, q.y] = _wdNham(q, 96 * u); const T = _wdTauQ(); if (T) { const A = _wdAlienX(T), m = 96 * u; [q.x, q.y] = _wdTranh([q.x, q.y], [[T.x, T.y + 22 * u, 185 * u], [A[0], A[1], 150 * u]], 0, m, W - m, m, H - m); } q.s = _wdH(q.sd) < 0.5 ? 1 : -1; playSample('wd_fall', 0.7); }
       if (q.t === I) { _wdVung(q, q.x, q.y, 128 * u, WD.DA, WD.DA * 0.6, 3.2, 0.25); wdHoles.push({ x: q.x, y: q.y, r: 47 * u, sd: q.sd, t: 0 }); wdMarks.push({ k: 'nut', x: q.x, y: q.y, r: 47 * u, sd: q.sd });
         _wdFx({ k: 'no', x: q.x, y: q.y, R: 205 * u, C: WD_LUA, T: 56 }); _wdFx({ k: 'manh', x: q.x, y: q.y, s: 150 * u, T: 62 }); _wdVang(q.x, q.y, 20, 6.5, 19, q.sd); playSample('wd_smash', 1); playSample('se_big_explode', 0.75, 1.5); addShake(20, 24); }
       return q.t < I; },
@@ -159,15 +177,16 @@ const WD_EV = {
   guom: { init() { return { cl: [0.22, 0.48, 0.74] }; },
     tick(q) { const I = _wdImp(), F = _wdT(WD.IMP_S - 0.34), u = _wdU();
       for (let i = 0; i < 3; i++) if (q.t === _wdT(q.cl[i])) { playSample('se_sword_clash', 0.55 + 0.1 * i, 0.5); addShake(4 + i * 2, 6); }
-      if (q.t === F) { const free = [0, 1, 2, 3].filter(g => !wdCuts.some(c => c.g === g)), P = free.length ? free : [3], o = _wdDich(q); let g = P[0], bd = 1e9; for (const j of P) { const d = Math.hypot((j & 1 ? W : 0) - o.x, (j >> 1 ? H : 0) - o.y); if (d < bd) { bd = d; g = j; } }
+      if (q.t === F) { const free = [0, 1, 2, 3].filter(g => !wdCuts.some(c => c.g === g)), T = _wdTauQ(), giu = g => { if (!T) return true; const c = _wdTaoCat(g, W * 0.33, H * 0.34, q.sd), A = _wdAlienX(T); return c.d - T.x * c.nx - (T.y + 40 * u) * c.ny > 100 * u && c.d - A[0] * c.nx - A[1] * c.ny > 60 * u; }, P0 = free.filter(giu), P = P0.length ? P0 : (free.length ? free : [3]), o = _wdDich(q); let g = P[0], bd = 1e9; for (const j of P) { const d = Math.hypot((j & 1 ? W : 0) - o.x, (j >> 1 ? H : 0) - o.y); if (d < bd) { bd = d; g = j; } }
         q.C = _wdTaoCat(g, W * 0.33, H * 0.34, q.sd); q.x = q.C.mx; q.y = q.C.my; playSample('ep3_whoosh', 0.8, 0.6); }
       if (q.t === I) { const C = q.C, L = _wdAll().sort((a, b) => (a.team === q.f.team) - (b.team === q.f.team)); wdCuts.push(C); if (wdCuts.length > 4) wdCuts.shift();
         for (const o of L) { const v = o.x * C.nx + o.y * C.ny - C.d, s = o.size || 20, xa = C.nx * 200 + o.x, ya = C.ny * 200 + o.y; if (v > -s * 0.5) _wdHit(q, o, WD.GUOM, xa, ya, 3.2, 0.2); else if (v > -s - 52 * u) _wdHit(q, o, WD.GUOM2, xa, ya, 3, 0); else if (Math.hypot(o.x - q.x, o.y - q.y) < 235 * u) _wdHit(q, o, WD.GUOM3, xa, ya, 2, 0); }
         _wdFx({ k: 'no', x: q.x, y: q.y, R: 150 * u, C: WD_LUCI, T: 44 }); _wdVang(q.x, q.y, 16, 5, 16, q.sd); playSample('wd_smash', 1); playSample('wg_blade_impact', 0.9, 1.1); playSample('gf_fire', 0.5, 1.4); addShake(18, 22); }
       return q.t < I + _wdT(1.5); },
-    under(q) { const I = _wdImp(), k = _wdK(q.t, 2, 16) * (1 - _wdK(q.t, I + 6, I + 40)); if (k > 0) { const w = W * 1.04, h = H * 0.5, ph = q.cl.map(c => (q.t - _wdT(c)) / 60); let fl = 0, n = 0; ph.forEach((p, i) => { if (p >= 0) { fl = Math.max(fl, Math.exp(-p * 9)); n = i; } });
+    under() {},
+    sky(q, K) { const I = _wdImp(), k = _wdK(q.t, 2, 16) * (1 - _wdK(q.t, I + 6, I + 40)); if (k > 0) { const w = K.w * 1.1, h = K.cao * 1.12, ph = q.cl.map(c => (q.t - _wdT(c)) / 60); let fl = 0, n = 0; ph.forEach((p, i) => { if (p >= 0) { fl = Math.max(fl, Math.exp(-p * 9)); n = i; } });
         const nx = [0.38, 0.6, 0.5][n], ny = [0.62, 0.72, 0.6][n], c0 = _wdT(q.cl[Math.min(2, ph.findIndex(p => p < 0) < 0 ? 2 : ph.findIndex(p => p < 0))]), r = q.t > _wdT(q.cl[2]) ? 0.1 : _wdC((c0 - q.t) / 16, 0, 1) * 0.3 + 0.03, m = [0.38, 0.6, 0.5][Math.max(0, Math.min(2, ph.findIndex(p => p < 0) < 0 ? 2 : ph.findIndex(p => p < 0)))];
-        _wdSh('TROI', WD_TROI_FS, W / 2, h * 0.5 - 8 * _wdU(), w, h, { t: q.t / 60 + q.sd, k, fl, ar: w / h, a: [m - r, 0.68 + r * 0.3], b: [m + r, 0.66 - r * 0.2], m: [nx, ny] }, null, 0, 600); } },
+        _wdSh('TROI', WD_TROI_FS, W / 2, K.top + h * 0.47, w, h, { t: q.t / 60 + q.sd, k, fl, ar: w / h, a: [m - r, 0.68 + r * 0.3], b: [m + r, 0.66 - r * 0.2], m: [nx, ny] }, null, 0, 760); } },
     over(q) { const I = _wdImp(), F = _wdT(WD.IMP_S - 0.34), u = _wdU(), h = 470 * u, w = h * 0.247; if (!q.C || q.t < F) return; const k = _wdK(q.t, F, I), d = (1 - k * k) * 700 * u, rot = (q.C.g & 1 ? -1 : 1) * 0.13, a = 1 - _wdK(q.t, I + _wdT(1.05), I + _wdT(1.5)), cs = Math.cos(rot), sn = Math.sin(rot);
       const tip = 0.5 * h - (q.t >= I ? 34 * u : 0), cx = q.x + sn * tip + sn * d, cy = q.y - cs * tip - cs * d; ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.6);
       if (q.t >= I) { ctx.beginPath(); ctx.rect(-W, -H * 2, W * 3, H * 2 + q.y + 4 * u); ctx.clip(); }   // mũi gươm ngập dưới sàn
@@ -175,14 +194,14 @@ const WD_EV = {
   // 🎃 TÀU LƯỢN RẢI BÍ NGÔ
   bi: { init() { return { bom: [], ys: [], s: Math.random() < 0.5 ? 1 : -1 }; },
     tick(q) { const t = q.t - _wdT(0.55), N = _wdT(0.95), G = _wdT(0.3), u = _wdU(); if (q.t === 6) playSample((q.f._wd.bi = (q.f._wd.bi || 0) + 1) % 2 ? 'wd_laugh' : 'wd_sci', 0.95);
-      for (let p = 0; p < 2; p++) { const t0 = p * (N + G), s = p ? -q.s : q.s; if (t === t0) { q.ys[p] = H * (p ? 0.62 : 0.24); q.p = p; playSample('wd_plane', 0.5, 1.2); }
-        if (t >= t0 && t <= t0 + N) { const k = (t - t0) / N; q.gx = s > 0 ? -90 * u + (W + 180 * u) * k : W + 90 * u - (W + 180 * u) * k; q.gy = q.ys[p] - 40 * u + Math.sin(k * 5 + p) * 12 * u; q.gs = s;
+      for (let p = 0; p < 2; p++) { const t0 = p * (N + G), s = p ? -q.s : q.s; if (t === t0) { const K = _wdKhung(); q.ys[p] = K.top + K.cao * (p ? 0.44 : 0.22); q.p = p; playSample('wd_plane', 0.5, 1.2); }
+        if (t >= t0 && t <= t0 + N) { const k = (t - t0) / N; q.gx = s > 0 ? -90 * u + (W + 180 * u) * k : W + 90 * u - (W + 180 * u) * k; q.gy = q.ys[p] + Math.sin(k * 5 + p) * 12 * u; q.gs = s;
           for (let i = 0; i < 4; i++) if (t === t0 + Math.round(N * (0.2 + 0.2 * i))) { const o = _wdDich(q), nx = _wdC(q.gx, 30 * u, W - 30 * u), y = _wdC(Math.abs(o.x - nx) < 130 * u ? o.y + (o.vy || 0) * 16 : (p ? 0.74 : 0.3) * H + (Math.random() - 0.5) * 110 * u, 40 * u, H - 34 * u); q.bom.push({ x0: q.gx, y0: q.gy, x: _wdC(nx + s * 34 * u, 30 * u, W - 30 * u), y, t: 0, sd: q.sd + p * 4 + i }); } }
         else if (q.p === p && t > t0 + N) q.gx = null; }
-      const R0 = _wdT(0.34), R1 = R0 + _wdT(0.3); for (const b of q.bom) { b.t++; if (b.t === R0) playSample('bonk', 0.2, 0.2); if (b.t === R1) { q.hit = new Set(); _wdVung(q, b.x, b.y, 60 * u, WD.BI, WD.BI * 0.75, 2.2, 0); _wdFx({ k: 'no', x: b.x, y: b.y, R: 92 * u, C: WD_BIN, T: 38 }); wdMarks.push({ k: 'chay', x: b.x, y: b.y, r: 30 * u, sd: b.sd }); if (wdMarks.length > 26) wdMarks.shift(); playSample('kn_explode_crunch', 0.55, 0.7); addShake(6, 7); } }
+      const R0 = _wdT(0.5), R1 = R0 + _wdT(0.3); for (const b of q.bom) { b.t++; if (b.t === R0) playSample('bonk', 0.2, 0.2); if (b.t === R1) { q.hit = new Set(); _wdVung(q, b.x, b.y, 60 * u, WD.BI, WD.BI * 0.75, 2.2, 0); _wdFx({ k: 'no', x: b.x, y: b.y, R: 92 * u, C: WD_BIN, T: 38 }); wdMarks.push({ k: 'chay', x: b.x, y: b.y, r: 30 * u, sd: b.sd }); if (wdMarks.length > 26) wdMarks.shift(); playSample('kn_explode_crunch', 0.55, 0.7); addShake(6, 7); } }
       q.bom = q.bom.filter(b => b.t < R1); return t < 2 * N + G + 6 || q.bom.length > 0; },
-    under(q) { const u = _wdU(); if (q.gx != null) _wdBong(q.gx, q.gy + 92 * u, 62 * u, 0.34); for (const b of q.bom) _wdBong(b.x, b.y + 13 * u, 19 * u, 0.5 * _wdK(b.t, 0, _wdT(0.34))); },
-    over(q) { const u = _wdU(), R0 = _wdT(0.34), R1 = R0 + _wdT(0.3);
+    under(q) { const u = _wdU(); for (const b of q.bom) _wdBong(b.x, b.y + 13 * u, 19 * u, 0.5 * _wdK(b.t, 0, _wdT(0.5))); },
+    over(q) { const u = _wdU(), R0 = _wdT(0.5), R1 = R0 + _wdT(0.3);
       for (const b of q.bom) { const k = _wdK(b.t, 0, R0), x = b.x0 + (b.x - b.x0) * k, y = b.y0 + (b.y - b.y0) * k * k - Math.abs(Math.sin(_wdK(b.t, R0, R1) * 6.28)) * 7 * u * (1 - _wdK(b.t, R0, R1)), s = 34 * u, g = b.t > R0 && (b.t % 6 < 3); if (!_wdOk(WD_IMG.PUMPKIN)) continue;
         ctx.save(); ctx.translate(x, y); ctx.rotate((1 - k) * 2.4 * (b.sd & 1 ? 1 : -1)); ctx.drawImage(WD_IMG.PUMPKIN, -s * 0.48, -s / 2, s * 0.96, s); if (g) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.7; ctx.drawImage(WD_IMG.PUMPKIN, -s * 0.48, -s / 2, s * 0.96, s); } ctx.restore(); }
       if (q.gx != null && _wdOk(WD_IMG.GLIDER)) { const w = 172 * u, h = w * 0.303; ctx.save(); ctx.translate(q.gx, q.gy); ctx.scale(q.gs, 1); ctx.rotate(0.05 + Math.sin(q.t * 0.16) * 0.05); ctx.save(); ctx.rotate(-Math.PI / 2); _wdSh('CHAY', WD_CHAY_FS, -h * 0.02, -w * 0.4, 34 * u, 110 * u, { t: tick / 30, len: 0.75, sd: q.sd, al: 0.95, dir: [0, 1], c0: WD_BIN[0], c1: WD_BIN[1], c2: [0.5, 0.12, 0.02] }, _wdVoi()); ctx.restore(); ctx.drawImage(WD_IMG.GLIDER, -w / 2, -h / 2, w, h); ctx.restore(); } } },
@@ -205,30 +224,32 @@ const WD_EV = {
       const cx = q.x, cy = q.y - h * 0.3 - d, rx = cx + Math.sin(rot) * h * 0.46, ry = cy - Math.cos(rot) * h * 0.46, cang = q.ke === 1 ? _wdC(Math.cos(q.a) * 0.8, -0.8, 0.8) : rot * 0.3; _wdXich(rx, ry, rx + Math.sin(cang) * 760 * u, ry - Math.cos(cang) * 760 * u);
       if (_wdOk(WD_IMG.ANCHOR)) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.drawImage(WD_IMG.ANCHOR, -w / 2, -h / 2, w, h); ctx.restore(); } } },
   // 👁️ CON MẮT TRÊN TRỜI
-  mat: { init() { return { ex: W / 2, ey: H * 0.2 }; },
+  mat: { init() { const K = _wdKhung(), h = Math.min(W * 0.96 * 0.5, K.cao * 0.62); return { ex: W / 2, ey: K.top + h * 0.5 + 4 * _wdU(), h }; },   // cỡ + chỗ mắt chốt lúc trời nứt
     tick(q) { const u = _wdU(), S0 = _wdT(0.95), S1 = S0 + _wdT(WD.SO_S), S2 = S1 + _wdT(0.95); if (q.t === _wdT(0.12)) playSample('wd_braam', 0.9); if (q.t === _wdT(0.2)) addShake(7, 26);
       if (q.t === S0) { playSample('ch_fear' in AUDIO_SAMPLES ? 'ch_fear' : 'thunder_big', 0.35, 0.8); for (const o of fighters) if (_wdSong(o) && !(typeof _ccImmune === 'function' && _ccImmune(o)) && !HR_IMMUNE.has(o.type)) { o._wdSo = S1 - S0 + _wdT(0.95); o._wdSoX = o.x; o._wdSoY = o.y; } }
       if (q.t === S1) { playSample('gf_fire', 0.7, 1.2); playSample('king_laser', 0.6); addShake(9, 50); q.hit = new Set(); q.s = Math.random() < 0.5 ? 1 : -1; }
-      if (q.t >= S1 && q.t < S2) { const k = (q.t - S1) / (S2 - S1), a0 = Math.PI + 0.5, a1 = -0.5, a = q.s > 0 ? a0 + (a1 - a0) * k : a1 + (a0 - a1) * k; q.pa = q.a == null ? a : q.a; q.a = a; const lo = Math.min(q.pa, a) - 0.02, hi = Math.max(q.pa, a) + 0.02;
+      if (q.t >= S1 && q.t < S2) { const k = (q.t - S1) / (S2 - S1), a1 = Math.atan2(-q.ey - 30 * u, W / 2 + 60 * u), a0 = Math.PI - a1, a = q.s > 0 ? a0 + (a1 - a0) * k : a1 + (a0 - a1) * k; q.pa = q.a == null ? a : q.a; q.a = a; const lo = Math.min(q.pa, a) - 0.02, hi = Math.max(q.pa, a) + 0.02;
         for (const o of _wdAll().sort((x, y) => (x.team === q.f.team) - (y.team === q.f.team))) { if (q.hit.has(o)) continue; const dx = o.x - q.ex, dy = o.y - q.ey, d = Math.hypot(dx, dy), w = Math.atan2((o.size || 20) * 0.5, Math.max(30, d)); let b = Math.atan2(dy, dx); if (b < -1.5) b += 6.2832; if (d < 50 * u || (b + w >= lo && b - w <= hi)) { q.hit.add(o); o._wdSo = 0; _wdHit(q, o, WD.MAT, q.ex, q.ey, 2.6, 0); _wdFx({ k: 'no', x: o.x, y: o.y, R: 80 * u, C: [[1, 1, 1], [0.45, 0.85, 1], [0.12, 0.16, 0.34]], T: 32 }); playSample('kn_explode_crunch', 0.5, 0.6); } } }
-      if (q.t === S2) { for (const o of fighters) o._wdSo = 0; const F = 0.86; wdMarks.push({ k: 'quet', x: q.ex, y: q.ey, r: H * 0.5 * F, sd: q.sd }); }
+      if (q.t === S2) { for (const o of fighters) o._wdSo = 0; wdMarks.push({ k: 'quet', x: q.ex, y: q.ey, r: H * 0.5 - q.ey, sd: q.sd }); }
       return q.t < S2 + _wdT(0.45); },
     under(q) { const u = _wdU(), S0 = _wdT(0.95), S1 = S0 + _wdT(WD.SO_S), S2 = S1 + _wdT(0.95), o = Math.pow(_wdK(q.t, 8, _wdT(0.75)), 0.7) * (1 - _wdK(q.t, S2 + 4, S2 + _wdT(0.42))); if (o <= 0.01) return;
-      ctx.save(); ctx.globalAlpha = 0.5 * o; ctx.fillStyle = '#080514'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(0, 0, W, H, FLOOR_R * u); else ctx.rect(0, 0, W, H); _wdClipFill(); ctx.restore();
+      ctx.globalAlpha = 0.5 * o; ctx.fillStyle = '#080514'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(0, 0, W, H, FLOOR_R * u); else ctx.rect(0, 0, W, H); _wdClipFill(); },
+    sky(q, K) { const u = _wdU(), S0 = _wdT(0.95), S1 = S0 + _wdT(WD.SO_S), S2 = S1 + _wdT(0.95), o = Math.pow(_wdK(q.t, 8, _wdT(0.75)), 0.7) * (1 - _wdK(q.t, S2 + 4, S2 + _wdT(0.42))); if (o <= 0.01) return;
+      if (!K.trong) { ctx.save(); ctx.globalAlpha = 0.5 * o; ctx.fillStyle = '#080514'; ctx.fillRect(W / 2 - K.w * 2, -_viewH * 2, K.w * 4, _viewH * 5); ctx.restore(); }
       let nx = 0, ny = -0.05; if (q.a != null && q.t >= S1) { nx = Math.cos(q.a) * 0.42; ny = -Math.max(0, Math.sin(q.a)) * 0.2; } else if (q.t > S0) { nx = Math.sin((q.t - S0) * 0.09) * 0.3; }
-      const w = W * 0.92, h = w * 0.5; _wdSh('MAT', WD_MAT_FS, q.ex, q.ey, w, h, { t: q.t / 60 + q.sd, o: o * (1 - 0.92 * Math.exp(-Math.pow((q.t - S0 + 12) / 3.2, 2))), ar: 2, nong: _wdK(q.t, S1 - 14, S1) * (1 - _wdK(q.t, S2, S2 + 10)), nh: [nx, ny] }, null, 0, 760); },
-    over(q) { const S0 = _wdT(0.95), S1 = S0 + _wdT(WD.SO_S), S2 = S1 + _wdT(0.95), u = _wdU(); if (q.a == null || q.t < S1 || q.t > S2 + 8) return; const w = W * 0.92, sx = q.ex + Math.cos(q.a) * 0.42 * w * 0.25, sy = q.ey + Math.max(0, Math.sin(q.a)) * 0.05 * w, L = Math.hypot(W, H) * 1.02; ctx.save(); ctx.beginPath(); ctx.rect(-30 * u, -30 * u, W + 60 * u, H + 60 * u); ctx.clip(); _wdTia(sx, sy, sx + Math.cos(q.a) * L, sy + Math.sin(q.a) * L, 46 * u, [0.35, 0.8, 1], _wdK(q.t, S2, S2 + 8)); ctx.restore(); } },
+      const h = q.h, w = h * 2; _wdSh('MAT', WD_MAT_FS, q.ex, q.ey, w, h, { t: q.t / 60 + q.sd, o: o * (1 - 0.92 * Math.exp(-Math.pow((q.t - S0 + 12) / 3.2, 2))), ar: 2, nong: _wdK(q.t, S1 - 14, S1) * (1 - _wdK(q.t, S2, S2 + 10)), nh: [nx, ny] }, null, 0, 760); },
+    over(q) { const S0 = _wdT(0.95), S1 = S0 + _wdT(WD.SO_S), S2 = S1 + _wdT(0.95), u = _wdU(); if (q.a == null || q.t < S1 || q.t > S2 + 8) return; const w = q.h * 2, sx = q.ex + Math.cos(q.a) * 0.42 * w * 0.25, sy = q.ey + Math.max(0, Math.sin(q.a)) * 0.05 * w, L = Math.hypot(W, H - q.ey) * 1.1; ctx.save(); ctx.beginPath(); ctx.rect(-W, -_viewH * 2, W * 3, _viewH * 2 + H + 24 * u); ctx.clip(); _wdTia(sx, sy, sx + Math.cos(q.a) * L, sy + Math.sin(q.a) * L, 46 * u, [0.35, 0.8, 1], _wdK(q.t, S2, S2 + 8)); ctx.restore(); } },
 };
 function _wdClipFill() { ctx.save(); const p = new Path2D(); if (p.roundRect) p.roundRect(0, 0, W, H, FLOOR_R * _wdU()); else p.rect(0, 0, W, H); if (typeof _floorHoleClip === 'function') _floorHoleClip(); ctx.fill(p); ctx.restore(); }
 
 // ───────── ĐỒ VẼ PHỤ
 let _wdVoiC = null; function _wdVoi() { if (_wdVoiC) return _wdVoiC; const c = document.createElement('canvas'); c.width = 80; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(40, 178, 20, 18, 0, 0, 6.2832); g.fill(); return _wdVoiC = c; }   // miệng phụt
-function _wdTau(q, dy) { const u = _wdU(), t = q.t - _wdImp(), im = t >= _wdT(0.5) && !(q.ve >= 1) ? WD_IMG.POD2 : WD_IMG.POD1; if (!_wdOk(im)) return; const w = 164 * u, h = 173 * u, r = 0.07 * (1 - _wdK(q.up || 0, 0, 10)) + Math.exp(-t / 7) * Math.sin(t * 0.9) * 0.08; ctx.save(); ctx.translate(q.x, q.y + (dy || 0)); ctx.rotate(r); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
+function _wdTau(q) { const u = _wdU(), t = q.t - _wdImp(), im = t >= _wdT(0.5) ? WD_IMG.POD2 : WD_IMG.POD1; if (!_wdOk(im)) return; const w = 164 * u, h = 173 * u, r = 0.07 + Math.exp(-t / 7) * Math.sin(t * 0.9) * 0.08; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(r); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
 // 👽 Alien Cat = ảnh gốc (mèo con xanh) để nguyên; súng là món rời trước ngực, xoay đúng góc tới mục tiêu
-function _wdAlienX(q) { const u = _wdU(), k = (q.ra || 0) * (1 - (q.ve || 0)), e = k * k * (3 - 2 * k), h = (0.5 + 0.5 * e) * 108 * u; q.ax = q.x + q.dirx * 104 * u * e; return [q.ax, q.y + 16 * u + 18 * u * e - Math.sin(e * Math.PI) * 16 * u, h, e]; }
+function _wdAlienX(q) { const u = _wdU(), k = q.ra || 0, e = k * k * (3 - 2 * k), h = (0.5 + 0.5 * e) * 108 * u; q.ax = q.x + q.dirx * 104 * u * e; return [q.ax, q.y + 16 * u + 18 * u * e - Math.sin(e * Math.PI) * 16 * u, h, e]; }
 function _wdSung(q) { const [x, y, h] = _wdAlienX(q), a = q.ag == null ? (q.dirx > 0 ? 0 : Math.PI) : q.ag, g = (q.gi || 0) / 9 * h * 0.09; const sd = Math.cos(a) >= 0 ? 1 : -1; return [x + sd * h * 0.4 - Math.cos(a) * g, y + h * 0.36 + Math.sin(a) * (h * 0.1 - g), a, h * 0.72]; }
 function _wdNong(q) { const [x, y, a, w] = _wdSung(q); return [x + Math.cos(a) * w * 0.5, y + Math.sin(a) * w * 0.5]; }
-function _wdAlien(q) { if (!_wdOk(WD_IMG.ALIEN) || q.ve >= 1) return; const [x, y, h, e] = _wdAlienX(q), w = h * WD_IMG.ALIEN.naturalWidth / WD_IMG.ALIEN.naturalHeight, gi = (q.gi || 0) / 9, c = q.ag == null ? q.dirx : Math.cos(q.ag); ctx.save(); if (e < 0.4) ctx.globalAlpha = _wdC(e * 4, 0, 1); _wdBong(x, y + h * 0.5, w * 0.5, 0.45 * e);
+function _wdAlien(q) { if (!_wdOk(WD_IMG.ALIEN) ) return; const [x, y, h, e] = _wdAlienX(q), w = h * WD_IMG.ALIEN.naturalWidth / WD_IMG.ALIEN.naturalHeight, gi = (q.gi || 0) / 9, c = q.ag == null ? q.dirx : Math.cos(q.ag); ctx.save(); if (e < 0.4) ctx.globalAlpha = _wdC(e * 4, 0, 1); _wdBong(x, y + h * 0.5, w * 0.5, 0.45 * e);
   ctx.drawImage(WD_IMG.ALIEN, x - w / 2 - c * gi * h * 0.05, y - h / 2, w, h); if (_wdOk(WD_IMG.GUN) && e > 0.35) { const [gx, gy, a, gw] = _wdSung(q), gh = gw * WD_IMG.GUN.naturalHeight / WD_IMG.GUN.naturalWidth; ctx.translate(gx, gy); ctx.rotate(a); if (Math.cos(a) < 0) ctx.scale(1, -1); ctx.drawImage(WD_IMG.GUN, -gw / 2, -gh * 0.33, gw, gh); } ctx.restore(); }
 function _wdTia(x, y, x1, y1, w, c, k) { const L = Math.hypot(x1 - x, y1 - y); if (L < 4) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; _wdSh('TIA', WD_TIA_FS, (x + x1) / 2, (y + y1) / 2, L, w, { t: tick / 60, k, ar: L / w, c }, null, Math.atan2(y1 - y, x1 - x), 900); ctx.restore(); ctx.save(); ctx.globalAlpha = (1 - k) * 0.9; _wdSh('TIA', WD_TIA_FS, (x + x1) / 2, (y + y1) / 2, L, w * 0.7, { t: tick / 60, k, ar: L / w, c }, null, Math.atan2(y1 - y, x1 - x), 900); ctx.restore(); }
 function _wdXich(x, y, x1, y1) { const u = _wdU(), L = Math.hypot(x1 - x, y1 - y), a = Math.atan2(y1 - y, x1 - x), s = 15 * u, n = Math.ceil(L / s); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineCap = 'round';   // mắt xích: xen mặt bẹt / cạnh
@@ -251,7 +272,7 @@ function _wdDrawUnder() { if (!wdEv.length && !wdHoles.length && !wdCuts.length 
     else if (m.k === 'ray') _wdRay(m.x, m.y, m.x1, m.y1, m.sd);
     else if (m.k === 'nut') { ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (let j = 0; j < 11; j++) { let a = j / 11 * 6.2832 + _wdH(m.sd + j) * 0.4, x = m.x + Math.cos(a) * m.r * 0.85, y = m.y + Math.sin(a) * m.r * 0.7; const n = 3 + Math.floor(_wdH(m.sd + j * 9) * 3), P = [[x, y]]; for (let i = 0; i < n; i++) { a += (_wdH(m.sd + j * 13 + i) - 0.5) * 0.9; const l = m.r * (0.2 + 0.24 * _wdH(m.sd + j * 17 + i)); x += Math.cos(a) * l; y += Math.sin(a) * l * 0.85; P.push([x, y]); }
         for (const [c, w] of [[AT.rockD, 3.4], ['rgba(20,14,34,0.85)', 1.8]]) { ctx.strokeStyle = c; for (let i = 0; i < n; i++) { ctx.lineWidth = w * u * (1 - i / n * 0.75); ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[i + 1][0], P[i + 1][1]); ctx.stroke(); } } } ctx.restore(); }
-    else if (m.k === 'quet') { ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [w, c] of [[24, 'rgba(16,14,34,0.13)'], [16, 'rgba(16,14,34,0.16)'], [7, 'rgba(10,8,24,0.3)']]) { ctx.strokeStyle = c; ctx.lineWidth = w * u; ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = Math.PI * i / 48, r = m.r * (1 + 0.022 * (_wdH(m.sd + i * 3) - 0.5)); i ? ctx.lineTo(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r) : ctx.moveTo(m.x + r, m.y); } ctx.stroke(); } ctx.restore(); } }
+    else if (m.k === 'quet') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [w, c] of [[24, 'rgba(16,14,34,0.13)'], [16, 'rgba(16,14,34,0.16)'], [7, 'rgba(10,8,24,0.3)']]) { ctx.strokeStyle = c; ctx.lineWidth = w * u; ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = Math.PI * i / 48, r = m.r * (1 + 0.022 * (_wdH(m.sd + i * 3) - 0.5)); i ? ctx.lineTo(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r) : ctx.moveTo(m.x + r, m.y); } ctx.stroke(); } ctx.restore(); } }
   ctx.restore();
   // bề dày đá ở mép lỗ: chỉ mép XA (phía trên lỗ) nhìn thấy thành
   for (const h of wdHoles) { const P = _wdHoP(h), th = 17 * u; ctx.save(); _wdPath(P); ctx.clip(); ctx.beginPath(); ctx.rect(h.x - h.r * 2, h.y - h.r * 2, h.r * 4, h.r * 4); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1] + th) : ctx.moveTo(p[0], p[1] + th)); ctx.closePath(); const g = ctx.createLinearGradient(0, h.y - h.r, 0, h.y - h.r * 0.1); g.addColorStop(0, AT.rockL); g.addColorStop(1, AT.rockD); ctx.fillStyle = g; ctx.fill('evenodd'); ctx.restore(); ctx.save(); _wdPath(P); ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(24,16,40,0.8)'; ctx.lineWidth = 1.8 * u; ctx.stroke(); ctx.restore(); }
@@ -264,7 +285,8 @@ function _wdDrawUnder() { if (!wdEv.length && !wdHoles.length && !wdCuts.length 
     if (c.t < 75 && c.slab) { const k = c.t / 75, d = c.t * c.t * 0.062 * u; ctx.save(); ctx.globalAlpha = 1 - _wdK(c.t, 42, 75); ctx.translate(c.cx + c.nx * c.t * 0.5 * u, c.cy + d); ctx.rotate((c.g & 1 ? 1 : -1) * k * 0.4); ctx.scale(1 - 0.3 * k, 1 - 0.3 * k); ctx.translate(-c.cx, -c.cy); ctx.drawImage(c.slab.c, -c.slab.M, -c.slab.M, c.slab.w, c.slab.h); ctx.restore(); }   // góc sàn rơi xuống
     if (c.t < 190) { const a = 1 - _wdK(c.t, 120, 190), PX = 26 * u, x0 = Math.min(c.A[0], c.B[0]) - PX, y0 = Math.min(c.A[1], c.B[1]), w = Math.abs(c.A[0] - c.B[0]) + PX * 2, h = Math.abs(c.A[1] - c.B[1]), T = 46 * u; if (!c.lc) { const q = c.lc = document.createElement('canvas'); q.width = 300; q.height = Math.round(300 * (h + T) / w); const g = q.getContext('2d'), s = 300 / w; g.strokeStyle = '#fff'; g.lineWidth = 7 * u * s; g.beginPath(); g.moveTo((c.A[0] - x0) * s, (c.A[1] - y0 + T) * s); g.lineTo((c.B[0] - x0) * s, (c.B[1] - y0 + T) * s); g.stroke(); }
       _wdSh('CHAY', WD_CHAY_FS, x0 + w / 2, y0 - T + (h + T) / 2, w, h + T, { t: tick / 60, len: 0.27, lat: 0.12, sd: c.sd, al: a, dir: [0, 1], c0: WD_LUCI[0], c1: WD_LUCI[1], c2: WD_LUCI[2] }, c.lc); } }   // mép chém còn cháy
-  for (const q of wdEv) { ctx.save(); WD_EV[q.k].under(q); ctx.restore(); } }
+  for (const q of wdEv) { ctx.save(); WD_EV[q.k].under(q); ctx.restore(); }
+  if (!_camActive()) _wdSky(); }
 function _wdPath(P) { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
 function _wdDrawOver() { if (!wdEv.length && !wdFx.length) return; const u = _wdU();
   for (const q of wdEv) { ctx.save(); WD_EV[q.k].over(q); ctx.restore(); }

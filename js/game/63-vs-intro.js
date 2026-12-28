@@ -341,6 +341,7 @@ function _bounceFighters(){
   for(const s of btcCats){ if(!s.dead && s.hp>0) _bodies.push(s); }     // 🐱 mèo của Battle Cat
   for(const s of cdvPlants){ if(!s.dead && s.hp>0) _bodies.push(s); }   // 🌱 cây Crazy Dave Cat = vật cản tại chỗ (chặn cả 2 phe)
   _cdgBlockBodies(_bodies);   // 🐶🗼 thân phình to của Chonky chặn cứng, không cho xuyên qua
+  _wdBodies(_bodies);    // 🛸👽 tàu + Alien Cat của Willem Dafoe đậu lại tới hết trận: vật cản cứng (js/willemdafoe.js)
   _gcmBodies(_bodies);   // 🪖 lính / xe tăng bìa của German Cat: chặn đường như meme (js/germancat.js)
   for(let a=0;a<_bodies.length;a++) for(let b=a+1;b<_bodies.length;b++){
     const f1=_bodies[a], f2=_bodies[b];
