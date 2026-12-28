@@ -17,7 +17,7 @@ const AZ_COUNT=[[16.40,1,0],[16.64,2,0],[16.88,3,0],[17.20,4,0],[17.28,5,0],[18.
 const AZ_COUNT_WIN=[[16.3,17.5],[18.05,19.05],[19.7,20.75]];   // đang đếm thì nhịp thường nhường cho con số
 const AZ_HAND=[[-0.33,-0.30],[0.20,-0.22],[-0.36,-0.07]];       // vị trí bàn tay đếm của từng lượt (tỉ lệ theo khung hình, chưa lật)
 const AZ_V=Array.from({length:AZ_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._azv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/azel/AZ_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
-const AZ_D={big:27,x:25,fan:23,xoay:19,dem:17,cat:29,hoa:31}, AZ_BAO=0.42, AZ_CAT_TU=14.5;   // dame từng đội hình · vạch báo trước nhát chém ngang sân (giây trong clip)
+const AZ_D={chem:20,cat:30}, AZ_BAO=0.42, AZ_CAT_TU=14.5;   // (anh 28/12 "các đòn giống nhau xài chung dame") mọi lưỡi chém bay = chem, nhát ngang cả sân = cat · vạch báo trước nhát chém ngang sân (giây trong clip)
 const AZ_VS_BX=0.6;   // ≈ −4.4 dB
 let azFx=[];
 const _azAllAudio=new Set();
@@ -57,14 +57,14 @@ function _azQuat(f,x,y,a,n,ho,o){ const hit=new Set(); for(let i=0;i<n;i++){ con
 function _azAttack(f,bt,strong){ const n=f._azNv=(f._azNv||0)+1, e=_azTarget(f), y0=f.y-f.size*0.1;
   if(strong){   // 🌸 bass drop: hoa chém toả 10 hướng, mỗi vòng xoay lệch vòng trước
     azFx.push({k:'drop',x:f.x,y:f.y,t:0,T:20,R:120,owner:f}); addShake(7,10);
-    _azQuat(f,f.x,y0,n*0.31,10,Math.PI/5,{R:50,sp:5.6,c:1,d:AZ_D.hoa,kb:9}); return; }
+    _azQuat(f,f.x,y0,n*0.31,10,Math.PI/5,{R:50,sp:5.6,c:1,d:AZ_D.chem,kb:9}); return; }
   if(!e || bt>AZ_CAT_TU) return;   // từ 14.5s: chém ngang sân (_azCatNgang) lo
   const a=Math.atan2(e.y-y0,e.x-f.x);
-  if(bt<5) _azQuat(f,f.x,y0,a,1,0,{R:104,sp:8.5,c:n%2,d:AZ_D.big});
+  if(bt<5) _azQuat(f,f.x,y0,a,1,0,{R:104,sp:8.5,c:n%2,d:AZ_D.chem});
   else if(bt<10){ const R=74, k=R*0.95, hit=new Set();   // ✕ 2 lưỡi từ 2 bên bắt chéo ngay chỗ địch
-    for(const sg of [-1,1]){ const x=f.x-Math.sin(a)*k*sg, y=y0+Math.cos(a)*k*sg; _azLuoi(f,{x,y,a:Math.atan2(e.y-y,e.x-x),R,sp:8,c:sg>0?1:0,d:AZ_D.x,hit}); } }
-  else if(bt<12.1) _azQuat(f,f.x,y0,a,3,0.5,{R:66,sp:7.6,c:n%2,d:AZ_D.fan});
-  else { if(!(bt-(f._azXt||-9)<1)) f._azXa=a; f._azXt=bt; f._azXa+=0.36; _azQuat(f,f.x,y0,f._azXa-0.36,4,Math.PI/2,{R:50,sp:6,c:n%2,d:AZ_D.xoay}); }   // 🌀 xoáy 4 cánh
+    for(const sg of [-1,1]){ const x=f.x-Math.sin(a)*k*sg, y=y0+Math.cos(a)*k*sg; _azLuoi(f,{x,y,a:Math.atan2(e.y-y,e.x-x),R,sp:8,c:sg>0?1:0,d:AZ_D.chem,hit}); } }
+  else if(bt<12.1) _azQuat(f,f.x,y0,a,3,0.5,{R:66,sp:7.6,c:n%2,d:AZ_D.chem});
+  else { if(!(bt-(f._azXt||-9)<1)) f._azXa=a; f._azXt=bt; f._azXa+=0.36; _azQuat(f,f.x,y0,f._azXa-0.36,4,Math.PI/2,{R:50,sp:6,c:n%2,d:AZ_D.chem}); }   // 🌀 xoáy 4 cánh
 }
 // 〰️➖ chém ngang sân: vạch mờ báo trước đường chém (đón đầu địch), đúng nhịp thì chém. bt>27: chém chữ X
 function _azCatNgang(f,bt,L){ const e=_azTarget(f); if(!e) return; const n=f._azNv=(f._azNv||0)+1, m=(e.size||20), px=Math.max(m,Math.min(W-m,e.x+(e.vx||0)*L*0.6)), py=Math.max(m,Math.min(H-m,e.y+(e.vy||0)*L*0.6)), hit=new Set(), a0=n*2.4;
@@ -74,7 +74,7 @@ function _azCountShot(f,n,round){
   const e=_azTarget(f); const S=f._lastSprite, fl=S?S.fl:false, dw=S?S.dw:f.size*2*AZ_FR_K, dh=S?S.dh:dw/2.37;
   const hp=AZ_HAND[round], hx=f.x+(fl?-hp[0]:hp[0])*dw, hy=f.y+hp[1]*dh;
   azFx.push({k:'pop',x:hx,y:hy,t:0,T:22,n,owner:f});
-  _azQuat(f,f.x,f.y-f.size*0.1,e?Math.atan2(e.y-f.y+f.size*0.1,e.x-f.x):(fl?Math.PI:0),n,0.42,{R:58,sp:7,c:n%2,d:AZ_D.dem});
+  _azQuat(f,f.x,f.y-f.size*0.1,e?Math.atan2(e.y-f.y+f.size*0.1,e.x-f.x):(fl?Math.PI:0),n,0.42,{R:58,sp:7,c:n%2,d:AZ_D.chem});
 }
 function _azTrung(e,u,f){ e.hit.add(u); _azHit(u,e.d,f); azFx.push({k:'hit',id:++_azId,x:u.x,y:u.y,t:0,T:12,c:e.c,a:e.k==='cat'?e.a:e.a+Math.PI/2+(e.flip>0?0.5:-0.5)});
   if(e.kb && !u.dead && fighters.includes(u)){ u.vx=(u.vx||0)+Math.cos(e.a)*e.kb; u.vy=(u.vy||0)+Math.sin(e.a)*e.kb; } }
