@@ -4,7 +4,7 @@
 // thì 2 cái van gắn ở GIỮA tường trái + phải TỪ TỪ nhô ra (camera lùi ra cho thấy cả 2 bên tường) (thân van đen, vô-lăng đỏ, y kiểu van
 // công nghiệp) và xả khí độc: cả sàn phủ sương xanh lá mỏng, thỉnh thoảng cuộn lên từng đám như mây, thỉnh
 // thoảng có đầu lâu bay lên. Khí làm MỌI meme + summon trong sàn (trừ chính Catler) ăn 10 dame mỗi 0.5s, và
-// mỗi giây địch có 15% đứng hình + ho 1s (rung người y Cough Cat, không có sao choáng trên đầu).
+// mỗi giây MỌI thứ có máu trong sàn (meme + mọi loại triệu hồi, trừ chính Catler — anh 28/12) có 15% đứng hình + ho 1s (rung người y Cough Cat, không có sao choáng trên đầu).
 const FK_GAS_DMG=10, FK_GAS_CD=30, FK_COUGH_P=0.15, FK_COUGH_T=60;
 const FK_CAT_IMG=new Image(); FK_CAT_IMG.src='assets/img/feuerkatze/FK_CAT_IMG.webp';   // 🐈 2 con mèo đứng ngoài sân mở van (ảnh gốc quay sang PHẢI)
 // 🐾 TAY RỜI (anh 28/12 "giơ tay chéo lên, làm thành tay tách rời xong thò ra còn hay hơn hình liền"): miếng tay cắt từ ảnh thật, bật chéo ra từ SAU người như lò xo rồi thụt vào.
@@ -70,6 +70,7 @@ function _fkTick(){
   // cơn ho: đếm lùi cho mọi đơn vị đang ho
   for(const o of fighters){ if(o._fkCough>0) o._fkCough--; if(o._fkSaluteNow>0) o._fkSaluteNow--; }
   for(const _arr of _hpSummonArrays()) for(const u of _arr) if(u._fkCough>0) u._fkCough--;
+  _fkHoTick();
   if(!f){ if(_fkGasA<0.02){ fkPuffs.length=0; fkWisps.length=0; } _fkDmgT=0; _fkSecT=0; }
   if(f){
     // 💨 đám khí cuộn ra từ 2 miệng van rồi loang khắp sàn
@@ -97,15 +98,16 @@ function _fkTick(){
       for(const o of fighters){ if(o.dead||o===f) continue; o.takeDamage(FK_GAS_DMG, f, false, true, '☠️', null, true); }
       for(const _arr of _hpSummonArrays()) for(const u of _arr){ if(u.dead||u.hp<=0) continue; _summonTakeDamage(u, FK_GAS_DMG, f, false, true, '☠️', true); }
     }
-    // 😷 mỗi 1s: địch 15% đứng hình + ho 1s
+    // 😷 mỗi 1s: có máu là có 15% đứng hình + ho 1s (y luật dame khí: tất cả, trừ chính Catler)
     if(++_fkSecT>=60){
       _fkSecT=0;
       const _vic=[];
-      for(const o of fighters){ if(!o.dead && o.team!==f.team) _vic.push(o); }
-      for(const _arr of _hpSummonArrays()) for(const u of _arr){ if(!u.dead && u.hp>0 && u.team!==f.team && u.stun!==undefined) _vic.push(u); }
+      for(const o of fighters){ if(!o.dead && o!==f) _vic.push(o); }
+      for(const _arr of _hpSummonArrays()) for(const u of _arr){ if(!u.dead && u.hp>0) _vic.push(u); }
       for(const o of _vic){
         if(Math.random()>=FK_COUGH_P) continue;
-        o.stun=Math.max(o.stun||0, FK_COUGH_T); o._fkCough=FK_COUGH_T;
+        if(!_fkTuDung(o)) o.stun=Math.max(o.stun||0, FK_COUGH_T);
+        o._fkCough=FK_COUGH_T;
         spawnPoisonParticles(o.x, o.y-(o.size||20)*0.4, 5);
         if(_fkCoughSfxCD<=0){
           _fkCoughSfxCD=22;
@@ -131,6 +133,54 @@ function _fkTick(){
     p.vx*=0.985; p.vy=p.vy*0.985+Math.sin((p.life+p.sd)/38)*0.035;
     if(p.life>=p.max) fkPuffs.splice(i,1);
   }
+}
+// 😷 HO cho mọi thứ có máu. Mấy loại quân này vòng cập nhật riêng không đọc stun → _fkHoDung() chặn cả vòng của nó (đứng im, không đánh, đồng hồ dừng).
+let fkHoi=[];
+const _fkTuDung=u=>u._tank ? false : commanderSoldiers.includes(u)||germanSoldiers.includes(u)||dogeKnights.includes(u)||mewingStatues.includes(u)||dogeClones.includes(u)||capybaraKnives.includes(u)||rfHands.includes(u);
+function _fkHoDung(u){
+  if(!((u._fkCough||0)>0) || (u.owner && u.owner._cbSucking)) return false;
+  u.flash=Math.max(0,(u.flash||0)-1);
+  if(u.type==='germansoldier' || commanderSoldiers.includes(u) || dogeKnights.includes(u)) if((u.burn||0)>0 && --u.burn%20===0) _dmgSoldier(u,10,'#4ade80',undefined,undefined,true);   // đang ho vẫn cháy như thường
+  return true;
+}
+const _fkHoNhip=u=>{ const c=(FK_COUGH_T-u._fkCough)%20; return c<4 ? c/4 : Math.max(0,1-(c-4)/9); };   // 3 cú ho trong 1s: giật nhanh, về chậm
+function _fkHoGhim(){   // chạy SAU mọi lực đẩy của tick
+  for(const arr of _hpSummonArrays()) for(const u of arr){
+    if(!((u._fkCough||0)>0) || u.dead || (u.owner && u.owner._cbSucking)){ if(u._fkPin){ u.x=u._fkPin[0]; u.y=u._fkPin[1]; u._fkPin=null; } continue; }
+    if(!u._fkPin) u._fkPin=[u.x,u.y]; const k=_fkHoNhip(u), r=(u.size||20)*0.13;
+    u.x=u._fkPin[0]+(u._facingRight===false?-1:1)*k*r+Math.sin(tick*2.4)*k*r*0.35; u.y=u._fkPin[1]+k*r*0.8; }
+}
+function _fkHoTick(){
+  const ho=u=>{ if(!((u._fkCough||0)>0) || u.dead || (FK_COUGH_T-u._fkCough)%20!==2) return; const f=_fkOwner(), d=u._facingRight!==undefined ? (u._facingRight?1:-1) : (f && f.x<u.x ? -1 : 1), s=u.size||20;
+    if(fkHoi.length<40) fkHoi.push({ x:u.x+d*s*0.45, y:u.y+s*0.05, d, s, t:0, sd:(tick*7+Math.round(u.x))%97 }); };
+  for(const o of fighters) ho(o); for(const arr of _hpSummonArrays()) for(const u of arr) ho(u);
+  for(let i=fkHoi.length-1;i>=0;i--) if(++fkHoi[i].t>26) fkHoi.splice(i,1);
+}
+function _fkDrawHo(){
+  for(const q of fkHoi){ const k=q.t/26, e=1-(1-k)*(1-k); for(let i=0;i<4;i++){ const h=((q.sd*(i+3)*13)%17)/17-0.5; VfxGL.puff(ctx, q.x+q.d*q.s*(0.15+e*(0.55+i*0.28)), q.y+h*q.s*0.7*e-k*q.s*0.25, q.s*(0.16+e*(0.2+i*0.05)), 0.75*(1-k), i%2?'206,255,120':'120,205,60'); } }
+}
+// 🔥☠️ LỬA BÉN KHÍ (anh 28/12 "muốn có vfx thấy rõ sự kết hợp giữa burn và khí độc"): đang cháy mà đứng trong khí → lửa cam ở gốc ăn khí hoá xanh axit ở ngọn,
+//    khí quanh người cũng bắt cháy, mỗi nhịp dame ×1.5 khí bùng ra 1 đợt rồi lịm. CHỈ là hình, dame y cũ.
+const _fkBen=u=>(u.burn||0)>0 && !u.dead && !(u.hp!==undefined && u.hp<=0) && _fkGasOn();
+const FK_CHAY_FS=`uniform float t,k,al,duoi,sd;
+  vec3 mau(float h){ vec3 c=mix(vec3(.02,.20,.05),vec3(.22,.80,.08),smoothstep(.0,.35,h)); c=mix(c,vec3(.78,1.,.16),smoothstep(.30,.58,h)); c=mix(c,vec3(1.,.62,.06),smoothstep(.56,.80,h)); return mix(c,vec3(1.,.95,.66),smoothstep(.84,1.05,h)); }
+  void main(){ vec2 p=(uv-.5)*5.2; float y=p.y+1.05, T=t+sd; vec3 col=vec3(0.); float a=0.;
+    if(duoi>.5){ vec2 g=vec2(p.x,(p.y+.35)*1.25); float r=length(g), an=atan(g.y,g.x), n=fbm(p*1.25+vec2(T*.25,-T*1.1)), n2=fbm(p*2.9+vec2(-T*.3,-T*2.4));
+      float loang=1.60+vn(vec2(an*1.6+3.,T*.5+sd))*.95; float c=smoothstep(loang+.35,loang-.75,r+(n-.5)*1.3)*smoothstep(.30,.56,n2);          // mảng khí đang cháy quanh người
+      float Rf=.60+1.95*(1.-(1.-k)*(1.-k)), f=(1.-k)*exp(-pow((r+(n-.5)*1.5+(vn(vec2(an*2.2,sd))-.5)*.9-Rf)/.34,2.))*smoothstep(.30,.62,n2);        // nhịp bùng: lưỡi lửa chạy loang lổ ra ngoài
+      float h=c*(.80-r*.20)+n2*.22+f*.55; a=clamp(c*.85+f*1.25,0.,1.); col=mau(h); a*=smoothstep(2.55,2.0,length(p)); }
+    float w=1.12+.10*sin(T*7.), n1=vn(vec2(p.x*2.1+sd,T*1.7)), n3=fbm(vec2(p.x*2.3+sd,p.y*1.35-T*2.9)); float cao=(duoi>.5?1.05:.55)+1.65*n1*n1+(1.-k)*.55;
+    float l=smoothstep(-.10,.42,cao*(1.-.30*p.x*p.x)-y+(n3-.5)*1.7)*smoothstep(w+.22,w-.30,abs(p.x)+(n3-.5)*.5)*smoothstep(-.22,.12,y+(n3-.5)*.3);
+    if(duoi<.5) l*=mix(.0,1.,smoothstep(.62,1.05,length(vec2(p.x/.98,(p.y-.12)/.95))));                                                            // chừa mặt
+    float h2=clamp(1.02-y*.42+(n3-.5)*.75,0.,1.1); vec3 c2=mau(h2); float a2=clamp(l*(1.05-y*.16),0.,1.)*.92; col=mix(col,c2,a2/(a2+a*(1.-a2)+1e-4)); a=a2+a*(1.-a2);
+    a*=al; gl_FragColor=vec4(col*a,a); }`;
+function _fkDrawBen(duoi){
+  if(!_fkGasOn() || typeof VfxGL==='undefined' || !VfxGL.shader) return; const us=[]; for(const f of fighters) if(_fkBen(f)) us.push(f);
+  for(const arr of _hpSummonArrays()) for(const u of arr) if(us.length<7 && _fkBen(u)) us.push(u);
+  const T=ctx.getTransform(), sc=Math.hypot(T.a,T.b)||1;
+  us.forEach((u,i)=>{ const z=(u._tank?46:(u.size||20))*5.2, n=Math.round(Math.max(48,Math.min(300,z*sc*0.8))), d=tick-(u._fkBung!==undefined && tick-u._fkBung<40 ? u._fkBung : tick-tick%30);
+    const im=VfxGL.shader('fk_CHAY',FK_CHAY_FS,n,n,{ t:(tick/72)%600, k:Math.min(1,Math.max(0,d/24)), al:Math.min(1,u.burn/14)*Math.min(1,_fkGasA*1.1), duoi:duoi?1:0, sd:i*3.7+(u.team||0)*1.9 }); if(!im) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); ctx.imageSmoothingEnabled=true; ctx.drawImage(im,u.x-z/2,u.y-z/2,z,z); ctx.restore(); });
 }
 let _fkFogCv=null, _fkFogFrame=0;
 // ☠️ (anh 28/12 "nâng cấp vfx domain khí gas") KHÓI KHỐI bằng shader: tràn dần từ 2 miệng van ra khắp sàn, cuộn xoáy, có mặt sáng / mặt tối,

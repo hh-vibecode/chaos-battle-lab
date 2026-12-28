@@ -964,6 +964,7 @@ function loop(){
   _esgDrawSquirtles(); // 🐢 đàn Squirtle thổi sax cùng
   _cnDrawUnder();      // 🍳 chảo khổng lồ + lửa + đồ ăn — nằm DƯỚI con bị nấu
   _fkDrawFog(true); // ☠️🟢 khói đặc dưới chân meme
+  _fkDrawBen(true); // 🔥☠️ lửa bén khí: khí quanh con đang cháy bốc lửa (dưới meme)
   _fkDrawValves();// 🔧 2 van khí độc gắn giữa tường trái/phải
   _sdDrawSky();   // 🌙 lớp tối ban đêm + trăng/mặt trời của Sus Dog — vẽ TRƯỚC meme nên meme vẫn rõ
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
@@ -1068,6 +1069,7 @@ function loop(){
       _mmWorldTick();    // 🦫 Saiyan Marmot: giữ / bắn bay / ghim tường / văng khỏi sàn — chốt vị trí SAU va chạm thân
       _cdvWorldTick();   // 🍳 mặt trời · cây · nấm nổ · mép mảng sàn 60% (SAU mọi lực đẩy)
       _mkWorldTick();    // 📡 Morse chúa tể: ghim đầu ở mép sàn + dấu Morse chạy / chạm địch
+      _fkHoGhim();       // 😷 quân triệu hồi đang ho: đứng tại chỗ, rung theo cơn ho
       _arPinAll();       // 🗿 tượng: ghim cứng sau MỌI lực của tick này
       _nlRewRec();       // 📼 Larry: chụp cả sân cho REWIND (chỉ khi có Larry)
       _gameTickAccum -= 1;
@@ -1133,7 +1135,7 @@ function loop(){
     if(s._tank){ _gcmTankUnitDraw(s); continue; }   // 📦 xe tăng bìa: chạy / bắn ở _gcmTankTick
     const sOwner = (s.owner && !s.owner.dead) ? s.owner : null;
     const sEn = fighters.find(f=>f.team!==s.team&&!f.dead);
-    if(battleFreezeTimer<=0){ // đang có ultimate (của ai đó) đóng băng màn hình → lính đứng yên, không di chuyển/bắn/gây dame
+    if(battleFreezeTimer<=0 && !_fkHoDung(s)){ // đang có ultimate (của ai đó) đóng băng màn hình → lính đứng yên, không di chuyển/bắn/gây dame
       s.animTick++; s.flash=Math.max(0,s.flash-1);
       if((s._maxwellSlowTimer||0)>0){ s._maxwellSlowTimer--; s.cooldown=Math.min(9999,(s.cooldown||0)+0.25); }
       if((s._droolSlowTimer||0)>0){ s._droolSlowTimer--; s.cooldown=Math.min(9999,(s.cooldown||0)+0.25); }
@@ -1224,7 +1226,7 @@ function loop(){
     if(s.dead || s.hp<=0){ _hitParticles(s.x,s.y,'#8d6e63',8); commanderSoldiers.splice(ci,1); continue; }
     const sOwner=s.owner;
     const sEn=fighters.find(f=>f.team!==s.team && !f.dead && f.type!=='commandercat') || fighters.find(f=>f.team!==s.team && !f.dead);
-    if(battleFreezeTimer<=0){ // đang có ultimate (của ai đó) đóng băng màn hình → lính đứng yên, không di chuyển/bắn/gây dame
+    if(battleFreezeTimer<=0 && !_fkHoDung(s)){ // đang có ultimate (của ai đó) đóng băng màn hình → lính đứng yên, không di chuyển/bắn/gây dame
       s.animTick++; s.flash=Math.max(0,s.flash-1); s.meleeCD=Math.max(0,s.meleeCD-1);
       if((s._poseTimer||0)>0){ s._poseTimer--; if(s._poseTimer<=0) s._pose=0; }
       if((s._maxwellSlowTimer||0)>0){ s._maxwellSlowTimer--; s.cooldown=Math.min(9999,(s.cooldown||0)+0.25); }
@@ -1319,7 +1321,7 @@ function loop(){
     const kOwner=k.owner;
     const kEn=fighters.find(f=>f.team!==k.team && !f.dead);
     if(k._chatTimer>0) k._chatTimer--;
-    if(battleFreezeTimer<=0){
+    if(battleFreezeTimer<=0 && !_fkHoDung(k)){
       k.animTick++; k.flash=Math.max(0,k.flash-1); k._atkTimer=Math.max(0,k._atkTimer-1); k.cooldown=Math.max(0,k.cooldown-1);
       if((k._kcRageTimer||0)>0) k._kcRageTimer--; // 👑 rage lúc King bị đánh: +35% tốc di chuyển, x2 tốc đánh (xem chỗ dùng bên dưới)
       if((k._spawnT||0)>0) k._spawnT--;
@@ -1739,7 +1741,7 @@ function loop(){
       mewingStatues.splice(mi,1);
       continue;
     }
-    if(battleFreezeTimer<=0){
+    if(battleFreezeTimer<=0 && !_fkHoDung(ms)){
       ms.flash=Math.max(0,ms.flash-1);
       let target=null, bestD=Infinity;
       for(const f of fighters){
@@ -1810,7 +1812,7 @@ function loop(){
     const dc=dogeClones[idi];
     if(dc.dead || dc.hp<=0){ spawnParticles(dc.x,dc.y,'#ffb74d',10); dogeClones.splice(idi,1); continue; }
     if(!dc.owner || dc.owner.dead){ spawnParticles(dc.x,dc.y,'#ffb74d',8); dogeClones.splice(idi,1); continue; }
-    if(battleFreezeTimer<=0){
+    if(battleFreezeTimer<=0 && !_fkHoDung(dc)){
       dc.flash=Math.max(0,dc.flash-1);
       dc._hitCD=Math.max(0,(dc._hitCD||0)-1);
       if((dc._splitFx||0)>0) dc._splitFx--;
@@ -2367,7 +2369,7 @@ function loop(){
       continue;
     }
     const ckEn=fighters.find(f=>f.team!==ck.team && !f.dead);
-    if(battleFreezeTimer<=0){
+    if(battleFreezeTimer<=0 && !_fkHoDung(ck)){
       ck.flash=Math.max(0,ck.flash-1); ck._throwCD=Math.max(0,(ck._throwCD||0)-1);
       const ckTopSpeed=(CHAR_DEFS.capybara.speed)*MOVE_MULT;   // đúng tốc độ của meme thường, không ghim cứng
       if((ck._vertBounceCount||0)>2){
@@ -4473,6 +4475,7 @@ function loop(){
   _drawSnowBursts(); // ❄️ chùm bông tuyết bung ra khi trúng bóng tuyết
   _cnDrawFront();   // 🍳 thành chảo phía trước che con bị nấu → nằm TRONG chảo
   _cnDrawOver();    // 🍳 chảo đang bay + dấu 🍳 trên đầu + chữ LET HIM COOK (tự vẽ, không qua floatTexts)
+  _fkDrawBen(); _fkDrawHo();   // 🔥☠️ lửa xanh axit liếm quanh thân · 😷 hơi ho phụt ra từ miệng
   _fkDrawFog();    // ☠️🟢 khí độc Adolf Catler — vẽ SAU meme để khí BAO TRÙM lên người, không bị meme đè lên
   _fcSatDraw(); // 🛰️ 3 vệ tinh Flying Cat
   _dcDraw();   // 🔔⛓️ chuông rung + xích quật Doorbell Chud

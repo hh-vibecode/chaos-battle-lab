@@ -148,7 +148,7 @@ function _rfCircleWall(f){
 function _rfPhase1(){
   const B=rf.boss, P=_rfPerch(); B.x=P.x; B.y=P.y; B.vx=B.vy=0;
   const u=_rfU(), memes=_rfMemes();
-  for(const h of rfHands){ if(h.dead) continue; h.flash=Math.max(0,h.flash-1); h.t--;
+  for(const h of rfHands){ if(h.dead) continue; if(_fkHoDung(h)) continue; h.flash=Math.max(0,h.flash-1); h.t--;
     const pick=()=>{ let best=null, bd=1e9; for(const m of memes){ const sideOk=h.side?m.x>W*0.4:m.x<W*0.6, d=Math.hypot(m.x-h.hx,m.y-h.hy)*(sideOk?1:1.8); if(d<bd){ bd=d; best=m; } } return best; };
     if(h.st==='idle'){ h._untarget=true; h.z+=(40*u-h.z)*0.1; h.x+=(h.hx-h.x)*0.06; h.y+=(h.hy-h.y)*0.06;
       if(h.t<=0){ const m=pick(); if(m){ h.st='charge'; h.t=RF.CHARGE_T; h.tgt=m; h.tx=m.x; h.ty=m.y; playSample('l2p_rumble',0.5,1.6); } else h.t=20; } }

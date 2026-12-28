@@ -4,7 +4,10 @@
 // Bài thứ 3 (rồi cứ 3 bài đọc trọn): hầm lớn đưa lên 1 XE TĂNG BÌA CÁC TÔNG thay 2 lính, 500 máu, chạy + bắn tới khi bị phá thì bẹp dúm. Lính + xe tăng là vật cản như meme, không ai đi xuyên.
 // f._gcm = { ph:'on'|'out', t, t2, x, base (mặt sàn dưới bục), lm (độ nâng tối đa), sl (chỗ 2 lính), ml (chỗ 2 cột loa), tank, tx, dir, bk, bt }
 const GCM = { T: 240, OUT: 26, LIFT: 64, PODW: 88, PODH: 75, MAST: 148, TANK_MOI: 3, TANK_DMG: 200, TANK_R: 70, TANKW: 112, SOLK: 1.2, TANK_CHAY: 130, TANK_TOC: 1.9, TANK_HP: 500, TANK_NAP: 200, TANK_B: 38 };
-const GCM_IMG = {}; for (const [k, p] of [['CAT', 'img/germancat/CAT'], ['POD', 'img/germancat/POD'], ['HORN', 'img/germancat/HORN'], ['FLAG', 'img/germancat/FLAG'], ['TANK', 'img/germancat/TANK'], ['BARREL', 'img/germancat/BARREL'], ['TANK_X', 'img/germancat/TANK_X'], ['HELMET', 'img/germancat/HELMET'], ['CROWD', 'img/germancat/CROWD'], ['SOL', 'avatars/germancat/skill1AvatarUrl']]) { const im = new Image(); im._noMask = true; im.src = `assets/${p}.webp`; GCM_IMG[k] = im; }
+const GCM_IMG = {}; for (const [k, p] of [['POD', 'img/germancat/POD'], ['HORN', 'img/germancat/HORN'], ['FLAG', 'img/germancat/FLAG'], ['TANK', 'img/germancat/TANK'], ['BARREL', 'img/germancat/BARREL'], ['TANK_X', 'img/germancat/TANK_X'], ['HELMET', 'img/germancat/HELMET'], ['CROWD', 'img/germancat/CROWD'], ['SOL', 'avatars/germancat/skill1AvatarUrl']]) { const im = new Image(); im._noMask = true; im.src = `assets/${p}.webp`; GCM_IMG[k] = im; }
+// 🎬 (anh 28/12 "con trong game bị méo, kiếm gif đi") KHUNG NÓI THẬT của chính clip German Cat gốc: 70 khung, 20 hình / giây, miệng khớp từng chữ với germancat_speech.
+const GCM_NOI = []; for (let i = 0; i < 70; i++) { const im = new Image(); im.src = `assets/img/germancat/noi/${String(i).padStart(2, '0')}.webp`; GCM_NOI.push(im); }
+function _gcmNoi(f) { const im = GCM_NOI[Math.min(69, Math.floor(f._gcm.t / 72 * 20))]; return im.complete && im.naturalWidth ? im : null; }
 let gcmFx = [];
 const _gcmSnd = new WeakMap();   // tiếng bài phát biểu đang đọc (để ngoài f: Larry tua ngược chụp cả f)
 // độ to THẬT của germancat_speech mỗi 0.05s (đo bằng ffmpeg) → mèo nhấp nhô đúng giọng; GCM_BEAT = [nhịp, độ mạnh] lúc gằn giọng
@@ -146,9 +149,8 @@ function _gcmLift(f) { const g = f._gcm; if (!g) return 0; const k = _gcmK(g); r
 function _gcmPose(f) {
   const g = f._gcm; if (!g) return null; const L = _gcmLift(f); if (g.ph !== 'on') return [1, 1, 0, -L, 0];
   const e = GCM_ENV[Math.floor(g.t / 72 / 0.05)] || 0.4, d = g.t - g.bt, b = d < 0 ? 0 : g.bk * Math.exp(-d / 5) * (d < 2 ? 0.7 : 1), foe = _gcmFoe(f), dir = foe && foe.x < f.x ? -1 : 1, o = _gcmE((g.t - 222) / 12);
-  const pre = Math.max(0, ...GCM_BEAT.map(([n, k]) => g.t < n && n - g.t <= 7 ? k * (1 - (n - g.t) / 8) : 0));   // vươn lên lấy đà trước cú đập bục
-  const sy = 1 + 0.05 * (e - 0.5) + 0.08 * pre - 0.16 * b + 0.05 * o;
-  return [1 - (sy - 1) * 0.6, sy, dir * 9 * o, -L + (1 - sy) * 46, 0.05 * Math.sin(g.t * 0.13) * (1 - o) + dir * (0.07 * b + 0.2 * o)];
+  // ⛔ KHÔNG co giãn thân (anh chê méo): miệng + đầu đã cử động thật trong khung hình, thân chỉ nhún theo giọng, dằn xuống lúc đập bục, chồm tới lúc ra lệnh
+  return [1, 1, -dir * 7 + dir * 8 * o, -L + 9 - 3 * (e - 0.5) + 5 * b, dir * (0.05 * b + 0.12 * o)];
 }
 function _gcmPod(f) {
   const g = f._gcm; if (!g || !_gcmOk('POD')) return; const k = _gcmK(g); if (k <= 0.01) return;

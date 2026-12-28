@@ -534,7 +534,8 @@ class Fighter {
         // đổi số ở đây sẽ đổi cho MỌI nguồn gây cháy, nên phải để từng nguồn tự đặt.
         // 🟢🔥 đang đứng trong khí độc thì lửa bén khí: dame DOT nhận vào ×1.5 (VFX lửa vẫn như thường)
         const _gasX = _fkGasOn() ? 1.5 : 1;
-        this.takeDamage(Math.round((this._burnDmg||20)*_gasX), this._burnSrc||null, false, true, '🔥', null, true);
+        const _ftN=floatTexts.length; this.takeDamage(Math.round((this._burnDmg||20)*_gasX), this._burnSrc||null, false, true, '🔥', null, true);
+        if(_gasX>1){ this._fkBung=tick; for(let _i=_ftN;_i<floatTexts.length;_i++) if(floatTexts[_i].isDmg) floatTexts[_i].color='#b8ff2e'; }   // 🔥☠️ khí bén lửa: bùng 1 nhịp + số dame xanh axit
         this.burnTickCD=30;
         spawnParticles(this.x,this.y,_sxBlueBurn(this)?'#64b5f6':'#ff7043',5,true); // particle LỬA (không phải độc) — lửa xanh nếu do đầu rồng Sans đốt
         // skull effect on DOT tick
@@ -5026,7 +5027,7 @@ class Fighter {
     // 🧛 VAMPIRE CAT: vừa né đòn hoá khói — mờ gần như tan biến rồi hiện lại ngay (toàn bộ khối vẽ sprite bên
     // dưới nằm trong save/restore này nên set 1 lần ở đây là đủ, không đụng gì các nhân vật khác).
     if(this.type==='vampirecat' && (this._vampSmoke||0)>0){ this._vampSmoke--; ctx.globalAlpha=0.12; }
-    const s=this.size*((this.type==='boxingcat')?1.22:(this.type==='poordog')?1.3:(this.type==='chonkydog')?1.1:(this.type==='vampirecat'&&this._vampBatForm)?1.2:(this.type==='doge'&&this.dogeBuffed)?1.1:(this.type==='germancat'&&this.germanSpeechTimer>0)?1.2:(this.type==='evillarry'&&this.actionState==='attack')?1.2:(this.type==='grumpycat'&&this._rageActive)?1.3:(this.type==='maxwell'&&(this._mwPhase==='spin'||this._mwPhase==='reveal'))?1.2:(this.type==='uiacat'&&this.oiiaSpinTimer>0)?1.265:(this.type==='capybara'&&this._cbFused)?0.9:(this.type==='capybara'&&!this._cbFused&&!this._cbIsKnife)?0.8:1)*(1-(this._rbShrinkFrac||0)); // bị Rubik Cat hút vào hố đen thì thu nhỏ dần về 0 thay vì vỡ mảnh vụn
+    const s=this.size*((this.type==='boxingcat')?1.22:(this.type==='poordog')?1.3:(this.type==='chonkydog')?1.1:(this.type==='vampirecat'&&this._vampBatForm)?1.2:(this.type==='doge'&&this.dogeBuffed)?1.1:(this.type==='germancat'&&this.germanSpeechTimer>0)?1.32:(this.type==='evillarry'&&this.actionState==='attack')?1.2:(this.type==='grumpycat'&&this._rageActive)?1.3:(this.type==='maxwell'&&(this._mwPhase==='spin'||this._mwPhase==='reveal'))?1.2:(this.type==='uiacat'&&this.oiiaSpinTimer>0)?1.265:(this.type==='capybara'&&this._cbFused)?0.9:(this.type==='capybara'&&!this._cbFused&&!this._cbIsKnife)?0.8:1)*(1-(this._rbShrinkFrac||0)); // bị Rubik Cat hút vào hố đen thì thu nhỏ dần về 0 thay vì vỡ mảnh vụn
     let scaleX=1,scaleY=1,offX=0,offY=0,rotation=0;
     if(this._bcSuckK){ const z=Math.max(0.03,1-this._bcSuckK); scaleX*=z; scaleY*=z; }
     if(this._gkHeld && this._gkHeld._gk){ const _hd=this._gkHeld._gk.dir||1, _k=this._gkSpin||0; rotation+=_hd*(Math.PI/2+Math.PI*0.5*_k*_k); }
@@ -5134,7 +5135,7 @@ class Fighter {
     if(this.type==='doorbellchud' && DC_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
     { const _fs=_fanSkillOf(this); if(_fs && _fs.noFlip) facingLeft=false; }   // ⭐ ảnh đại diện là CHỮ (chữ C của cinarmeydan): không lật gương, không thì đọc ngược
     if(this.type==='bibilabu' && this._bb && this._bb.blk>0){ const _u=(BB_BLOCK_T-this._bb.blk), _k=Math.min(1,_u/4)*Math.min(1,this._bb.blk/8); rotation+=-(facingLeft?-1:1)*0.38*_k; offY-=this.size*0.1*_k; }   // 🐕🛡️ giơ khiên = ẢNH GỐC nghiêng ngửa lên phía khiên (anh 27/11)
-    if(this._gcm && this._gcm.ph==='on') facingLeft=!shouldFaceLeft;   // 🎤 ảnh phát biểu giơ tay ở mép TRÁI → tay luôn chỉ về phía địch
+    if(this._gcm && this._gcm.ph==='on') facingLeft=!shouldFaceLeft;   // 🎤 khung nói: mặt mèo ở bên TRÁI ảnh, thân ở bên phải → mặt luôn hướng về phía địch
     if(this.type==='sans') this._sxFL=facingLeft;
     if(this.type==='gigachad' && this.attackAvatarTimer>0 && GC_PUNCH.naturalWidth && _gcBig(this)) facingLeft=this._gcPunchDir ? this._gcPunchDir<0 : shouldFaceLeft;   // khoá theo hướng cú đấm vừa tung (địch gần nhất có thể đổi giữa chừng, vd Infinity Doge tách đôi)   // 🗿 ảnh đấm đánh sang PHẢI → lật về phía địch
     if(this.type==='alottadameguy' && LD_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
@@ -5585,8 +5586,8 @@ class Fighter {
     const castingSkill3 = this.skill3AvatarTimer > 0;
 
     let img;
-    if(this._gcm && this._gcm.ph==='on' && _gcmOk('CAT')){
-      img = GCM_IMG.CAT;   // 🎤 ảnh phát biểu gốc bỏ dải bục (bục to vẽ riêng ở _gcmPod)
+    if(this._gcm && this._gcm.ph==='on' && _gcmNoi(this)){
+      img = _gcmNoi(this);   // 🎤 khung nói thật, khớp tiếng (bục vẽ riêng ở _gcmPod)
     } else if(this.type==='friendeldritch' && (this._feForm||0)>0 && FE_FORM[this._feForm-1].naturalWidth){
       img = FE_FORM[this._feForm-1];   // 🧬 form mới sau mỗi lần gầm
     } else if(this.type==='beluga' && this._blCry && !this._blLW && BL_CRY_IMG.naturalWidth){
@@ -6576,7 +6577,7 @@ class Fighter {
     if(!this.dead){
       const _dz=this.size*2.4;
       if(((this.poisonTimer||0)>0 || (this._coughPoisonTimer||0)>0 || (this._egPsn||0)>0) && debuffVfxImgs.poison) _drawDebuffFX(debuffVfxImgs.poison, this.x, this.y, _dz);
-      if(((this.burn||0)>0 || (this._fdBurnFx||0)>0) && debuffVfxImgs.burn && !_sxBlueBurn(this)) _drawDebuffFX(debuffVfxImgs.burn, this.x, this.y, _dz);
+      if(((this.burn||0)>0 || (this._fdBurnFx||0)>0) && debuffVfxImgs.burn && !_sxBlueBurn(this) && !_fkBen(this)) _drawDebuffFX(debuffVfxImgs.burn, this.x, this.y, _dz);
       // ❄️ SLOW: mọi char đang bị slow (thường / băng / sao băng Maxwell / Mlem...) → bông tuyết li ti bám quanh người
       const _isSlowed = _isSlowedU(this);
       if(_isSlowed) _drawSlowFrost(this);
@@ -6660,7 +6661,7 @@ class Fighter {
     const _egFire = this.type==='electricguitarcat' && _egOnFire(this);   // 🎸🔥 còn ≤30% máu: đàn bốc cháy (lửa cam y như bị đốt)
     const _sxFire = _sxBlueBurn(this) && !this.dead;   // 💀💙 lửa xanh lam: cháy do trúng tia đầu rồng Sans (anh 24/11: bỏ aura lửa xanh tới hết trận)
     const _hwFire = (this._holyFireT||0)>0;   // 👼🔥 đang đứng trong vùng LỬA TRẮNG của Holy Cat thiên thần
-    if(((this.burn>0 || (this._fdBurnFx||0)>0) && !debuffVfxImgs.burn) || _cgFire || _cdFire || _egFire || _hwFire || _sxFire){
+    if(((this.burn>0 || (this._fdBurnFx||0)>0) && !debuffVfxImgs.burn && !_fkBen(this)) || _cgFire || _cdFire || _egFire || _hwFire || _sxFire){
       const _bn=Date.now();
       const _ba=_cgFire ? Math.min(1,(this._cgInvT||0)/20)
               : _cdFire ? _cdFireLv
