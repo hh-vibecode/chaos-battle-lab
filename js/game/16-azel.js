@@ -2,11 +2,11 @@
 // ==================== 🎧 AZEL — BEATBOX DUBSTEP (nguyên clip YouTube phông xanh) ====================
 // Hình = NGUYÊN clip Azel beatbox (416 khung, 12.5 khung/giây, đã tách nền, đã xoá cánh cửa gỗ) · tiếng = NGUYÊN giai điệu beatbox dubstep của clip.
 // Cả nhạc lẫn hình chạy nhanh ×AZ_RATE (1.15). Khung hình chọn theo ĐÚNG vị trí đang phát của tiếng → động tác tay khớp nhịp tuyệt đối.
-// Đòn đánh = NHỊP của chính bài (80 nhịp dò sẵn từ audio — AZ_BEATS [giây trong clip, mạnh?]):
-//   0–14s  build-up tay băm băm → LƯỠI SÓNG NEON chém thẳng tới địch
-//   14–21s bắt chéo tay → lưỡi sóng · 3 lượt ĐẾM NGÓN TAY 1→5: đúng khung giơ thêm ngón nào thì con số đó bật ra TỪ BÀN TAY (AZ_COUNT)
-//   21s→   vung tay loạn xạ → sóng âm "WUB" lan tới địch
-//   nhịp MẠNH (bass) → sóng chấn động quanh người: dame vùng + hất văng + rung màn hình
+// ⚔️ (anh 28/12 "bắn ra các đòn attack kiểu nhát chém lớn, để sau thành ref của mấy game bullet hell") Mỗi NHỊP của bài (80 nhịp dò sẵn — AZ_BEATS [giây trong clip, mạnh?]) = 1 ĐỘI HÌNH NHÁT CHÉM (_azAttack):
+//   0–5s 1 lưỡi KHỔNG LỒ nhắm địch · 5–10s 2 lưỡi bắt CHÉO chữ X · 10–12s QUẠT 3 lưỡi · 12–14s XOÁY 4 cánh quay dần · 14–21s chữ X lớn
+//   3 lượt ĐẾM NGÓN TAY 1→5 (AZ_COUNT): giơ mấy ngón = quạt mấy lưỡi · 21s→ vung tay: vạch báo trước rồi CHÉM NGANG CẢ SÂN
+//   nhịp MẠNH (bass) → HOA CHÉM: 1 vòng 10 lưỡi toả ra 8 hướng, vòng sau xoay lệch vòng trước + hất văng + rung
+// 1 đội hình chỉ trúng mỗi con 1 lần (dùng chung hit); lưỡi xuyên qua địch, bay hết sân.
 // Dưới chân luôn có vòng equalizer nhảy theo nhịp. Đòn trúng cả quân triệu hồi có máu. Không có đòn đánh thường nào khác.
 // 🔇 NHẠC: mọi bản nhạc Azel nằm trong _azAllAudio — stopAllBattleMusic tắt hết; tạm dừng / ra menu / Azel chết / hết trận thì
 //    máy canh _azGuard (4 lần/giây) cũng ép dừng, và _azOff chặn không cho tự bật lại.
@@ -17,7 +17,7 @@ const AZ_COUNT=[[16.40,1,0],[16.64,2,0],[16.88,3,0],[17.20,4,0],[17.28,5,0],[18.
 const AZ_COUNT_WIN=[[16.3,17.5],[18.05,19.05],[19.7,20.75]];   // đang đếm thì nhịp thường nhường cho con số
 const AZ_HAND=[[-0.33,-0.30],[0.20,-0.22],[-0.36,-0.07]];       // vị trí bàn tay đếm của từng lượt (tỉ lệ theo khung hình, chưa lật)
 const AZ_V=Array.from({length:AZ_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._azv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/azel/AZ_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
-const AZ_HIT=14, AZ_DROP=32, AZ_DROP_R=150, AZ_SPD=8.5;
+const AZ_D={big:22,x:20,fan:18,xoay:14,dem:12,cat:24,hoa:26}, AZ_BAO=0.42;   // dame từng đội hình · vạch báo trước nhát chém ngang sân (giây trong clip)
 const AZ_VS_BX=0.6;   // ≈ −4.4 dB
 let azFx=[];
 const _azAllAudio=new Set();
@@ -29,7 +29,7 @@ function _azFrame(f){ if(_bxsDung(f)) return 48;   // 🥊 bị SMASH: khung l�
   return Math.floor(_azClipT(f)*AZ_FPS)%AZ_N; }
 function _azStartAudio(f){ if(f._azAudio || f._azOff) return; f._azT0=tick; const a=AUDIO_SAMPLES['azel_beat']?.cloneNode(); if(!a){ f._azAudio='fail'; return; }
   SND_MUSIC_BOOST.azel_beat=fighters.some(o=>o.type==='boxingcat')?AZ_VS_BX:1;   // 🎚️ (anh 24/12) đấu Boxing Cat: nhạc Azel hạ cho cân với nhạc Boxing
-  a.loop=true; a.volume=0.9; a.playbackRate=AZ_RATE; _registerBgMusic(a,0.9); _mixRoute(a); a._azOwner=f; _azAllAudio.add(a); a.play().catch(()=>{}); f._azAudio=a; f._azBi=0; f._azCi=0; f._azLast=0; }
+  a.loop=true; a.volume=0.9; a.playbackRate=AZ_RATE; _registerBgMusic(a,0.9); _mixRoute(a); a._azOwner=f; _azAllAudio.add(a); a.play().catch(()=>{}); f._azAudio=a; f._azBi=0; f._azCi=0; f._azWi=0; f._azNv=0; f._azLast=0; _azSprs(); }
 function _azStop(f){ const a=f._azAudio; if(a && a!=='fail'){ _azAllAudio.delete(a); _stopLoopAudio(a); } f._azAudio=null; f._azOff=true; }
 function _azStopAll(){ for(const f of fighters) if(f._azAudio) _azStop(f); for(const a of _azAllAudio) _stopLoopAudio(a); _azAllAudio.clear(); }
 // 🐕 máy canh: nhạc Azel chỉ được kêu khi trận đang chạy, không tạm dừng, chủ còn sống trong trận
@@ -41,50 +41,80 @@ function _azTick(f){
   _azStartAudio(f);
   const a=f._azAudio; if(a && a!=='fail' && a.paused && !isPaused && !a._mwHush) a.play().catch(()=>{});   // vừa bị máy canh dừng lúc chuyển cảnh → trận chạy tiếp thì phát tiếp
   const ct=_azClipT(f);
-  if(ct+0.05<(f._azLast||0)){ f._azBi=0; f._azCi=0; }   // clip vừa lặp lại từ đầu
+  if(ct+0.05<(f._azLast||0)){ f._azBi=0; f._azCi=0; f._azWi=0; }   // clip vừa lặp lại từ đầu
   f._azLast=ct;
   const cc=f._isHardCC();
   while((f._azBi||0)<AZ_BEATS.length && AZ_BEATS[f._azBi][0]<=ct){ const b=AZ_BEATS[f._azBi++]; if(ct-b[0]<0.3 && !cc && (b[1] || !AZ_COUNT_WIN.some(w=>b[0]>=w[0]&&b[0]<=w[1]))) _azAttack(f,b[0],b[1]); }
+  while((f._azWi||0)<AZ_BEATS.length && AZ_BEATS[f._azWi][0]<=ct+AZ_BAO){ const b=AZ_BEATS[f._azWi++]; if(b[0]>21 && !b[1] && b[0]>=ct && !cc) _azCatNgang(f,b[0],Math.round((b[0]-ct)/AZ_RATE*_egTps())); }   // 〰️ vạch báo trước, chém đúng nhịp
   while((f._azCi||0)<AZ_COUNT.length && AZ_COUNT[f._azCi][0]<=ct){ const c=AZ_COUNT[f._azCi++]; if(ct-c[0]<0.3 && !cc) _azCountShot(f,c[1],c[2]); }
 }
 function _azFoes(f){ return [...fighters.filter(o=>!o.dead && o.team!==f.team), ..._summonFoes(f.team)]; }
 function _azTarget(f){ let b=null, bd=1e9; for(const u of _azFoes(f)){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d<bd){ bd=d; b=u; } } return b; }   // 🎯 con GẦN NHẤT — cả quân triệu hồi (anh dặn 10/11)
 function _azHit(u,dmg,f){ if(fighters.includes(u)) u.takeDamage(dmg,f); else _summonTakeDamage(u,dmg,f); }
-function _azAttack(f,bt,strong){
-  if(strong){   // 🔊 bass drop: sóng chấn động quanh người
-    azFx.push({k:'drop',x:f.x,y:f.y,t:0,T:34,R:AZ_DROP_R,seed:Math.random()*9,owner:f}); addShake(9,12);
-    for(const u of _azFoes(f)){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d>AZ_DROP_R+(u.size||20)) continue; _azHit(u,AZ_DROP,f);
-      if(!u.dead && fighters.includes(u)){ const a=Math.atan2(u.y-f.y,u.x-f.x); u.vx=(u.vx||0)+Math.cos(a)*9; u.vy=(u.vy||0)+Math.sin(a)*9; } }
-    floatTexts.push({x:f.x,y:f.y-f.size-28,text:'WUB!',color:'#e040fb',life:40,big:true}); return; }
-  const e=_azTarget(f); if(!e) return;
-  const a=Math.atan2(e.y-f.y,e.x-f.x), kind=bt<21?'chop':'wub';
-  azFx.push({k:kind,id:++_azId,x:f.x+Math.cos(a)*f.size*0.7,y:f.y-f.size*0.15+Math.sin(a)*f.size*0.7,a,t:0,T:75,team:f.team,owner:f,hit:new Set(),r:kind==='wub'?22:16,tr:[],flip:Math.random()<0.5?-1:1});
+// ⚔️ 1 lưỡi chém: o = {x,y,a hướng bay, R cỡ, sp tốc, c 0 xanh / 1 tím, d dame, hit dùng chung cả đội hình, kb hất}
+function _azLuoi(f,o){ azFx.push(Object.assign({k:'luoi',id:++_azId,t:0,T:150,owner:f,team:f.team,flip:_azId%2?1:-1},o)); }
+function _azQuat(f,x,y,a,n,ho,o){ const hit=new Set(); for(let i=0;i<n;i++){ const g=a+(i-(n-1)/2)*ho; _azLuoi(f,Object.assign({x:x+Math.cos(g)*f.size*0.5,y:y+Math.sin(g)*f.size*0.5,a:g,hit},o)); } }
+function _azAttack(f,bt,strong){ const n=f._azNv=(f._azNv||0)+1, e=_azTarget(f), y0=f.y-f.size*0.1;
+  if(strong){   // 🌸 bass drop: hoa chém toả 10 hướng, mỗi vòng xoay lệch vòng trước
+    azFx.push({k:'drop',x:f.x,y:f.y,t:0,T:20,R:120,owner:f}); addShake(7,10);
+    _azQuat(f,f.x,y0,n*0.31,10,Math.PI/5,{R:50,sp:5.6,c:1,d:AZ_D.hoa,kb:9}); return; }
+  if(!e || bt>21) return;   // sau 21s: chém ngang sân (_azCatNgang) lo
+  const a=Math.atan2(e.y-y0,e.x-f.x);
+  if(bt<5) _azQuat(f,f.x,y0,a,1,0,{R:104,sp:8.5,c:n%2,d:AZ_D.big});
+  else if(bt<10 || bt>14.2){ const R=bt<10?74:92, k=R*0.95, hit=new Set();   // ✕ 2 lưỡi từ 2 bên bắt chéo ngay chỗ địch
+    for(const sg of [-1,1]){ const x=f.x-Math.sin(a)*k*sg, y=y0+Math.cos(a)*k*sg; _azLuoi(f,{x,y,a:Math.atan2(e.y-y,e.x-x),R,sp:8,c:sg>0?1:0,d:AZ_D.x,hit}); } }
+  else if(bt<12.1) _azQuat(f,f.x,y0,a,3,0.5,{R:66,sp:7.6,c:n%2,d:AZ_D.fan});
+  else { if(!(bt-(f._azXt||-9)<1)) f._azXa=a; f._azXt=bt; f._azXa+=0.36; _azQuat(f,f.x,y0,f._azXa-0.36,4,Math.PI/2,{R:50,sp:6,c:n%2,d:AZ_D.xoay}); }   // 🌀 xoáy 4 cánh
 }
-// ✋ con số bật ra từ đúng bàn tay đang giơ ngón rồi bay tới địch
+// 〰️➖ chém ngang sân: vạch mờ báo trước đường chém (đón đầu địch), đúng nhịp thì chém. bt>27: chém chữ X
+function _azCatNgang(f,bt,L){ const e=_azTarget(f); if(!e) return; const n=f._azNv=(f._azNv||0)+1, m=(e.size||20), px=Math.max(m,Math.min(W-m,e.x+(e.vx||0)*L*0.6)), py=Math.max(m,Math.min(H-m,e.y+(e.vy||0)*L*0.6)), hit=new Set(), a0=n*2.4;
+  for(let i=0;i<(bt>27?2:1);i++) azFx.push({k:'cat',id:++_azId,x:px,y:py,a:a0+i*1.35,t:0,L,T:L+22,owner:f,team:f.team,hit,c:(n+i)%2,d:AZ_D.cat}); }
+// ✋ giơ ngón nào thì quạt bấy nhiêu lưỡi chém + con số nảy lên ở bàn tay
 function _azCountShot(f,n,round){
   const e=_azTarget(f); const S=f._lastSprite, fl=S?S.fl:false, dw=S?S.dw:f.size*2*AZ_FR_K, dh=S?S.dh:dw/2.37;
   const hp=AZ_HAND[round], hx=f.x+(fl?-hp[0]:hp[0])*dw, hy=f.y+hp[1]*dh;
-  azFx.push({k:'pop',x:hx,y:hy,t:0,T:16,n,owner:f});
-  const a=e?Math.atan2(e.y-hy,e.x-hx):(fl?Math.PI:0);
-  azFx.push({k:'count',id:++_azId,x:hx,y:hy,a,t:0,T:80,team:f.team,owner:f,n,hit:new Set(),r:16+n*1.5,tr:[]});
+  azFx.push({k:'pop',x:hx,y:hy,t:0,T:22,n,owner:f});
+  _azQuat(f,f.x,f.y-f.size*0.1,e?Math.atan2(e.y-f.y+f.size*0.1,e.x-f.x):(fl?Math.PI:0),n,0.42,{R:58,sp:7,c:n%2,d:AZ_D.dem});
 }
+function _azTrung(e,u,f){ e.hit.add(u); _azHit(u,e.d,f); azFx.push({k:'hit',id:++_azId,x:u.x,y:u.y,t:0,T:12,c:e.c,a:e.k==='cat'?e.a:e.a+Math.PI/2+(e.flip>0?0.5:-0.5)});
+  if(e.kb && !u.dead && fighters.includes(u)){ u.vx=(u.vx||0)+Math.cos(e.a)*e.kb; u.vy=(u.vy||0)+Math.sin(e.a)*e.kb; } }
 // mỗi tick: đạn bay + trúng (gọi từ vòng tick chính) · Azel chết thì tắt nhạc
 function _azWorldTick(){
   for(const f of fighters) if(f.type==='azel' && f.dead && f._azAudio) _azStop(f);
   for(let i=azFx.length-1;i>=0;i--){ const e=azFx[i]; e.t++; if(e.t>=e.T || (e.owner && (e.owner.dead || e.owner._mwErased))){ azFx.splice(i,1); continue; }   // Azel chết / bị xoá → đạn đang bay tan theo
-    if(e.k==='drop' || e.k==='pop' || e.k==='hit') continue;
-    if(e.tr){ e.tr.unshift(e.x,e.y); if(e.tr.length>32) e.tr.length=32; }   // 16 điểm đuôi cho dải neon
-    const sp=e.k==='wub'?AZ_SPD*0.8:e.k==='count'?(e.t<6?1.5:AZ_SPD*1.05):AZ_SPD; e.x+=Math.cos(e.a)*sp; e.y+=Math.sin(e.a)*sp; if(e.k==='wub') e.r=Math.min(40,e.r+0.5);
-    if(e.x<-40||e.x>W+40||e.y<-40||e.y>H+40){ azFx.splice(i,1); continue; }
     const f=e.owner; if(!f) continue;
-    for(const u of _azFoes(f)){ if(e.hit.has(u)) continue; if(Math.hypot(u.x-e.x,u.y-e.y)<(u.size||20)+e.r){ e.hit.add(u); _azHit(u,AZ_HIT,f);
-        azFx.push({k:'hit',id:++_azId,x:e.x,y:e.y,t:0,T:14,c:e.k==='wub'?'224,64,251':e.k==='count'?'255,213,79':'128,222,234',a:e.a});
-        if(e.k!=='wub'){ azFx.splice(i,1); break; } } } }
+    if(e.k==='cat'){ if(e.t!==e.L) continue; if(f._isHardCC()){ azFx.splice(i,1); continue; } addShake(5,7); const c=Math.cos(e.a), s=Math.sin(e.a);
+      for(const u of _azFoes(f)) if(!e.hit.has(u) && Math.abs((u.y-e.y)*c-(u.x-e.x)*s)<24+(u.size||20)*0.7) _azTrung(e,u,f);
+      continue; }
+    if(e.k!=='luoi') continue;
+    const c=Math.cos(e.a), s=Math.sin(e.a); e.x+=c*e.sp; e.y+=s*e.sp;
+    if(e.x<-e.R||e.x>W+e.R||e.y<-e.R||e.y>H+e.R){ azFx.splice(i,1); continue; }
+    for(const u of _azFoes(f)){ if(e.hit.has(u)) continue; const dx=u.x-e.x, dy=u.y-e.y, us=(u.size||20)*0.6, lx=dx*c+dy*s, ly=-dx*s+dy*c;
+      if(Math.abs(ly)<e.R*0.85+us && lx>-e.R*0.1-us && lx<e.R*0.65+us) _azTrung(e,u,f); } }
 }
 // ---------- vẽ ----------
-function _azGlowStroke(path,cols){ for(const [w,c] of cols){ ctx.lineWidth=w; ctx.strokeStyle=c; path(); ctx.stroke(); } }
-// lưỡi sóng hình trăng khuyết: viền ngoài bán kính R, viền trong lệch ra sau → mũi nhọn 2 đầu
-function _azCrescent(R,span){ ctx.beginPath(); ctx.arc(0,0,R,-span,span); ctx.arc(-R*0.42,0,R*0.82,span*0.92,-span*0.92,true); ctx.closePath(); }
+// ⚔️ LƯỠI CHÉM = shader: sống trước sắc như dao, thân kéo sợi theo đường vung, đuôi tơi ra; dựng sẵn 6 khung × 2 màu rồi dán lại (cả trăm lưỡi vẫn nhẹ)
+const AZ_LUOI_FS=`uniform vec3 c1,c2; uniform float sd; void main(){ vec2 p=(uv-.5)*2.3, d=p-vec2(-.35,0.); float r=length(d), th=atan(d.y,d.x), s=abs(th)/1.32, q=max(0.,1.-s*s);
+  float L=.66*pow(q,.75)+.002, k=(1.-r)/L, n=fbm(vec2(th*1.5+sd*3.1,r*24.+sd*7.)), m=fbm(vec2(th*3.6-sd*5.3,r*58.));
+  float fr=smoothstep(1.006,.988,r)*step(s,1.), a=fr*(1.-smoothstep(.30,.98,k+(n-.5)*1.25)), lo=1.-smoothstep(.12,.30,k+(m-.5)*.22);
+  vec3 col=mix(c1,c2,smoothstep(.2,.8,k+(n-.5)*.4)); col=mix(col,c2*.35,smoothstep(.52,.62,m)*smoothstep(.25,.6,k)*.8); col=mix(col,vec3(1.),lo);
+  float g=exp(-max(0.,r-.985)*17.)*pow(q,.6)*.55*step(.985,r)*step(s,1.); a=clamp(a,0.,1.); gl_FragColor=vec4(col*a+c1*g,a+g*.25); }`;
+// ➖ nhát chém ngang sân = shader: vệt dài sợi ngang, mở bung rồi khép lại thành chỉ
+const AZ_CAT_FS=`uniform vec3 c1,c2; uniform float u,sd; void main(){ float x=uv.x, y=abs(uv.y-.5)*2., h=pow(sin(3.14159*x),.45)*mix(.92,.03,smoothstep(.08,1.,u))+.001;
+  float n=fbm(vec2(x*5.+sd,uv.y*34.)), m=fbm(vec2(x*12.-sd*2.,uv.y*70.)), k=y/h+(n-.5)*.7*(.4+u), a=1.-smoothstep(.72,1.,k), lo=1.-smoothstep(.30,.48,k+(m-.5)*.3);
+  vec3 col=mix(mix(c1,c2,smoothstep(.5,1.,k)),vec3(1.),lo); a*=1.-smoothstep(.75,1.,u)*.6; gl_FragColor=vec4(col*a+c1*exp(-y*4.5)*.35*(1.-u)*sin(3.14159*x),a); }`;
+const AZ_MAU=[[[.25,.85,1],[.10,.28,.95]],[[1,.32,.92],[.45,.06,.85]]];   // xanh neon · tím hồng
+let _azSp=null;
+function _azSprs(){ if(_azSp) return _azSp; if(typeof VfxGL==='undefined' || !VfxGL.shader) return null; const S={l:[[],[]],c:[[],[]]};
+  const chup=(im)=>{ const cv=document.createElement('canvas'); cv.width=im.width; cv.height=im.height; cv.getContext('2d').drawImage(im,0,0); return cv; };
+  for(let c=0;c<2;c++){ const U={c1:AZ_MAU[c][0],c2:AZ_MAU[c][1]};
+    for(let i=0;i<6;i++){ const im=VfxGL.shader('az_LUOI',AZ_LUOI_FS,420,420,{...U,sd:i*1.7+c}); if(!im) return null; S.l[c].push(chup(im)); }
+    for(let i=0;i<8;i++){ const im=VfxGL.shader('az_CAT',AZ_CAT_FS,900,150,{...U,u:i/7,sd:i*0.6+c}); if(!im) return null; S.c[c].push(chup(im)); } }
+  return _azSp=S; }
+// ✂️ lúc chém ngang: cả khung hình trượt lệch 2 nửa theo đường chém rồi khép lại
+function _azLech(x,y,a,d){ const cv=ctx.canvas, T=ctx.getTransform(), c=Math.cos(a), s=Math.sin(a), D=W+H, sc=Math.hypot(T.a,T.b)||1;
+  for(const g of [-1,1]){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); ctx.beginPath(); ctx.moveTo(x-c*D,y-s*D); ctx.lineTo(x+c*D,y+s*D); ctx.lineTo(x+c*D-s*D*g,y+s*D+c*D*g); ctx.lineTo(x-c*D-s*D*g,y-s*D+c*D*g); ctx.closePath(); ctx.clip();
+    ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(cv,(c*T.a+s*T.c)*d*g,(c*T.b+s*T.d)*d*g); ctx.restore(); } }
 // 🎚️ vòng equalizer dưới chân — cột nhảy theo nhịp (đỉnh ngay lúc trúng nhịp rồi tụt dần), nhịp mạnh vọt cao + đổi màu nóng
 function _azEqRing(f){
   const ct=_azClipT(f); let bi=(f._azBi||1)-1; if(bi<0) bi=0; const b=AZ_BEATS[bi]; const dt=Math.max(0,ct-b[0]);
@@ -103,24 +133,16 @@ function _azEqRing(f){
 }
 function _azDrawUnder(){
   for(const f of fighters) if(f.type==='azel' && !f.dead && !f._mwErased && (f._azAudio||f._azT0!==undefined)) _azEqRing(f);
-  for(const e of azFx){ if(e.k!=='drop' || (e.owner && (e.owner.dead || e.owner._mwErased))) continue; const u=e.t/e.T, ease=1-Math.pow(1-u,3), R=e.R*(0.2+0.9*ease), fa=1-u;
-    ctx.save(); ctx.globalCompositeOperation='lighter';
-    const g=ctx.createRadialGradient(e.x,e.y,R*0.45,e.x,e.y,R); g.addColorStop(0,'rgba(224,64,251,0)'); g.addColorStop(0.8,`rgba(224,64,251,${0.32*fa})`); g.addColorStop(0.96,`rgba(255,255,255,${0.5*fa})`); g.addColorStop(1,'rgba(128,222,234,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(e.x,e.y,R,R*0.55,0,0,Math.PI*2); ctx.fill();
-    // viền tách màu kiểu chromatic (tím lệch trái, xanh lệch phải)
-    for(const [dx,c] of [[-3,'224,64,251'],[3,'64,196,255'],[0,'255,255,255']]){ ctx.strokeStyle=`rgba(${c},${(dx?0.8:0.9)*fa})`; ctx.lineWidth=dx?4*fa+1:2*fa+0.5; ctx.beginPath(); ctx.ellipse(e.x+dx,e.y,R,R*0.55,0,0,Math.PI*2); ctx.stroke(); }
-    ctx.strokeStyle=`rgba(128,222,234,${0.5*fa})`; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(e.x,e.y,R*0.7,R*0.385,0,0,Math.PI*2); ctx.stroke();
-    // tia equalizer bắn ra theo vòng sóng
-    ctx.lineCap='round'; for(let i=0;i<24;i++){ const th=i/24*Math.PI*2+e.seed, L=(10+22*Math.abs(Math.sin(i*1.9+e.seed)))*fa, c=Math.cos(th), s=Math.sin(th)*0.55;
-      ctx.strokeStyle=`rgba(${i%2?'224,64,251':'255,255,255'},${0.8*fa})`; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(e.x+c*R,e.y+s*R); ctx.lineTo(e.x+c*(R+L),e.y+s*(R+L)); ctx.stroke(); }
-    ctx.restore(); }
+  if(!azFx.length) return; const S=_azSprs(); ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();   // lưỡi chém + vạch báo nằm DƯỚI chân meme → không che mặt, không che thanh máu
+  for(const e of azFx){ if(e.owner && (e.owner.dead || e.owner._mwErased)) continue;
+    if(e.k==='luoi'){ if(!S) continue; const im=S.l[e.c][(e.t>>1)%6], k=Math.min(1,0.45+e.t/7), z=2.3*e.R*k;
+      ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(e.a); ctx.scale(1,e.flip);
+      for(const [b,al] of [[2,0.13],[1,0.28]]) if(e.t>b*3){ ctx.globalAlpha=al; ctx.drawImage(im,-z/2-b*e.sp*3.2,-z/2,z,z); }   // 2 bóng mờ kéo sau
+      ctx.globalAlpha=1; ctx.drawImage(im,-z/2,-z/2,z,z); ctx.restore(); }
+    else if(e.k==='cat' && e.t<e.L){ const D=W+H, col=e.c?'255,96,236':'84,220,255'; ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(e.a);
+      const q=e.t/Math.max(1,e.L), w=24*q; ctx.fillStyle=`rgba(${col},${0.10+0.16*q})`; ctx.fillRect(-D,-w,2*D,2*w); ctx.fillStyle=`rgba(255,255,255,${0.35+0.5*q})`; ctx.fillRect(-D,-0.8,2*D,1.6); ctx.restore(); } }
+  ctx.restore();
 }
-// 🎛️ vẽ TRÊN meme: lưỡi sóng neon · con số đếm · sóng WUB · tia trúng đòn
-// ✨ 31/10 anh: "trông đơn giản quá, cần DOPE hơn — giờ chỉ quay video nên không sợ nặng" → nâng cấp bằng bộ tao-vfx:
-//    dải đuôi neon liền (ribbon) · tách màu RGB · glow · thanh equalizer nhảy theo nhịp · sét lách tách (VfxGL.boltSet)
-//    · sóng âm BÓP MÉO không gian quanh WUB + bass drop (VfxGL.fx.shockwave) · tia lửa băm theo id (KHÔNG Math.random → video khớp lúc chạy thử)
-const _azH=(e,k)=>_skH((e.id||0)*7.13+k*3.71);
-const _azBolt=(x,y,a,len,w,seed,rgb)=>{ if(window.VfxGL && VfxGL.boltSet) VfxGL.boltSet(ctx,x,y,a,len,w,seed,{core:'#ffffff',rim:`rgb(${rgb})`,glow:`rgba(${rgb},0.35)`}); };
 // 🌀 bóp méo không gian quanh 1 điểm (crop canvas → shockwave shader → dán lại, mép mờ dần) — kiểu _floorFxRipple
 function _azWarp(x,y,R,ringR,amp){ if(!window.VfxGL || !VfxGL.fx || (typeof bxDeath!=='undefined' && bxDeath && bxDeath.s)) return;   // SMASH của Boxing phóng máy 1→3 lần: vùng méo đổi cỡ từng khung, ngốn ~450 MB card đồ hoạ / khung (24/12)
   const cv=ctx.canvas, T=ctx.getTransform(), sc=Math.hypot(T.a,T.b)||1, p=T.transformPoint(new DOMPoint(x,y)), RR=Math.round(R*sc);
@@ -129,96 +151,15 @@ function _azWarp(x,y,R,ringR,amp){ if(!window.VfxGL || !VfxGL.fx || (typeof bxDe
   const sp=RR*2.2, o=VfxGL.fx.shockwave(c,{x:p.x-x0,y:p.y-y0,time:ringR*sc/sp,speed:sp,amplitude:amp*sc,wavelength:RR*0.5,brightness:1.08}); if(!o) return; g.clearRect(0,0,w,h); g.drawImage(o,0,0);
   const gr=g.createRadialGradient(p.x-x0,p.y-y0,RR*0.6,p.x-x0,p.y-y0,RR); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.globalCompositeOperation='destination-in'; g.fillStyle=gr; g.fillRect(0,0,w,h); g.globalCompositeOperation='source-over';
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(c,x0,y0); ctx.restore(); }
-// 🎀 dải đuôi neon liền theo đường bay (thon dần về đuôi) — tr = [x,y,…] mới nhất trước
-function _azRibbon(tr,w0,stops){ const n=tr.length>>1; if(n<3) return; const L=[],R=[];
-  for(let i=0;i<n;i++){ const a=Math.max(0,i-1), b=Math.min(n-1,i+1), dx=tr[a*2]-tr[b*2], dy=tr[a*2+1]-tr[b*2+1], d=Math.hypot(dx,dy)||1, nx=-dy/d, ny=dx/d, w=w0*Math.pow(1-i/n,0.8);
-    L.push([tr[i*2]+nx*w,tr[i*2+1]+ny*w]); R.push([tr[i*2]-nx*w,tr[i*2+1]-ny*w]); }
-  const g=ctx.createLinearGradient(tr[0],tr[1],tr[(n-1)*2],tr[(n-1)*2+1]); for(const [s,c] of stops) g.addColorStop(s,c);
-  ctx.fillStyle=g; ctx.beginPath(); L.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); for(let i=R.length-1;i>=0;i--) ctx.lineTo(R[i][0],R[i][1]); ctx.closePath(); ctx.fill(); }
-// ✨ tia lửa văng ra dọc đường bay: hạt thứ j sinh ở điểm đuôi j, bay ra theo hướng băm → vị trí tính thẳng từ tuổi (không cần lưu hạt)
-function _azSparks(e,fade,cols){ const n=e.tr.length>>1; ctx.lineCap='round';
-  for(let j=2;j<n;j+=2){ const b=e.t-j, a=e.a+Math.PI+(_azH(e,b)-0.5)*2.6, sp=1.2+2.4*_azH(e,b+50), d=sp*j, fa=(1-j/n)*fade;   // b = khung sinh ra hạt
-    const x=e.tr[j*2]+Math.cos(a)*d, y=e.tr[j*2+1]+Math.sin(a)*d, L=3+sp*2.2; ctx.strokeStyle=`rgba(${cols[((b%cols.length)+cols.length)%cols.length]},${0.9*fa})`; ctx.lineWidth=1.6;
-    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-Math.cos(a)*L,y-Math.sin(a)*L); ctx.stroke(); } }
-function _azDrawOver(){
+function _azDrawOver(){ if(!azFx.length) return; const S=_azSprs();
+  for(const e of azFx) if(e.k==='cat' && e.t>=e.L && e.t<e.L+9 && !(e.owner && (e.owner.dead || e.owner._mwErased)) && !(typeof bxDeath!=='undefined' && bxDeath && bxDeath.s)){ const q=(e.t-e.L)/9; _azLech(e.x,e.y,e.a,9*(1-q)*(1-q)*(e.id%2?1:-1)); break; }
+  ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
   for(const e of azFx){ if(e.owner && (e.owner.dead || e.owner._mwErased)) continue;   // chủ chết / bị xoá (kể cả lúc thời gian đang dừng) → không vẽ
-    const fade=Math.max(0,Math.min(1,(e.T-e.t)/10));
-    if(e.k==='chop'){ ctx.save(); ctx.globalCompositeOperation='lighter';
-      _azRibbon(e.tr,24,[[0,`rgba(255,255,255,${0.7*fade})`],[0.2,`rgba(128,222,234,${0.55*fade})`],[0.65,`rgba(224,64,251,${0.32*fade})`],[1,'rgba(224,64,251,0)']]);
-      _azSparks(e,fade,['128,222,234','224,64,251','255,255,255']);
-      ctx.translate(e.x,e.y); ctx.rotate(e.a); ctx.scale(1,e.flip); const pulse=1+0.1*Math.sin(e.t*0.9); ctx.scale(pulse,pulse);
-      // 3 lớp tách màu: tím lệch sau · xanh lệch trước · lõi trắng — mỗi lớp có glow
-      ctx.shadowBlur=20; ctx.shadowColor='rgba(224,64,251,0.95)'; ctx.fillStyle=`rgba(224,64,251,${0.75*fade})`; ctx.save(); ctx.translate(-6,-2); _azCrescent(31,1.2); ctx.fill(); ctx.restore();
-      ctx.shadowColor='rgba(64,196,255,0.95)'; ctx.fillStyle=`rgba(64,196,255,${0.75*fade})`; ctx.save(); ctx.translate(4,2); _azCrescent(31,1.2); ctx.fill(); ctx.restore();
-      ctx.shadowBlur=12; ctx.shadowColor='#ffffff'; const lg=ctx.createLinearGradient(-22,0,30,0); lg.addColorStop(0,'rgba(128,222,234,0)'); lg.addColorStop(0.55,`rgba(200,245,255,${0.95*fade})`); lg.addColorStop(1,`rgba(255,255,255,${fade})`);
-      ctx.fillStyle=lg; _azCrescent(28,1.15); ctx.fill(); ctx.shadowBlur=0;
-      // thanh equalizer mọc dọc sống lưỡi, nhảy theo nhịp
-      ctx.lineCap='round'; for(let i=0;i<11;i++){ const th=-1.0+i*0.2, h=3+11*Math.abs(Math.sin(e.t*0.55+i*1.3)), r0=29;
-        ctx.strokeStyle=`rgba(${i%2?'255,255,255':'128,222,234'},${0.85*fade})`; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(Math.cos(th)*r0,Math.sin(th)*r0); ctx.lineTo(Math.cos(th)*(r0+h),Math.sin(th)*(r0+h)); ctx.stroke(); }
-      // sét nhỏ lách tách ở 2 mũi lưỡi (đổi hình mỗi 3 khung → giật kiểu anime)
-      for(const sg of [-1,1]) _azBolt(Math.cos(1.15)*28,sg*Math.sin(1.15)*28,Math.PI+sg*0.5,14+6*_azH(e,e.t>>2),1.6,(e.id||0)*13+(e.t>>2)+sg*5,'64,196,255');
+    if(e.k==='cat'){ if(e.t<e.L || !S) continue; ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(e.a);
+      { const q=(e.t-e.L)/(e.T-e.L), im=S.c[e.c][Math.min(7,Math.floor(q*8))]; ctx.drawImage(im,-W*1.05,-62,W*2.1,124); }
       ctx.restore(); }
-    else if(e.k==='count'){ const pop=e.t<6 ? 0.4+e.t/6*1.2 : Math.max(1,1.6-(e.t-6)*0.06), str=String(e.n);
-      ctx.save(); ctx.globalCompositeOperation='lighter';
-      _azRibbon(e.tr,e.r*0.85,[[0,`rgba(255,240,180,${0.6*fade})`],[0.3,`rgba(255,180,40,${0.45*fade})`],[0.75,`rgba(224,64,251,${0.25*fade})`],[1,'rgba(224,64,251,0)']]);
-      _azSparks(e,fade,['255,213,79','255,255,255','224,64,251']);
-      ctx.translate(e.x,e.y);
-      // vòng equalizer xoay quanh con số (cột nhảy theo nhịp)
-      const N=30, R0=e.r+7; ctx.lineCap='round';
-      for(let i=0;i<N;i++){ const th=i/N*Math.PI*2+e.t*0.07, h=3+12*Math.abs(Math.sin(e.t*0.5+i*0.9)), col=i%3===0?'224,64,251':i%3===1?'255,213,79':'64,196,255';
-        ctx.strokeStyle=`rgba(${col},${0.85*fade})`; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(Math.cos(th)*R0,Math.sin(th)*R0); ctx.lineTo(Math.cos(th)*(R0+h),Math.sin(th)*(R0+h)); ctx.stroke(); }
-      const rg=ctx.createRadialGradient(0,0,0,0,0,e.r+10); rg.addColorStop(0,`rgba(255,240,180,${0.6*fade})`); rg.addColorStop(0.6,`rgba(255,160,40,${0.25*fade})`); rg.addColorStop(1,'rgba(255,160,40,0)'); ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(0,0,e.r+10,0,Math.PI*2); ctx.fill();
-      ctx.restore();
-      // chữ số: crôm vàng + viền neon + glow · glitch tách màu giật nhẹ mỗi 5 khung
-      ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(Math.sin(e.t*0.3)*0.2); ctx.scale(pop,pop);
-      ctx.font='900 36px "Arial Black",Impact,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
-      const gx=2+4*_azH(e,(e.t/5)|0); ctx.globalCompositeOperation='lighter';
-      ctx.fillStyle=`rgba(224,64,251,${0.8*fade})`; ctx.fillText(str,-gx,1); ctx.fillStyle=`rgba(64,196,255,${0.8*fade})`; ctx.fillText(str,gx,1);
-      ctx.globalCompositeOperation='source-over'; ctx.shadowBlur=16; ctx.shadowColor='rgba(255,179,0,0.95)';
-      ctx.lineWidth=6; ctx.strokeStyle=`rgba(40,8,60,${fade})`; ctx.strokeText(str,0,1); ctx.shadowBlur=0;
-      const dg=ctx.createLinearGradient(0,-16,0,16); dg.addColorStop(0,`rgba(255,255,255,${fade})`); dg.addColorStop(0.45,`rgba(255,226,120,${fade})`); dg.addColorStop(0.5,`rgba(255,170,30,${fade})`); dg.addColorStop(1,`rgba(255,110,20,${fade})`);
-      ctx.fillStyle=dg; ctx.fillText(str,0,1); ctx.restore(); }
-    else if(e.k==='pop'){ const u=e.t/e.T, fa=1-u; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(e.x,e.y);
-      ctx.shadowBlur=14; ctx.shadowColor='rgba(255,213,79,0.9)'; ctx.strokeStyle=`rgba(255,213,79,${0.95*fa})`; ctx.lineWidth=3.5*fa+0.5; ctx.beginPath(); ctx.arc(0,0,6+30*u,0,Math.PI*2); ctx.stroke(); ctx.shadowBlur=0;
-      ctx.lineCap='round'; for(let i=0;i<10;i++){ const th=i/10*Math.PI*2+0.4, r0=8+16*u, r1=r0+12*fa; ctx.strokeStyle=`rgba(${i%2?'255,255,255':'224,64,251'},${fa})`; ctx.lineWidth=2.6;
-        ctx.beginPath(); ctx.moveTo(Math.cos(th)*r0,Math.sin(th)*r0); ctx.lineTo(Math.cos(th)*r1,Math.sin(th)*r1); ctx.stroke(); }
-      ctx.restore(); }
-    else if(e.k==='hit'){ const u=e.t/e.T, fa=1-u; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.translate(e.x,e.y);
-      const hg=ctx.createRadialGradient(0,0,0,0,0,34); hg.addColorStop(0,`rgba(255,255,255,${0.9*fa})`); hg.addColorStop(0.35,`rgba(${e.c},${0.65*fa})`); hg.addColorStop(1,`rgba(${e.c},0)`);
-      ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(0,0,34,0,Math.PI*2); ctx.fill();
-      // loé sáng 4 cánh (lens flare) xoay theo hướng đòn
-      ctx.save(); ctx.rotate(e.a); for(const [sx,sy] of [[1,0.07],[0.07,1]]){ const L=(46+20*u)*fa; ctx.fillStyle=`rgba(255,255,255,${0.85*fa})`; ctx.beginPath(); ctx.ellipse(0,0,L*sx+1,L*sy+1,0,0,Math.PI*2); ctx.fill(); } ctx.restore();
-      // vòng tách màu nở ra
-      for(const [dx,c] of [[-3,'224,64,251'],[3,'64,196,255'],[0,'255,255,255']]){ ctx.strokeStyle=`rgba(${c},${0.8*fa})`; ctx.lineWidth=dx?3:1.5; ctx.beginPath(); ctx.arc(dx,0,8+30*u,0,Math.PI*2); ctx.stroke(); }
-      // 2 tia sét CHÉO từ chỗ trúng, ngược về phía người bắn (kiểu anh đã duyệt), sống ~0.15s
-      if(e.t<9) for(const sg of [-1,1]) _azBolt(0,0,e.a+Math.PI+sg*0.6,26+14*u,2.2,(e.id||0)*17+(e.t>>2)+sg*3,e.c);
-      ctx.lineCap='round'; for(let i=0;i<8;i++){ const th=e.a+(i-3.5)*0.42, L=12+26*u; ctx.strokeStyle=`rgba(${i%2?'255,255,255':e.c},${fa})`; ctx.lineWidth=2.6*fa+0.5;
-        ctx.beginPath(); ctx.moveTo(Math.cos(th)*L*0.4,Math.sin(th)*L*0.4); ctx.lineTo(Math.cos(th)*L,Math.sin(th)*L); ctx.stroke(); }
-      ctx.restore(); }
-    else if(e.k==='wub'){
-      _azWarp(e.x,e.y,e.r*2.8,e.r*(1.1+0.7*((e.t%14)/14)),4+e.r*0.18);   // 🌀 không gian quanh sóng âm GỢN MÉO (thấy rõ nền + meme sau nó bị bóp)
-      ctx.save(); ctx.globalCompositeOperation='lighter';
-      _azRibbon(e.tr,e.r*0.75,[[0,`rgba(255,200,255,${0.5*fade})`],[0.35,`rgba(224,64,251,${0.35*fade})`],[0.8,`rgba(64,196,255,${0.2*fade})`],[1,'rgba(64,196,255,0)']]);
-      ctx.translate(e.x,e.y); ctx.rotate(e.a);
-      // dạng sóng âm phía sau: 2 dải sin lệch pha + cột equalizer dọc theo sóng
-      ctx.lineCap='round';
-      for(const [ph,col] of [[0,'224,64,251'],[Math.PI,'64,196,255']]){ ctx.beginPath(); for(let x=0;x<=90;x+=3){ const tp=1-x/90, y=Math.sin(x*0.3-e.t*0.75+ph)*e.r*0.6*tp; x?ctx.lineTo(-x,y):ctx.moveTo(-x,y); }
-        ctx.shadowBlur=10; ctx.shadowColor=`rgba(${col},1)`; ctx.strokeStyle=`rgba(${col},${0.5*fade})`; ctx.lineWidth=7; ctx.stroke(); ctx.shadowBlur=0; ctx.strokeStyle=`rgba(255,255,255,${0.9*fade})`; ctx.lineWidth=1.8; ctx.stroke(); }
-      for(let x=8;x<=80;x+=8){ const h=(3+e.r*0.55*Math.abs(Math.sin(e.t*0.6+x*0.21)))*(1-x/90); ctx.strokeStyle=`rgba(255,255,255,${0.55*fade})`; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-x,-h); ctx.lineTo(-x,h); ctx.stroke(); }
-      // nón loa: các vòng cung dày đồng tâm, tách màu, nhấp nhô theo nhịp
-      for(let k=0;k<5;k++){ const rr=e.r*(0.4+0.22*k)*(1+0.08*Math.sin(e.t*0.9+k));
-        for(const [dx,c,lw] of [[-3,'224,64,251',8-k],[3,'64,196,255',8-k],[0,'255,255,255',1.8]]){ ctx.strokeStyle=`rgba(${c},${(dx?0.5-0.07*k:0.95-0.15*k)*fade})`; ctx.lineWidth=lw; ctx.beginPath(); ctx.arc(-rr*0.6+dx,0,rr,-1.0,1.0); ctx.stroke(); } }
-      ctx.restore();
-      // chữ WUB: to, giật theo nhịp, tách màu RGB
-      ctx.save(); const ty=e.y-e.r-10, jit=Math.sin(e.t*1.3)*2, sc=1+0.18*Math.abs(Math.sin(e.t*0.45)); ctx.translate(e.x,ty); ctx.scale(sc,sc);
-      ctx.font='900 20px "Arial Black",Impact,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.globalCompositeOperation='lighter'; ctx.fillStyle=`rgba(224,64,251,${0.9*fade})`; ctx.fillText('WUB',-3+jit,0); ctx.fillStyle=`rgba(64,196,255,${0.9*fade})`; ctx.fillText('WUB',3-jit,0);
-      ctx.globalCompositeOperation='source-over'; ctx.shadowBlur=12; ctx.shadowColor='rgba(224,64,251,1)'; ctx.lineWidth=4; ctx.strokeStyle=`rgba(30,6,50,${fade})`; ctx.strokeText('WUB',0,0); ctx.shadowBlur=0;
-      ctx.fillStyle=`rgba(255,255,255,${fade})`; ctx.fillText('WUB',0,0); ctx.restore(); }
-    else if(e.k==='drop'){ const u=e.t/e.T, ease=1-Math.pow(1-u,3);
-      if(u<0.75) _azWarp(e.x,e.y,e.R*1.35,e.R*(0.2+0.9*ease),16*(1-u));   // 🌀 bass drop: cả vùng quanh Azel bị sóng bóp méo dội ra
-      if(e.t<10){ ctx.save(); ctx.globalCompositeOperation='lighter'; const fa=1-e.t/10;
-        const fg=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.R*0.6); fg.addColorStop(0,`rgba(255,255,255,${0.55*fa})`); fg.addColorStop(0.5,`rgba(224,64,251,${0.3*fa})`); fg.addColorStop(1,'rgba(224,64,251,0)');
-        ctx.fillStyle=fg; ctx.beginPath(); ctx.ellipse(e.x,e.y,e.R*0.6,e.R*0.38,0,0,Math.PI*2); ctx.fill();
-        ctx.fillStyle=`rgba(255,255,255,${0.5*fa})`; ctx.fillRect(e.x-2*fa-1,e.y-90*fa,4*fa+2,90*fa); ctx.restore(); } } }
-}
+    else if(e.k==='pop'){ const u=e.t/e.T, z=e.t<5?0.5+e.t/5*0.9:1.4-Math.min(0.3,(e.t-5)*0.04); ctx.save(); ctx.globalAlpha=Math.min(1,(1-u)*2.5); ctx.translate(e.x,e.y-14*u); ctx.scale(z,z);
+      ctx.font='900 34px "Arial Black",Impact,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=7; ctx.strokeStyle='#1c0833'; ctx.strokeText(e.n,0,0); ctx.fillStyle='#fff'; ctx.fillText(e.n,0,0); ctx.restore(); }
+    else if(e.k==='hit'){ if(!S) continue; const u=e.t/e.T, im=S.c[e.c][Math.min(7,Math.floor(u*8))]; ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(e.a); ctx.drawImage(im,-62,-13,124,26); ctx.restore(); }   // vết chém gọn trên người
+    else if(e.k==='drop'){ const u=e.t/e.T; _azWarp(e.x,e.y,e.R*1.3,e.R*(0.2+0.9*(1-Math.pow(1-u,3))),14*(1-u)); } }   // 🌀 bass: sàn bị sóng âm bóp méo dội ra
+  ctx.restore(); }
