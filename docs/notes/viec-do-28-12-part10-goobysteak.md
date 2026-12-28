@@ -31,16 +31,11 @@ Cân bằng CHỈ được đổi dame + tầm (luật anh 25/11), không thêm 
 - Chưa ai NGHE bằng tai 2 tiếng `gb_gub`, `gb_evil` (chỉ đo độ to + CLAP). Quay xong nghe lại đoạn gubby ra + hoá ác.
 - Chưa quay 4K, chưa chạy trên Mac.
 
-## Đối thủ: CHƯA CHỐT, hỏi anh 1 câu trước khi quay
-Anh chưa chọn 3 con. Đề xuất của Claude: **Floppa × Unchill Guy × Sung Jin-Chad** (`floppa,unchillguy,sungjinchad`): cả 3 chưa từng có trong series, đều là meme mới làm.
+## Đối thủ: ANH CHỐT 28/12 = Floppa × Morse Code Cat × Huh Cat
+Lệnh: `--foes floppa,morsecat,huhcat`. Không hỏi lại, chạy 10 seed rồi quay luôn trận căng nhất. Cả 3 chưa từng có trong series.
 Đã xuất hiện, tránh lặp: P9 Epic Sax Guy, Cat.exe, Scream Cat · P8 Doorbell Chud, Ninja Cat, Piano Cat · P7 Friend, Adolf Catler, Joninn Cheems ·
 P6 Vampire Cat, Bongo Cat, Holy Angel Cat · P5 Pakistan Guy, Apple Cat, Fine Dog · P4 Spider Cat, Chill Guy, Bongo Cat · P3 Mewing Cat, Wet Cat, Bibilabu ·
 P2 Crying Cats, The Void, King Cheems · P1 Hecker, Holy Cat, Driver Cat.
-Đã chạy thử 2 seed trên PC với đúng 3 con này (lệnh chạy thông, có đủ buff của bánh quay):
-- Seed 101 (+1000 máu, +25% speed, +25% dame, 1 mạng): thua, trận 14,3 giây, gây 1701 dame, 3 meme còn 48% máu.
-- Seed 102 (không buff, 1 mạng): thua, trận 12,4 giây, gây 1190 dame, 3 meme còn 65% máu.
-→ 3 con này KHOẺ, trận dễ ngắn và một chiều. Nói rõ cho anh khi hỏi; 10 seed vẫn không có trận căng thì đề nghị thay bớt 1–2 con bằng con hiền hơn.
-
 Thắng hay thua: theo luật anh 03/12 (chạy 10 seed, lấy trận CĂNG NHẤT, không ép buff, thắng thua không quan trọng). P7, P8, P9 đều thua, nên nếu có seed
 Goobysteak thắng mà cũng căng thì nói cho anh biết.
 
@@ -48,16 +43,16 @@ Goobysteak thắng mà cũng căng thì nói cho anh biết.
 ```bash
 cd ~/Projects/chaos-battle-lab && git fetch && git pull --ff-only
 export NODE_PATH=$(dirname $(find ~/.npm/_npx -maxdepth 3 -type d -name playwright | head -1))
-# ① thử 10 seed (bánh quay + trận), in bảng. Đổi --foes theo 3 con anh chốt. Dùng cùng --w với lúc quay.
-nice -n 10 node tools/render-fan.js out/fan/goobysteak.mp4 --fan goobysteak --foes floppa,unchillguy,sungjinchad --sim 10 --max 150 --w 3840
+# ① thử 10 seed (bánh quay + trận), in bảng. Dùng cùng --w với lúc quay.
+nice -n 10 node tools/render-fan.js out/fan/goobysteak.mp4 --fan goobysteak --foes floppa,morsecat,huhcat --sim 10 --max 150 --w 3840
 # ② quay seed căng nhất, 4K, chạy nền + Monitor
-nice -n 10 node tools/render-fan.js out/fan/goobysteak.mp4 --fan goobysteak --foes floppa,unchillguy,sungjinchad --seed <N> --max 150 --w 3840
+nice -n 10 node tools/render-fan.js out/fan/goobysteak.mp4 --fan goobysteak --foes floppa,morsecat,huhcat --seed <N> --max 150 --w 3840
 # ③ soạn out/fan/goobysteak.edit.json theo out/fan/goobysteak.mp4.marks.json (mẫu docs/mau-edit/commenter-tanphamnhat969.edit.json), rồi dựng
 nice -n 10 python3 tools/x/fan-edit.py out/fan/goobysteak.edit.json
 ```
 Tên file marks: xem dòng công cụ in ra lúc quay xong. Seed dò trên PC không chắc ra y hệt trên Mac → dò lại trên Mac.
 
-- Tên video: `Commenter vs 3 Random Memes - Part 10 (A x B x C)`, để ở `~/Desktop/#Meme Battles/`. Trước khi đặt tên, xem lại kênh: Part lớn nhất đã đăng lúc 28/12 là Part 9.
+- Tên video: `Commenter vs 3 Random Memes - Part 10 (Floppa x Morse Code Cat x Huh Cat)`, để ở `~/Desktop/#Meme Battles/`. Trước khi đặt tên, xem lại kênh: Part lớn nhất đã đăng lúc 28/12 là Part 9.
 - Edit: ~3 meme, chỉ kiểu khung chèn riêng (`full`), KHÔNG dán đè, KHÔNG chèn sau `result_screen`, phần trận để nguyên.
   Không dùng lại meme của P8 + P9: i mean alright, rock eyebrow, oh hell nah grandpa, WTF, chipi chipi cat, shocked-surprised, scared dog, nnerrvous dog, mr incredible uncanny, laughing cat hehe, leo gif.
   Còn dùng được trong kho: emotional damage, john cena are you sure, sad hamster violin, bruh, owen wilson wow. Tiếng mở đầu đổi khác 2 tập trước.
