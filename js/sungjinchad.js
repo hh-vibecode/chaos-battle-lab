@@ -5,7 +5,7 @@
 // Hắn không đấm phát nào: chỉ đứng tạo dáng, BÓNG CỦA CHÍNH ĐỐI THỦ đánh thay. Bộ chiêu anh chốt 28/12:
 //   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: mỗi phách vọt 1 bước rồi khựng + đổi dáng, theo nhịp nhạc (sj_beat = nhạc meme aura farming, 130 BPM), aura nhảy dưới chân. Bị đánh lúc đang tạo dáng mà vẫn không nhìn → aura cộng GẤP ĐÔI.
 //   • MOG (anh 28/12 đổi): địch TỚI GẦN → lật mặt về phía nó, mắt loé tím, cằm kéo dài đâm tới, địch văng lùi. Đòn thường, có hồi.
-//   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_LINH1-3).
+//   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_KIEM · SJ_GIAO).
 //   • HẠNG E → S (anh 28/12): aura không bị tiêu, chỉ mất khi ăn đòn. D cằm xa hơn · C bóng cắn nhanh · B cằm nhanh · A gọi 2 bóng / lần · S LÃNH ĐỊA: aura trùm cả sân chừng nào còn giữ hạng S, địch chậm lại, ARISE nâng cấp: bóng trồi lên LIÊN TỤC quanh địch (0.4s 1 con), cắn 1 phát rồi tan, con khác lên thay (anh 28/12). Mốc: SJ.RANK.
 //     Ăn đòn: aura tụt đúng bằng số dame; đủ 1000 aura (hạng S) thì hết tụt, chỉ choáng / khống chế mới cắt được. Bị choáng / khống chế: aura CÒN MỘT NỬA (4s mới tính lại 1 lần). Hạng rớt theo aura.
 //   • QUÊ: bị tóm / quật / hất ngã (khống chế cứng, hoặc 1 cú đánh gần ≥150) → aura còn nửa + bóng tan hết + nhạc tắt (chỗ tạo lật kèo). Choáng thường: chỉ mất nửa aura.
@@ -22,7 +22,9 @@ const SJ_IMG = {};
 for (const [k, s] of [['idle', 'SJ_IDLE'], ['nojaw', 'SJ_NOJAW'], ['cross', 'SJ_CROSS'], ['face', 'SJ_FACE'], ['hair', 'SJ_HAIR'], ['collar', 'SJ_COLLAR'], ['back', 'SJ_BACK'], ['arise', 'SJ_ARISE']]) { const im = new Image(); im._noMask = true; im._sjv = true; im._sjk = k === 'idle' || k === 'nojaw' ? 1 : 960 / 720; im.onload = () => { im._crop = { sx: 0, sy: 0, sw: im.naturalWidth, sh: im.naturalHeight }; }; im.src = 'assets/img/sungjinchad/' + s + '.webp'; SJ_IMG[k] = im; }
 const SJ_PT = { cam: [0.665, 0.55], ham: [0.381, 0.595], mui: [0.9625, 0.975], mat: [0.5625, 0.336], mat2: [0.65, 0.361] };   // điểm trên ảnh (tỉ lệ): cằm · góc hàm · mũi nhọn · 2 mắt
 const SJ_DANG = ['idle', 'cross', 'face', 'back', 'idle', 'hair', 'collar', 'cross', 'idle', 'face', 'hair', 'back'];   // mỗi phách 1 dáng
-const SJ_LINH = []; for (const i of [1, 2, 3]) { const im = new Image(); im._noMask = true; im.src = 'assets/img/sungjinchad/SJ_LINH' + i + '.webp'; SJ_LINH.push(im); }
+// lính quèn đúng chất Solo Leveling (thân đen tuyền, mảng sáng tím cắt gắt; anh 28/12 "lính cùi thôi, k lấy tướng"): mỗi ảnh 4 khung ngang: thủ · vung · chém · theo đà, chân sau ghim 1 chỗ, đứng cao 300px
+const SJ_LINH = []; for (const i of ['KIEM', 'GIAO']) { const im = new Image(); im._noMask = true; im.src = 'assets/img/sungjinchad/SJ_' + i + '.webp'; SJ_LINH.push(im); }
+const _sjKh = s => s.ph === 'rise' ? (s.tam ? 1 : 0) : s.atk > 7 ? 2 : s.atk > 0 || s.ph === 'out' ? 3 : s.ph === 'fight' && s.nr && s.cd <= 9 ? 1 : 0;
 let SJ_QUAN = null;      // đội quân: ảnh các meme đã thua (8 con mới nhất) + lính thường nếu chưa đủ 3
 function _sjQuan() { if (!SJ_QUAN) { const T = typeof SJ_THUA !== 'undefined' ? SJ_THUA.slice(0, 8) : []; SJ_QUAN = T.map(t => { const im = new Image(); im._noMask = true; im.src = t[1]; return im; }); if (T.length < 3) SJ_QUAN.push(...SJ_LINH); } return SJ_QUAN; }
 let sjSh = [];           // bóng: {f chủ, e nguồn, x, y, ph: wait|rise|fight|rut|out, t, i, cd, atk, snap}
@@ -77,7 +79,7 @@ function _sjTick(f) { const B = _sjS(f);
 function _sjMusOff(B) { B.mus0 = null; const a = B.mus; B.mus = null; if (a) try { a.pause(); } catch (e) {} }
 const SJ_RK = ['E', 'D', 'C', 'B', 'A', 'S'];
 function _sjAura(f, B, n) { const M = SJ.RANK[5]; if (n > 0 && B.aura >= M) return; B.aura = Math.max(0, Math.min(M, B.aura + n)); let r = 0; while (r < 5 && B.aura >= SJ.RANK[r + 1]) r++;
-  if (r > B.rk) { B.up = _sjT(0.5); B.nUp = (B.nUp || 0) + 1; if (r > (B.rkM || 0)) { B.rkM = r; _sjTxt(f, "RANK " + SJ_RK[r], r === 5 ? "#ffd86b" : "#e6d2ff", true); playSample("sj_mog", 0.55 + r * 0.07); addShake(2 + r, 4); } }
+  if (r > B.rk) { B.up = _sjT(0.5); B.nUp = (B.nUp || 0) + 1; if (r > (B.rkM || 0)) { B.rkM = r; _sjTxt(f, r === 5 ? "AURA DOMAIN" : "RANK " + SJ_RK[r], r === 5 ? "#ffd86b" : "#e6d2ff", true, _sjMain(f) && _sjMain(f).x > f.x ? -1 : 1); playSample("sj_mog", 0.55 + r * 0.07); addShake(2 + r, 4); } }
   B.rk = r; if (n > 0) sjFx.push({ k: 'gain', o: f, n, t: 0, T: _sjT(0.55), sd: ++sjSeq }); }
 // ăn đòn → aura tụt bằng số dame (gọi trong _takeDamageCore); cú đánh gần thật mạnh = bị hất ngã
 function _sjOnHit(f, dmg, dot, atk) { const B = _sjS(f); if (!(dmg > 0) || _sjKo() || B.aura >= SJ.RANK[5]) return;   // đủ 1000 aura (hạng S): đòn đánh không làm tụt nữa, chỉ choáng / khống chế
@@ -120,7 +122,7 @@ function _sjMove(f) { return !(typeof _hitMul === 'function' && f._hrM > 1 && _h
 function _sjWorldTick() { const J = fighters.filter(f => f.type === 'sungjinchad' && !f.dead);
   for (const o of fighters) { if ((o._sjRutT || 0) > 0) o._sjRutT--; if ((o._sjLdT || 0) > 0) o._sjLdT--; }
   for (let i = sjFx.length - 1; i >= 0; i--) if (++sjFx[i].t >= sjFx[i].T) sjFx.splice(i, 1);
-  for (const f of J) { const B = _sjS(f); _sjAuTick(f, B); if (B.rk >= 5) B.ldH = _sjT(SJ.LD_MIN_S); else if (B.ldH > 0) B.ldH--; const S = B.ldH > 0 && !_sjKo(); B.ld += ((S ? 1 : 0) - B.ld) * 0.12;
+  for (const f of J) { const B = _sjS(f); _sjAuTick(f, B); if (B.rk >= 5) B.ldH = _sjT(SJ.LD_MIN_S); else if (B.ldH > 0) B.ldH--; const S = B.ldH > 0 && !_sjKo(); B.ld += ((S ? 1 : 0) - B.ld) * (S ? 0.3 : 0.1); B.ldO = B.ld > 0.02 ? (B.ldO || 0) + 1 : 0;
     for (const o of fighters) { if (o.team === f.team || o._smnOwner) continue; if (S && !o.dead) o._sjLdT = 4; if (!o._sjRutBy && o.hp < SJ.RUT_HP && !(typeof _sdGone === 'function' && _sdGone(o))) _sjRut(f, o); } }
   if (!J.length && !sjSh.length) return;
   const u = _sjU(), wT = _sjT(SJ.WAIT_S), rT = _sjT(SJ.RISE_S);
@@ -133,9 +135,9 @@ function _sjWorldTick() { const J = fighters.filter(f => f.type === 'sungjinchad
     if (s.tam && ((s.bit && s.atk <= 0) || s.t > _sjT(1.4))) { s.ph = 'out'; s.t = 0; continue; }
     // đánh: vây quanh địch, tới nhịp thì chồm vào
     const e = _sjNear(f, s.x, s.y); if (!e || _sjKo()) continue; s.e = e;
-    const n = Math.max(1, _sjMine(f).length), a = s.tam ? s.a : s.i / n * Math.PI * 2 + 0.6 + s.sd, R = (e.size || 20) + f.size * 0.75, mg = f.size * 0.95, tx = Math.max(mg, Math.min(W - mg, e.x + Math.cos(a) * R)), ty = Math.max(mg, Math.min(H - mg, e.y + Math.sin(a) * R));
+    const M = _sjMine(f), n = Math.max(1, M.length), a = s.tam ? s.a : M.indexOf(s) / n * Math.PI * 2 + 0.35, R = (e.size || 20) + f.size * 0.85, mg = f.size * 0.95, cx = Math.cos(a) * R, cy = Math.sin(a) * R * 0.8, lat = (v, c, L) => v + c < mg || v + c > L - mg ? v - c * 0.8 : v + c, tx = Math.max(mg, Math.min(W - mg, lat(e.x, cx, W))), ty = Math.max(mg, Math.min(H - mg, lat(e.y, cy, H)));   // dàn đều quanh địch; địch sát mép thì đứng sang phía còn sân
     const dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy) || 1, ld = f._sj && f._sj.ldH > 0, rk = f._sj ? f._sj.rk : 0, v = Math.min(d, SJ.SPD * (ld ? 1.6 : 1) * u); s.x += dx / d * v; s.y += dy / d * v; s.fl = e.x < s.x;
-    if (s.cd > 0) { s.cd--; continue; }
+    s.nr = d < 34 * u; if (s.cd > 0) { s.cd--; continue; }
     if (d < (s.tam ? 30 : 14) * u) { s.bit = true; s.cd = _sjT(ld || rk >= 2 ? 0.7 : SJ.BITE_S); s.atk = 14; e.takeDamage(s.tam ? SJ.LD_BITE : SJ.BITE, f); playSample('hit_light', 0.45, 0.2); } } }
 
 // ───────── KHUNG + DÁNG
@@ -162,14 +164,18 @@ const SJ_FS = `uniform sampler2D src; uniform float t,sd,al,sg; void main(){
   float n=fbm(vec2(uv.x*6.+sd,uv.y*5.-t*2.)), m=fbm(vec2(uv.x*13.-sd,uv.y*9.-t*3.2)); vec2 w=vec2((n-.5)*.045,0.); vec4 c=texture2D(src,uv+w*.3);
   float mn=min(min(texture2D(src,uv+vec2(.014,0.)).a,texture2D(src,uv-vec2(.014,0.)).a),min(texture2D(src,uv+vec2(0.,.014)).a,texture2D(src,uv-vec2(0.,.014)).a)), rim=c.a*(1.-mn);
   float f=0.; for(int i=1;i<8;i++){ float s=float(i); f=max(f,texture2D(src,uv+w*s*.55-vec2(0.,s*.024)).a*(1.-s/8.)); } f*=smoothstep(.36,.62,n*.6+m*.4);
-  float lu=dot(c.rgb,vec3(.3,.59,.11)); vec3 th=mix(vec3(.018,.006,.045),vec3(.27,.12,.55),smoothstep(.3,1.,lu)*.62)+vec3(.62,.30,1.)*rim; th+=step(1.5,sg)*vec3(.24,.13,.45)*smoothstep(.12,.72,lu); th+=(1.-step(1.5,sg))*sg*(vec3(.24,.10,.50)*smoothstep(.06,.17,lu)+vec3(.55,.40,.50)*smoothstep(.45,.8,lu));   // lính thường vốn đã tối: nâng mảng giáp + mắt cho đọc được
+  float lu=dot(c.rgb,vec3(.3,.59,.11)); vec3 th=mix(vec3(.018,.006,.045),vec3(.27,.12,.55),smoothstep(.3,1.,lu)*.62)+vec3(.62,.30,1.)*rim; th+=step(1.5,sg)*vec3(.24,.13,.45)*smoothstep(.12,.72,lu); th=mix(th,c.rgb*1.06+vec3(.60,.34,1.)*rim*.95,step(.5,sg)*(1.-step(1.5,sg)));   // 1 = lính (giữ đúng màu vẽ) · 2 = meme đã thua (nâng nét mặt cho nhận ra)
 
   vec3 lua=mix(vec3(.05,.01,.12),vec3(.52,.22,1.),f*f); float a=max(c.a,f*.9); vec3 col=mix(lua,th,c.a); gl_FragColor=vec4(min(col,vec3(1.))*a*al,a*al); }`;
 // chụp hình con địch lúc rơi bóng (từ đúng khung đang vẽ), chừa mép cho lửa bóng
 function _sjSnap(s) { if (s.snap) return s.snap;
-  if (s.q != null) { const Q = _sjQuan(), im = Q[s.q % Q.length]; if (!_sjImgOk(im)) return null; const w0 = im.naturalWidth, h0 = im.naturalHeight, K = Math.min(s.f.size * 2.5 / h0, s.f.size * 2.7 / w0);   // ảnh gốc → cỡ trên sân
+  if (s.q != null) { const Q = _sjQuan(), im = Q[s.q % Q.length]; if (!_sjImgOk(im)) return null;
+    if (SJ_LINH.includes(im)) { const w = im.naturalWidth / 4, h = im.naturalHeight, n = _sjKh(s), p = 60, K = s.f.size * 2.8 / 300, A = im._sjSn || (im._sjSn = []);
+      if (!A[n]) { const cv = A[n] = document.createElement('canvas'); cv.width = Math.round(w + p * 2); cv.height = Math.round(h + p * 2); cv.getContext('2d').drawImage(im, w * n, 0, w, h, p, p, w, h); }
+      return { cv: A[n], w: A[n].width * K, h: A[n].height * K, body: 300 * K, oy: -(h - 300) / 2 * K, sg: 1 }; }
+    const w0 = im.naturalWidth, h0 = im.naturalHeight, K = Math.min(s.f.size * 2.5 / h0, s.f.size * 2.7 / w0);   // ảnh gốc → cỡ trên sân
     if (!im._sjSn) { const k = 260 / Math.max(w0, h0), p = 60, cv = document.createElement('canvas'); cv.width = Math.round(w0 * k + p * 2); cv.height = Math.round(h0 * k + p * 2); cv.getContext('2d').drawImage(im, p, p, w0 * k, h0 * k); im._sjSn = { cv, k }; }
-    const S = im._sjSn; return (s.snap = { cv: S.cv, w: S.cv.width / S.k * K, h: S.cv.height / S.k * K, body: h0 * K, sg: SJ_LINH.includes(im) ? 1 : 2 }); }
+    const S = im._sjSn; return (s.snap = { cv: S.cv, w: S.cv.width / S.k * K, h: S.cv.height / S.k * K, body: h0 * K, sg: 2 }); }
   const L = s.src && s.src._lastSprite; if (!L || !L.img || !(L.dw > 0) || !(L.dh > 0)) return null;
   const k = 260 / Math.max(L.dw, L.dh), w = L.dw * k, h = L.dh * k, p = 60, cv = document.createElement('canvas'); cv.width = Math.round(w + p * 2); cv.height = Math.round(h + p * 2);
   try { cv.getContext('2d').drawImage(L.img, L.sx, L.sy, L.sw, L.sh, p, p, w, h); } catch (e) { return null; }
@@ -183,8 +189,8 @@ function _sjShadow(s) { const P = _sjSnap(s); if (!P) return; const u = _sjU(), 
   const lg = s.atk > 0 ? Math.sin(s.atk / 14 * Math.PI) : 0, c = s.fl ? -1 : 1, ex = s.e ? s.e.x - s.x : 0, ey = s.e ? s.e.y - s.y : 0, ed = Math.hypot(ex, ey) || 1;
   ctx.save(); ctx.globalAlpha = al * 0.95;
   if (up < 1) { ctx.beginPath(); ctx.rect(s.x - P.w, fy - P.h * 1.4, P.w * 2, P.h * 1.4); ctx.clip(); }   // trồi lên khỏi sàn: phần dưới mặt sàn chưa hiện
-  ctx.translate(s.x + ex / ed * lg * 13 * u, s.y + ey / ed * lg * 13 * u + (1 - up) * P.body); ctx.rotate(lg * 0.2 * c + Math.sin(tick * 0.07 + s.sd) * 0.03); if (s.fl) ctx.scale(-1, 1);
-  if (im) ctx.drawImage(im, -P.w / 2, -P.h / 2, P.w, P.h); else { ctx.filter = 'brightness(0.18)'; ctx.drawImage(P.cv, -P.w / 2, -P.h / 2, P.w, P.h); }
+  ctx.translate(s.x + ex / ed * lg * 13 * u, s.y + ey / ed * lg * 13 * u + (1 - up) * P.body); ctx.rotate(lg * (P.sg === 1 ? 0.04 : 0.2) * c + Math.sin(tick * 0.07 + s.sd) * 0.03); if (s.fl) ctx.scale(-1, 1);
+  const oy = P.oy || 0; if (im) ctx.drawImage(im, -P.w / 2, -P.h / 2 + oy, P.w, P.h); else { ctx.filter = 'brightness(0.18)'; ctx.drawImage(P.cv, -P.w / 2, -P.h / 2 + oy, P.w, P.h); }
   ctx.restore(); }
 // 🌑 bóng bị giật ra khỏi người: dính ở thân địch, kéo dãn về phía hắn rồi đứt ra, co lại thành hình; các sợi bóng nối 2 bên đứt dần
 function _sjRutVe(s, P) { const u = _sjU(), T = _sjT(SJ.RUT_S), k = Math.min(1, s.t / T), m = _sjEz((k - 0.25) / 0.75), g = Math.sin(Math.min(1, k / 0.7) * Math.PI) * (k < 0.7 ? 1 : 0), dx = s.x1 - s.x0, dy = s.y1 - s.y0, d = Math.hypot(dx, dy) || 1, a = Math.atan2(dy, dx), px = -dy / d, py = dx / d;
@@ -235,6 +241,23 @@ const SJ_AU_FS = `uniform sampler2D src; uniform float t,k,bt,sm; uniform vec2 u
 const SJ_SAN_FS = `uniform sampler2D src; uniform vec2 res,c; uniform float R,A,t,k,bt; void main(){ vec2 q=vec2(uv.x,1.-uv.y)*res, d=(q-c)/R; d.y*=2.1; float r=length(d), m=smoothstep(1.,.25,r)*k;
   float n=fbm(d*(3.2*R/A)+vec2(0.,-t*1.6)), z=fbm(d*(5.*R/A)+vec2(t*2.2,4.)); vec2 o=(vec2(n,z)-.5)*A*.16*m+d/max(r,.001)*sin(r*16.*R/A-t*15.)*A*.018*m*(1.+bt);
   vec2 p=q+o; vec4 s=texture2D(src,vec2(p.x/res.x,1.-p.y/res.y)); float a=smoothstep(1.,.8,r); vec3 col=mix(s.rgb,vec3(.36,.12,.80)*s.a,m*(.30+.30*n+.12*bt)); gl_FragColor=vec4(col,s.a)*a; }`;
+// 🟪 LÃNH ĐỊA (anh 28/12 "lãnh địa aura đâu": bản đầu chỉ đổi màu sàn, không ra gì): aura lan từ chân hắn ra kín sân với mép cháy, sàn tối sầm có luồng aura chảy ra ngoài, lửa bốc lên quanh mép sân
+const SJ_LD_FS = `uniform sampler2D src; uniform vec2 c; uniform float asp,rad,t,k,bt; void main(){ vec2 p=vec2(uv.x,1.-uv.y), d=(p-c)*vec2(1.,asp); float r=length(d);
+  float n=fbm(p*vec2(5.,5.*asp)+vec2(0.,t*.5)), z=fbm(p*vec2(11.,11.*asp)+vec2(4.,t*1.1)), fr=rad+(n-.5)*.22+(z-.5)*.10, m=smoothstep(fr,fr-.02,r);
+  vec3 s=texture2D(src,uv+(vec2(n,z)-.5)*.014).rgb, col=mix(s*vec3(.34,.24,.50),vec3(.055,.015,.15),.55);
+  float v=0.,v2=0.; for(int i=0;i<2;i++){ float h=fract(t*.22+float(i)*.5), w=1.-abs(2.*h-1.), g=fbm(d*vec2(4.6,6.)-d/(r+.12)*(.5+h*.9)+float(i)*7.3+floor(t*.22+float(i)*.5)*3.1+(z-.5)*.4); v+=w*(1.-smoothstep(0.,.045,abs(g-.5))); v2+=w*(1.-smoothstep(0.,.15,abs(g-.5))); }   // 2 lớp vân thay nhau chảy ra ngoài (không cộng dồn theo thời gian)
+  col+=vec3(.30,.10,.78)*v2*(.30+.22*bt)+vec3(.50,.28,.95)*v*(.42+.30*bt);
+  col+=vec3(.34,.12,.85)*smoothstep(.42,0.,r)*(.35+.35*bt);
+  float h1=fbm(vec2(p.x*9.,p.y*2.6+t*1.5)), h2=fbm(vec2(p.x*22.+3.,p.y*6.+t*2.8)), H=(.03+.27*smoothstep(.36,.68,h1)*(.5+.5*smoothstep(.3,.7,h2)))*(1.+.25*bt), b=1.-p.y;
+  float ex=min(p.x,1.-p.x), H3=.012+.10*smoothstep(.34,.80,fbm(vec2(ex*7.+9.,p.y*6.+t*1.7)))*(.35+1.1*smoothstep(.3,.7,fbm(vec2(ex*20.,p.y*17.+t*3.4))))*(1.+.25*bt), f=max(1.-b/H,1.-ex/H3), a=smoothstep(0.,.10,f), rim=a*(1.-smoothstep(.10,.34,f));
+  col=mix(col,mix(vec3(.44,.16,1.),vec3(.17,.04,.46),smoothstep(.2,.9,f))+vec3(.40,.34,.10)*rim,a);
+  float e=(1.-smoothstep(0.,.07,fr-r))*step(r,fr)*(1.-smoothstep(1.2,1.5,rad)); col=mix(col,vec3(.86,.66,1.),e);
+  gl_FragColor=vec4(min(col,vec3(1.)),1.)*m*k; }`;
+let SJ_LV = null; function _sjLanhDia(f) { const B = f._sj, k = B ? B.ld || 0 : 0; if (k <= 0.02 || f.dead || typeof VfxGL === 'undefined' || !VfxGL.shader) return false;
+  const cv = ctx.canvas, T = ctx.getTransform(), a = T.transformPoint(new DOMPoint(0, 0)), b = T.transformPoint(new DOMPoint(W, H)), w = Math.round(b.x - a.x), h = Math.round(b.y - a.y); if (w < 8 || h < 8) return false;
+  const q = SJ_LV || (SJ_LV = document.createElement('canvas')), sw = Math.min(900, w), sh = Math.round(sw * h / w); q.width = sw; q.height = sh; q.getContext('2d').drawImage(cv, a.x, a.y, w, h, 0, 0, sw, sh);
+  const im = VfxGL.shader('sj_LANHDIA', SJ_LD_FS, sw, sh, { c: [f.x / W, (f.y + f.size * 0.95) / H], asp: h / w, rad: 1.7 * _sjEz((B.ldO || 0) / _sjT(0.9)), t: tick / 60, k: Math.min(1, k * 1.4), bt: _sjBeat(B) }, q); if (!im) return false;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.drawImage(im, 0, 0, W, H); ctx.restore(); return true; }
 // mặt nạ dáng (đỏ = nhoè hẹp, lục = nhoè rộng), dựng 1 lần / ảnh
 function _sjMask(img, dw, dh) { if (img._sjMk) return img._sjMk; const A = SJ_AU, w = A.px, k = w / (1 + 2 * A.l), h = Math.round(k * dh / dw * (1 + A.t + A.b)), ih = k * dh / dw, cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = w; cv.height = h; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
   for (const [col, bl] of [['#f00', 0.035], ['#0f0', 0.10]]) { const t = document.createElement('canvas'), q = t.getContext('2d'); t.width = w; t.height = h; q.drawImage(img, k * A.l, ih * A.t, k, ih); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.filter = `blur(${(k * bl).toFixed(1)}px)`; g.drawImage(t, 0, 0); g.filter = 'none'; }
@@ -254,12 +277,12 @@ function _sjLua(f, B, img, dw, dh) { if (typeof VfxGL === 'undefined' || !VfxGL.
   const A = SJ_AU, m = _sjMask(img, dw, dh), T = ctx.getTransform(), w = dw * (1 + 2 * A.l), h = dh * (1 + A.t + A.b), n = Math.max(96, Math.min(760, Math.round(w * Math.hypot(T.a, T.b))));
   const sc = Math.hypot(T.a, T.b) || 1, dt = (T.a * T.d - T.b * T.c) || 1, u = _sjU(), X0 = -dw * (0.5 + A.l), Y0 = dh * (0.5 + A.b);   // thân nghiêng / lật thì lửa vẫn bốc THẲNG LÊN
   const im = VfxGL.shader('sj_AURA', SJ_AU_FS, n, Math.round(n * h / w), { t: tick / 60, k, bt: _sjBeat(B), sm, up: [T.c * sc / dt * h / w, T.a * sc / dt], yw: [T.b * w / sc / u, -T.d * h / sc / u, (f.y + (T.b * X0 + T.d * Y0) / sc) / u] }, m); if (im) ctx.drawImage(im, -dw * (0.5 + A.l), -dh * (0.5 + A.t), w, h); }
-let SJ_CV = null; function _sjSan(f) { const B = f._sj, S = B ? B.ld || 0 : 0, k = S > 0.02 ? Math.max(S, 0.4) : B ? Math.max(0, Math.min(1, ((B.ak || 0) - 0.62) / 0.38)) : 0; if (k <= 0.02 || f.dead || typeof VfxGL === 'undefined' || !VfxGL.shader) return;
-  const cv = ctx.canvas, T = ctx.getTransform(), sc = Math.hypot(T.a, T.b) || 1, c = T.transformPoint(new DOMPoint(f.x, f.y + f.size * 0.95)), R = Math.round((f.size * 2.3 + (W * 2.6 - f.size * 2.3) * S) * sc), x0 = Math.max(0, Math.round(c.x - R)), y0 = Math.max(0, Math.round(c.y - R * 0.5)), w = Math.min(cv.width, Math.round(c.x + R)) - x0, h = Math.min(cv.height, Math.round(c.y + R * 0.5)) - y0; if (w < 8 || h < 8) return;
+let SJ_CV = null; function _sjSan(f) { const B = f._sj, k = B ? Math.max(0, Math.min(1, ((B.ak || 0) - 0.62) / 0.38)) : 0; if (k <= 0.02 || f.dead || typeof VfxGL === 'undefined' || !VfxGL.shader) return;
+  const cv = ctx.canvas, T = ctx.getTransform(), sc = Math.hypot(T.a, T.b) || 1, c = T.transformPoint(new DOMPoint(f.x, f.y + f.size * 0.95)), R = Math.round(f.size * 2.3 * sc), x0 = Math.max(0, Math.round(c.x - R)), y0 = Math.max(0, Math.round(c.y - R * 0.5)), w = Math.min(cv.width, Math.round(c.x + R)) - x0, h = Math.min(cv.height, Math.round(c.y + R * 0.5)) - y0; if (w < 8 || h < 8) return;
   const q = SJ_CV || (SJ_CV = document.createElement('canvas')); q.width = w; q.height = h; q.getContext('2d').drawImage(cv, x0, y0, w, h, 0, 0, w, h);
-  const im = VfxGL.shader('sj_SAN', SJ_SAN_FS, w, h, { res: [w, h], c: [c.x - x0, c.y - y0], R, A: f.size * 2.3 * sc * (1 - 0.45 * S), t: tick / 60, k: k * (1 - 0.3 * S), bt: _sjBeat(B) }, q); if (!im) return;
+  const im = VfxGL.shader('sj_SAN', SJ_SAN_FS, w, h, { res: [w, h], c: [c.x - x0, c.y - y0], R, A: R, t: tick / 60, k, bt: _sjBeat(B) }, q); if (!im) return;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(im, x0, y0); ctx.restore(); }
-function _sjDrawUnder() { for (const f of fighters) if (f.type === 'sungjinchad') _sjSan(f);
+function _sjDrawUnder() { for (const f of fighters) if (f.type === 'sungjinchad' && !_sjLanhDia(f)) _sjSan(f);
   for (const s of sjSh) if (s.ph !== 'rut' && (!s.e || s.y <= s.e.y)) _sjShadow(s); }
 function _sjOutline(txt, x, y, fs, col) { ctx.font = `900 ${fs}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#12061f'; ctx.lineWidth = fs * 0.26; ctx.strokeText(txt, x, y); ctx.fillStyle = col; ctx.fillText(txt, x, y); }
 function _sjDrawOver() { const J = fighters.filter(f => f.type === 'sungjinchad'); if (!J.length && !sjSh.length && !sjFx.length) return; const u = _sjU();

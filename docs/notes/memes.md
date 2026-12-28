@@ -755,9 +755,9 @@
   6 dáng mới GPT vẽ từ ảnh gốc (1 tấm lưới 3×2, `--ref` ảnh gốc): SJ_CROSS / FACE / HAIR / COLLAR / BACK (đòn kết) / ARISE. Khung 960×800, tai trùng chỗ ảnh gốc; tỉ lệ `_sjk` = 960/720 vì game khớp theo bề ngang. Đo lại: Huh Cat 3/3 (còn 100, 100, 190), Boxing Cat 0/3, Popcat bất tử 1900 / 25s.
 - ⭐ (28/12, BẢN HIỆN TẠI, thay các dòng ARISE / MOG / đòn kết / đo ở trên) Luật anh chốt:
   - Aura KHÔNG bị skill tiêu. Ăn đòn tụt bằng số dame, choáng / khống chế còn một nửa; đủ 1000 thì chỉ choáng / khống chế mới giảm được.
-  - Hạng E → S (`SJ.RANK`, mỗi 200 aura 1 hạng, S = 1000). S = LÃNH ĐỊA: aura trùm sân (`_sjSan`), địch chậm, bóng trồi lên liên tục; giữ ít nhất 3s dù bị cắt aura (`LD_MIN_S`, Claude đặt).
+  - Hạng E → S (`SJ.RANK`, mỗi 200 aura 1 hạng, S = 1000). S = LÃNH ĐỊA: aura lan từ chân hắn ra kín sân, sàn tối, luồng aura chảy, lửa quanh mép (`_sjLanhDia`, `SJ_LD_FS`, anh duyệt), địch chậm, bóng trồi lên liên tục; giữ ít nhất 3s dù bị cắt aura (`LD_MIN_S`, Claude đặt).
   - Cằm đâm = đòn thường khi địch tới gần. ARISE = chiêu thường 5s 1 lần.
-  - Bóng = MEME ĐÃ THUA hắn trên leaderboard: `tools/leaderboard/bong.js` (make.js gọi) ghi `js/sungjinchad-bong.js`, lấy 8 con mới nhất; dưới 3 con thì lấp LÍNH BÓNG TỐI (`SJ_LINH1-3`, GPT vẽ). Bóng chỉ đánh thường, không có skill. Chỉ là hình, không đổi sức mạnh nên seed cũ vẫn đúng.
+  - Bóng = MEME ĐÃ THUA hắn trên leaderboard: `tools/leaderboard/bong.js` (make.js gọi) ghi `js/sungjinchad-bong.js`, lấy 8 con mới nhất; dưới 3 con thì lấp LÍNH BÓNG TỐI quèn đúng chất Solo Leveling (`SJ_KIEM`, `SJ_GIAO`, GPT vẽ, 4 khung thủ · vung · chém · theo đà, `_sjKh`; không dùng mấy con tướng). Bóng chỉ đánh thường, không có skill. Chỉ là hình, không đổi sức mạnh nên seed cũ vẫn đúng.
   - BỎ CHIÊU KẾT LIỄU. Địch < 100 máu → rút bóng khỏi người 0.6s ngay giữa trận (`_sjRut`), không khựng, không thêm dame, không dài clip (giữ % xem hết).
   - Đo: Huh Cat 3/4 (sát, còn 10–100 máu) · Boxing Cat 4/4 (còn 180–855) · Popcat bất tử 2955 / 25s (cao: không ai cản thì hắn ở hạng S mãi). Khắc tinh = con có choáng / khống chế nhiều.
   - Chạy 2 sim.js cùng lúc là treo (giành trình duyệt) → chạy lần lượt; 2 match-shot cùng lúc thì được.
