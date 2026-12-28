@@ -17,7 +17,7 @@ const AZ_COUNT=[[16.40,1,0],[16.64,2,0],[16.88,3,0],[17.20,4,0],[17.28,5,0],[18.
 const AZ_COUNT_WIN=[[16.3,17.5],[18.05,19.05],[19.7,20.75]];   // đang đếm thì nhịp thường nhường cho con số
 const AZ_HAND=[[-0.33,-0.30],[0.20,-0.22],[-0.36,-0.07]];       // vị trí bàn tay đếm của từng lượt (tỉ lệ theo khung hình, chưa lật)
 const AZ_V=Array.from({length:AZ_N},(_,n)=>{ const im=new Image(); im._noMask=true; im._azv=true; im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/azel/AZ_V_'+String(n+1).padStart(3,'0')+'.webp'; return im; });
-const AZ_D={big:32,x:30,fan:28,xoay:24,dem:22,cat:34,hoa:36}, AZ_BAO=0.42, AZ_CAT_TU=14.5;   // dame từng đội hình · vạch báo trước nhát chém ngang sân (giây trong clip)
+const AZ_D={big:27,x:25,fan:23,xoay:19,dem:17,cat:29,hoa:31}, AZ_BAO=0.42, AZ_CAT_TU=14.5;   // dame từng đội hình · vạch báo trước nhát chém ngang sân (giây trong clip)
 const AZ_VS_BX=0.6;   // ≈ −4.4 dB
 let azFx=[];
 const _azAllAudio=new Set();
