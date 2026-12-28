@@ -3,7 +3,7 @@
 //   (anh 28/12 "vẽ thêm các pose đi") + 6 dáng GPT vẽ từ ảnh gốc, khung 960×800 khớp chỗ tai với ảnh gốc: khoanh tay · che mặt · vuốt tóc · chỉnh cổ áo · quay lưng · đưa tay gọi bóng.
 //   Khung 10 tách nền → SJ_IDLE.
 // Hắn không đấm phát nào: chỉ đứng tạo dáng, BÓNG CỦA CHÍNH ĐỐI THỦ đánh thay. Bộ chiêu anh chốt 28/12:
-//   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: mỗi phách vọt 1 bước rồi khựng + đổi dáng, theo nhịp nhạc (sj_beat = nhạc meme aura farming, 130 BPM), aura nhảy dưới chân. Bị đánh lúc đang tạo dáng mà vẫn không nhìn → aura cộng GẤP ĐÔI.
+//   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: mỗi phách vọt 1 bước rồi khựng + đổi dáng, theo nhịp nhạc (sj_beat = nhạc meme aura farming, 130 BPM). MỖI CÚ GIẬT +50 aura (GAIN), không giật thì không tăng.
 //   • (anh 28/12 "bỏ tấn công bằng cằm đi, thế mới cân được") KHÔNG có đòn nào của chính hắn: mọi dame do bóng gây ra.
 //   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_KIEM · SJ_GIAO).
 //   • HẠNG E → S (anh 28/12): aura không bị tiêu, chỉ mất khi ăn đòn. D bóng chạy nhanh · C bóng đánh nhanh · B Arise 3.5s · A gọi 2 bóng / lần · S LÃNH ĐỊA: aura trùm cả sân chừng nào còn giữ hạng S, địch chậm lại, ARISE nâng cấp: bóng trồi lên LIÊN TỤC quanh địch (0.4s 1 con), cắn 1 phát rồi tan, con khác lên thay (anh 28/12). Mốc: SJ.RANK.
@@ -13,7 +13,7 @@
 // Số dame / giây trong SJ là Claude TỰ ĐẶT. Bóng KHÔNG có máu, không ai đánh trúng được (không phải quân triệu hồi có máu) → chỉ mất khi hắn bị quê / chết.
 // Đồng hồ = bước logic (_egTps() bước / giây thật) → sim.js / render-match ra cùng trận. KHÔNG dùng Math.random (băm theo số thứ tự).
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 100, GAIN_S: 1, BPM: 130, VIS: 1.2,
+const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 50, BPM: 130, VIS: 1.2,
   STEP: 40, MAX: 4, WAIT_S: 0.3, RISE_S: 0.45, BITE: 20, LD_BITE: 25, BITE_S: 1, LD_BITE_S: 0.5, HIT_K: 0.5, SPD: 2.9,
   MAX_A: 4, EMB_S: 1.3, EMB_CD_S: 4, EMB_DMG: 150,
   RUT_HP: 100, RUT_S: 0.6 };
@@ -34,7 +34,7 @@ const _sjU = () => W / 480;
 const _sjT = s => Math.round(s * _egTps());   // giây → bước logic
 const _sjEz = k => 1 - Math.pow(1 - Math.max(0, Math.min(1, k)), 3);
 const _sjH = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-function _sjS(f) { if (!f._sj) _sjQuan(); return f._sj || (f._sj = { aura: 0, rk: 0, gain: 0, arCd: _sjT(SJ.AR1_S), poseT: 0, pose: 0, ar: 0, emb: 0, embCd: 0, ccWas: false, ld: 0, ldT: 0, ldH: 0, nQ: 0, nAr: 0, nEmb: 0, nRut: 0 }); }
+function _sjS(f) { if (!f._sj) _sjQuan(); return f._sj || (f._sj = { aura: 0, rk: 0, arCd: _sjT(SJ.AR1_S), poseT: 0, pose: 0, ar: 0, emb: 0, embCd: 0, ccWas: false, ld: 0, ldT: 0, ldH: 0, nQ: 0, nAr: 0, nEmb: 0, nRut: 0 }); }
 const _sjKo = () => typeof koWinner !== 'undefined' && !!koWinner;
 function _sjOk(o, f) { return !!o && o.team !== f.team && !o.dead && o.hp > 0 && !(typeof _sdGone === 'function' && _sdGone(o)); }
 function _sjFoes(f) { return [...fighters.filter(o => _sjOk(o, f)), ...(typeof _summonFoes === 'function' ? _summonFoes(f.team) : [])]; }
@@ -63,7 +63,6 @@ function _sjTick(f) { const B = _sjS(f);
   if (Math.abs(e.x - f.x) > f.size * 0.35) f._sjF = e.x > f.x;   // quay mặt ra chỗ khác (địch đi ngang qua đầu thì không lật liên tục)
   { const nh = 3600 / SJ.BPM, d = tick - B.mus0; B.pose = Math.floor(d / nh); B.poseT = d - B.pose * nh; }   // 1 phách 1 dáng, bám đồng hồ thật của nhạc
   _sjBuoc(f, B);
-  if (++B.gain >= _sjT(SJ.GAIN_S)) { B.gain = 0; _sjAura(f, B, SJ.GAIN); }
   // 🌑 ARISE: 5s 1 lần (hạng A: 2 bóng)
   if (!(B.arCd > 0)) { const mx = B.rk >= 4 ? SJ.MAX_A : SJ.MAX, n = Math.min(B.rk >= 4 ? 2 : 1, mx - _sjMine(f).length); if (n > 0) { B.arCd = _sjT(B.rk >= 3 ? SJ.ARISE_B_S : SJ.ARISE_S); B.nAr++; B.ar = _sjT(SJ.WAIT_S + SJ.RISE_S);
     for (let i = 0; i < n; i++) sjSh.push({ f, e, src: e, q: B.nQ++, x: e.x + (n > 1 ? (i ? 1 : -1) * e.size * 0.8 : 0), y: e.y, ph: 'wait', t: 0, i: _sjMine(f).length, cd: 0, atk: 0, snap: null, sd: ++sjSeq, cam: i > 0 }); return; } }
@@ -83,7 +82,7 @@ function _sjOnHit(f, dmg, dot, atk) { const B = _sjS(f); if (!(dmg > 0) || _sjKo
   const n = Math.min(B.aura, Math.round(dmg * SJ.HIT_K)); if (n <= 0) return; _sjAura(f, B, -n); if (n >= 20 && !(B.lossT > 0)) { B.lossT = _sjT(0.3); sjFx.push({ k: 'gain', o: f, n: -n, t: 0, T: _sjT(0.7), sd: ++sjSeq }); } }
 
 // 😳 QUÊ: aura còn một nửa. hard = bị khống chế cứng / quật: thêm bóng tan hết + nhạc tắt
-function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; _sjAura(f, B, -Math.ceil(B.aura / 2)); B.gain = 0; B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, '-50% AURA', '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
+function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; _sjAura(f, B, -Math.ceil(B.aura / 2)); B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, '-50% AURA', '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
   if (hard) { B.ldH = 0; _sjDrop(f); _sjMusOff(B); } }
 function _sjDrop(f) { for (const s of sjSh) if (s.f === f && s.ph !== 'out') { s.ph = 'out'; s.t = 0; } }
 
@@ -95,7 +94,8 @@ function _sjRut(f, o) { const B = _sjS(f), u = _sjU(), c = f.x < o.x ? -1 : 1, s
 
 // 🕺 ĐI GIẬT (anh 28/12 "vừa đi vừa giật giật kiểu capcut"): đầu phách vọt nhanh 1 bước rồi khựng hẳn; lượn quanh giữa sân, không né, không đuổi. Bị đẩy vào mép thì tự lượn ra.
 function _sjBuoc(f, B) { if (B.ar > 0) return; if (typeof _hitMul === 'function' && f._hrM > 1 && _hitMul(f) > 1.25) return; const u = _sjU(), mx = f.size * 1.9, mt = f.size * 2.5, mb = f.size * 2.1;
-  if (B.bk !== B.pose) { B.bk = B.pose; let g = B.di;   // phách mới: chọn chỗ tới
+  if (B.bk !== B.pose) { B.bk = B.pose; _sjAura(f, B, SJ.GAIN); let g = B.di;   // ✨ mỗi cú giật = +50 aura (anh 28/12 "mỗi lần giật giật thì tăng aura, thay vì theo giây")
+      // phách mới: chọn chỗ tới
     if (!g || --g.n <= 0 || Math.hypot(g.x - f.x, g.y - f.y) < 30 * u) { const s = (B.wp = (B.wp || 0) + 1) + (f.slotIdx || 0) * 31; g = B.di = { x: mx + (W - 2 * mx) * _sjH(s * 1.7 + 3), y: mt + (H - mt - mb) * _sjH(s * 2.9 + 8), n: 6 }; }
     const d = Math.hypot(g.x - f.x, g.y - f.y) || 1; B.hx = (g.x - f.x) / d; B.hy = (g.y - f.y) / d; }
   const v = SJ.STEP * u * Math.exp(-B.poseT / 4.5) / 5; f.x += (B.hx || 0) * v; f.y += (B.hy || 0) * v; }
