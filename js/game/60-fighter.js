@@ -1253,7 +1253,7 @@ class Fighter {
     if(this.type==='chiyochichi' && !(this._entryTimer>0)){ _cySwim(this); return; }   // (anh 20/12: đang nhập trận thì đứng như meme khác, không bơi vọt ra giữa sân) 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
     if(this.type==='crazydavecat') _cdvSteer(this);   // 🍳 chạy đi nhặt mặt trời
     if(this.type==='unchillguy'){ if(_ucMove(this)){ this.vx=0; this.vy=0; return; } _ucSteer(this); }   // 🐺 mở trận / tốc biến / CRASHOUT: _ucTick tự lo vị trí · còn lại áp sát địch
-    if(this.type==='willemdafoe' && _wdMove(this)){ this.vx*=0.6; this.vy*=0.6; return; }   // 😱 đang nhìn lên: chôn chân
+    if(this.type==='willemdafoe'){ const m=_wdMove(this); if(m===1){ this.vx*=0.6; this.vy*=0.6; } if(m===2){ this.x+=this.vx; this.y+=this.vy; } if(m) return; }   // 😱 đang nhìn lên: chôn chân · 2 = chạy khỏi vùng đỏ
     if(this.type==='sungjinchad' && _sjMove(this)){ this.vx=0; this.vy=0; return; }   // 🕶️ tự bước giật theo phách nhạc
     if(this.type==='floppa' && _fpMove(this)){ this.vx=0; this.vy=0; return; }   // 🐈 lao + tát / cúi ăn: _fpTick tự lo vị trí
     if(this.type==='robbierotten' && _robBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 🎺 đang lao tới / đang diễn chữ

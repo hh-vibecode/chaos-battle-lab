@@ -8,7 +8,7 @@
 const BM = { DMG: 500, GIU: 48, TAT: 20, NGHI: 70 };   // mắt đỏ giữ 0.8s sau lần dính cuối, tắt dần 0.33s · cách ≥ NGHI mới loé + kêu lại
 const BM_SO = ['stun', '_wdSo', '_jtStopT', '_nlPauseT', '_nlMuteT', '_nlRewT', '_mlemFreezeT', '_mwlTrance', '_tfSpitT', '_flatT', '_fkCough', '_cnCookT', '_confuseTimer', '_rrDanceT', '_slipTimer', '_arStoneT', '_arChickT',
   '_slowTimer', '_iceSlowTimer', '_maxwellSlowTimer', '_droolSlowTimer', '_cvSlowTimer', '_ldSawSlowT', '_pakistanSlowTimer', '_sgSlowTimer', '_depressDebuffTimer', '_soulSlow'];
-const BM_VAT = ['_wdMoc', '_xcPin', '_tgHeld', '_gkHeld', '_gkStuck', '_gkFly', '_tfSwallowed', '_stvFly', '_wzBub', '_wzRoot', '_ucFly', '_ucFear', '_robNet', '_robSlip', '_jyAir', '_swKen', '_mmHeld', '_snHeld', '_acHeld', '_pdSprawl'];
+const BM_VAT = ['_xcPin', '_tgHeld', '_gkHeld', '_gkStuck', '_gkFly', '_tfSwallowed', '_stvFly', '_wzBub', '_wzRoot', '_ucFly', '_ucFear', '_robNet', '_robSlip', '_jyAir', '_swKen', '_mmHeld', '_snHeld', '_acHeld', '_pdSprawl'];
 const BM_IM = new Set(['_depressDebuffTimer', '_soulSlow']);   // hào quang chậm phủ cả trận: vẫn miễn nhưng không làm mắt đỏ mãi
 // 👁️ tâm 2 mắt đo trên từng khung BX_V_01..25 (tỉ lệ ảnh, 27/12) · khung 12, 13 tay che kín mặt → không vẽ
 const BM_MAT = [[[0.262, 0.331], [0.375, 0.328]], [[0.318, 0.345], [0.43, 0.343]], [[0.347, 0.342], [0.461, 0.345]], [[0.377, 0.34], [0.491, 0.342]], [[0.407, 0.334], [0.52, 0.338]],

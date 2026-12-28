@@ -4787,7 +4787,7 @@ function loop(){
   }
 
   // white hit flash overlay — brief on big hits
-  if(!_elSeize && !bxIsle && !jyZ && bcBangT==null && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn · 🍞 (16/12) Bread Cat nổ trắng: lớp loé khung sân lộ thành ô vuông trắng → tắt
+  if(!_elSeize && !wdCuts.length && !bxIsle && !jyZ && bcBangT==null && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn · 🍞 (16/12) Bread Cat nổ trắng: lớp loé khung sân lộ thành ô vuông trắng → tắt
     // 🏝️ sân đã vỡ mất thì KHÔNG loé theo khung sân (03/12: lộ mảng trắng vuông mép thẳng) — loé cả màn ở _bxQuakeDraw
     ctx.fillStyle=`rgba(255,255,255,${(screenShake.str-5)/30})`;
     ctx.fillRect(0,0,W,H);

@@ -2503,8 +2503,7 @@
    "dung": [
     "crazedbattlecat",
     "floppa",
-    "sungjinchad",
-    "willemdafoe"
+    "sungjinchad"
    ],
    "tai": [
     "Sound effect 19%",
@@ -3002,9 +3001,7 @@
    "loai": "?",
    "chu": "cm",
    "nhac": false,
-   "dung": [
-    "willemdafoe"
-   ],
+   "dung": [],
    "tai": null
   },
   "cm_minigun": {
@@ -5228,45 +5225,9 @@
    ],
    "tai": null
   },
-  "wd_horn": {
-   "file": "assets/audio/wd_horn.mp3",
-   "dai": 1.57,
-   "moTa": "",
-   "loai": "?",
-   "chu": "wd",
-   "nhac": false,
-   "dung": [
-    "willemdafoe"
-   ],
-   "tai": null
-  },
   "wd_braam": {
    "file": "assets/audio/wd_braam.mp3",
    "dai": 2.06,
-   "moTa": "",
-   "loai": "?",
-   "chu": "wd",
-   "nhac": false,
-   "dung": [
-    "willemdafoe"
-   ],
-   "tai": null
-  },
-  "wd_plane": {
-   "file": "assets/audio/wd_plane.mp3",
-   "dai": 1.36,
-   "moTa": "",
-   "loai": "?",
-   "chu": "wd",
-   "nhac": false,
-   "dung": [
-    "willemdafoe"
-   ],
-   "tai": null
-  },
-  "wd_hark": {
-   "file": "assets/audio/wd_hark.mp3",
-   "dai": 1.96,
    "moTa": "",
    "loai": "?",
    "chu": "wd",
@@ -5288,35 +5249,71 @@
    ],
    "tai": null
   },
-  "wd_laugh": {
-   "file": "assets/audio/wd_laugh.mp3",
-   "dai": 2.77,
-   "moTa": "",
-   "loai": "giọng",
-   "chu": "wd",
-   "nhac": false,
-   "dung": [
-    "willemdafoe"
-   ],
-   "tai": null
-  },
-  "wd_sci": {
-   "file": "assets/audio/wd_sci.mp3",
-   "dai": 2.77,
-   "moTa": "",
-   "loai": "?",
-   "chu": "wd",
-   "nhac": false,
-   "dung": [
-    "willemdafoe"
-   ],
-   "tai": null
-  },
   "wd_door": {
    "file": "assets/audio/wd_door.mp3",
    "dai": 0.81,
    "moTa": "",
    "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_tie": {
+   "file": "assets/audio/wd_tie.mp3",
+   "dai": 2.22,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_xwing": {
+   "file": "assets/audio/wd_xwing.mp3",
+   "dai": 1.78,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_blast": {
+   "file": "assets/audio/wd_blast.mp3",
+   "dai": 0.52,
+   "moTa": "",
+   "loai": "nổ",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_bell": {
+   "file": "assets/audio/wd_bell.mp3",
+   "dai": 2.46,
+   "moTa": "",
+   "loai": "?",
+   "chu": "wd",
+   "nhac": false,
+   "dung": [
+    "willemdafoe"
+   ],
+   "tai": null
+  },
+  "wd_rumble": {
+   "file": "assets/audio/wd_rumble.mp3",
+   "dai": 3.06,
+   "moTa": "",
+   "loai": "rung",
    "chu": "wd",
    "nhac": false,
    "dung": [
@@ -6527,8 +6524,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1f1",
-    "willemdafoe"
+    "film-fin1f1"
    ],
    "tai": [
     "Chink, clink 24%",

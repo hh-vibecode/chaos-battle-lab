@@ -261,8 +261,8 @@ function _floorBuild(){ const u=W/480, ML=60*u, MT=30*u, MB=210*u;
 // 🕳️ (anh 12/12, LUẬT) SÀN LÀ 1 LỚP NẰM TRÊN CANVAS NỀN: chỗ sàn MẤT thì KHÔNG VẼ SÀN ở đó → canvas nền thật bên dưới tự lộ ra.
 //    KHÔNG tô nền giả (màu đen / _skyRepaint / ảnh chụp nền) vào lỗ. Module nào làm thủng sàn → đăng ký hàm vào _floorHoleFns:
 //    fn() thêm các subpath lỗ (toạ độ WORLD) vào path đang mở, trả true nếu có lỗ. Sàn + viền (+ dây đèn) vẽ trong clip 'evenodd' chừa các lỗ.
-const _floorHoleFns=[()=>typeof _wzFloorHoles==='function' && _wzFloorHoles(), ()=>typeof _jyFloorHoles==='function' && _jyFloorHoles(), ()=>typeof _wdFloorHoles==='function' && _wdFloorHoles()];   // + ⚔️ khe sàn bị Joninn xẻ đôi (js/joninn.js)   // 🧙 vực YOU SHALL NOT PASS (js/wizardcat.js nạp trước game.js nên khai ở đây)
-function _floorHoleClip(){ const _cd=_cdvFloorClip();   // 🍳 nấm nổ: chỉ còn mảng sàn 60%
+const _floorHoleFns=[()=>typeof _wzFloorHoles==='function' && _wzFloorHoles(), ()=>typeof _jyFloorHoles==='function' && _jyFloorHoles()];   // + ⚔️ khe sàn bị Joninn xẻ đôi (js/joninn.js)   // 🧙 vực YOU SHALL NOT PASS (js/wizardcat.js nạp trước game.js nên khai ở đây)
+function _floorHoleClip(){ const _wc=typeof _wdFloorClip==='function' && _wdFloorClip(), _cd=_cdvFloorClip()||_wc;   // 🍳 nấm nổ: chỉ còn mảng sàn 60%
   if(!_floorHoleFns.length) return _cd; ctx.beginPath(); ctx.rect(-W*4,-H*4,W*9,H*9); let any=false; for(const fn of _floorHoleFns){ try{ if(fn()) any=true; }catch(e){} } if(any) ctx.clip('evenodd'); return any||_cd; }
 function _floorDraw(){ _cdvFloorUnder(); ctx.save(); _floorHoleClip(); try{ _floorDraw0(); } finally { ctx.restore(); } }
 function _floorDraw0(){   // toạ độ WORLD (sau camera)

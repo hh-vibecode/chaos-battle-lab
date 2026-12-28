@@ -12,7 +12,9 @@ const BL_SIT = {
   willemdafoe: [
     { when: e => wdEv.some(q => q.f === e && q.k === 'tau' && q.ra > 0), say: ['why is there a green cat with a gun', 'did that cat just come out of a rocket'], red: ['🤬👽 WHO GAVE THE ALIEN A GUN'] },
     { when: e => wdEv.some(q => q.f === e && q.k === 'mat' && q.t > 40), say: ['the sky is looking at me', 'can u ask the sky to blink'], red: ['😱👁️ TELL THE SKY TO STOP STARING'] },
-    { when: (e, b) => !!b._wdMoc, say: ['why am i on a boat hook', 'im not a fish'], red: ['🤬⚓ LET GO OF ME U STUPID BOAT'] },
+    { when: e => wdEv.some(q => q.f === e && q.k === 'trang'), say: ['why does the moon have teeth', 'is the moon mad at us'], red: ['😱🌑 THE MOON IS COMING HERE'] },
+    { when: () => wdCuts.some(c => c.nua != null), say: ['where is the other half of the floor'], red: ['🤬🌑 HE BROKE HALF THE ROOM'] },
+    { when: e => wdEv.some(q => q.f === e && q.k === 'sao'), say: ['r they making a movie up there', 'who is flying that'], red: ['🤬🚀 GO FIGHT IN SPACE NOT HERE'] },
     { when: e => !!(e._wd && e._wd.look > 0), say: ['oh no hes looking up again', 'dont look up pls', 'what is it this time'], red: ['🤬☄️ STOP LOOKING UP', '😱☝️ LOOK DOWN FOR ONCE'] },
     { when: () => wdCuts.length > 0, say: ['where did the corner go', 'who cut the floor'], red: ['🤬🗡️ I LIKED THAT CORNER'] },
     { when: () => wdHoles.length > 0, say: ['there is a hole in the floor', 'can we fix the hole'] },
