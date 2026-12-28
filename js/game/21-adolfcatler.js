@@ -7,6 +7,24 @@
 // mỗi giây địch có 15% đứng hình + ho 1s (rung người y Cough Cat, không có sao choáng trên đầu).
 const FK_GAS_DMG=10, FK_GAS_CD=30, FK_COUGH_P=0.15, FK_COUGH_T=60;
 const FK_CAT_IMG=new Image(); FK_CAT_IMG.src='assets/img/feuerkatze/FK_CAT_IMG.webp';   // 🐈 2 con mèo đứng ngoài sân mở van (ảnh gốc quay sang PHẢI)
+// 🐾 TAY RỜI (anh 28/12 "giơ tay chéo lên, làm thành tay tách rời xong thò ra còn hay hơn hình liền"): miếng tay cắt từ ảnh thật, bật chéo ra từ SAU người như lò xo rồi thụt vào.
+//    Thân luôn là đúng 1 ảnh con mèo chính. Vai trong ảnh tay = (138,688); chỗ cắm trên ảnh thân 859×836 = (262,545).
+const FK_ARM_IMG=new Image(); FK_ARM_IMG.src='assets/img/feuerkatze/FK_ARM.webp';
+const FK_ARM_A=48*Math.PI/180, FK_ARM_K=1.06, FK_ARM_IN=9, FK_ARM_OUT=7;
+function _fkArmDraw(f,dw,dh,ow,col){
+  const on=(f._fkSaluteNow||0)>0 || (f.attackAvatarTimer||0)>0;
+  if(on!==!!f._fkArmOn){ f._fkArmOn=on; f._fkArmT0=tick; }
+  if(!FK_ARM_IMG.naturalWidth || f._fkArmT0===undefined) return;
+  const t=tick-f._fkArmT0; let p;
+  if(on){ const x=Math.min(1,t/FK_ARM_IN)-1; p=1+3.2*x*x*x+2.2*x*x; } else p=1-Math.min(1,t/FK_ARM_OUT)**2;   // bật ra quá đà ~15% rồi về đúng chỗ
+  if(p<=0.05) return;
+  const u=dw/859, k=0.25+0.75*p, W0=FK_ARM_IMG.naturalWidth*FK_ARM_K*u, H0=FK_ARM_IMG.naturalHeight*FK_ARM_K*u;
+  ctx.save(); ctx.translate((262-429.5)*u, (545-418)*dh/836);
+  ctx.rotate(-FK_ARM_A*(0.55+0.45*p) + (on&&t<26 ? Math.sin(t*0.75)*0.09*Math.exp(-t/9) : 0)); ctx.translate(0,(1-p)*150*u); ctx.scale(k,k);
+  ctx.translate(W0/2-138*FK_ARM_K*u, H0/2-688*FK_ARM_K*u);
+  _drawStickerOutline(FK_ARM_IMG,0,0,FK_ARM_IMG.naturalWidth,FK_ARM_IMG.naturalHeight,W0,H0,ow,col);
+  ctx.drawImage(FK_ARM_IMG,-W0/2,-H0/2,W0,H0); ctx.restore();
+}
 let _fkGasSfx=null, _fkAnthemSfx=null, _fkSalute=0, _fkExtend=0, _fkCatA=0;
 const FK_EXTEND_T=150;   // 2.5s = 150 tick: thời gian 2 cái vòi nhô hẳn ra khỏi tường
 let fkPuffs=[], fkWisps=[], fkSkulls=[], _fkDmgT=0, _fkSecT=0, _fkCoughSfxCD=0, _fkGasA=0;
@@ -41,6 +59,7 @@ function _fkTick(){
   // 2 cái vòi nhô dần ra khỏi tường trong 2.5s đầu, thụt lại khi hết khí
   _fkExtend = Math.max(0, Math.min(1, _fkExtend + (f ? 1/FK_EXTEND_T : -2/FK_EXTEND_T)));
   _fkCatA += ((_fkSalute>0?1:0)-_fkCatA)*0.12;   // 🐈 2 con mèo chỉ đứng đó trong lúc bài quốc ca đang phát
+  _fkLan = _fkGasA<0.02 ? 0 : Math.min(W*0.75, _fkLan + (_fkLan<W*0.2?3.6:2.1));   // 💨 khói lan tới đâu (chỉ để vẽ)
   _fkGasA += ((f && _fkExtend>0.95 ?1:0)-_fkGasA)*0.06;   // vòi nhô hẳn ra rồi mới bắt đầu xì khí
   // 💨 tiếng xì gas loop suốt lúc van đang xả (đã giảm 40% âm lượng theo yêu cầu)
   if(f && !_fkGasSfx){
@@ -113,87 +132,50 @@ function _fkTick(){
     if(p.life>=p.max) fkPuffs.splice(i,1);
   }
 }
-// 🚀 ĐỐM KHÓI bake sẵn 1 lần: trước đây mỗi đốm mỗi frame đều gọi createRadialGradient (đo được ~290 lần/frame,
-// tụt từ 41 xuống 12 FPS). Giờ chỉ vẽ lại đúng 1 ảnh này với globalAlpha khác nhau.
-let _fkBlobCv=null, _fkFogCv=null, _fkFogFrame=0;
-function _fkBlobImg(){
-  if(_fkBlobCv) return _fkBlobCv;
-  const S=128, cv=document.createElement('canvas'); cv.width=cv.height=S;
-  const g=cv.getContext('2d');
-  const rg=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
-  rg.addColorStop(0,'rgba(150,255,110,1)'); rg.addColorStop(0.5,'rgba(86,200,60,0.5)'); rg.addColorStop(1,'rgba(60,150,40,0)');
-  g.fillStyle=rg; g.fillRect(0,0,S,S);
-  _fkBlobCv=cv; return cv;
-}
-// 💀 đầu lâu XANH LÁ phát sáng: fillText không đổi được màu emoji, nên vẽ 💀 ra canvas phụ rồi nhuộm xanh
-// bằng source-in, bake 1 lần rồi dùng lại.
-let _fkSkullCv=null;
-function _fkSkullImg(){
-  if(_fkSkullCv) return _fkSkullCv;
-  const S=128, cv=document.createElement('canvas'); cv.width=cv.height=S;
-  const g=cv.getContext('2d');
-  g.font=`${Math.round(S*0.86)}px serif`; g.textAlign='center'; g.textBaseline='middle';
-  g.fillText('💀', S/2, S*0.54);
-  g.globalCompositeOperation='source-in';
-  const lg=g.createLinearGradient(0,0,0,S); lg.addColorStop(0,'#eaffc0'); lg.addColorStop(0.45,'#9cff3d'); lg.addColorStop(1,'#4caf28');
-  g.fillStyle=lg; g.fillRect(0,0,S,S);
-  // quầng sáng xanh bake luôn vào ảnh: vẽ lại chính nó qua shadow 1 lần ở đây, khỏi phải bật shadowBlur mỗi frame
-  const cv2=document.createElement('canvas'); cv2.width=cv2.height=S;
-  const g2=cv2.getContext('2d');
-  g2.shadowColor='#76ff03'; g2.shadowBlur=S*0.16; g2.drawImage(cv,0,0); g2.drawImage(cv,0,0);
-  _fkSkullCv=cv2; return cv2;
-}
-// 🌫️ sương xanh phủ sàn — vẽ SAU meme nên nó trùm hẳn lên người (đứng trong khí chứ không phải đứng trên khí)
-function _fkDrawFog(){
-  if(_fkGasA<0.02 && !fkPuffs.length) return;
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
-  // dải khói uốn lượn bốc lên — thân dải vẽ bằng nhiều đốt tròn lệch nhau theo sóng sin, nên nó ngoằn ngoèo như khói thật
-  // 🚀 TOÀN BỘ lớp khí vẽ vào canvas phụ CHỈ 1/4 độ phân giải rồi phóng to: khí là mấy mảng mờ loang rất to,
-  // vẽ thẳng lên canvas thật thì diện tích tô gấp 16 lần (đo được tụt từ 41 xuống 12 FPS). Mắt không phân biệt
-  // được vì nó vốn đã nhoè.
-  const _fq=0.18, _fw=Math.max(8,Math.round(W*_fq)), _fh=Math.max(8,Math.round(H*_fq));
-  if(!_fkFogCv){ _fkFogCv=document.createElement('canvas'); }
-  if(_fkFogCv.width!==_fw || _fkFogCv.height!==_fh){ _fkFogCv.width=_fw; _fkFogCv.height=_fh; _fkFogCv._blank=true; }
-  const fx=_fkFogCv.getContext('2d');
-  // 🚀 lớp khí chỉ VẼ LẠI mỗi 2 frame (khí trôi rất chậm, mắt không thấy khác), frame còn lại dùng lại ảnh cũ
-  const _redraw = (_fkFogFrame++ % 2)===0 || _fkFogCv._blank;
-  if(_redraw){
-  _fkFogCv._blank=false;
-  fx.setTransform(1,0,0,1,0,0); fx.clearRect(0,0,_fw,_fh); fx.setTransform(_fq,0,0,_fq,0,0);
-  fx.fillStyle=`rgba(118,255,3,${0.14*_fkGasA})`; fx.fillRect(0,0,W,H);   // lớp xanh nhạt phủ toàn sàn
-  const _bl=_fkBlobImg();
-  fx.globalCompositeOperation='lighter';
-  for(const q of fkWisps){
-    const k=q.life/q.max, fade=Math.sin(Math.min(1,k*4)*Math.PI*0.5)*(1-k);
-    const N=9;
-    for(let j=0;j<N;j++){
-      const t=j/N, yy=q.y-t*q.h;
-      const xx=q.x+Math.sin((q.life*0.9+q.sd*7)/26 + t*3.4)*q.w*2.6*(0.35+t);
-      const rr=q.w*(1.3-t*0.45)*(0.75+0.35*Math.sin(t*6+q.sd));
-      const a=fade*0.34*(1-t*0.7);
-      if(a<=0.006) continue;
-      fx.globalAlpha=a; fx.drawImage(_bl, xx-rr, yy-rr, rr*2, rr*2);
-    }
+let _fkFogCv=null, _fkFogFrame=0;
+// ☠️ (anh 28/12 "nâng cấp vfx domain khí gas") KHÓI KHỐI bằng shader: tràn dần từ 2 miệng van ra khắp sàn, cuộn xoáy, có mặt sáng / mặt tối,
+//    đi tới đâu khói rẽ ra tới đó (chừa mặt meme + thanh máu), đầu lâu nặn bằng chính khói. CHỈ là hình: dame, nhịp, tỉ lệ ho ở _fkTick giữ nguyên.
+const FK_KHI_FS=`uniform vec2 wh; uniform float t,ga,lan,vx; uniform vec4 m0,m1,m2,m3,s0,s1;
+  float gan2(vec2 p){ float a=distance(p,vec2(vx,wh.y*.5)), b=distance(p,vec2(wh.x-vx,wh.y*.5)), h=clamp(.5+.5*(b-a)/90.,0.,1.); return mix(b,a,h)-90.*h*(1.-h); }   // cách miệng van gần nhất, nối mềm ở giữa sân
+  float day(vec2 p,float tia){                                                   // mật độ khói tại p (đơn vị sân)
+    vec2 q=p/wh.y; float bu=0.;
+    vec4 M[4]; M[0]=m0; M[1]=m1; M[2]=m2; M[3]=m3;
+    for(int i=0;i<4;i++){ if(M[i].z<=0.) continue; vec2 d=(p-M[i].xy)/M[i].z; float g=exp(-dot(d,d)*.9); q+=vec2(-d.y,d.x)*g*.10-M[i].w*vec2(g*.05,0.); bu-=g*.16; }
+    vec2 w=vec2(vn(q*2.6+vec2(t*.16,-t*.05)),vn(q*2.6+vec2(5.2-t*.11,1.3+t*.13)))-.5;
+    float n=fbm(q*3.6+w*.75+vec2(-t*.06,t*.12)), n2=fbm(q*8.5-w*.9+vec2(t*.10,t*.22)); n=n*.76+n2*.24; n+=(abs(n2-.5)-.12)*.16;
+    float dv=gan2(p);
+    float toi=smoothstep(lan+30.,lan-110.,dv+(n-.5)*150.);
+    float ria=smoothstep(.30,.0,min(min(p.x,wh.x-p.x),min(p.y,wh.y-p.y))/wh.y);              // dồn dày ở 4 góc / chân tường
+    float d=(1.-exp(-max(n+ria*.10+bu*.8-.31,0.)*3.6))*1.12*toi;
+    for(int k=0;k<2;k++){ float sd=k==0?1.:-1.; vec2 a=vec2((p.x-(k==0?vx:wh.x-vx))*sd,p.y-wh.y*.5); if(a.x<-8.) continue;      // luồng xì thẳng ra khỏi van
+      float L=wh.x*.34, x=a.x/L; if(x>1.) continue; float r=9.+a.x*.30, e=exp(-pow(a.y/r,2.)*1.6), g=vn(vec2(a.x*.045-t*7.,a.y*.07+float(k)*9.)); d=max(d,e*(1.-x)*(1.-x)*(.55+.75*g)*1.15*smoothstep(-8.,16.,a.x)*(1.+max(bu,-.3)*2.9)*tia); }
+    return clamp(d,0.,1.); }
+  float so(vec2 p,vec4 s){                                             // đầu lâu khói: >0 = khối, hốc mắt / mũi / răng khoét rỗng
+    if(s.w<=0.) return 0.; vec2 c=(p-s.xy)/s.z; c+=(vec2(vn(p*.035+t*.8),vn(p*.035-t*.8+7.))-.5)*.16; c.x=abs(c.x);
+    float so1=length((c-vec2(0.,-.16))*vec2(1.,1.06))-.72, ham=max(abs(c.x)-.36,abs(c.y-.62)-.30), k=min(so1,ham);
+    float mat=length((c-vec2(.30,-.04))*vec2(1.,1.12))-.21, mui=length((c-vec2(.0,.30))*vec2(1.5,1.))-.12, rang=max(abs(abs(c.x-.0)-.14)-.028,abs(c.y-.74)-.20);
+    return smoothstep(.10,-.12,k)*smoothstep(-.03,.07,mat)*smoothstep(-.03,.06,mui)*smoothstep(-.01,.03,rang)*s.w*(.72+.5*fbm(p*.05+t*.4)); }
+  void main(){ vec2 p=vec2(uv.x,1.-uv.y)*wh; float d=day(p,1.), e=day(p+vec2(-9.,-13.),0.), k=max(so(p,s0),so(p,s1));
+    float sang=clamp(.36+(d-e)*3.4,0.,1.), gan=max(exp(-distance(p,vec2(vx,wh.y*.5))/70.),exp(-distance(p,vec2(wh.x-vx,wh.y*.5))/70.));
+    vec3 col=mix(vec3(.035,.13,.05),vec3(.30,.62,.13),smoothstep(.10,.55,sang)); col=mix(col,vec3(.80,1.,.40),smoothstep(.55,1.,sang)*.85); col+=vec3(.35,.55,.10)*gan*d;
+    float a=d*.86, phu=smoothstep(lan+60.,lan-60.,gan2(p)), nen=phu*(.20+.34*fbm(p/wh.y*2.1+vec2(t*.05,-t*.035)));   // ám xanh nhẹ cả sàn
+    col=mix(mix(vec3(.03,.22,.07),vec3(.16,.62,.16),nen*1.9),col,a/(a+nen*(1.-a)+1e-4)); a=a+nen*(1.-a);
+    k*=phu; col=mix(col,vec3(.78,1.,.36),k*.9); a=max(a,k*.80); a*=ga; gl_FragColor=vec4(col*a,a); }`;
+let _fkLan=0;
+// duoi=true: lớp khói ĐẶC dưới chân meme (vẽ trước meme) · không có: lớp MỎNG lướt trước người (giữ mặt + thanh máu đọc rõ)
+function _fkDrawFog(duoi){
+  if(_fkGasA<0.02){ return; }
+  if(typeof VfxGL==='undefined' || !VfxGL.shader) return;
+  const n=Math.round(Math.min(460, W*0.8)), h=Math.round(n*H/W);
+  if((duoi && (_fkFogFrame++ % 2)===0) || !_fkFogCv){                             // khói trôi chậm: 2 khung hình mới tính lại 1 lần
+    const U={ wh:[W,H], t:tick/72, ga:Math.min(1,_fkGasA*1.05), lan:_fkLan, vx:_fkPorts()[0].x+8 }, ms=fighters.filter(o=>!o.dead).slice(0,4);
+    for(let i=0;i<4;i++){ const o=ms[i]; U['m'+i]=o ? [o.x,o.y-o.size*0.45,o.size*1.75,Math.max(-1,Math.min(1,(o.vx||0)/6))] : [0,0,0,0]; }
+    for(let i=0;i<2;i++){ const k=fkSkulls[i]; if(!k){ U['s'+i]=[0,0,1,0]; continue; } const x=k.life/k.max, xa=ms.reduce((m,o)=>Math.min(m,Math.hypot(o.x-k.x,o.y-o.size*0.5-k.y)/(o.size*1.5+k.r)),9); U['s'+i]=[k.x,k.y,k.r*1.35,Math.max(0,Math.min(1,(xa-0.75)*3))*Math.min(1,x*5)*Math.min(1,(1-x)*2.2)*0.8]; }
+    const im=VfxGL.shader('fk_KHI',FK_KHI_FS,n,h,U); if(!im) return;
+    if(!_fkFogCv) _fkFogCv=document.createElement('canvas'); if(_fkFogCv.width!==n||_fkFogCv.height!==h){ _fkFogCv.width=n; _fkFogCv.height=h; }
+    const g=_fkFogCv.getContext('2d'); g.clearRect(0,0,n,h); g.drawImage(im,0,0);
   }
-  fx.globalCompositeOperation='source-over';
-  for(const p of fkPuffs){
-    const k=p.life/p.max, a=Math.sin(Math.min(1,k*3.2)*Math.PI*0.5)*(1-k)*0.4;
-    if(a<=0.006) continue;
-    fx.globalAlpha=a; fx.drawImage(_bl, p.x-p.r, p.y-p.r, p.r*2, p.r*2);
-  }
-  }
-  { const _q=ctx.imageSmoothingQuality; ctx.imageSmoothingQuality='low';
-    ctx.drawImage(_fkFogCv, 0,0,_fw,_fh, 0,0,W,H);   // phóng lớp khí lên đúng cỡ sàn
-    ctx.imageSmoothingQuality=_q; }
-  // 💀 đầu lâu xanh bay lên
-  for(const k2 of fkSkulls){
-    const t=k2.life/k2.max, a=Math.sin(Math.min(1,t*5)*Math.PI*0.5)*(1-t)*0.85*Math.max(0.2,_fkGasA);
-    if(a<=0.01) continue;
-    const im=_fkSkullImg(), d=k2.r*2*(0.9+0.12*Math.sin((k2.life+k2.sd)/16));
-    ctx.globalAlpha=a; ctx.drawImage(im, k2.x-d/2, k2.y-d/2, d, d); ctx.globalAlpha=1;
-  }
-  ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip(); const q=ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled=true; if(!duoi) ctx.globalAlpha=0.26; ctx.drawImage(_fkFogCv,0,0,W,H); ctx.imageSmoothingEnabled=q; ctx.restore();
 }
 // 🔧 2 cái van gắn vào giữa tường trái/phải: ống đen nối từ tường vào, mặt bích có bu lông, vô-lăng ĐỎ trên nóc
 function _fkDrawValves(){
@@ -238,15 +220,6 @@ function _fkDrawValves(){
       if(!_faceRight) ctx.scale(-1,1);                // ảnh gốc quay sang PHẢI → muốn nhìn sang trái thì lật
       ctx.drawImage(FK_CAT_IMG, -cw/2, -ch, cw, ch);
       ctx.restore();
-    }
-    // tia khí phun ra khỏi miệng van (chỉ khi van đã mở xì khí)
-    ctx.globalCompositeOperation='lighter';
-    ctx.globalAlpha=al*Math.min(1,_fkGasA*1.4);
-    for(let j=0;j<4;j++){
-      const t=((Date.now()/430)+j*0.25)%1, jx=p.x+p.sd*t*W*0.1, jr=pipeR*(0.8+t*2.6);
-      const g2=ctx.createRadialGradient(jx,p.y,0,jx,p.y,jr);
-      g2.addColorStop(0,`rgba(160,255,110,${0.3*(1-t)*al})`); g2.addColorStop(1,'rgba(90,200,60,0)');
-      ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(jx,p.y,jr,0,Math.PI*2); ctx.fill();
     }
     ctx.restore();
   }

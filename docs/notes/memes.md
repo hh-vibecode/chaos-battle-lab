@@ -766,11 +766,12 @@
 
 ## 🎤 German Cat — mít tinh + duyệt binh (`germancat`, js/germancat.js, khối GCM_* / _gcm*) — làm lại 28/12
   - Anh: "vẫn muốn nó phát biểu", bỏ ý chữ tiếng Đức bay, "cơ chế cũ nhưng phát biểu hoành tráng hơn, triệu hồi lính cũng vậy". Giữ: nói 240 nhịp, nghỉ 120, 2 lính 30 máu / 40 dame, −25% dame lúc nói, choáng là đứt bài.
-  - Mới: bục + 2 loa + cờ xương cá + đèn pha + khán giả mèo; lính trồi từ hầm, dậm chân, loạt đầu tới cả sân (560, thường 320). Cứ 3 bài đọc TRỌN: xe tăng bìa các tông thay lính, 200 dame nổ lan 70, bắn xong bẹp.
-  - (28/12) Anh: "xe tăng và lính di chuyển và tính như vật cản meme, không được đi xuyên" → `_gcmBodies` đưa xe tăng + lính đang trồi vào `_bounceFighters` (`_gcmFix` = không xê, `_bodyR` = vòng va chạm khớp hình vẽ). Xe tăng không có máu, chạy tối đa 130 nhịp rồi dừng bắn. Đo: 0 / 8524 lần đè nhau.
-  - Popcat bất tử 25s: 553 (bản cũ 633) → vẫn yếu so chuẩn 1000; Huh Cat thắng 4/4.
+  - Mới: bục + 2 loa + cờ xương cá + đèn pha + khán giả mèo; lính trồi từ hầm, dậm chân, loạt đầu tới cả sân (560, thường 320). Cứ 3 bài đọc TRỌN: xe tăng bìa các tông thay lính (mỗi lúc 1 xe), 200 dame nổ lan 70.
+  - (28/12) Anh: "xe tăng và lính di chuyển và tính như vật cản meme, không được đi xuyên" → `_gcmBodies` đưa xe tăng + lính đang trồi vào `_bounceFighters` (`_gcmFix` = không xê, `_bodyR` = vòng va chạm khớp hình vẽ). Đo: 0 / 8524 lần đè nhau.
+  - (28/12) Anh: "xe tăng nhiều máu lên" → 500 máu, là quân thật trong `germanSoldiers` (`_tank`), chạy + bắn ~3s / phát tới khi bị phá mới bẹp; German Cat chết thì xe bẹp theo.
+  - Popcat bất tử 25s: 720 (bản cũ 633) → vẫn yếu so chuẩn 1000; Huh Cat thắng 4/4.
 
 ## 🐈 Adolf Catler (`feuerkatze`, js/game/21-adolfcatler.js) — sửa 28/12
   - Bỏ hẳn màn tự kết liễu (anh: "hơi vi phạm chính sách"): hết máu thì chết như mọi meme. Không làm lại.
-  - Ảnh giơ tay = ảnh con mèo CHÍNH giữ nguyên + 1 cái tay cắt từ ảnh chụp thật. Bản GPT vẽ lại bị chê "ảnh fake quá, không tự nhiên"; ghép đầu sang thân khác bị chê sai tỉ lệ. Bài học: thêm dáng cho meme ảnh chụp → giữ nguyên ảnh gốc, chỉ ghép thêm đúng bộ phận thật.
-  - Còn chờ anh chốt: đòn chính mới (giữ tiếng `nein` + dáng giơ tay), hướng làm lại lớp khí.
+  - Tay giơ = MIẾNG RỜI `FK_ARM.webp` (cắt từ ảnh chụp thật), bật chéo 48° từ sau người như lò xo rồi thụt vào (`_fkArmDraw`); thân luôn là 1 ảnh con mèo chính. Anh: "giơ tay chéo lên, làm thành tay tách rời xong thò ra còn hay hơn hình liền". Bản GPT vẽ lại bị chê "ảnh fake quá", ghép đầu sang thân khác bị chê sai tỉ lệ. Bài học: thêm dáng cho meme ảnh chụp → giữ nguyên ảnh gốc, chỉ thêm đúng bộ phận thật, làm rời.
+  - KHÔNG đụng skill (anh: "k sờ vào skill của nó"). Chỉ nâng VFX khí: shader khói khối `FK_KHI_FS` tràn từ 2 van, rẽ quanh meme, đầu lâu bằng khói; khói đặc vẽ DƯỚI meme, trước người chỉ lớp mỏng 26% để đọc được mặt + thanh máu. 1.8 ms / lần vẽ.

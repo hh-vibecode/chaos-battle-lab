@@ -1,9 +1,9 @@
 // ===================== 🎤🐈 GERMAN CAT — MÍT TINH + DUYỆT BINH (anh 28/12) =====================
 // Cơ chế cũ giữ nguyên: phát biểu 240 nhịp (bị choáng là đứt bài), nghỉ 120 nhịp, −25% dame lúc nói, xong bài ra 2 lính (30 máu, 40 dame / viên), chủ chết lính mất.
 // Phần nhìn mới: bục trồi lên, 2 cột loa treo cờ xương cá, đèn pha, khán giả mèo · lính lên từ hầm TRONG LÚC nói, hết bài dậm chân rồi bắn loạt đầu cùng lúc.
-// Bài thứ 3 (rồi cứ 3 bài đọc trọn): hầm lớn đưa lên 1 XE TĂNG BÌA CÁC TÔNG thay 2 lính, chạy tới gần địch, bắn 1 phát rồi bẹp dúm. Lính + xe tăng là vật cản như meme, không ai đi xuyên.
+// Bài thứ 3 (rồi cứ 3 bài đọc trọn): hầm lớn đưa lên 1 XE TĂNG BÌA CÁC TÔNG thay 2 lính, 500 máu, chạy + bắn tới khi bị phá thì bẹp dúm. Lính + xe tăng là vật cản như meme, không ai đi xuyên.
 // f._gcm = { ph:'on'|'out', t, t2, x, base (mặt sàn dưới bục), lm (độ nâng tối đa), sl (chỗ 2 lính), ml (chỗ 2 cột loa), tank, tx, dir, bk, bt }
-const GCM = { T: 240, OUT: 26, LIFT: 64, PODW: 88, PODH: 75, MAST: 148, TANK_MOI: 3, TANK_DMG: 200, TANK_R: 70, TANKW: 112, SOLK: 1.2, TANK_CHAY: 130, TANK_TOC: 1.9 };
+const GCM = { T: 240, OUT: 26, LIFT: 64, PODW: 88, PODH: 75, MAST: 148, TANK_MOI: 3, TANK_DMG: 200, TANK_R: 70, TANKW: 112, SOLK: 1.2, TANK_CHAY: 130, TANK_TOC: 1.9, TANK_HP: 500, TANK_NAP: 200, TANK_B: 38 };
 const GCM_IMG = {}; for (const [k, p] of [['CAT', 'img/germancat/CAT'], ['POD', 'img/germancat/POD'], ['HORN', 'img/germancat/HORN'], ['FLAG', 'img/germancat/FLAG'], ['TANK', 'img/germancat/TANK'], ['BARREL', 'img/germancat/BARREL'], ['TANK_X', 'img/germancat/TANK_X'], ['HELMET', 'img/germancat/HELMET'], ['CROWD', 'img/germancat/CROWD'], ['SOL', 'avatars/germancat/skill1AvatarUrl']]) { const im = new Image(); im._noMask = true; im.src = `assets/${p}.webp`; GCM_IMG[k] = im; }
 let gcmFx = [];
 const _gcmSnd = new WeakMap();   // tiếng bài phát biểu đang đọc (để ngoài f: Larry tua ngược chụp cả f)
@@ -15,7 +15,7 @@ const _gcmOk = k => GCM_IMG[k].complete && GCM_IMG[k].naturalWidth > 0;
 const _gcmFoe = f => { let e = null, d = 1e9; for (const o of fighters) { if (o.dead || o.team === f.team) continue; const q = Math.hypot(o.x - f.x, o.y - f.y); if (q < d) { d = q; e = o; } } return e; };
 
 function _gcmOpen(f) {
-  const x = f.x, e = _gcmFoe(f), dir = e && e.x < x ? -1 : 1, g = f._gcm = { ph: 'on', t: 0, t2: 0, x, lm: _gcmC(f.y - 96, 6, GCM.LIFT), bk: 0, bt: -99, tank: ((f._gcmN || 0) + 1) % GCM.TANK_MOI === 0, dir };
+  const x = f.x, e = _gcmFoe(f), dir = e && e.x < x ? -1 : 1, g = f._gcm = { ph: 'on', t: 0, t2: 0, x, lm: _gcmC(f.y - 96, 6, GCM.LIFT), bk: 0, bt: -99, tank: ((f._gcmN || 0) + 1) % GCM.TANK_MOI === 0 && !germanSoldiers.some(u => u._tank && u.owner === f && u.hp > 0), dir };
   g.base = f.y - g.lm + 38 + GCM.PODH;
   const a = 74, b = 132; g.sl = x - a < 30 ? [x + a, x + b] : x + a > W - 30 ? [x - b, x - a] : [x - a, x + a];
   g.ml = [_gcmC(x - 114, 34, W - 34), _gcmC(x + 114, 34, W - 34)];
@@ -34,7 +34,7 @@ function _gcmTick(f) {
     if (g.t === 200) playSample('gcm_reload', g.tank ? 0.3 : 0.5);
     if (g.t === 232) playSample('gcm_cheer', 0.42);
     for (const [n, k] of GCM_BEAT) if (g.t === n) { g.bk = k; g.bt = n; addShake(1.5 + 2.5 * k, 7); g.ml.forEach((m, i) => gcmFx.push({ k: 'loa', x: m, y: g.base - GCM.MAST * 0.86, dir: i ? 1 : -1, t: 0, T: 30, m: k })); }
-    if (f.germanSpeechTimer === 0) { f._gcmN = (f._gcmN || 0) + 1; g.ph = 'out'; g.t2 = 0; if (g.tank) { gcmFx.push({ k: 'tank', f, team: f.team, x: g.tx, y: g.base, dir: g.dir, dv: g.dir, a: 0, t: 0, go: 0, v: 0, qd: 0 }); f._lastAngle = (g.dir > 0 ? Math.PI : 0) + (Math.random() - 0.5) * 0.9; f.vx = Math.cos(f._lastAngle) * 4; f.vy = Math.sin(f._lastAngle) * 4; }   // nhảy khỏi bục về phía ngược lại, chừa xe tăng
+    if (f.germanSpeechTimer === 0) { f._gcmN = (f._gcmN || 0) + 1; g.ph = 'out'; g.t2 = 0; if (g.tank) { _gcmTankSpawn(f, g); f._lastAngle = (g.dir > 0 ? Math.PI : 0) + (Math.random() - 0.5) * 0.9; f.vx = Math.cos(f._lastAngle) * 4; f.vy = Math.sin(f._lastAngle) * 4; }   // nhảy khỏi bục về phía ngược lại, chừa xe tăng
       else g.sl.forEach(x => _gcmSpawn(f, x, g.base - 27)); }
     return;
   }
@@ -67,6 +67,7 @@ function _gcmFired(s, e) {
 function _gcmHelmet(s) { gcmFx.push({ k: 'mu', x: s.x, y: s.y + 20, z: 30, vx: (s._facingRight === false ? 1 : -1) * 1.5, vz: 3.2, r: 0, t: 0, T: 120, fl: s._facingRight === false }); }
 
 function _gcmWorldTick() {
+  for (const u of germanSoldiers) if (u._tank && !u.dead && u.hp > 0) _gcmTankTick(u);
   for (let i = gcmFx.length - 1; i >= 0; i--) {
     const q = gcmFx[i]; q.t++;
     if (q.k === 'vo' || q.k === 'mu' || q.k === 'bia') {   // vỏ đạn · mũ sắt · mảnh bìa: rơi, nảy, lăn rồi nằm lại
@@ -74,7 +75,7 @@ function _gcmWorldTick() {
       if (q.z <= 0) { q.z = 0; q.vz = Math.abs(q.vz) > 1 ? Math.abs(q.vz) * n : 0; q.vx *= 0.8; if (q.vy) q.vy *= 0.6; }
       if (q.x < 6 || q.x > W - 6) { q.x = _gcmC(q.x, 6, W - 6); q.vx *= -0.5; }
     }
-    if (q.k === 'tank') _gcmTankTick(q);
+    if (q.k === 'tank') _gcmWreckTick(q);
     if (q.k === 'dan' && _gcmShell(q)) { gcmFx.splice(i, 1); continue; }
     if (q.T && q.t >= q.T) gcmFx.splice(i, 1);
   }
@@ -85,32 +86,47 @@ function _gcmTankBody(out, x, y, k, team) { for (const s of [-1, 1]) out.push({ 
 function _gcmBodies(out) {
   for (const f of fighters) { const g = f._gcm; if (!g || f.dead || g.ph !== 'on') continue; const up = _gcmE((g.t - 60) / 95); if (up < 0.15) continue;
     if (g.tank) _gcmTankBody(out, g.tx, g.base, up, f.team); else for (const x of g.sl) out.push({ x, y: g.base - 27, size: 27 * up, vx: 0, vy: 0, team: f.team, hp: 0, dead: false, _gcmFix: true }); }
-  for (const q of gcmFx) if (q.k === 'tank' && q.t < 38) _gcmTankBody(out, q.x, q.y, 1, q.team);
+  for (const u of germanSoldiers) if (u._tank && !u.dead && u.hp > 0) _gcmTankBody(out, u.x, u.y + GCM.TANK_B, 1, u.team);
 }
-// 🚜 chạy tới gần địch rồi mới dừng bắn; gặp meme / lính chắn đầu xe thì đứng chờ, không ủi xuyên
-function _gcmTankDrive(q, e) {
-  q.go++; const dx = e.x - q.x, dy = e.y + 30 - q.y, d = Math.hypot(dx, dy) || 1;
-  if (++q.qd > 30 && Math.abs(dx) > 46 && (dx > 0 ? 1 : -1) !== q.dir) { q.dir = -q.dir; q.qd = 0; }
-  q.dv += (q.dir - q.dv) * 0.18; let ux = dx / d, uy = dy / d * 0.75; if (ux * q.dir < 0) ux = 0;
-  let chan = false; for (const o of [...fighters, ...germanSoldiers]) { if (o.dead || (o.hp !== undefined && o.hp <= 0)) continue; const ox = o.x - q.x, oy = o.y - (q.y - 38); if (ox * ux + oy * uy > 0 && Math.abs(ox) < 62 + o.size && Math.abs(oy) < 38 + o.size) chan = true; }
-  const xong = d < 165 || q.go >= GCM.TANK_CHAY; q.v += ((chan || xong ? 0 : GCM.TANK_TOC) - q.v) * 0.14;
-  q.x = _gcmC(q.x + ux * q.v, 62, W - 62); q.y = _gcmC(q.y + uy * q.v, 100, H - 6);
-  if (q.v > 0.7 && q.go % 9 === 0) gcmFx.push({ k: 'bui', x: q.x - q.dir * 48, y: q.y, t: 0, T: 20 });
-  if (xong && q.go > 24) { q.go = -1; q.dv = q.dir; }
+// 📦🪖 xe tăng bìa = 1 QUÂN TRIỆU HỒI CÓ MÁU (anh 28/12 "xe tăng nhiều máu lên"): nằm chung germanSoldiers (ăn mọi dame / cháy / choáng), u.x,u.y = giữa thân.
+//    Chạy tới gần địch → chĩa nòng → bắn → nạp đạn (vẫn chạy) → bắn tiếp, tới khi bị phá thì bẹp dúm.
+function _gcmTankSpawn(f, g) {
+  germanSoldiers.push({ _tank: true, team: f.team, owner: f, f, x: g.tx, y: g.base - GCM.TANK_B, hp: GCM.TANK_HP, maxHp: GCM.TANK_HP, size: 40, vx: 0, vy: 0, cooldown: 0, flash: 0, dead: false, animTick: 0, burn: 0, stun: 0, type: 'germansoldier',
+    dir: g.dir, dv: g.dir, a: 0, v: 0, qd: 0, go: 0, nap: 24, aim: 0, shot: 99,
+    takeDamage(dmg, attacker, isHuh, isBurn, dotIcon, hitFx) { _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); } });
 }
-function _gcmTankTick(q) {
-  if (q.go >= 0) { q.t = 0; const e = q.f.dead ? null : _gcmFoe(q.f); if (!e) { q.go = -1; q.t = 37; return; } _gcmTankDrive(q, e); }
-  const e = q.f.dead ? null : _gcmFoe(q.f);
-  if (q.t <= 18 && e) { const m = _gcmMuzzle(q), a = _gcmC(Math.atan2(e.y - m[3], (e.x - m[2]) * q.dir), -0.95, 0.3); q.a += (a - q.a) * 0.3; }
-  if (q.t === 18) {
-    if (!e) { q.t = 37; return; }
-    const m = _gcmMuzzle(q), a = Math.atan2(e.y - m[1], e.x - m[0]); q.ban = true; playSample('gcm_tank', 0.9); addShake(9, 12);
-    gcmFx.push({ k: 'dan', f: q.f, team: q.team, e, x: m[0], y: m[1], a, t: 0 }, { k: 'loe', x: m[0], y: m[1], a: Math.atan2(Math.sin(q.a), Math.cos(q.a) * q.dir), t: 0, T: 16 });
-  }
+function _gcmTankDrive(u, e) {   // gặp meme / lính chắn đầu xe thì đứng chờ, không ủi xuyên
+  const dx = e.x - u.x, dy = e.y - 8 - u.y, d = Math.hypot(dx, dy) || 1; u.go++;
+  if (++u.qd > 30 && Math.abs(dx) > 46 && (dx > 0 ? 1 : -1) !== u.dir) { u.dir = -u.dir; u.qd = 0; }
+  u.dv += (u.dir - u.dv) * 0.18; let ux = dx / d, uy = dy / d * 0.75; if (ux * u.dir < 0) ux = 0;
+  let chan = d < 165; for (const o of [...fighters, ...germanSoldiers]) { if (o === u || o.dead || (o.hp !== undefined && o.hp <= 0)) continue; const ox = o.x - u.x, oy = o.y - u.y; if (ox * ux + oy * uy > 0 && Math.abs(ox) < 62 + o.size && Math.abs(oy) < 38 + o.size) chan = true; }
+  u.v += ((chan ? 0 : GCM.TANK_TOC) - u.v) * 0.14;
+  u.x = _gcmC(u.x + ux * u.v, 62, W - 62); u.y = _gcmC(u.y + uy * u.v, 62, H - 44);
+  if (u.v > 0.7 && u.go % 9 === 0) gcmFx.push({ k: 'bui', x: u.x - u.dir * 48, y: u.y + GCM.TANK_B, t: 0, T: 20 });
+}
+function _gcmTankTick(u) {
+  u.animTick++; u.shot++; u.vx = u.vy = 0; if (u.flash > 0) u.flash--;
+  if (u.burn > 0 && --u.burn % 20 === 0) { _dmgSoldier(u, 10, '#4ade80', undefined, undefined, true); if (u.hp <= 0) return; }
+  if (u.stun > 0) { u.stun--; u.v = 0; return; }
+  const e = _gcmFoe(u); if (!e) return;
+  if (u.nap > 0) { u.nap--; _gcmTankDrive(u, e); if (u.nap > 0) return; u.aim = 18; u.dv = u.dir; }
+  const m = _gcmMuzzle(u), a = _gcmC(Math.atan2(e.y - m[3], (e.x - m[2]) * u.dir), -0.95, 0.3); u.a += (a - u.a) * 0.3; u.v *= 0.8;
+  if (--u.aim > 0) return;
+  const n = _gcmMuzzle(u); u.shot = 0; u.nap = GCM.TANK_NAP; playSample('gcm_tank', 0.8); addShake(9, 12);
+  gcmFx.push({ k: 'dan', f: u.owner, team: u.team, e, x: n[0], y: n[1], a: Math.atan2(e.y - n[1], e.x - n[0]), t: 0 }, { k: 'loe', x: n[0], y: n[1], a: Math.atan2(Math.sin(u.a), Math.cos(u.a) * u.dir), t: 0, T: 16 });
+}
+function _gcmTankDie(u) { gcmFx.push({ k: 'tank', f: u.owner, team: u.team, x: u.x, y: u.y + GCM.TANK_B, dir: u.dir, a: u.a, t: 36 }); }
+function _gcmWreckTick(q) {   // 38–46 bẹp dúm · nằm đó rồi mờ
   if (q.t === 38) { playSample('gcm_crumple', 1); gcmFx.push({ k: 'bui', x: q.x, y: q.y, t: 0, T: 26, to: 1 }); for (let i = 0; i < 7; i++) _gcmScrap(q.x + (i - 3) * 12, q.y - 6, i); }
   if (q.t >= 170) q.T = 1;
 }
-function _gcmMuzzle(q) { const k = GCM.TANKW / 532, px = q.x + q.dir * (308 - 266) * k, py = q.y - (444 - 178) * k, L = 316 * k; return [px + q.dir * Math.cos(q.a) * L, py + Math.sin(q.a) * L, px, py]; }
+function _gcmTankUnitDraw(u) {
+  const gi = u.shot < 40 ? Math.exp(-u.shot / 5) * Math.min(1, (u.shot + 1) / 2) : 0, r = Math.min(1, u.v / 1.5), dv = Math.abs(u.dv) < 0.12 ? 0.12 * (u.dv < 0 ? -1 : 1) : u.dv, by = u.y + GCM.TANK_B, p = _gcmC(u.hp / u.maxHp, 0, 1);
+  ctx.save(); ctx.translate(u.x, by - Math.abs(Math.sin(u.go * 0.55)) * 2.2 * r); ctx.rotate(Math.sin(u.go * 0.27) * 0.022 * r + (u.flash > 6 ? Math.sin(u.flash * 2) * 0.03 : 0)); _gcmTankPic(u.owner, dv, u.a, 1, gi); ctx.restore();
+  const w = 64, x = u.x - w / 2, y = by - 124; ctx.save(); ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.roundRect(x, y, w, 8, 3); ctx.fill(); ctx.fillStyle = p > 0.5 ? '#4caf50' : p > 0.25 ? '#ffa726' : '#f44336'; ctx.beginPath(); ctx.roundRect(x, y, w * p, 8, 3); ctx.fill();
+  ctx.font = '8px "Press Start 2P",monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 2.5; ctx.fillStyle = '#fff'; ctx.strokeText(Math.ceil(u.hp), u.x, y + 4); ctx.fillText(Math.ceil(u.hp), u.x, y + 4); ctx.restore();
+}
+function _gcmMuzzle(q) { const k = GCM.TANKW / 532, px = q.x + q.dir * (308 - 266) * k, py = q.y + GCM.TANK_B - (444 - 178) * k, L = 316 * k; return [px + q.dir * Math.cos(q.a) * L, py + Math.sin(q.a) * L, px, py]; }
 function _gcmScrap(x, y, i) { const h = n => _gkH(tick * 0.37 + i * 7.1 + n); gcmFx.push({ k: 'bia', x, y, z: 6, vx: (h(1) - 0.5) * 7, vy: (h(4) - 0.5) * 2, vz: 2.5 + h(2) * 4, r: h(3) * 6, s: 4 + h(5) * 6, t: 0, T: 70 }); }
 function _gcmShell(q) {
   const e = q.e; if (e && !e.dead) { let d = Math.atan2(e.y - q.y, e.x - q.x) - q.a; d = Math.atan2(Math.sin(d), Math.cos(d)); q.a += _gcmC(d, -0.09, 0.09); }
@@ -194,9 +210,9 @@ function _gcmTankPic(f, dir, a, ep, gi) {
   ctx.drawImage(GCM_IMG.TANK, 0, 0); if (im) { ctx.save(); ctx.beginPath(); ctx.rect(-100, -300, 700, 427); ctx.clip(); ctx.translate(190, 74 + gi * 26); _gcmSolPic(im, 108); ctx.restore(); }   // 🪖 mèo thò đầu khỏi nắp tháp pháo
   ctx.translate(308, 178); ctx.rotate(a); ctx.drawImage(GCM_IMG.BARREL, -26 - gi * 40, -42); ctx.restore();
 }
-function _gcmTankDraw(q) {
-  ctx.save(); ctx.translate(q.x, q.y); const s = q.t - 18, gi = q.ban && s >= 0 ? Math.exp(-s / 5) * Math.min(1, (s + 1) / 2) : 0;
-  if (q.t < 46) { const p = _gcmC((q.t - 38) / 8, 0, 1); if (q.go > 0) { const r = Math.min(1, q.v / 1.5); ctx.translate(0, -Math.abs(Math.sin(q.go * 0.55)) * 2.2 * r); ctx.rotate(Math.sin(q.go * 0.27) * 0.022 * r); } const dv = q.go >= 0 ? (Math.abs(q.dv) < 0.12 ? 0.12 * (q.dv < 0 ? -1 : 1) : q.dv) : q.dir; _gcmTankPic(q.f, dv, q.a + p * 0.5, 1 - 0.62 * p * p, gi); }
+function _gcmTankDraw(q) {   // xác xe
+  ctx.save(); ctx.translate(q.x, q.y);
+  if (q.t < 46) { const p = _gcmC((q.t - 38) / 8, 0, 1); _gcmTankPic(q.f, q.dir, q.a + p * 0.5, 1 - 0.62 * p * p, 0); }
   else if (_gcmOk('TANK_X')) { const im = GCM_IMG.TANK_X, w = 136, h = w * im.naturalHeight / im.naturalWidth, d = q.t - 46, e = 1 - 0.18 * Math.exp(-d / 4) * Math.cos(d * 0.8); ctx.globalAlpha = _gcmC((170 - q.t) / 30, 0, 1); ctx.scale(q.dir * (2 - e), e); ctx.drawImage(im, -w / 2, -h + 4, w, h); }
   ctx.restore();
 }

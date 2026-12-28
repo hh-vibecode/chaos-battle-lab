@@ -4968,7 +4968,7 @@ class Fighter {
       // German Cat chết → toàn bộ lính của nó biến mất luôn (không để lại xác lỗi hình do mất chủ)
       if(this.type==='germancat'){
         for(let _gi=germanSoldiers.length-1;_gi>=0;_gi--){
-          if(germanSoldiers[_gi].owner===this){ spawnParticles(germanSoldiers[_gi].x,germanSoldiers[_gi].y,'#bdbdbd',6); germanSoldiers.splice(_gi,1); }
+          if(germanSoldiers[_gi].owner===this){ if(germanSoldiers[_gi]._tank) _gcmTankDie(germanSoldiers[_gi]); spawnParticles(germanSoldiers[_gi].x,germanSoldiers[_gi].y,'#bdbdbd',6); germanSoldiers.splice(_gi,1); }
         }
       }
       // 🤧 Cough Cat chết → mầm bệnh/bọc đờm CHƯA AI DẪM PHẢI của nó biến mất theo (độc đã dính vào nạn nhân thì vẫn giữ nguyên,
@@ -5125,7 +5125,6 @@ class Fighter {
     // if image faces left by default: flip when NOT shouldFaceLeft
     if(hmWin && hmWin.fr===this) shouldFaceLeft = hmWin.f.x < this.x;   // 🐈‍⬛ màn thắng Friend + Hamster: Friend nhìn thẳng vào hamster
     let facingLeft = this.facingDefault==='right' ? shouldFaceLeft : !shouldFaceLeft;
-    if(this.type==='feuerkatze' && ((this._fkSaluteNow||0)>0 || (this.attackAvatarTimer||0)>0)) offX-=(facingLeft?-1:1)*0.112*this.size*2*CDV_VIS*_visK();   // 🐈 ảnh giơ tay = ảnh chính + 1 cái tay thò ra bên trái → dời lại cho đầu + thân đứng yên
     if(this.type==='crazydavecat') offX+=(facingLeft?-1:1)*0.158*this.size*2*CDV_VIS*_visK();   // 🍳 cán nồi chìa ra 1 bên → dời ảnh cho THÂN nằm giữa vòng va chạm
     // 🥊 Chill Guy — ảnh "Đấm móc kết liễu" (skill1AvatarUrl): user báo ảnh này bị lật NGƯỢC hướng địch dù
     // cùng chung công thức facingLeft với avatar thường — nghĩa là ảnh đấm được vẽ mặc định NGƯỢC chiều so
@@ -5802,9 +5801,8 @@ class Fighter {
       } else if(this._esgPhase==='play' && _esgPlay.length>1){
         img=_esgPlay[Math.floor((this._esgBeat||0)/(ESG_BEAT/2))%_esgPlay.length];
       } else img=avatarImgs[i];
-    } else if(this.type==='feuerkatze' && (this._fkSaluteNow||0)>0 && (attackAvatarImgs[i]||skill1AvatarImgs[i])){
-      // 🫡 Adolf Catler giơ tay (chào cờ mở van) → ảnh ở ô duy nhất của nó (attackAvatarUrl)
-      img = attackAvatarImgs[i] || skill1AvatarImgs[i];
+    } else if(this.type==='feuerkatze' && avatarImgs[i]){
+      img = avatarImgs[i];   // 🐈 luôn 1 ảnh; giơ tay = miếng tay rời thò ra từ sau người (_fkArmDraw)
     } else if(this.type==='morsecat' && MC_MOUTH.CLOSED.naturalWidth){
       // 📡 Morse Code Cat: khẩu hình theo nhịp mã Morse (ngậm khi nghỉ)
       const _mk=(this._mcMouthT||0)>0?this._mcMouth:'CLOSED'; img=(MC_MOUTH[_mk]&&MC_MOUTH[_mk].naturalWidth)?MC_MOUTH[_mk]:MC_MOUTH.CLOSED;
@@ -5924,7 +5922,6 @@ class Fighter {
       } else if(crop){
         const asp=crop.sw/crop.sh;
         if(asp>=1){ dw=_d; dh=_d/asp; } else { dh=_d; dw=_d*asp; }
-        if(this.type==='feuerkatze' && asp>1.15){ dh=_d; dw=_d*asp; }   // 🐈 ảnh giơ tay rộng hơn vì có thêm cái tay: giữ thân to đúng bằng ảnh chính
         if(img._byH){ dh=_d*img._byH; dw=dh*asp; }   // ảnh dáng rộng ngang (Gigachad đấm): giữ thân to bằng avatar
         _sx=crop.sx; _sy=crop.sy; _sw=crop.sw; _sh=crop.sh;
       } else {
@@ -5994,6 +5991,7 @@ class Fighter {
         // răng cưa. Dựng viền ĐÚNG ở cỡ đã phình (bù ngược lại phần scale) cho sắc nét.
         const _olK=(this.type==='chonkydog' && (this._cdgK||1)>1.05) ? Math.round(this._cdgK*10)/10 : 1;
         if(_olK>1) ctx.scale(1/_olK,1/_olK);
+        if(this.type==='feuerkatze' && !this.dead) _fkArmDraw(this,dw,dh,(MEME_RIM_SOLO && !(duoCtx||ffa3Ctx) ? (_mir ? Math.max(2, s*0.06) : Math.max(1, s*0.022)) : Math.max(1.2, s*0.036) * ((duoCtx||ffa3Ctx)?2.4:1)),_tc);   // 🐾 tay rời, nằm SAU thân
         const _olImg=_bodyMask(this,img,true);   // 🦷 bị Friend gặm: viền ôm theo vết khuyết, lỗ cắn trong suốt hẳn
         _drawStickerOutline(_olImg,_sx,_sy,_sw,_sh, dw*_olK,dh*_olK, (MEME_RIM_SOLO && !(duoCtx||ffa3Ctx) ? (_mir ? Math.max(2, s*0.06) : Math.max(1, s*0.022)) : Math.max(1.2, s*0.036) * ((duoCtx||ffa3Ctx)?2.4:1))*_olK, _tc);
         ctx.restore();

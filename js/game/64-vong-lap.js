@@ -963,6 +963,7 @@ function loop(){
   if(ESG_SHOW_WAVE_VFX) _esgDrawWaves();   // 🎷🌊 sóng âm gợn trên mặt sàn (đang TẮT tạm theo yêu cầu, dame vẫn tính)
   _esgDrawSquirtles(); // 🐢 đàn Squirtle thổi sax cùng
   _cnDrawUnder();      // 🍳 chảo khổng lồ + lửa + đồ ăn — nằm DƯỚI con bị nấu
+  _fkDrawFog(true); // ☠️🟢 khói đặc dưới chân meme
   _fkDrawValves();// 🔧 2 van khí độc gắn giữa tường trái/phải
   _sdDrawSky();   // 🌙 lớp tối ban đêm + trăng/mặt trời của Sus Dog — vẽ TRƯỚC meme nên meme vẫn rõ
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
@@ -1126,9 +1127,10 @@ function loop(){
   for(let si=germanSoldiers.length-1; si>=0; si--){
     const s=germanSoldiers[si];
     if(s.dead || s.hp<=0){
-      _hitParticles(s.x,s.y,'#bdbdbd',6); _gcmHelmet(s);   // 🪖 mũ sắt rơi lại
+      _hitParticles(s.x,s.y,'#bdbdbd',6); if(s._tank) _gcmTankDie(s); else _gcmHelmet(s);   // 🪖 mũ sắt rơi lại
       germanSoldiers.splice(si,1); continue;
     }
+    if(s._tank){ _gcmTankUnitDraw(s); continue; }   // 📦 xe tăng bìa: chạy / bắn ở _gcmTankTick
     const sOwner = (s.owner && !s.owner.dead) ? s.owner : null;
     const sEn = fighters.find(f=>f.team!==s.team&&!f.dead);
     if(battleFreezeTimer<=0){ // đang có ultimate (của ai đó) đóng băng màn hình → lính đứng yên, không di chuyển/bắn/gây dame

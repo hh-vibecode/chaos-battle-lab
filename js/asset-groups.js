@@ -1809,6 +1809,7 @@ window.ASSET_GROUP={
 "assets/img/epicsaxguy/ESG_SQ_IMG.webp": "epicsaxguy",
 "assets/img/cornelius/CN_WOK_IMG.webp": "cornelius",
 "assets/img/cornelius/CN_PAN_IMG.webp": "cornelius",
+"assets/img/feuerkatze/FK_ARM.webp": "feuerkatze",
 "assets/img/feuerkatze/FK_CAT_IMG.webp": "feuerkatze",
 "assets/img/scaredhamster/HM_SCARED.webp": "scaredhamster",
 "assets/audio/hm_stalker.mp3": "scaredhamster",
