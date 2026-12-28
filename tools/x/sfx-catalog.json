@@ -2440,7 +2440,6 @@
     "film-fin1f1",
     "floppa",
     "lasercat",
-    "sungjinchad",
     "wizardcat"
    ],
    "tai": [
@@ -5140,18 +5139,6 @@
   "sj_que": {
    "file": "assets/audio/sj_que.mp3",
    "dai": 0.76,
-   "moTa": "",
-   "loai": "?",
-   "chu": "sj",
-   "nhac": false,
-   "dung": [
-    "sungjinchad"
-   ],
-   "tai": null
-  },
-  "sj_cam": {
-   "file": "assets/audio/sj_cam.mp3",
-   "dai": 0.42,
    "moTa": "",
    "loai": "?",
    "chu": "sj",
@@ -8778,8 +8765,7 @@
     "film-fin1c7",
     "film-fin1f1",
     "film-fin1f2",
-    "film-fin1f3",
-    "sungjinchad"
+    "film-fin1f3"
    ],
    "tai": [
     "Whoosh, swoosh, swish 26%",
@@ -8854,8 +8840,7 @@
     "film-fin1c4",
     "film-fin1c7",
     "film-fin1f1",
-    "film-fin1f3",
-    "sungjinchad"
+    "film-fin1f3"
    ],
    "tai": [
     "Explosion 43%",

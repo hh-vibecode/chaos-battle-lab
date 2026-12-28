@@ -368,7 +368,7 @@ class Fighter {
     if(this.type==='crazydavecat') _cdvTick(this);   // 🍳 mặt trời rơi · mua cây · gõ nồi (js/crazydavecat.js)
     if(this.type==='unchillguy') _ucTick(this);   // 🐺 Chill Guy dậm đất hoá chaos · cào · tốc biến · CRASHOUT (js/unchillguy.js)
     if(this.type==='lasercat') _lzTick(this);   // 🔴 nạp 2s → 2 tia zigzag từ mắt (js/lasercat.js)
-    if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · MOG · Arise (js/sungjinchad.js)
+    if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · Arise · lãnh địa (js/sungjinchad.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
     if(this.type==='wizardcat') _wzTick(this);   // 🧙 phép nhỏ ngẫu nhiên · ngọc · hoà ngọc · phép to (js/wizardcat.js)   // 🐕🦊 hợp đồng Quỷ Cáo: dấu cáo 5s/lần, trả giá, chặn khiên
@@ -5190,7 +5190,7 @@ class Fighter {
     if(this.type==='scaredhamster' && _hmPose(this).img) facingLeft=_hmPose(this).flip;   // 🐹 khung chạy ngang quay mặt PHẢI → lật theo hướng chạy
     if(_arIsChick(this)) facingLeft = (this.vx||0)<0;   // 🐔 con gà Wind Guy quay đầu PHẢI → lật theo hướng đang chạy   // 🪚 khung dựng sẵn quay mặt PHẢI   // 🔔 khung hoạt ảnh dựng sẵn quay mặt PHẢI
     if(_pdSprawled(this) && this._pdSprawl.flip!=null) facingLeft=this._pdSprawl.flip;   // 🍌 đang nằm ngửa: giữ nguyên hướng ảnh lúc ngã (lật ảnh giữa chừng là mặt úp xuống đất)
-    if(this.type==='sungjinchad') facingLeft=_sjFL(this);   // 🕶️ quay mặt CHỖ KHÁC lúc farm, chỉ lật về phía địch lúc MOG
+    if(this.type==='sungjinchad') facingLeft=_sjFL(this);   // 🕶️ luôn quay mặt CHỖ KHÁC
     if((this._jtStopT||0)>0 || this._jtFly){ if(this._jtFL==null) this._jtFL=!!facingLeft; facingLeft=this._jtFL; } else this._jtFL=null;   // ⏱️ thời gian đang dừng: KHÔNG quay mặt theo Jotaro (bị đấm từ sau lưng mà không biết)
     this._lastShouldFaceLeft=shouldFaceLeft; this._lastFacingLeft=facingLeft;   // (Friend cắn sau lưng cần biết)
 
@@ -6042,7 +6042,6 @@ class Fighter {
       }
       // 🧩 ghi lại ẢNH ĐANG HIỆN để lúc chết cắt ra thành mảnh vỡ đúng hình này (xem _spawnDeathShards)
       this._lastSprite={img, sx:_sx, sy:_sy, sw:_sw, sh:_sh, dw, dh, fl:!!facingLeft, xf:ctx.getTransform()};   // fl = đang vẽ lật ngang · xf = phép biến đổi THẬT lúc vẽ thân (dời / nhún / co giãn / xoay / lật) → bóng & toon của DEATH PUNCH trùng khít
-      if(this.type==='sungjinchad') this._sjXf=this._lastSprite;   // 🕶️ giữ phép biến đổi thật để cằm / mắt loé bám đúng mặt
       if(this.type==='loooongcat' && this._lcTrail && LC_IMG.HEAD2.naturalWidth){ const _h=LC_IMG.HEAD2, _w=this.size*LC_BODY_K*LC_HEAD_K; this._lastSprite={img:_h,sx:0,sy:0,sw:_h.naturalWidth,sh:_h.naturalHeight,dw:_w,dh:_w*_h.naturalHeight/_h.naturalWidth,fl:false,xf:ctx.getTransform()}; }   // 🐍 đã thành rắn 2D: chết thì vỡ ra từ cái đầu 2D, không phải mèo thật
       // 🐱 LOOOONG CAT: cả con mèo đã được VẼ KÉO DÀI dọc thân rắn ở khối riêng (xem chỗ vẽ _lcTrail),
       // nên ở đây không vẽ lại sprite nữa, không thì thành 2 cái đầu chồng nhau.
