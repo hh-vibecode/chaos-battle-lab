@@ -751,4 +751,6 @@
 - Số Claude tự đặt. Đo 28/12: Popcat bất tử 1828 / 25s (cao vì Popcat không phá được hắn) · Huh Cat 2/2 (còn 100, 280) · Summoner Cat 2/2 · Boxing Cat 0/2 · Jotaro 0/2 (khống chế là khắc tinh) · Gigacat 0/2 (số cũ).
 - 🟣 (28/12, anh chốt "1 đi") LỬA AURA tím bám dáng (`SJ_AU_FS`, `_sjAuraDraw`): lớn theo aura, bùng theo phách, luôn bốc thẳng lên, tan ở mép trên sân; aura > ~700 sàn quanh chân méo (`SJ_SAN_FS`); bị quê = lửa hoá khói xám. Chỉ là hình, không đổi dame.
 - 🔪 (28/12, anh chê "như cắm tam giác vào cằm") MOG = kéo dài chính cằm trong ảnh gốc theo đường cong (`_sjJaw`, 22 lát), không vẽ tam giác thế vào. Vẽ xong vẽ lại thanh máu địch lên trên.
+- 🕺 (28/12, anh: "sao nó đứng yên", "vừa đi vừa giật giật kiểu capcut", "vẽ thêm các pose đi") KHÔNG đứng yên nữa: mỗi phách (130 BPM) vọt 1 bước rồi khựng (`_sjBuoc`, `SJ.STEP`), giật phóng / rung / lật mặt chớp nhoáng (`_sjPose0`, `_sjLat`), bóng xanh hồng tách theo hướng bước (`_sjTach`).
+  6 dáng mới GPT vẽ từ ảnh gốc (1 tấm lưới 3×2, `--ref` ảnh gốc): SJ_CROSS / FACE / HAIR / COLLAR / BACK (đòn kết) / ARISE. Khung 960×800, tai trùng chỗ ảnh gốc; tỉ lệ `_sjk` = 960/720 vì game khớp theo bề ngang. Đo lại: Huh Cat 3/3 (còn 100, 100, 190), Boxing Cat 0/3, Popcat bất tử 1900 / 25s.
 - Ý tưởng anh CHƯA chốt: đội quân bóng nối qua từng video (hắn thắng con nào thì con đó vào đội quân ở đòn kết video sau).

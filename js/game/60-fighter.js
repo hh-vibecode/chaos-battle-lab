@@ -1290,7 +1290,7 @@ class Fighter {
     if(this.type==='chiyochichi' && !(this._entryTimer>0)){ _cySwim(this); return; }   // (anh 20/12: đang nhập trận thì đứng như meme khác, không bơi vọt ra giữa sân) 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
     if(this.type==='crazydavecat') _cdvSteer(this);   // 🍳 chạy đi nhặt mặt trời
     if(this.type==='unchillguy'){ if(_ucMove(this)){ this.vx=0; this.vy=0; return; } _ucSteer(this); }   // 🐺 mở trận / tốc biến / CRASHOUT: _ucTick tự lo vị trí · còn lại áp sát địch
-    if(this.type==='sungjinchad' && _sjMove(this)){ this.vx=0; this.vy=0; return; }   // 🕶️ đứng yên tạo dáng
+    if(this.type==='sungjinchad' && _sjMove(this)){ this.vx=0; this.vy=0; return; }   // 🕶️ tự bước giật theo phách nhạc
     if(this.type==='floppa' && _fpMove(this)){ this.vx=0; this.vy=0; return; }   // 🐈 lao + tát / cúi ăn: _fpTick tự lo vị trí
     if(this.type==='robbierotten' && _robBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 🎺 đang lao tới / đang diễn chữ
     if(this.type==='robbierotten') _robSteer(this);   // 🎺 bước theo phách, luôn hướng về địch
@@ -5908,7 +5908,7 @@ class Fighter {
       if(_FR_TYPES.has(this.type) && (this._frBites||0)>0 && !((img._frames||1)>1)) img=_frBloody(img,Math.min(6,this._frBites));
       if(this._cxDents && this._cxDents.length && !((img._frames||1)>1)) img=_cxDented(this,img);   // 🥊 bị Cat.exe húc lúc lag: mặt méo lõm + bầm   // 🩸 răng Friend dính máu + vụn thịt, càng cắn nhiều càng đẫm
       if(this._nlMorph){ const _mi=_nlMorphFrame(this); if(_mi) img=_mi; }   // 🫠 Larry đang bẹo hình / nặn thành meme khác (khung dựng mỗi nhịp)
-      const _avMul = (this.type==='sungjinchad' && img && img._sjv) ? SJ.VIS : (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
+      const _avMul = (this.type==='sungjinchad' && img && img._sjv) ? SJ.VIS*img._sjk : (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
                    : this.type==='crazydavecat' ? CDV_VIS   // 🍳 ảnh rộng vì cán nồi → phóng bù cho thân đúng cỡ
                    : (this.type==='unchillguy' && img && img._ucv) ? UC_VIS   // 🐺 khung chung chừa chỗ cho bờm / tay vươn → phóng bù
                    : this.type==='lasercat' ? LZ.VIS   // 🔴
