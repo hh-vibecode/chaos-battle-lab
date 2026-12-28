@@ -49,12 +49,13 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/[()]/g, 
   .replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+.*$/, '')   // (29/11) bỏ tiền tố "High speed battle:", hashtag, mọi đuôi " - …"
   .split(/\s+vs\.?\s+/i).map(s => s.split(/\s*&\s*/).map(n => BY_NAME[n.trim().toLowerCase()] || null));
 
+const BO = new Set(['wPA85790p6k']);   // Short anh bảo KHÔNG tính: Chillguy vs Depressed Cat 25/12 (anh 28/12 "bỏ")
 (async () => {
   const all = shorts(), cut = all.findIndex(e => e.id === START_ID);
   if (cut < 0) throw new Error('không thấy Short mốc 01/11 (' + START_ID + ') trong danh sách kênh');
   const DB = load(), db = DB.matches, has = k => !!db[keyOf(DB, k)], st = {}, missing = [], seenId = new Set(), seenTitle = new Set(), list = []; let counted = 0;
   for (const e of all.slice(0, cut + 1)) {
-    if (/lore|trailer/i.test(e.title) || seenId.has(e.id)) continue; seenId.add(e.id);
+    if (/lore|trailer/i.test(e.title) || BO.has(e.id) || seenId.has(e.id)) continue; seenId.add(e.id);
     let nt = norm(e.title);
     { const c = norm(e.title.replace(/^[^:]*:\s*(?=.*\bvs\b)/i, '').replace(/\s+#.*$/, '').replace(/\s+-\s+(?!Meme Battle\s*$).*$/i, ''));   // (29/11) tiêu đề có đuôi lạ (hashtag, "- The Meme Battle You Need…") → khớp sổ theo phần "A vs B"
       if (!has(nt) && !latest(nt) && (has(c) || latest(c))) nt = c; }
