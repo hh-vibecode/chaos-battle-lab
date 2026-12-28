@@ -7,14 +7,14 @@
 //   • (anh 28/12 "bỏ tấn công bằng cằm đi, thế mới cân được") KHÔNG có đòn nào của chính hắn: mọi dame do bóng gây ra.
 //   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_KIEM · SJ_GIAO).
 //   • HẠNG E → S (anh 28/12): aura không bị tiêu, chỉ mất khi ăn đòn. D bóng chạy nhanh · C bóng đánh nhanh · B Arise 3.5s · A gọi 2 bóng / lần · S LÃNH ĐỊA: aura trùm cả sân chừng nào còn giữ hạng S, địch chậm lại, ARISE nâng cấp: bóng trồi lên LIÊN TỤC quanh địch (0.4s 1 con), cắn 1 phát rồi tan, con khác lên thay (anh 28/12). Mốc: SJ.RANK.
-//     Ăn đòn: aura tụt đúng bằng số dame; đủ 1000 aura (hạng S) thì hết tụt, chỉ choáng / khống chế mới cắt được. Bị choáng / khống chế: aura CÒN MỘT NỬA (4s mới tính lại 1 lần). Hạng rớt theo aura.
+//     Bóng lãnh địa đánh ngang bóng thường; có lãnh địa thì MỌI bóng mạnh hơn + đánh nhanh hơn (LD_BITE, LD_BITE_S). Ăn đòn: aura tụt bằng NỬA số dame (HIT_K); đủ 1000 aura (hạng S) thì hết tụt, chỉ choáng / khống chế mới cắt được. Bị choáng / khống chế: aura CÒN MỘT NỬA (4s mới tính lại 1 lần). Hạng rớt theo aura.
 //   • QUÊ: bị tóm / quật / hất ngã (khống chế cứng, hoặc 1 cú đánh gần ≥150) → aura còn nửa + bóng tan hết + nhạc tắt (chỗ tạo lật kèo). Choáng thường: chỉ mất nửa aura.
 //   • RÚT BÓNG (anh 28/12 "bỏ chiêu kết liễu, thằng thua bị trích xuất bóng, làm nhanh lúc dưới 100 máu, không kéo dài clip"): địch < 100 máu → bóng bị giật ra khỏi người trong 0.6s NGAY GIỮA TRẬN, không khựng ai, không thêm dame; bóng đó đứng về phía hắn.
 // Số dame / giây trong SJ là Claude TỰ ĐẶT. Bóng KHÔNG có máu, không ai đánh trúng được (không phải quân triệu hồi có máu) → chỉ mất khi hắn bị quê / chết.
 // Đồng hồ = bước logic (_egTps() bước / giây thật) → sim.js / render-match ra cùng trận. KHÔNG dùng Math.random (băm theo số thứ tự).
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
 const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 100, GAIN_S: 1, BPM: 130, VIS: 1.2,
-  STEP: 40, MAX: 4, WAIT_S: 0.3, RISE_S: 0.45, BITE: 15, LD_BITE: 10, BITE_S: 1, SPD: 2.9,
+  STEP: 40, MAX: 4, WAIT_S: 0.3, RISE_S: 0.45, BITE: 20, LD_BITE: 25, BITE_S: 1, LD_BITE_S: 0.5, HIT_K: 0.5, SPD: 2.9,
   MAX_A: 4, EMB_S: 1.3, EMB_CD_S: 4, EMB_DMG: 150,
   RUT_HP: 100, RUT_S: 0.6 };
 const SJ_IMG = {};
@@ -77,10 +77,10 @@ const SJ_RK = ['E', 'D', 'C', 'B', 'A', 'S'];
 function _sjAura(f, B, n) { const M = SJ.RANK[5]; if (n > 0 && B.aura >= M) return; B.aura = Math.max(0, Math.min(M, B.aura + n)); let r = 0; while (r < 5 && B.aura >= SJ.RANK[r + 1]) r++;
   if (r > B.rk) { B.up = _sjT(0.5); B.nUp = (B.nUp || 0) + 1; if (r > (B.rkM || 0)) { B.rkM = r; _sjTxt(f, r === 5 ? "AURA DOMAIN" : "RANK " + SJ_RK[r], r === 5 ? "#ffd86b" : "#e6d2ff", true, _sjMain(f) && _sjMain(f).x > f.x ? -1 : 1); playSample("sj_mog", 0.55 + r * 0.07); addShake(2 + r, 4); } }
   B.rk = r; if (n > 0) sjFx.push({ k: 'gain', o: f, n, t: 0, T: _sjT(0.55), sd: ++sjSeq }); }
-// ăn đòn → aura tụt bằng số dame (gọi trong _takeDamageCore); cú đánh gần thật mạnh = bị hất ngã
+// ăn đòn → aura tụt bằng nửa số dame (gọi trong _takeDamageCore); cú đánh gần thật mạnh = bị hất ngã
 function _sjOnHit(f, dmg, dot, atk) { const B = _sjS(f); if (!(dmg > 0) || _sjKo() || B.aura >= SJ.RANK[5]) return;   // đủ 1000 aura (hạng S): đòn đánh không làm tụt nữa, chỉ choáng / khống chế
   if (!dot && dmg >= SJ.EMB_DMG && atk && atk.takeDamage && B.embCd <= 0 && Math.hypot(atk.x - f.x, atk.y - f.y) - f.size - (atk.size || 20) <= MELEE_REACH + 20) { _sjQue(f, B, true); return; }
-  const n = Math.min(B.aura, Math.round(dmg)); if (n <= 0) return; _sjAura(f, B, -n); if (n >= 20 && !(B.lossT > 0)) { B.lossT = _sjT(0.3); sjFx.push({ k: 'gain', o: f, n: -n, t: 0, T: _sjT(0.7), sd: ++sjSeq }); } }
+  const n = Math.min(B.aura, Math.round(dmg * SJ.HIT_K)); if (n <= 0) return; _sjAura(f, B, -n); if (n >= 20 && !(B.lossT > 0)) { B.lossT = _sjT(0.3); sjFx.push({ k: 'gain', o: f, n: -n, t: 0, T: _sjT(0.7), sd: ++sjSeq }); } }
 
 // 😳 QUÊ: aura còn một nửa. hard = bị khống chế cứng / quật: thêm bóng tan hết + nhạc tắt
 function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; _sjAura(f, B, -Math.ceil(B.aura / 2)); B.gain = 0; B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, '-50% AURA', '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
@@ -123,7 +123,7 @@ function _sjWorldTick() { const J = fighters.filter(f => f.type === 'sungjinchad
     const M = _sjMine(f), n = Math.max(1, M.length), a = s.tam ? s.a : M.indexOf(s) / n * Math.PI * 2 + 0.35, R = (e.size || 20) + f.size * 0.85, mg = f.size * 0.95, cx = Math.cos(a) * R, cy = Math.sin(a) * R * 0.8, lat = (v, c, L) => v + c < mg || v + c > L - mg ? v - c * 0.8 : v + c, tx = Math.max(mg, Math.min(W - mg, lat(e.x, cx, W))), ty = Math.max(mg, Math.min(H - mg, lat(e.y, cy, H)));   // dàn đều quanh địch; địch sát mép thì đứng sang phía còn sân
     const dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy) || 1, ld = f._sj && f._sj.ldH > 0, rk = f._sj ? f._sj.rk : 0, v = Math.min(d, SJ.SPD * (ld ? 1.6 : rk >= 1 ? 1.3 : 1) * u); s.x += dx / d * v; s.y += dy / d * v; s.fl = e.x < s.x;
     s.nr = d < 34 * u; if (s.cd > 0) { s.cd--; continue; }
-    if (d < (s.tam ? 30 : 14) * u) { s.bit = true; s.cd = _sjT(ld || rk >= 2 ? 0.7 : SJ.BITE_S); s.atk = 14; e.takeDamage(s.tam ? SJ.LD_BITE : SJ.BITE, f); playSample('hit_light', 0.45, 0.2); } } }
+    if (d < (s.tam ? 30 : 14) * u) { s.bit = true; s.cd = _sjT(ld ? SJ.LD_BITE_S : rk >= 2 ? 0.7 : SJ.BITE_S); s.atk = 14; e.takeDamage(ld ? SJ.LD_BITE : SJ.BITE, f); playSample('hit_light', 0.45, 0.2); } } }
 
 // ───────── KHUNG + DÁNG
 function _sjFL(f) { return _sjFL0(f) !== _sjLat(f); }
