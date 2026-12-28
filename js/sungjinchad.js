@@ -13,7 +13,7 @@
 // Số dame / giây trong SJ là Claude TỰ ĐẶT. Bóng KHÔNG có máu, không ai đánh trúng được (không phải quân triệu hồi có máu) → chỉ mất khi hắn bị quê / chết.
 // Đồng hồ = bước logic (_egTps() bước / giây thật) → sim.js / render-match ra cùng trận. KHÔNG dùng Math.random (băm theo số thứ tự).
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 100, GAIN_S: 0.4, BPM: 130, VIS: 1.2,
+const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 100, GAIN_S: 1, BPM: 130, VIS: 1.2,
   STEP: 40, MAX: 4, WAIT_S: 0.3, RISE_S: 0.45, BITE: 15, LD_BITE: 10, BITE_S: 1, SPD: 2.9,
   MAX_A: 4, EMB_S: 1.3, EMB_CD_S: 4, EMB_DMG: 150,
   RUT_HP: 100, RUT_S: 0.6 };
