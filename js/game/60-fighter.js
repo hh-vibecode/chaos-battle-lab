@@ -368,7 +368,7 @@ class Fighter {
     if(this.type==='crazydavecat') _cdvTick(this);   // 🍳 mặt trời rơi · mua cây · gõ nồi (js/crazydavecat.js)
     if(this.type==='unchillguy') _ucTick(this);   // 🐺 Chill Guy dậm đất hoá chaos · cào · tốc biến · CRASHOUT (js/unchillguy.js)
     if(this.type==='lasercat') _lzTick(this);   // 🔴 nạp 2s → 2 tia zigzag từ mắt (js/lasercat.js)
-    if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · MOG · đòn kết (js/sungjinchad.js)
+    if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · MOG · Arise (js/sungjinchad.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
     if(this.type==='wizardcat') _wzTick(this);   // 🧙 phép nhỏ ngẫu nhiên · ngọc · hoà ngọc · phép to (js/wizardcat.js)   // 🐕🦊 hợp đồng Quỷ Cáo: dấu cáo 5s/lần, trả giá, chặn khiên
@@ -1683,7 +1683,7 @@ class Fighter {
     const _bkSpd = (this.type==='berserkcat') ? Math.max(0, 1-_bkStacks(this)/100) : 1.0;
     // 💦 vũng nước đen Drooling Cat: địch đứng trong vũng sa lầy còn 20% tốc, chính chủ đứng trong thì +80% tốc
     const _wcSpd = (this.type==='scootercat' ? SC_SPD*(this._scRage?SC_RAGE_SPD:1) : 1);   // 🛵 Scooter Cat +20% tốc (dưới 50% máu thêm ×1.5)
-    const _slowMult0 = ((this._slowTimer>0) ? 0.75 : 1.0) * (((this._ldSawSlowT||0)>0) ? LD_SLOW : 1) * _depressSlow * _iceSlow * _mwSlow * _drSlow * _cvSlow * _pgSlow * _sgSlow * _esgSlow * _mwSteakBuff * _rbHasteBuff * _slDomSpd * _ffa3SpdBuff * _mlemSlowMul(this) * _soulSlowMul(this) * _saSlowMul(this) * _vampBatSpd * _tfNightSpd * _tfHoldSpd * _bkSpd * _wcSpd * _cmSlow(this);   // 🎖️ Commander đang hồi tưởng: còn 10% tốc
+    const _slowMult0 = ((this._slowTimer>0) ? 0.75 : 1.0) * (((this._sjLdT||0)>0) ? SJ.LD_SLOW : 1) * (((this._ldSawSlowT||0)>0) ? LD_SLOW : 1) * _depressSlow * _iceSlow * _mwSlow * _drSlow * _cvSlow * _pgSlow * _sgSlow * _esgSlow * _mwSteakBuff * _rbHasteBuff * _slDomSpd * _ffa3SpdBuff * _mlemSlowMul(this) * _soulSlowMul(this) * _saSlowMul(this) * _vampBatSpd * _tfNightSpd * _tfHoldSpd * _bkSpd * _wcSpd * _cmSlow(this);   // 🎖️ Commander đang hồi tưởng: còn 10% tốc
     const slowMult = _bmOn(this) ? Math.max(1,_slowMult0) : _slowMult0;   // 🥊 Boxing Cat sau cú ≥500: không bị làm chậm
     // 🎵 mấy con nhạc sĩ (Piano/Guitar/Violin/Bongo dùng chung _pianoAudio, Damdam Didi dùng _dddMusic): dính
     // slow thì bài hát cũng CHƠI CHẬM LẠI theo đúng tỉ lệ — chỉ chậm đi, không tăng tốc dù đang haste (min(1,...)).
@@ -4516,7 +4516,7 @@ class Fighter {
     // thức nào tính ra số lẻ) đều đi qua đúng 1 hàm takeDamage(), nên chặn ở đây là chặn được TẤT CẢ, không cần sửa từng
     // công thức riêng lẻ ở từng nhân vật. Làm tròn TRƯỚC khi trừ máu/hiện số nổi, không phải làm tròn sau khi hiển thị.
     if(this.type==='steve' && dmg>0 && !isTrue) dmg=_stvDef(this,dmg,isBurn||isDot);
-    if(this.type==='sungjinchad' && dmg>0) _sjOnHit(this,dmg,isDot||isBurn,attacker);   // 🕶️ bị đánh mà không nhìn: aura gấp đôi
+    if(this.type==='sungjinchad' && dmg>0) _sjOnHit(this,dmg,isDot||isBurn,attacker);   // 🕶️ ăn đòn: tụt aura
     if(this.type==='floppa' && dmg>0 && !isTrue) dmg=_fpDmgIn(this,dmg);   // 🛡️ Floppa có bảo vật: khiên giảm 30% mọi dame   // ⛏️ giáp kim cương + khiên giảm dame
     if(this.type==='angrycat' && dmg>0) _acOnHit(this,isDot||isBurn);   // 😾 bị đánh +5 tức
     if(typeof dmg==='number') dmg=Math.round(dmg);
@@ -5091,6 +5091,7 @@ class Fighter {
     if(this.type==='jotarocat'){ const _jp=_jtPose(this); if(_jp){ scaleX*=_jp[0]; scaleY*=_jp[1]; offX+=_jp[2]; offY+=_jp[3]; rotation+=_jp[4]; } }   // ⭐ ưỡn người lúc hô · chúi tới lúc lướt / đấm
     if(this._jtFly) rotation+=this._jtFly.rot||0;   // ⭐ bị Star Platinum đấm bay: lộn vòng
     if(this.type==='lasercat'){ const _lq=_lzPose(this); if(_lq){ scaleX*=_lq[0]; scaleY*=_lq[1]; offX+=_lq[2]; offY+=_lq[3]; rotation+=_lq[4]; } }   // 🔴 gồng nạp · giật lùi rồi chúi về phía địch lúc bắn
+    if((this._sjRutT||0)>0 && !(typeof _hardCC==='function' && _hardCC(this))){ const _rk=Math.sin(Math.min(1,this._sjRutT/36)*Math.PI); scaleY*=1+0.1*_rk; scaleX*=1-0.07*_rk; offX+=Math.sin(tick*1.9)*this.size*0.07*_rk; }   // 🕶️ bóng đang bị giật ra khỏi người
     if(this.type==='sungjinchad'){ const _sq=_sjPose(this); if(_sq){ scaleX*=_sq[0]; scaleY*=_sq[1]; offX+=_sq[2]; offY+=_sq[3]; rotation+=_sq[4]; } }   // 🕶️ đổi dáng · liếc · phẩy tay · quê
     if(this.type==='floppa'){ const _fq=_fpPose(this); if(_fq){ scaleX*=_fq[0]; scaleY*=_fq[1]; offX+=_fq[2]; offY+=_fq[3]; rotation+=_fq[4]; } }   // 🐈 chồm tát · cúi ăn · ngẩng meow
     if(this.type==='crazydavecat'){ const _cq=_cdvPose(this); if(_cq){ scaleX*=_cq[0]; scaleY*=_cq[1]; offX+=_cq[2]; offY+=_cq[3]; rotation+=_cq[4]; } }   // 🍳 nhún lúc nhặt mặt trời · bổ người gõ nồi

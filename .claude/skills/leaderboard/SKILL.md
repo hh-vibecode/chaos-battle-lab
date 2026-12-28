@@ -11,7 +11,7 @@ description: LEADERBOARD TUẦN "Memes in the Multiverse" — quét Short đã �
    → tự quét kênh (make.js), ra 2 ảnh ở `Desktop/#Meme Battles/0. Leaderboard/`, in bản trình bày (cũng lưu `out/leaderboard/tuan-nay.md`). In lại không quét: `--khong-chay`. Muốn đếm theo số ngày thay vì so bản trước: `--ngay 14`.
 3. "TÊN MEME LẠ" = tên gọi khác của meme ĐÃ CÓ trong sổ quay và mọi lần quay cùng 1 người thắng → tự thêm vào `BY_NAME` (make.js) rồi chạy lại.
 4. Mở xem 2 ảnh (có mũi tên ▲ lên / ▼ xuống / NEW lần đầu, so với BẢN TRƯỚC (lần quét gần nhất cách ≥4 ngày) — make.js tự tính): dòng cuối không tràn viền, có chân trang `1/2` `2/2`, không ảnh đại diện hỏng.
-5. Phát hành `tools/leaderboard/results.json,tools/leaderboard/history.json` (+ file sửa).
+5. Phát hành `tools/leaderboard/results.json,tools/leaderboard/history.json,js/sungjinchad-bong.js` (+ file sửa). File `sungjinchad-bong.js` = đội quân bóng của Sung Jin-Chad (meme đã thua hắn), make.js tự ghi.
 
 ## ⛔ Trận KHÔNG BIẾT ai thắng
 Anh 14/12: "trận nào k biết kê r t trả lời cho nhanh, bảo bao lần r". → KHÔNG tự mò (không tải video về xem, không đoán theo W-L).

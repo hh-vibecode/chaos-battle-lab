@@ -6,7 +6,7 @@
 //   • The World của Jotaro: Boxing vẫn đi, vẫn tích, vẫn né; đấm trúng Jotaro lúc thời gian dừng → thời gian chạy lại rồi mới ăn đòn. Kèo ĐỌ TAY (js/boxing-jotaro.js) giữ nguyên: lúc đó cửa chặn mở.
 //   • KHÔNG chặn: chiêu XOÁ SỔ (Evil Larry hiến tế, Chibaku…) và cảnh phủ kín màn — đó là đòn chết, không phải khống chế.
 const BM = { DMG: 500, GIU: 48, TAT: 20, NGHI: 70 };   // mắt đỏ giữ 0.8s sau lần dính cuối, tắt dần 0.33s · cách ≥ NGHI mới loé + kêu lại
-const BM_SO = ['stun', '_sjMogT', '_jtStopT', '_nlPauseT', '_nlMuteT', '_nlRewT', '_mlemFreezeT', '_mwlTrance', '_tfSpitT', '_flatT', '_fkCough', '_cnCookT', '_confuseTimer', '_rrDanceT', '_slipTimer', '_arStoneT', '_arChickT',
+const BM_SO = ['stun', '_jtStopT', '_nlPauseT', '_nlMuteT', '_nlRewT', '_mlemFreezeT', '_mwlTrance', '_tfSpitT', '_flatT', '_fkCough', '_cnCookT', '_confuseTimer', '_rrDanceT', '_slipTimer', '_arStoneT', '_arChickT',
   '_slowTimer', '_iceSlowTimer', '_maxwellSlowTimer', '_droolSlowTimer', '_cvSlowTimer', '_ldSawSlowT', '_pakistanSlowTimer', '_sgSlowTimer', '_depressDebuffTimer', '_soulSlow'];
 const BM_VAT = ['_xcPin', '_tgHeld', '_gkHeld', '_gkStuck', '_gkFly', '_tfSwallowed', '_stvFly', '_wzBub', '_wzRoot', '_ucFly', '_ucFear', '_robNet', '_robSlip', '_jyAir', '_swKen', '_mmHeld', '_snHeld', '_acHeld', '_pdSprawl'];
 const BM_IM = new Set(['_depressDebuffTimer', '_soulSlow']);   // hào quang chậm phủ cả trận: vẫn miễn nhưng không làm mắt đỏ mãi

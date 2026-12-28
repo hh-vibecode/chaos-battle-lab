@@ -11,8 +11,10 @@ const _blT = () => (typeof tick === 'number' ? tick : 0);
 const BL_SIT = {
   sungjinchad: [
     { when: e => !!(e._sj && e._sj.emb > 0), say: ['bro just lost all his aura', 'that was so embarrassing for u'], red: ['😂📉 MINUS 9999 AURA LOSER'] },
-    { when: (e, b) => sjSh.some(s => s.f === e && s.src === b && s.ph === 'fight'), say: ['why is there a purple me', 'why am i hitting me', 'can i keep the shadow one'], red: ['🤬👤 TELL MY SHADOW TO STOP'] },
-    { when: (e, b) => (b._sjMogT || 0) > 0, say: ['why cant i move he just looked at me', 'did u just poke me with ur chin'], red: ['🤬📐 PUT THAT CHIN AWAY'] },
+    { when: (e, b) => sjSh.some(s => s.f === e && s.src === b && s.q == null && s.ph === 'fight'), say: ['why is there a purple me', 'why am i hitting me', 'can i keep the shadow one'], red: ['🤬👤 TELL MY SHADOW TO STOP'] },
+    { when: (e, b) => !!(e._sj && e._sj.mog && e._sj.mog.hit), say: ['did u just poke me with ur chin'], red: ['🤬📐 PUT THAT CHIN AWAY'] },
+    { when: (e, b) => (b._sjRutT || 0) > 0, say: ['did u just steal my shadow'], red: ['🤬👤 GIVE MY SHADOW BACK'] },
+    { when: e => !!(e._sj && e._sj.ldH > 0), say: ['why is the floor purple now', 'how many friends does he have'], red: ['💢🟣 STOP SUMMONING MORE GUYS'] },
   ],
   robbierotten: [
     { when: (e, b) => !!b._robNet, say: ['im not a fish let me out', 'who threw a net on me'], red: ['🤬🕸️ LET ME OUT OF THE NET', '💢🎺 net spam is not a skill'] },

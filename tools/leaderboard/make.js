@@ -69,6 +69,7 @@ const BO = new Set(['wPA85790p6k']);   // Short anh bảo KHÔNG tính: Chillguy
     counted++; list.push({ id: e.id, title: e.title, teams, win: [...W], src: r.src || null, seed: r.seed ?? null, at: r.at || null, pubAt: r.pubAt || null, chk: r.chk || null });
     for (const t of teams) for (const k of t) { const s = st[k] || (st[k] = { w: 0, l: 0, d: 0 }); if (!W.size) s.d++; else if (W.has(k)) s.w++; else s.l++; }
   }
+  require('./bong.js').ghi(list, avatar);   // 🕶️ đội quân bóng của Sung Jin-Chad = meme đã thua hắn (js/sungjinchad-bong.js)
   // MỌI meme trong game (anh 18/11: "t có nhiều hơn 43 meme") — con chưa đấu trận nào đứng cuối, không xếp hạng
   for (const k in DEFS) if (!HIDE.has(k) && !st[k]) st[k] = { w: 0, l: 0, d: 0 };
   const played = s => s.w + s.l + s.d > 0;
