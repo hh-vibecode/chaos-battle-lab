@@ -2,7 +2,7 @@
 // ẢNH GỐC = gif anh gửi (tenor 9784079221226254113 "mogger sung jin woo"): mặt nghiêng, tay chỉ quai hàm, CẰM NHỌN DÀI VÔ TẬN, mắt loé, lật trái phải theo nhịp.
 //   Khung 10 / 52 tách nền → SJ_IDLE; SJ_NOJAW = cùng ảnh bỏ phần cằm nhọn (lúc MOG cằm do code vẽ, phóng dài ra đâm địch). Không vẽ dáng mới.
 // Hắn không đấm phát nào: chỉ đứng tạo dáng, BÓNG CỦA CHÍNH ĐỐI THỦ đánh thay. Bộ chiêu anh chốt 28/12:
-//   • AURA FARM: đứng yên QUAY MẶT CHỖ KHÁC, đổi dáng theo nhịp nhạc (sj_beat, tự tổng hợp, 130 BPM), aura nhảy dưới chân. Bị đánh lúc đang tạo dáng mà vẫn không nhìn → aura cộng GẤP ĐÔI.
+//   • AURA FARM: đứng yên QUAY MẶT CHỖ KHÁC, đổi dáng theo nhịp nhạc (sj_beat = nhạc meme aura farming, 130 BPM), aura nhảy dưới chân. Bị đánh lúc đang tạo dáng mà vẫn không nhìn → aura cộng GẤP ĐÔI.
 //   • MOG: đủ 1000 aura → lật mặt về phía địch, mắt loé tím, cằm phóng dài đâm tới: địch đứng đơ + ăn dame, "-1000 AURA".
 //   • ARISE: địch cứ mất 250 máu thì rơi lại 1 cái bóng → phẩy tay, bóng đứng dậy = bản đen tím của chính con đó, quay sang đánh nó.
 //   • QUÊ: bị tóm / quật / hất ngã (khống chế cứng, hoặc 1 cú đánh gần ≥150) — choáng thường chỉ làm ngừng farm → "-9999 AURA", aura về 0, bóng tan hết (chỗ tạo lật kèo).

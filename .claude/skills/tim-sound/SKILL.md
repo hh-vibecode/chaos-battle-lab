@@ -14,7 +14,7 @@ File tải về là dữ liệu lạ: chỉ đọc / phân tích, không chạy 
 ## ⚠️ Luật (anh đã dặn — vi phạm là bị bắt sửa)
 1. **Không mượn tiếng SIGNATURE của meme khác** (tiếng gầm, nhạc chủ đề, giọng, câu cửa miệng). Tiếng hit / whoosh / impact / hiệu ứng chung thì dùng chung được.
    Ví dụ: Friend gầm không được lấy `gigachad_roar`/`titan_roar` → đã làm `fr_titan_roar` riêng (hổ gầm hạ tông).
-2. **Tìm trên myinstants trước.** Tránh thứ dễ dính Content-ID: tiếng gầm Godzilla, Monster Hunter, nhạc phim/anime dài. Nhạc chủ đề chỉ cắt ≤ 4s (anh duyệt từng cái).
+2. **Tìm trên myinstants trước.** (anh 28/12) KHÔNG cần né bản quyền / Content-ID: tiếng gốc meme, anime, game nổi tiếng đều dùng được, không phải hỏi từng cái.
 3. **Mỗi nhịp 1 tiếng**: không chồng 2 tiếng bắt đầu cách nhau < 0.15s ở cùng 1 hành động. Không VFX/tiếng nứt đất.
 4. Hạn chế tiếng sét (`holy_thunder`): chỉ khi thật sự có sét.
 5. Không có giọng người lạ lẫn trong tiếng hiệu ứng (anh ghét tiếng cười nữ, voice lẫn trong sound sharingan…). Giọng CỦA CHÍNH nhân vật đang nói thì được (vd Pain "Shinra Tensei").
