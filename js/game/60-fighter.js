@@ -6025,6 +6025,7 @@ class Fighter {
         ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.25+0.15*Math.sin(tick*0.25); ctx.drawImage(_au.cv, -_pw/2, -_ph/2, _pw, _ph); ctx.restore();
       }
       if(!(fanCtx && this.slotIdx===0) && !(saWin && saWin.f===this) && !(hmWin && (hmWin.f===this || hmWin.fr===this)) && !(psCine && psCine.f===this) && !(this.type==='loooongcat' && (this._lcTrail || this._lcDiveT>0)) && !(this.type==='friendeldritch' && this._feForm===3)){   /* 🧬 form 3: nửa dưới mờ nhìn xuyên nền — viền màu đội lộ thành dải đỏ (anh 01/12) → bỏ, ảnh đã có viền trắng riêng */   // (cảnh "Pathetic." của Arbiter: bỏ viền đội) · 🐱 Loooong Cat vẽ cả con ở _lcDraw, viền theo avatar sẽ thành mảng màu đè lên đầu
+        if(this.type==='sungjinchad') _sjAuraDraw(this,img,dw,dh);   // 🟣 lửa aura tím sau lưng, lớn dần theo aura
         if(this.type==='unchillguy') _uqKhi(this,img,dw,dh);   // 🩸 sát khí đỏ quanh người, đậm dần theo số lần gây dame
         const _mir = _rimMirror(this), _tc = MEME_RIM_SOLO && !_mir && !(duoCtx||ffa3Ctx) ? ((this.type==='unchillguy' && _uqVien(this)) || 'rgba(255,255,255,0.92)') : _teamColor(this.team);
         // 👥 2vs2: viền team tô đậm + toả sáng mạnh hơn hẳn để phân biệt rõ 2 đội (4 người cùng lúc, dễ rối)

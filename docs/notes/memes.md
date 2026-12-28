@@ -749,4 +749,6 @@
 - Tiếng (28/12, anh cho dùng tiếng gốc thoải mái): `sj_beat` = myinstants aura-farming, đúng 130 BPM, lặp 16 phách (7.385s) × 4 = 29.5s · `sj_arise` = câu ARISE gốc Solo Leveling (arise-solo-leveling, cắt 1.42–2.92s) · `sj_cam` = sword-slash-1 · `sj_mog` / `sj_que` tự tổng hợp. Đổi dáng 2 phách 1 lần, bị quê thì nhạc tắt rồi vào lại từ đầu.
 - Bóng không có máu, không ai đánh trúng. Đòn kết là dame thường, con có mạng 2 / bất tử vẫn dùng được.
 - Số Claude tự đặt. Đo 28/12: Popcat bất tử 1828 / 25s (cao vì Popcat không phá được hắn) · Huh Cat 2/2 (còn 100, 280) · Summoner Cat 2/2 · Boxing Cat 0/2 · Jotaro 0/2 (khống chế là khắc tinh) · Gigacat 0/2 (số cũ).
+- 🟣 (28/12, anh chốt "1 đi") LỬA AURA tím bám dáng (`SJ_AU_FS`, `_sjAuraDraw`): lớn theo aura, bùng theo phách, luôn bốc thẳng lên, tan ở mép trên sân; aura > ~700 sàn quanh chân méo (`SJ_SAN_FS`); bị quê = lửa hoá khói xám. Chỉ là hình, không đổi dame.
+- 🔪 (28/12, anh chê "như cắm tam giác vào cằm") MOG = kéo dài chính cằm trong ảnh gốc theo đường cong (`_sjJaw`, 22 lát), không vẽ tam giác thế vào. Vẽ xong vẽ lại thanh máu địch lên trên.
 - Ý tưởng anh CHƯA chốt: đội quân bóng nối qua từng video (hắn thắng con nào thì con đó vào đội quân ở đòn kết video sau).

@@ -117,11 +117,12 @@ function cdpClient(wsUrl) {
   console.log(`⚡ ${ME} vs ${list.length > 6 ? list.length + ' meme' : list.join(', ')} · ${jobs.length} trận · sân ${ARENA || 'mặc định'}${SONG ? ' · bài ' + opt('--song') : ''}${INJECT ? ' · inject ' + path.basename(opt('--inject')) : ''} · ${DRAW ? 'có vẽ' : 'tắt vẽ'} · song song ${PAR}`);
 
   // 1 trận: mở tab → chọn meme → chờ ảnh 2 meme → START (lõi chung) → chạy theo đồng hồ ảo trong trang → kết quả + dòng máu để tìm lật kèo
+  // 🐢 (28/12) V.shader = shader riêng từng meme (Jin-Chad, Unchill Guy, Spider Cat…): để chạy lúc tắt vẽ thì trình duyệt phình 5,5 GB trong 10 giây
   const extraGroups = {};   // cặp nào từng đòi nhóm ảnh ngoài 2 meme → nạp sẵn cho các seed sau
   // 🐢 (05/12) TẮT VẼ thì tắt luôn shader WebGL (VfxGL): chrome-headless-shell vẽ WebGL bằng CPU (SwiftShader) → hào quang lửa / sóng chấn của Boxing Cat
   //    làm 1 trận treo hàng chục phút. Chỉ là phần NHÌN (game không đọc kết quả vào logic). drawAura thật gọi Math.random 1 lần / ảnh mới
   //    (mã cache maskOf) → bản tắt gọi y như vậy để dãy random có seed KHÔNG lệch so với render-match.
-  const VFX_OFF = `if(window.VfxGL){ const V=VfxGL; V.drawAura=(c,img,o)=>{ if(img&&o&&o.dyn==null&&!img._vfxId) img._vfxId=Math.random().toString(36).slice(2); return true; };
+  const VFX_OFF = `if(window.VfxGL){ const V=VfxGL; V.shader=()=>null; V.drawAura=(c,img,o)=>{ if(img&&o&&o.dyn==null&&!img._vfxId) img._vfxId=Math.random().toString(36).slice(2); return true; };
     if(V.fx) for(const k of ['shockwave','motionBlur','twist','adjust']) if(V.fx[k]) V.fx[k]=()=>null; }
     if(typeof _rgCanvas==='function'){ const c=Object.assign(_rgCanvas(960,700),{_ucv:true}); if(typeof _ukFrame==='function') _ukFrame=()=>c; if(typeof _urFrame==='function') _urFrame=()=>c; }`;   // 🦴 (23/12) bộ khớp Unchill Guy vẽ canvas riêng mỗi khung → tắt nốt, 1 trận từ 99s còn vài giây
   async function runOne(B, seed, more) {
