@@ -71,12 +71,15 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/[()]/g, 
   // MỌI meme trong game (anh 18/11: "t có nhiều hơn 43 meme") — con chưa đấu trận nào đứng cuối, không xếp hạng
   for (const k in DEFS) if (!HIDE.has(k) && !st[k]) st[k] = { w: 0, l: 0, d: 0 };
   const played = s => s.w + s.l + s.d > 0;
+  // (anh 28/12 "boxing xếp lên đầu") BẰNG ĐIỂM thì Boxing Cat đứng trước, còn lại theo ABC; số hạng không đổi
   const rows = Object.entries(st).map(([k, s]) => ({ key: k, name: NAME[k] || short(DEFS[k] || k), img: '../../' + avatar(k), ...s }))
-    .sort((a, b) => played(b) - played(a) || b.w - a.w || a.l - b.l || b.d - a.d || a.name.localeCompare(b.name));
+    .sort((a, b) => played(b) - played(a) || b.w - a.w || a.l - b.l || b.d - a.d || (b.key === 'boxingcat') - (a.key === 'boxingcat') || a.name.localeCompare(b.name));
   let rk = 0; rows.forEach((x, i) => { const p = rows[i - 1]; if (!played(x)) { x.rk = null; return; } if (!p || p.w !== x.w || p.l !== x.l || p.d !== x.d) rk++; x.rk = rk; });   // (anh 03/12) bằng điểm = cùng số, hạng sau +1 (1,2,2,3), KHÔNG nhảy cóc theo số con (1,2,2,4)
   // ▲▼ (anh 14/12) lên / xuống hạng so tuần trước: xếp lại bảng BỎ các Short mới khoá trong 7 ngày gần nhất (pubAt) → mv = số hạng lên (+) / xuống (−) · 'new' = tuần này mới có trận đầu
-  { const from = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10), o = {};
-    for (const m of list) if (!(m.pubAt && m.pubAt >= from)) { const W = new Set(m.win); for (const t of m.teams) for (const k of t) { const q = o[k] || (o[k] = { k, w: 0, l: 0, d: 0 }); if (!W.size) q.d++; else if (W.has(k)) q.w++; else q.l++; } }
+  // mốc = BẢN TRƯỚC (lần quét gần nhất cách ≥4 ngày), KHÔNG đếm tròn 7 ngày: 28/12 đếm 7 ngày đã gộp nhầm 15 trận của bản 22/12
+  const truoc = list.map(m => m.pubAt).filter(p => p && p <= new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 10)).sort().pop() || '';
+  { const o = {};
+    for (const m of list) if (!(m.pubAt && m.pubAt > truoc)) { const W = new Set(m.win); for (const t of m.teams) for (const k of t) { const q = o[k] || (o[k] = { k, w: 0, l: 0, d: 0 }); if (!W.size) q.d++; else if (W.has(k)) q.w++; else q.l++; } }
     let r0 = 0; Object.values(o).sort((a, b) => b.w - a.w || a.l - b.l || b.d - a.d).forEach((x, i, A) => { const p = A[i - 1]; if (!p || p.w !== x.w || p.l !== x.l || p.d !== x.d) r0++; x.rk = r0; });
     for (const x of rows) x.mv = x.rk == null ? null : o[x.key] ? o[x.key].rk - x.rk : 'new'; }
   const d = new Date(), dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0'), stamp = `${dd}-${mm}-${d.getFullYear()}`;
@@ -106,8 +109,8 @@ const teamsOf = title => title.replace(/^\(rematch\)\s*/i, '').replace(/[()]/g, 
   try { const KD = path.join(ROOT, 'out', 'leaderboard'); fs.mkdirSync(KD, { recursive: true });
     const LF = path.join(KD, 'leaderboard-latest.json'), prev = (() => { try { return JSON.parse(fs.readFileSync(LF, 'utf8')); } catch (e) { return null; } })();
     const old = new Set(prev ? prev.matches.map(m => m.id) : []), nm = k => NAME[k] || short(DEFS[k] || k);
-    const det = { updated: `${dd}/${mm}/${d.getFullYear()}`, at: d.toISOString(), prevAt: prev ? prev.at : null, counted, rows: rows.map(({ img, ...x }) => x),
-      matches: list.map(m => ({ ...m, names: m.teams.map(t => t.map(nm)), winNames: m.win.map(nm), isNew: (!!prev && !old.has(m.id)) || (!!m.pubAt && (d - new Date(m.pubAt)) < 7 * 864e5) })), missing };
+    const det = { updated: `${dd}/${mm}/${d.getFullYear()}`, at: d.toISOString(), prevAt: prev ? prev.at : null, truoc, counted, rows: rows.map(({ img, ...x }) => x),
+      matches: list.map(m => ({ ...m, names: m.teams.map(t => t.map(nm)), winNames: m.win.map(nm), isNew: (!!prev && !old.has(m.id)) || (!!m.pubAt && m.pubAt > truoc) })), missing };
     fs.writeFileSync(LF, JSON.stringify(det, null, 1)); fs.writeFileSync(path.join(KD, `leaderboard-${stamp}.json`), JSON.stringify(det, null, 1)); }
   catch (e) { console.log('⚠️ không ghi được chi tiết leaderboard:', e.message); }
   const png = pngs.join('\n   ');

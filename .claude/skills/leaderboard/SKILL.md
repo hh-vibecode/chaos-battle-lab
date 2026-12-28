@@ -8,9 +8,9 @@ description: LEADERBOARD TUẦN "Memes in the Multiverse" — quét Short đã �
 ## Làm
 1. `git fetch` + pull nếu thua.
 2. 1 lệnh: `node tools/leaderboard/tuan.js` (Windows: `ELECTRON_RUN_AS_NODE=1 PYTHONUTF8=1 "/d/Microsoft VS Code/Code.exe" tools/leaderboard/tuan.js`).
-   → tự quét kênh (make.js), ra 2 ảnh ở `Desktop/#Meme Battles/0. Leaderboard/`, in bản trình bày (cũng lưu `out/leaderboard/tuan-nay.md`). In lại không quét: `--khong-chay`. Đổi số ngày: `--ngay 14`.
+   → tự quét kênh (make.js), ra 2 ảnh ở `Desktop/#Meme Battles/0. Leaderboard/`, in bản trình bày (cũng lưu `out/leaderboard/tuan-nay.md`). In lại không quét: `--khong-chay`. Muốn đếm theo số ngày thay vì so bản trước: `--ngay 14`.
 3. "TÊN MEME LẠ" = tên gọi khác của meme ĐÃ CÓ trong sổ quay và mọi lần quay cùng 1 người thắng → tự thêm vào `BY_NAME` (make.js) rồi chạy lại.
-4. Mở xem 2 ảnh (có mũi tên ▲ lên / ▼ xuống / NEW lần đầu, so với 7 ngày trước — make.js tự tính): dòng cuối không tràn viền, có chân trang `1/2` `2/2`, không ảnh đại diện hỏng.
+4. Mở xem 2 ảnh (có mũi tên ▲ lên / ▼ xuống / NEW lần đầu, so với BẢN TRƯỚC (lần quét gần nhất cách ≥4 ngày) — make.js tự tính): dòng cuối không tràn viền, có chân trang `1/2` `2/2`, không ảnh đại diện hỏng.
 5. Phát hành `tools/leaderboard/results.json,tools/leaderboard/history.json` (+ file sửa).
 
 ## ⛔ Trận KHÔNG BIẾT ai thắng
@@ -20,7 +20,7 @@ Anh trả lời → ghi vào `results.json` `win` + `src:"anh"`, chạy lại `t
 
 ## Trình bày cho anh (đúng thứ tự, gọn)
 1. Trận cần anh trả lời (đánh số) — không có thì nói "không có trận nào cần hỏi".
-2. Tổng: cũ → mới (+N trận). Chỉ báo SỐ CUỐI CÙNG sau khi đã xử lý tên lạ (14/12 báo 11 giữa chừng rồi ra 14 → anh tưởng sai).
+2. Tổng: cũ → mới (+N trận), cũ = BẢN TRƯỚC anh đã đăng trên kênh (28/12 em lấy nhầm mốc 14/12 ra +25, đúng là +10). Kênh đăng 2 trận / ngày → 1 tuần tối đa ~14 trận, ra nhiều hơn là SAI MỐC, soát lại trước khi báo. Chỉ báo SỐ CUỐI CÙNG sau khi đã xử lý tên lạ (14/12 báo 11 giữa chừng rồi ra 14 → anh tưởng sai).
 3. Bảng trận mới: # · trận · thắng.
 4. Top 5 hạng: hạng · meme · thắng-thua · lên / xuống so tuần trước.
 5. Nổi bật 2–4 dòng: con lên / xuống nhiều nhất, con bất bại, con lần đầu lên bảng.
