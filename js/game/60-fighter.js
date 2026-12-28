@@ -572,47 +572,8 @@ class Fighter {
       }
     }
 
-    // ───── GERMAN CAT ─────
-    if(this.type==='germancat' && !this.dead){
-      if(this.germanSpeechTimer > 0){
-        // đang phát biểu — đứng yên hoàn toàn, block movement
-        this.germanSpeechTimer--;
-        this.vx *= 0.85; this.vy *= 0.85; // giảm dần chứ không xoá hẳn — vẫn bị đẩy lùi/choáng bình thường nếu đang ăn đòn
-        this.stun = Math.max(this.stun, 2); // giữ stun liên tục để block move logic — không đè mất stun thật (lớn hơn) do bị đánh
-        this.attackAvatarTimer = 4;
-        if(this.germanSpeechTimer === 0){
-          const side = this.team===0 ? -1 : 1;
-          for(let _gi=0;_gi<2;_gi++){
-            const spawnAng = Math.random()*Math.PI*2;
-            germanSoldiers.push({
-              team: this.team, owner: this,
-              x: this.x + side * 30 + (_gi-0.5)*26,
-              y: this.y,
-              hp: 30, maxHp: 30,
-              cooldown: 0,
-              vx: Math.cos(spawnAng)*4.5, vy: Math.sin(spawnAng)*4.5,
-              size: 23,
-              flash: 0,
-              dead: false,
-              animTick: 0,
-              _lastAngle: spawnAng,
-              _vertBounceCount: 0,
-              burn: 0, _maxwellSlowTimer: 0, _droolSlowTimer: 0,
-              stun: 0, _slammed: false, type: 'germansoldier',
-              takeDamage(dmg,attacker,isHuh,isBurn,dotIcon,hitFx){ _summonTakeDamage(this, dmg, attacker, isHuh, isBurn, dotIcon, hitFx); },
-            });
-          }
-          spawnParticles(this.x, this.y, '#bdbdbd', 8);
-        }
-      } else if(!this._isHardCC()){   // ⚠️ đang bị khống chế cứng thì không mở màn bài phát biểu mới
-        this.germanSpeechCD--;
-        if(this.germanSpeechCD <= 0){
-          this.germanSpeechTimer = 240;
-          this.germanSpeechCD   = 120;
-          playSample('germancat_speech', 0.68, 4);
-        }
-      }
-    }
+    // ───── GERMAN CAT ───── (js/germancat.js)
+    if(this.type==='germancat' && !this.dead) _gcmTick(this);
 
     // ───── OIIA CAT ─────
     if(this.type==='uiacat' && !this.dead){
@@ -1202,7 +1163,7 @@ class Fighter {
         if(this._slipTimer===0){ this._slipStacks=0; this._slipDir=null; if(this._slipBanana){ this._slipBanana=false; _pdSprawl(this,90,Math.sign(this.vx||1)); playSample('pd_fall',0.9); } }
         this.x+=this.vx; this.y+=this.vy;
         this.bounceWalls();
-        if(!(this._confuseTimer>0) && !_fkDoomedFoe(this)) this.doAbility();
+        if(!(this._confuseTimer>0)) this.doAbility();
         return;
       }
       // stunned: slow to stop, show stars
@@ -1232,7 +1193,7 @@ class Fighter {
     // 🚪 đang bị Da Wae lôi XUYÊN QUA TƯỜNG (hành quyết) — bounceWalls() sẽ kẹp toạ độ về lại trong sàn ngay
     // lập tức nếu gọi bình thường, phá mất cảnh "lôi xuyên tường". Bỏ qua đúng lúc này thôi.
     if(!(this._dawaeExecT>0)) this.bounceWalls();
-    if(!(this._confuseTimer>0) && !_fkDoomedFoe(this) && !((this._tfSpitT||0)>0)) this.doAbility();   // 😏 (anh 30/11) đang bay vì bị nhổ: không dùng chiêu, bay thẳng vào tường
+    if(!(this._confuseTimer>0) && !((this._tfSpitT||0)>0)) this.doAbility();   // 😏 (anh 30/11) đang bay vì bị nhổ: không dùng chiêu, bay thẳng vào tường
   }
 
   // 😏 TROLL FACE — NHỔ nạn nhân đang ngậm ra: bắn thẳng theo hướng nó đang bò tới (không có thì nhổ ra phía
@@ -4492,7 +4453,6 @@ class Fighter {
     if(this._blLW) return;   // 😱 Beluga đang nói lời cuối: không ăn thêm đòn
     if(this._nlOff) return;   // 📺 Larry đang tắt TV
     if(this.type==='beluga' && dmg>0 && !this._blCry && _blGF(this)){ this._blCry=true; _blCryImg(); }   // 😭 dính đòn đầu trước Giant Friend → mếu khóc tới hết trận
-    if(_fkDoomedFoe(this)) return;   // 🔫 Catler đã rút súng = Catler THUA (anh dặn 10/11): phe kia không còn chết vì lửa / khí độc / đòn nào nữa
     if(this.type==='breadcat' && this._bc && (this._bc.fused || (this._bc.px && this._bc.t>=BC_SPIN_T))) return;   // 🍞 đã vào trạng thái PHÁ HUỶ (xoay đủ 5s) / thành ổ bánh mì: không nhận dame, không hiện số dame (anh dặn 5/11)
     if(this.type==='breadcat' && this._bc && this._bc.px && dmg>0 && this._bc.t<BC_SPIN_T && !this._bc.fused){   /* xoay đủ 5s rồi thì không ngắt được nữa */   // 🍞 đang xoay: dính 3 đòn là gãy nghịch lý
       // dame LIÊN TỤC (cháy/độc/trọng lực Supreme/hố đen The Void…) giờ cũng tính: mỗi nguồn tối đa 1 đòn / 1s (anh dặn 12/11 "nhận dame 3 lần là mất" — trước DOT không tính → 4 thần thua Bread 8/8)
@@ -4511,7 +4471,7 @@ class Fighter {
       _smParryFx(this,_ax,_ay,true); return;
     }
     if(this.type==='ninjacat' && dmg>0 && !isBurn && !isDot && !isTrue && attacker && attacker!==this && attacker.team!==this.team && _njGenGuard(this,attacker)) return;   // 👁️ ảo thuật: đòn xuyên qua (Kamui)
-    if(this.type==='feuerkatze' && dmg>0 && _fkSalute>0 && (this._fkSaluteNow||0)>0 && _fkSuicideF!==this) dmg*=0.2;   // 🫡 đang chào cờ hát quốc ca: giảm 80% dame từ MỌI nguồn (anh dặn 10/11)
+    if(this.type==='feuerkatze' && dmg>0 && _fkSalute>0 && (this._fkSaluteNow||0)>0) dmg*=0.2;   // 🫡 đang chào cờ hát quốc ca: giảm 80% dame từ MỌI nguồn (anh dặn 10/11)
     // 🔢 CHUẨN HOÁ số dame về SỐ NGUYÊN ngay tại nguồn DUY NHẤT này — mọi đòn dame trong toàn bộ game (bất kể nhân vật/công
     // thức nào tính ra số lẻ) đều đi qua đúng 1 hàm takeDamage(), nên chặn ở đây là chặn được TẤT CẢ, không cần sửa từng
     // công thức riêng lẻ ở từng nhân vật. Làm tròn TRƯỚC khi trừ máu/hiện số nổi, không phải làm tròn sau khi hiển thị.
@@ -4725,15 +4685,6 @@ class Fighter {
     // chuẩn thay vì gấp đôi), +40% tốc chạy so với dạng mèo (xem moveLogic()/slowMult). Avatar tự đổi qua
     // rageAvatarUrl nhờ isRaging (xem draw()). CHỈ 1 LẦN — _vampBatForm chặn không cho vào nhánh này lần 2,
     // hoá dơi rồi mà chết tiếp thì rơi thẳng xuống nhánh chết chung phía dưới như bình thường.
-    // 🔫 CATLER: đang diễn màn tự sát thì không gì chạm được nó nữa
-    if(this.type==='feuerkatze' && _fkSuicideF===this && !this._fkSuicideDone) return;
-    // 🔫 CATLER: đòn lẽ ra giết nó → không chết ngay, tự sát (xem _fkStartSuicide)
-    if(this.type==='feuerkatze' && !this.dead && !this._fkSuicideDone && this._fkSuicideT===undefined && (this.hp-dmg)<=0 && !_susEjectKill){
-      this.flash=12;
-      floatTexts.push(_ftFollow({x:this.x,y:this.y,text:''+Math.round(dmg),color:dmg>=150?'#ffd23f':'#ef5350',life:dmg>=150?60:48,isDmg:true,huge:dmg>=150}, this));
-      _fkStartSuicide(this, _duoResolveAttacker ? _duoResolveAttacker(attacker) : attacker);   // máu về đúng 1 trong lúc tự sát
-      return;
-    }
     // 👼 HOLY CAT gục lần đầu → hoá THIÊN THẦN với 500 máu mới (chỉ 1 lần). Đòn kết liễu Joninn Cheems không chặn được biến hình.
     if(this.type==='holycat' && !this.dead && !this._holyAngel && (this.hp-dmg)<=0 && !_susEjectKill){
       this._holyAngel=true; this.maxHp=HOLY_ANGEL_HP; this.hp=HOLY_ANGEL_HP; this._hlBaseSize=this.size; this.size*=HOLY_ANGEL_SIZE; this._hlCD=Math.round(HL_FIRST_S*_egTps());   // 👼 dạng thiên thần to hơn 10% · laze đầu tiên 2s sau khi hoá
@@ -5075,7 +5026,7 @@ class Fighter {
     // 🧛 VAMPIRE CAT: vừa né đòn hoá khói — mờ gần như tan biến rồi hiện lại ngay (toàn bộ khối vẽ sprite bên
     // dưới nằm trong save/restore này nên set 1 lần ở đây là đủ, không đụng gì các nhân vật khác).
     if(this.type==='vampirecat' && (this._vampSmoke||0)>0){ this._vampSmoke--; ctx.globalAlpha=0.12; }
-    const s=this.size*((this.type==='boxingcat')?1.22:(this.type==='poordog')?1.3:(this.type==='chonkydog')?1.1:(this.type==='vampirecat'&&this._vampBatForm)?1.2:(this.type==='doge'&&this.dogeBuffed)?1.1:(this.type==='feuerkatze'&&(this._fkSaluteNow||0)>0)?1.1:(this.type==='germancat'&&this.germanSpeechTimer>0)?1.4:(this.type==='evillarry'&&this.actionState==='attack')?1.2:(this.type==='grumpycat'&&this._rageActive)?1.3:(this.type==='maxwell'&&(this._mwPhase==='spin'||this._mwPhase==='reveal'))?1.2:(this.type==='uiacat'&&this.oiiaSpinTimer>0)?1.265:(this.type==='capybara'&&this._cbFused)?0.9:(this.type==='capybara'&&!this._cbFused&&!this._cbIsKnife)?0.8:1)*(1-(this._rbShrinkFrac||0)); // bị Rubik Cat hút vào hố đen thì thu nhỏ dần về 0 thay vì vỡ mảnh vụn
+    const s=this.size*((this.type==='boxingcat')?1.22:(this.type==='poordog')?1.3:(this.type==='chonkydog')?1.1:(this.type==='vampirecat'&&this._vampBatForm)?1.2:(this.type==='doge'&&this.dogeBuffed)?1.1:(this.type==='germancat'&&this.germanSpeechTimer>0)?1.2:(this.type==='evillarry'&&this.actionState==='attack')?1.2:(this.type==='grumpycat'&&this._rageActive)?1.3:(this.type==='maxwell'&&(this._mwPhase==='spin'||this._mwPhase==='reveal'))?1.2:(this.type==='uiacat'&&this.oiiaSpinTimer>0)?1.265:(this.type==='capybara'&&this._cbFused)?0.9:(this.type==='capybara'&&!this._cbFused&&!this._cbIsKnife)?0.8:1)*(1-(this._rbShrinkFrac||0)); // bị Rubik Cat hút vào hố đen thì thu nhỏ dần về 0 thay vì vỡ mảnh vụn
     let scaleX=1,scaleY=1,offX=0,offY=0,rotation=0;
     if(this._bcSuckK){ const z=Math.max(0.03,1-this._bcSuckK); scaleX*=z; scaleY*=z; }
     if(this._gkHeld && this._gkHeld._gk){ const _hd=this._gkHeld._gk.dir||1, _k=this._gkSpin||0; rotation+=_hd*(Math.PI/2+Math.PI*0.5*_k*_k); }
@@ -5099,6 +5050,7 @@ class Fighter {
     if(this.type==='robbierotten'){ const _rp=_robPose(this); if(_rp){ scaleX*=_rp[0]; scaleY*=_rp[1]; offX+=_rp[2]; offY+=_rp[3]; rotation+=_rp[4]; } }   // 🎺 nhún theo phách · dồn người khi đá / lao
     if(this.type==='wizardcat'){ const _wp=_wzPose(this); if(_wp){ scaleX*=_wp[0]; scaleY*=_wp[1]; offX+=_wp[2]; offY+=_wp[3]; rotation+=_wp[4]; } }   // 🧙 ngả người niệm → dồn tới khi phép bay · cắm gậy YOU SHALL NOT PASS
     if(this.type==='gigachadcat'){ const _gp=_gkPose(this); if(_gp){ scaleX*=_gp[0]; scaleY*=_gp[1]; offX+=_gp[2]; offY+=_gp[3]; rotation+=_gp[4]; } }   // 😼 động tác thân khi nhổ sàn / tóm / ném / gầm
+    if(this._gcm){ const _gq=_gcmPose(this); if(_gq){ scaleX*=_gq[0]; scaleY*=_gq[1]; offX+=_gq[2]; offY+=_gq[3]; rotation+=_gq[4]; } }   // 🎤 đứng trên bục: nhấp nhô theo giọng, đập bục, chồm chỉ tay ra lệnh
     if(this.type==='crazedbattlecat'){ const _cq=_cbcPose(this); if(_cq){ scaleX*=_cq[0]; scaleY*=_cq[1]; offX+=_cq[2]; offY+=_cq[3]; } }
     if(this.type==='battlecat' && this._btc && this._btc.sq>0){ const _bq=_btcSquash(this); scaleX*=_bq[0]; scaleY*=_bq[1]; }
     if(this.type==='battlecat' && this._btc && this._btc.lg){ const _l=this._btc.lg, _k=Math.sin(Math.min(1,_l.t/(BTC_PUNCH_T*1.4))*Math.PI); offX+=Math.cos(_l.a)*this.size*0.45*_k; offY+=Math.sin(_l.a)*this.size*0.35*_k; rotation+=Math.cos(_l.a)*0.35*_k; }   // 🐱 nghiêng người húc vào địch lúc cắn   // 🐱 nhún khi meow / cắn / gồng tung sóng
@@ -5159,7 +5111,7 @@ class Fighter {
     //    (nên Friend luồn ra sau lưng mới đúng là "sau lưng")
     if(frSeq && frSeq.target===this && frSeq.fx0!==undefined) shouldFaceLeft = frSeq.fx0 < this.x;
     if(this.type==='maxwell' && this._xc && this._xc.ph!=='fly') shouldFaceLeft = this._xc.fl;   // ⚔️ Excalibur: nhìn về phía kiếm, gồng / chém KHÔNG quay theo địch (anh 07/12)
-    // 🫡 Catler đang giơ tay (chào cờ / kề súng tự sát): ĐỨNG YÊN 1 hướng, không quay qua quay lại theo địch —
+    // 🫡 Catler đang giơ tay (chào cờ): ĐỨNG YÊN 1 hướng, không quay qua quay lại theo địch —
     //    chốt đúng hướng lúc bắt đầu giơ tay tới khi hạ tay
     if(this.type==='feuerkatze' && (this._fkSaluteNow||0)>0){ if(this._fkLockFace===undefined) this._fkLockFace=shouldFaceLeft; shouldFaceLeft=this._fkLockFace; }
     else if(this.type==='feuerkatze') this._fkLockFace=undefined;
@@ -5173,6 +5125,7 @@ class Fighter {
     // if image faces left by default: flip when NOT shouldFaceLeft
     if(hmWin && hmWin.fr===this) shouldFaceLeft = hmWin.f.x < this.x;   // 🐈‍⬛ màn thắng Friend + Hamster: Friend nhìn thẳng vào hamster
     let facingLeft = this.facingDefault==='right' ? shouldFaceLeft : !shouldFaceLeft;
+    if(this.type==='feuerkatze' && ((this._fkSaluteNow||0)>0 || (this.attackAvatarTimer||0)>0)) offX-=(facingLeft?-1:1)*0.112*this.size*2*CDV_VIS*_visK();   // 🐈 ảnh giơ tay = ảnh chính + 1 cái tay thò ra bên trái → dời lại cho đầu + thân đứng yên
     if(this.type==='crazydavecat') offX+=(facingLeft?-1:1)*0.158*this.size*2*CDV_VIS*_visK();   // 🍳 cán nồi chìa ra 1 bên → dời ảnh cho THÂN nằm giữa vòng va chạm
     // 🥊 Chill Guy — ảnh "Đấm móc kết liễu" (skill1AvatarUrl): user báo ảnh này bị lật NGƯỢC hướng địch dù
     // cùng chung công thức facingLeft với avatar thường — nghĩa là ảnh đấm được vẽ mặc định NGƯỢC chiều so
@@ -5182,6 +5135,7 @@ class Fighter {
     if(this.type==='doorbellchud' && DC_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
     { const _fs=_fanSkillOf(this); if(_fs && _fs.noFlip) facingLeft=false; }   // ⭐ ảnh đại diện là CHỮ (chữ C của cinarmeydan): không lật gương, không thì đọc ngược
     if(this.type==='bibilabu' && this._bb && this._bb.blk>0){ const _u=(BB_BLOCK_T-this._bb.blk), _k=Math.min(1,_u/4)*Math.min(1,this._bb.blk/8); rotation+=-(facingLeft?-1:1)*0.38*_k; offY-=this.size*0.1*_k; }   // 🐕🛡️ giơ khiên = ẢNH GỐC nghiêng ngửa lên phía khiên (anh 27/11)
+    if(this._gcm && this._gcm.ph==='on') facingLeft=!shouldFaceLeft;   // 🎤 ảnh phát biểu giơ tay ở mép TRÁI → tay luôn chỉ về phía địch
     if(this.type==='sans') this._sxFL=facingLeft;
     if(this.type==='gigachad' && this.attackAvatarTimer>0 && GC_PUNCH.naturalWidth && _gcBig(this)) facingLeft=this._gcPunchDir ? this._gcPunchDir<0 : shouldFaceLeft;   // khoá theo hướng cú đấm vừa tung (địch gần nhất có thể đổi giữa chừng, vd Infinity Doge tách đôi)   // 🗿 ảnh đấm đánh sang PHẢI → lật về phía địch
     if(this.type==='alottadameguy' && LD_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
@@ -5632,7 +5586,9 @@ class Fighter {
     const castingSkill3 = this.skill3AvatarTimer > 0;
 
     let img;
-    if(this.type==='friendeldritch' && (this._feForm||0)>0 && FE_FORM[this._feForm-1].naturalWidth){
+    if(this._gcm && this._gcm.ph==='on' && _gcmOk('CAT')){
+      img = GCM_IMG.CAT;   // 🎤 ảnh phát biểu gốc bỏ dải bục (bục to vẽ riêng ở _gcmPod)
+    } else if(this.type==='friendeldritch' && (this._feForm||0)>0 && FE_FORM[this._feForm-1].naturalWidth){
       img = FE_FORM[this._feForm-1];   // 🧬 form mới sau mỗi lần gầm
     } else if(this.type==='beluga' && this._blCry && !this._blLW && BL_CRY_IMG.naturalWidth){
       img = BL_CRY_IMG;   // 😭 mếu khóc trước Giant Friend (lời cuối: về lại ảnh thường)
@@ -5847,7 +5803,7 @@ class Fighter {
         img=_esgPlay[Math.floor((this._esgBeat||0)/(ESG_BEAT/2))%_esgPlay.length];
       } else img=avatarImgs[i];
     } else if(this.type==='feuerkatze' && (this._fkSaluteNow||0)>0 && (attackAvatarImgs[i]||skill1AvatarImgs[i])){
-      // 🫡 Adolf Catler giơ tay (chào cờ mở van / kề súng tự sát) → ảnh ở ô duy nhất của nó (attackAvatarUrl)
+      // 🫡 Adolf Catler giơ tay (chào cờ mở van) → ảnh ở ô duy nhất của nó (attackAvatarUrl)
       img = attackAvatarImgs[i] || skill1AvatarImgs[i];
     } else if(this.type==='morsecat' && MC_MOUTH.CLOSED.naturalWidth){
       // 📡 Morse Code Cat: khẩu hình theo nhịp mã Morse (ngậm khi nghỉ)
@@ -5968,6 +5924,7 @@ class Fighter {
       } else if(crop){
         const asp=crop.sw/crop.sh;
         if(asp>=1){ dw=_d; dh=_d/asp; } else { dh=_d; dw=_d*asp; }
+        if(this.type==='feuerkatze' && asp>1.15){ dh=_d; dw=_d*asp; }   // 🐈 ảnh giơ tay rộng hơn vì có thêm cái tay: giữ thân to đúng bằng ảnh chính
         if(img._byH){ dh=_d*img._byH; dw=dh*asp; }   // ảnh dáng rộng ngang (Gigachad đấm): giữ thân to bằng avatar
         _sx=crop.sx; _sy=crop.sy; _sw=crop.sw; _sh=crop.sh;
       } else {
@@ -6961,25 +6918,6 @@ class Fighter {
       ctx.restore();
     }
 
-    // GERMAN CAT: speech bubble (thoại box) while speaking
-    if(this.type==='germancat' && this.germanSpeechTimer>0){
-      const now4=Date.now();
-      const alpha3=Math.min(1,(240-this.germanSpeechTimer+10)/15);
-      ctx.save(); ctx.globalAlpha=alpha3;
-      const sbW=72, sbH=28, sbX=this.x-sbW/2, sbY=this.y-s-92;
-      ctx.fillStyle='#ffffff'; ctx.strokeStyle='#bdbdbd'; ctx.lineWidth=2;
-      ctx.beginPath(); ctx.roundRect(sbX,sbY,sbW,sbH,10); ctx.fill(); ctx.stroke();
-      // tail
-      ctx.beginPath(); ctx.moveTo(this.x-8,sbY+sbH); ctx.lineTo(this.x,sbY+sbH+10); ctx.lineTo(this.x+8,sbY+sbH); ctx.fillStyle='#ffffff'; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(this.x-8,sbY+sbH); ctx.lineTo(this.x,sbY+sbH+10); ctx.strokeStyle='#bdbdbd'; ctx.stroke();
-      // text
-      ctx.font='bold 9px Arial,sans-serif'; ctx.fillStyle='#333'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      const phrases=['Achtung!','Jawohl!','Sehr gut!','Vorwärts!'];
-      const pi=Math.floor(this.germanSpeechTimer/60)%phrases.length;
-      ctx.fillText(phrases[pi],this.x,sbY+sbH/2);
-      ctx.globalAlpha=1; ctx.restore();
-    }
-
     // HUH charge wind-up ring
     if(this.type==='huhcat'&&this.huhCharging){
       const prog=1-this.huhChargeTimer/30;
@@ -7014,23 +6952,6 @@ class Fighter {
         const ox=Math.cos(a)*(s+20), oy=Math.sin(a)*(s+20);
         ctx.beginPath(); ctx.arc(this.x+ox,this.y+oy,3*_ywProg,0,Math.PI*2);
         ctx.fillStyle=_ywCol; ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // German Cat speech ring — pulsing aura lúc phát biểu
-    if(this.type==='germancat' && this.germanSpeechTimer>0){
-      const prog = 1 - this.germanSpeechTimer/240;
-      const pulse = 1+Math.sin(Date.now()/60)*0.18;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(this.x,this.y,(s+14)*pulse,0,Math.PI*2);
-      ctx.strokeStyle=`rgba(189,189,189,${0.3+prog*0.45})`; ctx.lineWidth=2+prog*3;
-      ctx.shadowColor='#e0e0e0'; ctx.shadowBlur=10*prog; ctx.stroke(); ctx.shadowBlur=0;
-      for(let i=0;i<4;i++){
-        const a=(i/4)*Math.PI*2 + Date.now()/200;
-        const ox=Math.cos(a)*(s+20), oy=Math.sin(a)*(s+20);
-        ctx.beginPath(); ctx.arc(this.x+ox,this.y+oy,3,0,Math.PI*2);
-        ctx.fillStyle='#bdbdbd'; ctx.fill();
       }
       ctx.restore();
     }
@@ -7418,6 +7339,7 @@ class Fighter {
       ctx.restore();
     }
 
+    if(this._gcm) _gcmPod(this);   // 🎤 bục gỗ che trước ngực mèo
     // HP bar — pill shape, smaller
     const _saNoBar=!!((saWin && saWin.f===this) || (hmWin && (hmWin.f===this || hmWin.fr===this)) || (psCine && psCine.f===this)); if(_saNoBar){ ctx.save(); ctx.globalAlpha=0; }   // ⚡😼 cảnh "Pathetic.": ẩn thanh máu khỏi mặt
     const _gcBigBar=this.type==='gigachad' && _gcBig(this);   // 🗿 khổng lồ: thanh máu giữ cỡ lúc vừa hoá to, nằm TRÊN ĐẦU (đầu được nhô khỏi sân)
@@ -7426,7 +7348,7 @@ class Fighter {
     const _mH=2*barSize*_visK(), _px=!_duoHudOn() && !_sxUt() && HPB_STYLE!=='round', hbH=_px?Math.max(6,_mH*HPB_KH):HPB_H, hbN=_px?Math.max(10,_mH*HPB_KN):HPB_NUM;   // cỡ thanh / số theo chiều cao meme
     const _hpOld=_duoHudOn() || _sxUt(), bw=_px?_mH*HPB_KW:barSize*HP_BAR_W, bx=this.x-bw/2, _hyTop=_gcBigBar ? (this._gcVis ? this._gcVis.y-this._gcVis.h/2-14 : this.y-s-22) : Math.max(4, this.y-s-22);
     const _lcDv=this.type==='loooongcat' ? _lcDivePos(this) : null;   // 🐱 Long Cat đang chui cổng: thanh máu đi theo hình mèo
-    const _hy=_lcDv ? _lcDv.y-this._lcGhost.dh*0.5-22 : _gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6-(this===koWinner?30*(this._winHop||0):0),Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this===koWinner?s*0.55*(this._winHop||0):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
+    const _hy=_lcDv ? _lcDv.y-this._lcGhost.dh*0.5-22 : _gcBigBar ? _hyTop-1 : this._blLW ? _footY(this)+34 : Math.max(this._cyAir&&this._cy&&this._cy.ult?-1e9:(this.type==='unchillguy'&&this._uc&&this._uc.form)?-24:6-(this===koWinner?30*(this._winHop||0):0),Math.min((this.type==='unchillguy'&&this._uc&&this._uc.form)?1e9:_hpBarY(this)-3 /* 🐺 chaos: vùng va chạm to hơn hình → bám đỉnh bờm */, this.y-(this._gcm?_gcmLift(this):0)-(this._wzBub&&typeof _wzBubLift==='function'?_wzBubLift(this):0)-(this._jyAir&&typeof _jyAirLift==='function'?_jyAirLift(this):0)-(this===koWinner?s*0.55*(this._winHop||0):0)-(this._visHalf||0)*0.94-hbH-(CD_OF[this.type]?hbH*0.45+6:0))), by=_hpOld ? _hyTop : _hy-hbN-1, bh=_hpOld ? 7 : hbH+hbN+1; this._hpTopY=by;   // _hy = mép trên thanh · by / bh = cả khối (số + thanh) → thanh nộ, số đếm… của từng meme tự né
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s

@@ -10,80 +10,6 @@ const FK_CAT_IMG=new Image(); FK_CAT_IMG.src='assets/img/feuerkatze/FK_CAT_IMG.w
 let _fkGasSfx=null, _fkAnthemSfx=null, _fkSalute=0, _fkExtend=0, _fkCatA=0;
 const FK_EXTEND_T=150;   // 2.5s = 150 tick: thời gian 2 cái vòi nhô hẳn ra khỏi tường
 let fkPuffs=[], fkWisps=[], fkSkulls=[], _fkDmgT=0, _fkSecT=0, _fkCoughSfxCD=0, _fkGasA=0;
-// 🔫 CATLER TỰ SÁT: đòn lẽ ra giết nó KHÔNG giết được — nó khựng lại, về tư thế giơ tay, khẩu Luger P08 (trước là ảnh súng của
-// Sus Dog) đưa lên chĩa thẳng vào thái dương, "ĐOÀNG", rồi vỡ vụn thành từng mảnh như chết thường. Cả màn gói gọn
-// 1.5s, camera zoom sát vào nó; vỡ xong camera tự quay về con thắng (luồng kết trận bình thường).
-// Ảnh súng (Luger): nòng chĩa sang TRÁI, đầu nòng ≈ (2,40), khung ảnh 538×339.
-// ⏱️ game chạy nhanh hơn giờ thật 1.2× (GAME_SPEED×TIME_SCALE) → 1.5s thật = 108 tick
-const FK_SUI_T=108, FK_SUI_RAISE=30, FK_SUI_SHOT=100, FK_SUI_DIE=108;
-// 🔫 súng = khẩu LUGER P08 (ảnh user gửi, đã tách nền + lật cho nòng chĩa sang TRÁI): khung 538×339, đầu nòng ≈ (2,40)
-const FK_GUN_IMG=new Image(); FK_GUN_IMG.src='assets/img/feuerkatze/FK_LUGER_IMG.webp';
-const FK_GUN_MUZZLE={x:2,y:40}, FK_GUN_W=538, FK_GUN_H=339;
-let _fkSuicideF=null;
-// Catler đã ăn đòn chí mạng, đang tự sát = trận coi như đã phân thắng bại → phe kia thôi ra đòn/tung chiêu
-function _fkDoomedFoe(u){ return !!(_fkSuicideF && !_fkSuicideF.dead && u!==_fkSuicideF && u.team!==_fkSuicideF.team); }
-function _fkStartSuicide(f, killer){
-  f._fkSuicideT=0; f._fkKiller=killer||null; f.hp=1; f.vx=0; f.vy=0;
-  const e=fighters.find(o=>o.team!==f.team && !o.dead);
-  f._fkSuiDir = e ? (e.x>=f.x?1:-1) : 1;                  // quay mặt về phía địch như lúc đang đánh
-  _fkSuicideF=f;
-}
-function _fkSuicideTick(){
-  const f=_fkSuicideF; if(!f) return;
-  if(f.dead){ _fkSuicideF=null; return; }
-  f._fkSuicideT++;
-  f.vx=0; f.vy=0; f.stun=Math.max(f.stun||0,2); f._fkSaluteNow=2;     // đứng im, tư thế giơ tay, không sao choáng
-  if(f._fkSuicideT===FK_SUI_SHOT){
-    playSample('gunshot',1.0);
-    addShake(10,12);
-    f._fkShotT=8;                                                      // loé lửa đầu nòng + giật đầu
-  }
-  if(f._fkShotT>0) f._fkShotT--;
-  if(f._fkSuicideT>=FK_SUI_DIE){
-    f._fkSuicideDone=true; _fkSuicideF=null;
-    _forceKill(f, f._fkKiller);                                        // vỡ vụn y như chết thường (không nảy số dame)
-  }
-}
-// 🔫 ĐẶT SÚNG THEO 2 ĐIỂM NEO trên ảnh giơ tay của Catler (đo theo ảnh chụp màn hình user gửi, tính theo size con meme,
-//    toạ độ ghi theo lúc ảnh ĐANG LẬT ngang: tay giơ ở phía PHẢI-trên, đầu ở giữa lệch trái; ảnh gốc thì ngược lại):
-//      • THÁI DƯƠNG  (0.13, −0.50)·s  ← nòng súng chĩa thẳng vào đây
-//      • TAY ĐANG GIƠ (0.50, −0.78)·s  ← báng súng nằm đè lên đây (tay cầm súng)
-//    Trên ảnh súng Luger: đầu nòng (2,40), giữa báng (400,180). Báng đặt đúng tay, góc súng xoay cho nòng chĩa đúng thái
-//    dương, cỡ súng cố định FK_GUN_SIZE. Ảnh đang lật ngang thì lật luôn cả bộ neo.
-const FK_GUN_GRIP={x:400,y:180}, FK_GUN_SIZE=0.75;   // FK_GUN_SIZE: bề ngang súng = 0.75 × size con meme (Luger nòng dài hơn Glock cũ)
-const FK_ANCHOR_TEMPLE={x:0.03,y:-0.48}, FK_ANCHOR_HAND={x:0.45,y:-0.85};   // đo lại trên 2 ảnh chụp user gửi
-function _fkDrawSuicide(){
-  const f=_fkSuicideF; if(!f || f.dead) return;
-  const im=FK_GUN_IMG; if(!(im && im.complete && im.naturalWidth)) return;
-  const s=f.size*1.1;                                              // tư thế giơ tay đang to thêm 10%
-  const flip = f._lastFacingLeft ? 1 : -1;                         // bộ neo đo lúc ảnh ĐANG LẬT (tay giơ bên phải); ảnh không lật → tay giơ bên trái
-  const tx=FK_ANCHOR_TEMPLE.x*s, ty=FK_ANCHOR_TEMPLE.y*s, hx=FK_ANCHOR_HAND.x*s, hy=FK_ANCHOR_HAND.y*s;
-  const gdx=FK_GUN_GRIP.x-FK_GUN_MUZZLE.x, gdy=FK_GUN_GRIP.y-FK_GUN_MUZZLE.y;
-  const k=(s*FK_GUN_SIZE)/FK_GUN_W;                                // súng nhỏ cố định (~0.6 size con meme)
-  const rot=Math.atan2(ty-hy,tx-hx)-Math.atan2(-gdy,-gdx);        // báng ở tay, NÒNG xoay chĩa thẳng vào thái dương
-  const t=f._fkSuicideT||0, raise=Math.min(1,t/FK_SUI_RAISE), e=1-Math.pow(1-raise,3);
-  const tremble=(t>FK_SUI_RAISE && t<FK_SUI_SHOT) ? Math.sin(t*1.7)*s*0.012 : 0;
-  const kick=(f._fkShotT||0)>0 ? s*0.06 : 0;
-  ctx.save();
-  ctx.translate(f.x, f.y); ctx.scale(flip,1);
-  ctx.globalAlpha=Math.min(1,raise*2);
-  // báng súng đè lên tay đang giơ (lúc đầu súng trồi lên từ dưới tay rồi vào đúng chỗ)
-  ctx.translate(hx+tremble, hy+(1-e)*s*0.25+tremble);
-  ctx.rotate(rot);
-  ctx.scale(k,k);
-  ctx.translate(kick/k,0);                                                         // giật súng lúc bắn
-  ctx.drawImage(im, -FK_GUN_GRIP.x, -FK_GUN_GRIP.y, FK_GUN_W, FK_GUN_H);        // giữa báng đúng gốc = tay
-  if((f._fkShotT||0)>0){                                                          // 💥 loé lửa ngay đầu nòng
-    ctx.translate(FK_GUN_MUZZLE.x-FK_GUN_GRIP.x, FK_GUN_MUZZLE.y-FK_GUN_GRIP.y);
-    const a=f._fkShotT/8, r=(s*0.3/k)*(1.2-a*0.4);   // cỡ loé tính theo cỡ con meme (đang ở hệ toạ độ ảnh súng đã thu nhỏ k)
-    ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=a;
-    ctx.fillStyle='#fff59d'; ctx.beginPath();
-    for(let i=0;i<10;i++){ const an=i/10*Math.PI*2, rr=i%2?r*0.45:r; ctx.lineTo(Math.cos(an)*rr-r*0.2, Math.sin(an)*rr); }
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#ff9800'; ctx.beginPath(); ctx.arc(-r*0.2,0,r*0.35,0,Math.PI*2); ctx.fill();
-  }
-  ctx.restore();
-}
 function _fkOwner(){
   for(const f of fighters){ if(f.type==='feuerkatze' && !f.dead && !f._mwErased && f.hp<f.maxHp*0.70) return f; }
   return null;
@@ -92,7 +18,6 @@ function _fkOwner(){
 function _fkGasOn(){ return _fkGasA>0.35; }   // sàn đang ngập khí độc → lửa bén khí, cháy dữ dội gấp đôi
 function _fkPorts(){ const L=W*0.085*Math.max(0.001,_fkExtend); return [ {x:L, y:H/2, sd:1}, {x:W-L, y:H/2, sd:-1} ]; }
 function _fkTick(){
-  _fkSuicideTick();   // 🔫 màn tự sát của Catler (nếu đang diễn)
   const f=_fkOwner();
   // 🫡 LẦN ĐẦU tụt dưới 70%: đứng im giơ tay + phát quốc ca, đứng tới khi hết bài mới đánh tiếp
   if(f && !f._fkSaluted){

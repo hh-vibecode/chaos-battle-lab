@@ -712,7 +712,9 @@
    "loai": "?",
    "chu": "germancat",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "germancat"
+   ],
    "tai": [
     "Music 53%",
     "Speech 43%",
@@ -721,6 +723,54 @@
     "Ice cream truck, ice cream van 0%",
     "Whoop 0%"
    ]
+  },
+  "gcm_cheer": {
+   "file": "assets/audio/gcm_cheer.mp3",
+   "dai": 1.96,
+   "moTa": "🎤 đám đông reo hết bài phát biểu (myinstants crowd-cheer-and-applause, 0–1.9s)",
+   "loai": "vỡ",
+   "chu": "gcm",
+   "nhac": false,
+   "dung": [
+    "germancat"
+   ],
+   "tai": null
+  },
+  "gcm_tank": {
+   "file": "assets/audio/gcm_tank.mp3",
+   "dai": 1.57,
+   "moTa": "📦 xe tăng bìa bắn (myinstants clash-of-panzer-tank-shot-sound, 0–1.5s)",
+   "loai": "va chạm",
+   "chu": "gcm",
+   "nhac": false,
+   "dung": [
+    "germancat"
+   ],
+   "tai": null
+  },
+  "gcm_reload": {
+   "file": "assets/audio/gcm_reload.mp3",
+   "dai": 0.86,
+   "moTa": "🔫 lính lên đạn (myinstants reload-gun-sound, 0.15–0.95s)",
+   "loai": "?",
+   "chu": "gcm",
+   "nhac": false,
+   "dung": [
+    "germancat"
+   ],
+   "tai": null
+  },
+  "gcm_crumple": {
+   "file": "assets/audio/gcm_crumple.mp3",
+   "dai": 1.18,
+   "moTa": "📦 bìa nhàu (myinstants paper-crumpling, 1.6–2.7s)",
+   "loai": "?",
+   "chu": "gcm",
+   "nhac": false,
+   "dung": [
+    "germancat"
+   ],
+   "tai": null
   },
   "huh_sample": {
    "file": "assets/audio/huh_sample.mp3",
@@ -8985,6 +9035,7 @@
    "chu": null,
    "nhac": false,
    "dung": [
+    "germancat",
     "wizardcat"
    ],
    "tai": [
@@ -9256,7 +9307,8 @@
     "film-fin1c7",
     "film-fin1f1",
     "film-fin1f2",
-    "film-fin1f3"
+    "film-fin1f3",
+    "germancat"
    ],
    "tai": null
   },

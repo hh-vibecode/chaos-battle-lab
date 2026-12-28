@@ -188,6 +188,7 @@ function loop(){
   _xcDrawFloor();  // ⚔️ Excalibur: sàn ám đỏ lúc gồng · vết nứt chỗ cắm kiếm · vết XẺ SÀN dung nham
   _mkDrawFloor();  // 📡 Morse chúa tể: chất lỏng ma trận phủ sàn + dấu Morse chạy theo làn (dưới meme)
   _mtDrawFloor();  // ♟️ Mittens: bàn cờ 8×8 + ô đỏ báo nước đi + quân cờ hologram / nightmare (dưới meme)
+  _gcmDrawFloor(); // 🎤 German Cat phát biểu: sân tối, quầng đèn dưới bục
   _nlRewFloor();   // ◀◀ Larry tua ngược: lớp VHS mỏng + chữ REWIND phủ mặt sàn (dưới meme)
   if(_isleClip) ctx.restore();   // 🏝️ hết lớp hiệu ứng mặt sàn
   // ===== 🐱 LOOOONG CAT: vẽ cả con rắn mèo dọc vệt đã bò (xem _lcDraw) =====
@@ -946,6 +947,7 @@ function loop(){
   _jtDrawUnder();   // ⭐ Stand mèo tím lơ lửng sau lưng Jotaro Cat
   _cyDrawUnder();   // ☄️ vỏ lửa thiên thạch sau lưng Chiyo-chichi
   _cdvDrawUnder(); _cdvDrawPlants();  // 🍳 đám mây nấm + vệt băng + 7 cây (dưới meme: không che mặt)
+  _gcmDrawUnder();  // 🎤 cột loa + cờ, đèn pha, khán giả, hầm lính / xe tăng bìa (dưới meme)
   _ucDrawUnder();   // 🐺 vạch lao + nét mực toả quanh chỗ dậm (dưới meme)
   _robDrawUnder();     // 🎺 bộ 3 tay sai đứng SAU meme (không che thanh máu)
   _sjDrawUnder();   // 🕶️ bóng đứng phía sau địch
@@ -1032,6 +1034,7 @@ function loop(){
       _sdTick();         // 🐶 dân làng / ma sói / đồ bay của Sus Dog — cùng nhịp tick với update()
       _cmWorldTick();    // 🎖️ oanh kích hồi tưởng Commander Cat: máy bay / pháo / minigun / lựu đạn / vùng lửa
       _mtWorldTick();   // ♟️ quân cờ: báo ô đỏ → trượt → trúng, phong hậu
+      _gcmWorldTick();  // 🎤 mũ rơi, vỏ đạn, xe tăng bìa + đạn (German Cat)
       _ucWorldTick();   // 🐺 nét mực + đá văng + địch bị đá bay vào tường (Unchill Guy)
       _swWorldTick();   // 🕸️ địch chạm tơ Spider Cat: dính nhẹ, −15% tốc
       _lzWorldTick();   // 🔴 tia zigzag bay tới + đốm nóng (Laser Cat)
@@ -1107,6 +1110,7 @@ function loop(){
   _saDrawOver();       // 😏 thanh SMUG của Arbiter
   _tgDarkDraw();       // 💡 Trollge: đèn chập chờn — tắt phụt mỗi 1s (chỉ còn 2 mắt), thanh máu vẽ lại nổi trên
   _mtDrawOver();       // ♟️ danh hiệu ELO 1 / GRANDMASTER · tia trúng · PROMOTION
+  _gcmDrawOver();      // 🎤 sóng loa, đạn tăng, nổ
   _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
   _swDrawOver();       // 🕸️ mảng tơ dính trên người bị Spider Cat va
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
@@ -1122,7 +1126,7 @@ function loop(){
   for(let si=germanSoldiers.length-1; si>=0; si--){
     const s=germanSoldiers[si];
     if(s.dead || s.hp<=0){
-      _hitParticles(s.x,s.y,'#bdbdbd',6);
+      _hitParticles(s.x,s.y,'#bdbdbd',6); _gcmHelmet(s);   // 🪖 mũ sắt rơi lại
       germanSoldiers.splice(si,1); continue;
     }
     const sOwner = (s.owner && !s.owner.dead) ? s.owner : null;
@@ -1140,7 +1144,8 @@ function loop(){
       const sTopSpeed = 4.5 * (((s._maxwellSlowTimer||0)>0?0.75:1) * ((s._droolSlowTimer||0)>0?0.75:1) * ((s._cvSlowTimer||0)>0?0.75:1)*((s._ldSawSlowT||0)>0?LD_SLOW:1));
       const sFireRange = 320;
       // slip effect (banana peel)
-      if((s._slipTimer||0)>0){
+      if((s._gcV||0)>0) _gcmMarch(s);   // 🥾 đứng nghiêm → dậm chân → bắn loạt đầu
+      else if((s._slipTimer||0)>0){
         s._slipTimer--;
         const _sstk = Math.max(1, s._slipStacks||1);
         const _saccel = 1.2 + 0.4*(_sstk-1);
@@ -1171,7 +1176,7 @@ function loop(){
       if(sEn){
         const sdx=sEn.x-s.x, sdy=sEn.y-s.y, sdist=Math.sqrt(sdx*sdx+sdy*sdy)||1;
         s._facingRight = sdx>0;
-        if(s.cooldown<=0 && sdist < sFireRange){
+        if(s.cooldown<=0 && !((s._gcV||0)>0) && sdist < (s._gcVol?560:sFireRange)){
           projectiles.push({
             x:s.x, y:s.y,
             vx:sdx/sdist*11, vy:sdy/sdist*11,
@@ -1179,8 +1184,7 @@ function loop(){
             life:50, maxLife:50, size:5, color:'#bdbdbd', isEnergy:true
           });
           s.cooldown=40;
-          s.flash=6;
-          playSample('pewpew',0.4);
+          _gcmFired(s,sEn);
           spawnParticles(s.x+sdx/sdist*s.size,s.y+sdy/sdist*s.size,'#e0e0e0',3);
         }
       }
@@ -1198,42 +1202,13 @@ function loop(){
     if(s.flash>0 && !_lowTier(s)){ ctx.filter='brightness(3)'; }
     // HP bar
     const hpPct=s.hp/s.maxHp;
-    ctx.fillStyle='#1a1a1a'; ctx.beginPath(); ctx.roundRect(s.x-s.size,s.y-s.size-12,s.size*2,6,3); ctx.fill();
+    ctx.fillStyle='#1a1a1a'; ctx.beginPath(); ctx.roundRect(s.x-s.size,s.y-s.size*GCM.SOLK-12,s.size*2,6,3); ctx.fill();
     ctx.fillStyle=hpPct>0.5?'#4caf50':'#f44336';
-    ctx.beginPath(); ctx.roundRect(s.x-s.size,s.y-s.size-12,s.size*2*hpPct,6,3); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(s.x-s.size,s.y-s.size*GCM.SOLK-12,s.size*2*hpPct,6,3); ctx.fill();
     ctx.font='6px "Press Start 2P",monospace'; ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,0.85)'; ctx.lineWidth=2; // viền nét thay shadowBlur (rẻ hơn, sắc hơn) — chạy mỗi lính mỗi frame
-    ctx.strokeText(Math.ceil(s.hp), s.x, s.y-s.size-12+3); ctx.fillText(Math.ceil(s.hp), s.x, s.y-s.size-12+3);
-    // ảnh soldier từ skill1AvatarImgs của owner (flip to face enemy direction)
-    const sImg = sOwner ? skill1AvatarImgs[sOwner.slotIdx] : null;
-    const sz=s.size;
-    ctx.save();
-    ctx.translate(s.x,s.y);
-    if(s._facingRight===false) ctx.scale(-1,1); // flip when facing left
-    if(sImg){
-      const crop=sImg._crop;
-      if(crop){
-        const aspect=crop.sw/crop.sh; let dw,dh;
-        if(aspect>=1){ dw=sz*2; dh=dw/aspect; } else { dh=sz*2; dw=dh*aspect; }
-        ctx.drawImage(sImg,crop.sx,crop.sy,crop.sw,crop.sh, -dw/2,-dh/2,dw,dh);
-      } else {
-        ctx.drawImage(sImg, -sz,-sz, sz*2,sz*2);
-      }
-    } else {
-      ctx.font=`${Math.round(sz*1.5)}px serif`;
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('🪖',0,0);
-    }
-    ctx.restore();
-    // muzzle flash when just fired
-    if(s.flash>4 && sEn){
-      const mf=Math.atan2(sEn?sEn.y-s.y:0,sEn?sEn.x-s.x:1);
-      ctx.save(); ctx.globalAlpha=0.7;
-      ctx.shadowColor='#fff'; ctx.shadowBlur=12;
-      ctx.fillStyle='#fffde7';
-      ctx.beginPath(); ctx.arc(s.x+Math.cos(mf)*sz,s.y+Math.sin(mf)*sz,5,0,Math.PI*2); ctx.fill();
-      ctx.shadowBlur=0; ctx.restore();
-    }
+    ctx.strokeText(Math.ceil(s.hp), s.x, s.y-s.size*GCM.SOLK-12+3); ctx.fillText(Math.ceil(s.hp), s.x, s.y-s.size*GCM.SOLK-12+3);
+    _gcmSolDraw(s, sOwner ? skill1AvatarImgs[sOwner.slotIdx] : null, sEn);   // js/germancat.js
     ctx.restore();
   }
   if(germanSoldiers.length){
@@ -4494,7 +4469,6 @@ function loop(){
   _wcRainOver();   // 🌧️⚡ hạt mưa + tia sét (Wet Cat) — nằm TRÊN meme
   _popRingFxDraw();  // 😺👄 mồm Pop Cat vừa trúng đích + số POP dưới chân
   _drawSnowBursts(); // ❄️ chùm bông tuyết bung ra khi trúng bóng tuyết
-  _fkDrawSuicide();  // 🔫 khẩu Glock kề thái dương Catler
   _cnDrawFront();   // 🍳 thành chảo phía trước che con bị nấu → nằm TRONG chảo
   _cnDrawOver();    // 🍳 chảo đang bay + dấu 🍳 trên đầu + chữ LET HIM COOK (tự vẽ, không qua floatTexts)
   _fkDrawFog();    // ☠️🟢 khí độc Adolf Catler — vẽ SAU meme để khí BAO TRÙM lên người, không bị meme đè lên

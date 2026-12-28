@@ -725,11 +725,6 @@ function _camUpdate(){
   // 🏆 CUỐI TRẬN: không cắt sang khối vẽ riêng nữa (khối đó chỉ tô nền W×H nên phần khung nhìn còn lại giữ nguyên
   // hình cũ → lòi viền sàn gãy + chữ trận trước). Giờ vẫn đi ĐÚNG đường vẽ như lúc đang đánh, camera chỉ đổi mục
   // tiêu sang con thắng và siết zoom lại — trôi mượt y như một cú focus máy quay bình thường.
-  // 🔫 Catler đang tự sát: zoom sát vào nó (vỡ xong thì luồng kết trận tự đưa camera về con thắng)
-  if(_fkSuicideF && !_fkSuicideF.dead){
-    _camZ+=(CAM_FOCUS_Z-_camZ)*0.09; _camX+=(_fkSuicideF.x-_camX)*0.18; _camY+=(_fkSuicideF.y-_camY)*0.18;
-    return;
-  }
   // 😈 Evil Gary đủ 5 cánh sao, cả trận đang đứng hình (quỷ bung cánh): zoom NHẸ vào nó; hết đứng hình thì khung tự trôi về
   if(egAwaken && egAwaken.f && !egAwaken.f.dead && performance.now()-egAwaken.t0<EG_AWAKE_MS){ const f=egAwaken.f;
     _camZ+=(EG_AWAKE_Z-_camZ)*0.08; _camX+=(f.x-_camX)*0.1; _camY+=(f.y-f.size*0.4-_camY)*0.1; return; }

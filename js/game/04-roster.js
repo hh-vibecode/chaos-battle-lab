@@ -328,7 +328,7 @@ huhcat: [
     { field:'rageAttackAvatarUrl', label:'Đánh lúc Buff Doge',          emoji:'🔥', color:'#ff6b35' },
   ],
   feuerkatze: [
-    { field:'attackAvatarUrl',     label:'Giơ tay (chạm cháy / chào cờ / tự sát)',  emoji:'🫡', color:'#9ccc65' },   // ô ảnh DUY NHẤT của Catler, dùng cho cả 3 lúc
+    { field:'attackAvatarUrl',     label:'Giơ tay (chạm cháy / chào cờ)',  emoji:'🫡', color:'#9ccc65' },   // ô ảnh DUY NHẤT của Catler, dùng cho cả 3 lúc
   ],
   // ── 14 con mới — chỉ 1 ô đánh thường ──
   germancat:   [

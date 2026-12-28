@@ -155,7 +155,7 @@ const CHAR_BLURB = {
   ricardo: "Dances in the spotlight for damage, dodges half your hits mid-dance, and turns into a full disco at low health.",
   doge: "Throws meme text from range. After enough hits it heals and transforms into a stronger buff form, awakening Armament Haki right away: jet-black arms and heavy punches.",
   feuerkatze: "A relentless brawler that sets anything it touches on fire. Once wounded below 75% HP, he bolts gas valves into the arena walls and lets the whole floor choke on green fog.",
-  germancat: "Stops to give a speech while its soldiers do the fighting, taking reduced damage throughout.",
+  germancat: "Climbs a podium to give a speech, taking reduced damage. Every finished speech sends in two soldiers, and every third one brings a cardboard tank.",
   uiacat: "Stands still to wind up, then spins out at high speed with reduced damage taken. Below 25% HP it teleports away, goes Hiphop for good, and floods the floor with spinning clones.",
   morsecat: "Warms up with 3 single letters, then taps out hint sentences word by word (SUS CAT IS IMPOSTER…), firing each dot and dash as it types and then the word itself, typing 3% faster with every dot and dash. At 30% HP it melts into THE LORD: matrix goo covers the whole floor, a giant head bursts out of the left and right edges in turn for 3s (the only time it can be hurt) and its Morse sweeps across the floor like piano notes.",
   beluga: "Floods the screen with chat messages, each one hitting anything in its path.",

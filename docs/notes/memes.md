@@ -763,3 +763,14 @@
   - Đo (sau khi bỏ cằm): Huh Cat 1/3 · Doge 3/3 (còn 100, đều lật kèo) · Boxing Cat 3/3 (còn 180–1000) · Popcat bất tử 2000 / 25s (cao: không ai cản thì hắn ở hạng S mãi). Khắc tinh = con có choáng / khống chế nhiều.
   - (28/12, Ver sau 1143) Anh: "aura tăng 100 mỗi giây, đang tăng quá nhanh" (trước 250/giây), rồi "mỗi lần giật giật thì tăng aura, thay vì theo giây" → aura cộng theo cú giật, lúc không giật (bị choáng, bị quê) thì không tăng. Rồi "giật nhanh quá, không có thời gian đi, vừa đi vừa capcut cho cân" + "giãn ra nhưng vẫn phải chuẩn nhạc" → mỗi ô 4 phách nhạc = 2 cú giật đúng cụm bass + vỗ tay của `sj_beat` (phách 0 và 1, file trễ 0.09 phách), rồi 2 phách đi liền mạch; +100 / cú (`GAIN`) ≈ 108 / giây; ARISE gọi trong đoạn đi, vừa đi vừa gọi, cú giật luôn được ưu tiên. Đã đo trên video: giật lệch tiếng ≤ 0.02s. Danh hiệu dưới tên: "Aura Farming". Đo: Huh Cat 0/3 · Doge 0/3 · Boxing Cat 0/3 (địch còn 325–850) · Popcat bất tử 915 / 25s (đạt chuẩn ~1000). Anh duyệt bù + "lính lãnh địa dame ngang lính thường, có lãnh địa dame và tốc đánh đều tăng": bóng cắn 20 (mọi bóng), có lãnh địa thì mọi bóng 25 dame / 0.5s, ăn đòn chỉ tụt aura nửa số dame. Đo lại (bản đi + giật): Huh Cat 1/3 · Doge 2/3 · Boxing Cat 2/3, 4/5 trận thắng là lật kèo; Popcat đo lúc còn tính theo giây · Popcat bất tử 2865 / 25s (cao vì không ai cản, giữ lãnh địa mãi).
   - Chạy 2 sim.js cùng lúc là treo (giành trình duyệt) → chạy lần lượt; 2 match-shot cùng lúc thì được.
+
+## 🎤 German Cat — mít tinh + duyệt binh (`germancat`, js/germancat.js, khối GCM_* / _gcm*) — làm lại 28/12
+  - Anh: "vẫn muốn nó phát biểu", bỏ ý chữ tiếng Đức bay, "cơ chế cũ nhưng phát biểu hoành tráng hơn, triệu hồi lính cũng vậy". Giữ: nói 240 nhịp, nghỉ 120, 2 lính 30 máu / 40 dame, −25% dame lúc nói, choáng là đứt bài.
+  - Mới: bục + 2 loa + cờ xương cá + đèn pha + khán giả mèo; lính trồi từ hầm, dậm chân, loạt đầu tới cả sân (560, thường 320). Cứ 3 bài đọc TRỌN: xe tăng bìa các tông thay lính, 200 dame nổ lan 70, bắn xong bẹp.
+  - (28/12) Anh: "xe tăng và lính di chuyển và tính như vật cản meme, không được đi xuyên" → `_gcmBodies` đưa xe tăng + lính đang trồi vào `_bounceFighters` (`_gcmFix` = không xê, `_bodyR` = vòng va chạm khớp hình vẽ). Xe tăng không có máu, chạy tối đa 130 nhịp rồi dừng bắn. Đo: 0 / 8524 lần đè nhau.
+  - Popcat bất tử 25s: 553 (bản cũ 633) → vẫn yếu so chuẩn 1000; Huh Cat thắng 4/4.
+
+## 🐈 Adolf Catler (`feuerkatze`, js/game/21-adolfcatler.js) — sửa 28/12
+  - Bỏ hẳn màn tự kết liễu (anh: "hơi vi phạm chính sách"): hết máu thì chết như mọi meme. Không làm lại.
+  - Ảnh giơ tay = ảnh con mèo CHÍNH giữ nguyên + 1 cái tay cắt từ ảnh chụp thật. Bản GPT vẽ lại bị chê "ảnh fake quá, không tự nhiên"; ghép đầu sang thân khác bị chê sai tỉ lệ. Bài học: thêm dáng cho meme ảnh chụp → giữ nguyên ảnh gốc, chỉ ghép thêm đúng bộ phận thật.
+  - Còn chờ anh chốt: đòn chính mới (giữ tiếng `nein` + dáng giơ tay), hướng làm lại lớp khí.
