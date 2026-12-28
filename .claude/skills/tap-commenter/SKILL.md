@@ -9,6 +9,12 @@ Kênh: @meme-autobattler, mục video dài. Tên video: `Commenter vs 3 Random M
 Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh thông báo `out/commenter-queue.html`). Khi bắt đầu tập mới: kéo lại comment 6+ tập
 (`D:/tools/yt-dlp/yt-dlp.exe --skip-download --write-comments` / Mac `python3 -m yt_dlp …`) xem có ai mới / ai sửa skill, rồi cập nhật hàng chờ.
 
+📍 (28/12/2026) TIẾN ĐỘ HÀNG CHỜ: Part 7 = #1 tanphamnhat969 · Part 8 = #2 RoxzagVax · Part 9 = #3 InaudibleDisc (đều đã đăng, đều thua) ·
+**#4 cinarmeydan8407 (Part 10) + #5 Goobythisgoobythatgoobysteak (Part 11): đã có trong game, CHƯA quay** · kế tiếp #6 jamesxyruzsagayno9734 (code nháp).
+Cả hàng 24 người: danh sách `Q` trong `out/commenter-queue.html` (PC) / bài đăng cộng đồng trên kênh. Người xin MỚI ở Part 7–9 (xếp sau 24 người đó): OscarDaCat799 · г0лу6_рок0ч ·
+whatpfpisdis · lecheeseguy · Turtle719 · phucphamhuy-e3k · Z0anar102 · kalelbvm · baboon139 · xXTJOXx · RealBearAlpha5 · neaaa.dottxe · Crismiliard. zarkoficial-g6w + francescLinares (đã trong hàng) viết lại skill ở Part 8 / 7 → lấy bản mới.
+Quân con của commenter muốn có hình cắt rời riêng → đặt `m.drawFn`; ảnh đại diện là chữ → `noFlip: true` (mẫu: js/game/73b-commenter-4-5.js).
+
 ✅ (04/12) Lỗi treo của `render-fan.js` đã sửa: bước tải sẵn ảnh chờ ảnh của nhóm tài nguyên CHƯA MỞ (boot.js hoãn tải, vd summonercat) → giờ mở nhóm mọi meme trước (`ASSETS.loadChar`) + hạn chờ 20s/ảnh, in ảnh nào kẹt.
 
 ♻️ (anh 04/12) `fan-edit.py` DỰNG THEO ĐOẠN có bộ nhớ (`out/fan/<spec>.segs/`): mở đầu · từng khúc bản quay (kèm sticker trong khúc) · từng meme chèn. Sửa spec rồi chạy lại → chỉ dựng lại đoạn bị đổi, còn lại lấy bản cũ rồi nối (~1 phút thay vì ~10). `--fresh` = dựng lại hết. Comment quá dài tự thu nhỏ cho nhãn khiêu khích khỏi đè.
@@ -32,7 +38,7 @@ Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh t
    KHÔNG tự đổi nhịp ra đòn (25/11 lỡ đổi 5s→2.5s, anh gạt: "ai bảo tăng speed") — muốn nhanh hơn thì ép buff +25% SPEED ở bánh quay (`--buff spd`). Chạy thử bằng nút 🎯 TRAINING.
    ⛔ (anh 25/11) Con nào PHỨC TẠP, thấy sẽ MẤT RẤT NHIỀU THỜI GIAN (nhiều cơ chế, cần vẽ / tìm nhiều thứ, đụng luật game chung, vd InaudibleDisc
    bản đủ, Z4CK Stick War, triệu hồi nhiều loại) → BÀN VỚI ANH TRƯỚC (đề xuất bản rút gọn + ước lượng công), anh gật mới làm. Con đơn giản thì cứ làm, không cần hỏi.
-   Mỗi đợt làm ÍT con và làm cho XONG hẳn (anh 25/11: "hoàn thiện 1 2 3 thôi, làm 5 con luôn sợ k nổi"); #4–#6 đã code sẵn nằm ở `docs/notes/commenter-4-6-cho.js`.
+   Mỗi đợt làm ÍT con và làm cho XONG hẳn (anh 25/11: "hoàn thiện 1 2 3 thôi, làm 5 con luôn sợ k nổi"); #4–#6 đã code sẵn nằm ở `docs/notes/commenter-6-cho.js` (chỉ còn #6).
 2. **Chọn 3 meme đối thủ**: anh với Claude bàn, chốt 3 con → đặt vào 🎛️ SETUP ROLL (ô Đối thủ 1–3), các bánh buff / recruit / lives để Random.
 3. **Phần bánh quay + trận** (anh 25/11: Claude quay LUÔN cả bánh quay, không chờ anh): `tools/render-fan.js` (Mac, cần
    `NODE_PATH=$(dirname $(find ~/.npm/_npx -maxdepth 3 -type d -name playwright | head -1))`) quay TRỌN từ màn "Who are you up against, bro?"

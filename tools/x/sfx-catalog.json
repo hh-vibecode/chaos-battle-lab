@@ -979,6 +979,36 @@
     "Clang 4%"
    ]
   },
+  "ci_ding": {
+   "file": "assets/audio/ci_ding.mp3",
+   "dai": 0.39,
+   "moTa": "🔔 ping Discord (myinstants) — cinarmeydan giật khung bình luận",
+   "loai": "?",
+   "chu": "ci",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gb_gub": {
+   "file": "assets/audio/gb_gub.mp3",
+   "dai": 0.39,
+   "moTa": "",
+   "loai": "?",
+   "chu": "gb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "gb_evil": {
+   "file": "assets/audio/gb_evil.mp3",
+   "dai": 0.63,
+   "moTa": "",
+   "loai": "?",
+   "chu": "gb",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
   "rv_oof": {
    "file": "assets/audio/rv_oof.mp3",
    "dai": 0.63,

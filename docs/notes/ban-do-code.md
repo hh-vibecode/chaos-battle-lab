@@ -10,9 +10,9 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 2: IDLE ANIMATIONS
 - 3: Custom effect images (Doge fire burst, Giga Chad crack)
 
-## [03-bang-meme.js](../../js/game/03-bang-meme.js) — 134 dòng
+## [03-bang-meme.js](../../js/game/03-bang-meme.js) — 139 dòng
 
-## [04-roster.js](../../js/game/04-roster.js) — 774 dòng
+## [04-roster.js](../../js/game/04-roster.js) — 779 dòng
 - 2: ROSTER (localStorage)
 - 120: ROSTER UI
 - 255: ADD CHAR MODAL
@@ -28,10 +28,10 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 146: 🏆 LEADERBOARD: thắng/thua/hoà theo từng nhân vật trong roster (lưu bền qua storage)
 - 155: 📝 UPDATE NOTE: nhật ký thay đổi hàng tuần, gắn với 1 nhân vật (avatar+tên tự kèm theo)
 
-## [07-am-thanh.js](../../js/game/07-am-thanh.js) — 784 dòng
+## [07-am-thanh.js](../../js/game/07-am-thanh.js) — 810 dòng
 - 2: SOUND ENGINE
 - 8: AUDIO SAMPLES
-- 613: ƯU TIÊN SOUND ULTIMATE: phát qua bus RIÊNG (không bị lặn theo _mixGain) + tự làm lặn tạm mọi sound khác trong lúc nó phát
+- 639: ƯU TIÊN SOUND ULTIMATE: phát qua bus RIÊNG (không bị lặn theo _mixGain) + tự làm lặn tạm mọi sound khác trong lúc nó phát
 
 ## [08-loi-game.js](../../js/game/08-loi-game.js) — 319 dòng
 - 2: GAME ENGINE
@@ -48,17 +48,17 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [12-scaredhamster.js](../../js/game/12-scaredhamster.js) — 742 dòng
 - 1: 🐹 SCARED HAMSTER
 
-## [13-boxingcat.js](../../js/game/13-boxingcat.js) — 514 dòng
+## [13-boxingcat.js](../../js/game/13-boxingcat.js) — 533 dòng
 - 1: 🥊 BOXING CAT
 
-## [14-susdog-berserkcat.js](../../js/game/14-susdog-berserkcat.js) — 203 dòng
+## [14-susdog-berserkcat.js](../../js/game/14-susdog-berserkcat.js) — 149 dòng
 - 1: 🐶🌙 SUS DOG — MA SÓI
 - 33: 😾⚔️ BERSERK CAT
 
-## [15-duolingo.js](../../js/game/15-duolingo.js) — 298 dòng
+## [15-duolingo.js](../../js/game/15-duolingo.js) — 306 dòng
 - 1: 🦉 DUOLINGO — HỌC MUỘN: ĐỒNG HỒ 23s, STREAK FREEZE, "LAST CHANCE!"
 
-## [16-azel.js](../../js/game/16-azel.js) — 220 dòng
+## [16-azel.js](../../js/game/16-azel.js) — 165 dòng
 - 2: 🎧 AZEL — BEATBOX DUBSTEP (nguyên clip YouTube phông xanh)
 
 ## [17-droolingcat.js](../../js/game/17-droolingcat.js) — 243 dòng
@@ -70,7 +70,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [19-epicsaxguy.js](../../js/game/19-epicsaxguy.js) — 286 dòng
 - 1: 🎷 EPIC SAX GUY
 
-## [20-cornelius.js](../../js/game/20-cornelius.js) — 311 dòng
+## [20-cornelius.js](../../js/game/20-cornelius.js) — 312 dòng
 - 2: 🍳 CORNELIUS
 
 ## [21-adolfcatler.js](../../js/game/21-adolfcatler.js) — 764 dòng
@@ -102,7 +102,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [29-mewingcat.js](../../js/game/29-mewingcat.js) — 241 dòng
 - 1: ♾️ MEWING CAT — KẾT 2: INFINITE VOID (anh 07/12)
 
-## [30-arabiccat.js](../../js/game/30-arabiccat.js) — 477 dòng
+## [30-arabiccat.js](../../js/game/30-arabiccat.js) — 479 dòng
 - 1: 🧞 ARABIC CAT
 
 ## [31-samuraicheems-poordog.js](../../js/game/31-samuraicheems-poordog.js) — 262 dòng
@@ -123,7 +123,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 1: 🦫 SAIYAN MARMOT — "AAAAAAAH! Power level: through the wall."
 - 15: 🍞 BREAD CAT — "The Infinity Cosmic Power" (anh thiết kế 2/11/2026)
 
-## [36-catvader.js](../../js/game/36-catvader.js) — 176 dòng
+## [36-catvader.js](../../js/game/36-catvader.js) — 177 dòng
 - 1: ⚔️ CATVADER — THE FORCE: GIỮ ĐẠN GIỮA KHÔNG TRUNG
 
 ## [37-ninjacat-catexe.js](../../js/game/37-ninjacat-catexe.js) — 271 dòng
@@ -136,7 +136,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [39-bibilabu.js](../../js/game/39-bibilabu.js) — 178 dòng
 - 1: 🐕🦊 BIBILABU — làm lại 27/11 (anh): HỢP ĐỒNG QUỶ CÁO kiểu Aki Hayakawa (Chainsaw Man), hô "KON!"
 
-## [40-battlecat.js](../../js/game/40-battlecat.js) — 265 dòng
+## [40-battlecat.js](../../js/game/40-battlecat.js) — 266 dòng
 - 1: 🐱 BATTLE CAT — con mèo của game The Battle Cats (LÀM LẠI 03/12, anh: cơ chế TÍNH TIỀN)
 
 ## [41-summonercat.js](../../js/game/41-summonercat.js) — 282 dòng
@@ -152,10 +152,10 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 1: 😼💪 GIGACHAD CAT — mèo mặt người cằm vuông (anh 26/11)
 - 20: 🦉 MEOWL (anh 29/11) — ảnh ghép mèo đầu cú 2013 (Weibo), viral lại 2025 với bài "New Soul" tăng tốc
 
-## [45-steve.js](../../js/game/45-steve.js) — 333 dòng
+## [45-steve.js](../../js/game/45-steve.js) — 335 dòng
 - 2: ⛏️ STEVE (Minecraft, anh 04/12)
 
-## [46-shieldcat.js](../../js/game/46-shieldcat.js) — 230 dòng
+## [46-shieldcat.js](../../js/game/46-shieldcat.js) — 231 dòng
 - 4: 🛡️ SHIELD CAT (anh 06/12) — mèo cầm kiếm đỏ + khiên gỗ, mặt ngơ rồi GÀO "AAAA" (short youtube.com/shorts/_G0BY9BBwgc, tiếng gốc 3
 
 ## [47-san-vo-da.js](../../js/game/47-san-vo-da.js) — 136 dòng
@@ -167,10 +167,10 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [49-ricardo.js](../../js/game/49-ricardo.js) — 321 dòng
 - 1: 🕺✨ RICARDO VFX (bản nâng cấp)
 
-## [50-flyingcat.js](../../js/game/50-flyingcat.js) — 697 dòng
+## [50-flyingcat.js](../../js/game/50-flyingcat.js) — 698 dòng
 - 2: 🦅🛰️ FLYING CAT (làm lại) — 3 VỆ TINH
 
-## [51-chu-meme.js](../../js/game/51-chu-meme.js) — 373 dòng
+## [51-chu-meme.js](../../js/game/51-chu-meme.js) — 388 dòng
 
 ## [52-clappingcat.js](../../js/game/52-clappingcat.js) — 168 dòng
 - 1: 👏 CLAPPING CAT
@@ -178,30 +178,30 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [53-evilgary.js](../../js/game/53-evilgary.js) — 597 dòng
 - 1: 😈 EVIL GARY
 
-## [54-pianocat-evillarry.js](../../js/game/54-pianocat-evillarry.js) — 2034 dòng
+## [54-pianocat-evillarry.js](../../js/game/54-pianocat-evillarry.js) — 2071 dòng
 - 1: 🎹 PIANO CAT: chơi Rush E + phân tích cao độ (FFT) để bắn nốt
 - 48: 🕯️🐙 EVIL LARRY — NGHI LỄ HIẾN TẾ (anh 20/12: "nâng cấp vfx evil larry, tham khảo hiệu ứng hiến tế trong Cult of the Lamb")
 
-## [55-nen-troi-san.js](../../js/game/55-nen-troi-san.js) — 934 dòng
+## [55-nen-troi-san.js](../../js/game/55-nen-troi-san.js) — 835 dòng
 - 2: 🌌 NỀN TRỜI + 🪨 SÂN ĐÁ LƠ LỬNG (anh dựng lại 30/10, kiểu sân TFT)
-- 291: 🪨💥 SÀN VỠ RƠI XUỐNG VŨ TRỤ
+- 292: 🪨💥 SÀN VỠ RƠI XUỐNG VŨ TRỤ
 
-## [56-loooongcat.js](../../js/game/56-loooongcat.js) — 280 dòng
+## [56-loooongcat.js](../../js/game/56-loooongcat.js) — 247 dòng
 - 2: 🐱 LOOOONG CAT — RẮN SĂN MỒI kiểu game Nokia (làm lại 13/11/2026 theo thiết kế của anh)
 
-## [57-angrycat-crunchycat-snoozecat.js](../../js/game/57-angrycat-crunchycat-snoozecat.js) — 197 dòng
+## [57-angrycat-crunchycat-snoozecat.js](../../js/game/57-angrycat-crunchycat-snoozecat.js) — 199 dòng
 - 1: 😾⛓️ ANGRY CAT — MÓC XÍCH KIỂU SCORPION (17/11/2026, anh thiết kế) — khối AC_* / _ac*
 - 109: 🥣 CRUNCHY CAT (anh dặn 18/11/2026)
-- 189: 😴💭 SNOOZE CAT — GIẤC MƠ (anh dặn 18/11/2026)
+- 190: 😴💭 SNOOZE CAT — GIẤC MƠ (anh dặn 18/11/2026)
 
-## [58-sans.js](../../js/game/58-sans.js) — 1071 dòng
+## [58-sans.js](../../js/game/58-sans.js) — 1073 dòng
 - 1: 💀 SANS - THE UNKNOWN (anh 20/11)
 
-## [59-truoc-fighter.js](../../js/game/59-truoc-fighter.js) — 438 dòng
+## [59-truoc-fighter.js](../../js/game/59-truoc-fighter.js) — 440 dòng
 - 2: Gán VFX từ KHO (VFX Library) cho nhân vật theo TÊN
 - 222: Random Tournament: 2 panel 2 bên console (tên giải+season bên trái, info meme→CTA like/sub bên phải)
 
-## [60-fighter.js](../../js/game/60-fighter.js) — 7650 dòng
+## [60-fighter.js](../../js/game/60-fighter.js) — 7700 dòng
 
 ## [61-san-dau.js](../../js/game/61-san-dau.js) — 216 dòng
 - 43: ARENA
@@ -210,10 +210,10 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [62-rap-phim.js](../../js/game/62-rap-phim.js) — 404 dòng
 - 1: 🎬 MEME CINEMA — RẠP PHIM (xem lại mọi cảnh đã dựng, kể cả bản online)
 
-## [63-vs-intro.js](../../js/game/63-vs-intro.js) — 518 dòng
+## [63-vs-intro.js](../../js/game/63-vs-intro.js) — 520 dòng
 - 2: VS INTRO
 
-## [64-vong-lap.js](../../js/game/64-vong-lap.js) — 5102 dòng
+## [64-vong-lap.js](../../js/game/64-vong-lap.js) — 5126 dòng
 
 ## [65-random-tournament.js](../../js/game/65-random-tournament.js) — 603 dòng
 - 35: 🎲 RANDOM TOURNAMENT (8 nhân vật random, tự chơi tới chung kết)
@@ -251,7 +251,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [71-fan-battle.js](../../js/game/71-fan-battle.js) — 437 dòng
 - 3: ⭐ FAN BATTLE — VÒNG QUAY MAY MẮN
 
-## [72-fan-service.js](../../js/game/72-fan-service.js) — 146 dòng
+## [72-fan-service.js](../../js/game/72-fan-service.js) — 147 dòng
 - 3: ⭐ FAN SERVICE — NHÂN VẬT CỦA NGƯỜI BÌNH LUẬN
 
 ## [73-commenter.js](../../js/game/73-commenter.js) — 689 dòng
@@ -259,6 +259,9 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 34: 🖼️ đồ vật của commenter (GPT vẽ phông xanh → tách nền), mọi chuyển động + hiệu ứng là code
 - 40: 👊 #2 RoxzagVax — tay KHỐI VUÔNG kiểu Roblox (theo ảnh đại diện)
 - 85: 🗡️ #3 InaudibleDisc — thanh kiếm ĐEN đúng dáng ảnh đại diện (viền sáng mảnh để nổi trên mọi mặt sàn)
+
+## [73b-commenter-4-5.js](../../js/game/73b-commenter-4-5.js) — 173 dòng
+- 1: ⭐ COMMENTER #4 cinarmeydan8407 + #5 Goobythisgoobythatgoobysteak (28/12/2026)
 
 ## [74-cuoi.js](../../js/game/74-cuoi.js) — 485 dòng
 - 3: 🌬️ THE UNKNOWN GUY — "MUST'VE BEEN THE WIND"

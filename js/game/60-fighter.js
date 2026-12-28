@@ -5180,6 +5180,7 @@ class Fighter {
     // cho đúng ảnh này, không đụng gì tới facingDefault chung (avatar thường + đá song phi vẫn giữ nguyên).
     if(this.type==='chillguy' && this._cgUppercut && this.skill1AvatarTimer>0) facingLeft=!facingLeft;
     if(this.type==='doorbellchud' && DC_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
+    { const _fs=_fanSkillOf(this); if(_fs && _fs.noFlip) facingLeft=false; }   // ⭐ ảnh đại diện là CHỮ (chữ C của cinarmeydan): không lật gương, không thì đọc ngược
     if(this.type==='bibilabu' && this._bb && this._bb.blk>0){ const _u=(BB_BLOCK_T-this._bb.blk), _k=Math.min(1,_u/4)*Math.min(1,this._bb.blk/8); rotation+=-(facingLeft?-1:1)*0.38*_k; offY-=this.size*0.1*_k; }   // 🐕🛡️ giơ khiên = ẢNH GỐC nghiêng ngửa lên phía khiên (anh 27/11)
     if(this.type==='sans') this._sxFL=facingLeft;
     if(this.type==='gigachad' && this.attackAvatarTimer>0 && GC_PUNCH.naturalWidth && _gcBig(this)) facingLeft=this._gcPunchDir ? this._gcPunchDir<0 : shouldFaceLeft;   // khoá theo hướng cú đấm vừa tung (địch gần nhất có thể đổi giữa chừng, vd Infinity Doge tách đôi)   // 🗿 ảnh đấm đánh sang PHẢI → lật về phía địch

@@ -100,6 +100,7 @@ function _mspDrawAxes(){
 }
 // bản sao vẽ y hệt QUẢ BÓNG avatar của thân chính (xem nhánh _fanBall trong Fighter.draw)
 function _mspDrawCloneBall(mc){
+  if(mc.drawFn){ mc.drawFn(mc); return; }   // ⭐ quân con commenter có hình cắt rời riêng (gubby, meme được gọi ra giúp)
   const own=mc.owner, R=mc.size, img=(mc.img && mc.img.complete && mc.img.naturalWidth) ? mc.img : (own ? avatarImgs[own.slotIdx] : null);   // ⭐ meme được gọi ra giúp (cinarmeydan) mang ảnh riêng
   ctx.save(); ctx.translate(mc.x,mc.y); if(mc._born!=null && tick-mc._born<26){ const k=_eo((tick-mc._born-9)/17); ctx.scale(Math.max(0.01,k),Math.max(0.01,k)); }   // 🧱 hiện ra khi gạch đã xếp vào
   ctx.globalAlpha=0.22; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(0,R*0.92,R*0.78,R*0.2,0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
