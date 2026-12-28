@@ -1,5 +1,5 @@
 // 😱 ===== WILLEM DAFOE LOOKING UP (anh 28/12/2026) — khối WD* / _wd* =====
-// ẢNH GỐC = gif anh có sẵn (#memesource/willem-dafoe.gif, phim At Eternity's Gate 2018): 30 khung 20 hình / giây, chỉ tách nền + tăng sáng, KHÔNG vẽ lại mặt.
+// ẢNH GỐC = clip phông xanh của đúng cảnh trong phim At Eternity's Gate 2018 (YouTube 3aQWTcz46KA; anh 28/12 chê bản gif "mỗi cái mặt thì không ổn"): nửa người đủ vai áo, 36 khung đứng thường (WD_A) + 36 khung ngước lên (WD_U). Chỉ tách nền + tăng sáng, KHÔNG vẽ lại.
 // Anh dặn: cứ 5 giây hắn nhìn lên hoảng hốt cho HẾT gif, mỗi lần nhìn lên là 1 SỰ KIỆN KHỦNG BỐ rơi xuống. Mọi sự kiện TRUNG TÍNH: đánh TẤT CẢ, kể cả hắn, đồng đội, quân triệu hồi.
 //   1 tau    🛸 tàu cứu hộ đâm xuống → cửa mở → Alien Cat (ẢNH GỐC anh gửi: mèo con xanh lá 2 râu, không vẽ lại, chỉ thêm khẩu súng rời) bước ra bắn laze; mèo + tàu Ở LẠI TỚI HẾT TRẬN, là vật cản cứng      (anh tả)
 //   2 da     ☄️ thiên thạch to vỡ tan, chỗ rơi THỦNG sàn, gây dame + đẩy lùi                                         (anh tả)
@@ -10,10 +10,10 @@
 // (anh 28/12) SỰ KIỆN TRÊN TRỜI (trận thiên giới, tàu lượn, con mắt) nằm trên BẦU TRỜI PHÍA TRÊN SÀN, sau tên trận; máy quay ngửa lên cho thấy trời (_wdCam, _wdSky).
 // Bốc từ túi 6 sự kiện xáo sẵn → hết 6 cái mới lặp. Số dame trong WD là Claude TỰ ĐẶT.
 // Đồng hồ = bước logic (_egTps() bước / giây thật). Phần NHÌN không dùng Math.random (băm theo số thứ tự). Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const WD = { EVERY_S: 5, FIRST_S: 0.6, LOOK_S: 1.5, IMP_S: 1.3, FALL_S: 0.5, VIS: 1.22, TOUCH: 90, TOUCH_S: 0.7,
+const WD = { EVERY_S: 5, FIRST_S: 0.6, LOOK_S: 1.5, LUI_S: 0.35, IMP_S: 1.3, FALL_S: 0.5, VIS: 1.8, TOUCH: 90, TOUCH_S: 0.7,
   TAU: 120, LAZE: 40, LAZE_N: 7, LAZE_S: 0.42, LAZE_S2: 2, DA: 170, GUOM: 190, GUOM2: 130, GUOM3: 70, BI: 65, NEO: 110, MOC: 90, MAT: 120, SO_S: 0.95 };
 const WD_KEYS = ['tau', 'da', 'guom', 'bi', 'neo', 'mat'];
-const WD_FR = []; for (let i = 0; i < 30; i++) { const im = new Image(); im._noMask = true; im._wdv = true; im.src = 'assets/img/willemdafoe/WD_F' + String(i).padStart(2, '0') + '.webp'; WD_FR.push(im); }
+const WD_FR = []; for (let i = 0; i < 72; i++) { const im = new Image(); im._noMask = true; im._wdv = true; im.src = 'assets/img/willemdafoe/WD_' + (i < 36 ? 'A' : 'U') + String(i % 36).padStart(2, '0') + '.webp'; WD_FR.push(im); }   // 0–35 đứng thường (12 hình / giây, chạy tới rồi lui) · 36–71 ngước lên (24 hình / giây)
 const WD_IMG = {}; for (const k of ['POD1', 'POD2', 'METEOR', 'SWORD', 'ANCHOR', 'GLIDER', 'PUMPKIN', 'ALIEN', 'GUN']) { const im = new Image(); im._noMask = true; im.src = 'assets/img/willemdafoe/WD_' + k + '.webp'; WD_IMG[k] = im; }
 let wdEv = [], wdFx = [], wdHoles = [], wdCuts = [], wdMarks = [], wdSeq = 0;
 function _wdReset() { wdEv = []; wdFx = []; wdHoles = []; wdCuts = []; wdMarks = []; wdSeq = 0; }
@@ -34,7 +34,7 @@ function _wdTick(f) { const B = _wdS(f);
   if (f.dead || (f._introLock || 0) > 0 || (f._entryTimer || 0) > 0) return;
   if (B.tl > 0) B.tl--; if (B.tc > 0) B.tc--;
   const cc = _hardCC(f); if (B.look > 0 && !cc) f.stun = 0; const st = (f.stun || 0) > 0;   // đang nhìn lên thì choáng thường không ngắt được: gif luôn chạy hết
-  if (!cc && B.look > 0) B.look--;   // khống chế cứng: gif đứng khung
+  if (!cc && B.look > 0) { if (--B.look <= 0) B.lui = _wdT(WD.LUI_S); } else if (!cc && B.lui > 0) B.lui--;   // khống chế cứng: gif đứng khung
   if (B.cd > 0) { B.cd--; }
   if (_wdKo()) return;
   if (B.cd <= 0 && !cc && !(typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0)) {   // 😱 nhìn lên
@@ -299,7 +299,9 @@ function _wdDrawOver() { if (!wdEv.length && !wdFx.length) return; const u = _wd
         ctx.save(); ctx.globalAlpha = 1 - _wdK(k, 0.7, 1); ctx.translate(p.x + Math.cos(am) * (r + go), p.y + Math.sin(am) * (r + go) * 0.7 - z); ctx.rotate((_wdH(p.sd + i * 11) - 0.5) * 5 * k); const sc = 1 - 0.35 * k; ctx.scale(sc, sc); ctx.translate(-Math.cos(am) * r, -Math.sin(am) * r); ctx.beginPath(); ctx.moveTo((_wdH(p.sd + 60 + i) - 0.5) * s * 0.1, (_wdH(p.sd + 80 + i) - 0.5) * s * 0.1); ctx.lineTo(Math.cos(a0) * s * 0.56, Math.sin(a0) * s * 0.56); ctx.lineTo(Math.cos(am) * s * 0.6, Math.sin(am) * s * 0.6); ctx.lineTo(Math.cos(a1) * s * 0.56, Math.sin(a1) * s * 0.56); ctx.closePath(); ctx.clip(); ctx.drawImage(im, -s / 2, -s / 2, s, s); ctx.restore(); } } } }
 
 // ───────── KHUNG + DÁNG
-function _wdFrame(f) { const B = f._wd; let i = 0; if (B && B.look > 0) i = Math.min(29, Math.floor((1 - B.look / _wdT(WD.LOOK_S)) * 30)); if (_hardCC(f) && f._wdFi != null) i = f._wdFi; f._wdFi = i; const im = WD_FR[i]; return _wdOk(im) ? im : (_wdOk(WD_FR[0]) ? WD_FR[0] : null); }
+function _wdFrame(f) { const B = f._wd, v = Math.floor(tick / _wdT(1 / 12)) % 70; let i = v < 36 ? v : 70 - v;   // mặt lo lắng, tới rồi lui cho liền
+  if (B && B.look > 0) i = 36 + Math.min(35, Math.floor((1 - B.look / _wdT(WD.LOOK_S)) * 36)); else if (B && B.lui > 0) i = 36 + Math.min(9, Math.floor(B.lui / _wdT(WD.LUI_S) * 10));   // ngước lên · cúi đầu trở lại
+  if (_hardCC(f) && f._wdFi != null) i = f._wdFi; f._wdFi = i; const im = WD_FR[i]; return _wdOk(im) ? im : (_wdOk(WD_FR[0]) ? WD_FR[0] : null); }
 function _wdPose(f) { if (_hardCC(f)) return f._wdLast || null; const B = f._wd; if (!B) return null; const s = f.size; let r = [1, 1, 0, 0, 0];
   if (B.look > 0) { const k = 1 - B.look / _wdT(WD.LOOK_S), e = Math.min(1, k * 5) * Math.min(1, (1 - k) * 6); r = [1, 1, Math.sin(tick * 1.9) * s * 0.014 * e, -s * 0.05 * e, 0]; }   // run nhẹ, rướn cổ lên
   else if (B.tl > 0) { const k = Math.sin(B.tl / 12 * Math.PI); r = [1, 1, Math.cos(B.ta) * s * 0.3 * k, Math.sin(B.ta) * s * 0.3 * k, Math.cos(B.ta) * 0.2 * k]; }
