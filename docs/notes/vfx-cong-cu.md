@@ -56,3 +56,5 @@ Hiện có: `_floorShatter` (d3-delaunay chia mảnh, js/game.js) · rãnh xẻ 
   - `soat-trang.js` từng treo ở tab này vì danh mục bị chuyển hướng khác tên miền (CORS); đã sửa. Nhiều phiên cùng soát → đổi cổng `PORT=8797`.
   - Mẫu to (vd 501 Sét đánh nổ sàn) CHẠM MÉP khung → bị cắt thẳng ở mép. Khi gắn vào game phải soát 4 mép, làm mờ dần mép hoặc cho phần tràn ra ngoài sân.
   - Bảng khung 39 khung 384px ≈ 2 MB → cắt đúng khúc cần, hạ `--w` với hiệu ứng nhỏ.
+
+👍 (anh 28/12) KHEN: "vfx skill các thứ của m dạo này đẹp hơn rất nhiều so với ngày xưa" → GIỮ hướng đang làm: shader / hạt / méo không gian thật, mỗi meme 1–2 hiệu ứng riêng, chụp soát từng khung rồi mới giao. Mẫu gần nhất: `CM_BOOM_FS` (js/game/73b-commenter-4-5.js), Azel, Sung Jin-Chad, Omega Cat.

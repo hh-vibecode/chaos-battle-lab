@@ -10,8 +10,8 @@ Hàng chờ + yêu cầu từng người: bảng anh đã duyệt 25/11 (ảnh t
 (`D:/tools/yt-dlp/yt-dlp.exe --skip-download --write-comments` / Mac `python3 -m yt_dlp …`) xem có ai mới / ai sửa skill, rồi cập nhật hàng chờ.
 
 📍 (28/12/2026) TIẾN ĐỘ HÀNG CHỜ: Part 7 = #1 tanphamnhat969 · Part 8 = #2 RoxzagVax · Part 9 = #3 InaudibleDisc (đều đã đăng, đều thua) ·
-**#4 cinarmeydan8407 (Part 10) + #5 Goobythisgoobythatgoobysteak (Part 11): đã có trong game, CHƯA quay** · kế tiếp #6 jamesxyruzsagayno9734 (code nháp).
-Cả hàng 24 người: danh sách `Q` trong `out/commenter-queue.html` (PC) / bài đăng cộng đồng trên kênh. Người xin MỚI ở Part 7–9 (xếp sau 24 người đó): OscarDaCat799 · г0лу6_рок0ч ·
+**Part 10 = #5 Goobythisgoobythatgoobysteak (anh chọn 28/12, Mac dựng → `docs/notes/viec-do-28-12-part10-goobysteak.md`) · Part 11 = #4 cinarmeydan8407: cả 2 đã có trong game, CHƯA quay** · kế tiếp #6 jamesxyruzsagayno9734 (code nháp).
+Cả hàng 24 người: tên đủ ở cuối file note Part 10 vừa nêu (xoá note đó thì chép danh sách sang đây). Người xin MỚI ở Part 7–9 (xếp sau 24 người đó): OscarDaCat799 · г0лу6_рок0ч ·
 whatpfpisdis · lecheeseguy · Turtle719 · phucphamhuy-e3k · Z0anar102 · kalelbvm · baboon139 · xXTJOXx · RealBearAlpha5 · neaaa.dottxe · Crismiliard. zarkoficial-g6w + francescLinares (đã trong hàng) viết lại skill ở Part 8 / 7 → lấy bản mới.
 Quân con của commenter muốn có hình cắt rời riêng → đặt `m.drawFn`; ảnh đại diện là chữ → `noFlip: true` (mẫu: js/game/73b-commenter-4-5.js).
 
