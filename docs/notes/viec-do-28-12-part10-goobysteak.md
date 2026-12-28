@@ -36,6 +36,9 @@ Lệnh: `--foes floppa,morsecat,huhcat`. Không hỏi lại, chạy 10 seed rồ
 Đã xuất hiện, tránh lặp: P9 Epic Sax Guy, Cat.exe, Scream Cat · P8 Doorbell Chud, Ninja Cat, Piano Cat · P7 Friend, Adolf Catler, Joninn Cheems ·
 P6 Vampire Cat, Bongo Cat, Holy Angel Cat · P5 Pakistan Guy, Apple Cat, Fine Dog · P4 Spider Cat, Chill Guy, Bongo Cat · P3 Mewing Cat, Wet Cat, Bibilabu ·
 P2 Crying Cats, The Void, King Cheems · P1 Hecker, Holy Cat, Driver Cat.
+⚠️ Thử 3 seed trên PC với đúng 3 con này: Goobysteak thua đậm cả 3. Seed 101 (+1000 máu, +25% speed, +25% dame): 18,7 giây, gây 1444, 3 meme còn 57% máu ·
+102 (không buff): 10,0 giây, gây 640, còn 79% · 103 (không buff): 9,5 giây, gây 260, còn 91%. Chạy 10 seed mà trận nào cũng ngắn / một chiều như vậy
+→ BÁO ANH trước khi quay, đề xuất tăng dame (`GBS_BOOM`, `GBS_HIT`, `GBS_GLASS`; chỉ dame + tầm, giữ cơ chế), không tự đổi đối thủ.
 Thắng hay thua: theo luật anh 03/12 (chạy 10 seed, lấy trận CĂNG NHẤT, không ép buff, thắng thua không quan trọng). P7, P8, P9 đều thua, nên nếu có seed
 Goobysteak thắng mà cũng căng thì nói cho anh biết.
 
