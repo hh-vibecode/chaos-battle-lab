@@ -146,6 +146,8 @@ Chi tiết từng meme: `docs/notes/memes.md` · từng phim + cine-kit: `docs/n
 - Commenter Battle: cân skill commenter CHỈ bằng dame + tầm, giữ nguyên cơ chế họ viết (anh 25/11).
 
 ## Ảnh / VFX
+- 🙅‍♂️🤖 (anh 29/12 "ưu tiên sử dụng các cái có sẵn, hạn chế xài AI thôi, trừ khi là k tồn tại mới cần AI vẽ, chứ mọi người ghét AI ở game lắm") HÌNH TRONG GAME: DÙNG ĐỒ CÓ SẴN TRƯỚC — ảnh meme gốc, ảnh đã có trong repo / phim, ảnh thật phạm vi công cộng (Wikimedia Commons…), rồi cắt ghép + chuyển động bằng code.
+  CHỈ nhờ AI vẽ khi thứ đó KHÔNG TỒN TẠI ở đâu. Codex hết lượt thì có vidIQ (GPT Image 2.6, 12 credit / ảnh): chỉ dùng khi thật sự cần, báo giá trước, không tự vẽ lại thứ đang ổn. Mẫu làm đúng: áo khoác Stalin Cat (ảnh Yalta 1945), dáng gầm Berserk (lấy từ phim).
 - 🚫🎨 (anh 28/12 "hạn chế vẽ lại meme với tư thế, nó làm hỏng nguyên tác meme") HẠN CHẾ TỐI ĐA GPT VẼ LẠI MEME / VẼ THÊM TƯ THẾ — kể cả meme khách mời trong skill của con khác. Lấy ẢNH GỐC anh có (Desktop, `#memesource`, avatar), tách nền, để nguyên; cần cầm đồ thì vẽ RIÊNG món đồ (súng, kiếm…) đặt lên ảnh gốc, chuyển động = code. Chỉ vẽ tư thế mới khi ANH BẢO. Không chắc con meme anh nói là con nào → hỏi / xem ảnh anh vừa để ra Desktop, đừng lấy nhầm con cùng tên trong game (Alien Cat = mèo con XANH LÁ có 2 râu ăng-ten, không phải `aliencat` xám trong game).
 - ⛔ MEME LUÔN LÀ ẢNH GỐC. Ưu tiên ảnh gốc + chuyển động code + VFX + cắt góc; chỉ vẽ tư thế mới cho cảnh giao tranh tay chân. Cần đổi 1 chi tiết thì sửa đúng 1 chỗ trên ảnh gốc.
 - Vẽ GPT (skill `ve-anh-gpt`): chỉ đổi góc nhìn / tư thế, giữ chất ảnh gốc (upscale trung thành trước, rồi lấy ảnh đó làm --ref; "same photographic meme texture, NOT 3D, NOT plastic"). KHÔNG cho GPT vẽ lại meme trong khung cảnh.
