@@ -292,7 +292,7 @@ const _MELEE_TYPES = new Set(['unchillguy','crazydavecat','crazedbattlecat','shi
 // ⚠️ QUY TẮC BẮT BUỘC (xem CLAUDE.md): quân triệu hồi CÓ MÁU = 1 MEME — mọi skill (đánh đơn, vùng, va chạm, vệt, bẫy, DOT)
 //    và mọi hiệu ứng (choáng, chậm, đẩy, hút...) đều phải tác động lên chúng. Thêm loại mới → thêm vào đây + get enemy().
 //    Skill lặp `fighters` thì lặp kèm _summonFoes(team) / _hitSummonsArea(...).
-function _hpSummonArrays(){ return [commanderSoldiers, germanSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, rfHands, btcCats, cdvPlants]; }   // 🌱 cdvPlants: cây của Crazy Dave Cat   // 🐱 btcCats: Wall Cat / Crazed Macho Cat của Battle Cat   // 👁️ rfHands: 2 tay bóng tối Friend Raid
+function _hpSummonArrays(){ return [commanderSoldiers, germanSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, rfHands, btcCats, cdvPlants, sjSh]; }   // 🕶️ sjSh: lính bóng Sung Jin-Chad   // 🌱 cdvPlants: cây của Crazy Dave Cat   // 🐱 btcCats: Wall Cat / Crazed Macho Cat của Battle Cat   // 👁️ rfHands: 2 tay bóng tối Friend Raid
 // ghì 1 thân về trong lòng sàn; thân to hơn nửa sàn thì kẹp về giữa thay vì dán cứng vào 1 mép
 function _bfClamp(u){
   if(!u._bfReal) return;
@@ -338,6 +338,7 @@ function _bounceFighters(){
   for(const s of cryCats){ if(!s.dead && s.hp>0) _bodies.push(s); }
   for(const s of dogeClones){ if(!s.dead && s.hp>0) _bodies.push(s); }
   for(const s of mspClones){ if(!s.dead && s.hp>0) _bodies.push(s); }   // 🪓 bản sao Magicspeller va đập như meme thường
+  for(const s of sjSh){ if(!s.dead && s.hp>0) _bodies.push(s); }        // 🕶️ lính bóng Sung Jin-Chad
   for(const s of btcCats){ if(!s.dead && s.hp>0) _bodies.push(s); }     // 🐱 mèo của Battle Cat
   for(const s of cdvPlants){ if(!s.dead && s.hp>0) _bodies.push(s); }   // 🌱 cây Crazy Dave Cat = vật cản tại chỗ (chặn cả 2 phe)
   _cdgBlockBodies(_bodies);   // 🐶🗼 thân phình to của Chonky chặn cứng, không cho xuyên qua

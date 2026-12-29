@@ -1754,7 +1754,7 @@ function loop(){
         if(d<bestD){ bestD=d; target=f; }
       }
       // cũng phải lao vào được các đơn vị triệu hồi khác (lính/hiệp sĩ/dao...) — trước đây chỉ quét fighters nên né hẳn được các summon này
-      for(const _arr of [commanderSoldiers, germanSoldiers, dogeKnights, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants]){
+      for(const _arr of [commanderSoldiers, germanSoldiers, dogeKnights, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants, sjSh]){
         for(const s of _arr){
           if(s.team===ms.team || s.dead || s.hp<=0) continue;
           const d=(s.x-ms.x)**2+(s.y-ms.y)**2;
@@ -2714,7 +2714,7 @@ function loop(){
       if(tick%15===0){ const pd=Math.round((d2<_bhT1?30:d2<_bhT2?8:2)*_bd); _dmgSoldier(s,pd,'#9c27b0',undefined,undefined,undefined,undefined,bh.team); }
     });
     // 🌀 hút cả lính Commander/clone Naruto/bản thể Drooling/tượng đá Mewing — coi như char thường, không riêng gì lính German
-    for(const _arr of [commanderSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants]){
+    for(const _arr of [commanderSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants, sjSh]){
       for(const s of _arr){
         if(s.team===bh.team||s.dead||s.hp<=0) continue;
         const dx2=bh.x-s.x, dy2=bh.y-s.y, d2=Math.sqrt(dx2*dx2+dy2*dy2)||1;

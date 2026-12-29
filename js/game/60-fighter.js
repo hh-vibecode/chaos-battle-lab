@@ -269,6 +269,7 @@ class Fighter {
     for(const k of evilSouls){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 😈 linh hồn Evil Gary
     for(const k of rfHands){ if(k.team===this.team||k.dead||k.hp<=0||k._untarget) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 👁️ tay bóng tối Friend Raid (đang bay trên không thì không nhắm được)
     for(const k of btcCats){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🐱 mèo Battle Cat (Wall Cat khiêu khích: nhắm nó trước)
+    for(const k of sjSh){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2); if(d<bestD){best=k;bestD=d;} }   // 🕶️ lính bóng Sung Jin-Chad
     for(const k of cdvPlants){ if(k.team===this.team||k.dead||k.hp<=0) continue; const d=Math.sqrt((k.x-this.x)**2+(k.y-this.y)**2)*_btcTauntK(k); if(d<bestD){best=k;bestD=d;} }   // 🌱 cây Crazy Dave Cat (óc chó hút đòn)
     // 👑 King Cheems đang khiên bất tử → BẮT BUỘC đổi mục tiêu sang Doge Knight của nó (không chết được nếu còn Knight sống)
     if(best && best.type==='kingcheems' && best._kcShielded){
