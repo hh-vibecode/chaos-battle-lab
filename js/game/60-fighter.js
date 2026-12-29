@@ -4483,7 +4483,6 @@ class Fighter {
     // thức nào tính ra số lẻ) đều đi qua đúng 1 hàm takeDamage(), nên chặn ở đây là chặn được TẤT CẢ, không cần sửa từng
     // công thức riêng lẻ ở từng nhân vật. Làm tròn TRƯỚC khi trừ máu/hiện số nổi, không phải làm tròn sau khi hiển thị.
     if(this.type==='steve' && dmg>0 && !isTrue) dmg=_stvDef(this,dmg,isBurn||isDot);
-    if(this.type==='sungjinchad' && dmg>0) _sjOnHit(this,dmg,isDot||isBurn,attacker);   // 🕶️ ăn đòn: tụt aura
     if(this.type==='floppa' && dmg>0 && !isTrue) dmg=_fpDmgIn(this,dmg);   // 🛡️ Floppa có bảo vật: khiên giảm 30% mọi dame   // ⛏️ giáp kim cương + khiên giảm dame
     if(this.type==='angrycat' && dmg>0) _acOnHit(this,isDot||isBurn);   // 😾 bị đánh +5 tức
     if(typeof dmg==='number') dmg=Math.round(dmg);
