@@ -93,7 +93,7 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   br = await chromium.launch({ args: GPU });
   const T0 = Date.now(), base = Date.now();
   // 1 trận chạy thử (không quay) · pool chạy nhiều trận song song (--par), mỗi trận 1 tab riêng
-  const simulate = async (sd, w) => { const pg = await openMatch(br, PORT, sd, w);
+  const simulate = async (sd, w) => { const pg = await openMatch(br, PORT, sd, w); if (!args.includes('--draw')) await pg.evaluate(core.DRAW_OFF);   // ⚡ chỉ dò: tắt vẽ như sim.js (thêm --draw để vẽ)
     while (!(await pg.evaluate(STEP, { n: 240, FPS, stopAt: (DUO || FFA) ? Math.round(TAIL * FPS) : 14, DOMAIN })) && (await pg.evaluate(() => __vt)) < MAXSEC) {}
     const r = await pg.evaluate(RESULT); await pg.close(); return r; };
   const pool = async (seeds, w, onDone) => { let i = 0;

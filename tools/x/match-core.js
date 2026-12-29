@@ -131,4 +131,9 @@ function serveRoot(ROOT) {
   return new Promise(res => srv.listen(0, '127.0.0.1', () => res(srv)));
 }
 
-module.exports = { MIME, audioDurations, MC_SAID_F, mcSaid, VIEW, PAGE_PICK, PAGE_MUSIC, PAGE_START, STEP, RESULT, serveRoot };
+// ⚡ tắt phần NHÌN lúc dò seed (sim.js 1vs1 + render-match --sim 2vs2; 29/12: vẽ dồn 240 khung / nhịp làm tràn bộ nhớ, tab sập)
+const VFX_OFF = `if(window.VfxGL){ const V=VfxGL; V.shader=()=>null; V.drawAura=(c,img,o)=>{ if(img&&o&&o.dyn==null&&!img._vfxId) img._vfxId=Math.random().toString(36).slice(2); return true; };
+    if(V.fx) for(const k of ['shockwave','motionBlur','twist','adjust']) if(V.fx[k]) V.fx[k]=()=>null; }
+    if(typeof _rgCanvas==='function'){ const c=Object.assign(_rgCanvas(960,700),{_ucv:true}); if(typeof _ukFrame==='function') _ukFrame=()=>c; if(typeof _urFrame==='function') _urFrame=()=>c; }`;
+const DRAW_OFF = `for(const k of ['drawImage','fill','stroke','fillRect','strokeRect','fillText','strokeText','putImageData']) ctx[k]=()=>{}; ${VFX_OFF} 1`;
+module.exports = { VFX_OFF, DRAW_OFF, MIME, audioDurations, MC_SAID_F, mcSaid, VIEW, PAGE_PICK, PAGE_MUSIC, PAGE_START, STEP, RESULT, serveRoot };
