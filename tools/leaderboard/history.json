@@ -3529,6 +3529,70 @@
    "t": 22.3,
    "src": "render",
    "at": "2026-12-28T06:20:00.169Z"
+  },
+  {
+   "title": "Sung Jin-Chad vs Doge - Meme Battle",
+   "k": "sung jin chad vs doge meme battle",
+   "win": [
+    "sungjinchad"
+   ],
+   "seed": 10,
+   "t": 22.1,
+   "src": "render",
+   "at": "2026-12-29T07:16:08.494Z"
+  },
+  {
+   "title": "Clapping Cat vs Sung Jin-Chad - Meme Battle",
+   "k": "clapping cat vs sung jin chad meme battle",
+   "win": [
+    "sungjinchad"
+   ],
+   "seed": 5,
+   "t": 20.4,
+   "src": "render",
+   "at": "2026-12-29T07:18:42.785Z"
+  },
+  {
+   "title": "Azel vs Crazy Dave Cat - Meme Battle",
+   "k": "azel vs crazy dave cat meme battle",
+   "win": [
+    "azel"
+   ],
+   "seed": 4,
+   "t": 30,
+   "src": "render",
+   "at": "2026-12-29T07:21:55.871Z"
+  },
+  {
+   "title": "Azel vs Azel - Meme Battle",
+   "k": "azel vs azel meme battle",
+   "win": [],
+   "seed": 4,
+   "t": 22.1,
+   "src": "render",
+   "at": "2026-12-29T07:24:14.009Z"
+  },
+  {
+   "title": "German Cat vs Pop Cat - Meme Battle",
+   "k": "german cat vs pop cat meme battle",
+   "win": [
+    "germancat"
+   ],
+   "seed": 7,
+   "t": 23.1,
+   "src": "render",
+   "at": "2026-12-29T07:26:34.234Z"
+  },
+  {
+   "title": "German Cat vs Adolf Catler - Meme Battle",
+   "k": "german cat vs adolf catler meme battle",
+   "win": [
+    "feuerkatze"
+   ],
+   "seed": 3,
+   "t": 30.1,
+   "src": "render",
+   "at": "2026-12-29T07:30:04.065Z"
   }
  ]
 }
