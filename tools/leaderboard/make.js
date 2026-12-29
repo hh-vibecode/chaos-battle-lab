@@ -1,3 +1,4 @@
+require('../x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🏆 Leaderboard "Memes in the Multiverse" (anh dặn 18/11/2026) — tổng hợp Thắng / Thua / Hoà của từng meme từ các SHORT ĐÃ ĐĂNG trên kênh
 //   node tools/leaderboard/make.js [--out <thư mục>] [--offline <shorts.json>]
 // Cách tính:

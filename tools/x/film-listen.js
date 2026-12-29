@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 👂 "NGHE" PHIM 1 LỆNH (Mac + Windows, Node thuần): trộn tiếng + nhạc của phim cine-kit trong trình duyệt ngầm → ẢNH (lịch tiếng, dạng sóng tiếng/nhạc,
 //   độ to, 3 dải tần, phổ) + BẢNG SOÁT từng cú (nổi lên bao nhiêu dB, bị nhạc che không, lặng trước cú lớn, rè). Claude đọc ảnh + bảng thay cho tai.
 //   node tools/x/film-listen.js <idPhim> [--file <film-*.js>] [--a 30 --b 60] [--w 1800] [--out <thư mục>] [--max 240]

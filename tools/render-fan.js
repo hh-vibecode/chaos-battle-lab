@@ -1,3 +1,4 @@
+require('./x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎥 Quay 1 tập COMMENTER BATTLE (Commenter vs 3 Random Memes) ra MP4 16:9 có tiếng — CẢ phần máy loto + 3 bánh quay
 //   LẪN trận, y như anh tự quay màn hình, nhưng vẽ TỪNG KHUNG theo đồng hồ ảo (không giật). Tự bấm nút theo nhịp người thật.
 //   node tools/render-fan.js out.mp4 --fan tanphamnhat969 [--seed N] [--sim 12] [--w 1920] [--fps 60] [--ofps 50]

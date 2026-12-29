@@ -1,3 +1,4 @@
+require('./x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🔬 XEM TRƯỚC VFX — vẽ 1 hiệu ứng lên ảnh nhân vật theo thời gian → BẢNG KHUNG (để Claude soi chuyển động) + MP4 (để anh xem).
 // Mac: cần node + playwright (+ ffmpeg nếu xuất mp4). Ảnh ra để ở scratchpad, KHÔNG để trong repo.
 //   node tools/vfx-preview.js --img assets/img/cine/CINE_DOGE_BUFF.webp --preset ssj --out /tmp/a.jpg

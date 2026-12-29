@@ -1,3 +1,4 @@
+require('./x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 👥 Quay 1 trận 2vs2 ra MP4 dọc 9:16 có tiếng — vẽ TỪNG KHUNG theo đồng hồ ảo (không lag), random có seed (tái lập được).
 //   node tools/render-duo.js out.mp4 --a evilgary,evillarry --b feuerkatze,stalincat [--win 1] [--domain 3] [--seeds 40] [--seed N] [--fps 60] [--w 1440]
 //   --a/--b: đội trái / đội phải (charKey) · --win: đội phải thắng (0 trái, 1 phải) — thử lần lượt từng seed (chạy nhanh, không quay)

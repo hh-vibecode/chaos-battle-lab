@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎞️ XUẤT PHIM MEME CINEMA → VIDEO MP4 CHO APP PHÁT (Windows + Mac, Node thuần, KHÔNG cần ffmpeg / playwright).
 // Vì sao (anh 23/11): xem "Story · Chill Guy" tới giây ~7 là máy anh treo cứng — app đang VẼ PHIM TRỰC TIẾP, cảnh đó tốn 0.2–4 giây / khung
 //   (đo bằng tools/x/film-bench.html). Anh chốt: "không để máy tự vẽ cảnh phim nữa, phim phải xử lý từ trước, ở app chỉ là bản video".

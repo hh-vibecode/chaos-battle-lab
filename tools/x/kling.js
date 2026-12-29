@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎬 KLING 4.5 qua fal.ai (anh 17/12) — Claude tự tạo clip AI. Câu lệnh viết theo skill `kling-prompt`.
 // ⛔ TỐN TIỀN THẬT: không có --go thì CHỈ in giá. HỎI ANH + báo số tiền trước MỖI lần thêm --go.
 //   node tools/x/kling.js --check                                   -> thử key + xem giá hiện tại (miễn phí)

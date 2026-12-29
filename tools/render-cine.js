@@ -1,3 +1,4 @@
+require('./x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎞️ Xuất phim Meme Cinema ra file MP4 (30fps, có tiếng) — vẽ TỪNG KHUNG offline nên không giật/lag như quay màn hình.
 // Cần: node + playwright (chromium) + ffmpeg. Chạy trong thư mục repo:
 //   node tools/render-cine.js war   out.mp4            → bản dọc 9:16 (1080×1920)

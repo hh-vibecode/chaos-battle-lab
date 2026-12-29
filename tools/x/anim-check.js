@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎚️ SOÁT CHUYỂN ĐỘNG phim cine-kit (Mac + Windows, Node thuần): dựng phim mỗi 1/fps giây, đo chuyển động từng khung → báo CẮT / CHỚP / GIẬT / ĐỨNG (skill hoat-hoa-vfx).
 //   node tools/x/anim-check.js <idPhim> [--a 0 --b 5] [--fps 30] [--out <thư mục>] [--max 300]
 //   Ra: <out>/<id>-motion.png (biểu đồ) + <out>/<id>-motion.txt (bảng nhãn). Tự bật / tắt trình duyệt + máy chủ (không treo, không để chạy ngầm).

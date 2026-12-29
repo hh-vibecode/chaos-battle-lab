@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // ⚡ DÒ SEED / TEST NHANH 1vs1 (viết lại 03/12/2026, anh: "sim phải fix, chạy seed thế nhanh hơn") — Windows + Mac, chỉ cần Node + Edge/Chrome (không playwright / ffmpeg).
 //   node tools/x/sim.js <meme> --vs a,b|all [--n 10] [--seed 1] [--arena xmas] [--song type=key] [--inject f.js] [--par 2]
 //   Windows (bash): ELECTRON_RUN_AS_NODE=1 "/d/Microsoft VS Code/Code.exe" tools/x/sim.js meowl --vs huhcat --n 10

@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🧪 QUAY CLIP VFX LAB → VIDEO MP4 CHO APP PHÁT (Windows + Mac, Node thuần, KHÔNG cần ffmpeg / playwright) — anh 30/11:
 //   "mở lại mục vid lab ngoài menu, mục để ae test hiệu ứng" + "không dẫn thẳng, mà chia ra từng video giống phần phim".
 //   Mỗi mục Lab = 1 trận ngắn có KỊCH BẢN (2 meme, sân, ép trạng thái để hiệu ứng nổ ra ngay) quay theo ĐỒNG HỒ ẢO (tools/x/sim-inject.js) → không giật,

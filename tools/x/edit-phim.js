@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // ✂️ EDIT PHIM CHẠY NGẦM (anh 08/12: "không dùng CapCut, build công cụ đơn giản chạy ngầm, tính năng vừa đủ") — ffmpeg, không giao diện.
 //   1 file kịch bản JSON (tools/x/edit/<id>.json) → 1 video: nối các phần đã xuất (film-video.js) · gọt đầu / đuôi chết · chuyển cảnh mượt
 //   (xfade + trộn tiếng chồng) · lồng NHẠC NỀN theo đoạn (tự lùi khi có tiếng đánh) · cân âm lượng chuẩn YouTube (-14 LUFS).

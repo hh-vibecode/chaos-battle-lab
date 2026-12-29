@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🪞 SO SÁNH SONG SONG phim với MẪU (anh dặn 19/11: làm xong phải đặt song song so với ảnh mẫu) — Mac + Windows, Node thuần.
 //   node tools/x/compare.js <idPhim> --t 19.1,19.5 --ref tools/x/_ref/gon-angry.gif --rt 0,0.5 [--lab "A1,A2"] [--w 480] [--out <thư mục>]
 //   Ra: <out>/<id>-compare.png (mỗi hàng: khung mình | khung mẫu). Mẫu: GIF / mp4 / png-jpg (để trong tools/x/_ref/ — gitignore). Tự bật / tắt trình duyệt + máy chủ.

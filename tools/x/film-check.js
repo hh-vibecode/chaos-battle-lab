@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎬 SOÁT PHIM 1 LỆNH (Mac + Windows, Node thuần): bảng khung + soát tiếng, KHÔNG BAO GIỜ treo (giới hạn cứng, luôn tắt trình duyệt + máy chủ).
 //   node tools/x/film-check.js <idPhim> [--file <film-*.js>] [--t 1.2,3.4 | --a 0 --b 20 --step 0.5] [--w 320] [--cols 6] [--out <thư mục>] [--no-sfx] [--max 240]
 //   Windows: powershell -NoProfile -ExecutionPolicy Bypass -File tools/node.ps1 tools/x/film-check.js fin1c4 --t 21.6,23.5 --out <scratchpad>/chk

@@ -1,3 +1,4 @@
+require('./x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎥 Quay 1 trận Solo 1vs1 ra MP4 dọc 9:16 có tiếng — y như tự quay màn hình (khung 9:16 + dòng info trong khung),
 //   nhưng vẽ TỪNG KHUNG theo đồng hồ ảo nên không bao giờ giật/lag. 1 luồng duy nhất (không chạy song song), có GPU.
 //   node tools/render-match.js out.mp4 --a friend --b evilgary [--fps 60] [--w 1440] [--seed N]

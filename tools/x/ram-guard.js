@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🛑 CHỐT CHẶN RAM (anh 30/11: "đến ngưỡng nhất định phải dừng, ngốn RAM quá hỏng máy" — máy Windows báo "paging file is too small" khi trang ghép cảnh giữ 36 khung lớn).
 // Công cụ nào mở trình duyệt ngầm / việc nặng thì gọi: require('./ram-guard.js')({ name:'lab-video', onLow: () => { killBrowser(); } })
 //   • lúc bắt đầu: RAM trống < ngưỡng → từ chối chạy (thoát mã 3)

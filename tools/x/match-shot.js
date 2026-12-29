@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 📸 CHỤP NHANH trận 1vs1 (Mac): ảnh tĩnh ở các giây cho trước, vài giây / trận — soát thanh máu, VFX, bố cục mà KHÔNG phải quay video (không ghi lịch sử trận).
 //   NODE_PATH=<playwright> node tools/x/match-shot.js <thư mục> --p "doge:boxingcat,kingcheems:poordog" [--at 4,8] [--seed 2] [--arena blue] [--w 720]
 //   [--inject f.js] kịch bản như render-match · [--do "3:<js>||5.5:<js>"] chạy js trong trang ĐÚNG giây đó (ép trạng thái skill để soát; giây nào trùng --at thì chạy trước rồi mới chụp)

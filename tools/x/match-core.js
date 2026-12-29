@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🎯 LÕI GIẢ LẬP TRẬN DÙNG CHUNG (03/12/2026) — render-match.js (quay + --sim) và tools/x/sim.js (dò seed nhanh) chạy CÙNG 1 đoạn mã này
 //   → cùng seed ra cùng trận ở cả 2 công cụ. Trước đây sim.js có bản riêng (không giả lập tiếng, chạy nhiều trận trên 1 trang, khác khổ khung)
 //   nên ra trận khác máy quay (Meowl, meme nhạc). SỬA Ở ĐÂY = sửa cho cả 2; đừng chép lại vào từng công cụ.

@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // Cross-platform release (Mac + Windows) - same steps as tools/release.py, which needs python:
 //   bump GAME_VERSION build + time (Vietnam, UTC+7) in index.html, set ?v=<build> on css/js,
 //   refresh assets-manifest.json (md5[:12] + size of every file under assets/), commit "Ver N: <msg>", push to main.

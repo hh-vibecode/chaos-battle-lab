@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // ☁️ ĐƯA VIDEO PHIM LÊN GITHUB RELEASES (anh 23/11 chọn hướng 2): video KHÔNG nằm trong lịch sử git → xuất lại bao nhiêu lần repo cũng không phình,
 //   bản cũ XOÁ HẲN được. App đọc video/films.json (nằm trong repo, nhỏ) → link tải video trên release "films".
 // Dùng: (thường tự gọi từ tools/x/film-video.js sau khi xuất) · tay: node tools/x/film-release.js <id…> | --all  (đẩy video/<id>.mp4 đang có trong máy)

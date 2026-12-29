@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // Drive a headless Edge/Chrome page through the DevTools protocol (Mac + Windows, no npm deps, Node >= 22).
 //   node tools/x/cdp.js --steps steps.txt --out <dir> [--port 9455] [--launch] [--url http://127.0.0.1:8765/] [--profile <dir>] [--size 1920x1080]
 //   node tools/x/cdp.js --stop [--profile <dir>]          -> close ONLY the browser this tool launched

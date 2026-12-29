@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 👂 Gắn nhãn "tai máy" cho kho tiếng (Mac + Windows, Node thuần + trình duyệt ngầm) → ghi vào tools/x/sfx-catalog.json (trường tai / giong / loai).
 //   node tools/x/sfx-tag.js [--keys a,b] [--max 2400]      (Windows: powershell -NoProfile -ExecutionPolicy Bypass -File tools/node.ps1 tools/x/sfx-tag.js)
 // Lần đầu tải model AST (~90MB) từ Hugging Face vào hồ sơ trình duyệt riêng (PC: D:/tools/sfx-tag-profile — ổ C gần đầy; Mac: thư mục tạm) → các lần sau dùng lại.

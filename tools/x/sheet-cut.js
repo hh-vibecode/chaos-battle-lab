@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // ✂️ CẮT SPRITE SHEET (Mac + Windows, Node thuần): tấm GPT vẽ nhiều góc / nhiều khung trên nền xanh, xếp 1 hàng ngang → từng khung PNG trong suốt.
 //   node tools/x/sheet-cut.js --src sheet.png --out assets/img/cine/FIN_X_ --names front,q3l,side,q3b,back [--n 5] [--h 640]
 //   → FIN_X_front.png, FIN_X_q3l.png … (thiếu --names thì đánh số 1..n)

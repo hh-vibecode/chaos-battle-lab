@@ -1,3 +1,4 @@
+require('./x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🔊 SOÁT TIẾNG CỦA PHIM — mỗi tiếng trong lịch tiếng 1 dòng: khung hình ĐÚNG lúc kêu + sóng âm (vạch "kêu thật" = onset) + cờ lỗi.
 // Mac: node + playwright + ffmpeg. Chạy trong repo:  node tools/sfx-audit.js l2e3 <scratchpad>/audit  [--from 0 --to 20] [--skip ep3_blip]
 // Cờ lỗi:

@@ -1,3 +1,4 @@
+require('../x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🧊 Chạy script Blender KHÔNG GIAO DIỆN, tự tìm Blender trên Windows / Mac (luồng VFX mô phỏng — docs/notes/luong-phim-blender.md)
 //   node tools/blender/blender.js boom_sim -- --out <thư mục> [--frames 90 --res 128 --px 384 --pal fire]
 //   node tools/blender/blender.js --where          (in đường dẫn Blender đang dùng)

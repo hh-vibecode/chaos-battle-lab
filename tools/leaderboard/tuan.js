@@ -1,3 +1,4 @@
+require('../x/an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 📋 BÁO CÁO LEADERBOARD TUẦN (anh 14/12/2026: "lưu thành khuôn, t hỏi là biết trình bày đủ luôn") — chạy make.js rồi in bản trình bày sẵn
 //   node tools/leaderboard/tuan.js [--ngay N] [--khong-chay]     (--khong-chay: chỉ in lại từ lần chạy make.js gần nhất)
 // "Tuần này" = Short được khoá vào bảng (pubAt) SAU bản leaderboard trước (make.js tính `truoc`); --ngay N = đếm N ngày gần nhất thay vì so bản trước. Hạng TRƯỚC tính lại từ chính results.json (bỏ trận mới) → máy nào chạy cũng ra giống nhau.

@@ -1,3 +1,4 @@
+require('./an-cua-so.js');   // 🙈 chương trình phụ chạy ẩn, không bật cửa sổ (Windows)
 // 🧹 HẸN GIỜ XOÁ ẢNH DUYỆT (anh 07/12: "để hẹn giờ đi, 1 ngày sau phát hành hãy xoá cho t có time xem") — Windows + Mac.
 //   node tools/x/don-review.js --hen <key> [--gio 24]   gắn hạn xoá out/review/<key>/ (mặc định 24h nữa) + (Windows) hẹn tác vụ tự chạy dọn đúng lúc đó
 //   node tools/x/don-review.js                         xoá các thư mục out/review/* ĐÃ GẮN HẠN mà hạn đã qua (thư mục chưa gắn hạn: không đụng)
