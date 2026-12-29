@@ -8,12 +8,12 @@
 //   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_KIEM · SJ_GIAO).
 //   • HẠNG E → S (anh 28/12): aura không bị tiêu, chỉ mất khi ăn đòn. D bóng chạy nhanh · C bóng đánh nhanh · B Arise 3.5s · A gọi 2 bóng / lần · S LÃNH ĐỊA: aura trùm cả sân chừng nào còn giữ hạng S, địch chậm lại, ARISE nâng cấp: bóng trồi lên LIÊN TỤC quanh địch (0.4s 1 con), cắn 1 phát rồi tan, con khác lên thay (anh 28/12). Mốc: SJ.RANK.
 //     Bóng lãnh địa đánh ngang bóng thường; có lãnh địa thì MỌI bóng mạnh hơn + đánh nhanh hơn (LD_BITE, LD_BITE_S). Ăn đòn: aura tụt bằng NỬA số dame (HIT_K); đủ 1000 aura (hạng S) thì hết tụt, chỉ choáng / khống chế mới cắt được. Bị choáng / khống chế: aura CÒN MỘT NỬA (4s mới tính lại 1 lần). Hạng rớt theo aura.
-//   • QUÊ: bị tóm / quật / hất ngã (khống chế cứng, hoặc 1 cú đánh gần ≥150) → aura còn nửa + bóng tan hết + nhạc tắt (chỗ tạo lật kèo). Choáng thường: chỉ mất nửa aura.
+//   • QUÊ: bị tóm / quật / hất ngã (khống chế cứng, hoặc 1 cú đánh gần ≥150) → −200 aura + lãnh địa vỡ + bóng tan hết + nhạc tắt (chỗ tạo lật kèo). Choáng thường: −200 aura + lãnh địa vỡ.
 //   • RÚT BÓNG (anh 28/12 "bỏ chiêu kết liễu, thằng thua bị trích xuất bóng, làm nhanh lúc dưới 100 máu, không kéo dài clip"): địch < 100 máu → bóng bị giật ra khỏi người trong 0.6s NGAY GIỮA TRẬN, không khựng ai, không thêm dame; bóng đó đứng về phía hắn.
 // Số dame / giây trong SJ là Claude TỰ ĐẶT. (anh 29/12) LÍNH BÓNG CÓ MÁU + ĐI LẠI NHƯ 1 MEME THƯỜNG (chạy thẳng, nảy tường, chạm địch thì đánh rồi bật ra), KHÔNG bám địch; chỉ khi LÃNH ĐỊA mở mới đeo bám. Là quân triệu hồi có máu (_hpSummonArrays): ăn mọi dame + hiệu ứng. Riêng bóng trồi lên cắn 1 phát rồi tan của lãnh địa (tam) không có máu.
 // Đồng hồ = bước logic (_egTps() bước / giây thật) → sim.js / render-match ra cùng trận. KHÔNG dùng Math.random (băm theo số thứ tự).
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 100, WALK: 2.1, BPM: 130, VIS: 1.2,
+const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, STUN_CH_S: 0.25, QUE: 200, LD_SLOW: 0.65, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, GAIN: 100, WALK: 2.1, BPM: 130, VIS: 1.2,
   STEP: 40, MAX: 4, WAIT_S: 0.3, RISE_S: 0.45, BITE: 20, LD_BITE: 25, BITE_S: 1, LD_BITE_S: 0.5, HIT_K: 0.5, SPD: 2.9,
   MAX_A: 4, EMB_S: 1.3, EMB_CD_S: 4, EMB_DMG: 150,
   RUT_HP: 100, RUT_S: 0.6,
@@ -56,7 +56,8 @@ function _sjTick(f) { const B = _sjS(f);
   const cc = _sjCc(f);
   if (cc && !B.ccWas && B.embCd <= 0 && !_sjKo()) _sjQue(f, B, true);
   B.ccWas = cc;
-  { const st = (f.stun || 0) >= _sjT(SJ.STUN_S); if (st && !B.stWas && !cc && B.embCd <= 0 && !_sjKo()) _sjQue(f, B, false); B.stWas = (f.stun || 0) > 0 && (B.stWas || st); }
+  B.stN = (f.stun || 0) > 0 && !((f._jtStopT || 0) > 0) && !((f._nlPauseT || 0) > 0) ? (B.stN || 0) + 1 : 0;   // (anh 29/12 "lúc choáng là mất nửa điểm aura chứ") choáng ngắn NỐI NHAU (Berserk gầm) cũng là choáng
+  { const st = (f.stun || 0) >= _sjT(SJ.STUN_S) || B.stN >= _sjT(SJ.STUN_CH_S); if (st && !B.stWas && !cc && B.embCd <= 0 && !_sjKo()) _sjQue(f, B, false); B.stWas = (f.stun || 0) > 0 && (B.stWas || st); }
   if (cc || (f.stun || 0) > 0 || (f._jtStopT || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0)) return;
   if (B.emb > 0) { B.emb--; return; }   // đang phủi áo cho đỡ quê: chưa farm lại
   if (_sjKo()) return;
@@ -83,9 +84,11 @@ function _sjOnHit(f, dmg, dot, atk) { const B = _sjS(f); if (!(dmg > 0) || _sjKo
   if (!dot && dmg >= SJ.EMB_DMG && atk && atk.takeDamage && B.embCd <= 0 && Math.hypot(atk.x - f.x, atk.y - f.y) - f.size - (atk.size || 20) <= MELEE_REACH + 20) { _sjQue(f, B, true); return; }
   const n = Math.min(B.aura, Math.round(dmg * SJ.HIT_K)); if (n <= 0) return; _sjAura(f, B, -n); if (n >= 20 && !(B.lossT > 0)) { B.lossT = _sjT(0.3); sjFx.push({ k: 'gain', o: f, n: -n, t: 0, T: _sjT(0.7), sd: ++sjSeq }); } }
 
-// 😳 QUÊ: aura còn một nửa. hard = bị khống chế cứng / quật: thêm bóng tan hết + nhạc tắt
-function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; _sjAura(f, B, -Math.ceil(B.aura / 2)); B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, '-50% AURA', '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
-  if (hard) { B.ldH = 0; _sjDrop(f); _sjMusOff(B); } }
+// 😳 QUÊ: mất 200 aura + lãnh địa vỡ ngay. hard = bị khống chế cứng / quật: thêm bóng tan hết + nhạc tắt
+function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; const mat = Math.min(B.aura, SJ.QUE); _sjAura(f, B, -mat);   // (anh 29/12) choáng giờ chỉ giảm 200 aura, không còn mất nửa
+  B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, `-${Math.round(mat)} AURA`, '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
+  B.ldH = 0;   // (anh 29/12 "choáng cái vỡ sân") choáng kiểu nào lãnh địa cũng vỡ NGAY
+  if (hard) { _sjDrop(f); _sjMusOff(B); } }
 function _sjDrop(f) { for (const s of sjSh) if (s.f === f && s.ph !== 'out') { s.ph = 'out'; s.t = 0; s.hp = 0; } }
 // 🗡️ LÍNH BÓNG = 1 MEME: hp = 0 tới lúc đứng dậy xong (chưa ai nhắm được), đứng dậy là có đủ máu
 function _sjLinh(f, o) { return Object.assign({ f, owner: f, team: f.team, type: 'sjbong', size: f.size * SJ.L_SZ, hp: 0, maxHp: SJ.L_HP, vx: 0, vy: 0, stun: 0, flash: 0, dead: false, cd: 0, atk: 0, t: 0, snap: null, sd: ++sjSeq,
