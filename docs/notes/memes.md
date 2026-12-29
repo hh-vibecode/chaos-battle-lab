@@ -794,3 +794,10 @@
   - Đang nhìn lên thì choáng thường không ngắt được (gif luôn chạy hết), khống chế cứng thì vẫn đứng khung. (anh 28/12 "dame to vào, vì có mỗi cái đó gây dame") dame CHỈ từ sự kiện, đã bỏ dame chạm người.
   - Đo 28/12 với Huh Cat: còn cú chạm 90 → 5/5 (sát nút); bỏ cú chạm, nhắm chỗ đang đứng → 0/5; sau đó thêm nhắm đón đầu + dame 480–600 mỗi sự kiện (laze X-Wing 160 mỗi tia) (chưa đo lại, hết 10 trận thử của lượt đó).
   - Ý tưởng nâng sau: sự kiện đặc biệt theo đối thủ, 2 góc sàn cùng mất → sàn hẹp dần, cho người xem bình chọn "sự kiện nào rơi tiếp" ở comment.
+
+## ☭ Stalin Cat: mùa đông (29/12/2026)
+- Hình ở `js/stalin-fx.js` (tiền tố `_slx`), luật ở `js/game/09-electricguitarcat.js` (`_slDomainTick`). Domain mở 1 lần / trận, kéo tới hết trận.
+- Anh chốt số chậm (theo tốc TỐI ĐA): 10s đầu 3%/s, 10s sau 5%/s, sau đó 10%/s → 30% ở giây 10, 80% ở giây 20, 100% ở giây 22 = đóng băng đứng im. Áp cho meme + quân triệu hồi địch (`_slColdMul` trong `_soulSlowMul`).
+- Vỏ băng `_slxFrost` leo từ chân lên, cao đúng bằng phần tốc đã mất. Lạnh cắn 20 máu/s (thay lửa cũ, cùng số).
+- Đồ mùa đông `assets/img/stalincat/STALIN_COAT_IMG.webp`: mặt mèo gốc giữ nguyên, ghép áo khoác lính của Stalin (ảnh Yalta 1945, US Army) + mũ ushanka, cả 2 ảnh phạm vi công cộng từ Wikimedia Commons.
+- Búa nung đỏ lúc quăng, làm chảy tuyết; liềm vệt đỏ; trúng búa đóng dấu sao.

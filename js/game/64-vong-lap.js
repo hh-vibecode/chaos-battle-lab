@@ -191,6 +191,7 @@ function loop(){
   _mtDrawFloor();  // ♟️ Mittens: bàn cờ 8×8 + ô đỏ báo nước đi + quân cờ hologram / nightmare (dưới meme)
   _gcmDrawFloor(); // 🎤 German Cat phát biểu: sân tối, quầng đèn dưới bục
   _nlRewFloor();   // ◀◀ Larry tua ngược: lớp VHS mỏng + chữ REWIND phủ mặt sàn (dưới meme)
+  _slxFloor();     // ❄️ Stalin Cat: sàn tuyết của domain (dưới meme)
   if(_isleClip) ctx.restore();   // 🏝️ hết lớp hiệu ứng mặt sàn
   // ===== 🐱 LOOOONG CAT: vẽ cả con rắn mèo dọc vệt đã bò (xem _lcDraw) =====
   for(const _lf2 of fighters) if(_lf2.type==='loooongcat' && !_lf2.dead){ _lcPadsDraw(_lf2); _lcDraw(_lf2); }   // cổng LCD 2 góc dưới (cả lúc đếm ngược) + con rắn sau khi nối
@@ -1122,6 +1123,7 @@ function loop(){
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
   _wdDrawOver();       // 😱 vật rơi, nổ, Alien Cat, mỏ neo, tia
   _sjDrawOver();       // 🕶️ bóng phía trước · thanh aura dưới chân · chữ MOG / ARISE
+  _slxDrawOver();      // ☭❄️ dấu sao nung · nhát liềm · tuyết rơi
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)
   if(typeof EFK!=='undefined') EFK.draw();   // 🎆 hiệu ứng Effekseer (cộng sáng trên meme) — không có hiệu ứng nào sống thì bỏ qua
@@ -2786,180 +2788,9 @@ function loop(){
       }
     }
   }
-  // ===== ☭ STALIN CAT: DOMAIN đang mở — cả sân nhuộm vàng và lấp lánh (địch cháy liên tục, xem _slDomainTick) =====
-  { const _dmOwn=_slDomainOwner();
-    if(_dmOwn){
-      const _dmT=_dmOwn._slDomainT;
-      // vào/ra đều mượt: 0.5s đầu sáng lên dần, 1s cuối nhạt dần đi
-      // domain không có hạn nên chỉ còn nhịp SÁNG LÊN DẦN lúc vừa mở. Vẫn kẹp [0,1]: bán kính hạt âm là
-      // ctx.arc() NÉM LỖI giữa loop(), mất luôn requestAnimationFrame cuối hàm → treo cả game.
-      const _dmA=Math.max(0,Math.min(1,_dmT/SL_DOMAIN_FADE));
-      ctx.save();
-      // 1) lớp vàng ấm phủ kín sân, thở nhè nhẹ
-      ctx.globalCompositeOperation='lighter';
-      ctx.globalAlpha=(0.10+Math.sin(tick*0.06)*0.02)*_dmA;
-      ctx.fillStyle='#ffd54f';
-      ctx.fillRect(0,0,W,H);
-      // 2) hạt lấp lánh rải khắp sân — vị trí cố định theo chỉ số, chỉ nhấp nháy lệch pha nhau
-      for(let _s=0;_s<46;_s++){
-        const _sx=((_s*97)%100)/100*W, _sy=((_s*57)%100)/100*H;
-        const _tw=Math.sin(tick*0.10+_s*1.7);
-        if(_tw<=0) continue;                       // nửa chu kỳ tắt hẳn → ra cảm giác "lấp lánh" chứ không đứng im
-        const _sr=(0.9+_tw*2.1)*_dmA;
-        ctx.globalAlpha=_tw*0.85*_dmA;
-        ctx.fillStyle=_s%3===0?'#fff8e1':'#ffca28';
-        ctx.beginPath(); ctx.arc(_sx,_sy,_sr,0,Math.PI*2); ctx.fill();
-        if(_s%5===0){                               // vài hạt to có thêm 4 tia chớp nhỏ
-          ctx.strokeStyle='#fff8e1'; ctx.lineWidth=0.8*_dmA; ctx.globalAlpha=_tw*0.5*_dmA;
-          const _sl=_sr*2.6;
-          ctx.beginPath();
-          ctx.moveTo(_sx-_sl,_sy); ctx.lineTo(_sx+_sl,_sy);
-          ctx.moveTo(_sx,_sy-_sl); ctx.lineTo(_sx,_sy+_sl);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    } }
-  // ===== ☭ STALIN CAT: NẠP SÁNG 2s — búa liềm hiện lên sáng vừa, rồi CHÓI NHƯ MẶT TRỜI (kiểu meme "chói chưa?"):
-  // đĩa mặt trời phình to, tia gai dày đặc, ánh vàng-trắng tràn kín màn hình tới mức chỉ còn thấy bóng, rồi mới nổ.
-  for(const _sc of stalinCharges){
-    const _scT=Math.min(1,_sc.t/_sc.max);      // 0 → 1 suốt 2s
-    const _scE=_scT*_scT;                       // gia tốc: dồn mạnh về cuối
-    const _scB=Math.max(0,(_scT-0.38)/0.62);    // pha 2 "chói loà" chỉ bắt đầu từ ~38%
-    const _scB2=_scB*_scB;
-    const _scSh=_scE*4;
-    const _scX=_sc.x+(Math.random()-0.5)*_scSh, _scY=_sc.y+(Math.random()-0.5)*_scSh;
-    const _sunR=48+_scE*120+_scB2*190;          // bán kính đĩa mặt trời
-    // 1) hạt năng lượng hút vào tâm (rõ ở pha đầu, sau bị ánh sáng nuốt mất)
-    ctx.save();
-    ctx.globalCompositeOperation='lighter';
-    for(let _p=0;_p<20;_p++){
-      const _cyc=((_sc.t*1.1+_p*6)%38)/38;
-      const _pd=(1-_cyc)*(120+(_p%5)*30);
-      const _pa=_p*2.399+_sc.t*0.012;
-      ctx.globalAlpha=(0.25+_scE*0.6)*(1-Math.abs(_cyc-0.5)*0.7)*(1-_scB*0.8);
-      ctx.fillStyle=_p%3===0?'#ffab40':_p%3===1?'#ffd700':'#fffde7';
-      ctx.beginPath();
-      ctx.arc(_scX+Math.cos(_pa)*_pd, _scY+Math.sin(_pa)*_pd, 1.4+_scE*2.4, 0, Math.PI*2);
-      ctx.fill();
-    }
-    ctx.restore();
-    // 2) TIA GAI dày đặc quanh mặt trời — dài ngắn xen kẽ, xoay chậm (đúng kiểu tia trong ảnh meme)
-    ctx.save();
-    ctx.globalCompositeOperation='lighter';
-    ctx.translate(_scX,_scY);
-    ctx.rotate(_sc.t*0.006);
-    for(let _r=0;_r<56;_r++){
-      const _ra=(Math.PI*2/56)*_r;
-      const _vary=0.5+((_r*37)%13)/13*0.8;      // dài ngắn xen kẽ nhưng cố định, không nhấp nháy loạn
-      const _r0=_sunR*0.72;
-      const _r1=_r0+(26+_scE*110+_scB2*170)*_vary;
-      ctx.globalAlpha=(0.16+_scB*0.6)*(0.5+_vary*0.5);
-      ctx.strokeStyle=_r%3===0?'#fffde7':'#ffd54f';
-      ctx.lineWidth=_r%3===0?2.4:1.2;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(_ra)*_r0,Math.sin(_ra)*_r0);
-      ctx.lineTo(Math.cos(_ra)*_r1,Math.sin(_ra)*_r1);
-      ctx.stroke();
-    }
-    ctx.restore();
-    // 3) ĐĨA MẶT TRỜI: lõi trắng → vành vàng rực, phình to và chói dần
-    ctx.save();
-    ctx.globalCompositeOperation='lighter';
-    const _sg=ctx.createRadialGradient(_scX,_scY,0,_scX,_scY,_sunR);
-    _sg.addColorStop(0,`rgba(255,255,255,${0.5+_scB*0.5})`);
-    _sg.addColorStop(0.30,`rgba(255,247,196,${0.44+_scB*0.5})`);
-    _sg.addColorStop(0.62,`rgba(255,206,60,${0.3+_scB*0.42})`);
-    _sg.addColorStop(1,'rgba(255,170,0,0)');
-    ctx.fillStyle=_sg;
-    ctx.beginPath(); ctx.arc(_scX,_scY,_sunR,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-    // 4) BÚA LIỀM: pha đầu sáng vừa (ảnh gốc + quầng), pha sau tối lại thành BÓNG in giữa mặt trời
-    if(STALIN_CROSS_IMG.complete && STALIN_CROSS_IMG.naturalWidth){
-      const _scS=52+_scE*34+_scB2*26;
-      ctx.save();
-      ctx.translate(_scX,_scY);
-      ctx.rotate(Math.sin(_sc.t*0.09)*0.05*_scE);
-      ctx.globalAlpha=0.92;
-      if(_scB>0){
-        ctx.filter=`brightness(${Math.max(0.14,1.35-_scB*1.55)}) contrast(${1+_scB*0.7})`; // tối dần thành bóng đen
-      } else {
-        ctx.filter=`brightness(${1+_scE*0.9})`;
-        ctx.shadowColor='#fff8dc'; ctx.shadowBlur=12+_scE*45;
-      }
-      ctx.drawImage(STALIN_CROSS_IMG, -_scS, -_scS, _scS*2, _scS*2);
-      ctx.restore();
-    }
-    // 5) TRÀN SÁNG TOÀN MÀN — phủ KÍN cả khung hình, tràn cả ra ngoài viền sàn đấu (vẽ dư hẳn ra ngoài mép canvas),
-    // tới đỉnh thì chói trắng gần như tuyệt đối: sàn, viền, meme đều chỉ còn là bóng mờ.
-    if(_scB>0){
-      const _wa=Math.min(1,_scB2*1.25);
-      _slGlare=Math.max(_slGlare,_wa);   // nền ngoài canvas sáng theo → không còn lộ mép vuông của sàn
-      // phủ trọn KHUNG NHÌN (theo camera), không phải hình chữ nhật cứng theo sàn — sàn nhỏ hơn khung thì
-      // fillRect theo W/H sẽ để lộ đúng một cái khung vuông sáng giữa nền tối.
-      const _cov=_fxCoverRect(1.05);
-      ctx.save();
-      ctx.globalAlpha=_wa;
-      const _wr=Math.max(_cov[2],_cov[3])*0.75;
-      const _wash=ctx.createRadialGradient(_scX,_scY,0,_scX,_scY,_wr);
-      _wash.addColorStop(0,'rgba(255,255,255,1)');
-      _wash.addColorStop(0.35,'rgba(255,250,222,1)');
-      // ⚠️ chốt NGOÀI CÙNG phải bằng đúng màu mà _camPageFlash tô cho nền ngoài canvas (255,253,247):
-      // lệch màu ở đây là lộ ngay một đường viền vuông đúng bằng mép canvas.
-      _wash.addColorStop(1,'rgba(255,253,247,0.98)');
-      ctx.fillStyle=_wash;
-      ctx.fillRect(_cov[0],_cov[1],_cov[2],_cov[3]);
-      ctx.restore();
-    }
-    // 6) rung màn hình mạnh dần, đỉnh điểm ngay trước lúc nổ
-    if(_sc.t%6===0) addShake(1+_scE*7, 6);
-  }
-  // ===== ☭ STALIN CAT: VỤ NỔ — loé trắng toàn màn, 3 vòng xung lệch pha, tia bung, lõi sáng co lại =====
-  for(let _sbi=stalinBlasts.length-1; _sbi>=0; _sbi--){
-    const sb=stalinBlasts[_sbi]; sb.life--;
-    if(sb.life<=0){ stalinBlasts.splice(_sbi,1); continue; }
-    const _sbT=1-sb.life/sb.maxLife;          // 0 → 1
-    const _sbE=1-Math.pow(1-_sbT,3);          // ease-out: bung rất nhanh rồi giãn chậm
-    ctx.save();
-    // 1) loé trắng phủ toàn màn hình, chỉ mấy khung đầu
-    if(_sbT<0.18){
-      ctx.globalAlpha=(1-_sbT/0.18)*0.85;
-      ctx.fillStyle='#fff';
-      ctx.fillRect(0,0,W,H);
-    }
-    ctx.globalCompositeOperation='lighter';
-    // 2) 3 vòng xung kích lệch pha: trắng → vàng → đỏ
-    for(const _rg of [{d:0,c:'#ffffff',w:9},{d:0.10,c:'#ffd700',w:6},{d:0.22,c:'#ff1744',w:4}]){
-      const _rt=(_sbT-_rg.d)/(1-_rg.d);
-      if(_rt<=0) continue;
-      const _re=1-Math.pow(1-_rt,3);
-      ctx.globalAlpha=Math.max(0,1-_rt)*0.9;
-      ctx.strokeStyle=_rg.c; ctx.lineWidth=_rg.w*(1-_rt*0.6);
-      ctx.beginPath(); ctx.arc(sb.x,sb.y,12+_re*300,0,Math.PI*2); ctx.stroke();
-    }
-    // 3) tia sáng bung ra mọi hướng (4 tia chính dài hơn hẳn)
-    for(let _r=0;_r<16;_r++){
-      const _ra=(Math.PI*2/16)*_r+0.2;
-      const _long=(_r%4===0)?1.35:0.85;
-      const _r0=18+_sbE*70*_long, _r1=_r0+(30+_sbE*210)*_long;
-      ctx.globalAlpha=Math.max(0,1-_sbT)*0.8;
-      ctx.strokeStyle=(_r%4===0)?'#fff8dc':'#ffca28';
-      ctx.lineWidth=(_r%4===0?6:3)*(1-_sbT*0.7);
-      ctx.beginPath();
-      ctx.moveTo(sb.x+Math.cos(_ra)*_r0, sb.y+Math.sin(_ra)*_r0);
-      ctx.lineTo(sb.x+Math.cos(_ra)*_r1, sb.y+Math.sin(_ra)*_r1);
-      ctx.stroke();
-    }
-    // 4) lõi sáng trung tâm phình rồi tắt
-    ctx.globalAlpha=Math.max(0,1-_sbT*1.6);
-    const _cr=ctx.createRadialGradient(sb.x,sb.y,0,sb.x,sb.y,40+_sbE*120);
-    _cr.addColorStop(0,'rgba(255,255,255,1)');
-    _cr.addColorStop(0.35,'rgba(255,214,0,0.75)');
-    _cr.addColorStop(1,'rgba(255,23,68,0)');
-    ctx.fillStyle=_cr;
-    ctx.beginPath(); ctx.arc(sb.x,sb.y,40+_sbE*120,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
+  // ===== ☭❄️ STALIN CAT: gió tuyết xoáy 2s lúc búa chạm liềm + sóng tuyết nổ (js/stalin-fx.js; sàn tuyết vẽ ở lớp sàn, tuyết rơi ở _slxDrawOver) =====
+  for(const _sc of stalinCharges) _slxChargeDraw(_sc);
+  for(let _sbi=stalinBlasts.length-1; _sbi>=0; _sbi--){ const sb=stalinBlasts[_sbi]; sb.life--; if(sb.life<=0){ stalinBlasts.splice(_sbi,1); continue; } _slxBlastDraw(sb); }
   // ===== 🍎 APPLE CAT: táo nảy khắp sân, va trúng địch gây 50 dame =====
   for(let i=apples.length-1;i>=0;i--){
     const ap=apples[i];
@@ -3090,7 +2921,7 @@ function loop(){
         if(!ap._hitCDs) ap._hitCDs={};
         // ⏱️ hồi chiêu gắn RIÊNG trên từng quả (ap._hitCDs) — mỗi quả 1 đồng hồ, không tính chung giữa các quả
         ap._hitCDs[hitKey] = ap._garyEarth ? 6 : 30; // 🌍 Gary: 0.1s trước khi hút tiếp phe này; 🍎 táo thường: 0.5s mỗi quả (trước là 0.75s)
-        spawnParticles(ap.x,ap.y,'#e53935',8);
+        if(ap._stalinSickle) _slxCut(f.x,f.y,_apKAng,f.size); else spawnParticles(ap.x,ap.y,'#e53935',8);
         addShake(3,5);
         if(ap._stalinSickle) playSample('stalin_sickle_hit',0.8);
         else (ap.dmg<=50?playSample('hit_light',0.15):ap.dmg<150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); // tiếng theo mức dame, đồng bộ với hệ thống chung
@@ -3111,7 +2942,7 @@ function loop(){
           ap.vx=-Math.cos(_apKAng2)*_apBSpd2; ap.vy=-Math.sin(_apKAng2)*_apBSpd2;
           if(!ap._hitCDs) ap._hitCDs={};
           ap._hitCDs[hitKey] = ap._garyEarth ? 6 : 30;   // cùng nhịp với nhánh fighter: 🌍 Gary 0.1s, 🍎 táo 0.5s mỗi quả
-          spawnParticles(ap.x,ap.y,'#e53935',8);
+          if(ap._stalinSickle) _slxCut(s.x,s.y,_apKAng2,s.size); else spawnParticles(ap.x,ap.y,'#e53935',8);
           addShake(3,5);
           if(ap._stalinSickle) playSample('stalin_sickle_hit',0.8);
           else (ap.dmg<=50?playSample('hit_light',0.15):ap.dmg<150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35));
@@ -3130,7 +2961,7 @@ function loop(){
     ctx.translate(ap.x,ap.y);
     ctx.rotate(ap.rot||0);
     // quả trái đất của Gary phải TRÒN → qua _emojiSpriteFit (xem lý do ở đó). Táo của Apple Cat giữ nguyên như cũ.
-    if(ap._stalinSickle && STALIN_SICKLE_IMG.complete && STALIN_SICKLE_IMG.naturalWidth>0) ctx.drawImage(STALIN_SICKLE_IMG, -_apS,-_apS,_apS*2,_apS*2);
+    if(ap._stalinSickle && STALIN_SICKLE_IMG.complete && STALIN_SICKLE_IMG.naturalWidth>0) _slxLiem(ap,_apS), ctx.drawImage(STALIN_SICKLE_IMG, -_apS,-_apS,_apS*2,_apS*2);
     else ctx.drawImage((ap._garyEarth?_emojiSpriteFit:_emojiSprite)(ap.emoji||'🍎',200), -_apS,-_apS,_apS*2,_apS*2);
     ctx.restore();
   }

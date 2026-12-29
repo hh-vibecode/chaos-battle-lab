@@ -113,9 +113,8 @@ function _spawnMusicNoteFx(x,y,size){
   musicNoteFx.push({x,y,life:26,maxLife:26,notes,dots,sticks});
 }
 // ☭ STALIN CAT — búa chạm liềm KHÔNG gây dame nữa: nó MỞ RA DOMAIN phủ kín sân, kéo dài TỚI HẾT TRẬN.
-// Trong domain: cả sân sáng lấp lánh, mọi địch (meme lẫn triệu hồi) cháy liên tục 20 HP/s, Stalin thu búa
+// Trong domain: cả sân là MÙA ĐÔNG (js/stalin-fx.js), mọi địch (meme lẫn triệu hồi) lạnh cắn 20 HP/s + chậm dần 3 → 5 → 10% mỗi giây tới khi đóng băng, Stalin thu búa
 // nhanh hơn 2s, lưỡi liềm xoay nhanh hơn 50%. Chủ vẫn được hồi 100 HP ngay lúc mở. Xem _slDomainTick().
-const SL_DOMAIN_FADE = 30; // 0.5s sáng lên dần lúc vừa mở (domain KHÔNG có thời hạn — xem _slDomainTick)
 // ☭ nhạc lúc búa chạm liềm: bật ngay lúc CHẠM (đầu 2s nạp sáng), LẶP cho tới khi hết trận hoặc thoát ra menu
 // (dừng trong stopAllBattleMusic như mọi nhạc nền khác — xem quy ước "mọi âm thanh phải tắt sạch khi ra menu").
 let _slDomainMusic = null;
@@ -134,12 +133,11 @@ function _slStartDomainMusic(){
   }catch(e){ _slDomainMusic=null; }
 }
 function _slExplode(owner, x, y){
-  stalinBlasts.push({x,y,life:22,maxLife:22});
+  stalinBlasts.push({x,y,life:SLX.NO_T,maxLife:SLX.NO_T});   // ❄️ sóng tuyết nổ (js/stalin-fx.js)
   addShake(10,16);
   playSample('stalin_hammer_hit',1.0);   // ☭ tiếng búa nện (thay tiếng sét)
-  spawnParticles(x,y,'#ffd700',16,false,true);
-  spawnParticles(x,y,'#ff1744',10,false,true);
   if(owner && !owner.dead){
+    owner._slxCx=x; owner._slxCy=y;   // tuyết lan từ chỗ này
     owner.hp=Math.min(owner.maxHp,owner.hp+100);
     owner._slDomainT=Math.max(owner._slDomainT||0, 1);   // >0 = domain đang mở; giá trị là SỐ TICK ĐÃ MỞ
   }
@@ -152,10 +150,13 @@ function _slDropWait(f){ return (f && f._slDomainT>0) ? 60 : 180; }
 function _slDomainTick(f){
   if(!(f._slDomainT>0)) return;
   f._slDomainT++;   // đếm LÊN, không có hạn: domain kéo dài tới khi hết trận (fighters bị dựng lại là tự mất)
-  const _mark=(u)=>{ u.burn=Math.max(u.burn||0,40); u._burnDmg=10; u._burnSrc=f; }; // 10 dame / nhịp 0.5s = 20 HP/s
-  for(const e of fighters){ if(e.team!==f.team && !e.dead) _mark(e); }
+  // ❄️ (anh 29/12) domain = MÙA ĐÔNG: lạnh cắn 10 dame / 0.5s (= 20 HP/s, đúng số cũ của lửa) + chậm dần 3 → 5 → 10% tốc tối đa mỗi giây (_slColdOf), mất đủ 100% thì ĐÓNG BĂNG đứng im
+  _slxDomTick(f);
+  const _hit=f._slDomainT%30===0, _bang=_slColdFull(f);
+  const _mark=(u)=>{ if(_bang) _slFreeze(u); if(_hit) u.takeDamage(SLX.DOT, f, false, true, '❄️', null, true); };
+  for(const e of [...fighters]){ if(e.team!==f.team && !e.dead && !(typeof _sdGone==='function' && _sdGone(e))) _mark(e); }
   for(const _arr of _hpSummonArrays()){
-    for(const s of _arr){ if(s.team!==f.team && !s.dead && s.hp>0) _mark(s); }
+    for(const s of [..._arr]){ if(s.team!==f.team && !s.dead && s.hp>0) _mark(s); }
   }
 }
 // ☭ có Stalin nào đang mở domain không (dùng cho phần vẽ sân lấp lánh + tốc xoay của liềm)
@@ -170,7 +171,7 @@ function _slDomainOwner(){
 // (tự bay ngược về chủ kiểu Mjolnir) → chạm chủ → 'held'. Gọi mỗi tick, KHÔNG phụ thuộc choáng (giống _cvSaberFlightTick).
 function _slHammerTick(f){
   if(f.type!=='stalincat' || f.dead) return;
-  _slDomainTick(f);
+  _slDomainTick(f); _slxHamTick(f);
   // ⏱️ liềm vào sân trễ 1s và bay VÀO TỪ MỘT GÓC XA, không đẻ ngay dưới chân Stalin (đẻ tại chỗ thì nó chạm
   // luôn quả búa vừa quăng → nổ chiêu kết hợp ngay giây đầu trận).
   if(f._slSickleT>0){
@@ -182,7 +183,6 @@ function _slHammerTick(f){
       const _slSpd=(3+Math.random()*2)*1.15;
       apples.push({ x:_cx, y:_cy, vx:Math.cos(_cAng)*_slSpd, vy:Math.sin(_cAng)*_slSpd,
         size:37.5, team:f.team, dmg:40, owner:f, rot:0, _hitCDs:{}, _stalinSickle:true });
-      spawnParticles(_cx,_cy,'#c62828',8);
     }
   }
   if(f._slHammerState==='flying'){
@@ -198,7 +198,7 @@ function _slHammerTick(f){
     if(f._slHammerRefl){ const sm=f._slHammerRefl;
       if(Math.hypot(f.x-f._slHammerX,f.y-f._slHammerY)<f.size+18){
         f.takeDamage(100, sm.dead?{team:sm.team,x:f._slHammerX,y:f._slHammerY}:sm); playSample('stalin_hammer_hit',0.9);
-        spawnParticles(f._slHammerX,f._slHammerY,'#8d6e63',8); addShake(5,8);
+        _slxHit(f._slHammerX,f._slHammerY,Math.atan2(f._slHammerVY,f._slHammerVX),f.size); addShake(5,8);
         f._slHammerRefl=null; f._slHammerState='dropped'; f._slHammerDropT=_slDropWait(f); }
       return;
     }
@@ -208,12 +208,11 @@ function _slHammerTick(f){
         if(_smCanParry(en)){ const sp=Math.hypot(f._slHammerVX,f._slHammerVY)*1.15, b=_smAimBack(en,f,f._slHammerX,f._slHammerY,sp);
           f._slHammerVX=b.vx; f._slHammerVY=b.vy; f._slHammerRefl=en; _smParryFx(en,f._slHammerX,f._slHammerY); return; }
         en.takeDamage(100, f);
-        { const _slHitV=getLibVfxImg('chidori'); if(_slHitV) playVFX(_slHitV, en.x, en.y, Math.atan2(en.y-f._slHammerY,en.x-f._slHammerX), en.size*3.6, null, {durFrames:20, follow:en}); }
+        _slxHit((en.x+f._slHammerX)/2, (en.y+f._slHammerY)/2, Math.atan2(f._slHammerVY,f._slHammerVX), en.size);   // ⭐ đóng dấu sao nung
         playSample('stalin_hammer_hit',0.9);
         { const _kAng=Math.atan2(en.y-f._slHammerY, en.x-f._slHammerX); // đẩy lùi theo hướng búa bay tới
           en.vx=Math.cos(_kAng)*14; en.vy=Math.sin(_kAng)*14; }
         if(Math.random()<0.10 && en.stun<=0){ en.stun=60; playSound('stun'); }
-        spawnParticles(f._slHammerX,f._slHammerY,'#8d6e63',8);
         addShake(5,8);
         f._slHammerState='dropped'; f._slHammerDropT=_slDropWait(f);
         return;
@@ -224,12 +223,11 @@ function _slHammerTick(f){
         if(s.team===f.team||s.dead||s.hp<=0) continue;
         if(Math.hypot(s.x-f._slHammerX,s.y-f._slHammerY)<s.size+18){
           s.takeDamage(100, f);
-          { const _slHitV2=getLibVfxImg('chidori'); if(_slHitV2) playVFX(_slHitV2, s.x, s.y, Math.atan2(s.y-f._slHammerY,s.x-f._slHammerX), s.size*3.6, null, {durFrames:20, follow:s}); }
+          _slxHit((s.x+f._slHammerX)/2, (s.y+f._slHammerY)/2, Math.atan2(f._slHammerVY,f._slHammerVX), s.size);
           playSample('stalin_hammer_hit',0.9);
           { const _kAng2=Math.atan2(s.y-f._slHammerY, s.x-f._slHammerX); // đẩy lùi theo hướng búa bay tới
             s.vx=Math.cos(_kAng2)*14; s.vy=Math.sin(_kAng2)*14; }
           if(Math.random()<0.10 && s.stun<=0){ s.stun=60; playSound('stun'); }
-          spawnParticles(f._slHammerX,f._slHammerY,'#8d6e63',8);
           addShake(5,8);
           f._slHammerState='dropped'; f._slHammerDropT=_slDropWait(f);
           return;
@@ -240,7 +238,6 @@ function _slHammerTick(f){
     f._slHammerDropT=Math.max(0,(f._slHammerDropT||0)-1);
     if(Math.hypot(f.x-f._slHammerX,f.y-f._slHammerY)<f.size+14){
       f._slHammerState='held';
-      spawnParticles(f.x,f.y,'#8d6e63',6);
       return;
     }
     if(f._slHammerDropT<=0){
@@ -252,7 +249,7 @@ function _slHammerTick(f){
     const _rdx=f.x-f._slHammerX, _rdy=f.y-f._slHammerY, _rd=Math.hypot(_rdx,_rdy)||1;
     f._slHammerRot=Math.atan2(_rdy,_rdx);
     if(f._slHammerReturnT<=0 || _rd<24){
-      f._slHammerState='held'; spawnParticles(f.x,f.y,'#8d6e63',6);
+      f._slHammerState='held';
     } else {
       const _rspd=_rd/(f._slHammerReturnT+1); // chia đều quãng đường còn lại cho số tick còn lại → về đúng trong 0.7s kể cả khi Stalin đang di chuyển
       f._slHammerX+=(_rdx/_rd)*_rspd; f._slHammerY+=(_rdy/_rd)*_rspd;

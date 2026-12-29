@@ -593,5 +593,5 @@ function spawnHitImpact(x, y, sz, vfxName, att){
 // nhưng không đứng hình tuyệt đối"). Sàn 0.02 (2% tốc gốc) chỉ để tránh số học/vật lý gặp trị quá nhỏ.
 const MLEM_FREEZE_P=0.10, MLEM_FREEZE_T=60;   // 🧊 Mlem Cat: 10% đóng băng địch 1s mỗi cú liếm trúng
 // 👻 đang bị Giám Ngục (ma đen Scared Dog) hút: chậm dồn theo nhịp dame (10%, 15%, 20%... tối đa 90%) — KHÔNG hiện VFX làm chậm
-function _soulSlowMul(u){ return (u && u._soulT>0) ? 1-Math.min(0.9,u._soulSlow||0) : 1; }
+function _soulSlowMul(u){ return ((u && u._soulT>0) ? 1-Math.min(0.9,u._soulSlow||0) : 1)*_slColdMul(u); }   // ❄️ × mùa đông của Stalin Cat (meme + mọi quân triệu hồi, js/stalin-fx.js)
 function _mlemSlowMul(f){ const n=f._mlemStacks||0; return n>0 ? Math.max(0.02, Math.pow(0.95,n)) : 1; }

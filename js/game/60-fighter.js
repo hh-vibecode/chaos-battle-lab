@@ -5673,6 +5673,8 @@ class Fighter {
     } else if(this.type==='bruceleecat' && KF_V[0].naturalWidth){ const _ki=_kfFrame(this); img=KF_V[_ki].naturalWidth?KF_V[_ki]:KF_V[0];   // 🥋 khung clip khớp tiếng
     } else if(this.type==='azel' && AZ_V[0].naturalWidth){ const _zi=_azFrame(this); img=AZ_V[_zi].naturalWidth?AZ_V[_zi]:AZ_V[0];   // 🎧 chạy vòng 30 khung múa tay
     } else if(this.type==='gigachad' && this._gt){ img=TG_BLANK;   // 🗿 Titan vẽ riêng (_gtDraw) — thân thường trong suốt, thanh máu vẫn vẽ như cũ
+    } else if(_slxAoOn(this)){   // 🧥 Stalin Cat mở domain: áo choàng dạ + mũ lông
+      img=SLX_AO;
     } else if(this.type==='boxingcat' && BX_FR[0].naturalWidth){
       // 🥊 đang đấm khởi động: chạy vòng 9 khung (~7.5 khung/giây) · nghỉ: đứng ở khung 1
       // chạy HẾT 1 vòng: bộ đếm riêng bắt đầu từ khung 1 khi khởi động; hết khởi động (đấm/nghỉ) thì vẫn chạy tiếp cho tròn vòng rồi mới đứng ở khung 1
@@ -6089,8 +6091,9 @@ class Fighter {
       else if(!((this._mlemFreezeT||0)>0) && _isSlowedU(this) && !_lcRibbon && !_fanBall){
         ctx.save(); ctx.globalAlpha=0.2; ctx.drawImage(_slowTint(img), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh); ctx.restore();
       }
+      if(!_lcRibbon && !_fanBall) _slxFrost(this,img,_sx,_sy,_sw,_sh,dw,dh);   // 🥶 vỏ băng dâng dần theo phần tốc đã mất trong mùa đông của Stalin Cat
       // 🧊 bị Mlem Cat đóng băng: cả thân xanh buốt (phủ bản tô màu băng lên đúng hình avatar)
-      if((this._mlemFreezeT||0)>0 && !_lcRibbon && !_fanBall){
+      if((this._mlemFreezeT||0)>0 && !this._slIce && !_lcRibbon && !_fanBall){
         ctx.save(); ctx.globalAlpha=Math.min(1,this._mlemFreezeT/8)*0.9;       // tan dần trong 8 tick cuối
         ctx.drawImage(_iceMask(img), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh);
         const _ir=_iceRim(img), _kx=dw/_sw, _ky=dh/_sh;                     // viền băng: cùng tỉ lệ, nới đúng phần pad
@@ -7601,18 +7604,19 @@ class Fighter {
       // ảnh gốc: đầu búa (đầu to) nằm ở góc trên-phải, cán (đầu nhỏ) ở góc dưới-trái, trục cán→đầu lệch khoảng -59.5°
       // (đo bằng PCA trên pixel alpha thật của ảnh, KHÔNG áng chừng bằng mắt) — bù góc này (+1.038 rad) để rotate(0) = đầu búa chỉ ngang phải.
       const _hFwd=1.038;
+      _slxHamTrail(this,_hs);   // 🔥 vệt thép nung kéo sau búa
       if(this._slHammerState==='flying' || this._slHammerState==='returning'){
         ctx.save();
         ctx.translate(this._slHammerX, this._slHammerY);
         ctx.rotate((this._slHammerRot||0) + _hFwd);
-        ctx.drawImage(STALIN_HAMMER_IMG, -_hs/2, -_hs/2, _hs, _hs);
+        ctx.drawImage(STALIN_HAMMER_IMG, -_hs/2, -_hs/2, _hs, _hs); _slxHamHot(this,_hs);
         ctx.restore();
       } else if(this._slHammerState==='dropped'){
         ctx.save();
         ctx.globalAlpha=0.95;
         ctx.translate(this._slHammerX, this._slHammerY);
         ctx.rotate(_hFwd); // nằm ngang trên đất
-        ctx.drawImage(STALIN_HAMMER_IMG, -_hs/2, -_hs/2, _hs, _hs);
+        ctx.drawImage(STALIN_HAMMER_IMG, -_hs/2, -_hs/2, _hs, _hs); _slxHamHot(this,_hs);
         ctx.restore();
       } else {
         // cầm trong tay: đặt ở tầm TAY (dưới đầu, sát thân) chứ không phải ngang mặt, và cầm CHÉO lên — đầu búa
@@ -7621,7 +7625,7 @@ class Fighter {
         ctx.save();
         ctx.translate(this.x + (shouldFaceLeft?-1:1)*this.size*0.55, this.y + this.size*0.3);
         ctx.rotate(_heldRad + _hFwd);
-        ctx.drawImage(STALIN_HAMMER_IMG, -_hs*0.42, -_hs*0.42, _hs*0.84, _hs*0.84);
+        ctx.drawImage(STALIN_HAMMER_IMG, -_hs*0.42, -_hs*0.42, _hs*0.84, _hs*0.84); _slxHamHot(this,_hs*0.84);
         ctx.restore();
       }
     }

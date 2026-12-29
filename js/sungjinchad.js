@@ -126,7 +126,7 @@ function _sjBuoc(f, B) {
   if (B.hx == null) { const a = Math.random() * Math.PI * 2; B.hx = Math.cos(a); B.hy = Math.sin(a); }   // hướng đầu trận: theo seed
   for (const o of [...fighters, ..._summonFoes(f.team), ...sjSh]) { if (o === f || o.dead || !(o.hp > 0) || (typeof _sdGone === 'function' && _sdGone(o))) continue; const dx = o.x - f.x, dy = o.y - f.y, d = Math.hypot(dx, dy) || 1; if (d > r + (o._bodyR || o.size || 20) + 2) continue;
     const n = (B.hx * dx + B.hy * dy) / d; if (n > 0) { B.hx -= 2 * n * dx / d; B.hy -= 2 * n * dy / d; } }   // chạm thân: nảy ra
-  const v = ((B.ar > 0 ? 0 : SJ.STEP * Math.exp(-B.poseT / 4.5) / 5) + SJ.WALK * Math.max(0, Math.min(1, (B.poseT - 7) / 9))) * u; f.x += B.hx * v; f.y += B.hy * v;
+  const v = ((B.ar > 0 ? 0 : SJ.STEP * Math.exp(-B.poseT / 4.5) / 5) + SJ.WALK * Math.max(0, Math.min(1, (B.poseT - 7) / 9))) * u * _soulSlowMul(f); f.x += B.hx * v; f.y += B.hy * v;
   let w = 0; if (f.x < r) { f.x = r; B.hx = Math.abs(B.hx); w = 1; } else if (f.x > W - r) { f.x = W - r; B.hx = -Math.abs(B.hx); w = 1; }
   if (f.y < r) { f.y = r; B.hy = Math.abs(B.hy); w = 2; } else if (f.y > H - r) { f.y = H - r; B.hy = -Math.abs(B.hy); w = 2; }
   if (w) { playSample('wall_bump', WALL_SND_VOL);

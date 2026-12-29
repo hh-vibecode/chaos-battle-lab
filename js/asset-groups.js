@@ -890,6 +890,7 @@ window.ASSET_GROUP={
 "assets/img/stalincat/STALIN_HAMMER_IMG.webp": "stalincat",
 "assets/img/stalincat/STALIN_SICKLE_IMG.webp": "stalincat",
 "assets/img/stalincat/STALIN_CROSS_IMG.webp": "stalincat",
+"assets/img/stalincat/STALIN_COAT_IMG.webp": "stalincat",
 "assets/img/cheems/CHEEMS_MALLET_IMG.webp": "cheems",
 "assets/img/aliencat/ALIENCAT_AVATAR_IMG.webp": "aliencat",
 "assets/img/uiacat/UIACAT_AVATAR_IMG.webp": "uiacat",

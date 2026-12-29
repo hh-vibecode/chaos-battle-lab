@@ -140,7 +140,7 @@ function _popRingFxDraw(){
     ctx.save(); ctx.globalAlpha*=1-q; const r=f.w*(0.7+0.55*q); ctx.lineWidth=f.w*0.26*(1-q); ctx.strokeStyle='#a3242b'; ctx.beginPath(); ctx.ellipse(f.x,f.y,r,r*0.9,0,0,Math.PI*2); ctx.stroke(); ctx.restore(); }   // rồi POP: 1 vòng đỏ phẳng
   for(const f of fighters) if(f.type==='popcat' && !f.dead && f._popN) _popCountDraw(f); }
 // 👣 số POP dưới chân: nảy mỗi phát, nóng dần trắng → vàng → đỏ
-function _popCountDraw(f){ const k=_popHeat(f), age=tick-(f._popLastN||0), b=age<8?1+0.35*(1-age/8):1, u=W/480, fs=(13+7*k)*u*b, y=_footY(f)+7*u, txt=f._popN+' POP';
+function _popCountDraw(f){ if(stalinCharges.length) return; const k=_popHeat(f), age=tick-(f._popLastN||0), b=age<8?1+0.35*(1-age/8):1, u=W/480, fs=(13+7*k)*u*b, y=_footY(f)+7*u, txt=f._popN+' POP';
   ctx.save(); ctx.font=`900 ${fs}px Anton, Impact, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=fs*0.26; ctx.strokeStyle='#1a0d0d'; ctx.strokeText(txt,f.x,y); ctx.fillStyle=k<0.3?'#ffffff':k<0.65?'#ffd23f':'#ff4a3d'; ctx.fillText(txt,f.x,y); ctx.restore(); }
 // 😮 ảnh há mồm theo độ nóng: mồm gốc phóng to dần (5 nấc, dựng 1 lần), cắt theo thân nên không tràn ra ngoài mặt
 function _popFace(f,im){ const lv=(f._popCoughT||0)>0?4:Math.round(_popHeat(f)*4), hole=POP_IMG.HOLE; if(!lv || !im.naturalWidth || !hole.naturalWidth || im.naturalWidth!==1024) return im;
