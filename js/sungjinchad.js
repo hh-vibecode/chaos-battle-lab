@@ -56,7 +56,7 @@ function _sjTick(f) { const B = _sjS(f);
   const cc = _sjCc(f);
   if (cc && !B.ccWas && B.embCd <= 0 && !_sjKo()) _sjQue(f, B, true);
   B.ccWas = cc;
-  B.stN = (f.stun || 0) > 0 && !((f._jtStopT || 0) > 0) && !((f._nlPauseT || 0) > 0) ? (B.stN || 0) + 1 : 0;   // (anh 29/12 "lúc choáng là mất nửa điểm aura chứ") choáng ngắn NỐI NHAU (Berserk gầm) cũng là choáng
+  B.stN = B.rk >= 5 && (f.stun || 0) > 0 && !((f._jtStopT || 0) > 0) && !((f._nlPauseT || 0) > 0) ? (B.stN || 0) + 1 : 0;   // (anh 29/12 "lúc choáng là mất nửa điểm aura chứ") choáng ngắn NỐI NHAU (Berserk gầm), chỉ tính lúc lãnh địa đang mở (không thì lãnh địa chẳng bao giờ kịp mở), cũng là choáng
   { const st = (f.stun || 0) >= _sjT(SJ.STUN_S) || B.stN >= _sjT(SJ.STUN_CH_S); if (st && !B.stWas && !cc && B.embCd <= 0 && !_sjKo()) _sjQue(f, B, false); B.stWas = (f.stun || 0) > 0 && (B.stWas || st); }
   if (cc || (f.stun || 0) > 0 || (f._jtStopT || 0) > 0 || (typeof battleFreezeTimer !== 'undefined' && battleFreezeTimer > 0)) return;
   if (B.emb > 0) { B.emb--; return; }   // đang phủi áo cho đỡ quê: chưa farm lại
@@ -190,6 +190,12 @@ const SJ_FS = `uniform sampler2D src; uniform float t,sd,al,sg; void main(){
   float lu=dot(c.rgb,vec3(.3,.59,.11)); vec3 th=mix(vec3(.018,.006,.045),vec3(.27,.12,.55),smoothstep(.3,1.,lu)*.62)+vec3(.62,.30,1.)*rim; th+=step(1.5,sg)*vec3(.24,.13,.45)*smoothstep(.12,.72,lu); th=mix(th,c.rgb*1.06+vec3(.60,.34,1.)*rim*.95,step(.5,sg)*(1.-step(1.5,sg)));   // 1 = lính (giữ đúng màu vẽ) · 2 = meme đã thua (nâng nét mặt cho nhận ra)
 
   vec3 lua=mix(vec3(.05,.01,.12),vec3(.52,.22,1.),f*f); float a=max(c.a,f*.9); vec3 col=mix(lua,th,c.a); gl_FragColor=vec4(min(col,vec3(1.))*a*al,a*al); }`;
+// (anh 29/12 "bóng gì đây má, xài form nguyên bản hoặc biến hình nguyên bản ấy") bóng bị rút = ẢNH GỐC của meme (đang biến hình thì ảnh ĐỨNG của dạng đó), không lấy dáng đang ra đòn
+function _sjGoc(o, L) { const i = o.slotIdx, av = typeof avatarImgs !== 'undefined' ? avatarImgs[i] : null, rg = typeof rageAvatarImgs !== 'undefined' ? rageAvatarImgs[i] : null;
+  if (L.img === av || (rg && L.img === rg)) return L;
+  const gk = o.type === 'gigachadcat' && typeof _gkGiga === 'function' && _gkGiga(o) ? GK_FR[0] : null, im = gk || av; if (!_sjImgOk(im)) return L;
+  const c = im._crop || { sx: 0, sy: 0, sw: im.naturalWidth, sh: im.naturalHeight }, sz = o.size || 40, K = gk && L.sh > 0 && GK_FR.includes(L.img) ? L.dh / L.sh : Math.min(sz * 2.5 / c.sh, sz * 2.7 / c.sw);
+  return { img: im, sx: c.sx, sy: c.sy, sw: c.sw, sh: c.sh, dw: c.sw * K, dh: c.sh * K, fl: false }; }
 // chụp hình con địch lúc rơi bóng (từ đúng khung đang vẽ), chừa mép cho lửa bóng
 function _sjSnap(s) { if (s.snap) return s.snap;
   if (s.q != null) { const Q = _sjQuan(), im = Q[s.q % Q.length]; if (!_sjImgOk(im)) return null;
@@ -199,10 +205,10 @@ function _sjSnap(s) { if (s.snap) return s.snap;
     const w0 = im.naturalWidth, h0 = im.naturalHeight, K = Math.min(s.f.size * 2.5 / h0, s.f.size * 2.7 / w0);   // ảnh gốc → cỡ trên sân
     if (!im._sjSn) { const k = 260 / Math.max(w0, h0), p = 60, cv = document.createElement('canvas'); cv.width = Math.round(w0 * k + p * 2); cv.height = Math.round(h0 * k + p * 2); cv.getContext('2d').drawImage(im, p, p, w0 * k, h0 * k); im._sjSn = { cv, k }; }
     const S = im._sjSn; return (s.snap = { cv: S.cv, w: S.cv.width / S.k * K, h: S.cv.height / S.k * K, body: h0 * K, sg: 2 }); }
-  const L = s.src && s.src._lastSprite; if (!L || !L.img || !(L.dw > 0) || !(L.dh > 0)) return null;
+  let L = s.src && s.src._lastSprite; if (!L || !L.img || !(L.dw > 0) || !(L.dh > 0)) return null; L = _sjGoc(s.src, L);
   const k = 260 / Math.max(L.dw, L.dh), w = L.dw * k, h = L.dh * k, p = 60, cv = document.createElement('canvas'); cv.width = Math.round(w + p * 2); cv.height = Math.round(h + p * 2);
   try { cv.getContext('2d').drawImage(L.img, L.sx, L.sy, L.sw, L.sh, p, p, w, h); } catch (e) { return null; }
-  return (s.snap = { cv, w: cv.width / k, h: cv.height / k, body: L.dh, fl: !!(L.fl || L.flip) }); }
+  return (s.snap = { cv, w: cv.width / k, h: cv.height / k, body: L.dh, sg: 2, fl: !!(L.fl || L.flip) }); }
 function _sjShadow(s) { const P = _sjSnap(s); if (!P) return; const u = _sjU(), wT = _sjT(SJ.WAIT_S), rT = _sjT(s.tam ? SJ.LD_RISE_S : SJ.RISE_S); if (s.ph === 'rut') { _sjRutVe(s, P); return; }
   const up = s.ph === 'wait' ? 0 : s.ph === 'rise' ? _sjEz(s.t / rT) : 1, al = s.ph === 'out' ? Math.max(0, 1 - s.t / _sjT(0.4)) : 1, fy = s.y + P.body * 0.48;
   const pool = s.ph === 'wait' ? _sjEz(s.t / wT) : s.ph === 'rise' ? 1 : 0.55;

@@ -212,7 +212,7 @@ function _selSideRender(slot){
   const el=document.getElementById('selSide'+slot); if(!el) return;
   const idx=picks[slot]; if(idx===null || !roster[idx]){ el.classList.remove('show'); el.innerHTML=''; return; }
   const ch=roster[idx], k=ch.charKey, def=CHAR_DEFS[k]||CHAR_DEFS.huhcat;
-  const facesLeft=(k==='morsecat'||k==='ninjacat'||k==='poordog'||k==='saiyanmarmot'||k==='breadcat'||ch.facing==='left'), flip=slot===0?facesLeft:!facesLeft;   // P1 nhìn sang PHẢI, P2 nhìn sang TRÁI
+  const facesLeft=(k==='morsecat'||k==='ninjacat'||k==='poordog'||k==='saiyanmarmot'||k==='breadcat'||k==='gigachadcat'||ch.facing==='left'), flip=slot===0?facesLeft:!facesLeft;   // P1 nhìn sang PHẢI, P2 nhìn sang TRÁI
   const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const av=ch.avatarUrl?`<div class="sel-av-flip" style="transform:scaleX(${flip?-1:1})"><img src="${esc(ch.avatarUrl)}" alt=""></div>`:`<div class="sel-av-emoji">${def.emoji}</div>`;
   el.innerHTML=`<div class="sel-side-tag">${slot===0?'🔵 PLAYER 1':'🔴 PLAYER 2'}</div><div class="sel-av">${av}</div>

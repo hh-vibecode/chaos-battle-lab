@@ -5140,6 +5140,7 @@ class Fighter {
     // cho đúng ảnh này, không đụng gì tới facingDefault chung (avatar thường + đá song phi vẫn giữ nguyên).
     if(this.type==='chillguy' && this._cgUppercut && this.skill1AvatarTimer>0) facingLeft=!facingLeft;
     if(this.type==='doorbellchud' && DC_FR[0].naturalWidth) facingLeft=shouldFaceLeft;
+    if(this.type==='gigachadcat') facingLeft = _gkGiga(this) && (_gkFrame(this)===2 || _gkFrame(this)===4) ? shouldFaceLeft : !shouldFaceLeft;   // 😼 (anh 29/12 "sao gigacat nó cứ quay mặt đi") ảnh mèo gốc + đứng / nâng / bê nhìn sang TRÁI; riêng khung NÉM + SUPLEX quay sang PHẢI
     { const _fs=_fanSkillOf(this); if(_fs && _fs.noFlip) facingLeft=false; }   // ⭐ ảnh đại diện là CHỮ (chữ C của cinarmeydan): không lật gương, không thì đọc ngược
     if(this.type==='bibilabu' && this._bb && this._bb.blk>0){ const _u=(BB_BLOCK_T-this._bb.blk), _k=Math.min(1,_u/4)*Math.min(1,this._bb.blk/8); rotation+=-(facingLeft?-1:1)*0.38*_k; offY-=this.size*0.1*_k; }   // 🐕🛡️ giơ khiên = ẢNH GỐC nghiêng ngửa lên phía khiên (anh 27/11)
     if(this._gcm && this._gcm.ph==='on') facingLeft=!shouldFaceLeft;   // 🎤 khung nói: mặt mèo ở bên TRÁI ảnh, thân ở bên phải → mặt luôn hướng về phía địch
