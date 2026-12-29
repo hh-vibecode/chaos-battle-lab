@@ -198,10 +198,10 @@ function _sjPose0(f) { const B = f._sj; if (!B) return null; const c = _sjFL(f) 
 const SJ_FS = `uniform sampler2D src; uniform float t,sd,al,sg; void main(){
   float n=fbm(vec2(uv.x*6.+sd,uv.y*5.-t*2.)), m=fbm(vec2(uv.x*13.-sd,uv.y*9.-t*3.2)); vec2 w=vec2((n-.5)*.045,0.); vec4 c=texture2D(src,uv+w*.3);
   float mn=min(min(texture2D(src,uv+vec2(.014,0.)).a,texture2D(src,uv-vec2(.014,0.)).a),min(texture2D(src,uv+vec2(0.,.014)).a,texture2D(src,uv-vec2(0.,.014)).a)), rim=c.a*(1.-mn);
-  float f=0.; for(int i=1;i<8;i++){ float s=float(i); f=max(f,texture2D(src,uv+w*s*.55-vec2(0.,s*.024)).a*(1.-s/8.)); } f*=smoothstep(.36,.62,n*.6+m*.4);
+  float f=0.; for(int i=1;i<22;i++){ float s=float(i)/3.; f=max(f,texture2D(src,uv+w*s*.55-vec2(0.,s*.024)).a*(1.-s/8.)); } f*=smoothstep(mix(.36,.27,step(.5,sg)*(1.-step(1.5,sg))),.62,n*.6+m*.4);
   // (anh 29/12 "lính bóng tối màu đen như trong truyện, không tím"): thân đen tuyền, nét sáng trắng lạnh mảnh ở viền + chỗ bắt sáng, khói đen bốc lên
   float lu=dot(c.rgb,vec3(.3,.59,.11)), L=step(.5,sg)*(1.-step(1.5,sg)); vec3 bg=vec3(.80,.88,1.), th=vec3(.012,.013,.020)+bg*(.30*smoothstep(.25,1.,lu)+.24*step(1.5,sg)*smoothstep(.22,.9,lu))+bg*rim*.62;
-  th=mix(th,vec3(.012,.013,.020)+bg*(.95*smoothstep(.50,.92,lu)+rim*.60),L);   // 1 = lính (nét sáng của tranh giữ lại, bỏ màu) · 2 = meme đã thua (giữ nét mặt cho nhận ra)
+  float mL=min(min(texture2D(src,uv+w*.3+vec2(.0045,0.)).a,texture2D(src,uv+w*.3-vec2(.0045,0.)).a),min(texture2D(src,uv+w*.3+vec2(0.,.007)).a,texture2D(src,uv+w*.3-vec2(0.,.007)).a)); th=mix(th,c.rgb+bg*c.a*(1.-mL)*(.34+.40*n),L);   // 1 = lính (tranh đã đen sẵn, chỉ mắt + vũ khí sáng: tools/x/linh-bong-den.py; viền mảnh) · 2 = meme đã thua (giữ nét mặt cho nhận ra)
   float a=max(c.a,f*.82); vec3 col=mix(vec3(.010,.011,.018)+bg*.10*f*(1.-f),th,c.a); gl_FragColor=vec4(min(col,vec3(1.))*a*al,a*al); }`;
 // (anh 29/12 "bóng gì đây má, xài form nguyên bản hoặc biến hình nguyên bản ấy") bóng bị rút = ẢNH GỐC của meme (đang biến hình thì ảnh ĐỨNG của dạng đó), không lấy dáng đang ra đòn
 function _sjGoc(o, L) { const i = o.slotIdx, av = typeof avatarImgs !== 'undefined' ? avatarImgs[i] : null, rg = typeof rageAvatarImgs !== 'undefined' ? rageAvatarImgs[i] : null;
@@ -265,11 +265,14 @@ const SJ_SAN_FS = `uniform sampler2D src; uniform vec2 res,c; uniform float R,A,
 // ⬛ LÃNH ĐỊA (anh 29/12 "khó nhìn quá", "nó cứ di chuyển theo Jinwoo", "vừa phải mà vẫn ngầu", "tham khảo trong truyện"): như truyện, cái bóng của hắn loang ra sàn 1 lần rồi ĐỨNG YÊN (tâm khoá ở chỗ hắn mở, B.ldC).
 //    Giữa sân phẳng, tối vừa, không vân chạy, không đập theo nhạc → meme, lính, thanh máu nổi rõ. Chất ngầu dồn ra mép: bóng đen bò vào, trong đó là những cặp mắt của đạo quân bóng.
 const SJ_LD_FS = `uniform sampler2D src; uniform vec2 c; uniform float asp,rad,t,k,bt; float hh(float n){ return fract(sin(n*12.9898)*43758.5453); }
+  float hi(vec2 i){ return fract(sin(mod(i.x*127.+i.y*311.,1021.))*43758.5453); }   // băm trên SỐ NGUYÊN: fbm chung bị card đồ hoạ Mac làm tròn lệch giữa 2 ô → viền gãy vuông
+  float vi(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hi(i),hi(i+vec2(1.,0.)),f.x),mix(hi(i+vec2(0.,1.)),hi(i+vec2(1.,1.)),f.x),f.y); }
+  float bfm(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=a*vi(p); p=p*2.03+vec2(17.1,9.2); a*=.5; } return s; }
 void main(){ vec2 p=vec2(uv.x,1.-uv.y), q=vec2(p.x,p.y*asp), d=(p-c)*vec2(1.,asp); float r=length(d);
-  float n=fbm(p*vec2(5.,5.*asp)+vec2(0.,t*.10)), z=fbm(q*11.+vec2(4.,t*.22)), fr=rad+(n-.5)*.24+(z-.5)*.10, m=smoothstep(fr,fr-.015,r);
+  float n=bfm(p*vec2(5.,5.*asp)+vec2(0.,t*.10)), z=bfm(q*11.+vec2(4.,t*.22)), fr=rad+(n-.5)*.24+(z-.5)*.10, m=smoothstep(fr,fr-.015,r);
   vec3 s=texture2D(src,uv).rgb; float lu=dot(s,vec3(.3,.59,.11)); vec3 col=mix(vec3(lu),s,.45)*vec3(.66,.66,.73);
-  col*=1.-.16*smoothstep(.46,.62,fbm(vec2(atan(d.y,d.x)*2.6+3.,r*1.3-t*.05)))*smoothstep(.04,.30,r);   // vệt bóng toả từ tâm, rất nhẹ
-  float e=min(min(p.x,1.-p.x),min(q.y,asp-q.y)), H=.030+.115*smoothstep(.34,.74,fbm(q*5.+vec2(7.,t*.28)))*(.55+.45*z), b=smoothstep(H,H-.012,e), g=smoothstep(H+.07,H,e);
+  col*=1.-.16*smoothstep(.46,.62,bfm(vec2(atan(d.y,d.x)*2.6+3.,r*1.3-t*.05)))*smoothstep(.04,.30,r);   // vệt bóng toả từ tâm, rất nhẹ
+  float e=min(min(p.x,1.-p.x),min(q.y,asp-q.y)), H=.030+.115*smoothstep(.34,.74,bfm(q*5.+vec2(7.,t*.28)))*(.55+.45*z), b=smoothstep(H,H-.012,e), g=smoothstep(H+.07,H,e);
   col*=1.-.45*g; col=mix(col,vec3(.012,.011,.020),b); col+=vec3(.50,.42,.78)*smoothstep(.0055,0.,abs(e-H))*.60;   // bóng đen bò từ mép vào + 1 nét viền mảnh
   for(int i=0;i<12;i++){ float f=float(i), a=hh(f+1.), w=mod(f,4.), o=.026+.012*hh(f+9.), u1=(floor(f/4.)+.25+.5*a)/3.; vec2 E=w<1.?vec2(u1,o):w<2.?vec2(1.-o-.012,u1*asp):w<3.?vec2(u1,asp-o):vec2(o+.012,u1*asp);
     float bl=smoothstep(0.,.06,abs(fract(t*.13+hh(f+20.))-.5)-.03)*smoothstep(.0,.35,rad-1.-.3*a); vec2 v=q-E; v.x=abs(v.x)-.0125; v.y+=v.x*.38; float y=length(v/vec2(.0105,.0042*max(bl,.05))); col+=vec3(.82,.90,1.)*bl*(smoothstep(1.,.55,y)+.16*exp(-y*.55)); }   // mắt đạo quân bóng, chớp chậm lệch nhau
