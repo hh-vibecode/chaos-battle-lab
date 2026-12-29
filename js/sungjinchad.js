@@ -3,7 +3,7 @@
 //   (anh 28/12 "vẽ thêm các pose đi") + 6 dáng GPT vẽ từ ảnh gốc, khung 960×800 khớp chỗ tai với ảnh gốc: khoanh tay · che mặt · vuốt tóc · chỉnh cổ áo · quay lưng · đưa tay gọi bóng.
 //   Khung 10 tách nền → SJ_IDLE.
 // Hắn không đấm phát nào: chỉ đứng tạo dáng, BÓNG CỦA CHÍNH ĐỐI THỦ đánh thay. Bộ chiêu anh chốt 28/12:
-//   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: 4 phách nhạc = 2 phách đi liền mạch + 2 phách giật (vọt 1 bước, đổi dáng), theo nhịp nhạc (sj_beat = nhạc meme aura farming, 130 BPM). MỖI CÚ GIẬT +100 aura (GAIN), không giật thì không tăng.
+//   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: 4 phách nhạc = 2 phách đi liền mạch + 2 phách giật (vọt 1 bước, đổi dáng), theo nhịp nhạc (sj_beat, 130 BPM). MỖI CÚ GIẬT +100 aura (GAIN), không giật thì không tăng.
 //   • (anh 28/12 "bỏ tấn công bằng cằm đi, thế mới cân được") KHÔNG có đòn nào của chính hắn: mọi dame do bóng gây ra.
 //   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_KIEM · SJ_GIAO).
 //   • HẠNG E → S (anh 28/12): aura không bị tiêu, chỉ mất khi ăn đòn. D bóng chạy nhanh · C bóng đánh nhanh · B Arise 3.5s · A gọi 2 bóng / lần · S LÃNH ĐỊA: aura trùm cả sân chừng nào còn giữ hạng S, địch chậm lại, ARISE nâng cấp: bóng trồi lên LIÊN TỤC quanh địch (0.4s 1 con), cắn 1 phát rồi tan, con khác lên thay (anh 28/12). Mốc: SJ.RANK.
@@ -64,7 +64,7 @@ function _sjTick(f) { const B = _sjS(f);
   { const n = SJ_NAC[B.rk]; if (B.mus0 == null) { B.mus0 = tick; _sjNhac(B, n); } else if (n > B.nac) _sjNhac(B, n); }   // nhạc vào ngay, bị quê thì tắt rồi vào lại từ đầu; lên hạng là nhạc căng thêm 1 nấc
   const e = _sjMain(f); if (!e) return;
   if (Math.abs(e.x - f.x) > f.size * 0.35) f._sjF = e.x > f.x;   // quay mặt ra chỗ khác (địch đi ngang qua đầu thì không lật liên tục)
-  { const nh = 3600 / SJ.BPM, d = Math.max(0, tick - B.mus0 - 0.09 * nh), b = Math.floor(d / nh), i = b % 4, o = Math.floor(b / 4); B.gi = i < 2; B.pose = o * 2 + (B.gi ? i : 1); B.poseT = d - (B.gi ? b : o * 4 + 1) * nh; B.di4 = d / nh; }   // 4 phách nhạc: GIẬT (bass) · GIẬT (vỗ tay) · đi · đi. Đo sj_beat: mỗi ô 4 phách bass rơi phách 0, vỗ tay phách 1, đầu file trễ 0.09 phách. pose = số cú giật, poseT = khung từ cú giật gần nhất
+  { const nh = 3600 / SJ.BPM, d = Math.max(0, tick - B.mus0 - 0.09 * nh), b = Math.floor(d / nh), i = b % 4, o = Math.floor(b / 4); B.gi = i < 2; B.pose = o * 2 + (B.gi ? i : 1); B.poseT = d - (B.gi ? b : o * 4 + 1) * nh; B.di4 = d / nh; }   // 4 phách nhạc: GIẬT (bass) · GIẬT (vỗ tay) · đi · đi. Nhạc dựng cho phách rơi trễ 0.09 phách so với đầu file. pose = số cú giật, poseT = khung từ cú giật gần nhất
   _sjBuoc(f, B);
   // 🌑 ARISE: 5s 1 lần (hạng A: 2 bóng), chỉ gọi trong đoạn đi để không nuốt mất cú giật
   if (!(B.arCd > 0) && !B.gi && B.poseT < 1.9 * 3600 / SJ.BPM) { const mx = B.rk >= 4 ? SJ.MAX_A : SJ.MAX, n = Math.min(B.rk >= 4 ? 2 : 1, mx - _sjMine(f).length); if (n > 0) { B.arCd = _sjT(B.rk >= 3 ? SJ.ARISE_B_S : SJ.ARISE_S); B.nAr++; B.ar = _sjT(SJ.WAIT_S + SJ.RISE_S);
@@ -74,16 +74,18 @@ function _sjTick(f) { const B = _sjS(f);
     sjSh.push(_sjLinh(f, { e, src: e, q: B.nQ++, tam: true, x: Math.max(m, Math.min(W - m, e.x + Math.cos(a) * r)), y: Math.max(m, Math.min(H - m, e.y + Math.sin(a) * r)), ph: 'rise', a, fl: Math.cos(a) > 0 })); }
 }
 
-// 🎵 (anh 29/12 "nhạc to thêm tí và căng hơn, thêm bản bass / remix, căng hơn khi aura tăng") 4 NẤC NHẠC theo hạng: E D gốc · C B bass · A trống dồn · S (lãnh địa) Rock Remix bung.
-//    Bốn file cùng vị trí bài → đổi nấc = tắt file cũ, phát file mới đúng chỗ đang nghe. Ăn đòn tụt hạng thì nhạc GIỮ nấc (khỏi nhảy qua nhảy lại); chỉ bị quê / choáng mới tụt. Dựng lại 4 file: tools/x/nhac-sungjinchad.py
-const SJ_NHAC = ['sj_beat', 'sj_beat2', 'sj_beat3', 'sj_beat4'], SJ_NAC = [0, 0, 1, 1, 2, 3];
-function _sjNhac(B, n) { const c = B.mus; let p = c ? c.currentTime : 0; B.nac = n; if (c) try { c.pause(); } catch (e) {}
+// 🎵 (anh 29/12 "nhạc to thêm tí và căng hơn, căng hơn khi aura tăng" → chọn PASSO BEM SOLTO slowed, "tầm 1k aura vào đùng phần beso beso drop bass") 4 NẤC theo hạng: E D hát mở bài · C B thêm bass + trống · A "bem solto bem solto" trống dồn · S = đủ 1000 aura: DROP.
+//    Nấc 1, 2 cùng vị trí bài (chạy theo đồng hồ phách); nấc 3, 4 luôn vào TỪ ĐẦU FILE, lên hạng rơi đúng cú giật = đúng phách nên cú đùng trùng khung chữ AURA DOMAIN. Vào lệch phách (bị choáng) thì bù phần lẻ.
+//    Ăn đòn tụt hạng thì nhạc giữ nấc; bị quê / choáng mới tụt, gom lại đủ 1000 là drop lần nữa. Dựng lại 4 file: tools/x/nhac-sungjinchad.py
+const SJ_NHAC = ['sj_beat', 'sj_beat2', 'sj_beat3', 'sj_beat4'], SJ_NAC = [0, 0, 1, 1, 2, 3], SJ_NH_S = 32 * 60 / SJ.BPM;
+function _sjNhac(B, n) { const c = B.mus, nh = 60 / SJ.BPM, t = (tick - B.mus0) / 60, le = (((t / nh - 0.09) % 1) + 1) % 1, p = n < 2 ? t % SJ_NH_S : le > 0.15 && le < 0.97 ? le * nh : 0; B.nac = n; if (c) try { c.pause(); } catch (e) {}
   const a = B.mus = playSample(SJ_NHAC[n], 0.55) || null; if (a) try { a.pause(); a.loop = true; if (p > 0) a.currentTime = p; a.play().catch(() => {}); } catch (e) {} }
 function _sjMusOff(B) { B.mus0 = null; const a = B.mus; B.mus = null; if (a) try { a.pause(); } catch (e) {} }
 const SJ_RK = ['E', 'D', 'C', 'B', 'A', 'S'];
 function _sjAura(f, B, n) { const M = SJ.RANK[5]; if (n > 0 && B.aura >= M) return; B.aura = Math.max(0, Math.min(M, B.aura + n)); let r = 0; while (r < 5 && B.aura >= SJ.RANK[r + 1]) r++;
   if (r > B.rk) { B.up = _sjT(0.5); B.nUp = (B.nUp || 0) + 1; if (r > (B.rkM || 0)) { B.rkM = r; _sjTxt(f, r === 5 ? "AURA DOMAIN" : "RANK " + SJ_RK[r], r === 5 ? "#ffd86b" : "#e6d2ff", true, _sjMain(f) && _sjMain(f).x > f.x ? -1 : 1); playSample("sj_mog", 0.55 + r * 0.07); addShake(2 + r, 4); } }
-  B.rk = r; if (n > 0) sjFx.push({ k: 'gain', o: f, n, t: 0, T: _sjT(0.55), sd: ++sjSeq }); }
+  B.rk = r; if (B.mus && SJ_NAC[r] > B.nac) _sjNhac(B, SJ_NAC[r]);   // nhạc lên nấc ĐÚNG khung lên hạng
+  if (n > 0) sjFx.push({ k: 'gain', o: f, n, t: 0, T: _sjT(0.55), sd: ++sjSeq }); }
 // ăn đòn → aura tụt bằng nửa số dame (gọi trong _takeDamageCore); cú đánh gần thật mạnh = bị hất ngã
 function _sjOnHit(f, dmg, dot, atk) { const B = _sjS(f); if (!(dmg > 0) || _sjKo() || B.aura >= SJ.RANK[5]) return;   // đủ 1000 aura (hạng S): đòn đánh không làm tụt nữa, chỉ choáng / khống chế
   if (!dot && dmg >= SJ.EMB_DMG && atk && atk.takeDamage && B.embCd <= 0 && Math.hypot(atk.x - f.x, atk.y - f.y) - f.size - (atk.size || 20) <= MELEE_REACH + 20) { _sjQue(f, B, true); return; }

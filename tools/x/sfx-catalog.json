@@ -5326,7 +5326,7 @@
   },
   "sj_beat": {
    "file": "assets/audio/sj_beat.mp3",
-   "dai": 29.6,
+   "dai": 14.84,
    "moTa": "",
    "loai": "nhạc",
    "chu": "sj",
@@ -5338,7 +5338,7 @@
   },
   "sj_beat2": {
    "file": "assets/audio/sj_beat2.mp3",
-   "dai": 29.6,
+   "dai": 14.84,
    "moTa": "",
    "loai": "nhạc",
    "chu": "sj",
@@ -5350,7 +5350,7 @@
   },
   "sj_beat3": {
    "file": "assets/audio/sj_beat3.mp3",
-   "dai": 29.6,
+   "dai": 7.44,
    "moTa": "",
    "loai": "nhạc",
    "chu": "sj",

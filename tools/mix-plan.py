@@ -8,7 +8,7 @@ plan = json.load(open(sys.argv[1]))
 out = np.zeros((int(plan['dur'] * SR) + SR, 2), np.float32)
 bg = np.zeros_like(out); fx = np.zeros_like(out)   # bg = nhạc nền cần nhường (duck) · fx = tiếng đánh nhau (không phải nhạc) dùng làm tín hiệu nén
 day = np.zeros_like(out)   # 🎸 nhạc KHÔNG bị cắt trầm + to hơn nhạc thường (anh 29/12: nhạc Sung Jin-Chad "to thêm, có bass"); số nhân khớp SND_MUSIC_BOOST trong js/game/07-am-thanh.js
-DAY = {'sj_beat.mp3': 1.2, 'sj_beat2.mp3': 1.3, 'sj_beat3.mp3': 1.4, 'sj_beat4.mp3': 1.55}
+DAY = {'sj_beat.mp3': 1.2, 'sj_beat2.mp3': 1.3, 'sj_beat3.mp3': 1.35, 'sj_beat4.mp3': 1.7}
 mus = np.zeros_like(out)   # 🎵 (anh 02/12 "sound phải ĐÃ, lean") mọi nhạc KHÁC (nhạc meme) — cũng nhường nhẹ dưới cú đánh để đòn nào ra đòn đó
 cache = {}
 
@@ -73,8 +73,8 @@ for p in plan['plan']:
         k = np.clip((end - pos) / fd, 0, 1).astype(np.float32); seg = seg * k[:, None]
     s = int(p['t'] * SR); e = min(len(out), s + len(seg))
     x = seg[:e - s] * p['g']
-    if (dk := DAY.get(p['f'].rsplit('/', 1)[-1])):   # đổi nấc giữa chừng: mờ 8 ms hai đầu cho khỏi tách
-        x = x * dk; q = min(int(0.008 * SR), len(x) // 2); x[:q] *= np.linspace(0, 1, q)[:, None]; x[len(x) - q:] *= np.linspace(1, 0, q)[:, None]; day[s:e] += x; continue
+    if (dk := DAY.get(p['f'].rsplit('/', 1)[-1])):   # đổi nấc giữa chừng: mờ 8 ms hai đầu cho khỏi tách (vào từ đầu file thì 1 ms, giữ nguyên cú đùng của drop)
+        x = x * dk; q = min(int(0.008 * SR), len(x) // 2); q0 = q if p['ct'] > 0.02 else min(48, q); x[:q0] *= np.linspace(0, 1, q0)[:, None]; x[len(x) - q:] *= np.linspace(1, 0, q)[:, None]; day[s:e] += x; continue
     (bg if p.get('duck') else mus if p.get('keep') else fx)[s:e] += x
 
 def eq(x, af):   # 🎛️ lọc 1 bus bằng ffmpeg (giữ nguyên độ dài)
