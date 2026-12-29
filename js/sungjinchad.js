@@ -29,7 +29,8 @@ function _sjQuan() { if (!SJ_QUAN) { const T = typeof SJ_THUA !== 'undefined' ? 
 let sjSh = [];           // bóng: {f chủ, e nguồn, x, y, ph: wait|rise|fight|rut|out, t, i, cd, atk, snap}
 let sjFx = [];           // chữ nảy + loé mắt
 let sjSeq = 0;
-function _sjReset() { sjSh = []; sjFx = []; sjSeq = 0; }
+let sjVo = [];   // lãnh địa đang vỡ
+function _sjReset() { sjSh = []; sjVo = []; sjFx = []; sjSeq = 0; }
 
 const _sjU = () => W / 480;
 const _sjT = s => Math.round(s * _egTps());   // giây → bước logic
@@ -136,10 +137,12 @@ function _sjBuoc(f, B) {
 function _sjMove(f) { return !(typeof _hitMul === 'function' && f._hrM > 1 && _hitMul(f) > 1.25); }
 
 // ───────── THẾ GIỚI (mỗi bước)
-function _sjWorldTick() { const J = fighters.filter(f => f.type === 'sungjinchad' && !f.dead);
+function _sjWorldTick() { for (let i = sjVo.length - 1; i >= 0; i--) if (++sjVo[i].t >= sjVo[i].T) sjVo.splice(i, 1);
+  for (const f of fighters) if (f.type === 'sungjinchad' && f.dead && f._sj && f._sj.ldS) { f._sj.ldS = false; _sjVoMo(f, f._sj); }   // chết giữa lãnh địa: vỡ theo
+  const J = fighters.filter(f => f.type === 'sungjinchad' && !f.dead);
   for (const o of fighters) { if ((o._sjRutT || 0) > 0) o._sjRutT--; if ((o._sjLdT || 0) > 0) o._sjLdT--; }
   for (let i = sjFx.length - 1; i >= 0; i--) if (++sjFx[i].t >= sjFx[i].T) sjFx.splice(i, 1);
-  for (const f of J) { const B = _sjS(f); _sjAuTick(f, B); if (B.rk >= 5) B.ldH = _sjT(SJ.LD_MIN_S); else if (B.ldH > 0) B.ldH--; const S = B.ldH > 0 && !_sjKo(); B.ld += ((S ? 1 : 0) - B.ld) * (S ? 0.3 : 0.1); B.ldO = B.ld > 0.02 ? (B.ldO || 0) + 1 : 0;
+  for (const f of J) { const B = _sjS(f); _sjAuTick(f, B); if (B.rk >= 5) B.ldH = _sjT(SJ.LD_MIN_S); else if (B.ldH > 0) B.ldH--; const S = B.ldH > 0 && !_sjKo(); if (B.ldS && !S && !_sjKo()) _sjVoMo(f, B); B.ldS = S; B.ld += ((S ? 1 : 0) - B.ld) * (S ? 0.3 : 0.1); B.ldO = B.ld > 0.02 ? (B.ldO || 0) + 1 : 0;
     for (const o of fighters) { if (o.team === f.team || o._smnOwner) continue; if (S && !o.dead) o._sjLdT = 4; if (!o._sjRutBy && o.hp < SJ.RUT_HP && !(typeof _sdGone === 'function' && _sdGone(o))) _sjRut(f, o); } }
   if (!J.length && !sjSh.length) return;
   const u = _sjU(), wT = _sjT(SJ.WAIT_S), rT = _sjT(SJ.RISE_S);
@@ -248,11 +251,38 @@ const SJ_LD_FS = `uniform sampler2D src; uniform vec2 c; uniform float asp,rad,t
   col=mix(col,mix(vec3(.44,.16,1.),vec3(.17,.04,.46),smoothstep(.2,.9,f))+vec3(.40,.34,.10)*rim,a);
   float e=(1.-smoothstep(0.,.07,fr-r))*step(r,fr)*(1.-smoothstep(1.2,1.5,rad)); col=mix(col,vec3(.86,.66,1.),e);
   gl_FragColor=vec4(min(col,vec3(1.)),1.)*m*k; }`;
-let SJ_LV = null; function _sjLanhDia(f) { const B = f._sj, k = B ? B.ld || 0 : 0; if (k <= 0.02 || f.dead || typeof VfxGL === 'undefined' || !VfxGL.shader) return false;
-  const cv = ctx.canvas, T = ctx.getTransform(), a = T.transformPoint(new DOMPoint(0, 0)), b = T.transformPoint(new DOMPoint(W, H)), w = Math.round(b.x - a.x), h = Math.round(b.y - a.y); if (w < 8 || h < 8) return false;
+let SJ_LV = null; const _sjLdC = f => [f.x / W, (f.y + f.size * 0.95) / H];
+function _sjLdAnh(c, rad, k, bt) { if (typeof VfxGL === 'undefined' || !VfxGL.shader) return null;
+  const cv = ctx.canvas, T = ctx.getTransform(), a = T.transformPoint(new DOMPoint(0, 0)), b = T.transformPoint(new DOMPoint(W, H)), w = Math.round(b.x - a.x), h = Math.round(b.y - a.y); if (w < 8 || h < 8) return null;
   const q = SJ_LV || (SJ_LV = document.createElement('canvas')), sw = Math.min(900, w), sh = Math.round(sw * h / w); q.width = sw; q.height = sh; q.getContext('2d').drawImage(cv, a.x, a.y, w, h, 0, 0, sw, sh);
-  const im = VfxGL.shader('sj_LANHDIA', SJ_LD_FS, sw, sh, { c: [f.x / W, (f.y + f.size * 0.95) / H], asp: h / w, rad: 1.7 * _sjEz((B.ldO || 0) / _sjT(0.9)), t: tick / 60, k: Math.min(1, k * 1.4), bt: _sjBeat(B) }, q); if (!im) return false;
+  return VfxGL.shader('sj_LANHDIA', SJ_LD_FS, sw, sh, { c, asp: h / w, rad, t: tick / 60, k, bt }, q); }
+function _sjLanhDia(f) { const B = f._sj, k = B ? B.ld || 0 : 0; if (k <= 0.02 || f.dead) return false;
+  const im = _sjLdAnh(_sjLdC(f), 1.7 * _sjEz((B.ldO || 0) / _sjT(0.9)), Math.min(1, k * 1.4), _sjBeat(B)); if (!im) return false;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.drawImage(im, 0, 0, W, H); ctx.restore(); return true; }
+// 💥 LÃNH ĐỊA VỠ (anh 29/12 "lúc domain bị phá, transition cho đẹp"): khung aura cuối đông lại như mặt kính → vết nứt sáng chạy từ chân hắn ra → từng mảnh lật, rơi, tan, lộ dần sàn thật bên dưới
+const SJ_VO = { NUT: 0.16, LAN: 0.34, ROI: 0.62 };   // giây: nứt chạy hết sân · mảnh trong tới mảnh ngoài bong lệch nhau · 1 mảnh rơi
+function _sjVoMo(f, B) { const c = _sjLdC(f), x = c[0] * W, y = c[1] * H, sd = ++sjSeq, R = Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y)) * 1.12;
+  const v = { c, x, y, R, rad: 1.7 * _sjEz((B.ldO || 0) / _sjT(0.9)), im: null, t: 0, T: _sjT(SJ_VO.NUT + SJ_VO.LAN + SJ_VO.ROI + 0.08), m: [] }; B.ld = 0; B.ldO = 0;
+  const N = 11, V = [0, 0.09, 0.2, 0.35, 0.55, 0.78, 1], h = i => _sjH(sd * 13.7 + i * 1.37), P = V.map((r, i) => Array.from({ length: N }, (_, j) => { const a = (j + (i % 2) * 0.5 + (h(i * 31 + j) - 0.5) * 0.62) / N * Math.PI * 2, q = R * (r + (i && i < 6 ? (h(i * 57 + j + 9) - 0.5) * 0.10 : 0)); return [x + Math.cos(a) * q, y + Math.sin(a) * q]; }));
+  const nut = p => { const o = []; p.forEach((a, i) => { const b = p[(i + 1) % p.length], X = a[0] + b[0], Y = a[1] + b[1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), s = a[0] + a[1] * 1.7 > b[0] + b[1] * 1.7 ? 1 : -1, k = (_sjH(X * 0.013 + Y * 0.029) - 0.5) * 0.17 * s, z = 0.5 + (_sjH(X * 0.031 + Y * 0.017) - 0.5) * 0.4 * s; o.push(a); if (l > W * 0.06) o.push([a[0] + (b[0] - a[0]) * z - (b[1] - a[1]) * k, a[1] + (b[1] - a[1]) * z + (b[0] - a[0]) * k]); }); return o; };   // cạnh gãy khúc, 2 mảnh kề nhau chung đúng 1 đường gãy
+  const add = p => { if (p.every(q => q[0] < 0) || p.every(q => q[0] > W) || p.every(q => q[1] < 0) || p.every(q => q[1] > H)) return; const n = v.m.length, mx = p.reduce((s, q) => s + q[0], 0) / p.length, my = p.reduce((s, q) => s + q[1], 0) / p.length, r = Math.hypot(mx - x, my - y);
+    v.m.push({ p, g: nut(p), x: mx, y: my, r: r / R, d: _sjT(SJ_VO.NUT * 0.75 + SJ_VO.LAN * (0.8 * r / R + 0.2 * h(n + 300))), a: Math.atan2(my - y, mx - x), h1: h(n + 500), h2: h(n + 700) }); };
+  for (let i = 0; i < 6; i++) for (let j = 0; j < N; j++) { const k = (j + 1) % N, a = P[i][j], b = P[i][k], A = P[i + 1][j], C = P[i + 1][k]; if (!i) add([[x, y], A, C]); else if (i % 2) { add([a, P[i + 1][k], A]); add([a, b, P[i + 1][k]]); } else { add([a, b, A]); add([b, C, A]); } }
+  sjVo.push(v); playSample('se_glass', 0.6, 0.95); addShake(7, 12); }
+function _sjVoVe() { for (const v of sjVo) { const u = _sjU(), t = v.t, tn = _sjT(SJ_VO.NUT), tr = _sjT(SJ_VO.ROI);
+    if (!v.im) { const im = _sjLdAnh(v.c, v.rad, 1, 1); if (!im) continue; const q = v.im = document.createElement('canvas'); q.width = im.width; q.height = im.height; q.getContext('2d').drawImage(im, 0, 0); }
+    const kx = v.im.width / W, ky = v.im.height / H, fr = v.R * 1.1 * _sjEz(Math.min(1, t / tn));
+    const duong = (g, p) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.lineJoin = 'round';
+    ctx.save(); ctx.beginPath(); for (const m of v.m) if (t < m.d) { m.g.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); } ctx.clip(); ctx.drawImage(v.im, 0, 0, W, H); ctx.fillStyle = `rgba(8,2,22,${0.32 * Math.min(1, t / tn)})`; ctx.fillRect(0, 0, W, H); ctx.restore();   // mảnh còn dính
+    ctx.save(); ctx.beginPath(); ctx.arc(v.x, v.y, Math.max(1, fr), 0, Math.PI * 2); ctx.clip();
+    for (const L of [['rgba(140,70,255,0.42)', 4.2], ['#f3e6ff', 1]]) { ctx.strokeStyle = L[0]; for (const m of v.m) { if (t >= m.d) continue; const g = (0.35 + 1.5 * m.h1 * m.h1 + 2.2 * Math.max(0, 1 - m.r * 2.6)) * u; ctx.lineWidth = g * L[1]; duong(ctx, m.g); ctx.stroke(); } } ctx.restore();   // vết nứt
+    for (const m of v.m) { if (t < m.d) continue; const q = Math.min(1, (t - m.d) / tr); if (q >= 1) continue; const e = _sjEz(q), go = (26 + 60 * m.h1) * u * e, dx = Math.cos(m.a) * go, dy = Math.sin(m.a) * go * 0.8 + 90 * u * q * q - 16 * u * Math.sin(Math.min(1, q * 2) * Math.PI), S = 1 + 0.10 * Math.sin(Math.min(1, q * 3) * Math.PI) - 0.55 * q * q, fl = Math.cos(q * (2 + 3.2 * m.h2)), al = q < 0.45 ? 1 : 1 - (q - 0.45) / 0.55;
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(m.x + dx, m.y + dy); ctx.rotate((m.h1 - 0.5) * 2.2 * q); ctx.scale(S, S * (Math.abs(fl) < 0.12 ? 0.12 : fl)); ctx.translate(-m.x, -m.y); duong(ctx, m.g); ctx.save(); ctx.clip();
+      const X = m.g.map(z => z[0]), Y = m.g.map(z => z[1]), x0 = Math.max(0, Math.min(...X)), y0 = Math.max(0, Math.min(...Y)), w = Math.min(W, Math.max(...X)) - x0, h = Math.min(H, Math.max(...Y)) - y0; if (w > 0 && h > 0) ctx.drawImage(v.im, x0 * kx, y0 * ky, w * kx, h * ky, x0, y0, w, h);
+      const sg = Math.max(0, 1 - Math.abs(q * 5 - 0.5 - m.h2 * 1.5)); if (sg > 0) { const G = ctx.createLinearGradient(x0, y0, x0 + w, y0 + h); G.addColorStop(0.15, 'rgba(226,200,255,0)'); G.addColorStop(0.5, 'rgba(240,226,255,0.7)'); G.addColorStop(0.85, 'rgba(226,200,255,0)'); ctx.globalAlpha = al * sg; ctx.fillStyle = G; ctx.fillRect(x0, y0, w, h); }   // lật ngang ánh sáng thì loé 1 cái
+      ctx.restore(); ctx.strokeStyle = '#c79bff'; ctx.lineWidth = 1.8 * u; ctx.stroke(); ctx.restore(); }
+    ctx.restore(); } }
 // mặt nạ dáng (đỏ = nhoè hẹp, lục = nhoè rộng), dựng 1 lần / ảnh
 function _sjMask(img, dw, dh) { if (img._sjMk) return img._sjMk; const A = SJ_AU, w = A.px, k = w / (1 + 2 * A.l), h = Math.round(k * dh / dw * (1 + A.t + A.b)), ih = k * dh / dw, cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = w; cv.height = h; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
   for (const [col, bl] of [['#f00', 0.035], ['#0f0', 0.10]]) { const t = document.createElement('canvas'), q = t.getContext('2d'); t.width = w; t.height = h; q.drawImage(img, k * A.l, ih * A.t, k, ih); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.filter = `blur(${(k * bl).toFixed(1)}px)`; g.drawImage(t, 0, 0); g.filter = 'none'; }
@@ -278,6 +308,7 @@ let SJ_CV = null; function _sjSan(f) { const B = f._sj, k = B ? Math.max(0, Math
   const im = VfxGL.shader('sj_SAN', SJ_SAN_FS, w, h, { res: [w, h], c: [c.x - x0, c.y - y0], R, A: R, t: tick / 60, k, bt: _sjBeat(B) }, q); if (!im) return;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(im, x0, y0); ctx.restore(); }
 function _sjDrawUnder() { for (const f of fighters) if (f.type === 'sungjinchad' && !_sjLanhDia(f)) _sjSan(f);
+  if (sjVo.length) _sjVoVe();
   for (const s of sjSh) if (s.ph !== 'rut' && (!s.e || s.y <= s.e.y)) _sjShadow(s); }
 function _sjOutline(txt, x, y, fs, col) { ctx.font = `900 ${fs}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#12061f'; ctx.lineWidth = fs * 0.26; ctx.strokeText(txt, x, y); ctx.fillStyle = col; ctx.fillText(txt, x, y); }
 function _sjDrawOver() { const J = fighters.filter(f => f.type === 'sungjinchad'); if (!J.length && !sjSh.length && !sjFx.length) return; const u = _sjU();
