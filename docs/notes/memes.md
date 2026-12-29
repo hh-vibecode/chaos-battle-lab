@@ -801,3 +801,9 @@
 - Vỏ băng `_slxFrost` leo từ chân lên, cao đúng bằng phần tốc đã mất. Lạnh cắn 20 máu/s (thay lửa cũ, cùng số).
 - Đồ mùa đông `assets/img/stalincat/STALIN_COAT_IMG.webp`: mặt mèo gốc giữ nguyên, ghép áo khoác lính của Stalin (ảnh Yalta 1945, US Army) + mũ ushanka, cả 2 ảnh phạm vi công cộng từ Wikimedia Commons.
 - Búa nung đỏ lúc quăng, làm chảy tuyết; liềm vệt đỏ; trúng búa đóng dấu sao.
+
+## 😾🗡️ Berserk Cat: cắm kiếm gầm + nhát chém hắc huyết (29/12/2026)
+- File `js/berserk-gam.js` (tiền tố `_bkg` = gầm, `_bkc` = nhát chém). Mỗi 6s cắm kiếm, gầm 2s: hồi 30 máu/s, 10 dame / 0.5s cả sân, địch choáng ngắn liên tục + bị GIẬT 4 cú / giây về phía nó (anh chốt kiểu giật, không kéo trơn). Berserk bị choáng thì đứt tiếng gầm.
+- Dáng = khung gầm trong Final (`assets/img/cine/FIN_F3_BK_HOWL.png`), tách kiếm ra cắm thẳng → `assets/img/berserkcat/BK_HOWL_0..2.webp`. Sát mép thì tự nhích vào để cả người nằm trong sàn.
+- Nhát chém: lưỡi liềm máu đen mép đỏ + bóng kiếm + máu đen phụt theo hướng chém (shader).
+- Đo 29/12: vs Huh Cat 6/6 thắng (trước khi thêm 1/4), vs Pop Cat 0/4.

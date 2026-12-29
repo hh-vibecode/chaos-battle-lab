@@ -96,6 +96,7 @@ function _bkDrawSwordVec(hx,hy,ang,L){
 }
 // vẽ kiếm lúc đang VUNG (vẽ sau meme, nằm trên thân) — ngoài lúc chém thì không có kiếm
 function _bkDrawSwords(back){
+  if(!back) _bkcDraw();
   for(const f of fighters){
     if(f.type!=='berserkcat' || f.dead) continue;
     // ⚠️ nhát chém KẾT LIỄU: địch chết thì khối đếm lùi trong doAbility không chạy nữa (hết mục tiêu) → nhát
@@ -109,14 +110,7 @@ function _bkDrawSwords(back){
       const pr=1-f._bkSwingT/BK_SWING_T, e=1-Math.pow(1-pr,3);     // vung nhanh, chậm dần cuối nhát
       const a=a0+(a1-a0)*e;
       const px=f.x+d*s*0.1, py=f.y-s*0.1;
-      // vệt chém vòng cung theo đúng quãng lưỡi kiếm vừa quét qua
-      const lo=Math.min(a0,a), hi=Math.max(a0,a);
-      ctx.save(); ctx.globalAlpha=0.38*(1-pr*0.6);
-      ctx.fillStyle='#ff3030';
-      ctx.beginPath(); ctx.arc(px,py,L*1.02,lo,hi); ctx.arc(px,py,L*0.55,hi,lo,true); ctx.closePath(); ctx.fill();
-      ctx.globalAlpha=0.55*(1-pr*0.6); ctx.strokeStyle='#ffffff'; ctx.lineWidth=Math.max(1.5,s*0.05);
-      ctx.beginPath(); ctx.arc(px,py,L*0.98,lo,hi); ctx.stroke();
-      ctx.restore();
+      _bkcBong(px,py,a0,a1,e,L,d);   // 🩸 vệt chém hắc huyết: js/berserk-gam.js (_bkcDraw vẽ lưỡi liềm trước, kiếm nằm trên)
       _bkDrawSword(px,py,a,L,d);
     }
   }

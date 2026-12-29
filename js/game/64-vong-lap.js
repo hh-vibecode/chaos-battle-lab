@@ -191,6 +191,7 @@ function loop(){
   _mtDrawFloor();  // ♟️ Mittens: bàn cờ 8×8 + ô đỏ báo nước đi + quân cờ hologram / nightmare (dưới meme)
   _gcmDrawFloor(); // 🎤 German Cat phát biểu: sân tối, quầng đèn dưới bục
   _nlRewFloor();   // ◀◀ Larry tua ngược: lớp VHS mỏng + chữ REWIND phủ mặt sàn (dưới meme)
+  _bkgFloor();     // 😾 Berserk gầm: sàn nứt đỏ + gió máu
   _slxFloor();     // ❄️ Stalin Cat: sàn tuyết của domain (dưới meme)
   if(_isleClip) ctx.restore();   // 🏝️ hết lớp hiệu ứng mặt sàn
   // ===== 🐱 LOOOONG CAT: vẽ cả con rắn mèo dọc vệt đã bò (xem _lcDraw) =====
@@ -1123,6 +1124,7 @@ function loop(){
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
   _wdDrawOver();       // 😱 vật rơi, nổ, Alien Cat, mỏ neo, tia
   _sjDrawOver();       // 🕶️ bóng phía trước · thanh aura dưới chân · chữ MOG / ARISE
+  _bkgDrawOver();      // 😾 sóng gầm
   _slxDrawOver();      // ☭❄️ dấu sao nung · nhát liềm · tuyết rơi
   _fpDrawOver();       // 🐈 bát thức ăn · kiếm + khiên bảo vật · dấu tát · vệt lao · meow :3 · Dấu Vuốt dưới chân địch
   _xcDrawOver();       // ⚔️ Excalibur: kiếm bay / cắm / rút / gồng (dải tím, mực gai, vệt sáng lá) · chém (khung va chạm + quạt tia)

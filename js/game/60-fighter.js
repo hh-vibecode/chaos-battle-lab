@@ -371,6 +371,7 @@ class Fighter {
     if(this.type==='lasercat') _lzTick(this);   // 🔴 nạp 2s → 2 tia zigzag từ mắt (js/lasercat.js)
     if(this.type==='willemdafoe') _wdTick(this);   // 😱 nhìn lên → sự kiện khủng bố (js/willemdafoe.js)
     if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · Arise · lãnh địa (js/sungjinchad.js)
+    if(this.type==='berserkcat') _bkgTick(this);   // 😾🗡️ mỗi 6s cắm kiếm gầm 2s: kéo địch, hồi máu (js/berserk-gam.js)
     if(this.type==='floppa') _fpTick(this);   // 🐈 meow · Floppa Fury · Floppa Food · bảo vật (js/floppa.js)
     if(this.type==='robbierotten') _robTick(this);   // 🎺 đánh theo lời bài We Are Number One (js/robbierotten.js)
     if(this.type==='wizardcat') _wzTick(this);   // 🧙 phép nhỏ ngẫu nhiên · ngọc · hoà ngọc · phép to (js/wizardcat.js)   // 🐕🦊 hợp đồng Quỷ Cáo: dấu cáo 5s/lần, trả giá, chặn khiên
@@ -1256,6 +1257,7 @@ class Fighter {
     if(this.type==='unchillguy'){ if(_ucMove(this)){ this.vx=0; this.vy=0; return; } _ucSteer(this); }   // 🐺 mở trận / tốc biến / CRASHOUT: _ucTick tự lo vị trí · còn lại áp sát địch
     if(this.type==='willemdafoe'){ const m=_wdMove(this); if(m===1){ this.vx*=0.6; this.vy*=0.6; } if(m===2){ this.x+=this.vx; this.y+=this.vy; } if(m) return; }   // 😱 đang nhìn lên: chôn chân · 2 = chạy khỏi vùng đỏ
     if(this.type==='sungjinchad' && _sjMove(this)){ this.vx=0; this.vy=0; return; }   // 🕶️ tự bước giật theo phách nhạc
+    if(this.type==='berserkcat' && _bkgOn(this)){ this.vx=0; this.vy=0; return; }   // 🗡️ đang gầm: đứng tại chỗ
     if(this.type==='floppa' && _fpMove(this)){ this.vx=0; this.vy=0; return; }   // 🐈 lao + tát / cúi ăn: _fpTick tự lo vị trí
     if(this.type==='robbierotten' && _robBusy(this)){ this.vx*=0.6; this.vy*=0.6; this.x+=this.vx; this.y+=this.vy; return; }   // 🎺 đang lao tới / đang diễn chữ
     if(this.type==='robbierotten') _robSteer(this);   // 🎺 bước theo phách, luôn hướng về địch
@@ -2197,7 +2199,7 @@ class Fighter {
     if(this.type==='alottadameguy' && !this.dead) _ldAttack(this, e, dist);   // 🔪 dao bấm (lúc đang cầm cưa thì không đâm)   // ⚔️🌊 chém nước / dứt điểm   // 🔔⛓️ rung chuông / quật xích
     // 😾⚔️ BERSERK CAT: vung đại kiếm. Chốt hướng + mục tiêu lúc bắt đầu nhát vung; dame rơi vào GIỮA nhát
     // (55% quãng vung) nếu mục tiêu vẫn còn trong tầm (nới 25% vì nó có thể lùi lại chút trong lúc vung).
-    if(this.type==='berserkcat' && !this.dead){
+    if(this.type==='berserkcat' && !this.dead && !_bkgOn(this)){
       if((this._bkSwingT||0)>0){
         this._bkSwingT--;
         if(!this._bkHitDone && 1-this._bkSwingT/BK_SWING_T>=0.55){
@@ -2205,7 +2207,7 @@ class Fighter {
           const _t=this._bkTarget;
           if(_t && !_t.dead && (_t.hp===undefined || _t.hp>0)
              && Math.hypot(_t.x-this.x,_t.y-this.y) < this.size+_t.size+_bkReach(this)*1.25){
-            _t.takeDamage(Math.round(100*(1+0.03*_bkStacks(this))), this);
+            _t.takeDamage(Math.round(100*(1+0.03*_bkStacks(this))), this); _bkcTrung(this,_t);   // 🩸 phụt máu đen
             addShake(6,9);
             // đẩy lùi TÍ TI theo hướng nhát chém — chỉ đẩy, KHÔNG bật _slammed (không có dame đập tường)
             if(_t.vx!==undefined){
@@ -2219,7 +2221,7 @@ class Fighter {
       } else if(e && !e.dead && this.cooldown<=0 && dist<this.size+e.size+_bkReach(this)){
         this._bkSwingT=BK_SWING_T; this._bkHitDone=false; this._bkTarget=e;
         this._bkAim=Math.atan2(e.y-this.y, e.x-this.x);
-        this._bkDir=(e.x>=this.x)?1:-1;
+        this._bkDir=(e.x>=this.x)?1:-1; _bkcMo(this);
         this.cooldown=BK_ATK_CD/(1+_bkStacks(this)/100);   // mỗi 3% máu mất = +1% tốc đánh (hồi chiêu ngắn lại tương ứng)
         this.actionState='attack'; this.actionTimer=BK_SWING_T;
       }
@@ -5726,7 +5728,8 @@ class Fighter {
       // 😾 đang vung kiếm → ảnh "Vung kiếm"; đang chạy → lật vòng 3 khung di chuyển; đứng yên → avatar.
       // Thiếu khung nào thì tự bỏ khung đó (filter) cho khỏi nháy về avatar.
       const _bkMv=[skill1AvatarImgs[i], skill2AvatarImgs[i], skill3AvatarImgs[i]].filter(Boolean);
-      if((this._bkSwingT||0)>0 && attackAvatarImgs[i]) img=attackAvatarImgs[i];
+      if(_bkgOn(this) && _bkgFace(this)) img=_bkgFace(this);
+      else if((this._bkSwingT||0)>0 && attackAvatarImgs[i]) img=attackAvatarImgs[i];
       else if(_bkMv.length && Math.hypot(this.vx,this.vy)>=0.6) img=_bkMv[Math.floor(tick/7)%_bkMv.length];
       else img=avatarImgs[i];
     } else if(this.type==='trollface' && this._tfVictim && (this._tfMorphT||0)<=0
@@ -5936,6 +5939,7 @@ class Fighter {
       } else {
         const iw=img.naturalWidth||1,ih=img.naturalHeight||1,asp=iw/ih;
         if(asp>=1){ dw=_d; dh=_d/asp; } else { dh=_d; dw=_d*asp; }
+        if(img._bkgH){ dh=_d*img._bkgH; dw=dh*asp; }   // 😾 dáng gầm đứng dạng chân + áo choàng tung: phóng cho đầu bằng dáng thường
         _sx=0; _sy=0; _sw=iw; _sh=ih;
       }
       // 📏 ẢNH HẸP NGANG (bề ngang < 80% chiều cao, đã cắt sát nội dung): cạnh dài bị kéo bằng 2×size nên con ảnh dọc
@@ -6113,7 +6117,7 @@ class Fighter {
         if(_bkL>0.001){
           const _hz=1.2+_bkL*5;
           const _pul=0.5+0.5*Math.sin(Date.now()/1000*_hz*Math.PI*2);
-          ctx.save(); ctx.globalAlpha=Math.min(0.85, _bkL*(0.25+0.6*_pul));
+          ctx.save(); ctx.globalAlpha=Math.min(_bkgOn(this)?0.35:0.85, _bkL*(0.25+0.6*_pul));
           ctx.drawImage(_bkRedMask(img), _sx,_sy,_sw,_sh, -dw/2,-dh/2, dw,dh);
           ctx.restore();
         }
@@ -6665,7 +6669,7 @@ class Fighter {
     //   vùng 0-1 (xanh lá) = CHƯA cháy · vùng 2 (vàng) = cháy nhỏ · vùng 3 (cam) = cháy vừa · vùng 4 (đỏ) = cháy FULL
     // Lúc đang hú thì ghim full luôn để ngọn lửa đạt đỉnh trước khi bung ra.
     // 😾 BERSERK CAT dùng chung luôn bộ lửa đỏ này: mức lửa = % máu đã mất (càng ít máu lửa càng dày, càng đậm)
-    const _cdFireLv = (this.type==='berserkcat' && !this.dead) ? _bkLost(this)
+    const _cdFireLv = (this.type==='berserkcat' && !this.dead) ? Math.max(_bkLost(this), _bkgOn(this)?0.45:0)
                     : (this.type==='calmdog' && this._cdHowling) ? 1
                     : _cdStage>=4 ? 1 : _cdStage===3 ? 0.65 : _cdStage===2 ? 0.35 : 0;
     const _cdFire = _cdFireLv>0;
