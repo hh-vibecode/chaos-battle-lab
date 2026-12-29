@@ -681,6 +681,7 @@ class Fighter {
     // ───── BELUGA CAT ─────
     if(this.type==='beluga' && !this.dead){
       if(this._blAhT>0) this._blAhT--;
+      _blMkShock(this);   // 😱 lần đầu thấy Morse Cat hoá THE LORD khổng lồ (js/beluga-lines.js)
       this.belugaChatCD = Math.max(0, this.belugaChatCD - 1);
       if((this._blBurst||0)>0 && --this._blBurstT<=0 && this.enemy){ const sh=_blGF(this)?BL_GF_S[Math.floor(Math.random()*BL_GF_S.length)]:BL_SHORTS[Math.floor(Math.random()*BL_SHORTS.length)]; _blFire(this,this.enemy,40+Math.floor(Math.random()*11),sh,'#80deea'); this._blBurst--; this._blBurstT=9; }
       if(this.belugaChatTimer > 0){
@@ -688,7 +689,7 @@ class Fighter {
         this.skill1AvatarTimer = 4;
         if(this.belugaChatTimer === 0){
           // bắn tin nhắn đã chọn sẵn từ lúc bắt đầu gõ
-          const e = this.enemy;
+          const _to = this._belugaPending && this._belugaPending.to, e = _to && !_to.dead && !_sdGone(_to) ? _to : this.enemy;
           if(e && this._belugaPending){
             const {dmg, msgText, msgColor} = this._belugaPending;
             _blFire(this, e, dmg, msgText, msgColor);
@@ -6878,11 +6879,12 @@ class Fighter {
       const typingProg = Math.min(1, Math.max(0, 1 - (this.belugaChatTimer - _btH) / _btH));
       const fullText = this._belugaPending.msgText;
       const isToxic = this._belugaPending.msgColor === '#ff1744';
-      const fs = isToxic ? 12 : 11;
+      const _mkS = this._blMkS===1;   // 😱 câu giật mình thấy THE LORD: chữ to gần gấp đôi, bong bóng nằm cao hơn số dame, không lòi khỏi sân
+      const fs = _mkS ? 20 : isToxic ? 12 : 11;
       ctx.save();
       ctx.font = `bold ${fs}px monospace`;
       // word-wrap tối đa 3 dòng
-      const maxLineW = 148;
+      const maxLineW = _mkS ? 235 : 148;
       const words = fullText.split(' ');
       const lines = [''];
       for(const w of words){
@@ -6905,7 +6907,7 @@ class Fighter {
       const pad=10, lineH=fs+5;
       const bw2 = Math.max(64, Math.max(...lines.map(l=>ctx.measureText(l).width))) + pad*2;
       const bh2 = lineH*lines.length + pad*2;
-      const bx3=this.x, by3=this.y-s-(this._blLW?40:72)-(lines.length-1)*(this._blLW?4:8);   // nằm TRÊN số máu; câu cuối của Beluga giữ chỗ cũ, thanh máu tạm xuống chân
+      const bx3=_mkS?Math.max(bw2/2,Math.min(W-bw2/2,this.x)):this.x, by3=_mkS?this.y-s-92-bh2/2:this.y-s-(this._blLW?40:72)-(lines.length-1)*(this._blLW?4:8);   // nằm TRÊN số máu; câu cuối của Beluga giữ chỗ cũ, thanh máu tạm xuống chân
       // bubble box
       ctx.fillStyle = isToxic ? '#fff0f0' : '#ffffff';
       ctx.strokeStyle = isToxic ? '#ff5252' : '#90caf9';

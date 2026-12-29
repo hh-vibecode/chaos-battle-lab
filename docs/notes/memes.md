@@ -613,6 +613,7 @@
 
 ## Beluga — thêm câu chat (anh 15/12 tối)
 - 32 meme mới mỗi con thêm 4 câu trong `BL_VS` (Jotaro, Chiyo, Wizard, Larry, Shield, Steve, Bruce Lee, Summoner, Meowl, Gigacat, Battle Cat, Cat.exe, Flower, Gigachad, Poor Dog, Spider, Mechanic, Rubik, Supreme, Drooling, Boxing, Samurai Cheems, Morse, Azel, Duolingo, Sans, Capybara, Crunchy, Ninja, Friend Eldritch, Angry Cat, LeSunshine).
+- 😱 (anh 29/12) Beluga thấy Morse Cat hoá THE LORD khổng lồ LẦN ĐẦU → bỏ ngang câu đang gõ, bật chữ to "bro WHY IS UR HEAD THE SIZE OF A HOUSE 😱" (`_blMkShock` js/beluga-lines.js), bắn thẳng vào cái đầu, 110 dame, 1 lần / trận. Đang choáng hoặc đang gõ câu đỏ thì chờ xong mới nói.
 
 ## 😈 Evil Larry — kiểu hiến tế + SỔ SỐ MẠNG (anh 21/12)
 - Hiến tế có nhiều KIỂU (`EL_SAC` trong js/game.js), anh chọn từng video: `keo` = xúc tu nhấc bổng rồi giật tuột xuống hố · `xe` = xúc tu trói nhấc lên, 2 xúc tu từ 2 mép màn nắm đầu + đuôi XÉ ĐÔI, khựng, lôi cả 2 nửa xuống hố.
