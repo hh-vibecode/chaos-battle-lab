@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-28",
+ "ngay": "2026-12-29",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -1438,7 +1438,8 @@
    "chu": "mlem",
    "nhac": false,
    "dung": [
-    "film-fin1f1"
+    "film-fin1f1",
+    "stalin-fx"
    ],
    "tai": [
     "Crumpling, crinkling 25%",
@@ -1761,7 +1762,9 @@
    "loai": "?",
    "chu": "wall",
    "nhac": false,
-   "dung": [],
+   "dung": [
+    "sungjinchad"
+   ],
    "tai": null
   },
   "violin_3": {
@@ -5333,6 +5336,42 @@
    ],
    "tai": null
   },
+  "sj_beat2": {
+   "file": "assets/audio/sj_beat2.mp3",
+   "dai": 29.6,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "sj",
+   "nhac": true,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
+  "sj_beat3": {
+   "file": "assets/audio/sj_beat3.mp3",
+   "dai": 29.6,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "sj",
+   "nhac": true,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
+  "sj_beat4": {
+   "file": "assets/audio/sj_beat4.mp3",
+   "dai": 29.6,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "sj",
+   "nhac": true,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
   "sj_mog": {
    "file": "assets/audio/sj_mog.mp3",
    "dai": 0.65,
@@ -7481,6 +7520,7 @@
    "chu": "bk",
    "nhac": false,
    "dung": [
+    "berserk-gam",
     "film-fin1f3"
    ],
    "tai": [
@@ -7500,6 +7540,7 @@
    "chu": "bk",
    "nhac": false,
    "dung": [
+    "berserk-gam",
     "film-fin1f3"
    ],
    "tai": null
@@ -9271,7 +9312,8 @@
     "film-fin1c7",
     "film-fin1f2",
     "film-fin1f3",
-    "jotarocat"
+    "jotarocat",
+    "sungjinchad"
    ],
    "tai": [
     "Breaking 63%",

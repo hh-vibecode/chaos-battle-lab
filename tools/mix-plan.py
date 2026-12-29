@@ -7,6 +7,8 @@ SR = 48000
 plan = json.load(open(sys.argv[1]))
 out = np.zeros((int(plan['dur'] * SR) + SR, 2), np.float32)
 bg = np.zeros_like(out); fx = np.zeros_like(out)   # bg = nhạc nền cần nhường (duck) · fx = tiếng đánh nhau (không phải nhạc) dùng làm tín hiệu nén
+day = np.zeros_like(out)   # 🎸 nhạc KHÔNG bị cắt trầm + to hơn nhạc thường (anh 29/12: nhạc Sung Jin-Chad "to thêm, có bass"); số nhân khớp SND_MUSIC_BOOST trong js/game/07-am-thanh.js
+DAY = {'sj_beat.mp3': 1.2, 'sj_beat2.mp3': 1.3, 'sj_beat3.mp3': 1.4, 'sj_beat4.mp3': 1.55}
 mus = np.zeros_like(out)   # 🎵 (anh 02/12 "sound phải ĐÃ, lean") mọi nhạc KHÁC (nhạc meme) — cũng nhường nhẹ dưới cú đánh để đòn nào ra đòn đó
 cache = {}
 
@@ -71,6 +73,8 @@ for p in plan['plan']:
         k = np.clip((end - pos) / fd, 0, 1).astype(np.float32); seg = seg * k[:, None]
     s = int(p['t'] * SR); e = min(len(out), s + len(seg))
     x = seg[:e - s] * p['g']
+    if (dk := DAY.get(p['f'].rsplit('/', 1)[-1])):   # đổi nấc giữa chừng: mờ 8 ms hai đầu cho khỏi tách
+        x = x * dk; q = min(int(0.008 * SR), len(x) // 2); x[:q] *= np.linspace(0, 1, q)[:, None]; x[len(x) - q:] *= np.linspace(1, 0, q)[:, None]; day[s:e] += x; continue
     (bg if p.get('duck') else mus if p.get('keep') else fx)[s:e] += x
 
 def eq(x, af):   # 🎛️ lọc 1 bus bằng ffmpeg (giữ nguyên độ dài)
@@ -85,11 +89,12 @@ if LEAN:
     mus = eq(mus, 'highpass=f=50,bass=g=-6:f=220:w=0.8'); bg = eq(bg, 'highpass=f=50,bass=g=-6:f=220:w=0.8')
 out += fx
 DUCK_MIN = 0.8   # 🎚️ (anh 05/12: "nhạc giảm khi tấn công nhưng giảm vừa thôi, 10-20%") trước: nhạc nền còn 32%, nhạc meme còn 45% → 3vs1 đánh liên tục là nhạc chìm mất
-if bg.any() or (LEAN and mus.any()):   # 🎚️ nén nhạc nền theo tiếng đánh nhau: có tiếng là nhỏ xuống, hết tiếng to lại từ từ
+if bg.any() or day.any() or (LEAN and mus.any()):   # 🎚️ nén nhạc nền theo tiếng đánh nhau: có tiếng là nhỏ xuống, hết tiếng to lại từ từ
     m = np.abs(fx).max(axis=1); h = int(0.01 * SR); m = np.maximum.reduceat(m, np.arange(0, len(m), h)); env = np.zeros_like(m); a, r = np.exp(-1 / 3), np.exp(-1 / 45); v = 0.0
     for i, x in enumerate(m): v = x + (v - x) * (a if x > v else r); env[i] = v
     gain = np.clip(1 / (1 + (env / 0.06) ** 1.2), DUCK_MIN, 1.0); out += bg * np.repeat(gain, h)[:len(bg), None]   # nhạc khai BG_DUCK: nhường tối đa 20% (anh 05/12)
-    if LEAN: gm = np.clip(1 / (1 + (env / 0.08) ** 1.2), DUCK_MIN, 1.0); out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường tối đa 20% (anh 05/12)
+    gm = np.clip(1 / (1 + (env / 0.08) ** 1.2), DUCK_MIN, 1.0); out += day * np.repeat(gm, h)[:len(day), None]
+    if LEAN: out += mus * np.repeat(gm, h)[:len(mus), None]   # nhạc meme: nhường tối đa 20% (anh 05/12)
     else: out += mus
 else:
     out += mus
