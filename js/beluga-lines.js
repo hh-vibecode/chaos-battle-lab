@@ -34,6 +34,7 @@ const BL_SIT = {
   ],
   morsecat: [
     { when: e => !!(e._mk && e._mk.st === 'melt'), say: ['bro did u just melt', 'why is the floor black now', 'ew there is goo on my paws'], red: ['🤬🕳️ CLEAN UP THE FLOOR U SLIME', '😱🟢 WHAT IS THIS GOO'] },
+    { when: e => !!(e._mk && e._mk.st === 'up'), say: ['bro WHY IS UR HEAD THE SIZE OF A HOUSE 😱'] },   // (anh 29/12) câu ĐẦU TIÊN lúc thấy cái đầu khổng lồ; chat theo nhịp thường, không ép bật
     { when: e => !!(e._mk && e._mk.st === 'up'), say: ['why is ur head so big now', 'im not kneeling my knees hurt', 'who made u the lord', 'the lord of what exactly', 'can u stop yelling morse at me'],
       red: ['🤬👑 LORD OF NOTHING', '😡🧎 I WILL NOT KNEEL', '🤡📡 the lord still uses beeps lol'] },
     { when: (e, b) => (b._mkHitT || -1e9) > _blT() - 150, say: ['a dot just hit me??', 'ow that dash was long', 'is this a piano game'], red: ['💢🎹 I HATE PIANO TILES'] },
@@ -97,15 +98,6 @@ function _blSitPick(b, e, red) {
   for (const s of L) { const arr = red ? s.red : s.say; if (!arr || !arr.length) continue; let ok = false; try { ok = s.when(e, b); } catch (er) { ok = false; } if (!ok) continue;
     const fr = arr.filter(t => !(u && u.has(t))); if (fr.length) { const t = fr[Math.floor(Math.random() * fr.length)]; if (red) u.add(t); return t; } }
   return null; }
-// 😱 (anh 29/12 "cho câu thoại bất ngờ khi beluga thấy morse cat khổng lồ") LẦN ĐẦU đầu THE LORD nhô lên: bỏ ngang câu đang gõ, bật câu này NGAY (không chờ lượt), nhắm thẳng vào nó. 1 lần / trận; các lần nhô sau dùng BL_SIT.morsecat.
-const BL_MK_SHOCK = 'bro WHY IS UR HEAD THE SIZE OF A HOUSE 😱', BL_MK_T = 150;   // hiện sẵn ~80% câu, đọc đủ trong ~1.3s rồi bắn
-function _blMkShock(b) {
-  if (b._blMkS) { if (b._blMkS === 1 && !(b.belugaChatTimer > 0)) { b._blMkS = 2; b._belugaTypeT = undefined; } return; }   // nói xong → trả nhịp gõ bình thường
-  if (b._isHardCC() || _blGF(b) || (b._belugaPending && b._belugaPending.msgColor === '#ff1744')) return;   // đang choáng / câu đỏ 300 dame đang gõ: để xong đã
-  const e = fighters.find(o => o.team !== b.team && !o.dead && o._mk && o._mk.st === 'up' && o._mk.t >= 12); if (!e) return;
-  b._blMkS = 1; if (b._belugaTypeSfx) { try { b._belugaTypeSfx.pause(); } catch (er) {} b._belugaTypeSfx = null; }
-  b._blBurst = 0; b._belugaPending = { dmg: 110, msgText: BL_MK_SHOCK, msgColor: '#80deea', to: e }; b._belugaTypeT = BL_MK_T; b.belugaChatTimer = Math.round(BL_MK_T * 0.6); b.belugaChatCD = 0;
-}
 function _blRedPick(b, e) {
   const t = _blSitPick(b, e, true); if (t) return t;
   const arr = e && BL_RED[e.type]; if (!arr) return null; const u = b._blRedUsed || (b._blRedUsed = new Set());
