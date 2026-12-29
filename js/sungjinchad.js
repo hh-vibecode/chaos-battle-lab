@@ -118,12 +118,19 @@ function _sjRut(f, o) { const B = _sjS(f), u = _sjU(), c = f.x < o.x ? -1 : 1, s
   if (!(B.emb > 0)) B.ar = Math.max(B.ar, _sjT(SJ.RUT_S)); _sjTxt(o, 'EXTRACTED', '#b07bff', true, -c); playSample('sj_arise', 0.85); addShake(3, 5); }
 
 // 🕺 VỪA ĐI VỪA GIẬT (anh 28/12 "giật nhanh quá, không có thời gian đi, vừa đi vừa capcut cho cân"): cứ 4 phách nhạc = 2 cú GIẬT đổi dáng đúng cụm bass + vỗ tay (vọt 1 bước, khựng chớp nhoáng) + 2 phách ĐI liền mạch, giữ 1 dáng.
-//    Lượn quanh giữa sân, không né, không đuổi. Bị đẩy vào mép thì tự lượn ra.
-function _sjBuoc(f, B) { if (typeof _hitMul === 'function' && f._hrM > 1 && _hitMul(f) > 1.25) return; const u = _sjU(), mx = f.size * 1.9, mt = f.size * 2.5, mb = f.size * 2.1; let g = B.di;
-  if (B.bk !== B.pose) { B.bk = B.pose; if (B.gi && B.poseT < 8) { B.ar = 0; _sjAura(f, B, SJ.GAIN); } if (g) g.n--; }   // ✨ mỗi cú giật = +GAIN aura (anh 28/12 "mỗi lần giật giật thì tăng aura, thay vì theo giây")
-  if (!g || g.n <= 0 || Math.hypot(g.x - f.x, g.y - f.y) < 30 * u) { const s = (B.wp = (B.wp || 0) + 1) + (f.slotIdx || 0) * 31; g = B.di = { x: mx + (W - 2 * mx) * _sjH(s * 1.7 + 3), y: mt + (H - mt - mb) * _sjH(s * 2.9 + 8), n: 5 }; }
-  const d = Math.hypot(g.x - f.x, g.y - f.y) || 1, q = B.hx == null ? 1 : 0.12; B.hx = (B.hx || 0) + ((g.x - f.x) / d - (B.hx || 0)) * q; B.hy = (B.hy || 0) + ((g.y - f.y) / d - (B.hy || 0)) * q;   // rẽ cong, không gãy khúc
-  const v = ((B.ar > 0 ? 0 : SJ.STEP * Math.exp(-B.poseT / 4.5) / 5) + SJ.WALK * Math.max(0, Math.min(1, (B.poseT - 7) / 9))) * u; f.x += B.hx * v; f.y += B.hy * v; }
+//    (anh 29/12 "k đi như các meme bt mà cứ hướng về địch") ĐƯỜNG ĐI = MEME THƯỜNG: đi thẳng 1 hướng, chạm tường / chạm thân con khác thì nảy ra, bị đánh văng thì đi tiếp theo hướng văng. Không điểm hẹn, không lượn giữa sân, không đuổi.
+function _sjBuoc(f, B) {
+  if (typeof _hitMul === 'function' && f._hrM > 1 && _hitMul(f) > 1.25) { const v = Math.hypot(f.vx, f.vy); if (v > 1) { B.hx = f.vx / v; B.hy = f.vy / v; } return; }
+  const u = _sjU(), r = f.size;
+  if (B.bk !== B.pose) { B.bk = B.pose; if (B.gi && B.poseT < 8) { B.ar = 0; _sjAura(f, B, SJ.GAIN); } }   // ✨ mỗi cú giật = +GAIN aura (anh 28/12 "mỗi lần giật giật thì tăng aura, thay vì theo giây")
+  if (B.hx == null) { const a = Math.random() * Math.PI * 2; B.hx = Math.cos(a); B.hy = Math.sin(a); }   // hướng đầu trận: theo seed
+  for (const o of [...fighters, ..._summonFoes(f.team), ...sjSh]) { if (o === f || o.dead || !(o.hp > 0) || (typeof _sdGone === 'function' && _sdGone(o))) continue; const dx = o.x - f.x, dy = o.y - f.y, d = Math.hypot(dx, dy) || 1; if (d > r + (o._bodyR || o.size || 20) + 2) continue;
+    const n = (B.hx * dx + B.hy * dy) / d; if (n > 0) { B.hx -= 2 * n * dx / d; B.hy -= 2 * n * dy / d; } }   // chạm thân: nảy ra
+  const v = ((B.ar > 0 ? 0 : SJ.STEP * Math.exp(-B.poseT / 4.5) / 5) + SJ.WALK * Math.max(0, Math.min(1, (B.poseT - 7) / 9))) * u; f.x += B.hx * v; f.y += B.hy * v;
+  let w = 0; if (f.x < r) { f.x = r; B.hx = Math.abs(B.hx); w = 1; } else if (f.x > W - r) { f.x = W - r; B.hx = -Math.abs(B.hx); w = 1; }
+  if (f.y < r) { f.y = r; B.hy = Math.abs(B.hy); w = 2; } else if (f.y > H - r) { f.y = H - r; B.hy = -Math.abs(B.hy); w = 2; }
+  if (w) { playSample('wall_bump', WALL_SND_VOL);
+    if (Math.min(Math.abs(B.hx), Math.abs(B.hy)) < 0.3) { const a = Math.atan2(B.hy, B.hx), k = _sjH((B.wp = (B.wp || 0) + 1) * 3.3 + f.x + f.y) < 0.5 ? 1 : -1; let b = a + k * 0.5; if (w === 1 ? Math.cos(b) * B.hx < 0 : Math.sin(b) * B.hy < 0) b = a - k * 0.5; B.hx = Math.cos(b); B.hy = Math.sin(b); } } }   // gần như dọc / ngang: bẻ góc cho khỏi kẹt nảy 1 đường
 
 // ───────── đi lại: tự bước theo phách (_sjBuoc), không dùng đà của game; bị đòn mạnh đẩy thì vẫn trượt theo đà
 function _sjMove(f) { return !(typeof _hitMul === 'function' && f._hrM > 1 && _hitMul(f) > 1.25); }
