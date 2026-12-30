@@ -155,7 +155,7 @@ const CHAR_BLURB = {
   huhcat: "Charges up, then fires a piercing beam that homes in on its target.",
   popcat: "Every pop fires a flying mouth and speeds up the next one by 10%. Its mouth keeps growing, and popping too hard dislocates its jaw for 1s.",
   ricardo: "Dances in the spotlight for damage, dodges half your hits mid-dance, and turns into a full disco at low health.",
-  doge: "Throws meme text from range. After enough hits it heals and transforms into a stronger buff form, awakening Armament Haki right away: jet-black arms and heavy punches.",
+  doge: "Throws meme text from range. After five throws, no matter what they hit, it heals and transforms into a stronger buff form, awakening Armament Haki right away: jet-black arms and heavy punches.",
   feuerkatze: "A relentless brawler that sets anything it touches on fire. Once wounded below 75% HP, he bolts gas valves into the arena walls and lets the whole floor choke on green fog.",
   germancat: "Climbs a podium to give a speech, taking reduced damage. Every finished speech sends in two soldiers, and every third one brings a cardboard tank.",
   uiacat: "Stands still to wind up, then spins out at high speed with reduced damage taken. Below 25% HP it teleports away, goes Hiphop for good, and floods the floor with spinning clones.",

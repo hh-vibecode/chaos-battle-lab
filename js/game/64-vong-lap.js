@@ -453,10 +453,6 @@ function loop(){
       if(p.isPgWave){ f._pakistanSlowTimer=60; addShake(8,12); airCracks.push({x:f.x,y:f.y,angle:Math.atan2(p.vy,p.vx),life:26,maxLife:26,size:f.size*3.2,seed:Array.from({length:32},()=>Math.random())}); _hitParticles(f.x,f.y,'#01411c',10); }
       if(p.isKmWave){ const _kwAng=Math.atan2(p.vy,p.vx); f.vx=Math.cos(_kwAng)*18; f.vy=Math.sin(_kwAng)*18; f._slammed=true; addShake(5,8); _hitParticles(f.x,f.y,'#f8bbd0',8,false,true); }
       if(p.isRbWave){ const _rwAng=Math.atan2(p.vy,p.vx); f.vx=Math.cos(_rwAng)*12; f.vy=Math.sin(_rwAng)*12; f._slammed=true; addShake(3,5); _hitParticles(f.x,f.y,'#8e24aa',6,false,true); }
-      if(p.isDogeText && p.owner && !p.owner.dead && !p.owner.dogeBuffed){
-        p.owner._dogeHitCount=(p.owner._dogeHitCount||0)+1;
-        if(p.owner._dogeHitCount>=5){ p.owner._dogeHitCount=0; p.owner._dogeTransform(); }
-      }
       // 💃 DAMDAM DIDI CAT: mũi tên trúng → 10% choáng + combo Xn (dame mũi tên kế tiếp +10, xem doAbility())
       if(p.isDddArrow){
         if(Math.random()<0.10 && f.stun<=0){ f.stun=90; playSound('stun'); }

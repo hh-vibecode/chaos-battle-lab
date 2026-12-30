@@ -2586,6 +2586,7 @@ class Fighter {
           life:120,sniper:false,isDogeText:true,dogeWord:txt,owner:this,target:e // nhắm mục tiêu — bám theo địch thay vì bay thẳng
         });
         this.cooldown=81;
+        if((this._dogeHitCount=(this._dogeHitCount||0)+1)>=5){ this._dogeHitCount=0; this._dogeTransform(); }   // 🐕 (anh 30/12) cứ TUNG CHIÊU là thanh biến hình lên 1 nấc, bắn vào con gì cũng tính (trước: chỉ đòn trúng meme chính)
         this.actionState='attack'; this.actionTimer=24; this.attackAvatarTimer=24;
         playSound('shoot');
       } else if(this.dogeBuffed && this._dgHaki && this.cooldown<=0 && touching){   // 🖤 haki: CHỈ ĐẤM (đổi luân phiên 2 ảnh đấm), 145 dame, tiếng đấm Buff Doge của phim
@@ -5060,7 +5061,6 @@ class Fighter {
     if(this.type==='jotarocat'){ const _jp=_jtPose(this); if(_jp){ scaleX*=_jp[0]; scaleY*=_jp[1]; offX+=_jp[2]; offY+=_jp[3]; rotation+=_jp[4]; } }   // ⭐ ưỡn người lúc hô · chúi tới lúc lướt / đấm
     if(this._jtFly) rotation+=this._jtFly.rot||0;   // ⭐ bị Star Platinum đấm bay: lộn vòng
     if(this.type==='lasercat'){ const _lq=_lzPose(this); if(_lq){ scaleX*=_lq[0]; scaleY*=_lq[1]; offX+=_lq[2]; offY+=_lq[3]; rotation+=_lq[4]; } }   // 🔴 gồng nạp · giật lùi rồi chúi về phía địch lúc bắn
-    if((this._sjRutT||0)>0 && !(typeof _hardCC==='function' && _hardCC(this))){ const _rk=Math.sin(Math.min(1,this._sjRutT/36)*Math.PI); scaleY*=1+0.1*_rk; scaleX*=1-0.07*_rk; offX+=Math.sin(tick*1.9)*this.size*0.07*_rk; }   // 🕶️ bóng đang bị giật ra khỏi người
     if(this.type==='willemdafoe'){ const _wq=_wdPose(this); if(_wq){ scaleX*=_wq[0]; scaleY*=_wq[1]; offX+=_wq[2]; offY+=_wq[3]; rotation+=_wq[4]; } }   // 😱 run, rướn cổ
     if(this.type==='sungjinchad'){ const _sq=_sjPose(this); if(_sq){ scaleX*=_sq[0]; scaleY*=_sq[1]; offX+=_sq[2]; offY+=_sq[3]; rotation+=_sq[4]; } }   // 🕶️ đổi dáng · liếc · phẩy tay · quê
     if(this.type==='floppa'){ const _fq=_fpPose(this); if(_fq){ scaleX*=_fq[0]; scaleY*=_fq[1]; offX+=_fq[2]; offY+=_fq[3]; rotation+=_fq[4]; } }   // 🐈 chồm tát · cúi ăn · ngẩng meow

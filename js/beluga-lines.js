@@ -21,8 +21,6 @@ const BL_SIT = {
   ],
   sungjinchad: [
     { when: e => !!(e._sj && e._sj.emb > 0), say: ['bro just lost all his aura', 'that was so embarrassing for u'], red: ['😂📉 MINUS 9999 AURA LOSER'] },
-    { when: (e, b) => sjSh.some(s => s.f === e && s.src === b && s.q == null && s.ph === 'fight'), say: ['why is there a purple me', 'why am i hitting me', 'can i keep the shadow one'], red: ['🤬👤 TELL MY SHADOW TO STOP'] },
-    { when: (e, b) => (b._sjRutT || 0) > 0, say: ['did u just steal my shadow'], red: ['🤬👤 GIVE MY SHADOW BACK'] },
     { when: e => !!(e._sj && e._sj.ldH > 0), say: ['why is the floor purple now', 'how many friends does he have'], red: ['💢🟣 STOP SUMMONING MORE GUYS'] },
   ],
   robbierotten: [
