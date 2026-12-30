@@ -517,7 +517,7 @@ function _camPaintWorldUI(c, ctaOn){
   if(CTA_TEXT){   // 📢 hiện suốt trận ngay dưới sàn (trận có Battle Cat: nằm dưới bảng giá)
     const _shop=picks.some((_,i)=>['battlecat','crazydavecat'].includes((getSlotChar(i)||{}).charKey));
     let _cs=Math.round(W*0.052);
-    for(;_cs>7;_cs--){ c.font=`900 ${_cs}px "Montserrat",Arial,sans-serif`; if(c.measureText(CTA_TEXT).width<=W*0.86) break; }
+    for(;_cs>7;_cs--){ c.font=PXF(_cs); if(c.measureText(CTA_TEXT).width<=W*0.86) break; }
     c.lineWidth=Math.max(3,_cs*0.26); c.strokeStyle='#000'; const _two=['battlecat','crazydavecat'].every(k=>picks.some((_,i)=>(getSlotChar(i)||{}).charKey===k)), _y=H+W*(_two?0.43:_shop?0.29:0.105);   // 2 bảng giá chồng nhau (Battle Cat gặp Crazy Dave Cat): câu này xuống dưới cả 2
     c.strokeText(CTA_TEXT, W/2, _y); c.fillStyle='#ffffff'; c.fillText(CTA_TEXT, W/2, _y);
   } else if(!INFO_OFF) {
@@ -532,14 +532,14 @@ function _camPaintWorldUI(c, ctaOn){
     const _kk=fanCtx?1.05:1;     // to hơn bản 2 meme một chút, nhưng không phình quá
     let _ns=Math.round(W*0.0255*_kk), _ds=Math.round(W*0.0306*_kk);
     for(;_ns>6;_ns--){ c.font=`bold ${_ns}px "Press Start 2P",monospace`; if(_rows.every(r=>c.measureText(r.nm).width<=_maxW)) break; }
-    for(;_ds>7;_ds--){ c.font=`900 ${_ds}px "Montserrat",Arial,sans-serif`; if(_rows.every(r=>c.measureText(r.tx).width<=_maxW)) break; }
+    for(;_ds>7;_ds--){ c.font=PXF(_ds); if(_rows.every(r=>c.measureText(r.tx).width<=_maxW)) break; }
     let _y=H+W*0.085;
     for(const r of _rows){
       c.font=`bold ${_ns}px "Press Start 2P",monospace`;
       c.lineWidth=Math.max(3,_ns*0.34); c.strokeStyle='#000';
       c.strokeText(r.nm, W/2, _y); c.fillStyle=r.col; c.fillText(r.nm, W/2, _y);
       _y+=_ns*1.55;
-      c.font=`900 ${_ds}px "Montserrat",Arial,sans-serif`;
+      c.font=PXF(_ds);
       c.lineWidth=Math.max(3,_ds*0.3); c.strokeStyle='#000';
       c.strokeText(r.tx, W/2, _y); c.fillStyle='#ffffff'; c.fillText(r.tx, W/2, _y);
       _y+=_ds*2.0;

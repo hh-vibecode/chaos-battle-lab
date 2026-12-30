@@ -147,7 +147,7 @@ function _shcCell(i,cx,cy,h,flip,al){ if(!SHC_SHEET.complete || !SHC_SHEET.natur
 function _shcLetterDraw(q,u){ let x0,y0; if(q.f){ if(q.f.dead) return; [x0,y0]=_shcMouth(q.f); } else { x0=q.ox; y0=q.oy; }
   const k=q.t/q.T, e=1-Math.pow(1-k,2), base=(q.dir>0?0:Math.PI)+q.dir*q.a, L=q.v*30*u*e;
   const x=x0+Math.cos(base)*L+Math.sin(q.t*1.9+q.ph)*2*u, y=y0+Math.sin(base)*L-12*u*e+Math.cos(q.t*2.3+q.ph)*1.5*u, s=(20+16*e)*u*q.sz;
-  ctx.globalAlpha=k<0.6?1:1-(k-0.6)/0.4; ctx.font=`900 ${s.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth=s*0.2; ctx.strokeText('A',x,y); ctx.fillText('A',x,y); }
+  ctx.globalAlpha=k<0.6?1:1-(k-0.6)/0.4; ctx.font=PXF(s.toFixed(1)); ctx.lineWidth=s*0.2; ctx.strokeText('A',x,y); ctx.fillText('A',x,y); }
 function _shcDrawOver(){ const u=W/480;
   for(const f of fighters){ const P=f._shc; if(f.dead || !P || P.ph!=='scr' || !P.pl) continue;   // 💢 (anh 06/12) KHIÊU KHÍCH: dấu gân tức đỏ nhịp đập trên đầu địch đang bị lôi về phía Shield Cat
     for(const q of P.pl){ const o=q.o, sz=o.size||20; if(o.dead) continue; const r=sz*0.36*(1+0.18*Math.abs(Math.sin(tick*0.32)))*Math.min(1,q.k*2), cx=o.x+(q.ux<0?1:-1)*sz*0.62, cy=o.y-sz*0.5;   // góc đầu (không đụng thanh máu)

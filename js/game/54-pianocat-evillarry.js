@@ -1940,6 +1940,8 @@ function _camPageFlash(a, dk, black){
 // 1443ms/frame, đẩy chúng ra ngoài khung nhìn còn 317ms, mà thu nhỏ còn 1px thì KHÔNG đổi gì
 // → chi phí nằm ở lệnh đổi trạng thái, không phải diện tích vẽ. Viền màu team vẫn còn, chỉ mất phần toả sáng.
 function _lowTier(u){ return (u && (u.maxHp||0)<=250); }
+// 🔤 (anh 30/12 "tất cả text đồng bộ với font của số dame, tránh xài font nguyên bản của m"; "chỗ nào font mặc định m hay dùng mới thay, còn font khác rồi thì thôi") CHỮ TRONG TRẬN = font số dame. n = cỡ chữ kiểu cũ (Montserrat), tự thu lại vì chữ pixel rộng hơn.
+function PXF(n){ return `${Math.max(5,n*0.66).toFixed(1)}px "Press Start 2P",monospace`; }
 // 🩸 (anh 03/12: "thanh máu mình khó nhìn quá") KIỂU MỚI: SỐ MÁU to trắng viền đen nằm TRÊN, thanh dày màu phẳng viền đen đậm ở dưới. Vẽ chung cho meme + quân triệu hồi + cảnh Gary (_hpBarPaint).
 const HP_BAR_W=1.5, HPB_H=9, HPB_NUM=17;   // bề ngang = ×cỡ meme (~14% bề ngang video) · thanh cao 9 · số cao 17
 // 👾 (anh 04/12, thử) thanh máu kiểu GAME PIXEL — chọn bằng ?hpstyle=pixel | pixelseg (mặc định giữ kiểu hiện tại). Khối vuông, góc khuyết 1 ô, viền đen, 3 tông phẳng, số font pixel bóng cứng.
@@ -1972,7 +1974,7 @@ function _hpBarPaint(cx,hy,bw,h,o){ if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelse
   seg(bx,bw,'#3b4054'); if(tw>fw+0.5) seg(bx,tw,'#ffe08a'); seg(bx,fw,o.col); if(sw) seg(bx+bw,sw,'#2196f3');
   ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fillRect(bx+rr*0.5,hy+h*0.64,Math.max(0,fw-rr),h*0.36);   // nửa dưới đậm hơn 1 tông
   if(!o.num) return;
-  ctx.font=`900 ${o.num}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  ctx.font=PXF(o.num); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
   ctx.strokeStyle='#0a0c14'; ctx.lineWidth=o.num*0.32; const ty=hy-e-o.num*0.45, t=String(Math.ceil(o.hp+(o.sh||0))); ctx.strokeText(t,cx,ty); ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t,cx,ty); }
 // 👣 (anh 03/12: "trên chỉ có thanh máu thôi, thanh nộ các thứ cho hết xuống dưới chân") MỌI thanh nộ / số đếm / icon trạng thái vẽ từ _footY(f) trở xuống; dấu do ĐỊCH gắn lên (karma, chảo, mắt Friend…) dùng _footY2 để không đè lên thanh riêng của con đó.
 // ⏱️ (anh 03/12) THANH HỒI CHIÊU ngay DƯỚI thanh máu, không chữ: đầy (vàng) = dùng được chiêu. Con nhiều chiêu → chia đoạn (Gigacat hoá Giga: 2 nửa = 2 chiêu). Trên đầu CHỈ có thanh máu + thanh này.

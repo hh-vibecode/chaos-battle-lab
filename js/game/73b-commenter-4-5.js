@@ -31,7 +31,7 @@ function _cmyRing(f){   // reng 1 lần: MỌI địch ăn 1 bình luận (dame 
         if(u>=1){ q.hitT=1; g.takeDamage(CMY_DMG,q.o); if(!q.sd2){ q.sd2=1; playSample('bonk',0.22,0.3); } }
         return true; },
       draw(q){ const k=q.hitT?1+0.35*(q.hitT/12):0.45+0.55*Math.min(1,q.t/7), al=q.hitT?1-q.hitT/12:1; ctx.globalAlpha=al;
-        ctx.font='800 13px "Montserrat",Arial,sans-serif'; const h=24, w=q.txt?ctx.measureText(q.txt).width+38:34;
+        ctx.font=PXF(13); const h=24, w=q.txt?ctx.measureText(q.txt).width+38:34;
         _cmyCard(q.x,q.y,w,h,q.hitT?0:Math.max(-0.3,Math.min(0.3,(q.vx||0)*0.03)),k);
         ctx.fillStyle=CMY_AV[q.sd%CMY_AV.length]; ctx.beginPath(); ctx.arc(-w/2+14,0,7.5,0,Math.PI*2); ctx.fill();
         if(q.txt){ ctx.fillStyle='#0f0f0f'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(q.txt,-w/2+26,1); }
@@ -59,7 +59,7 @@ function _cmyC(x,y,s,run,face,carry){   // 🅲 chữ C chạy bằng 2 chân (�
   ctx.save(); ctx.translate(x,y-Math.abs(Math.sin(run))*s*0.16); ctx.lineCap='round'; ctx.strokeStyle='#1c262b'; ctx.lineWidth=s*0.1;
   for(const d of [0,Math.PI]){ const p=Math.sin(run+d); ctx.beginPath(); ctx.moveTo((d?1:-1)*s*0.13,s*0.42); ctx.lineTo((d?1:-1)*s*0.13+p*s*0.24*face,s*(0.84-Math.max(0,Math.cos(run+d))*0.16)); ctx.stroke(); }
   if(carry){ ctx.save(); ctx.translate(face*s*0.62,-s*0.02); _cmyBomb(0,0,s*0.62,null,0); ctx.restore(); }
-  ctx.rotate(Math.sin(run)*0.1+face*0.12); ctx.font=`900 ${Math.round(s*1.35)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  ctx.rotate(Math.sin(run)*0.1+face*0.12); ctx.font=PXF(Math.round(s*1.35)); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
   ctx.strokeStyle='#37474f'; ctx.lineWidth=s*0.3; ctx.strokeText('C',0,0); ctx.fillStyle='#ffffff'; ctx.fillText('C',0,0); ctx.restore(); }
 function _cmyBomb(x,y,r,sec,t){   // bom tròn hoạt hình: thân đen, đốm sáng, ngòi cháy, (đeo trên ngực thì có đồng hồ đếm)
   ctx.save(); ctx.translate(x,y); ctx.fillStyle='#14171a'; ctx.strokeStyle='#000'; ctx.lineWidth=r*0.08; ctx.beginPath(); ctx.arc(0,0,r*0.62,0,Math.PI*2); ctx.fill(); ctx.stroke();
@@ -67,7 +67,7 @@ function _cmyBomb(x,y,r,sec,t){   // bom tròn hoạt hình: thân đen, đốm 
   ctx.fillStyle='#3a4147'; ctx.fillRect(-r*0.15,-r*0.78,r*0.3,r*0.2); ctx.strokeStyle='#c9a46a'; ctx.lineWidth=r*0.09; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(0,-r*0.78); ctx.quadraticCurveTo(r*0.06,-r*1.08,r*0.34,-r*1.05); ctx.stroke();
   const fl=0.7+0.3*Math.sin((t||tick)*1.3); for(const [k,c] of [[0.24,'#ff6d00'],[0.13,'#fff59d']]){ ctx.fillStyle=c; ctx.beginPath(); for(let i=0;i<10;i++){ const a=i/10*Math.PI*2+(t||tick)*0.2, q=r*k*(i%2?0.45:1)*fl; ctx.lineTo(r*0.36+Math.cos(a)*q,-r*1.05+Math.sin(a)*q); } ctx.closePath(); ctx.fill(); }
   if(sec!=null){ ctx.fillStyle='#050505'; ctx.strokeStyle='#8d99a0'; ctx.lineWidth=r*0.07; ctx.beginPath(); ctx.rect(-r*0.34,-r*0.24,r*0.68,r*0.5); ctx.fill(); ctx.stroke();
-    ctx.fillStyle='#ff1f35'; ctx.font=`900 ${Math.round(r*0.5)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('0'+sec,0,r*0.03); }
+    ctx.fillStyle='#ff1f35'; ctx.font=PXF(Math.round(r*0.5)); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('0'+sec,0,r*0.03); }
   ctx.restore(); }
 function _cmyHold(f){ if(f._cmyFx && fanFx.includes(f._cmyFx)) return;   // 1 hiệu ứng sống suốt trận: khung bình luận treo cạnh đầu; chủ chết → chữ C ôm bom (holdTeam: chưa nổ xong thì chưa kết trận)
   fanFx.push(f._cmyFx={ t:0, o:f, holdTeam:f.team, st:'live', sd:1, bx:f.x, by:f.y, n:0,
@@ -97,7 +97,7 @@ function _cmyHold(f){ if(f._cmyFx && fanFx.includes(f._cmyFx)) return;   // 1 hi
         _cmyCard(q.bx,q.by,w,h,sw,1+0.12*u);
         ctx.fillStyle='#455a64'; ctx.beginPath(); ctx.arc(-w*0.29,-h*0.1,h*0.2,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#b8c2c8'; ctx.fillRect(-w*0.08,-h*0.26,w*0.44,h*0.13); ctx.fillRect(-w*0.08,-h*0.02,w*0.32,h*0.13);
         if(cnt){ const br=h*0.33*(1+0.35*u); ctx.fillStyle=cnt===CMY_NEED?'#ffb300':'#f00'; ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(w*0.48,-h*0.46,br,0,Math.PI*2); ctx.fill(); ctx.stroke();   // chấm đỏ thông báo: đếm 1 → 6
-          ctx.fillStyle='#fff'; ctx.font=`900 ${Math.round(br*1.35)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(cnt),w*0.48,-h*0.44); }
+          ctx.fillStyle='#fff'; ctx.font=PXF(Math.round(br*1.35)); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(cnt),w*0.48,-h*0.44); }
         ctx.restore(); return; }
       if(q.st==='boom'){ const x=q.gx, y=q.gy; _cmBoomFx(x,y,205,q.n/36,3.7,[1,0.97,0.78],[1,0.5,0.08],[0.24,0.2,0.2]);
         if(q.n<26) _azWarp(x,y,210,40+q.n*7,26*(1-q.n/26)); return; }   // sóng ép bẻ méo sàn + địch

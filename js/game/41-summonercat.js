@@ -132,7 +132,7 @@ function _btcCoin(x,y,r,rot){ const w=Math.max(0.18,Math.abs(Math.cos(rot))); ct
 // 💰 số xu trên đầu Battle Cat: càng nhiều càng to, lên bậc mới thì nảy
 function _btcMoneyDraw(f){ if(f.dead || btcGod || (f.hp||0)<=0 || _sdGone(f)) return; const B=_btcS(f), m=_btcMoney(f), t=B.ti+1, p=B.pop>0?Math.sin(B.pop/22*Math.PI):0, u=W/480;
   const fs=(13+t*1.7)*u*(1+0.35*p), y=_footY(f)+fs*0.35, txt=m.toLocaleString('en-US');
-  ctx.save(); ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.lineJoin='round';
+  ctx.save(); ctx.font=PXF(fs.toFixed(1)); ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.lineJoin='round';
   const r=fs*0.48, tw=ctx.measureText(txt).width, x0=Math.max(2*u,Math.min(W-tw-r*2.4-2*u,f.x-(tw+r*2.4)/2));
   _btcCoin(x0+r,y,r,tick*0.07); ctx.lineWidth=fs*0.28; ctx.strokeStyle='#111'; ctx.strokeText(txt,x0+r*2.4,y); ctx.fillStyle=p>0.1?'#ffffff':'#ffd54f'; ctx.fillText(txt,x0+r*2.4,y); ctx.restore(); }
 // 💸 xu văng ra rồi tụ lại thành con mèo
@@ -274,7 +274,7 @@ function _btcShopDraw(){ const f=fighters.find(o=>o.type==='battlecat' && !o.dea
     if(cur){ const k=Math.max(0,Math.min(1,Math.log(m/prev)/Math.log(P/prev))); ctx.save(); ctx.clip(); ctx.fillStyle='#c98f12'; ctx.fillRect(x,y+ch*(1-k),cw,ch*k); ctx.restore(); }   // đang để dành tiền mua con này: đổ đầy dần
     ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.lineWidth=(i===t||cur?3:1.6)*u; ctx.strokeStyle=i===t?'#ffffff':cur?'#ffd54f':'#111'; ctx.stroke();
     const F=(lv&&D.up)?D.up[lv-1]:D, ic=_btcIcon(F,!on&&!cur&&!alive,D.k,lv), a=cw*0.84; if(ic) ctx.drawImage(ic,x+(cw-a)/2,y+cw*0.07,a,a);
-    const fs=cw*0.235; ctx.font=`900 ${fs.toFixed(1)}px "Montserrat",Arial,sans-serif`; ctx.lineWidth=fs*0.3; ctx.strokeStyle='#111'; const ty=y+ch-fs*0.72, txt=P; ctx.strokeText(txt,x+cw/2,ty); ctx.fillStyle=on||cur?'#ffd54f':max?'#cfd6ea':'#9aa3bd'; ctx.fillText(txt,x+cw/2,ty);
+    const fs=cw*0.235; ctx.font=PXF(fs.toFixed(1)); ctx.lineWidth=fs*0.3; ctx.strokeStyle='#111'; const ty=y+ch-fs*0.72, txt=P; ctx.strokeText(txt,x+cw/2,ty); ctx.fillStyle=on||cur?'#ffd54f':max?'#cfd6ea':'#9aa3bd'; ctx.fillText(txt,x+cw/2,ty);
     if(sold){ ctx.beginPath(); ctx.roundRect(x,y,cw,ch,7*u); ctx.fillStyle='rgba(10,12,22,0.55)'; ctx.fill(); ctx.lineWidth=3.5*u; ctx.strokeStyle='#ef5350'; ctx.lineCap='round';   // đã chết → gạch chéo đỏ (1 mạng, không gọi lại)
       ctx.beginPath(); ctx.moveTo(x+cw*0.2,y+ch*0.2); ctx.lineTo(x+cw*0.8,y+ch*0.8); ctx.moveTo(x+cw*0.8,y+ch*0.2); ctx.lineTo(x+cw*0.2,y+ch*0.8); ctx.stroke(); } }
   ctx.restore(); }

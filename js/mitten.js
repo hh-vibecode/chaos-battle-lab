@@ -151,7 +151,7 @@ function _mtWinTick() { for (const f of fighters) { if (!_mtWinner(f)) continue;
 function _mtSayDraw(f) { const q = _mtSayNow(f); if (q) _mtBubble(f, q.txt, Math.min(1, (f._mt.winT / _egTps() - q.s) / 0.14), 2.9); }
 // up = mũi bong bóng cách thanh máu mấy lần cỡ số máu (chừa chỗ danh hiệu / đồng hồ trên đầu)
 function _mtBubble(f, txt, k, up) { const hb = f._hbLast; if (!hb) return; const u = _mtU(), n = 13 * u, sc = 0.6 + 0.4 * (1 - Math.pow(1 - k, 3));
-  ctx.save(); ctx.font = `800 ${n}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = PXF(n); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(txt).width + n * 1.5, h = n * 2, by = hb.hy - (hb.n || 12) * up - n * 0.6, x = Math.max(w / 2 + 6 * u, Math.min(W - w / 2 - 6 * u, f.x)), tx = Math.max(x - w / 2 + n, Math.min(x + w / 2 - n, f.x));   // by = mũi bong bóng, ngay trên danh hiệu
   ctx.translate(tx, by); ctx.scale(sc, sc); ctx.translate(-tx, -by); ctx.globalAlpha = k; ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.roundRect(x - w / 2, by - n * 0.6 - h, w, h, n * 0.4); ctx.fill(); ctx.beginPath(); ctx.moveTo(tx - n * 0.55, by - n * 0.7); ctx.lineTo(tx, by); ctx.lineTo(tx + n * 0.55, by - n * 0.7); ctx.closePath(); ctx.fill();
@@ -211,7 +211,7 @@ function _mtPieceDraw(p) {
 // ───────── VẼ TRÊN MEME: danh hiệu trên đầu · trúng đòn · chớp đổi dạng · phong hậu
 function _mtTitle(f) { const hb = f._hbLast; if (!hb || f.dead) return; const B = f._mt || {}, u = _mtU(), n = Math.max(10, (hb.n || 12) * 0.82);
   const y = hb.hy - (hb.n || 12) * 1.05 - n * 0.75, gm = !!B.gm, k = gm ? Math.min(1, (B.gmT || 0) / 14) : 0;
-  ctx.save(); ctx.font = `900 ${n}px "Montserrat",Arial,sans-serif`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.save(); ctx.font = PXF(n); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   if (!gm) { const s = 'ELO 1', w = ctx.measureText(s).width + n * 0.9; ctx.fillStyle = 'rgba(30,32,40,0.85)'; ctx.beginPath(); ctx.roundRect(f.x - w / 2, y - n * 0.62, w, n * 1.24, n * 0.3); ctx.fill();
     ctx.fillStyle = '#c9ccd6'; ctx.fillText(s, f.x - w / 2 + n * 0.45, y + n * 0.04); }
   else { const tg = 'GM', s = 'GRANDMASTER', tw = ctx.measureText(tg).width + n * 0.5, sw = ctx.measureText(s).width, w = tw + sw + n * 0.9, x0 = f.x - w / 2, sc = 1 + 0.5 * (1 - k);
@@ -227,7 +227,7 @@ function _mtDrawOver() {
     if (o.k === 'hit') { ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = o.n ? '#ff2a3a' : '#8ff0ff'; ctx.lineWidth = 3 * u * (1 - k) + 1;
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + 0.3, r0 = 8 * u + k * 10 * u, r1 = r0 + (18 - k * 8) * u; ctx.beginPath(); ctx.moveTo(o.x + Math.cos(a) * r0, o.y + Math.sin(a) * r0); ctx.lineTo(o.x + Math.cos(a) * r1, o.y + Math.sin(a) * r1); ctx.stroke(); }
       ctx.restore(); }
-    else if (o.k === 'promo') { ctx.save(); ctx.globalAlpha = 1 - k; ctx.font = `900 ${14 * u}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd34d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3 * u;
+    else if (o.k === 'promo') { ctx.save(); ctx.globalAlpha = 1 - k; ctx.font = PXF(14 * u); ctx.textAlign = 'center'; ctx.fillStyle = '#ffd34d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3 * u;
       ctx.strokeText('PROMOTION!', o.x, o.y - 38 * u - k * 14 * u); ctx.fillText('PROMOTION!', o.x, o.y - 38 * u - k * 14 * u); ctx.restore(); }
     else if (o.k === 'gm' && o.f) { const f = o.f; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (1 - k) * 0.7; const R = f.size * (1.2 + k * 2.2);
       const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, R); g.addColorStop(0, 'rgba(255,40,40,0)'); g.addColorStop(0.7, 'rgba(255,20,40,0.6)'); g.addColorStop(1, 'rgba(255,20,40,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, R, 0, Math.PI * 2); ctx.fill(); ctx.restore(); } }

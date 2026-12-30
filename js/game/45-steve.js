@@ -210,7 +210,7 @@ function _stvDrawOver(){ const u=W/480;
     while(items.length<3) items.push(null); if(S.shield) items.push(STV_ICON.I_SHIELD);
     const n=items.length, x0=f.x-(n*sl+(n-1)*g)/2, y0=_footY(f)+2*u;
     items.forEach((im,i)=>{ const x=x0+i*(sl+g); ctx.fillStyle='#373737'; ctx.fillRect(x-1.2*u,y0-1.2*u,sl+2.4*u,sl+2.4*u); ctx.fillStyle='#8b8b8b'; ctx.fillRect(x,y0,sl,sl);
-      if(im) _stvPix(im,x+1*u,y0+1*u,sl-2*u,sl-2*u); if(im===STV_ICON.I_SHIELD && S.shield>1){ ctx.fillStyle='#fff'; ctx.font=`bold ${Math.round(7*u)}px Montserrat, sans-serif`; ctx.textAlign='right'; ctx.textBaseline='bottom'; ctx.fillText(String(S.shield),x+sl,y0+sl+1*u); } });
+      if(im) _stvPix(im,x+1*u,y0+1*u,sl-2*u,sl-2*u); if(im===STV_ICON.I_SHIELD && S.shield>1){ ctx.fillStyle='#fff'; ctx.font=PXF(Math.round(7*u)); ctx.textAlign='right'; ctx.textBaseline='bottom'; ctx.fillText(String(S.shield),x+sl,y0+sl+1*u); } });
     if(S.ph==='craft' && S.res){ const k=Math.min(1,S.t/4), cs=12*u, pw=cs*5.2, ph=cs*1.6, dir=S.dir||1; let px=f.x+dir*(f.size*1.2+pw/2); px=Math.max(pw/2+2,Math.min(W-pw/2-2,px)); const py=f.y-f.size*0.5;
       ctx.save(); ctx.globalAlpha=k; ctx.translate(px,py); ctx.scale(0.8+0.2*k,0.8+0.2*k);
       ctx.fillStyle='#c6c6c6'; ctx.fillRect(-pw/2,-ph/2,pw,ph); ctx.strokeStyle='#373737'; ctx.lineWidth=1.5*u; ctx.strokeRect(-pw/2,-ph/2,pw,ph);

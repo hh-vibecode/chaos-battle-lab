@@ -185,7 +185,7 @@ function _fpDrawOver() { if (!fpFx.length && !fpMarked.length && !fighters.some(
       ctx.strokeStyle = 'rgba(80,220,210,0.8)'; ctx.lineWidth = 1.4 * u; ctx.beginPath(); ctx.arc(q.x, q.y, q.R * 0.86, Math.min(a0, a1), Math.max(a0, a1)); ctx.stroke(); ctx.restore(); }
     else if (q.k === 'meow') { const f = q.f; if (f.dead) continue; const V = _fpBody(f), rise = _fpEase(Math.min(1, q.t / 10)), a = q.t < q.T - 12 ? 1 : (q.T - q.t) / 12, fs = 13 * u * (0.7 + 0.3 * rise);
       const x = V.x + q.side * V.w * 0.36, y = V.y + V.h * 0.05 - (6 + q.t * 0.25) * u;
-      ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.font = `900 ${fs}px "Montserrat",Arial,sans-serif`; ctx.textAlign = q.side > 0 ? 'left' : 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.font = PXF(fs); ctx.textAlign = q.side > 0 ? 'left' : 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       ctx.strokeStyle = '#2a1a10'; ctx.lineWidth = fs * 0.32; ctx.strokeText('meow :3', x, y); ctx.fillStyle = '#ffffff'; ctx.fillText('meow :3', x, y); ctx.restore(); }
     else if (q.k === 'equip') { const f = q.f; if (f.dead) continue; const d = q.t - FP.EQUIP_T; if (d < 0) continue; const V = _fpBody(f), kk = d / 20, R = V.h * (0.45 + 0.6 * _fpEase(kk));
       ctx.save(); ctx.globalAlpha = Math.max(0, 1 - kk); ctx.strokeStyle = '#ffd54a'; ctx.lineWidth = 4 * u * (1 - kk) + 1; ctx.beginPath(); ctx.arc(V.x, V.y + V.h * 0.1, R, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } } }

@@ -137,7 +137,7 @@ function _cbcBody(D, lv, s, pose, ol) { const [sx, sy, r, lx, by] = pose, w = s 
   body(); ctx.fillStyle = D.col; ctx.fill(); ctx.lineWidth = s * 0.09; ctx.strokeStyle = '#141018'; ctx.stroke();
   if (lv) { ctx.save(); body(); ctx.clip(); ctx.fillStyle = '#a3142a'; ctx.fillRect(-w, -h, w * 2, h * 0.24); ctx.restore(); }   // tiến hoá: đỉnh đầu nhuốm đỏ
   ctx.fillStyle = '#fff'; for (const x of [-0.30, 0.02]) { ctx.beginPath(); ctx.arc(x * w, -h * 0.66, s * (lv ? 0.19 : 0.15), 0, 7); ctx.fill(); } ctx.fillStyle = lv ? '#d0122b' : '#141018'; for (const x of [-0.33, -0.01]) { ctx.beginPath(); ctx.arc(x * w, -h * 0.66, s * 0.07, 0, 7); ctx.fill(); }
-  ctx.font = `900 ${Math.round(s * 0.62)}px "Montserrat",Arial,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(20,16,24,0.55)'; ctx.translate(0, -h * 0.27); if (ctx.getTransform().a < 0) ctx.scale(-1, 1); ctx.fillText(n, 0, 0);
+  ctx.font = PXF(Math.round(s * 0.62)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(20,16,24,0.55)'; ctx.translate(0, -h * 0.27); if (ctx.getTransform().a < 0) ctx.scale(-1, 1); ctx.fillText(n, 0, 0);
   ctx.restore(); }
 function _cbcDrawUnit(c) { const D = CBC_T[c.kind], arts = CBC_ART.units[c.kind], a = arts && (arts[c.lv ? 1 : 0] || arts[0]), hard = (c.stun || 0) > 0, foot = c.size * (a ? a.ft : 1), S0 = c.size, Y0 = c.y, vis = c.size * (a ? a.vis : D.k === 'spit' ? 2.4 : 2);
   ctx.save(); if (c.flash > 0 && !_lowTier(c)) ctx.filter = 'brightness(2.2)';
