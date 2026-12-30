@@ -8,7 +8,7 @@ plan = json.load(open(sys.argv[1]))
 out = np.zeros((int(plan['dur'] * SR) + SR, 2), np.float32)
 bg = np.zeros_like(out); fx = np.zeros_like(out)   # bg = nhạc nền cần nhường (duck) · fx = tiếng đánh nhau (không phải nhạc) dùng làm tín hiệu nén
 day = np.zeros_like(out)   # 🎸 nhạc KHÔNG bị cắt trầm + to hơn nhạc thường (anh 29/12: nhạc Sung Jin-Chad "to thêm, có bass"); số nhân khớp SND_MUSIC_BOOST trong js/game/07-am-thanh.js
-DAY = {'sj_beat.mp3': 1.4}
+DAY = {'sj_beat.mp3': 1.4, 'sj_beat_nho.mp3': 1.4}
 mus = np.zeros_like(out)   # 🎵 (anh 02/12 "sound phải ĐÃ, lean") mọi nhạc KHÁC (nhạc meme) — cũng nhường nhẹ dưới cú đánh để đòn nào ra đòn đó
 cache = {}
 

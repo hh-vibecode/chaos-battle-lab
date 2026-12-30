@@ -1,6 +1,6 @@
 {
  "ghiChu": "Sinh bởi tools/x/sfx-catalog.js — sửa tay loai/moTa thì thêm \"tay\":true để lần chạy sau giữ nguyên",
- "ngay": "2026-12-29",
+ "ngay": "2026-12-30",
  "tieng": {
   "wg_truck_horn": {
    "file": "assets/audio/wg_truck_horn.mp3",
@@ -5336,6 +5336,18 @@
    ],
    "tai": null
   },
+  "sj_beat_nho": {
+   "file": "assets/audio/sj_beat_nho.mp3",
+   "dai": 49.79,
+   "moTa": "",
+   "loai": "nhạc",
+   "chu": "sj",
+   "nhac": true,
+   "dung": [
+    "sungjinchad"
+   ],
+   "tai": null
+  },
   "sj_mog": {
    "file": "assets/audio/sj_mog.mp3",
    "dai": 0.65,
@@ -9125,6 +9137,7 @@
     "film-fin1f3",
     "jotarocat",
     "robbierotten",
+    "sungjinchad",
     "wizardcat"
    ],
    "tai": [

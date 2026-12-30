@@ -54,6 +54,7 @@ function _sjCc(f) { return ((typeof _hardCC === 'function' && _hardCC(f)) && !((
 function _sjTick(f) { const B = _sjS(f);
   if (f.dead) { _sjDrop(f); _sjMusOff(B); return; }
   if ((f._introLock || 0) > 0) return;
+  if (B.drop && B.mus && !_sjKo() && B.nho !== B.aura < SJ.RANK[5]) _sjPhat(B, B.aura < SJ.RANK[5], B.mus.currentTime);   // 🔉 đã qua drop: tụt aura = nhạc nhỏ + mất bass, đủ lại 1000 = bung bass
   if (B.embCd > 0) B.embCd--; if (B.arCd > 0) B.arCd--; if (B.ar > 0) B.ar--;
   const cc = _sjCc(f);
   if (cc && !B.ccWas && B.embCd <= 0 && !_sjKo()) _sjQue(f, B, true);
@@ -80,19 +81,23 @@ function _sjTick(f) { const B = _sjS(f);
 
 // 🎵 NHẠC = PASSO BEM SOLTO slowed (anh 29/12: "tầm 1k aura vào đùng phần beso beso drop bass", "k chỉnh nhạc, nó mất hay", "cho nhịp theo nhạc, làm chậm tốc độ aura, 1k đúng lúc drop"). 1 file NGUYÊN BẢN chạy liền mạch: 32 phách hát + 64 phách drop.
 //    Nhịp giật = nhịp thật của bài (SJ.BPM), mỗi cú giật +60 aura → cú thứ 17 = đủ 1000 = đúng phách 32 = bài tự vào DROP (giây 16.6).
-//    Bị choáng / quê: nhạc tắt; hồi lại thì tính còn mấy cú giật nữa mới đủ 1000 rồi tua bài tới chỗ mà drop rơi ĐÚNG cú giật đó. Cắt lại file: tools/x/nhac-sungjinchad.py
+//    (anh 30/12 "đoạn drop lặp đi lặp lại, khi bị tụt aura chỉ cần giảm sound với bass đi") ĐÃ QUA DROP thì bài chạy liền mạch, KHÔNG BAO GIỜ tua lại: tụt aura → đổi sang sj_beat_nho (cùng bài, cùng vị trí, nhỏ hơn ~7 dB, bỏ bass), đủ lại 1000 → đổi về sj_beat.
+//    CHƯA tới drop mà bị choáng: nhạc cũng chỉ nhỏ đi, hồi lại thì tính còn mấy cú giật nữa mới đủ 1000 rồi tua bài tới chỗ mà drop rơi ĐÚNG cú giật đó. Cắt lại file: tools/x/nhac-sungjinchad.py
 const SJ_DROP = 32;   // drop ở phách thứ 32 của bài
-function _sjNhac(B) { const nh = 3600 / SJ.BPM, x = Math.max(-0.09, (tick - B.mus0) / nh - 0.09); let pos = SJ_DROP;
+function _sjNhac(B) { if (B.drop && B.mus) return; const nh = 3600 / SJ.BPM, x = Math.max(-0.09, (tick - B.mus0) / nh - 0.09); let pos = SJ_DROP;
   if (B.aura >= SJ.RANK[5]) { if (B.mus) return; }
   else { let n = Math.ceil((SJ.RANK[5] - B.aura) / SJ.GAIN), b = Math.max(0, Math.floor(x)); if (!(b % 4 < 2 && (x - b) * nh < 8 && B.bk !== Math.floor(b / 4) * 2 + b % 4)) b++; for (;; b++) if (b % 4 < 2 && --n <= 0) break; pos = SJ_DROP + x - b; }
-  const p = Math.max(0, (pos + 0.09) * nh / 60); if (B.mus && Math.abs(B.mus.currentTime - p) < 0.06) return;
+  const p = Math.max(0, (pos + 0.09) * nh / 60); if (B.mus && !B.nho && Math.abs(B.mus.currentTime - p) < 0.06) return;
+  _sjPhat(B, false, p); }
+// phát bài từ giây p: nho = bản nhỏ không bass
+function _sjPhat(B, nho, p) {
   if (B.mus) try { B.mus.pause(); } catch (e) {}
-  const a = B.mus = playSample('sj_beat', 0.55) || null; if (a) try { a.pause(); a.loop = true; if (p > 0) a.currentTime = p; a.play().catch(() => {}); } catch (e) {} }
+  B.nho = nho; const a = B.mus = playSample(nho ? 'sj_beat_nho' : 'sj_beat', 0.55) || null; if (a) try { a.pause(); a.loop = true; if (p > 0) a.currentTime = p; a.play().catch(() => {}); } catch (e) {} }
 function _sjMusOff(B) { B.mus0 = null; B.bk = -1; const a = B.mus; B.mus = null; if (a) try { a.pause(); } catch (e) {} }
 const SJ_RK = ['E', 'D', 'C', 'B', 'A', 'S'];
 function _sjAura(f, B, n) { const M = SJ.RANK[5]; if (n > 0 && B.aura >= M) return; B.aura = Math.max(0, Math.min(M, B.aura + n)); let r = 0; while (r < 5 && B.aura >= SJ.RANK[r + 1]) r++;
   if (r > B.rk) { B.up = _sjT(0.5); B.nUp = (B.nUp || 0) + 1; if (r > (B.rkM || 0)) { B.rkM = r; _sjTxt(f, r === 5 ? "AURA DOMAIN" : "RANK " + SJ_RK[r], r === 5 ? "#ffd86b" : "#e6d2ff", true, _sjMain(f) && _sjMain(f).x > f.x ? -1 : 1); playSample("sj_mog", 0.55 + r * 0.07); addShake(2 + r, 4); } }
-  B.rk = r;
+  B.rk = r; if (r >= 5) B.drop = true;
   if (n > 0) sjFx.push({ k: 'gain', o: f, n, t: 0, T: _sjT(0.55), sd: ++sjSeq }); }
 // (anh 29/12 "từ h k giảm aura nữa trừ khi ăn stun") ăn đòn KHÔNG làm tụt aura nữa; chỉ choáng / khống chế (_sjQue)
 
@@ -100,7 +105,8 @@ function _sjAura(f, B, n) { const M = SJ.RANK[5]; if (n > 0 && B.aura >= M) retu
 function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; const mat = Math.min(B.aura, SJ.QUE); _sjAura(f, B, -mat);   // (anh 29/12) choáng giờ chỉ giảm 200 aura, không còn mất nửa
   B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, `-${Math.round(mat)} AURA`, '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
   B.ldH = 0;   // (anh 29/12 "choáng cái vỡ sân") choáng kiểu nào lãnh địa cũng vỡ NGAY
-  _sjMusOff(B); if (hard) _sjDrop(f); }
+  if (!B.drop) { const a = B.mus; if (a && !B.nho && a.currentTime < (SJ_DROP - 4) * 60 / SJ.BPM) _sjPhat(B, true, a.currentTime); else if (a) _sjMusOff(B); B.mus0 = null; B.bk = -1; }   // sát drop quá thì tắt hẳn, kẻo drop vang lên lúc đang choáng
+  if (hard) _sjDrop(f); }
 function _sjDrop(f) { for (const s of sjSh) if (s.f === f && s.ph !== 'out') { s.ph = 'out'; s.t = 0; s.hp = 0; } }
 // 🗡️ LÍNH BÓNG = 1 MEME: hp = 0 tới lúc đứng dậy xong (chưa ai nhắm được), đứng dậy là có đủ máu
 const _sjCung = q => { const Q = _sjQuan(); return q != null && Q[q % Q.length] === SJ_LINH[2]; };

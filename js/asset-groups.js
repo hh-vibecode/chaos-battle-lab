@@ -442,6 +442,7 @@ window.ASSET_GROUP={
 "assets/img/sungjinchad/SJ_GIAO.webp": "sungjinchad",
 "assets/img/sungjinchad/SJ_CUNG.webp": "sungjinchad",
 "assets/audio/sj_beat.mp3": "sungjinchad",
+"assets/audio/sj_beat_nho.mp3": "sungjinchad",
 "assets/audio/sj_mog.mp3": "sungjinchad",
 "assets/audio/sj_arise.mp3": "sungjinchad",
 "assets/audio/sj_que.mp3": "sungjinchad",

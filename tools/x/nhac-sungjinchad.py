@@ -22,3 +22,5 @@ for name, b0, n, off in (('sj_beat', 0, 96, .09),):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'volume=-3dB', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '192k', f], input=x.tobytes(), check=True)
     r = subprocess.run(['ffmpeg', '-nostats', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
     print(name, 'LUFS', re.findall(r'I:\s+(-?[\d.]+)', r)[-1], 'đỉnh', re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1], '%.3fs' % (len(x) / SR))
+# 🔉 (anh 30/12 "khi bị tụt aura chỉ cần giảm sound với bass đi") sj_beat_nho = sj_beat bỏ bass dưới 200 Hz, nhỏ đi; cùng độ dài + cùng vị trí để game đổi qua lại giữa chừng. SND_LUFS của nó để BẰNG sj_beat (không thì bộ cân kéo to lại).
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(OUT, 'sj_beat.mp3'), '-af', 'highpass=f=200,highpass=f=200,volume=-5dB', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '160k', os.path.join(OUT, 'sj_beat_nho.mp3')], check=True)
