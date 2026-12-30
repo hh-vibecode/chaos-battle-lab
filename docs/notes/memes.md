@@ -611,6 +611,16 @@
 - Drooling CHẾT lúc cá mập đang ngoạm → con bị ngoạm ăn NGAY toàn bộ dame cắn còn lại (`_dlSharkFinish`, gọi đúng tick Drooling chết trong hàm chết của Fighter — trận đóng băng KO liền sau nên không đợi nhịp sau được). Đủ chết thì chết cùng = HOÀ.
 - Trận Flower Cat vs Drooling Cats seed 1 (space) nhờ vậy thành HOÀ ở 31.23s.
 
+## Drooling Cats — THỨ DƯỚI VỰC, sợ độ sâu (anh 30/12) — `js/game/17b-dl-duoi-nuoc.js`
+- Cá mập vẽ lại: con mồi nằm TRONG hàm (họng sau thân, răng + môi trước thân), giằng xé, phần dưới nước mờ dần. Luật dame giữ nguyên (3 × 70).
+- Meme địch còn ≤200 máu (`DLV.THAY`): cá mập KHÔNG rình / cắn nữa; nước ngả dần từ xanh sang ĐỎ MÁU ĐEN (thác tràn ngoài mép ngả theo, `_dlnHex`), một khối đầu + xúc tu khổng lồ dâng dần theo mức máu. ≤100 máu (`DLV.HP`, kể cả đang bị cá mập ngoạm): 1 xúc tu vọt lên cuốn hông, nhấc khỏi nước, giật tuột xuống mất hút = CHẾT, trọn ~2 giây (`DLV.CHET` 142 tick).
+- ⛔ Gu anh: KHÔNG cho thấy trọn con ("trông ai quá… nửa lộ nửa rõ thì ms sợ"), to quá khung, chỉ hé 1 phần theo vệt sáng, mắt + miệng nằm trong bóng tối. Bản miệng cá mút đá thật + bản lộ cả đầu đều bị chê.
+- Cùng 1 sinh vật với xúc tu Evil Larry (giác hút đỏ, tiếng `l2p_tentacle`): Larry chỉ gọi được cái xúc tu, đây là chủ của nó (kiểu Cthulhu của H.P. Lovecraft). Hình đầu: `DL_CTH.webp` (GPT Image 2.6, chỉ dùng làm khối cho shader `DLQ_FS` chiếu sáng). Tiếng vực: "The Bloop" thật của NOAA.
+- 2 XÚC TU VẢ (`DLT`): hồ đã có cá mập → cứ 4.5s trồi 2 cái, ở lại 3s, địch vào tầm bị quật 50 + hất lùi, mỗi cái nghỉ ~0.9s giữa 2 cú.
+- 🐙 (anh 30/12 "cho n thành màu đen đỏ xúc tu, giống của larry, màu con trong nước cũng thế") bảng màu Evil Larry: thân gần đen, viền `#c62828`, giác hút `#ff5a4a`. Xúc tu cuốn luôn mọc bên KHÔNG có Drooling (`_dlvBen`) để khỏi che.
+- Địch chạm 200 máu: cá mập hoảng, nhô lên run + "!!" + mồ hôi rồi lặn trốn (`dlHoang`). Lúc kéo xuống KHÔNG hiện số sát thương ("kéo xuống đi luôn").
+- Piano Cat có thêm bài HALLOWEEN (John Carpenter, `piano_halloween`): quay với `--song pianocat=piano_halloween`. Đo 14 seed ở `spacebox`: Drooling chỉ thắng 2/14 (seed 4, 7 — đều lật kèo); vs Doge thắng 5/6, vs Huh Cat 3/4.
+
 ## Drooling Cats — nước tràn khỏi sàn (anh 30/12)
 - Giữ 2 con mèo (anh thử nghĩ 3 con rồi bỏ: "3 nó loạn"). Nước chạm mép sàn ở đâu thì vượt viền ĐỔ XUỐNG ở đó như chậu đầy nước: `_dlTranTick` (96 cột, mỗi cột rơi theo trọng lực, js/game/17-droolingcat.js) + shader `DL_TR_FS` / `_dlDrawTran` (js/game/21-adolfcatler.js), vẽ sau viền sàn và dưới chữ CTA.
 - Nước đầy rồi mèo VẪN chảy tiếp. Nước dâng nhanh hơn trước (trước 24s mới chạm mép, gần như không trận nào thấy): ~giây 12 tràn 2 bên hông, ~giây 16 đổ mép dưới, ~giây 18 kín sàn.

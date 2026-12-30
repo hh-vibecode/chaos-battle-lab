@@ -25,8 +25,13 @@
 }
 { const _dlOrigDraw=Fighter.prototype.draw;
   Fighter.prototype.draw=function(){
+    if(this._dlVuc) return _dlvVe(this,this._dlVuc,_dlLoi,_dlOrigDraw);   // 🕳️ bị thứ dưới vực nắm
+    if(this._dlNgam && dlSharks.includes(this._dlNgam) && !this.dead) return _dlNgoam(this,this._dlNgam,_dlLoi);   // 🦈 nằm giữa 2 hàm răng
+    return _dlLoi.call(this); };
+  const _dlLoi=function(){
     if(this.type==='droolingcat') this._dlBase=ctx.getTransform();   // 👄 phép biến hình gốc (thế giới) lúc bắt đầu vẽ meme
     const L=this._lastSprite, inW=(this._dlWadeTick!=null && tick-this._dlWadeTick<=1 && !this.dead);
+    if(_s3On() && (dlPools.length || this._s3Sau>0)) return _s3Loi(this,_dlOrigDraw); this._s3Wl=null;   // 📦 sân hộp: ngập theo độ sâu thật của nước
     this._dlSink=Math.max(0,Math.min(1,(this._dlSink||0)+(inW?0.1:-0.1)));   // lún xuống / nổi lên TỪ TỪ (~0.2s)
     if(!(this._dlSink>0) || !L || !L.dh) return _dlOrigDraw.call(this);
     const feet=this.y+L.dh*0.46, wl=feet-L.dh*0.25*this._dlSink, rx=L.dw*0.42;   // ngập 1/4 người

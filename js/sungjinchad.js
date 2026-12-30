@@ -448,7 +448,7 @@ function _sjNhinDich(asp) { const J = fighters.find(o => o.type === 'sungjinchad
 function _sjGon() { const A = [...fighters.filter(o => !o.dead).slice(0, 3).map(o => [o.x / W, (typeof _footY2 === 'function' ? _footY2(o) - o.size * 0.25 : o.y + o.size) / H]), ...sjSh.filter(s => s.ph === 'fight').slice(0, 3).map(s => [s.x / W, (s.y + s.size * 1.2) / H])], U = {}; for (let i = 0; i < 6; i++) U['e' + i] = A[i] || [-9, -9]; return U; }   // chỗ nào có con đứng thì mặt nước gợn vòng
 function _sjLanhDia(f) { const B = f._sj, k = B ? B.ld || 0 : 0; if (k <= 0.02 || f.dead) return false;
   const im = _sjLdAnh(_sjLdC(f), _sjLdR(B), Math.min(1, k * 1.4), _sjBeat(B) / 1.8, _sjLdC0(f)); if (!im) return false;
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.drawImage(im, 0, 0, W, H); ctx.restore(); return true; }
+  ctx.save(); ctx.beginPath(); if (_s3On()) { const K = _s3Khung(0.4); ctx.rect(K[0], K[1], K[2] - K[0], K[3] - K[1]); } else ctx.rect(0, 0, W, H); ctx.clip(); ctx.drawImage(im, 0, 0, W, H); ctx.restore(); return true; }   // 📦 sân hộp: biển bóng đựng trong lòng chảo, tường vẫn thấy
 // 💥 ĐỦ 1000 AURA = DROP (anh 30/12 "cần có cái gì đó effect bùng nổ cùng vs pha drop thay vì nhạt nhoà"): HÚT VÀO (2 phách) → NỔ (bóng phủ kín sân 0.24s, mặt sóng bẻ méo sàn + viền + địch, cột aura phụt lên) → sau đó chỉ đập đúng cú bass.
 //    CHỈ LÀ HÌNH, không khựng trận nên nhạc không lệch. Lần sau (mất aura rồi đủ lại) nổ nhỏ hơn: B.noTo = false.
 const SJ_HUT_FS = `uniform sampler2D src; uniform vec4 nh; uniform vec2 c; uniform float asp,t,k; void main(){ vec2 p=vec2(uv.x,1.-uv.y), d=(p-c)*vec2(1.,asp); float r=length(d)+1e-4; vec2 n=d/r, e=d*vec2(1.,2.2);

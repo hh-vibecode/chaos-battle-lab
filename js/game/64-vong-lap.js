@@ -80,7 +80,7 @@ function loop(){
     // (KHÔNG tô lại ruột sàn: nền khung nhìn ở trên đã là ĐÚNG màu này rồi — tô lần 2 là thừa ~0.5 triệu pixel/frame)
     // 🖼️ CẠNH SÀN THEO FORM CŨ: đúng 3 vòng viền của .arena-wrap ngày trước (5px #333 → 4px #888 → 4px #333,
     // bo góc 6px, đổ bóng nhẹ) — nhưng vẽ THẲNG TRONG canvas để nó trượt theo camera thay vì đứng im như CSS.
-    _camDrawArenaEdge(); _dlDrawTran();   // 🌊 nước Drooling Cat tràn qua viền đổ xuống (dưới lớp chữ)
+    _camDrawArenaEdge(); _s3SutVe(); _s3Bong(); _dlDrawTran();   // 🌊 nước Drooling Cat tràn qua viền đổ xuống (dưới lớp chữ)
     // 📝 TIÊU ĐỀ + TÊN KÊNH vẽ NGAY TRONG WORLD (không phải HTML ngoài canvas) — đây là mấu chốt để chúng
     // trượt CÙNG hướng, CÙNG nhịp với khung sàn đúng như video gốc. Toạ độ tính theo gốc world = góc trên-trái sàn.
     _camDrawWorldUI();
@@ -397,7 +397,7 @@ function loop(){
       const _nlen=Math.sqrt(_nvx*_nvx+_nvy*_nvy)||1;
       p.vx=_nvx/_nlen*_dspd; p.vy=_nvy/_nlen*_dspd;
     }
-    p.x+=p.vx; p.y+=p.vy; p.life--;
+    p.x+=p.vx; p.y+=p.vy; p.life--; _s3Dan(p);   // 📦 sân hộp: đạn ghim vào tường nào thì vỡ đúng điểm đó
     if(p.life<=0||p.x<-20||p.x>W+20||p.y<-20||p.y>H+20){ if(p.isSnBubble && p.life<=0) _snPop(p,false); projectiles.splice(i,1);continue;}   // 🫧 hết đường bay: vỡ lặng lẽ
     if(_lcWalls.length && _lcBlockShot(_lcWalls,p)){ projectiles.splice(i,1); continue; }
     if(p.isPopO){   // 😺👄 mồm bay: sát mép sàn thì teo lại; đã teo thì không còn gây dame
@@ -926,7 +926,7 @@ function loop(){
   _duoDrawUnder(); // 🔴🧊 sàn đỏ dạng tối thượng + khối Streak Freeze — DƯỚI meme
   _kfDrawUnder(); // 🥋 vệt lao người + khí vàng dưới chân lúc gồng
   _azDrawUnder(); // 🍳 chảo / đĩa của Azel — DƯỚI chân meme
-  _dlDrawPool();  // 💧 vũng nước dãi + vây cá mập (Drooling Cat) — nằm DƯỚI chân meme
+  _dlDrawPool(); _dltLop(false);  // 💧 vũng nước dãi + vây cá mập (Drooling Cat) — nằm DƯỚI chân meme
   _wcRainUnder(); // 🌧️ sàn ướt + gợn mưa + quầng sét (Wet Cat) — nằm DƯỚI chân meme
   _swDrawFloor(); // 🕸️ mạng nhện Spider Cat (mặt sàn, dưới meme)
   _spkDraw();     // 👏 chông bọc 4 tường (có Clapping Cat trong trận)
@@ -4616,7 +4616,7 @@ function loop(){
   }
 
   // white hit flash overlay — brief on big hits
-  if(!_elSeize && !wdCuts.length && !bxIsle && !jyZ && bcBangT==null && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn · 🍞 (16/12) Bread Cat nổ trắng: lớp loé khung sân lộ thành ô vuông trắng → tắt
+  if(!_elSeize && !wdCuts.length && !bxIsle && !jyZ && bcBangT==null && !(typeof cbCine!=='undefined' && (cbCine||cbAfter)) && !dlVuc && !dlSharks.length && screenShake.str>5&&screenShake.dur>screenShake.str-2){   // 🌑 (10/12) Chibaku: sàn đã vỡ hết → loé khung sân thành Ô VUÔNG mờ đè lên phong ấn · 🍞 (16/12) Bread Cat nổ trắng: lớp loé khung sân lộ thành ô vuông trắng → tắt
     // 🏝️ sân đã vỡ mất thì KHÔNG loé theo khung sân (03/12: lộ mảng trắng vuông mép thẳng) — loé cả màn ở _bxQuakeDraw
     ctx.fillStyle=`rgba(255,255,255,${(screenShake.str-5)/30})`;
     ctx.fillRect(0,0,W,H);

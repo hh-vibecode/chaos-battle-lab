@@ -3,7 +3,9 @@
 // PHỦ LỚP 2D CỦA MÌNH LÊN (anh: "không muốn thay đổi đồ hoạ 3D"): mặt các mảng vỡ lấy ĐÚNG điểm ảnh sàn / viền đang có (_floorCache / _edgeCache),
 // Blender chỉ góp hình khối (khe nứt, bóng, thành hố, mép sứt) + lõi đá tô màu đá của sân. Vết ở lại tới hết trận. Ảnh chưa tải xong → vẽ kiểu cũ.
 let fdMarks=[];   // vết vỡ sàn chung {k:'pit'|'hole', x, y, r (bán kính hố), sd}
-const FD_PIT=['floor_pit_11','floor_pit_23','floor_pit_37','floor_pit_41','floor_pit_58','floor_pit_72'], FD_HOLE=['floor_hole_5','floor_hole_17','floor_hole_29'], FD_RAIL_H=['rail_h_3','rail_h_8','rail_h_13'], FD_RAIL_V=['rail_v_3','rail_v_8','rail_v_13'];   // (anh 08/12: nứt phải ĐA DẠNG) + lật gương / đổi cỡ theo seed
+const FD_PIT=['floor_pit_11','floor_pit_23','floor_pit_37','floor_pit_41','floor_pit_58','floor_pit_72',
+  // (anh 30/12 "tăng biến thể vỡ cho đa dạng, từ vừa tới to") khe nứt dài · hố đôi · rạn mạng nhện · mảng sập lớn
+  'floor_khe_101','floor_khe_103','floor_khe_107','floor_doi_201','floor_doi_205','floor_ran_301','floor_ran_305','floor_ran_309','floor_lon_401','floor_lon_403','floor_lon_407','floor_lon_411'], FD_LON=['floor_lon_401','floor_lon_403','floor_lon_407','floor_lon_411','floor_pit_41','floor_pit_72'], FD_HOLE=['floor_hole_5','floor_hole_17','floor_hole_29'], FD_RAIL_H=['rail_h_3','rail_h_8','rail_h_13','rail_h_21','rail_h_34','rail_h_55'], FD_RAIL_V=['rail_v_3','rail_v_8','rail_v_13','rail_v_21','rail_v_34','rail_v_55'];   // (anh 08/12: nứt phải ĐA DẠNG) + lật gương / đổi cỡ theo seed
 const FD_R=0.18, FD_WB=0.22/0.5, FD_GL=0.74/2;   // bán kính hố / bề ngang ảnh · bề rộng dải viền / bề ngang ảnh viền · đoạn gãy / bề dài ảnh viền
 const FD_IMG={}; for(const k of [...FD_PIT,...FD_HOLE,...FD_RAIL_H,...FD_RAIL_V,'floor_chunks']){ const im=new Image(); im.src='assets/img/floor/'+k+'.webp'; FD_IMG[k]=im; }
 const _fdOk=k=>{ const im=FD_IMG[k]; return !!(im && im.complete && im.naturalWidth); };
@@ -23,17 +25,21 @@ function _fdMix(D,B,rock,voidOut){ const d=D.data, b=B.data, o=new ImageData(D.w
 function _fdFlipV(D){ const w=D.width, h=D.height, F=new ImageData(w,h); for(let y=0;y<h;y++) F.data.set(D.data.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4); return F; }
 function _fdFlip(D){ const w=D.width, h=D.height, F=new ImageData(w,h); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const s=(y*w+x)*4, t=(y*w+(w-1-x))*4; F.data[t]=D.data[s]; F.data[t+1]=D.data[s+1]; F.data[t+2]=D.data[s+2]; F.data[t+3]=D.data[s+3]; } return F; }   // lật gương
 // 🕳️ 1 vết vỡ sàn → canvas đã phủ đúng mặt sân chỗ đó (nướng 1 lần / vết, sân đổi thì nướng lại)
-function _fdBake(p){ const F=_floorCache; if(!F) return null; const L=p.k==='hole'?FD_HOLE:FD_PIT, key=L[(p.sd>>>0)%L.length];
+const _fdKey=p=>{ if(p.key) return p.key; const L=p.k==='hole'?FD_HOLE:FD_PIT; return L[(p.sd>>>0)%L.length]; }, _fdSc=p=>p.z||0.85+0.3*_skH(p.sd*0.37+5);   // kiểu vỡ + cỡ của 1 vết
+function _fdBake(p){ const F=_floorCache; if(!F) return null; const key=_fdKey(p);
   if(p._dc && p._dc.F===F && p._dc.key===key) return p._dc; if(!_fdOk(key)) return null;
-  const S=_ARENA_SS, sc=0.85+0.3*_skH(p.sd*0.37+5), dw=p.r*sc/FD_R, dh=dw*FD_IMG[key].naturalHeight/FD_IMG[key].naturalWidth, x0=p.x-dw/2, y0=p.y-dh/2;
+  const S=_ARENA_SS, sc=_fdSc(p), dw=p.r*sc/FD_R, dh=dw*FD_IMG[key].naturalHeight/FD_IMG[key].naturalWidth, x0=p.x-dw/2, y0=p.y-dh/2;
   const pw=Math.max(8,Math.min(768,Math.round(dw*S))), ph=Math.max(8,Math.round(pw*dh/dw)); let D=_fdData(key,pw,ph); if(_skH(p.sd*0.71+9)<0.5) D=_fdFlip(D);
   const c=document.createElement('canvas'); c.width=pw; c.height=ph; const g=c.getContext('2d',{willReadFrequently:true});
   g.drawImage(F.c,(x0+F.ML)*S,(y0+F.MT)*S,dw*S,dh*S,0,0,pw,ph); const Bk=g.getImageData(0,0,pw,ph);   // đúng mặt sân 2D dưới vết
   g.putImageData(_fdMix(D,Bk,_fdRgb(_AT().rockL),false),0,0);
   return p._dc={c,F,key,x0,y0,dw,dh}; }
-function _fdDrawMark(p){ const d=_fdBake(p); if(!d) return false; ctx.drawImage(d.c,d.x0,d.y0,d.dw,d.dh); return true; }
-function _fdAdd(k,x,y,r,sd){ fdMarks.push({k,x,y,r,sd:sd>>>0}); if(fdMarks.length>16) fdMarks.shift(); }
-function _fdDraw(){ if(!fdMarks.length) return; const bien=typeof _sjBien==='function'?_sjBien():0; if(bien>0.9) return; const u=W/480; ctx.save(); ctx.globalAlpha*=1-bien; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip(); _floorHoleClip();   // sàn mất chỗ nào thì vết vỡ mất theo
+function _fdDrawMark(p){ if(_s3On()) return _s3Vet(p); const d=_fdBake(p); if(!d) return false; ctx.drawImage(d.c,d.x0,d.y0,d.dw,d.dh); return true; }
+// mỗi vết 1 KIỂU chưa có trên sân (hết kiểu mới quay lại) + cỡ ngẫu nhiên theo seed từ vừa tới to; vết vốn đã to theo chiêu thì chỉ xê dịch nhẹ. kieu = danh sách kiểu riêng của chiêu
+function _fdAdd(k,x,y,r,sd,kieu){ sd=sd>>>0; const L=kieu||(k==='hole'?FD_HOLE:FD_PIT), co=new Set(fdMarks.map(p=>p.key)); let j=Math.floor(_skH(sd*0.77+3)*L.length)%L.length; for(let n=0;n<L.length && co.has(L[j]);n++) j=(j+1)%L.length;
+  const q=_skH(sd*0.37+5); fdMarks.push({k,x,y,r,sd,tk:tick,key:L[j],z:r<W*0.09?0.95+0.85*q*q:0.88+0.3*q}); if(fdMarks.length>22) fdMarks.shift(); }
+function _fdDraw(duoiNuoc){ if(!fdMarks.length || (dlPools.length>0)!==!!duoiNuoc) return;   // có vũng nước Drooling Cat: vết vỡ vẽ TRƯỚC mặt nước (chìm dưới đáy), không nổi lên trên
+  const bien=typeof _sjBien==='function'?_sjBien():0; if(bien>0.9) return; const u=W/480; ctx.save(); ctx.globalAlpha*=1-bien; ctx.beginPath(); if(_s3On()) ctx.rect(-14*u,0,W+28*u,H+50*u); else if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip(); _floorHoleClip();   // sàn mất chỗ nào thì vết vỡ mất theo
   for(const p of fdMarks) _fdDrawMark(p); ctx.restore(); }
 // 🪨 mảnh đá văng (10 mảnh Blender): mặt trên = màu sàn (hoặc màu dải viền), cạnh = lõi đá — nhuộm sẵn theo sân
 function _fdChunks(kind){ if(!_fdOk('floor_chunks')) return null; const AT=_AT(), top=kind==='rail'?(AT.ring?AT.ring[1]:AT.ledge):(AT.flat||AT.floor[1]), key=ARENA_THEME+kind;
@@ -45,7 +51,8 @@ function _fdChunks(kind){ if(!_fdOk('floor_chunks')) return null; const AT=_AT()
 function _fdChunk(kind,i,x,y,sz,rot,alpha){ const S=_fdChunks(kind); if(!S) return false; const j=((i%10)+10)%10, cx=(j%5)*S.cell, cy=(j/5|0)*S.cell;
   ctx.save(); ctx.globalAlpha*=alpha; ctx.translate(x,y); ctx.rotate(rot); ctx.drawImage(S.c,cx,cy,S.cell,S.cell,-sz/2,-sz/2,sz,sz); ctx.restore(); return true; }
 // 🧱 VIỀN ĐÁ GÃY: đóng dấu 1 đoạn gãy lên bản viền (g = ngữ cảnh canvas viền đã bake, toạ độ điểm ảnh). Trả false nếu ảnh chưa tải.
-function _fdRailStamp(g,side,i){ const _hz=side==='t'||side==='b', L0=_hz?FD_RAIL_H:FD_RAIL_V, key=L0[Math.floor(_skH(i*7.7+(side==='t'?1:side==='l'?2:side==='b'?4:3)*31)*L0.length)%L0.length]; if(!_fdOk(key)) return false;
+function _fdRailStamp(g,side,i){ const _hz=side==='t'||side==='b', L0=_hz?FD_RAIL_H:FD_RAIL_V, key=L0[(Math.floor(_skH((side==='t'?1:side==='l'?2:side==='b'?4:3)*31+7)*L0.length)+i*5)%L0.length];   // đoạn cạnh nhau không bao giờ trùng kiểu
+  if(!_fdOk(key)) return false;
   const u=W/480, M=_edgeM, S=_ARENA_SS, N=GC_EDGE_N, Ls=_hz?W:H, a0=i*Ls/N, a1=(i+1)*Ls/N, m=(a0+a1)/2, band=14.5*u, bc=-7*u;   // dải viền: ~14.5u ngoài mép sân
   const along=(a1-a0)/FD_GL, across=band/FD_WB;   // ảnh dài 2 đơn vị ↔ along, rộng 0.5 ↔ across
   let x0,y0,w,h, flip=false; if(_hz){ w=along; h=across; x0=m-w/2; y0=(side==='b'?H-bc:bc)-h/2; } else { w=across; h=along; y0=m-h/2; x0=(side==='l'?bc:W-bc)-w/2; flip=side==='r'; }

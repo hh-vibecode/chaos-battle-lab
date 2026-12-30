@@ -40,8 +40,12 @@ ARENA_THEMES.blue={ ...ARENA_THEMES.space, name:'Blue', flat:'#4574c6', ring:['#
   crys:['#f2f8ff','#93beff','#3a6fd6'], crysGlow:'rgba(140,185,255,0.9)', crysHalo:'150,190,255' };
 // 🎄 (anh 03/12) GIÁNG SINH 1vs1: nền trời + viền đỏ trắng + dây đèn của sân Christmas cũ, MẶT SÀN tím như sân Space cũ
 ARENA_THEMES.noel={ ...ARENA_THEMES.xmas, name:'Christmas', flat:ARENA_THEMES.space.flat };
-const _isXmas=()=>ARENA_THEME==='xmas' || ARENA_THEME==='noel';
-const SOLO_ARENAS=['space','noel'];   // (anh 04/12) 1vs1 = sân TÍM cũ + sân tím Giáng Sinh, BỎ sân xanh   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
+// 📦 (anh 30/12) 2 SÂN HỘP = 2 sân trên thêm chiều sâu (lòng chảo có tường + bục dày + bóng đổ) — vẽ ở 55b-san-hop.js
+{ const san=['#5e59a2','#4a4682','#33305f'], chung={san, tren:['#2a2450','#393267'], trai:['#1a1633','#28234d'], phai:['#4b4488','#3b356e'], go:'#5a53a0'};
+  ARENA_THEMES.spacebox={ ...ARENA_THEMES.space, name:'Space Box', box:{...chung, buc:['#8478d8','#6358b4','#2c2558'], quang:'rgba(140,110,255,0.55)'} };
+  ARENA_THEMES.noelbox={ ...ARENA_THEMES.noel, name:'Christmas Box', ledge:'#4d5f90', box:{...chung, buc:['#d3e2f5','#8fa9d6','#2b3a68'], quang:'rgba(150,200,255,0.45)'} }; }
+const _isXmas=()=>ARENA_THEME==='xmas' || ARENA_THEME==='noel' || ARENA_THEME==='noelbox';
+const SOLO_ARENAS=['space','spacebox','noel','noelbox'];   // (anh 30/12) 2 sân thường + 2 sân hộp, xen kẽ 50/50   // (anh 04/12) 1vs1 = sân TÍM cũ + sân tím Giáng Sinh, BỎ sân xanh   // 1vs1 chỉ có 2 sàn này (XANH = mặc định, anh 03/12)
 let _soloArena=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(SOLO_ARENAS.includes(q)) return q; const v=localStorage.getItem('cbl_arena_solo'); if(SOLO_ARENAS.includes(v)) return v; }catch(e){} return 'space'; })();
 const ARENA_THEME_ORDER=['space','blue','beach','xmas'];   // (anh 02/12) chỉ còn 3 sân — đã bỏ Grass Field + Volcano
 // 🟣 (anh 03/12) 1vs1 = SÀN XANH gốc (blue) mặc định, chỉ đổi được sang sàn tím (space); beach / xmas không dùng cho 1vs1 (kể cả ?arena= / --arena). 2vs2 + Last One Standing vẫn theo sân đã chọn · Commenter giữ sàn tuyết.
@@ -49,10 +53,10 @@ let ARENA_THEME='blue';
 let _arenaPick=(()=>{ try{ const q=new URLSearchParams(location.search).get('arena'); if(q && ARENA_THEMES[q]) return q; const v=localStorage.getItem('cbl_arena'); if(v && ARENA_THEMES[v]) return v; }catch(e){} return 'space'; })();
 // 🎄🔵 (anh 03/12) THÁNG 12: 1vs1 chơi tay đan xen sân xanh ↔ Giáng Sinh, mỗi trận đổi 1 lần (máy quay / giả lập không tự đổi → dùng --arena noel; đang chọn sàn tím thì giữ)
 let _decPlayed=false;
-function _decTurn(){ if(!_decPlayed || navigator.webdriver || new Date().getMonth()!==11 || /[?&]arena=/.test(location.search)) return; _decPlayed=false; _soloArena=_soloArena==='noel'?'space':'noel'; }
+function _decTurn(){ if(!_decPlayed || navigator.webdriver || /[?&]arena=/.test(location.search)) return; _decPlayed=false; _soloArena=_s3KeTiep(); }   // (anh 30/12) sân thường ↔ sân hộp 50/50; Giáng Sinh chỉ trong tháng 12
 function _AT(){ return ARENA_THEMES[ARENA_THEME]||ARENA_THEMES.space; }
 function _arenaSync(){ if(ARENA_THEME==='hell') return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx), k=solo ? _soloArena : _arenaPick;
-  if(k!==ARENA_THEME){ ARENA_THEME=k; _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null; } }
+  if(k!==ARENA_THEME){ ARENA_THEME=k; _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null; _uiCache=null; } }
 function setArenaTheme(k){ if(!ARENA_THEMES[k]) return; const solo=!(duoCtx||ffa3Ctx||fanCtx||bossCtx) && SOLO_ARENAS.includes(k); if(solo) _soloArena=k; else _arenaPick=k; _feHellPrev=null; if(ARENA_THEME==='hell') ARENA_THEME='space'; _arenaSync(); try{ localStorage.setItem(solo?'cbl_arena_solo':'cbl_arena',k); }catch(e){} _skyCache=null; _floorCache=null; _bgCache=null; _edgeCache=null; _gcEdgeBroken=null;
   const b=document.getElementById('btnArena'); if(b) b.title='Sân: '+_AT().name; }
 function cycleArenaTheme(){ const L=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?ARENA_THEME_ORDER:SOLO_ARENAS; setArenaTheme(L[(L.indexOf(ARENA_THEME)+1)%L.length]); }
@@ -195,6 +199,7 @@ function _skyDraw(vw,vh){   // vẽ trong toạ độ MÀN HÌNH (đã setTransf
 }
 // mặt sân (toạ độ world 0..W × 0..H) — dùng chung cho mọi chế độ
 function _paintFloorTop(g){ const u=W/480;
+  if(_AT().box && !fanCtx){ _s3Paint(g); return; }   // 📦 sân hộp
   if(fanCtx){ _paintSnowFloor(g); return; }   // 🎄 Commenter Battle: sàn tuyết
   g.save(); g.beginPath(); if(g.roundRect) g.roundRect(0,0,W,H,FLOOR_R*u); else g.rect(0,0,W,H); g.clip();   // bo góc sân
   const AT=_AT();
@@ -232,6 +237,7 @@ function _floorBuild(){ const u=W/480, ML=60*u, MT=30*u, MB=210*u;
   // 🧼 (anh 02/12 "bỏ phần đá dưới sân, không cần đâu" — muốn mọi thứ LEAN) sân CHỈ còn mặt sàn + gờ viền + 1 bóng đổ mềm, không còn đảo đá / pha lê / khối xây
   const AT=_AT(); let gr;
   if(FLOOR_LEAN){ g.save(); g.translate(W/2,y0+10*u); g.scale(1,0.18); gr=g.createRadialGradient(0,0,0,0,0,W*0.62); gr.addColorStop(0,'rgba(0,0,0,0.45)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.beginPath(); g.arc(0,0,W*0.62,0,Math.PI*2); g.fill(); g.restore();
+    if(AT.box) _s3Buc(g);
     g.fillStyle=AT.ledge; g.beginPath(); if(g.roundRect) g.roundRect(-rim,-rim,W+rim*2,H+rim*2,(FLOOR_R+13)*u); else g.rect(-rim,-rim,W+rim*2,H+rim*2); g.fill();
     _paintFloorTop(g); return {c,ML,MT,MB,th:ARENA_THEME}; }
   // 🌫️ sương + quầng tím dưới đảo g.save(); g.translate(W/2,yT+60*u); g.scale(1,0.4); gr=g.createRadialGradient(0,0,4,0,0,W*0.55); gr.addColorStop(0,AT.glow[0]); gr.addColorStop(0.5,AT.glow[1]); gr.addColorStop(1,AT.glow[2]); g.fillStyle=gr; g.beginPath(); g.arc(0,0,W*0.55,0,Math.PI*2); g.fill(); g.restore();   // quầng elip — mờ hết TRƯỚC mép vùng vẽ (không lộ cạnh vuông)
@@ -263,7 +269,7 @@ function _floorBuild(){ const u=W/480, ML=60*u, MT=30*u, MB=210*u;
 //    fn() thêm các subpath lỗ (toạ độ WORLD) vào path đang mở, trả true nếu có lỗ. Sàn + viền (+ dây đèn) vẽ trong clip 'evenodd' chừa các lỗ.
 const _floorHoleFns=[()=>typeof _wzFloorHoles==='function' && _wzFloorHoles(), ()=>typeof _jyFloorHoles==='function' && _jyFloorHoles()];   // + ⚔️ khe sàn bị Joninn xẻ đôi (js/joninn.js)   // 🧙 vực YOU SHALL NOT PASS (js/wizardcat.js nạp trước game.js nên khai ở đây)
 function _floorHoleClip(){ const _wc=typeof _wdFloorClip==='function' && _wdFloorClip(), _cd=_cdvFloorClip()||_wc;   // 🍳 nấm nổ: chỉ còn mảng sàn 60%
-  if(!_floorHoleFns.length) return _cd; ctx.beginPath(); ctx.rect(-W*4,-H*4,W*9,H*9); let any=false; for(const fn of _floorHoleFns){ try{ if(fn()) any=true; }catch(e){} } if(any) ctx.clip('evenodd'); return any||_cd; }
+  if(!_floorHoleFns.length) return _cd; ctx.beginPath(); ctx.rect(-W*4,-H*4,W*9,H*9); let any=false; for(const fn of _floorHoleFns){ try{ if(fn()) any=true; }catch(e){} } if(any) ctx.clip('evenodd'); if(_s3SutLo()) any=true; return any||_cd; }
 function _floorDraw(){ _cdvFloorUnder(); ctx.save(); _floorHoleClip(); try{ _floorDraw0(); } finally { ctx.restore(); } }
 function _floorDraw0(){   // toạ độ WORLD (sau camera)
   if(bxIsle){ _bxIsleDraw(); return; }   // 🏝️ sau DEATH PUNCH: chỉ còn mảnh sân lơ lửng
@@ -518,7 +524,7 @@ function _camPaintWorldUI(c, ctaOn){
     const _shop=picks.some((_,i)=>['battlecat','crazydavecat'].includes((getSlotChar(i)||{}).charKey));
     let _cs=Math.round(W*0.052);
     for(;_cs>7;_cs--){ c.font=PXF(_cs); if(c.measureText(CTA_TEXT).width<=W*0.86) break; }
-    c.lineWidth=Math.max(3,_cs*0.26); c.strokeStyle='#000'; const _two=['battlecat','crazydavecat'].every(k=>picks.some((_,i)=>(getSlotChar(i)||{}).charKey===k)), _y=H+W*(_two?0.43:_shop?0.29:0.105);   // 2 bảng giá chồng nhau (Battle Cat gặp Crazy Dave Cat): câu này xuống dưới cả 2
+    c.lineWidth=Math.max(3,_cs*0.26); c.strokeStyle='#000'; const _two=['battlecat','crazydavecat'].every(k=>picks.some((_,i)=>(getSlotChar(i)||{}).charKey===k)), _y=H+W*(_two?0.43:_shop?0.29:_AT().box?0.158:0.105);   // 2 bảng giá chồng nhau (Battle Cat gặp Crazy Dave Cat): câu này xuống dưới cả 2
     c.strokeText(CTA_TEXT, W/2, _y); c.fillStyle='#ffffff'; c.fillText(CTA_TEXT, W/2, _y);
   } else if(!INFO_OFF) {
     const _blurb=(i)=>{
@@ -581,7 +587,7 @@ function _gcEdgePoly(side,i){ const M=_edgeM, u=W/480, N=GC_EDGE_N, O=M+2, dep=k
   P.push(pt(e0,-O), pt(e1,-O)); for(let k=4;k>=0;k--){ const t=a0+(a1-a0)*k/4, kk=i*4+k; P.push(pt(k===4?e1:k===0?e0:t+(_skH(kk*3.1)-0.5)*(a1-a0)*0.12, dep(kk))); } return P; }
 function _gcEdgeRebake(){ if(!_edgeCache) _buildArenaEdge(); const c=document.createElement('canvas'); c.width=_edgeCache.width; c.height=_edgeCache.height;
   const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(_edgeCache,0,0);
-  for(const k in _gcEdgeSeg) _gcEdgeCut(g,k[0],+k.slice(1));
+  for(const k in _gcEdgeSeg) _gcEdgeCut(g,k[0],+k.slice(1)); for(const k in _gcLan()) _gcEdgeCut(g,k[0],+k.slice(1));
   for(const G of _gcEdgeGaps) _gcGapCut(g,G);
   _gcEdgeBroken={c,src:_edgeCache}; }
 // 🕳️ (anh 12/12 "vết nứt YSNP phải xuyên qua cả viền") KHE HỞ trên viền: khoét thủng cả bề dày viền từ a0 → a1 (dọc theo cạnh), 2 mép răng cưa
@@ -593,13 +599,17 @@ function _gcGapPoly(G){ const u=W/480, O=_edgeM+2, din=5*u, n=6, P=[];
   return P; }
 function _gcGapCut(g,G){ const S=_ARENA_SS, M=_edgeM, P=_gcGapPoly(G);
   g.save(); g.globalCompositeOperation='destination-out'; g.setTransform(S,0,0,S,M*S,M*S); g.fillStyle='#000'; g.beginPath(); P.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.restore(); }
-function _gcEdgeGap(side,a0,a1,sd,v0,v1){ if(!_edgeCache) _buildArenaEdge(); const G={side,a0,a1,sd,v0:v0??a0,v1:v1??a1};   // v0..v1 = bề ngang vết nứt thật trên mép (dây đèn đứt theo khoảng này) _gcEdgeGaps.push(G);
+function _gcEdgeGap(side,a0,a1,sd,v0,v1){ if(!_edgeCache) _buildArenaEdge(); const G={side,a0,a1,sd,v0:v0??a0,v1:v1??a1};   // v0..v1 = bề ngang vết nứt thật trên mép (dây đèn đứt theo khoảng này)
+  _gcEdgeGaps.push(G);
   if(_gcEdgeBroken && _gcEdgeBroken.src===_edgeCache) _gcGapCut(_gcEdgeBroken.c.getContext('2d',{willReadFrequently:true}),G); else _gcEdgeRebake();
   const u=W/480, hz=side==='t'||side==='b', sh=[];   // 🪨 mảnh viền đá văng ra ngoài rồi rơi (ảnh Blender)
   if(_fdOk('floor_chunks')) for(let j=0;j<7;j++){ const h=k=>_skH(sd*0.37+j*5.3+k*11.1), al=a0+(a1-a0)*h(1), cx=hz?al:side==='l'?-6*u:W+6*u, cy=side==='t'?-6*u:side==='b'?H+6*u:al;
     const ox=hz?(h(2)-0.5)*2.4:side==='l'?-1.2-h(2):1.2+h(2), oy=side==='t'?-1.6-h(3):side==='b'?-0.5-h(3)*0.8:-0.8-h(3)*1.2;
     sh.push({ch:(sd+j*3)|0,sz:(9+10*h(4))*u,cx,cy,x:0,y:0,vx:ox*(0.8+h(5)),vy:oy*(0.8+h(6)),r:h(7)*6,vr:(h(8)-0.5)*0.4}); }
   if(sh.length) gcEdgeBrk.push({sh,t:0}); }
+// 💥 (anh 30/12 "từ vừa tới to") cú vỡ LAN sang đoạn bên cạnh: 45% gãy 1 đoạn · 35% 2 đoạn · 20% 3 đoạn. Chỉ là hình: ghi riêng, không đụng _gcEdgeSeg (đụng là đổi chuỗi random có seed của trận)
+const _gcLanM=new WeakMap(); function _gcLan(){ let m=_gcLanM.get(_gcEdgeSeg); if(!m) _gcLanM.set(_gcEdgeSeg,m={}); return m; }
+const _gcGay=()=>[...new Set([...Object.keys(_gcEdgeSeg),...Object.keys(_gcLan())])];   // mọi đoạn viền đã gãy ('t3','b5'…)
 // 1 đoạn viền gãy: 🧱 đá Blender (mép sứt, nứt lan, mảnh rời răng cưa — _fdRailStamp); ảnh chưa tải → khoét đa giác kiểu cũ
 function _gcEdgeCut(g,side,i){ if(_fdRailStamp(g,side,i)) return; const S=_ARENA_SS, M=_edgeM, P=_gcEdgePoly(side,i);
   g.save(); g.globalCompositeOperation='destination-out'; g.setTransform(S,0,0,S,M*S,M*S); g.fillStyle='#000'; g.beginPath(); P.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.restore(); }
@@ -614,8 +624,10 @@ function _gcEdgeBreak(side,i,f,lite){ const key=side+i; if(_gcEdgeSeg[key]) retu
     sh.push({c,bw,bh,cx:bx+bw/2,cy:by+bh/2,x:0,y:0,vx:ox*(1+h(j+10)),vy:oy*(1+h(j+20)),r:0,vr:(h(j+30)-0.5)*0.3}); }
   gcEdgeBrk.push({sh,t:0}); _gcEdgeSeg[key]=1;
   if(_gcEdgeBroken && _gcEdgeBroken.src===_edgeCache) _gcEdgeCut(_gcEdgeBroken.c.getContext('2d',{willReadFrequently:true}),side,i); else _gcEdgeRebake();   // chỉ đóng dấu đoạn mới
+  if(!lite){ const q=h(77), d=h(78)<0.5?-1:1, V=q<0.45?[]:q<0.8?[d]:[-1,1], g=_gcEdgeBroken&&_gcEdgeBroken.src===_edgeCache?_gcEdgeBroken.c.getContext('2d',{willReadFrequently:true}):null; for(const e of V){ const k=i+e, kk=side+k; if(k<0||k>=N||_gcEdgeSeg[kk]||_gcLan()[kk]) continue; _gcLan()[kk]=1; if(g) _gcEdgeCut(g,side,k); } }
   if(lite) return;   // ⛏️ Steve đào tường: chỉ khoét viền + mảnh văng
-  const m=(a0+a1)/2; if(tick-(f._gcFloorT??-999)>8){ f._gcFloorT=tick; if(_fdOk(FD_PIT[0])) _fdAdd('pit',_hz?m:side==='l'?W*0.045:W*0.955, side==='t'?W*0.04:side==='b'?H-W*0.04:m, W*0.032, i*131+(side==='t'?1:side==='l'?2:side==='b'?4:3)*17+tick); else _floorShatter(_hz?m:side==='l'?W*0.06:W*0.94, side==='t'?W*0.06:side==='b'?H-W*0.06:m, W*0.09, {n:10}); }   // sàn sát chỗ vỡ nứt rơi (giãn nhịp cho nhẹ máy)
+  const m=(a0+a1)/2; if(tick-(f._gcFloorT??-999)>8){ f._gcFloorT=tick; if(_fdOk(FD_PIT[0])) { const q=h(79), vr=W*(0.034+0.034*q*q), vd=W*0.04+vr*0.45*q;   // vết to thì ăn sâu từ tường vào sàn
+    _fdAdd('pit',_hz?m:side==='l'?vd:W-vd, side==='t'?vd:side==='b'?H-vd:m, vr, i*131+(side==='t'?1:side==='l'?2:side==='b'?4:3)*17+tick); } else _floorShatter(_hz?m:side==='l'?W*0.06:W*0.94, side==='t'?W*0.06:side==='b'?H-W*0.06:m, W*0.09, {n:10}); }   // sàn sát chỗ vỡ nứt rơi (giãn nhịp cho nhẹ máy)
   if(tick-(f._gcSndT??-999)>10){ f._gcSndT=tick; playSample('ar_stone_break',0.8); addShake(7,10); } }
 function _gcEdgeShardsDraw(){ for(const E of gcEdgeBrk){ const fade=Math.max(0,1-Math.max(0,E.t-40)/50); ctx.save(); ctx.globalAlpha=fade;
   for(const s of E.sh){ if(s.ch!=null){ _fdChunk('rail',s.ch,s.cx+s.x,s.cy+s.y,s.sz,s.r,1); continue; } ctx.save(); ctx.translate(s.cx+s.x,s.cy+s.y); ctx.rotate(s.r); ctx.drawImage(s.c,-s.bw/2,-s.bh/2,s.c.width/_ARENA_SS,s.c.height/_ARENA_SS); ctx.restore(); } ctx.restore(); } }

@@ -166,7 +166,7 @@ function _cyImpact(f, B, U) { const u = _cyU(); U.hit = true; U.end = U.t + 14; 
     _cyKB(f, o, 18); if (fighters.includes(o)) o.stun = Math.max(o.stun || 0, 24); } }
   f.hp = 1;   // 🩸 đâm xong còn đúng 1 máu (anh 12/12)
   const fy = f.y + f.size * 0.9, sd = 6 * ((U.t * 7 + Math.round(f.x)) % 97) + ((Math.round(f.y) & 1) ? 3 : 5);
-  if (typeof _fdAdd === 'function') _fdAdd('pit', f.x, fy, W * 0.17, sd);   // 🪨 vỡ 1 MẢNG LỚN: pit Blender to (pit_41 / pit_72)
+  if (typeof _fdAdd === 'function') _fdAdd('pit', f.x, fy, W * 0.17, sd, FD_LON);   // 🪨 vỡ 1 MẢNG LỚN: pit Blender to (pit_41 / pit_72)
   for (let j = 0; j < 14; j++) { const a = _skH(j * 4.3 + U.t) * Math.PI * 2, v = (3 + _skH(j * 6.1 + 5) * 5) * u;
     cyFx.push({ k: 'chunk', i: j, x: f.x + Math.cos(a) * f.size * 0.6, y: fy + Math.sin(a) * f.size * 0.3, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.5 - (4 + _skH(j * 8.8) * 5) * u, g: 0.34 * u, rot: _skH(j * 1.7) * 6, vr: (_skH(j * 3.9) - 0.5) * 0.5, sz: (11 + _skH(j * 2.6) * 15) * u, t: 0, T: 54, floor: fy + Math.sin(a) * f.size * 0.6 }); }
   _cyDust(f.x, fy, 12, 1.8); cyFx.push({ k: 'flash', t: 0, T: 9 });

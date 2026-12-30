@@ -9,6 +9,12 @@
 
 const _blT = () => (typeof tick === 'number' ? tick : 0);
 const BL_SIT = {
+  droolingcat: [
+    { when: () => !!dlVuc, say: ['something is holding my leg', 'that is not the shark'], red: ['😱🐙 WHAT IS THAT THING'] },
+    { when: () => !!dlHoang, say: ['why is the shark scared', 'what is he running from'], red: ['😱🦈 EVEN THE SHARK LEFT'] },
+    { when: () => _dlN.k > 0.2, say: ['why did the shark leave', 'the water is looking at me', 'how deep is this'], red: ['😱🌊 THERE IS SOMETHING UNDER ME'] },
+    { when: () => dlTua.length > 0, say: ['why does the drool have arms', 'who is slapping me'], red: ['🤬🐙 STOP SLAPPING ME'] },
+  ],
   willemdafoe: [
     { when: e => wdEv.some(q => q.f === e && q.k === 'tau' && q.ra > 0), say: ['why is there a green cat with a gun', 'did that cat just come out of a rocket'], red: ['🤬👽 WHO GAVE THE ALIEN A GUN'] },
     { when: e => wdEv.some(q => q.f === e && q.k === 'mat' && q.t > 40), say: ['the sky is looking at me', 'can u ask the sky to blink'], red: ['😱👁️ TELL THE SKY TO STOP STARING'] },

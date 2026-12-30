@@ -1867,6 +1867,7 @@ class Fighter {
     if(wasSlipping && this._slipBanana && (this.x!==_bx0 || this.y!==_by0)){ this._slipBanana=false; this._slipTimer=0; this._slipDir=null; this._slipStacks=0; _pdSprawl(this,90,Math.sign(this.vx||1)); playSample('pd_fall',0.9); addShake(5,8); }   // 🍌 trượt đập tường → ngã ngửa sõng soài 1.5s như vỏ chuối Poor Dog
     // 🧱 (anh 04/12, học @CatMemeArena) meme đập tường → tiếng "bộp" gọn (không đổi cao độ = không rút số ngẫu nhiên → seed trận giữ nguyên)
     if((this.x!==_bx0 || this.y!==_by0) && impactSpd>1.2 && tick-(this._wallSndT??-99)>=WALL_SND_GAP && !this.dead && this.type!=='loooongcat'){ this._wallSndT=tick; playSample('wall_bump', Math.min(WALL_SND_VOL*1.6, WALL_SND_VOL*(0.6+impactSpd/8))); }
+    if(this.x!==_bx0 || this.y!==_by0) _s3Va(this,_bx0-this.x,_by0-this.y,impactSpd);   // 📦 sân hộp: văng mạnh vào tường nào thì nứt tường đó (chỉ là hình)
     _mwHoleBlock(this);   // 🕳️ rãnh Hollow Purple = vật cản
     if(this.type==='catexe' && (this.x!==_bx0 || this.y!==_by0)) _cxWall(this);   // 💻 đập tường: +RAM (ngáo thì bẻ lái về phía địch)
     // 🛵 SCOOTER CAT va tường → bẻ lái quay đầu về phía SÂN RỘNG (giữa tâm sân và góc xa xe nhất), không cắm đầu vào góc cũ như meme khác
@@ -4458,6 +4459,7 @@ class Fighter {
       if(m>0){ _dlGhi(this, m, by||args[1]); for(let i=_dlStk.length-1;i>=0;i--) if(_dlStk[i].v===this){ _dlStk[i].da+=m; break; } } }
   }
   _takeDamageGo(args){
+    if(this._dlVuc && !this._dlVuc.giet) return;   // 🕳️ đang bị kéo xuống vực: không ai chen vào được
     if(bjDuel && !bjDuel.xong && (bjDuel.b===this || bjDuel.j===this)) return;   // ⚔️ đang ĐỌ TAY: không ai mất máu vì chuyện khác, 2 con cùng tan ở cú cuối
     if(typeof jtStop!=='undefined' && jtStop && jtStop.f===this && jtStop.t>=0) return;   // ⭐ Jotaro Cat đang dừng thời gian: thế giới đứng yên, không gì chạm được Jotaro
     if(this._realType){ const rt=this._realType; this._realType=null; this.type=rt;   // 🔒 đang khoá: xử lý dame dưới đúng loại thật
@@ -4894,7 +4896,7 @@ class Fighter {
       this.flash=12; this.actionState='hurt'; this.actionTimer=16;
       // 💥 (anh 01/12 tối "tăng effect để thể hiện rõ khi meme nhận sát thương" → "rung méo nhẹ + nhấp nháy là ổn" → "nhấp nháy nhanh ĐỎ, trắng khó nhìn") NHẤP NHÁY ĐỎ thân + nảy jelly nhẹ (ở phần vẽ).
       //    Bỏ qua dame liên tục (cháy / độc / DOT) và dame lẻ < 8 (khỏi nháy liên tục). Không dùng Math.random (giữ seed).
-      if(!isDot) _hitReact(this,dmg,attacker);   // 💥 văng theo dame / khựng nhẹ (kiểu Spenn)
+      if(!isDot){ _s3Trung(this,dmg,attacker); _hitReact(this,dmg,attacker); }   // 💥 văng theo dame / khựng nhẹ (kiểu Spenn)
       if(!isDot && dmg>=8) this._hitFl=Math.max(this._hitFl||0,8);   // nhấp nháy đỏ nhanh (bật 2 khung · tắt 2 khung × 2–3 lần)
       // micro hit-stop cho đòn nặng (không phá skill spam: có cooldown)
       if(dmg>=150 && hitStopCD<=0){ hitStopFrames=2; hitStopCD=18; }
@@ -7601,7 +7603,7 @@ class Fighter {
     // 💬 bong bóng thoại — vẽ cho MỌI nhân vật có this._cgSay (Chill Guy, Fine Dog...), xem _drawSayBubble()
     this._drawSayBubble(s);
     // VFX sao choáng (dùng chung mọi nhân vật gây stun) — vẽ SAU CÙNG (sau thanh máu) để không bao giờ bị đè che mất
-    const _fakeStun = !!this._swKen||((this._jtStopT||0)>0)||!!this._jtFly||((this._mwlTrance||0)>0)||((this._flatT||0)>0)||((this._popCoughT||0)>0)||((this._mlemFreezeT||0)>0)||(this._fkCough>0)||((this._cnCookT||0)>0)||((this._fkSaluteNow||0)>0)||(this.type==='germancat'&&this.germanSpeechTimer>0)||(this.type==='snoozecat'&&this.snoozeActive>0)||(this.type==='thevoid'&&this.stun<=10)||(this.type==='bananacat'&&(this._cryTimer||0)>0)||this._rrDanceT>0||_arIsChick(this)||_arIsStone(this);   // 🐔 đang là gà: không hiện sao choáng
+    const _fakeStun = !!this._dlVuc||!!this._swKen||((this._jtStopT||0)>0)||!!this._jtFly||((this._mwlTrance||0)>0)||((this._flatT||0)>0)||((this._popCoughT||0)>0)||((this._mlemFreezeT||0)>0)||(this._fkCough>0)||((this._cnCookT||0)>0)||((this._fkSaluteNow||0)>0)||(this.type==='germancat'&&this.germanSpeechTimer>0)||(this.type==='snoozecat'&&this.snoozeActive>0)||(this.type==='thevoid'&&this.stun<=10)||(this.type==='bananacat'&&(this._cryTimer||0)>0)||this._rrDanceT>0||_arIsChick(this)||_arIsStone(this);   // 🐔 đang là gà: không hiện sao choáng
     if(this.stun>0 && !_fakeStun && STUN_VFX_IMG.complete && STUN_VFX_IMG.naturalWidth){
       const _stCols=STUN_VFX_IMG._cols, _stRows=STUN_VFX_IMG._rows, _stFrames=STUN_VFX_IMG._frames;
       const _stFw=STUN_VFX_IMG.naturalWidth/_stCols, _stFh=STUN_VFX_IMG.naturalHeight/_stRows;

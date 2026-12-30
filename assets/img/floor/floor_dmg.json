@@ -40,6 +40,54 @@
   {
    "kind": "hole",
    "file": "floor_hole_29.webp"
+  },
+  {
+   "kind": "khe",
+   "file": "floor_khe_101.webp"
+  },
+  {
+   "kind": "khe",
+   "file": "floor_khe_103.webp"
+  },
+  {
+   "kind": "khe",
+   "file": "floor_khe_107.webp"
+  },
+  {
+   "kind": "doi",
+   "file": "floor_doi_201.webp"
+  },
+  {
+   "kind": "doi",
+   "file": "floor_doi_205.webp"
+  },
+  {
+   "kind": "ran",
+   "file": "floor_ran_301.webp"
+  },
+  {
+   "kind": "ran",
+   "file": "floor_ran_305.webp"
+  },
+  {
+   "kind": "ran",
+   "file": "floor_ran_309.webp"
+  },
+  {
+   "kind": "lon",
+   "file": "floor_lon_401.webp"
+  },
+  {
+   "kind": "lon",
+   "file": "floor_lon_403.webp"
+  },
+  {
+   "kind": "lon",
+   "file": "floor_lon_407.webp"
+  },
+  {
+   "kind": "lon",
+   "file": "floor_lon_411.webp"
   }
  ],
  "lref": 0.9445996284484863,
@@ -71,6 +119,24 @@
     "vert": 0
    },
    "rail_v_13.webp": {
+    "vert": 1
+   },
+   "rail_h_21.webp": {
+    "vert": 0
+   },
+   "rail_v_21.webp": {
+    "vert": 1
+   },
+   "rail_h_34.webp": {
+    "vert": 0
+   },
+   "rail_v_34.webp": {
+    "vert": 1
+   },
+   "rail_h_55.webp": {
+    "vert": 0
+   },
+   "rail_v_55.webp": {
     "vert": 1
    }
   }

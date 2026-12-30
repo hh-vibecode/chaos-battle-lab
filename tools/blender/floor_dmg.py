@@ -14,7 +14,7 @@ def opt(k, d):
     return argv[argv.index(k) + 1] if k in argv else d
 OUT = os.path.abspath(opt('--out', 'assets/img/floor')); os.makedirs(OUT, exist_ok=True)
 SAMPLES = int(opt('--samples', 48))
-ONLY = opt('--only', 'all')   # all | floor | rail
+ONLY = opt('--only', 'all')   # all | floor | rail | them (30/12: 12 kiểu sàn + 3 kiểu viền thêm cho đỡ lặp: khe dài · hố đôi · rạn mạng nhện · mảng sập lớn)
 ELEV = math.radians(39.0)          # góc máy so với mặt sàn: sin(39°) ≈ 0.63 = tỉ lệ bầu dục của game (_gkPoly 0.8/1.25, sóng 0.62)
 RW, RH = 768, 512                  # ảnh vết vỡ: phủ 2 đơn vị ngang
 R = 0.36                           # bán kính hố (đơn vị Blender) — game quy đổi theo cỡ hố
@@ -114,7 +114,9 @@ def blur(h, n, it):   # làm mượt lưới địa hình (bỏ răng cưa bậc
     for _ in range(it): H = (H * 4 + np.roll(H, 1, 0) + np.roll(H, -1, 0) + np.roll(H, 1, 1) + np.roll(H, -1, 1)) / 8
     return H.ravel()
 
+KIEU = {'khe': 1.0, 'doi': 1.0, 'ran': 1.0, 'lon': 1.0}   # biến thể của 'pit' (anh 30/12: 'tăng biến thể vỡ cho đa dạng, từ vừa tới to')
 def terrain(kind, seed):
+    kieu = kind if kind in KIEU else ''; kind = 'pit' if kieu else kind
     rng = np.random.default_rng(seed)
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=800, y_subdivisions=800, size=2.2); ob = bpy.context.active_object; me = ob.data
     n = len(me.vertices); co = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
@@ -123,16 +125,24 @@ def terrain(kind, seed):
     h = np.zeros(n); rk = np.zeros(n)
     # hạt Voronoi: dày ở tâm, thưa ra ngoài
     V_ = lambda a, b: a + (b - a) * rng.random()   # (anh 08/12: nứt phải ĐA DẠNG) mỗi seed 1 bộ thông số khác
-    NP = int(V_(50, 95)); u = rng.random(NP); a = rng.random(NP) * 2 * np.pi; pr = 1.05 * u ** 1.6; P = np.stack([np.cos(a) * pr, np.sin(a) * pr * 1.0], 1)
+    NP = int(V_(110, 140)) if kieu in ('lon', 'ran') else int(V_(80, 110)) if kieu else int(V_(50, 95)); u = rng.random(NP); a = rng.random(NP) * 2 * np.pi; pr = 1.05 * u ** 1.6; P = np.stack([np.cos(a) * pr, np.sin(a) * pr * 1.0], 1)
     d = np.empty((n, NP), np.float32)
     for i in range(NP): d[:, i] = np.hypot(x - P[i, 0], y - P[i, 1])
     o = np.argsort(d, 1)[:, :2]; d1 = d[np.arange(n), o[:, 0]]; d2 = d[np.arange(n), o[:, 1]]; cid = o[:, 0]; del d
-    edge = d2 - d1; rc = np.hypot(P[:, 0], P[:, 1]); ac = np.arctan2(P[:, 1], P[:, 0])
+    # khoảng cách tới 'tâm vỡ' theo từng kiểu (kiểu thường = hố tròn)
+    KA = V_(-0.5, 0.5); K1 = V_(1.8, 2.3); K2 = V_(0.38, 0.55); DX = V_(0.30, 0.40); DY = V_(-0.2, 0.2); DS = V_(0.5, 0.8); WB_ = V_(0.12, 0.2); WP = rng.random() * 6.28
+    def tam(px, py):
+        if kieu == 'khe':
+            qx = px * np.cos(KA) + py * np.sin(KA); qy = -px * np.sin(KA) + py * np.cos(KA) + WB_ * np.sin(qx * 5 + WP) * 0.6; return np.hypot(qx / K1, qy / K2)
+        if kieu == 'doi': return np.minimum(np.hypot(px + DX, py + DY) / 0.85, np.hypot(px - DX, py - DY) / DS)
+        return np.hypot(px, py)
+    r = tam(x, y) if kieu else r
+    edge = d2 - d1; rc = tam(P[:, 0], P[:, 1]); ac = np.arctan2(P[:, 1], P[:, 0])
     JP = rng.random(5) * 2 * np.pi; JA = rng.random(5); JK = [2, 3, 5, 7, 13]   # hình răng cưa riêng từng seed (pha + biên độ ngẫu nhiên)
     jag = lambda t_: 1 + sum((0.05 + 0.13 * JA[k] * (1 if k < 3 else 0.5)) * np.sin(JK[k] * t_ + JP[k]) for k in range(5))
     Rj = R * jag(ac)                                                     # bán kính hố răng cưa theo hướng
     if kind == 'pit':
-        PZ = V_(1.35, 1.85); pit = rc < Rj * V_(0.7, 0.9); plate = (~pit) & (rc < Rj * PZ)
+        PZ = V_(2.0, 2.5) if kieu in ('lon', 'ran') else V_(1.35, 1.85); pit = rc < Rj * (V_(0.12, 0.3) if kieu == 'ran' else V_(0.9, 1.15) if kieu == 'lon' else V_(0.7, 0.9)); plate = (~pit) & (rc < Rj * PZ)
         drop = np.where(plate, (V_(0.025, 0.06) * (1 - (rc - Rj * 0.8) / (Rj * (PZ - 0.8))) + 0.012 * rng.random(NP)), 0)
         tilt = np.where(plate, (V_(0.08, 0.22) * (1 - (rc - Rj * 0.8) / (Rj * (PZ - 0.8))) * (0.6 + 0.8 * rng.random(NP))), 0)
         up = plate & (rng.random(NP) < 0.18); drop = np.where(up, -0.012, drop); tilt = np.where(up, -0.05, tilt)   # vài mảng bị ĐẨY CHỔNG lên
@@ -146,10 +156,10 @@ def terrain(kind, seed):
         h = np.where(inpit, bowl, np.where(inplate, hp, 0.0))
         rk = np.where(inpit, 1.0, 0.0)
         # khe giữa các mảng (vùng mảng + mép hố): lộ lõi đá
-        gw = np.where(inplate | inpit, 0.014 * np.clip(1.3 - rr / (R * 1.7), 0.3, 1), 0)
-        gro = (edge < gw) & (rr < R * 1.65)
+        gw = np.where(inplate | inpit, 0.014 * np.clip(1.3 - rr / (R * (2.3 if PZ > 1.9 else 1.7)), 0.3, 1), 0)
+        gro = (edge < gw) & (rr < R * (PZ * 1.05 if PZ > 1.9 else 1.65))
         h = np.where(gro & ~inpit, np.minimum(h, -T - 0.025), h); rk = np.where(gro, 1.0, rk)
-        nrad, r0, r1 = int(V_(3, 9)), PZ * 0.9, V_(2.0, 2.8)
+        nrad, r0, r1 = int(V_(3, 9)), PZ * 0.9, (V_(2.6, 2.9) if PZ > 1.9 else V_(2.0, 2.8))
     else:   # 'hole' — chỗ tấm sàn bị NHỔ: hố nông thành đứng, đáy lõi đá, ít nứt
         Rh = R * jag(th) * np.where(np.abs(np.sin(th)) > 0, 1, 1)
         inh = (rc < R * V_(0.8, 1.05) * jag(ac))[cid]   # hố = gộp các MẢNG Voronoi quanh tâm → mép gãy góc cạnh như đá (không lượn sóng)
@@ -206,10 +216,11 @@ TMP = os.path.join(OUT, '_tmp'); os.makedirs(TMP, exist_ok=True)
 sc.render.resolution_x, sc.render.resolution_y = RW, RH; sc.render.resolution_percentage = 100
 meta = {'w': RW, 'h': RH, 'span': 2.0, 'R': R, 'elev': 39, 'items': []}
 MJ = os.path.join(OUT, 'floor_dmg.json')
-if ONLY in ('rail', 'hole') and os.path.exists(MJ): meta = json.load(open(MJ))
+if ONLY in ('rail', 'hole', 'them') and os.path.exists(MJ): meta = json.load(open(MJ))
 LREF = None
 JOBS = [('pit', 11), ('pit', 23), ('pit', 37), ('pit', 41), ('pit', 58), ('pit', 72), ('hole', 5), ('hole', 17), ('hole', 29)] if ONLY in ('all', 'floor') else []
 if ONLY == 'hole': JOBS = [j for j in [('hole', 5), ('hole', 17), ('hole', 29)]]
+if ONLY == 'them': JOBS = [('khe', 101), ('khe', 103), ('khe', 107), ('doi', 201), ('doi', 205), ('ran', 301), ('ran', 305), ('ran', 309), ('lon', 401), ('lon', 403), ('lon', 407), ('lon', 411)]; LREF = meta.get('lref')
 for kind, sd in JOBS:
     objs = terrain(kind, sd)
     set_mode(0); b = render(os.path.join(TMP, 'b.png'))
@@ -255,7 +266,7 @@ if NC:
 #   Máy nhìn THẲNG từ trên (viền game vẽ phẳng, không phối cảnh) · nắng xiên thấp → mép gãy sứt mẻ nổi khối.
 #   Dải đá rộng WB nằm ngang giữa ảnh; giữa dải 1 đoạn GÃY RỜI (mảnh Voronoi răng cưa) → B=255 (game khoét viền, lộ nền phía sau),
 #   2 bên: mảng nứt lún nhẹ + mép sứt lộ lõi đá + nứt dọc dải. Ảnh dọc (viền trái / phải) = xoay khối 90°, nắng giữ nguyên.
-if ONLY in ('all', 'rail'):
+if ONLY in ('all', 'rail', 'them'):
     WB, GL = 0.22, 0.74                       # bề rộng dải · chiều dài đoạn gãy (≈ 1 đoạn GC_EDGE_N của game)
     RWr, RHr = 768, 192
     cam.rotation_euler = (0, 0, 0); cam.location = (0, 0, 10); cam.data.ortho_scale = 2.0
@@ -308,7 +319,7 @@ if ONLY in ('all', 'rail'):
             return V2[np.ix_(iy, ix)]
         vm = samp(void.astype(np.float32), RWr, RHr); bm_ = samp(inb.astype(np.float32), RWr, RHr)
         return ob, vm, bm_
-    for sd in (3, 8, 13):
+    for sd in ((21, 34, 55) if ONLY == 'them' else (3, 8, 13)):
         for vert in (0, 1):
             ob, vm, bm_ = rail(sd, vert)
             if vert: ob.rotation_euler = (0, 0, math.pi / 2); vm = vm.T[::-1]; bm_ = bm_.T[::-1]   # quay 90°: trục dải thành dọc

@@ -2581,6 +2581,16 @@
     "Musical instrument 1%"
    ]
   },
+  "piano_halloween": {
+   "file": "assets/audio/piano_halloween.mp3",
+   "dai": 42.06,
+   "moTa": "🎹 nhạc phim kinh dị, bản piano (30/12)",
+   "loai": "nhạc",
+   "chu": "piano",
+   "nhac": true,
+   "dung": [],
+   "tai": null
+  },
   "piano_megalovania": {
    "file": "assets/audio/piano_megalovania.mp3",
    "dai": 56.01,
@@ -6948,6 +6958,26 @@
     "Sound effect 2%",
     "Speech 1%"
    ]
+  },
+  "dl_vuc": {
+   "file": "assets/audio/dl_vuc.mp3",
+   "dai": 2.32,
+   "moTa": "",
+   "loai": "?",
+   "chu": "dl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
+  },
+  "dl_vuc_xa": {
+   "file": "assets/audio/dl_vuc_xa.mp3",
+   "dai": 2.32,
+   "moTa": "",
+   "loai": "?",
+   "chu": "dl",
+   "nhac": false,
+   "dung": [],
+   "tai": null
   },
   "dl_drip": {
    "file": "assets/audio/dl_drip.mp3",

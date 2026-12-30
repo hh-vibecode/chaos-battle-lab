@@ -132,7 +132,7 @@ function _popRingFxDraw(){
     const q=f.n/f.max, im=POP_IMG.MOUTH;
     if(f.n<=5 && im.naturalWidth){ const w=f.w*(1+0.7*Math.sin(f.n/5*Math.PI/2)), h=w*im.naturalHeight/im.naturalWidth; ctx.drawImage(im,f.x-w/2,f.y-h/2,w,h); continue; }   // chạm địch: há toác
     ctx.save(); ctx.globalAlpha*=1-q; const r=f.w*(0.7+0.55*q); ctx.lineWidth=f.w*0.26*(1-q); ctx.strokeStyle='#a3242b'; ctx.beginPath(); ctx.ellipse(f.x,f.y,r,r*0.9,0,0,Math.PI*2); ctx.stroke(); ctx.restore(); }   // rồi POP: 1 vòng đỏ phẳng
-  for(const f of fighters) if(f.type==='popcat' && !f.dead && f._popN) _popCountDraw(f); }
+  for(const f of fighters) if(f.type==='popcat' && !f.dead && f._popN && !_dlvMat(f)) _popCountDraw(f); }
 // 👣 số POP dưới chân: nảy mỗi phát, nóng dần trắng → vàng → đỏ
 function _popCountDraw(f){ if(stalinCharges.length) return; const k=_popHeat(f), age=tick-(f._popLastN||0), b=age<8?1+0.35*(1-age/8):1, u=W/480, fs=(13+7*k)*u*b, y=_footY(f)+7*u, txt=f._popN+' POP';
   ctx.save(); ctx.font=`900 ${fs}px Anton, Impact, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=fs*0.26; ctx.strokeStyle='#1a0d0d'; ctx.strokeText(txt,f.x,y); ctx.fillStyle=k<0.3?'#ffffff':k<0.65?'#ffd23f':'#ff4a3d'; ctx.fillText(txt,f.x,y); ctx.restore(); }

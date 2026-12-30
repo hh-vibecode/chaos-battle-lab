@@ -10,8 +10,8 @@ const norm = t => String(t).toLowerCase().replace(/\.mp4$/, '').replace(/[^a-z0-
 function load() { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { return { matches: {} }; } }
 function loadHistory() { try { return JSON.parse(fs.readFileSync(HFILE, 'utf8')); } catch (e) { return { renders: [] }; } }
 // 📝 ghi 1 lần quay vào LỊCH SỬ (không đụng leaderboard)
-function record({ title, win, seed, t, src }) {
-  const h = loadHistory(), e = { title: String(title).replace(/\.mp4$/, ''), k: norm(title), win: win || [], seed: seed ?? null, t: t == null ? null : +(+t).toFixed(1), src: src || 'render', at: new Date().toISOString() };
+function record({ title, win, seed, t, src, arena }) {
+  const h = loadHistory(), e = { title: String(title).replace(/\.mp4$/, ''), k: norm(title), win: win || [], seed: seed ?? null, t: t == null ? null : +(+t).toFixed(1), src: src || 'render', ...(arena ? { arena } : {}), at: new Date().toISOString() };
   h.renders.push(e); fs.writeFileSync(HFILE, JSON.stringify(h, null, 1) + '\n'); return e; }
 // 🏷️ (anh 03/12) tên video lại có đuôi " - Meme Battle" (25/11–02/12 không có) → so khớp bỏ qua đuôi đó (tên cũ / mới, file / tiêu đề kênh vẫn khớp nhau)
 const base = k => String(k).replace(/ meme battle$/, ''), same = (a, b) => base(a) === base(b);

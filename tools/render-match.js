@@ -37,6 +37,8 @@ const core = require('./x/match-core.js'), MIME = core.MIME;
 const GPU = process.argv.includes('--cpu') ? ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output']   // --cpu: vẽ bằng CPU — máy chạy PIN thì GPU headless mở trang rất chậm (38s, quá hạn 30s), trận vẫn y hệt
   : ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output', '--enable-gpu', '--use-angle=metal', '--ignore-gpu-blocklist'];
 
+// 🎲 (anh 30/12) 1vs1 không kèm --arena → tự xen kẽ sân thường ↔ sân hộp (tools/x/san-ke.js), ghi sân vào history.json
+const ARENA = opt('--arena', null) || (DUO || FFA || TEAM ? '' : require('./x/san-ke.js').sanKe()); if (ARENA) console.log('🏟️ sân: ' + ARENA);
 // mở trang, dựng màn trận như bấm tay (chọn 2 meme → vào màn chờ → START), cài đồng hồ ảo + random có seed
 // 🎯 (03/12) phần giả lập trận nằm ở tools/x/match-core.js — DÙNG CHUNG với tools/x/sim.js (dò seed nhanh) để cùng seed ra cùng trận
 let DURS = null;
@@ -48,7 +50,7 @@ async function openMatch(br, PORT, seed, cw) {
   pg.on('pageerror', e => console.log('⚠️', e.message.slice(0, 160)));
   if (SONG) await pg.addInitScript(m => { window.__songOnly = m; }, SONG);   // 🎸 --song electricguitarcat=guitar_yousayrun: meme nhạc CHỈ chơi đúng 1 bài trong video này (anh chọn bài, không đổi game)
   if (MC_SAID != null) await pg.addInitScript(s => { try { localStorage.setItem('cbs_mc_said', s); } catch (e) {} }, MC_SAID);
-  const _url = `http://127.0.0.1:${PORT}/${process.argv.includes("--arena") ? "?arena=" + process.argv[process.argv.indexOf("--arena") + 1] : "?"}${LEAN ? "&lean=1" : ""}`;   // 🏟️ --arena space|beach|xmas|grass|volcano (anh 26/11: luân phiên sân giữa các Short)
+  const _url = `http://127.0.0.1:${PORT}/${ARENA ? "?arena=" + ARENA : "?"}${LEAN ? "&lean=1" : ""}`;   // 🏟️ --arena space|beach|xmas|grass|volcano (anh 26/11: luân phiên sân giữa các Short)
   // ⏳ (26/11 tối) máy nặng (chạy thử song song nhiều trận) → trang tải >30s là cả lô dừng giữa chừng: chờ tới 3 phút, quá hạn thì tải lại 1 lần
   try { await pg.goto(_url, { timeout: 180000 }); } catch (e) { console.log('⚠️ tải trang chậm, tải lại:', e.message.slice(0, 80)); await pg.goto(_url, { timeout: 180000 }); }
   await pg.waitForFunction(() => !document.getElementById('bootScreen'), null, { timeout: 300000 });
@@ -177,6 +179,6 @@ const ok = r => (!DIROK || DIROK.test(r.dir || '')) && (DOMAIN == null || (r.dom
   if (REDUB) { console.log(`🔊 đã thay tiếng vào hình của ${REDUB}`); return; }   // chỉ thay tiếng: không ghi lịch sử lần quay
   // 📝 ghi LỊCH SỬ lần quay (anh 20/11: chỉ vào leaderboard khi Short đã đăng — make.js tự đưa vào)
   try { const W = _fin.win ? (FFA ? [_fin.win] : (_fin.win === 'a' ? TA : TB)) : [];
-    require('./leaderboard/record.js').record({ title: path.basename(OUT), win: W, seed: SEED, t: END }); console.log(`🏆 đã ghi kết quả: ${W.join(' & ') || 'hoà'} thắng → lịch sử tools/leaderboard/history.json (chưa vào leaderboard — chờ Short lên kênh)`); }
+    require('./leaderboard/record.js').record({ title: path.basename(OUT), win: W, seed: SEED, t: END, arena: ARENA }); console.log(`🏆 đã ghi kết quả: ${W.join(' & ') || 'hoà'} thắng → lịch sử tools/leaderboard/history.json (chưa vào leaderboard — chờ Short lên kênh)`); }
   catch (e) { console.log('⚠️ không ghi được kết quả leaderboard:', e.message); }
 })();

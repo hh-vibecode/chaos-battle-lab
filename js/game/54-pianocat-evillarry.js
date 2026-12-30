@@ -604,7 +604,7 @@ function _songsFor(f){
   if(f && f.type==='violinbee') return f._vbPhase==='song' ? VB_SONGS.song : VB_SONGS.warm;   // 🐝 khởi động ↔ Bumblebee
   return PIANO_SONGS;
 }
-const PIANO_SONGS = ['piano_rush','piano_stilldre','piano_thousandmiles','piano_takeonme','piano_giorno','piano_megalovania'];
+const PIANO_SONGS = ['piano_rush','piano_stilldre','piano_thousandmiles','piano_takeonme','piano_giorno','piano_megalovania','piano_halloween'];
 // tinh chỉnh bắn nốt THEO TỪNG BÀI: mult = độ nhạy onset (cao=ít nốt hơn), gap = giãn cách tối thiểu (frame)
 const PIANO_CFG = {
   piano_rush:         { mult:1.55, gap:4 }, // dồn dập
@@ -612,6 +612,7 @@ const PIANO_CFG = {
   piano_thousandmiles:{ mult:1.40, gap:6 }, // nhẹ, thưa
   piano_takeonme:     { mult:1.48, gap:5 }, // Take On Me (a-ha) — synth pop
   piano_giorno:       { mult:1.45, gap:6, rate:1.15 }, // Giorno's Theme (Golden Wind) — cổ điển, dồn nhịp dần về sau; phát nhanh hơn 15% so với gốc
+  piano_halloween:    { mult:1.40, gap:6 }, // 🎃 (anh 30/12 "nhạc phim kinh dị ai cũng biết, piano cover") Halloween — John Carpenter
   piano_megalovania:  { mult:1.5, gap:6 }, // Megalovania metal cover — nhịp rất dày
   guitar_aot:         { mult:1.45, gap:5 }, // 🎸 Guren no Yumiya (AoT) — guitar cover
   guitar_s1:          { mult:1.45, gap:5 },
@@ -1967,7 +1968,8 @@ function _hpBarPixel(cx,hy,bw,h,o){
   const w2=Math.round(ctx.measureText(t2).width*K/(fd/8))*(fd/8)/K, tx=sx(cx-w2/2), ty=sy(y0-q*1.6);
   ctx.fillStyle='#0b0b12'; for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[1,2],[2,2]]) ctx.fillText(t2,tx+dx*u,ty+dy*u);   // viền đúng 1 ô chữ quanh mọi phía + bóng 1 ô
   ctx.fillStyle=o.ncol||'#ffffff'; ctx.fillText(t2,tx,ty); }
-function _hpBarPaint(cx,hy,bw,h,o){ if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelseg') return _hpBarPixel(cx,hy,bw,h,o);   // hy = mép trên thanh · o: hp, max, trail, col, num (cỡ chữ, 0 = không số), ncol, shield (0..1)
+function _hpBarPaint(cx,hy,bw,h,o){ if(_dlvBar){ const M=_dlvBar; if(M==='an') return; _dlvBar=null; ctx.save(); ctx.setTransform(M); try{ return _hpBarPaint(cx,hy,bw,h,o); } finally{ ctx.restore(); _dlvBar=M; } }   // 🦈 thân bị lắc, thanh máu đứng yên
+  if(HPB_STYLE==='pixel'||HPB_STYLE==='pixelseg') return _hpBarPixel(cx,hy,bw,h,o);   // hy = mép trên thanh · o: hp, max, trail, col, num (cỡ chữ, 0 = không số), ncol, shield (0..1)
   const bx=cx-bw/2, e=Math.max(1.3,h*0.24), rr=h*0.28, seg=(x,w,c)=>{ if(w>0.4){ ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(x,hy,w,h,Math.min(rr,w/2)); ctx.fill(); } };
   const fw=bw*Math.max(0,Math.min(1,o.hp/o.max)), tw=bw*Math.max(0,Math.min(1,(o.trail??o.hp)/o.max)), sw=bw*(o.shield||0);
   ctx.fillStyle='#0a0c14'; ctx.beginPath(); ctx.roundRect(bx-e,hy-e,bw+sw+e*2,h+e*2,rr+e); ctx.fill();
@@ -1988,7 +1990,7 @@ const CD_OF={ willemdafoe:['_wd.cd'], crazydavecat:['_cdv.sunT'], unchillguy:f=>
   gigachadcat:f=>_gkGiga(f) ? ['_gk.cdG','_gk.cdS'] : [], poordog:['_pd.evCd'], ninjacat:['_njKunaiCD'], saiyanmarmot:['_mm.cd'], droolingcat:['_dlFinCD'], duolingo:['_duo.shot','_duo.frz'], breadcat:['_bc.cd'],
   lebronsunshine:['_lbSpCD'], friendeldritch:['_feRoarCD'], angrycat:['_ac.cd'], arabiccat:['_arCD'] };
 const GAUGE_H=5, _hpBarY=f=>Math.max(6,f.y-((f._feBomb&&f._feBomb.S0)||f.size)-21-(CD_OF[f.type]?8:0)), _gaugeY=f=>_footY(f)-2;   // _gaugeY: thanh nộ / stack dưới chân
-function _cdPaint(f,x,y,w){ let L=CD_OF[f.type]; if(!L) return; if(typeof L==='function') L=L(f);
+function _cdPaint(f,x,y,w){ let L=CD_OF[f.type]; if(!L) return; if(_dlvBar){ const M=_dlvBar; if(M==='an') return; _dlvBar=null; ctx.save(); ctx.setTransform(M); try{ return _cdPaint(f,x,y,w); } finally{ ctx.restore(); _dlvBar=M; } } if(typeof L==='function') L=L(f);
   const M=f._cdMem||(f._cdMem={}), S=[];
   for(const k of L){ const d=k.indexOf('.'), o=d<0?f:f[k.slice(0,d)], v=o?o[d<0?k:k.slice(d+1)]:undefined; if(typeof v!=='number') continue;
     const m=M[k]||(M[k]={l:0,x:0}); if(v>m.l+3) m.x=v; m.l=v; if(m.x>0) S.push(Math.max(0,Math.min(1,1-v/m.x))); }

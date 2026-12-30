@@ -42,8 +42,8 @@ function _dlSpray(x,y,R,a,t,seed){   // 💦 bọt nước tung kiểu ảnh min
 const DL_FR=[1,2,3,4,5,6].map(n=>{ const im=new Image(); im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/droolingcat/DL_FR_'+n+'.webp'; return im; });
 let dlTran=null;   // 🌊 nước tràn khỏi sàn (xem _dlTranTick)
 let dlDrops=[], dlPools=[], dlFx=[], dlFish=[], dlFins=[], dlSharks=[];
-function _dlReset(){ dlDrops=[]; dlPools=[]; dlFx=[]; dlFish=[]; dlFins=[]; dlSharks=[]; dlTran=null; }
-function _dlKeepWin(team){ dlPools=dlPools.filter(p=>p.team===team); dlFins=dlFins.filter(p=>p.team===team); dlDrops=[]; dlFx=[]; dlFish=[]; dlSharks=[]; }
+function _dlReset(){ dlDrops=[]; dlPools=[]; dlFx=[]; dlFish=[]; dlFins=[]; dlSharks=[]; dlTran=null; dlVuc=null; _dlvXa=-1; _dlN={k:0,d:1,moc:0}; dlTua=[]; dlHoang=null; for(const o of fighters) if(o){ o._dltCD=null; o._dlHoang=0; o._dlVuc=null; o._dlNgam=null; } }
+function _dlKeepWin(team){ dlPools=dlPools.filter(p=>p.team===team); dlFins=dlFins.filter(p=>p.team===team); dlDrops=[]; dlFx=[]; dlFish=[]; dlSharks=[]; dlTua=[]; dlHoang=null; if(dlVuc && dlVuc.team!==team) dlVuc=null; }
 function _dlPoolR(p){ return Math.sqrt(p.A/Math.PI); }
 // mồm / mặt đất ngay dưới chân — theo đúng ảnh đang vẽ (lật trái/phải), chưa có ảnh thì ước theo size
 function _dlMouth(f,i){
@@ -104,7 +104,7 @@ function _dlPickInPool(p,k){ const a=Math.random()*Math.PI*2, d=Math.sqrt(Math.r
 let _dlPourSfx=null;   // 💧 (anh 30/12 "k xài tiếng vòi nước nghe rất chán") thành dòng / thác = tiếng GIỌT nhỏ nhanh dồn dập (dl_giot, ghép từ giọt thật), không còn tiếng vòi nước
 // ☠️🦈 (anh 15/12 tối) Drooling CHẾT lúc cá mập đang ngoạm → cá mập vẫn nghiến nốt: con bị ngoạm ăn NGAY toàn bộ dame cắn còn lại → đủ chết thì chết cùng = HOÀ.
 //   Gọi NGAY lúc máu Drooling về 0 (takeDamage) — trận đóng băng KO liền sau đó nên không đợi nhịp _dlTick sau được.
-function _dlSharkFinish(owner){
+function _dlSharkFinish(owner){ _dlvFinish(owner);
   const HOLD=Math.round(DL_TPS*DL_SHARK_HOLD), TK=Math.round(DL_TPS*DL_SHARK_TICK);
   for(const s of dlSharks){ const o=s.tgt, H1=16+HOLD; if(s.owner!==owner || s.last || !(s.t>=16 && s.t<H1) || !o || o.dead || !(o.hp>0)) continue; s.last=true;
     const n=Math.max(1, Math.floor((H1-s.t)/TK)+1), d=n*DL_SHARK_TICK_DMG;
@@ -115,16 +115,18 @@ function _dlSharkFinish(owner){
 //   Chia bề ngang (sàn + 2 bên hông) thành DL_TR_N cột; mỗi cột có lượng chảy q, đầu nước rơi h (tăng tốc theo trọng lực), đuôi c (ngừng tràn thì đuôi nước rơi nốt).
 const DL_TR_N=96, DL_TR_LE=34, DL_TR_L=430, DL_TR_G=0.13;   // số cột · lề 2 bên hông · nước rơi xa nhất (đơn vị sàn 480) · gia tốc mỗi tick
 function _dlTranCap(x){   // cột ở hoành độ x: nước vượt mép bao nhiêu (0..1)
+  if(_s3On()) return _s3TranCap(x);   // 📦 sân hộp: nước dâng ngang miệng hộp mới tràn
   const u=W/480, ria=14*u; let q=0;
   for(const p of dlPools){ const R=p.R; if(R<10) continue;
     if(x>=0 && x<=W){ const dx=x-p.x, d2=R*R-dx*dx; if(d2>0) q=Math.max(q,(p.y+Math.sqrt(d2)*DL_POOL_SQ-H)/(12*u)); }
     else if(x<-ria*0.4 || x>W+ria*0.4){ const ex=x<0?p.x:W-p.x; q=Math.max(q,(R-ex)/(12*u)); } }
   return Math.max(0,Math.min(1,q)); }
 function _dlTranTick(){
-  if(!dlTran){ if(!dlPools.some(p=>p.R>=Math.min(p.x,W-p.x))) return; const F=()=>new Float32Array(DL_TR_N); dlTran={q:F(),h:F(),vh:F(),c:F(),vc:F(),y:H/2}; }
+  if(!dlTran){ if(!dlPools.some(p=>p.R>=Math.min(p.x,W-p.x))) return; const F=()=>new Float32Array(DL_TR_N); dlTran={q:F(),h:F(),vh:F(),c:F(),vc:F(),y:H/2,yr:H/2}; }
   const T=dlTran, u=W/480, L=DL_TR_L*u, x0=-DL_TR_LE*u, dx=(W-2*x0)/(DL_TR_N-1); let song=false, top=H;
   for(const p of dlPools){ const d2=p.R*p.R-(W/2)*(W/2); if(d2>0) top=Math.min(top,p.y-Math.sqrt(d2)*DL_POOL_SQ); }
-  T.y+=(Math.max(6*u,top)-T.y)*0.05;   // bên hông: nước bắt đầu vượt viền từ độ cao này
+  if(_s3On()) for(const [k,c] of [['y','l'],['yr','r']]){ const i=c==='l'?1:DL_TR_N-2, d=_s3TranY(c); T[k]=T.q[i]<0.02?d:T[k]+(d-T[k])*0.05; }
+  else T.yr=T.y+=(Math.max(6*u,top)-T.y)*0.05;   // bên hông: nước bắt đầu vượt viền từ độ cao này
   for(let i=0;i<DL_TR_N;i++){ const x=x0+i*dx, cap=_dlTranCap(x), nh=0.84+0.16*Math.sin(i*0.55)*Math.sin(i*0.23+2);   // mỗi cột rơi hơi lệch nhau → đầu nước lởm chởm
     if(cap>0.02){ if(T.c[i]>0){ T.c[i]=T.vc[i]=0; T.h[i]=T.vh[i]=0; } T.q[i]+=(cap-T.q[i])*0.05; }
     else if(T.q[i]>0){ T.vc[i]+=DL_TR_G*u*nh; T.c[i]+=T.vc[i]; if(T.c[i]>L){ T.q[i]=T.h[i]=T.vh[i]=T.c[i]=T.vc[i]=0; } }
@@ -175,12 +177,14 @@ function _dlTick(){
     } else f._dlHealT=0;
     for(const o of _dlFoes(f.team)){
       const isF=fighters.includes(o), sz=o.size||20;
+      if(o._dlVuc) continue;   // 🕳️ đang bị thứ dưới vực giữ
       const p=_dlPoolAt(o.x,_dlFeetY(o),sz*0.35,null,f.team);
       if(!p){ o._dlSoak=0; o._dlDotT=0; continue; }
       // 🌊 lội nước: chậm đi 30% (trả lại 30% quãng vừa đi mỗi nhịp — áp dụng được cho cả meme lẫn quân triệu hồi) + đánh dấu để vẽ lún người
       if(_dlPoolAt(o.x,_dlFeetY(o),-sz*0.7,null,f.team)){   // chỉ khi đã bước HẲN vào trong hồ (cả thân), đứng mép thì chưa
         if(o._dlWadeTick==null || tick-o._dlWadeTick>2) o._dlSplashT=18;   // 💦 vừa lội xuống: nước bắn lên
         o._dlWadeTick=tick; if(!isF){ o.x-=(o.vx||0)*0.3; o.y-=(o.vy||0)*0.3; } }   // quân triệu hồi: trả lại 30% quãng đi (meme chính chậm qua slowMult)
+      if(isF && _dlvDuoc(f,o)){ _dlvStart(f,o); continue; }   // 🕳️ còn ≤100 máu → không phải cá mập nữa
       // 💧 20 dame mỗi 0.5s khi đứng trong nước
       o._dlDotT=(o._dlDotT||0)+1;
       if(o._dlDotT>=Math.round(DL_TPS*0.5)){ o._dlDotT=0;   // 💧 DL_POOL_DMG (20) mỗi 0.5s
@@ -205,7 +209,7 @@ function _dlTick(){
     if(_dlPoolA>=W*H/4 || f._dlSharkOn){   // 🦈 hồ đủ to (chiếm ≥ 1/4 sàn) thì cá mập mới xuất hiện — không theo thời gian
       if(!f._dlSharkOn){ f._dlSharkOn=true; f._dlFinCD=0; floatTexts.push({x:f.x,y:f.y-f.size-28,text:'🦈 SHARKS!',color:'#4fc3f7',life:70,big:true}); }
       const mine=dlPools.filter(p=>p.owner===f && p.R>=22), area=mine.reduce((s,p)=>s+p.A,0);
-      const want=(mine.length && !dlSharks.some(q=>q.owner===f))?1:0;   // 🦈 chỉ 1 con cá mập duy nhất (đang ngoạm thì không có vây mới)
+      const want=(mine.length && !dlVuc && _dlFoes(f.team).some(o=>!_dlSo(o)) && !dlSharks.some(q=>q.owner===f))?1:0;   // 🦈 chỉ 1 con cá mập duy nhất (đang ngoạm thì không có vây mới)
       if((f._dlFinCD||0)>0) f._dlFinCD--;
       else if(dlFins.filter(n=>n.owner===f).length<want){
         const p=mine[(Math.random()*mine.length)|0], foes=_dlFoes(f.team); let s=_dlPickInPool(p,0.6);
@@ -219,7 +223,8 @@ function _dlTick(){
   for(let i=dlFins.length-1;i>=0;i--){ const n=dlFins[i];
     if(!n.owner || n.owner.dead || !dlPools.includes(n.pool)){ dlFins.splice(i,1); continue; }
     n.t++;
-    let prey=null, pd=DL_FIN_AGGRO; for(const o of _dlFoes(n.team)){ const fy=_dlFeetY(o), d=Math.hypot(o.x-n.x,(fy-n.y)/DL_POOL_SQ); if(d<pd && _dlPoolAt(o.x,fy,(o.size||20)*0.35,null,n.team)){ pd=d; prey={x:o.x,y:fy}; } }   // 🦈 địch lội vào bán kính → lao tới
+    if(n.owner._dlHoang && !_dlFoes(n.team).some(o=>!_dlSo(o))){ dlFx.push({k:'ring',x:n.x,y:n.y,t:0,max:34,r:5}); dlFins.splice(i,1); continue; }   // địch yếu hết rồi → vây lặn mất
+    let prey=null, pd=DL_FIN_AGGRO; for(const o of _dlFoes(n.team)){ if(_dlSo(o)) continue; const fy=_dlFeetY(o), d=Math.hypot(o.x-n.x,(fy-n.y)/DL_POOL_SQ); if(d<pd && _dlPoolAt(o.x,fy,(o.size||20)*0.35,null,n.team)){ pd=d; prey={x:o.x,y:fy}; } }   // 🦈 địch lội vào bán kính → lao tới
     if(prey) n.tgt=prey; else if(!n.tgt || n.tgt.prey || Math.hypot(n.tgt.x-n.x,n.tgt.y-n.y)<6) n.tgt=_dlPickInPool(n.pool,0.72);
     if(prey) n.tgt.prey=true;
     const ta=Math.atan2((n.tgt.y-n.y)/DL_POOL_SQ, n.tgt.x-n.x);
@@ -230,10 +235,10 @@ function _dlTick(){
     if(n.t%6===0){ n.wake.push({x:n.x,y:n.y,t:0}); }
     for(const w of n.wake) w.t++; while(n.wake.length && n.wake[0].t>40) n.wake.shift();
     if(n.t<20) continue;   // vừa trồi lên, chưa cắn
-    for(const o of _dlFoes(n.team)){
+    for(const o of _dlFoes(n.team)){ if(_dlSo(o)) continue;
       const sz=o.size||20, fy=_dlFeetY(o);
       if(Math.hypot(o.x-n.x,(fy-n.y)/DL_POOL_SQ) < sz*0.6+DL_FIN_REACH){
-        dlSharks.push({x:n.x, y:n.y, ox:n.x-o.x, oy:n.y-o.y, tgt:o, owner:n.owner, t:0, dir:n.x<o.x?1:-1, hit:false, sz:Math.max(62,sz*1.6)});
+        dlSharks.push({x:n.x, y:n.y, ox:n.x-o.x, oy:n.y-o.y, tgt:o, owner:n.owner, t:0, dir:n.x<o.x?1:-1, hit:false, sz:Math.max(62,sz*1.6)}); if(fighters.includes(o)) o._dlNgam=dlSharks[dlSharks.length-1];
         dlFx.push({k:'ring',x:n.x,y:n.y,t:0,max:34,r:6}); dlFx.push({k:'ring',x:n.x,y:n.y,t:-6,max:34,r:3});
         n.owner._dlFinCD=Math.round(DL_TPS*DL_FIN_CD);
         dlFins.splice(i,1); break;
@@ -250,7 +255,7 @@ function _dlTick(){
   }
   // cá mập: ngoi lên há mồm (0→16) → NGOẠM (16) → GIẰNG CO giữ chặt con mồi 1.5s (mỗi 0.5s −70) → nhả, chìm xuống
   for(let i=dlSharks.length-1;i>=0;i--){ const s=dlSharks[i]; s.t++;
-    const o=s.tgt, HOLD=Math.round(DL_TPS*DL_SHARK_HOLD), TK=Math.round(DL_TPS*DL_SHARK_TICK); s.H=16+HOLD;
+    const o=s.tgt, HOLD=Math.round(DL_TPS*DL_SHARK_HOLD), TK=Math.round(DL_TPS*DL_SHARK_TICK); if(!s.nha) s.H=16+HOLD; if(o && o._dlNgam===s && (s.t>=s.H || o.dead)) o._dlNgam=null;
     if(s.t===16 && !s.hit){ s.hit=true; if(o && !o.dead && o.hp>0){ playSample('dl_shark_bite',1.0); addShake(9,12); } }   // 🦈 tiếng cá mập đớp   // (đã bỏ khoét mất mảng thịt khi cắn)
     if(s.owner && (s.owner.dead || s.owner.hp<=0)) _dlSharkFinish(s.owner);
     if(s.t>16 && s.t<=s.H && o && !o.dead && o.hp>0){
@@ -262,4 +267,6 @@ function _dlTick(){
     if(s.t===s.H) _dlBlood(s.x,s.y,s.sz*1.3);   // nhả mồi: vũng máu to hơn
     if(s.t>=s.H+26){ dlFx.push({k:'ring',x:s.x,y:s.y,t:0,max:34,r:8}); dlSharks.splice(i,1); }
   }
+  for(const f of fighters) if(f.type==='droolingcat' && !f.dead){ _hoangTick(f); _dltTick(f); } _dltTickAll();   // 🐙 2 xúc tu trồi lên vả
+  _dlvTick();
 }
