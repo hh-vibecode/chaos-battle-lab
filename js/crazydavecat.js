@@ -19,12 +19,12 @@ const CDV_PLANTS = [   // theo thứ tự mua · c = ô đầu của cây (cũng
   { k: 'nuke', name: 'DOOM-SHROOM', price: 1600, hp: 200, sz: 0.95, c: 68, v: 1.5 } ];
 const CDV_GAP = 0.6;   // khe hở tối thiểu giữa 2 cây (× cỡ Dave)
 const CDV_K = Object.fromEntries(CDV_PLANTS.map(p => [p.k, p]));
-const CDV_IMG = new Image(); CDV_IMG._noMask = true; CDV_IMG.src = 'assets/img/crazydavecat/CDV_PLANTS.webp'; CDV_IMG._frames = 81;   // lưới 8 cột, ô 320, chân cách đáy ô 6 · _frames để viền dán nhớ riêng từng ô
-const CDV_CELL = 320, CDV_COLS = 8, CDV_ICE_C = 78, CDV_MEL_C = 79, CDV_SUN_C = 80;
-// 🎞️ ô ảnh theo việc cây đang làm (chỉ hình, đọc đồng hồ của cây, không đụng luật): đậu = 6 ô đứng + 3 ô hít + 3 ô phụt · dưa = 6 đứng + 3 ngả + 4 quật · óc chó = 3 nấc nứt × 3 · khoai = 1 ngủ + 3 trồi + 6 đứng · nấm = 10 ô phồng
+const CDV_IMG = new Image(); CDV_IMG._noMask = true; CDV_IMG.src = 'assets/img/crazydavecat/CDV_PLANTS.webp'; CDV_IMG._frames = 86;   // lưới 8 cột, ô 320, chân cách đáy ô 6 · _frames để viền dán nhớ riêng từng ô
+const CDV_MOC = 24, CDV_CELL = 320, CDV_COLS = 8, CDV_ICE_C = 78, CDV_MEL_C = 79, CDV_SUN_C = 80;
+// 🎞️ ô ảnh theo việc cây đang làm (chỉ hình, đọc đồng hồ của cây, không đụng luật): đậu = 6 ô đứng + 3 ô hít + 3 ô phụt · dưa = 6 đứng + 3 ngả + 4 quật · óc chó = 3 nấc nứt × 3 · khoai = 1 vùi (chỉ quả đầu đỏ thò lên khỏi ụ đất, như PvZ gốc) + 8 mọc lên + 6 đứng (ô vùi / mọc dựng bằng tools/x/khoai-moc.py) · nấm = 10 ô phồng
 function _cdvFr(c, D) { const n = (m, d) => (c.born / d | 0) % m, k = c.kind, a = c.act, w = c.cd > 0 && !_cdvOver() ? c.cd : 99;
   if (k === 'durian') return D.c + (c.hp > c.maxHp * 0.66 ? 0 : c.hp > c.maxHp * 0.33 ? 3 : 6) + n(3, 26);
-  if (k === 'yam') { const g = c.born - _cdvT(CDV.YAM_ARM_S) + 12; return g < 0 ? 58 : g < 12 ? 59 + (g / 4 | 0) : 62 + n(6, 9); }
+  if (k === 'yam') { const g = c.born - _cdvT(CDV.YAM_ARM_S) + CDV_MOC; return g < 0 ? 58 : g < CDV_MOC ? [59, 60, 61, 81, 82, 83, 84, 85][g / 3 | 0] : 62 + n(6, 9); }
   if (k === 'nuke') return D.c + Math.min(9, c.born / _cdvT(CDV.FUSE_S) * 10 | 0);
   if (k === 'dragon') return a > 0 ? D.c + 9 + Math.min(3, (14 - a) / 3.5 | 0) : w <= 18 ? D.c + 8 - Math.min(2, w / 6.1 | 0) : D.c + n(6, 12);
   if (k === 'lotus' && a > 0) return D.c + 9 + (c.burst % 3);
@@ -89,7 +89,7 @@ function _cdvWorldTick() {
     if (--S.left[s.id] <= 0) { delete S.left[s.id]; S.picked++; } }
   for (let i = cdvToss.length - 1; i >= 0; i--) { const q = cdvToss[i]; if (++q.t < q.T) continue; cdvToss.splice(i, 1); if (!q.f.dead) _cdvPlant(q); }
   for (let i = cdvLobs.length - 1; i >= 0; i--) { const q = cdvLobs[i]; if (q._cvHeld || q._cvForced) { cdvLobs.splice(i, 1); continue; } if (++q.t < q.T) { const k = q.t / q.T; q.x = q.x0 + (q.x1 - q.x0) * k; q.y = q.y0 + (q.y1 - q.y0) * k; continue; } cdvLobs.splice(i, 1); _cdvLand(q); }
-  for (let i = cdvBury.length - 1; i >= 0; i--) { const c = cdvBury[i]; if (!c.owner || c.owner.dead) { cdvBury.splice(i, 1); continue; } if (++c.born < _cdvT(CDV.YAM_ARM_S)) continue; cdvBury.splice(i, 1); cdvPlants.push(c); cdvFx.push({ k: 'dirt', x: c.x, y: c.y + c.size * 0.8, s: c.size, t: 0, T: 18, sd: tick % 97 }); playSample('cdv_plant', 0.7, null, 1.25); }
+  for (let i = cdvBury.length - 1; i >= 0; i--) { const c = cdvBury[i]; if (!c.owner || c.owner.dead) { cdvBury.splice(i, 1); continue; } ++c.born; if (c.born === _cdvT(CDV.YAM_ARM_S) - CDV_MOC + 6) cdvFx.push({ k: 'dirt', x: c.x, y: c.y + c.size * 0.8, s: c.size, t: 0, T: 18, sd: tick % 97 }); if (c.born < _cdvT(CDV.YAM_ARM_S)) continue; cdvBury.splice(i, 1); cdvPlants.push(c); playSample('cdv_plant', 0.7, null, 1.25); }
   for (let i = cdvPlants.length - 1; i >= 0; i--) { const c = cdvPlants[i]; if (c.dead || c.hp <= 0 || !c.owner || c.owner.dead) { if (!c.gone) { cdvFx.push({ k: 'dirt', x: c.x, y: c.y + c.size * 0.6, s: c.size, t: 0, T: 18, sd: i * 7 + (tick % 91) }); playSample('cdv_plant', 0.45, null, 0.7); } c.dead = true; cdvPlants.splice(i, 1); continue; } _cdvPlantTick(c); }
   for (let i = cdvFx.length - 1; i >= 0; i--) if (++cdvFx[i].t >= cdvFx[i].T) cdvFx.splice(i, 1);
   if (cdvIsle) _cdvIsleClamp(); }

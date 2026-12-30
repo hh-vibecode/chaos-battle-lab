@@ -3793,6 +3793,18 @@
    "t": 34.2,
    "src": "render",
    "at": "2026-12-30T08:44:16.172Z"
+  },
+  {
+   "title": "Drooling Cats vs Piano Cat - Meme Battle (test)",
+   "k": "drooling cats vs piano cat meme battle test",
+   "win": [
+    "droolingcat"
+   ],
+   "seed": 4,
+   "t": 25.6,
+   "src": "render",
+   "arena": "spacebox",
+   "at": "2026-12-30T13:06:54.277Z"
   }
  ]
 }

@@ -2,7 +2,7 @@
 // ① 🦈 CÁ MẬP CẮN (anh: "cá mập kia trông bị ghép, t muốn chuẩn cá mập cắn"): phóng từ dưới nước lên há mồm → con mồi nằm TRONG hàm (lớp họng vẽ sau thân, lớp răng + môi vẽ trước thân)
 //    → sập hàm → lắc đầu xé, con mồi văng theo mõm → buông, chúi xuống, đuôi quẫy rồi mất. Ảnh = 4 khung anh gửi; 5 nấc khép/há nội suy từ khung 3 ↔ 4 (SHK_B0–4 cả con · SHK_F0–4 bỏ lòng họng).
 //    Luật chơi giữ nguyên: 1.5s ngoạm, 3 nhịp −70. Phần chìm dưới mặt nước mờ + ngả xanh, không cắt phẳng.
-// ② 🌑 SỢ ĐỘ SÂU (anh: "thalassophobia… build được cảm giác fear của chiều sâu nước"): hồ càng to đáy càng mất hút, bụi biển chìm dần vào tâm, thỉnh thoảng 1 cái bóng to hơn cả sân lướt qua bên dưới.
+// ② 🌑 SỢ ĐỘ SÂU (anh: "thalassophobia… build được cảm giác fear của chiều sâu nước"): hồ càng to đáy càng mất hút, bụi biển chìm dần vào tâm. (Cái bóng khổng lồ bơi ngang qua: anh bảo BỎ, 30/12 tối.)
 // ③ 🕳️ THỨ DƯỚI VỰC (anh: "còn 100hp trở xuống, thay vì cá mập sẽ có thứ gì đó kinh khủng kéo mất hút luôn"): địch lội trong hồ còn ≤ DLV.HP máu (khi hồ đã có cá mập)
 //    → cá mập nhả mồi bỏ chạy, nước đen kịt, bên dưới HÉ RA MỘT PHẦN một thứ to hơn cả sân (Cthulhu của H.P. Lovecraft) → 1 xúc tu vọt lên cuốn con mồi, lôi tuột xuống mất hút → mặt nước lặng → chết (không mảnh vỡ).
 //    ⛔ (anh 30/12 "trông ai quá, t cần n mờ ảo… nửa lộ nửa rõ thì ms sợ" + ảnh mẫu: khối đầu xúc tu xanh rêu chìm trong nước, vài vệt sáng rọi chéo) KHÔNG BAO GIỜ cho thấy trọn con: mắt + miệng nằm trong bóng tối, chỉ vệt sáng quét qua mới lộ da.
@@ -11,8 +11,8 @@
 const DLV={HP:100, THAY:200, HIEN:0, VOT:24, KEO:76, MAT:15, CHET:142, NGHI:150};   // tick (≈72/giây): (0 = nó đã dâng sẵn theo máu) · xúc tu vọt lên · kéo xuống · mất hút sau · chết · tối dần tan sau
 const _dlImg=n=>{ const im=new Image(); im.src='assets/img/droolingcat/'+n+'.webp'; return im; };
 const SHB=[0,1,2,3,4].map(i=>_dlImg('SHK_B'+i)), SHF=[0,1,2,3,4].map(i=>_dlImg('SHK_F'+i)), DLV_IMG=_dlImg('DL_CTH');
-let dlVuc=null, _dlvBar=null, _dlvXa=-1, _dlN={k:0,d:1,moc:0};   // _dlN.k = nó đã dâng tới đâu (0 đáy sâu → DLN_CHO chờ ngay dưới chân → 1 đang bắt mồi)
-const DLN_CHO=0.66;
+let dlVuc=null, _dlvBar=null, _dlN={k:0,d:1,moc:0};   // _dlN.k = nó đã dâng tới đâu (0 đáy sâu → DLN_CHO chờ ngay dưới chân → 1 đang bắt mồi)
+const DLN_CHO=0.66, DLN_TU=1100, DLN_NHANH=0.0019;   // 🐢 (anh 30/12 tối "xuất hiện từ từ chậm thôi, từ trước nữa đi, chứ ra nhanh quá") hồ đủ to là đã hé 1 chút dưới đáy, rồi dâng dần theo máu địch tụt (1100 = địch đầy máu cũng thấy lờ mờ ~10%) · dâng nhanh nhất 0.0019 / tick (≥ ~5 giây mới tới chỗ chờ), máu tụt 1 phát cũng không bật lên
 const _dlE=v=>{ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); }, _dlO=v=>1-Math.pow(1-Math.max(0,Math.min(1,v)),3);
 const _dlvMat=f=>!!(f && f._dlVuc && f._dlVuc.t>DLV.HIEN);   // đã bị kéo khỏi mặt nước → chữ / bóng dưới chân cũng mất
 // ── luật ──
@@ -22,11 +22,14 @@ function _dlvStart(f,o){ dlVuc=o._dlVuc={f,o,team:f.team,t:0,x:o.x,oy:o.y,y:o._s
   for(const s of dlSharks) if(s.owner===f){ s.nha=1; s.H=Math.max(17,s.t); if(s.tgt) s.tgt._dlNgam=null; }   // 🦈 cá mập cũng sợ: nhả mồi, lặn mất
   for(let i=dlFins.length-1;i>=0;i--) if(dlFins[i].owner===f){ dlFx.push({k:'ring',x:dlFins[i].x,y:dlFins[i].y,t:0,max:34,r:5}); dlFins.splice(i,1); }
   playSample('dl_vuc',1.0); }
-// 📈 (anh 30/12 "cho mặt nước đổi màu dần và n nhô dần dần lên theo mức máu, để đến vừa máu là vừa") địch yếu nhất còn DLV.THAY (200, anh chốt) máu → bắt đầu thấy bóng · còn DLV.HP → đã ở ngay dưới chân. Chỉ là phần NHÌN, không đụng luật.
+// 📈 (anh 30/12 "cho mặt nước đổi màu dần và n nhô dần dần lên theo mức máu, để đến vừa máu là vừa") hồ đủ to → bắt đầu thấy bóng lờ mờ, máu địch càng tụt (thang DLN_TU → DLV.HP) càng dâng · còn DLV.HP → đã ở ngay dưới chân. Chỉ là phần NHÌN, không đụng luật.
 function _dlvDang(){ const V=dlVuc, N=_dlN; let R=0, team=null, m=0, hx=W/2; for(const p of dlPools) if(p.R>R){ R=p.R; team=p.owner&&p.owner.team; } if(!dlPools.length){ N.k*=0.97; N.moc=0; return; }
-  if(V && !V.xong) m=1; else if(!V || V.sau>60) for(const o of fighters){ if(o.dead || o.team===team || !(o.hp>0)) continue; const c=Math.max(0,Math.min(1,(DLV.THAY-o.hp)/(DLV.THAY-DLV.HP))); if(c>=m){ m=c; hx=o.x; } }
+  if(V && !V.xong) m=1; else if(!V || V.sau>60) for(const o of fighters){ if(o.dead || o.team===team || !(o.hp>0)) continue; const c=Math.max(0,Math.min(1,(DLN_TU-o.hp)/(DLN_TU-DLV.HP))); if(c>=m){ m=c; hx=o.x; } }
   if(!(V && !V.xong)) m*=DLN_CHO*_dlE((R-H*0.30)/(H*0.30)); if(N.k<0.03) N.d=hx<W/2?1:-1;
-  N.k+=(m-N.k)*(V&&!V.xong?0.075:V?0.045:0.022); const moc=N.k>0.50?2:N.k>0.24?1:0; if(moc>N.moc && !V) playSample('dl_vuc_xa',0.5+0.25*moc); N.moc=moc; }
+  const b=(m-N.k)*(V?(V.xong?0.045:0.055):0.022); N.k+=V?b:Math.min(DLN_NHANH,b); const moc=N.k>0.50?2:N.k>0.24?1:0; if(moc>N.moc && !V) playSample('dl_vuc_xa',0.5+0.25*moc); N.moc=moc; }
+// 🎥 (anh 30/12 tối "cần góc nhìn thấy hết toàn map khi n xuất hiện dần") nó vừa ló → máy trôi êm về giữa, lùi cho thấy trọn cái hồ, giữ vậy tới lúc kéo xong
+function _dlvCam(){ const n=_dlN.k; if(n<0.012) return false; const k=0.012+0.05*_dlE(n/0.2); _camZ+=(DLV_CAM_Z-_camZ)*k; _camX+=(W/2-_camX)*k; _camY+=(H/2-_camY)*k; return true; }
+const DLV_CAM_Z=0.97;
 function _dlvTick(){ _dlvDang(); const V=dlVuc; if(!V) return; const o=V.o; V.t++;
   if(V.xong){ if(++V.sau>DLV.NGHI) dlVuc=null; return; }
   if(o.dead){ V.xong=true; V.sau=0; return; }
@@ -151,32 +154,27 @@ function _dlvVe(f,V,ve,goc){ const u=W/480, t=V.t, q=(t-DLV.KEO)/DLV.MAT; if(q>=
   _dlvTayVe(A,'T'); ctx.restore();
   if(A.G>1){ const bot=_dlBot(), g=t-DLV.VOT; ctx.save(); const B=(x,R,al)=>{ ctx.save(); ctx.globalAlpha=al; ctx.translate(x,V.y+2*u); ctx.scale(1,0.30); ctx.rotate(t*0.02+x); ctx.drawImage(bot,-R,-R,R*2,R*2); ctx.restore(); }; B(A.p0[0],A.a*(1.0+0.4*_dlO(g/20)),0.55); if(q>-0.1) for(let i=-1;i<2;i++) B(V.x+i*A.a*1.2,A.a*(1.3+1.4*Math.max(0,q)),0.55*(1-Math.max(0,q)*0.6)); ctx.restore(); } }
 // 🩸 (anh 30/12 "cho n thành màu đen đỏ xúc tu, giống của larry, màu con trong nước cũng thế, màu nước xem sao cho hợp") nước bình thường xanh → ngả dần sang đỏ máu đen theo đúng mức nó dâng lên
-const _dlnHex=(a,b)=>{ const k=_dlE(_dlN.k/0.55), A=parseInt(a.slice(1),16), B=parseInt(b.slice(1),16); return '#'+[16,8,0].map(s=>Math.round((A>>s&255)*(1-k)+(B>>s&255)*k).toString(16).padStart(2,'0')).join(''); };
+const _dlnHex=(a,b)=>{ const k=_dlE(_dlN.k/DLN_CHO), A=parseInt(a.slice(1),16), B=parseInt(b.slice(1),16); return '#'+[16,8,0].map(s=>Math.round((A>>s&255)*(1-k)+(B>>s&255)*k).toString(16).padStart(2,'0')).join(''); };
 const _dlvToiK=()=>{ const V=dlVuc; return !V?0:V.xong?_dlE(1-Math.max(0,V.sau-90)/80):_dlE(V.t/30); };
 // ── 🌑 shader độ sâu, đắp lên mặt nước đã vẽ ──
 const DLV_FS=`
-  uniform sampler2D src; uniform vec2 a,b,c; uniform float t,u,D,E,bx,ba,bd;
+  uniform sampler2D src; uniform vec2 a,b,c; uniform float t,u,D,E,N;
   void main(){ float m=texture2D(src,uv).a; if(m<.02){ gl_FragColor=vec4(0.); return; }
     vec2 p=vec2(mix(a.x,b.x,uv.x),mix(b.y,a.y,uv.y)), q=(p-c)/u; q.y/=.86; float r=length(q), d=smoothstep(.12,.9,m);
     q+=(vec2(vn(q*.03+t*.3),vn(q*.03+9.-t*.27))-.5)*9.;                                   // nhìn xuyên mặt nước nên mọi thứ dưới sâu đều lay
     float vuc=smoothstep(235.,15.,r);                                                    // 0 mép → 1 tâm vực
-    vec3 col=mix(vec3(.020,.120,.215),vec3(.002,.016,.040),vuc); float A=D*d*(.36+.46*vuc);
+    vec3 col=mix(mix(vec3(.020,.120,.215),vec3(.002,.016,.040),vuc),mix(vec3(.200,.014,.040),vec3(.036,.001,.010),vuc),N); float A=D*d*(.36+.46*vuc);
     float g=atan(q.y,q.x), s=vn(vec2(g*5.,t*.10))*.6+vn(vec2(g*13.+3.,t*.16))*.4;          // tia sáng rọi xuống, tắt dần khi vào sâu
-    col+=vec3(.10,.34,.46)*pow(s,3.)*1.5*smoothstep(25.,210.,r)*(1.-E);
-    vec2 w=q; float cs=cos(ba), sn=sin(ba); w=vec2(cs*w.x+sn*w.y,-sn*w.x+cs*w.y); w.x-=bx; w.x*=bd; w.y+=sin(w.x*.012-t*1.6)*(10.+max(0.,-w.x)*.07);   // cái bóng: thân dài hơn cả sân, đuôi uốn chậm
-    float l=clamp((w.x+330.)/660.,0.,1.), be=64.*pow(sin(3.1416*pow(l,.72)),.75)+3.; be+=46.*smoothstep(.07,.0,abs(l-.03))+34.*exp(-pow((l-.66)/.045,2.));
-    float bo=smoothstep(16.,-14.,abs(w.y)-be)*smoothstep(-350.,-322.,w.x-max(0.,46.-abs(w.y))*.55)*D*(1.-E);
-    col=mix(col,vec3(.0,.004,.012),bo); A=max(A,bo*.86*d);
+    col+=mix(vec3(.10,.34,.46),vec3(.46,.07,.08),N)*pow(s,3.)*1.5*smoothstep(25.,210.,r)*(1.-E);
     float sn2=0.; for(int i=0;i<4;i++){ float z=fract(t*.075+float(i)*.25), k=mix(1.5,.12,z); vec2 y=q/k/19.+float(i)*17.; vec2 ce=floor(y); float h=h21(ce); vec2 f=fract(y)-.5-(vec2(h,h21(ce+7.))-.5)*.7; sn2+=smoothstep(.10,.02,length(f))*step(.62,h)*sin(3.1416*z)*(1.-z*.6); }   // bụi biển chìm dần vào tâm → thấy được là sâu
     col+=vec3(.45,.68,.78)*sn2*.55*D*(1.-.5*E); A=max(A,sn2*.35*D*d);
     col=mix(col,vec3(.62,.05,.06)*dot(col,vec3(.33))+vec3(.016,.0,.003),E); A=mix(A,.985*smoothstep(.03,.3,m),E);
     gl_FragColor=vec4(col*A,A); }`;
 let _dlvCv=null, _dlvMoi=null;
-function _dlvNuoc(M,dx0,dy0,dw,dh,T,sc,tm){ if(!window.VfxGL || !VfxGL.shader || !dlPools.length) return; const V=dlVuc, u=W/480; let R=0, f0=null; for(const p of dlPools) if(p.R>R){ R=p.R; f0=p.owner; }
+function _dlvNuoc(M,dx0,dy0,dw,dh,T,sc,tm){ if(!window.VfxGL || !VfxGL.shader || !dlPools.length) return; const V=dlVuc, u=W/480; let R=0; for(const p of dlPools) R=Math.max(R,p.R);
   const D=_dlE((R-H*0.34)/(H*0.36)), E=_dlvToiK(), nk=_dlN.k; if(D<0.01 && E<=0 && nk<0.01) return; const w=(x,y)=>[(x-T.e)/sc,(y-T.f)/sc], k=Math.min(1,1.6/sc), rw=Math.max(8,Math.round(dw*k)), rh=Math.max(8,Math.round(dh*k));
-  const age=((f0&&f0._dlAge)||0)/DL_TPS, vong=Math.floor(age/7.5), pq=(age%7.5)/5.2, d=vong%2?1:-1, bx=pq<1?d*(-640+1280*pq):9999, c=V?[V.x,V.y]:[W/2,H*0.52];
-  if(D>0.35 && nk<0.2 && pq>0.30 && pq<0.34 && _dlvXa!==vong && !V){ _dlvXa=vong; playSample('dl_vuc_xa',0.7); }
-  let out=null; try{ out=VfxGL.shader('dl_vuc',DLV_FS,rw,rh,{a:w(dx0,dy0),b:w(dx0+dw,dy0+dh),c,t:tm%600,u,D:Math.max(D,E),E:Math.max(E,Math.min(1,nk*0.9)),bx,ba:(vong%3-1)*0.5+0.2,bd:d},M); }catch(e){ console.warn(e); } if(!out) return;
+  const c=V?[V.x,V.y]:[W/2,H*0.52];
+  let out=null; try{ out=VfxGL.shader('dl_vuc',DLV_FS,rw,rh,{a:w(dx0,dy0),b:w(dx0+dw,dy0+dh),c,t:tm%600,u,D:Math.max(D,E),E:Math.max(E,0.9*_dlE((nk-0.28)/0.6)),N:_dlE(nk/DLN_CHO)},M); }catch(e){ console.warn(e); } if(!out) return;
   ctx.save(); _floorHoleClip(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(out,0,0,rw,rh,dx0,dy0,dw,dh); if(nk>0.02) _dlvQuai(V,M,dx0,dy0,dw,dh,T,sc,k); ctx.restore(); }
 // 🐙 thứ dưới vực: to hơn sân, chỉ vệt sáng quét qua mới lộ da — mắt / miệng luôn chìm trong bóng
 const DLQ_FS=`
@@ -195,9 +193,9 @@ const DLQ_FS=`
     vec3 da=vec3(.95,.17,.13)*pow(g,1.7)*lr*lo*(.10+1.9*tia)*(.08+1.25*suong)*2.6+vec3(.14,.01,.02)*g*.12;
     float bui=0.; for(int i=0;i<3;i++){ float z=fract(t*.05+float(i)*.33); vec2 y=(p/S+vec2(z*.1,float(i)*3.))*mix(26.,11.,z), ce=floor(y); float h1=h21(ce); vec2 f=fract(y)-.5-(vec2(h1,h21(ce+7.))-.5)*.7; bui+=smoothstep(.09,.0,length(f))*step(.72,h1)*sin(3.1416*z); }
     da=da/(1.+da.r*.60); vec3 col=(nen+da)*li+vec3(.85,.30,.24)*bui*(.10+.5*tia*toi)*li; gl_FragColor=vec4(col*vis,vis); }`;
-function _dlvQuai(V,M,dx0,dy0,dw,dh,T,sc,k){ if(!DLV_IMG.naturalWidth) return; const n=_dlN.k, d=_dlN.d, t=V?V.t+(V.xong?V.sau:0):-1, vis=_dlE(n/0.62)*0.97;
+function _dlvQuai(V,M,dx0,dy0,dw,dh,T,sc,k){ if(!DLV_IMG.naturalWidth) return; const n=_dlN.k, d=_dlN.d, t=V?V.t+(V.xong?V.sau:0):-1, vis=_dlE(n/0.60)*0.97;
   const w=(x,y)=>[(x-T.e)/sc,(y-T.f)/sc], rw=Math.max(8,Math.round(dw*k)), rh=Math.max(8,Math.round(dh*k)), S=W*(0.50+0.38*Math.pow(n,0.8)), C=[W/2+d*W*(0.14+0.15*n),S*0.98-H*0.09+H*0.30*(1-n)]; let out=null;
-  try{ out=VfxGL.shader('dl_quai',DLQ_FS,rw,rh,{a:w(dx0,dy0),b:w(dx0+dw,dy0+dh),c:C,l:[W/2-d*W*0.52,-H*0.12],t:(performance.now()/1000)%600+3,S,ro:d*0.20,dd:d,gan:n,lo:0.18+0.44*n+(t<0?0:0.44)*Math.exp(-Math.pow((t-DLV.KEO-6)/13,2)),vis:1,li:0.30+0.70*_dlE(n/0.8)},DLV_IMG); }catch(e){ console.warn(e); } if(!out) return;
+  try{ out=VfxGL.shader('dl_quai',DLQ_FS,rw,rh,{a:w(dx0,dy0),b:w(dx0+dw,dy0+dh),c:C,l:[W/2-d*W*0.52,-H*0.12],t:(performance.now()/1000)%600+3,S,ro:d*0.20,dd:d,gan:n,lo:0.42+0.20*n+(t<0?0:0.44)*Math.exp(-Math.pow((t-DLV.KEO-6)/13,2)),vis:1,li:0.62+0.38*_dlE(n/0.7)},DLV_IMG); }catch(e){ console.warn(e); } if(!out) return;
   const c=_dlvCv||(_dlvCv=document.createElement('canvas')); if(c.width!==rw||c.height!==rh){ c.width=rw; c.height=rh; } const g=c.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.clearRect(0,0,rw,rh); g.drawImage(out,0,0,rw,rh);
   const q=V?(V.t-DLV.KEO-9)/(DLV.CHET-DLV.KEO-9):-1, L=V&&V.o._lastSprite; if(q>0 && q<1 && L && L.img){   // con mồi chìm dần về phía nó, bé xíu, tối dần
     const m=_dlvMoi||(_dlvMoi=document.createElement('canvas')); m.width=m.height=160; const e=m.getContext('2d'), z=150/Math.max(L.dw,L.dh); e.translate(80,80); if(L.fl) e.scale(-1,1); try{ e.drawImage(L.img,L.sx,L.sy,L.sw,L.sh,-L.dw*z/2,-L.dh*z/2,L.dw*z,L.dh*z); }catch(_){ } e.setTransform(1,0,0,1,0,0); e.globalCompositeOperation='source-atop'; e.globalCompositeOperation='multiply'; e.fillStyle='#b8403a'; e.drawImage(m,0,0); e.globalCompositeOperation='source-atop'; e.fillStyle=`rgba(38,2,7,${0.62+0.34*q})`; e.fillRect(0,0,160,160);

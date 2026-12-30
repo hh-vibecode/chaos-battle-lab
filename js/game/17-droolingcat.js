@@ -42,7 +42,7 @@ function _dlSpray(x,y,R,a,t,seed){   // 💦 bọt nước tung kiểu ảnh min
 const DL_FR=[1,2,3,4,5,6].map(n=>{ const im=new Image(); im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/droolingcat/DL_FR_'+n+'.webp'; return im; });
 let dlTran=null;   // 🌊 nước tràn khỏi sàn (xem _dlTranTick)
 let dlDrops=[], dlPools=[], dlFx=[], dlFish=[], dlFins=[], dlSharks=[];
-function _dlReset(){ dlDrops=[]; dlPools=[]; dlFx=[]; dlFish=[]; dlFins=[]; dlSharks=[]; dlTran=null; dlVuc=null; _dlvXa=-1; _dlN={k:0,d:1,moc:0}; dlTua=[]; dlHoang=null; for(const o of fighters) if(o){ o._dltCD=null; o._dlHoang=0; o._dlVuc=null; o._dlNgam=null; } }
+function _dlReset(){ dlDrops=[]; dlPools=[]; dlFx=[]; dlFish=[]; dlFins=[]; dlSharks=[]; dlTran=null; dlVuc=null; _dlN={k:0,d:1,moc:0}; dlTua=[]; dlHoang=null; for(const o of fighters) if(o){ o._dltCD=null; o._dlHoang=0; o._dlVuc=null; o._dlNgam=null; } }
 function _dlKeepWin(team){ dlPools=dlPools.filter(p=>p.team===team); dlFins=dlFins.filter(p=>p.team===team); dlDrops=[]; dlFx=[]; dlFish=[]; dlSharks=[]; dlTua=[]; dlHoang=null; if(dlVuc && dlVuc.team!==team) dlVuc=null; }
 function _dlPoolR(p){ return Math.sqrt(p.A/Math.PI); }
 // mồm / mặt đất ngay dưới chân — theo đúng ảnh đang vẽ (lật trái/phải), chưa có ảnh thì ước theo size

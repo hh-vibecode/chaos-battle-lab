@@ -619,6 +619,7 @@
 - 2 XÚC TU VẢ (`DLT`): hồ đã có cá mập → cứ 4.5s trồi 2 cái, ở lại 3s, địch vào tầm bị quật 50 + hất lùi, mỗi cái nghỉ ~0.9s giữa 2 cú.
 - 🐙 (anh 30/12 "cho n thành màu đen đỏ xúc tu, giống của larry, màu con trong nước cũng thế") bảng màu Evil Larry: thân gần đen, viền `#c62828`, giác hút `#ff5a4a`. Xúc tu cuốn luôn mọc bên KHÔNG có Drooling (`_dlvBen`) để khỏi che.
 - Địch chạm 200 máu: cá mập hoảng, nhô lên run + "!!" + mồ hôi rồi lặn trốn (`dlHoang`). Lúc kéo xuống KHÔNG hiện số sát thương ("kéo xuống đi luôn").
+- 🐢 (anh 30/12 tối "bỏ con mực bơi qua đi, cthulhu xuất hiện từ từ chậm thôi, từ trước nữa đi, nước cũng nên đổi màu dần, cần góc nhìn thấy hết toàn map") Bỏ cái bóng khổng lồ bơi ngang. Nó bắt đầu hé ngay khi hồ đủ to (~giây 12), dâng theo máu địch tụt suốt ~6 giây (`DLN_TU` 1100 → `DLV.HP` 100), có trần tốc độ `DLN_NHANH` nên máu tụt 1 phát cũng không bật lên. Nước xanh → tím rượu → đỏ máu theo đúng mức dâng (`N` trong `DLV_FS`). Máy quay `_dlvCam`: nó vừa ló là trôi về giữa, thấy trọn sân tới lúc kéo xong. Chỉ là hình, seed cũ vẫn đúng.
 - Piano Cat có thêm bài HALLOWEEN (John Carpenter, `piano_halloween`): quay với `--song pianocat=piano_halloween`. Đo 14 seed ở `spacebox`: Drooling chỉ thắng 2/14 (seed 4, 7 — đều lật kèo); vs Doge thắng 5/6, vs Huh Cat 3/4.
 
 ## Drooling Cats — nước tràn khỏi sàn (anh 30/12)
@@ -739,6 +740,7 @@
   Nguồn: dữ liệu DragonBones 5.5 (atlas.json + skeleton.json + texture.png) ở github Gzh0821/pvzg_site, `src/.vuepress/public/assets/almanac-animation/<cây>`; mặt trời = `Sun PvZ2.png` (plantsvszombies.wiki.gg). Fandom chặn tải tự động.
   Dựng lại: `tools/x/pvz/` (chép vào thư mục nháp cùng dữ liệu `s/<cây>/`, dragonBones.js + pixi 5.3.12): `up.py a` → Real-ESRGAN ×4 → `up.py b` → `r.js j2.json` (chụp từng khung) → `atlas.py` (lưới 8 cột ô 320). Chọn khung lúc chơi: `_cdvFr`.
 - 🧱 (anh 23/12) Mỗi cây 200 MÁU, óc chó 500 (cả mìn + nấm đang phồng cũng bị đánh được → nấm có thể bị phá trong 1.2s) · cây = VẬT CẢN TẠI CHỖ: không gì đẩy / hút đi, chặn đường cả 2 phe (`_im1/_im2` trong `_bounceFighters`) · các cây KHÔNG dính nhau: `_cdvSpot` quét lưới, khe hở ≥ `CDV_GAP` 0.6 × cỡ Dave. Mìn nổ khi địch tới tầm với (`MELEE_REACH`).
+- 🥔 (anh 30/12 "nó phải giống trong game chứ, có mỗi đầu thò lên thôi rồi n ms mọc lên") Mìn khoai lúc vùi = CHỈ quả đầu đỏ thò lên khỏi ụ đất; hết 3s mới đội đất mọc lên (8 khung, `CDV_MOC` 24 tick). Ô cũ bị ghép hỏng (nguyên củ khoai + quả đỏ đè lên mặt). Dựng lại từ hình gốc: `tools/x/khoai-moc.py`.
 - 🌱 (anh 23/12 trưa "dame cây to lên, nấm khó mua hơn, hoàn toàn có thể thắng bằng cây") đậu 24 · băng 20 · 6 nòng 13×6 · dưa 90 · NẤM giá 1600 (trồng được sớm nhất ~24.4s) · MÌN KHOAI: 3s đầu vùi dưới đất không máu, không ai đụng được (mảng `cdvBury`, ngoài `_hpSummonArrays`), mọc lên 200 máu, địch tới gần nổ 200 + choáng 1s. Popcat bất tử 954 dame / 25s; Commeowder 6/6 thắng (3 trận không cần nấm); Battle Cat 3/7 thắng.
 - 👁️ Trận Battle Cat vs Dave có 2 lần GLITCH 0.5s nhá Crazed Battle Cat (giây 6 + 16): `tools/x/lab/glitch-crazed.js` (chỉ dùng qua `--inject`).
 - Ý tưởng chờ anh: đếm ngược to trên sàn lúc nấm phồng · kèo Crazy Dave Cat × Battle Cat (2 bảng giá đấu nhau).
@@ -755,6 +757,7 @@
 - 🖼️ HÌNH + HOẠT CẢNH GỐC The Battle Cats (anh 23/12: "lấy hình gốc đc mà, vid battle cat t xài suốt"): Tank (92) → Cow (95) → UFO (96) → Dragon (98) → Titan (99), sau 5s thức tỉnh thành bản MANIC. Khai ở `CBC_ART` (số đo từ công cụ, đừng đoán). Vụ nổ UFO + lửa rồng = lớp hiệu ứng gốc tách riêng (`BOOM*`, `FIRE*`).
   Dựng lại: `tools/x/battlecats/` (main.ts gói bằng esbuild từ mã nguồn mở battlecatsinfo; `job_*.js` chọn quân / khung; `sheet.js` ra lưới khung; `merge.py` đo + xuất webp). Lớp sáng cộng (glow) phải đổi độ sáng → độ trong, không thì ra khung đen.
 - ✋ TAY BILL CIPHER = TAY GỐC cắt từ tập phim Gravity Falls S1E19 (anh: "xài tay của bill cipher đi, rảnh vẽ lại chi"), ảnh `BILL_OPEN / BILL_HOLD`; nét bàn tay gốc đã trích thành đường bao `CBC_ARM_OUT`. (anh 24/12 "phải chuẩn từ 1 cánh, k có nối", "cảm giác n chui ra từ cổng thôi") Tay = 1 ĐƯỜNG BAO LIỀN `_cbcArmDraw` (gốc → cổ tay → ngón, viền kem 1 mạch), gốc nhỏ + chìm dần vào lòng cổng, không gắn vào người Bill, quân nằm trong lòng bàn tay; glitch-crazed.js gọi cùng hàm. ⛔ Không dán ảnh bàn tay đè lên nét cánh tay. Bill gốc tay đen, KHÔNG găng. ⛔ Nhân vật hoạt hình có sẵn → lấy hình gốc, KHÔNG vẽ lại bằng GPT.
+- Đo 30/12: vs Friend thua 10/10 (seed 1–10, trận nào cũng chết ở 24.52s, Friend còn 255–640 máu) → anh đổi sang đấu Commander Cat.
 - Đo 23/12 (5 trận): Popcat vô hạn máu 965 + 1078 dame / 25s · Huh Cat thắng 3/3 (23.2–27.1s, còn 370–640 máu; seed 3 lật kèo 11.5s).
 
 ## 🏷️ Tên đặt cho video (anh 27/12)
