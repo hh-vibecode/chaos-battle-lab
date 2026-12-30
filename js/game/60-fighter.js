@@ -2524,7 +2524,7 @@ class Fighter {
         this._popLastShot=tick; }
     }
     // 🤤💧 DROOLING CAT: đi chậm, dãi nhỏ từ mồm xuống chân liên tục (nhanh dần, lâu thì thành dòng) — đọng thành vũng (xem _dl*).
-    if(this.type==='droolingcat' && !this.dead && !this._dlFull && this.cooldown<=0){
+    if(this.type==='droolingcat' && !this.dead && this.cooldown<=0){
       _dlDrip(this);   // không đánh, không tư thế đánh, không tiếng — chỉ nhỏ dãi
     }
     // mouth close timer

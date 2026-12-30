@@ -611,6 +611,13 @@
 - Drooling CHẾT lúc cá mập đang ngoạm → con bị ngoạm ăn NGAY toàn bộ dame cắn còn lại (`_dlSharkFinish`, gọi đúng tick Drooling chết trong hàm chết của Fighter — trận đóng băng KO liền sau nên không đợi nhịp sau được). Đủ chết thì chết cùng = HOÀ.
 - Trận Flower Cat vs Drooling Cats seed 1 (space) nhờ vậy thành HOÀ ở 31.23s.
 
+## Drooling Cats — nước tràn khỏi sàn (anh 30/12)
+- Giữ 2 con mèo (anh thử nghĩ 3 con rồi bỏ: "3 nó loạn"). Nước chạm mép sàn ở đâu thì vượt viền ĐỔ XUỐNG ở đó như chậu đầy nước: `_dlTranTick` (96 cột, mỗi cột rơi theo trọng lực, js/game/17-droolingcat.js) + shader `DL_TR_FS` / `_dlDrawTran` (js/game/21-adolfcatler.js), vẽ sau viền sàn và dưới chữ CTA.
+- Nước đầy rồi mèo VẪN chảy tiếp. Nước dâng nhanh hơn trước (trước 24s mới chạm mép, gần như không trận nào thấy): ~giây 12 tràn 2 bên hông, ~giây 16 đổ mép dưới, ~giây 18 kín sàn.
+- Tiếng: bỏ tiếng vòi nước `dl_pour` (anh "nghe rất chán") → `dl_giot` = giọt thật ghép 13 giọt / giây, mỗi giọt 1 cao độ.
+- Đo 30/12: vs Pop Cat vô hạn máu 25s = 1408 dame (trước 502); vs Huh Cat thắng 7/10, máu còn 20–130, trận thắng nào cũng lật kèo.
+
+
 ## Beluga — thêm câu chat (anh 15/12 tối)
 - 32 meme mới mỗi con thêm 4 câu trong `BL_VS` (Jotaro, Chiyo, Wizard, Larry, Shield, Steve, Bruce Lee, Summoner, Meowl, Gigacat, Battle Cat, Cat.exe, Flower, Gigachad, Poor Dog, Spider, Mechanic, Rubik, Supreme, Drooling, Boxing, Samurai Cheems, Morse, Azel, Duolingo, Sans, Capybara, Crunchy, Ninja, Friend Eldritch, Angry Cat, LeSunshine).
 - 😱 (anh 29/12) Beluga thấy Morse Cat hoá THE LORD khổng lồ → câu trắng ĐẦU TIÊN lúc đó luôn là "bro WHY IS UR HEAD THE SIZE OF A HOUSE 😱" (`BL_SIT.morsecat`). ⛔ Anh: "phải chuẩn chat của nó, không can thiệp bật chat" → câu mới cho Beluga chỉ thêm vào bảng câu, KHÔNG ngắt câu đang gõ, KHÔNG bật ngoài lượt, KHÔNG đổi cỡ bong bóng.

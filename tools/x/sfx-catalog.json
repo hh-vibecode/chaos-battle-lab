@@ -6966,22 +6966,15 @@
     "Boing 0%"
    ]
   },
-  "dl_pour": {
-   "file": "assets/audio/dl_pour.mp3",
+  "dl_giot": {
+   "file": "assets/audio/dl_giot.mp3",
    "dai": 6.45,
    "moTa": "",
    "loai": "?",
    "chu": "dl",
    "nhac": false,
    "dung": [],
-   "tai": [
-    "Water tap, faucet 52%",
-    "Water 20%",
-    "Sink (filling or washing) 14%",
-    "Fill (with liquid) 3%",
-    "Bathtub (filling or washing) 2%",
-    "Liquid 1%"
-   ]
+   "tai": null
   },
   "ninja_kunai": {
    "file": "assets/audio/ninja_kunai.mp3",
@@ -9006,6 +8999,7 @@
     "film-fin1f1",
     "film-fin1f2",
     "film-fin1f3",
+    "sungjinchad",
     "willemdafoe"
    ],
    "tai": [
@@ -9349,6 +9343,7 @@
    "nhac": false,
    "dung": [
     "film-fin1f3",
+    "sungjinchad",
     "willemdafoe"
    ],
    "tai": null
@@ -9374,7 +9369,8 @@
    "chu": null,
    "nhac": false,
    "dung": [
-    "film-fin1f3"
+    "film-fin1f3",
+    "sungjinchad"
    ],
    "tai": null
   },

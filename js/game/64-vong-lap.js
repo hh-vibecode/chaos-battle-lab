@@ -80,7 +80,7 @@ function loop(){
     // (KHÔNG tô lại ruột sàn: nền khung nhìn ở trên đã là ĐÚNG màu này rồi — tô lần 2 là thừa ~0.5 triệu pixel/frame)
     // 🖼️ CẠNH SÀN THEO FORM CŨ: đúng 3 vòng viền của .arena-wrap ngày trước (5px #333 → 4px #888 → 4px #333,
     // bo góc 6px, đổ bóng nhẹ) — nhưng vẽ THẲNG TRONG canvas để nó trượt theo camera thay vì đứng im như CSS.
-    _camDrawArenaEdge();
+    _camDrawArenaEdge(); _dlDrawTran();   // 🌊 nước Drooling Cat tràn qua viền đổ xuống (dưới lớp chữ)
     // 📝 TIÊU ĐỀ + TÊN KÊNH vẽ NGAY TRONG WORLD (không phải HTML ngoài canvas) — đây là mấu chốt để chúng
     // trượt CÙNG hướng, CÙNG nhịp với khung sàn đúng như video gốc. Toạ độ tính theo gốc world = góc trên-trái sàn.
     _camDrawWorldUI();

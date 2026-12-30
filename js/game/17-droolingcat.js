@@ -9,12 +9,12 @@
 //   và khoét mất miếng thịt ĐÚNG chỗ bị cắn (cùng cơ chế vết gặm Friend: _biteHoles / _biteMask).
 // Quân triệu hồi có máu ăn đủ y như meme (dame vũng, piranha, cá mập).
 const DL_TPS=60*GAME_SPEED*TIME_SCALE;            // tick logic mỗi GIÂY THẬT (≈72, không phải 60)
-const DL_RATE0=1.0, DL_RATE_UP=1.09, DL_RATE_MAX=10, DL_STREAM_RATE=5, DL_FALL_T=13;   // 🤤 lúc đầu nhỏ từng sợi dãi dài · ~10s thành dòng · từ giây 13 chảy như THÁC
+const DL_RATE0=1.0, DL_RATE_UP=1.09, DL_RATE_MAX=10, DL_STREAM_RATE=5, DL_FALL_T=9;   // 🤤 lúc đầu nhỏ từng sợi dãi dài · giây 9 thành dòng rồi THÁC (30/12: 13 → 9 để kịp tràn sàn trong trận)
 // 🌊 NHỊP NƯỚC DÂNG: diện tích vũng bám theo đường cong A(t) = A_đầy·(t/DL_FULL_T)^DL_FULL_POW — lúc đầu dâng chậm, càng về sau
-//    nước chảy càng nhiều, tới đúng giây DL_FULL_T thì phủ KÍN cả sàn; đầy rồi thì Drooling Cat thôi nhỏ dãi.
+//    nước chảy càng nhiều, tới đúng giây DL_FULL_T thì phủ KÍN cả sàn; đầy rồi thì tràn qua viền sàn đổ xuống dưới như chậu đầy nước (dlTran).
 //    Mỗi giọt mang đúng phần nước còn thiếu so với đường cong (tính trước DL_FLOW_LEAD giây — thời gian giọt chảy từ chân tới giữa),
 //    nên dù mèo bị choáng / nhịp nhỏ lệch đi thì vũng vẫn đầy đúng hẹn, không vọt quá.
-const DL_FULL_T=20, DL_FULL_POW=2.5, DL_FLOW_LEAD=1.2, DL_DROP_MIN=150, DL_VOL_DROP=110, DL_VOL_STREAM=550, DL_VOL_FALL=2600;   // 💧 nước mỗi giọt (diện tích): giọt · dòng · thác
+const DL_FULL_T=20, DL_FULL_POW=2.5, DL_FLOW_LEAD=1.2, DL_DROP_MIN=150, DL_VOL_DROP=900, DL_VOL_STREAM=3500, DL_VOL_FALL=11000;   // 💧 nước mỗi giọt (diện tích): giọt · dòng · thác
 function _dlFullR(){ return Math.hypot(W/2,(H/2)/DL_POOL_SQ)*1.08; }      // bán kính vũng phủ kín 4 góc sàn (trừ hao mép gợn)
 function _dlFullA(){ const R=_dlFullR(); return Math.PI*R*R; }
 const DL_DRIP_K=1.15;                             // 💧 nhịp nước rơi nhanh hơn 15% (anh dặn 14/11)
@@ -40,8 +40,9 @@ function _dlSpray(x,y,R,a,t,seed){   // 💦 bọt nước tung kiểu ảnh min
   ctx.restore(); }
 // 🐱🐱 6 khung (spritesheet user gửi, cắt đúng ô lưới) — 2 con mèo đứng thở
 const DL_FR=[1,2,3,4,5,6].map(n=>{ const im=new Image(); im.onload=()=>{ im._crop={sx:0,sy:0,sw:im.naturalWidth,sh:im.naturalHeight}; }; im.src='assets/img/droolingcat/DL_FR_'+n+'.webp'; return im; });
+let dlTran=null;   // 🌊 nước tràn khỏi sàn (xem _dlTranTick)
 let dlDrops=[], dlPools=[], dlFx=[], dlFish=[], dlFins=[], dlSharks=[];
-function _dlReset(){ dlDrops=[]; dlPools=[]; dlFx=[]; dlFish=[]; dlFins=[]; dlSharks=[]; }
+function _dlReset(){ dlDrops=[]; dlPools=[]; dlFx=[]; dlFish=[]; dlFins=[]; dlSharks=[]; dlTran=null; }
 function _dlKeepWin(team){ dlPools=dlPools.filter(p=>p.team===team); dlFins=dlFins.filter(p=>p.team===team); dlDrops=[]; dlFx=[]; dlFish=[]; dlSharks=[]; }
 function _dlPoolR(p){ return Math.sqrt(p.A/Math.PI); }
 // mồm / mặt đất ngay dưới chân — theo đúng ảnh đang vẽ (lật trái/phải), chưa có ảnh thì ước theo size
@@ -100,7 +101,7 @@ function _dlBlood(x,y,sz){ const a=Math.random()*Math.PI*2; for(let j=0;j<5;j++)
 function _dlPickInPool(p,k){ const a=Math.random()*Math.PI*2, d=Math.sqrt(Math.random())*p.R*(k||0.75);   // (vũng tràn quá sàn thì kẹp lại trong sàn)
   return {x:Math.max(24,Math.min(W-24,p.x+Math.cos(a)*d)), y:Math.max(24,Math.min(H-24,p.y+Math.sin(a)*d*DL_POOL_SQ))}; }
 // chạy trong vòng tick của loop() (kể cả lúc Drooling Cat bị choáng)
-let _dlPourSfx=null;   // 🌊 tiếng nước chảy lặp khi dãi đã thành dòng
+let _dlPourSfx=null;   // 💧 (anh 30/12 "k xài tiếng vòi nước nghe rất chán") thành dòng / thác = tiếng GIỌT nhỏ nhanh dồn dập (dl_giot, ghép từ giọt thật), không còn tiếng vòi nước
 // ☠️🦈 (anh 15/12 tối) Drooling CHẾT lúc cá mập đang ngoạm → cá mập vẫn nghiến nốt: con bị ngoạm ăn NGAY toàn bộ dame cắn còn lại → đủ chết thì chết cùng = HOÀ.
 //   Gọi NGAY lúc máu Drooling về 0 (takeDamage) — trận đóng băng KO liền sau đó nên không đợi nhịp _dlTick sau được.
 function _dlSharkFinish(owner){
@@ -110,9 +111,30 @@ function _dlSharkFinish(owner){
     playSample('dl_shark_bite',1.0); playSample('vamp_bite1',0.8); addShake(12,16); _dlBlood(s.x,s.y,s.sz*1.3);
     if(fighters.includes(o)) o.takeDamage(d, owner); else _summonTakeDamage(o, d, owner); s.t=H1; }
 }
+// 🌊🪣 (anh 30/12 "nước chảy tràn ra khỏi sàn chảy xuống, kiểu 1 chậu đầy nước") NƯỚC TRÀN: vũng chạm mép sàn ở đâu thì nước vượt viền ĐỔ XUỐNG ở đúng chỗ đó.
+//   Chia bề ngang (sàn + 2 bên hông) thành DL_TR_N cột; mỗi cột có lượng chảy q, đầu nước rơi h (tăng tốc theo trọng lực), đuôi c (ngừng tràn thì đuôi nước rơi nốt).
+const DL_TR_N=96, DL_TR_LE=34, DL_TR_L=430, DL_TR_G=0.13;   // số cột · lề 2 bên hông · nước rơi xa nhất (đơn vị sàn 480) · gia tốc mỗi tick
+function _dlTranCap(x){   // cột ở hoành độ x: nước vượt mép bao nhiêu (0..1)
+  const u=W/480, ria=14*u; let q=0;
+  for(const p of dlPools){ const R=p.R; if(R<10) continue;
+    if(x>=0 && x<=W){ const dx=x-p.x, d2=R*R-dx*dx; if(d2>0) q=Math.max(q,(p.y+Math.sqrt(d2)*DL_POOL_SQ-H)/(12*u)); }
+    else if(x<-ria*0.4 || x>W+ria*0.4){ const ex=x<0?p.x:W-p.x; q=Math.max(q,(R-ex)/(12*u)); } }
+  return Math.max(0,Math.min(1,q)); }
+function _dlTranTick(){
+  if(!dlTran){ if(!dlPools.some(p=>p.R>=Math.min(p.x,W-p.x))) return; const F=()=>new Float32Array(DL_TR_N); dlTran={q:F(),h:F(),vh:F(),c:F(),vc:F(),y:H/2}; }
+  const T=dlTran, u=W/480, L=DL_TR_L*u, x0=-DL_TR_LE*u, dx=(W-2*x0)/(DL_TR_N-1); let song=false, top=H;
+  for(const p of dlPools){ const d2=p.R*p.R-(W/2)*(W/2); if(d2>0) top=Math.min(top,p.y-Math.sqrt(d2)*DL_POOL_SQ); }
+  T.y+=(Math.max(6*u,top)-T.y)*0.05;   // bên hông: nước bắt đầu vượt viền từ độ cao này
+  for(let i=0;i<DL_TR_N;i++){ const x=x0+i*dx, cap=_dlTranCap(x), nh=0.84+0.16*Math.sin(i*0.55)*Math.sin(i*0.23+2);   // mỗi cột rơi hơi lệch nhau → đầu nước lởm chởm
+    if(cap>0.02){ if(T.c[i]>0){ T.c[i]=T.vc[i]=0; T.h[i]=T.vh[i]=0; } T.q[i]+=(cap-T.q[i])*0.05; }
+    else if(T.q[i]>0){ T.vc[i]+=DL_TR_G*u*nh; T.c[i]+=T.vc[i]; if(T.c[i]>L){ T.q[i]=T.h[i]=T.vh[i]=T.c[i]=T.vc[i]=0; } }
+    if(T.q[i]>0){ song=true; if(T.h[i]<L){ T.vh[i]+=DL_TR_G*u*nh; T.h[i]=Math.min(L,T.h[i]+T.vh[i]); } } }
+  if(!song && !dlPools.length) dlTran=null;
+}
 function _dlTick(){
+  _dlTranTick();
   { const on=fighters.some(f=>f.type==='droolingcat' && !f.dead && (f._dlRate||0)>=DL_STREAM_RATE);
-    if(on && !_dlPourSfx){ const a=AUDIO_SAMPLES['dl_pour']; if(a){ try{ const c=a.cloneNode(); c.loop=true; c.volume=0.4; _mixRoute(c); c.play().catch(()=>{}); _dlPourSfx=c; }catch(e){} } }
+    if(on && !_dlPourSfx){ const a=AUDIO_SAMPLES['dl_giot']; if(a){ try{ const c=a.cloneNode(); c.loop=true; c.volume=0.4; _mixRoute(c); c.play().catch(()=>{}); _dlPourSfx=c; }catch(e){} } }
     else if(!on && _dlPourSfx){ _stopLoopAudio(_dlPourSfx); _dlPourSfx=null; } }
   // giọt nhả ra rơi thẳng xuống đất, chạm đất thì CHẢY trên sàn về GIỮA SÀN (bị hút cong vào, càng gần càng nhanh —
   // y kiểu giọt bị hút của skill cũ), tới mép vũng giữa sàn thì nhập vào làm vũng to thêm
@@ -143,7 +165,7 @@ function _dlTick(){
   for(const f of fighters){
     if(f.type!=='droolingcat' || f.dead) continue;
     f._dlAge=(f._dlAge||0)+1;
-    { const p=dlPools.find(q=>q.owner===f); f._dlFull=!!(p && p.A>=_dlFullA()*0.999); }   // 🌊 nước đã phủ kín sàn → thôi nhỏ dãi
+    { const p=dlPools.find(q=>q.owner===f); f._dlFull=!!(p && p.A>=_dlFullA()*0.999); }   // 🌊 nước phủ kín sàn — VẪN nhỏ dãi tiếp, phần thừa tràn qua viền đổ xuống (dlTran)
     const sec=f._dlAge/DL_TPS, T1=Math.round(DL_TPS);
     // 💚 Drooling Cat đứng trong vũng của mình: hồi 10 máu/s
     if(_dlPoolAt(f.x,_dlFeetY(f),f.size*0.35,null,f.team)){

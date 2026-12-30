@@ -482,8 +482,10 @@ function _dlPoolGL(x0,y0,x1,y1,tm){ if(!window.VfxGL || !VfxGL.water) return fal
   for(const c of [S,M]){ if(c.width!==dw||c.height!==dh){ c.width=dw; c.height=dh; } }
   const sg=S.getContext('2d'); sg.setTransform(1,0,0,1,0,0); sg.clearRect(0,0,dw,dh); sg.drawImage(cv,dx0,dy0,dw,dh,0,0,dw,dh);   // mặt sàn dưới vũng
   const mg=M.getContext('2d'); mg.setTransform(1,0,0,1,0,0); mg.clearRect(0,0,dw,dh); mg.setTransform(T.a,T.b,T.c,T.d,T.e-dx0,T.f-dy0);
+  { const u=W/480, r=13*u; mg.save(); mg.beginPath(); if(mg.roundRect) mg.roundRect(-r,-r,W+r*2,H+r*2,19*u); else mg.rect(-r,-r,W+r*2,H+r*2); mg.clip(); }   // 🪣 nước dâng lên MẶT VIỀN rồi mới đổ xuống (không lơ lửng ngoài viền)
   const bl=Math.max(2,9*sc); mg.filter=`blur(${bl.toFixed(1)}px)`; mg.fillStyle='#fff'; for(const p of dlPools){ _dlBlobPath(mg,p,tm,-3); mg.fill(); }   // mép mờ → giữa "sâu" hơn
   mg.filter='none'; mg.fillStyle='rgba(255,255,255,0.55)'; for(const p of dlPools){ if(p.R<14) continue; _dlBlobPath(mg,p,tm,-p.R*0.35); mg.fill(); }   // lòng hồ sâu hẳn
+  mg.restore();
   const out=VfxGL.water(S,M,{t:tm,k:sc,deep:'#0b4a86',shallow:'#86d8f2',refr:1});
   if(!out) return false;
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(out,dx0,dy0); ctx.restore();
@@ -512,12 +514,55 @@ function _dlPoolExtras(){ const tm=performance.now()/1000;
   for(const q of dlFish){ if(q.k!=='hop') continue; const u=q.t/q.T, x=q.x0+q.dx*u, y=q.y0-Math.sin(u*Math.PI)*22;
     _dlPiranha(x,y,15,Math.atan2(-Math.cos(u*Math.PI)*22*Math.PI/q.T,q.dx/q.T),0.3); }
 }
+// 🌊🪣 NƯỚC TRÀN KHỎI SÀN đổ xuống (vẽ sau viền sàn, TRƯỚC chữ dưới sàn nên chữ vẫn đọc được). Shader: màn nước xé dần thành sợi + giọt khi rơi xa, vân chảy tăng tốc theo trọng lực.
+const DL_TR_FS=`
+  uniform sampler2D src; uniform vec2 a, b, sz; uniform float t, u, sy, le, L;
+  float cot(float x){ return clamp((x+le*u)/(sz.x+2.*le*u),0.,1.); }
+  float van(float x, float s, float xa){ x+=(vn(vec2(x*.03,s*.9))-.5)*7.; return fbm(vec2(x*.05,s*1.25))*.7+vn(vec2(x*.17+7.,s*2.6))*(.18+.2*xa)+.06; }
+  void main(){
+    vec2 p=vec2(mix(a.x,b.x,uv.x), mix(b.y,a.y,uv.y)); float ria=13.*u, ho=max(-p.x,p.x-sz.x)/u, hong=step(11.,ho);
+    float x=p.x/u, xs=hong>.5?(p.x<0.?-17.*u:sz.x+17.*u):clamp(p.x,0.,sz.x);
+    vec3 c=texture2D(src,vec2(cot(xs),.5)).rgb; float q=c.r, h=c.g*L, cu=c.b*L;
+    float cong=hong>.5?pow(max(0.,(ho-11.)/12.),2.)*15.:0.;                          // bên hông: nước cong vồng qua viền rồi mới rơi
+    float mep=hong>.5?sy+cong*u:sz.y+ria-1.5*u, d=(p.y-mep)/u; if(d<0. || q<.01){ gl_FragColor=vec4(0.); return; }
+    float ro=(vn(vec2(x*.055,t*.8))-.5)*40.+(vn(vec2(x*.2,t*1.6))-.5)*8.;
+    float mo=min(1.,h/60.), mep1=smoothstep(0.,26.*mo+2.,h-d+ro*mo), mep2=smoothstep(0.,30.,d-cu+ro*min(1.,cu/60.)+step(cu,.5)*60.);
+    if(mep1*mep2<.004){ gl_FragColor=vec4(0.); return; }
+    float xa=clamp(d/L,0.,1.), tau=sqrt(d/230.+.03), s=t*1.05-tau*1.25;             // thời gian đã rơi → vân giãn dài dần, chạy nhanh dần
+    float n=van(x,s,xa), e=2.2, nx=van(x+e,s,xa)-van(x-e,s,xa);
+    float day=.6+.7*fbm(vec2(x*.018+3.,t*.13)), qq=smoothstep(0.,.55,q);             // chỗ chảy dày, chỗ chảy mỏng
+    float ng=mix(-.3,.56,pow(xa,.7))+(1.-qq*day)*.3+(1.-mep1)*.35;                   // gần mép là 1 tấm nước liền, càng xa càng xé thành dải
+    float m=smoothstep(ng,ng+.2,n);
+    vec2 gp=vec2(x*.13+vn(vec2(x*.05,1.)),(t*1.5-tau*2.1)*2.6), gi=floor(gp); float gh=h21(gi); vec2 gf=fract(gp)-vec2(.3+.4*gh,.5);
+    float giot=smoothstep(.16,.04,length(gf*vec2(1.,.6)))*step(.66,gh)*smoothstep(.1,.35,xa)*qq*mep1;   // giọt rời bắn ra
+    float hw=hong>.5?smoothstep(30.,21.,ho+5.*n-xa*3.):1.; m*=hw; giot*=hw;
+    vec3 sau=vec3(.06,.27,.52), nong=vec3(.30,.64,.88);
+    vec3 col=mix(sau,nong,smoothstep(.2,.8,n)); col*=1.-clamp(nx*1.5,0.,.35);
+    float loe=pow(clamp(-nx*3.4,0.,1.),2.2); col+=vec3(.75,.92,1.)*loe*.75;          // ánh loáng trên sống nước
+    float bot=smoothstep(.62,.9,n+vn(vec2(x*.3,s*5.))*.22)*(.12+.75*xa); col=mix(col,vec3(.92,.98,1.),bot*.75);
+    float go=exp(-pow((d-3.5)/2.6,2.)); col=mix(col,vec3(.88,.97,1.),go*.7*(hong>.5?.5:1.)); col*=1.-.22*exp(-pow((d-10.)/5.,2.));   // gờ nước cong qua mép: vạch sáng, dưới là bóng
+    col=mix(col,vec3(.93,.98,1.),(1.-smoothstep(0.,55.,h-d))*step(h,L*.98)*.55*qq);  // đầu nước đang rơi: bọt trắng
+    float al=m*(.72+.16*loe+.12*bot); col=mix(col,vec3(.78,.93,1.),giot*(1.-m)); al=max(al,giot*.8);
+    al*=mep1*mep2*(1.-smoothstep(.6,1.,xa))*mix(.35,1.,qq); if(hong>.5){ al=min(.95,al*1.45); col=mix(col,vec3(.72,.92,1.),.28); } al=clamp(al,0.,.95); gl_FragColor=vec4(min(col,1.)*al,al); }`;
+let _dlTrCv=null, _dlTrOut=null;
+function _dlDrawTran(){
+  const S=dlTran; if(!S || !window.VfxGL || !VfxGL.shader || bxIsle || _rfOn() || _cdvIsleOn()) return;
+  const u=W/480, L=DL_TR_L*u, T=ctx.getTransform(), cv=ctx.canvas, sc=T.a||1; if(!(sc>0) || Math.abs(T.b)>0.2) return;
+  if(!_dlTrCv){ _dlTrCv=document.createElement('canvas'); _dlTrCv.width=DL_TR_N; _dlTrCv.height=1; }
+  const g=_dlTrCv.getContext('2d'), id=g.createImageData(DL_TR_N,1), D=id.data; let any=false;
+  for(let i=0;i<DL_TR_N;i++){ if(S.q[i]>0.01) any=true; D[i*4]=S.q[i]*255; D[i*4+1]=S.h[i]/L*255; D[i*4+2]=S.c[i]/L*255; D[i*4+3]=255; }
+  if(!any) return; g.putImageData(id,0,0);
+  const le=DL_TR_LE*u, X0=Math.max(0,Math.floor((-le)*sc+T.e)), X1=Math.min(cv.width,Math.ceil((W+le)*sc+T.e)), Y0=Math.max(0,Math.floor(S.y*sc+T.f)), Y1=Math.min(cv.height,Math.ceil((H+L)*sc+T.f));
+  const w=X1-X0, h=Y1-Y0; if(w<8 || h<8) return;
+  const k=Math.min(1,2/sc), rw=Math.max(8,Math.round(w*k)), rh=Math.max(8,Math.round(h*k));   // ⚡ quay 3K: tính ở nửa cỡ rồi phóng lên (nước mềm sẵn)
+  let out=null; try{ out=VfxGL.shader('dl_tran',DL_TR_FS,rw,rh,{a:[(X0-T.e)/sc,(Y0-T.f)/sc],b:[(X1-T.e)/sc,(Y1-T.f)/sc],sz:[W,H],t:performance.now()/1000%600,u,sy:S.y,le:DL_TR_LE,L:DL_TR_L},_dlTrCv); }catch(e){ console.warn(e); }
+  if(!out) return; ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(out,0,0,rw,rh,X0,Y0,w,h); ctx.restore();
+}
 // 🤤 vẽ SAU meme: giọt dãi đang rơi + dòng dãi từ mồm, piranha đang đớp, cá mập ngoi lên ngoạm
 function _dlDrawOver(){
   for(const f of fighters){
     if(f.type!=='droolingcat' || f.dead) continue;
     const gy=_dlFeetY(f), rate=f._dlRate||0, tS=(f._dlAge||0)/DL_TPS, tm=performance.now()/1000;
-    if(f._dlFull) continue;   // sàn ngập kín rồi — hết dãi
     const fall=Math.max(0,Math.min(1,(tS-DL_FALL_T)/3));   // 0→1: dòng → THÁC
     for(let mi=0;mi<2;mi++){ const m=_dlMouth(f,mi); if(gy<=m.y+4) continue;
       if(rate<DL_STREAM_RATE){   // 🧵 sợi dãi DÀI kéo dần xuống từ mép mồm, đầu phồng giọt, đứt ra thì rơi (2 mồm lệch nhịp nhau)

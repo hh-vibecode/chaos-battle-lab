@@ -217,7 +217,7 @@ const CHAR_BLURB = {
   calmdog: "A living time bomb. A 13s countdown ticks faster the more damage it takes, then howls for a 500 dmg blast across the whole arena — and the clock restarts.",
   chillguy: "No attack of its own — it absorbs hits and tallies them. A high enough tally awakens it, and a flying kick ends the fight.",
   wetcat: "Brings its own storm. The rain follows wherever it walks and hurts enemies inside it; every 2.5s in the rain is a 50% chance of a lightning strike that zaps and stuns.",
-  droolingcat: "Drools nonstop until it pours. The drool pools into a lake that hurts enemies and heals Drooling Cats. A shark moves in once the lake covers a quarter of the floor.",
+  droolingcat: "Drools nonstop until it pours. The drool pools into a lake that hurts enemies and heals Drooling Cats. A shark moves in once the lake covers a quarter of the floor, then the water spills over the edges.",
   duolingo: "Shoots greetings in five languages. A 23-second clock ticks over its head: run it down and Duo goes LAST CHANCE with laser eyes. Grab a streak freeze to stop the clock and lock Duo in ice.",
   azel: "Beatboxes his full dubstep track. Every beat fires a bullet hell pattern of giant slashes: one huge blade, crossing blades, fans, then a spinning spiral. He counts on his fingers and fires that many blades. When he goes wild, warning lines flash and a slash cuts the whole arena. Every bass drop blooms ten blades in all directions.",
   damdamdidi: "A riff on the viral head-bobbing cat meme — dances non-stop, throwing arrow dances at the enemy the whole match. Every landed hit makes the next one hit harder, with no ceiling.",
