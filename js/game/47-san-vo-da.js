@@ -59,10 +59,10 @@ function _fdRailStamp(g,side,i){ const _hz=side==='t'||side==='b', L0=_hz?FD_RAI
 function _gkPoly(s,seed){ const P=[]; const N=9; for(let i=0;i<N;i++){ const a=i/N*Math.PI*2, r=s*(0.72+0.38*_gkH(seed+i*7.3)); P.push([Math.cos(a)*r*1.25,Math.sin(a)*r*0.8]); } return P; }
 function _gkPath(P,x,y){ ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(x+p[0],y+p[1]):ctx.moveTo(x+p[0],y+p[1])); ctx.closePath(); }
 // 🕳️ hố LÕI ĐÁ (dưới meme): lớp mặt bị nhổ → lộ lớp lõi đất đá của khối sân (màu đá của sân đang chơi), mép trên tối (chiều sâu), đá vụn
-function _gkDrawUnder(){ if(!gkPits.length) return; const AT=_AT(), u=W/480;
+function _gkDrawUnder(){ if(!gkPits.length) return; const bien=typeof _sjBien==='function'?_sjBien():0; if(bien>0.9) return; const AT=_AT(), u=W/480;
   for(const p of gkPits){ if(p.k==='crack') continue;
     if(!p._fm) p._fm={k:p.fd||'hole',x:p.x,y:p.y,r:p.s*(p.fd==='pit'?1.0:1.15),sd:p.seed};   // 🪨 hố đá Blender (xem _fdBake)
-    ctx.save(); ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip(); const ok=_fdDrawMark(p._fm); ctx.restore(); if(ok) continue;
+    ctx.save(); ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(0,0,W,H,FLOOR_R*u); else ctx.rect(0,0,W,H); ctx.clip(); ctx.globalAlpha*=1-bien; const ok=_fdDrawMark(p._fm); ctx.restore(); if(ok) continue;
     const P=_gkPoly(p.s,p.seed);
     ctx.save(); _gkPath(P,p.x,p.y); ctx.clip();
     const g=ctx.createLinearGradient(0,p.y-p.s,0,p.y+p.s); g.addColorStop(0,AT.rockD); g.addColorStop(1,AT.rockL); ctx.fillStyle=g; ctx.fillRect(p.x-p.s*1.6,p.y-p.s*1.2,p.s*3.2,p.s*2.4);   // lõi đá
