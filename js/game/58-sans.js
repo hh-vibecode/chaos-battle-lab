@@ -463,16 +463,17 @@ const EG_DMG_MUL=0.7;
 function _egNerf(attacker,dmg){ if(!attacker || attacker.team==null) return dmg; const F=fighters.includes(attacker)?attacker:_duoResolveAttacker(attacker);
   return (F && (F._realType||F.type)==='evilgary') ? Math.round(dmg*EG_DMG_MUL) : dmg; }
 function _summonTakeDamage(u, dmg, attacker, isHuh, isBurn, dotIcon, hitFx){
+  const _by=_dmgBy; _dmgBy=null;
   if(u.hp<=0) return;
   dmg=Math.round(dmg); // chuẩn hoá số nguyên, cùng quy tắc với Fighter.takeDamage() thật
+  if(fanCtx && fanBuff && fanBuff.dmgMul>1 && attacker && attacker.team===0 && u.team!==0 && dmg>0 && !_killSilent) dmg=Math.round(dmg*fanBuff.dmgMul);   // ⭐ buff +% dame của phe commenter áp cho cả QUÂN TRIỆU HỒI địch (trước chỉ áp lên meme)
   if(bossCtx && attacker && attacker.team===1 && dmg>0) dmg=Math.round(dmg*BOSS_DMG_MUL);   // 👹 Boss Raid: Evil Gary +50% dame lên cả quân triệu hồi
   if(dmg>0) dmg=_egNerf(attacker,dmg);   // 🪦 Evil Gary −30% (cả lên quân triệu hồi)
   if(attacker && attacker.team!=null && dmg>0){ _matchStats[attacker.team].dmg+=dmg; if(!isBurn) _matchStats[attacker.team].hits++; }
-  if((duoCtx||fanCtx) && attacker && dmg>0){ const _duoAtkF=_duoResolveAttacker(attacker); if(_duoAtkF) _duoAtkF._duoDealt=(_duoAtkF._duoDealt||0)+dmg; }
   // ⛔ KHÔNG cộng vào _matchStats[].attempted (= cột TAKEN): đó là dame QUÂN TRIỆU HỒI hứng, không phải
   //    chủ tướng mất máu. Cộng vào sẽ khiến TAKEN vọt cao hơn cả thanh máu (đo thực tế Mewing Cat: hiện
   //    2185 trong khi bản thân chỉ mất 1065). Bên GÂY dame vẫn được ghi công đủ ở .dmg phía trên.
-  { const _h0=u.hp; u.hp=Math.max(0,u.hp-dmg); if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-u.hp); } u.flash=12;
+  { const _h0=u.hp; u.hp=Math.max(0,u.hp-dmg); _dlGhi(u,_h0-u.hp,_by||attacker,true); if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-u.hp); } u.flash=12;
   if(!isBurn){
     const _strong = dmg>=150;
     if(attacker && attacker._uc && dmg>0 && !_geSilentDmg && !_killSilent) _ucGain(attacker,u);   // 🐺 chaos: nảy số dame là +3% mọi tốc độ
@@ -493,15 +494,13 @@ function _summonTakeDamage(u, dmg, attacker, isHuh, isBurn, dotIcon, hitFx){
     // 🚫 ĐÃ BỎ hạt văng ra lúc trúng đòn (theo yêu cầu). Số dame nổi + rung màn hình + hit VFX vẫn giữ nguyên.
   }
 }
-function _dmgSoldier(s,dmg,clr,ox,oy,isBurn,isPoison,attackerTeam){
+function _dmgSoldier(s,dmg,clr,ox,oy,isBurn,isPoison,attackerTeam,src){
   dmg=Math.round(dmg); // chuẩn hoá số nguyên, cùng quy tắc với Fighter.takeDamage() thật
   if(bossCtx && attackerTeam===1 && dmg>0) dmg=Math.round(dmg*BOSS_DMG_MUL);   // 👹 Boss Raid
   // 📊 lính German là summon-type CUỐI CÙNG còn đi qua hàm này (thay vì _summonTakeDamage) — ghi thống kê y hệt để "german cat lính dame" tính vào bảng
   if(attackerTeam!=null && dmg>0){ _matchStats[attackerTeam].dmg+=dmg; if(!isBurn) _matchStats[attackerTeam].hits++; }
-  // ⚠️ dùng (ox,oy) = VỊ TRÍ NGƯỜI ĐÁNH khi có (hầu hết call site đều truyền this.x/this.y) thay vì s.x/s.y (vị trí LÍNH
-  // đang bị đánh) — trước đây dùng nhầm vị trí lính khiến _duoResolveAttacker() ở 2vs2 đoán ra đồng đội ĐỨNG GẦN LÍNH
-  // lúc đó thay vì người thật sự ra đòn, y hệt bug đã gặp ở vũng dãi Wet Cat (xem giải thích chỗ droolPuddles)
-  if((duoCtx||fanCtx) && attackerTeam!=null && dmg>0){ const _duoAtkF=_duoResolveAttacker({team:attackerTeam,x:(ox!==undefined?ox:s.x),y:(oy!==undefined?oy:s.y)}); if(_duoAtkF) _duoAtkF._duoDealt=(_duoAtkF._duoDealt||0)+dmg; }
+  if(fanCtx && fanBuff && fanBuff.dmgMul>1 && attackerTeam===0 && s.team!==0 && dmg>0) dmg=Math.round(dmg*fanBuff.dmgMul);   // ⭐ buff +% dame, như _summonTakeDamage
+  _dlGhi(s, Math.min(dmg,Math.max(0,s.hp)), src || (isBurn && s._burnBy ? s._burnBy.f : isBurn && s._burnSrc) || (attackerTeam!=null ? {team:attackerTeam,x:(ox!==undefined?ox:s.x),y:(oy!==undefined?oy:s.y)} : null), true);   // 📒 src = đúng người đánh
   // ⛔ tương tự _summonTakeDamage: dame lính hứng KHÔNG tính vào TAKEN của chủ
   s.hp=Math.max(0,s.hp-dmg); s.flash=12;
   const _fClr=isPoison?'#76ff03':'#ef5350';
@@ -517,8 +516,8 @@ function _hitSummonsArea(team,cx,cy,r,dmg,owner,skip,stun){
   for(const u of _summonFoes(team)){ if(u===skip) continue;
     if(Math.hypot(u.x-cx,u.y-cy)<r+(u.size||20)){ u.takeDamage(dmg,owner); if(stun && u.stun!==undefined) u.stun=Math.max(u.stun||0,stun); } }
 }
-function _hitSoldiersArea(srcTeam,cx,cy,r,dmg,clr){
-  for(const s of germanSoldiers){if(s.dead||s.hp<=0||s.team===srcTeam)continue;if(Math.sqrt((s.x-cx)**2+(s.y-cy)**2)<r+38)_dmgSoldier(s,dmg,clr,cx,cy,undefined,undefined,srcTeam);}
+function _hitSoldiersArea(srcTeam,cx,cy,r,dmg,clr,src){
+  for(const s of germanSoldiers){if(s.dead||s.hp<=0||s.team===srcTeam)continue;if(Math.sqrt((s.x-cx)**2+(s.y-cy)**2)<r+38)_dmgSoldier(s,dmg,clr,cx,cy,undefined,undefined,srcTeam,src);}
 }
 // 👁️ ====== CON MẮT CỦA THẾ LỰC TÀ ÁC ======
 // Kết thay thế cho nghi lễ Evil Larry khi 6666 dame chuẩn vẫn không giết nổi ai (bọn có skill bất tử).

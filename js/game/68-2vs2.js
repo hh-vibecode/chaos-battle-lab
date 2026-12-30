@@ -149,7 +149,7 @@ function duoActuallyStart(){
 function fanShowResult(winTeam){
   if(animId) cancelAnimationFrame(animId); animId=null;
   stopAllBattleMusic();
-  const _fanAliveOfTeam=t=>fighters.filter(f=>f.team===t);
+  const _fanAliveOfTeam=t=>fighters.filter(f=>f.team===t && !f._smnOwner);   // quân của Summoner Cat không có dòng riêng (dame đã tính cho Summoner)
   const isDraw = winTeam===-1;
   document.getElementById('fanResultTitle').textContent = isDraw ? '🤝 DRAW 🤝' : (winTeam===0 ? '🎬 YOU WIN 🎬' : '💀 YOU LOSE 💀');
   const champTag=document.getElementById('fanChampTag');

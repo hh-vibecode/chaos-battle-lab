@@ -74,8 +74,8 @@ function _cbTick() { const q = cbCine, T = CB_T;
   if (!q.snd.seal && ms >= T.seal) { q.snd.seal = 1; _cbSnd('cine_deep_impact', 1.0); _cbSnd('se_collapse', 0.7, 1.2); addShake(12, 12); if (q.gf && e) e._cbHide = true; }
   if (q.gf) { _cbGfTick(q, ms); return; }
   if (!q.killed && ms >= T.kill) { q.killed = true;
-    if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { e.hp = 0; e.dead = true; e._deathTick = tick; } }
-    for (const arr of _hpSummonArrays()) for (const s2 of arr) if (s2 && !s2.dead && s2.team !== f.team) { s2.hp = 0; s2.dead = true; } }
+    if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { _dlGiet(e, f); e.hp = 0; e.dead = true; e._deathTick = tick; } }
+    for (const arr of _hpSummonArrays()) for (const s2 of arr) if (s2 && !s2.dead && s2.team !== f.team) { _dlGiet(s2, f, true); s2.hp = 0; s2.dead = true; } }
   if (ms >= T.end) { if (e) e._cbHeld = false; cbAfter = { f, fl: q.fl, cs: q.cs, R: q.R, cells: q.cells, rect: q.rect, tbMax: q.tbMax, t0: q.t0 }; cbCine = null; battleFreezeTimer = 0; } }
 // ⚔️ kèo Giant Friend: gầm trong phong ấn → nứt → đuôi đâm ra → lộ nửa mặt → Kamui hút cả 2 đi → hết trận
 function _cbRoarSnd(v) { _cbSnd(AUDIO_SAMPLES.fr_titan_roar ? 'fr_titan_roar' : 'fe_roar', v); }   // 🔊 (anh 11/12 "tăng lên, bằng sound gầm cũ") gầm trong phong ấn = tiếng gầm CŨ fr_titan_roar, to (đo bản thử: gầm cũ chỉ −19 LUFS so với −9 lúc đánh)
@@ -89,8 +89,8 @@ function _cbGfTick(q, ms) { const G = CB_GFT, f = q.f, e = q.e, at = (k, t) => {
   if (at('kam', G.kamui)) { _cbDo(() => { _njKamuiAt(f.x, f.y, f.size * 1.5, 80, 1); _njKamuiAt(q.cs.x, q.cs.y, q.R * 0.8, 80, -1); }); _cbSnd('ep3_kamui', 1.0); }   // 🌀 Kamui hút cả Depressed lẫn phong ấn
   if (ms > G.kamui) { const u = (ms - G.kamui) / G.kT, p = _cbC((u - 0.12) / 0.5); f._dpSuck = p; q.sk = p; if (p >= 1) f._dpGone = true; }
   if (!q.killed && ms >= G.gone) { q.killed = true;
-    if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { e.hp = 0; e.dead = true; e._deathTick = tick; } }
-    for (const arr of _hpSummonArrays()) for (const s2 of arr) if (s2 && !s2.dead && s2.team !== f.team) { s2.hp = 0; s2.dead = true; } }
+    if (e && !e.dead) { e._mwErased = true; _stopFighterSfx(e); _forceKill(e, f); if (!e.dead) { _dlGiet(e, f); e.hp = 0; e.dead = true; e._deathTick = tick; } }
+    for (const arr of _hpSummonArrays()) for (const s2 of arr) if (s2 && !s2.dead && s2.team !== f.team) { _dlGiet(s2, f, true); s2.hp = 0; s2.dead = true; } }
   if (ms >= G.end) { if (e) e._cbHeld = false; cbAfter = { f, gf: true, gone: true, fl: q.fl, cs: q.cs, R: q.R, cells: q.cells, rect: q.rect, tbMax: q.tbMax, t0: q.t0 }; cbCine = null; battleFreezeTimer = 0; } }
 
 // 🤕 tư thế nằm ngang (gọi trong lúc vẽ thân — game.js): [góc xoay, dời xuống]

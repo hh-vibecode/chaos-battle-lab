@@ -197,7 +197,7 @@ function _slHammerTick(f){
     // ⚔️ búa bị Samurai Cheems gạt bật → bay ngược về đập chính Stalin (dame tính cho Cheems), không trúng ai khác
     if(f._slHammerRefl){ const sm=f._slHammerRefl;
       if(Math.hypot(f.x-f._slHammerX,f.y-f._slHammerY)<f.size+18){
-        f.takeDamage(100, sm.dead?{team:sm.team,x:f._slHammerX,y:f._slHammerY}:sm); playSample('stalin_hammer_hit',0.9);
+        f.takeDamage(100, sm.dead?{team:sm.team,x:f._slHammerX,y:f._slHammerY,owner:sm}:sm); playSample('stalin_hammer_hit',0.9);
         _slxHit(f._slHammerX,f._slHammerY,Math.atan2(f._slHammerVY,f._slHammerVX),f.size); addShake(5,8);
         f._slHammerRefl=null; f._slHammerState='dropped'; f._slHammerDropT=_slDropWait(f); }
       return;

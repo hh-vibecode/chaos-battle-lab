@@ -478,6 +478,7 @@ class Fighter {
       const _rrBefore=this._rrDanceT;
       this._rrDanceT--;
       if(_rrBefore%60===0 && !this.dead && !this._rrIsRick){
+        _dmgTu(this._rrBy);   // 📒 bẫy nhảy: công của Rick (attacker vẫn null như cũ)
         this.takeDamage(50, null, false, true, '🕺', null, true);
       }
       if(this._rrDanceT<=0){
@@ -537,7 +538,7 @@ class Fighter {
         // đổi số ở đây sẽ đổi cho MỌI nguồn gây cháy, nên phải để từng nguồn tự đặt.
         // 🟢🔥 đang đứng trong khí độc thì lửa bén khí: dame DOT nhận vào ×1.5 (VFX lửa vẫn như thường)
         const _gasX = _fkGasOn() ? 1.5 : 1;
-        const _ftN=floatTexts.length; this.takeDamage(Math.round((this._burnDmg||20)*_gasX), this._burnSrc||null, false, true, '🔥', null, true);
+        const _ftN=floatTexts.length; if(this._burnBy && this._burnBy.cu===this._burnSrc) _dmgTu(this._burnBy.f); this.takeDamage(Math.round((this._burnDmg||20)*_gasX), this._burnSrc||null, false, true, '🔥', null, true);
         if(_gasX>1){ this._fkBung=tick; for(let _i=_ftN;_i<floatTexts.length;_i++) if(floatTexts[_i].isDmg) floatTexts[_i].color='#b8ff2e'; }   // 🔥☠️ khí bén lửa: bùng 1 nhịp + số dame xanh axit
         this.burnTickCD=30;
         spawnParticles(this.x,this.y,_sxBlueBurn(this)?'#64b5f6':'#ff7043',5,true); // particle LỬA (không phải độc) — lửa xanh nếu do đầu rồng Sans đốt
@@ -635,7 +636,7 @@ class Fighter {
             this.cooldown=20;
             fireBursts.push({x:e.x,y:e.y,angle:Math.atan2(dy,dx)+(Math.random()-0.5)*0.6,life:18,maxLife:18,size:e.size*2.0});
             _hitParticles(e.x,e.y,'#ce93d8',6);
-            _hitSoldiersArea(this.team,e.x,e.y,e.size,UIA_SPIN_DMG,'#ce93d8');
+            _hitSoldiersArea(this.team,e.x,e.y,e.size,UIA_SPIN_DMG,'#ce93d8',this);
           }
         }
         if(this.oiiaSpinTimer <= 0){
@@ -1852,16 +1853,16 @@ class Fighter {
       }
     } };
     if(this.x-sW<0){ this.x=sW; this.vx=Math.abs(this.vx)*D; this.vy*=D; this._vertBounceCount=0; this._horzBounceCount=isHorizontal?(this._horzBounceCount||0)+1:0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,3);
-      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(sW,this.y,0); _slipHitVfx(0,this.y,0); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
+      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); _dmgTu(this._screamBy); this.takeDamage(sd,null,false,true); _wc(sW,this.y,0); _slipHitVfx(0,this.y,0); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
     if(this.x+sW>W){ this.x=W-sW; this.vx=-Math.abs(this.vx)*D; this.vy*=D; this._vertBounceCount=0; this._horzBounceCount=isHorizontal?(this._horzBounceCount||0)+1:0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,1);
-      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(W-sW,this.y,Math.PI); _slipHitVfx(W,this.y,Math.PI); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
+      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); _dmgTu(this._screamBy); this.takeDamage(sd,null,false,true); _wc(W-sW,this.y,Math.PI); _slipHitVfx(W,this.y,Math.PI); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
     if(this.y-sW<0){ this.y=sW; this.vy=Math.abs(this.vy)*D; this.vx*=D; this._vertBounceCount=isVertical?(this._vertBounceCount||0)+1:0; this._horzBounceCount=0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,0);
-      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(this.x,sW,Math.PI/2); _slipHitVfx(this.x,0,Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
+      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); _dmgTu(this._screamBy); this.takeDamage(sd,null,false,true); _wc(this.x,sW,Math.PI/2); _slipHitVfx(this.x,0,Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
     if(this.y+sB>H){ this.y=H-sB; this.vy=-Math.abs(this.vy)*D; this.vx*=D; this._vertBounceCount=isVertical?(this._vertBounceCount||0)+1:0; this._horzBounceCount=0; this._meleeBounceStreak=(this._meleeBounceStreak||0)+1; if(this.type==='flyingcat') this.topSpeed*=1.05; _spiderWall(); _spkWallHit(this,2);
-      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); this.takeDamage(sd,null,false,true); _wc(this.x,H-s,-Math.PI/2); _slipHitVfx(this.x,H,-Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
+      if(this._screamPushed&&impactSpd>5){ const sd=Math.round(impactSpd*3.5); _dmgTu(this._screamBy); this.takeDamage(sd,null,false,true); _wc(this.x,H-s,-Math.PI/2); _slipHitVfx(this.x,H,-Math.PI/2); (sd<=50?playSample('hit_light',0.15):sd<=150?playSample('hit_mid',0.3):playSample('hit_heavy',0.35)); this._screamPushed=false; }
     }
     if(wasSlipping && this._slipBanana && (this.x!==_bx0 || this.y!==_by0)){ this._slipBanana=false; this._slipTimer=0; this._slipDir=null; this._slipStacks=0; _pdSprawl(this,90,Math.sign(this.vx||1)); playSample('pd_fall',0.9); addShake(5,8); }   // 🍌 trượt đập tường → ngã ngửa sõng soài 1.5s như vỏ chuối Poor Dog
     // 🧱 (anh 04/12, học @CatMemeArena) meme đập tường → tiếng "bộp" gọn (không đổi cao độ = không rút số ngẫu nhiên → seed trận giữ nguyên)
@@ -2277,7 +2278,7 @@ class Fighter {
     if(this.type==='feuerkatze'&&touching&&this.cooldown<=0){
       e.takeDamage(50, this);   // dame tay: 50
       playSample('punch2',0.7);
-      e.burn=240;
+      e.burn=240; e._burnBy={f:this, cu:e._burnSrc};   // 📒 ai đốt (chỉ để ghi sổ dame)
       e.burnTickCD=0;
       e._burnDmg=10;   // 🔥 Adolf Catler: 10 dame mỗi nhịp × 8 nhịp (4s) = 80 dame đốt tổng, các nguồn cháy khác vẫn 20
       e._burnSrc=this; // ghi lại Fighter thật đã đốt, để tick dame lửa sau này tính đúng vào DEALT của nó
@@ -2297,7 +2298,7 @@ class Fighter {
         if(s.dead||s.hp<=0||s.team===this.team) continue;
         const sdx=s.x-this.x, sdy=s.y-this.y, sdist=Math.sqrt(sdx*sdx+sdy*sdy)||1;
         if(sdist<this.size+s.size+MELEE_REACH){
-          s.hp=Math.max(0,s.hp-50); s.flash=12; s.burn=240;
+          _dlGhi(s,Math.min(50,s.hp),this,true); s.hp=Math.max(0,s.hp-50); s.flash=12; s.burn=240; s._burnBy={f:this};
           _matchStats[this.team].dmg+=50; _matchStats[this.team].hits++; // (dame vào lính không tính vào TAKEN của chủ lính)
           floatTexts.push(_ftFollow({x:s.x,y:s.y,text:'-50',color:'#ef5350',life:48,isDmg:true}, s));
           _hitParticles(s.x,s.y,'#ff7043',6);
@@ -2462,7 +2463,7 @@ class Fighter {
       (ricardoIsRage || this.ricardoDanceTimer===0);
     if(ricardoCanAttack){
       e.takeDamage(this.ricardoDameBuff, this);
-      for(const s of germanSoldiers){if(s.dead||s.hp<=0||s.team===this.team)continue;const sdx=s.x-this.x,sdy=s.y-this.y,sd=Math.sqrt(sdx*sdx+sdy*sdy)||1;if(sd<this.size+38+6){_dmgSoldier(s,this.ricardoDameBuff,'#ff69b4',this.x,this.y,undefined,undefined,this.team);}}
+      for(const s of germanSoldiers){if(s.dead||s.hp<=0||s.team===this.team)continue;const sdx=s.x-this.x,sdy=s.y-this.y,sd=Math.sqrt(sdx*sdx+sdy*sdy)||1;if(sd<this.size+38+6){_dmgSoldier(s,this.ricardoDameBuff,'#ff69b4',this.x,this.y,undefined,undefined,this.team,this);}}
       _hitParticles(e.x,e.y,'#ff69b4',8);
       floatTexts.push({x:e.x,y:e.y-e.size-10,text:'💃'+this.ricardoDameBuff,color:'#ff69b4',life:48,huge:true});
       const pAngR=Math.atan2(e.y-this.y,e.x-this.x);
@@ -2590,7 +2591,7 @@ class Fighter {
       } else if(this.dogeBuffed && this._dgHaki && this.cooldown<=0 && touching){   // 🖤 haki: CHỈ ĐẤM (đổi luân phiên 2 ảnh đấm), 145 dame, tiếng đấm Buff Doge của phim
         this._dgPunchI=(this._dgPunchI||0)^1;
         e.takeDamage(DG_HAKI_DMG,this);
-        for(const s of germanSoldiers){if(s.dead||s.hp<=0||s.team===this.team)continue;const sdx=s.x-this.x,sdy=s.y-this.y,sd=Math.sqrt(sdx*sdx+sdy*sdy)||1;if(sd<this.size+38+6){_dmgSoldier(s,DG_HAKI_DMG,'#1a1a24',this.x,this.y,undefined,undefined,this.team);}}
+        for(const s of germanSoldiers){if(s.dead||s.hp<=0||s.team===this.team)continue;const sdx=s.x-this.x,sdy=s.y-this.y,sd=Math.sqrt(sdx*sdx+sdy*sdy)||1;if(sd<this.size+38+6){_dmgSoldier(s,DG_HAKI_DMG,'#1a1a24',this.x,this.y,undefined,undefined,this.team,this);}}
         _hitParticles(e.x,e.y,'#1a1a24',5,false,true); _hitParticles(e.x,e.y,'#c9d3ff',3,false,true);
         addShake(7,9);
         this._dgAtk=28; _dgFx({k:'hpunch', x:e.x, y:e.y, s:Math.max(e.size,30), a:Math.atan2(e.y-this.y,e.x-this.x), T:20});
@@ -4446,7 +4447,16 @@ class Fighter {
     _dgOnRevert(this);   // 🎈 xì hơi thu nhỏ + khói
   }
 
+  // 📒 sổ dame (xem _dlGhi): đo máu trước / sau đòn, trừ phần đòn con lồng bên trong đã tự ghi
   takeDamage(...args){
+    if(!(duoCtx||fanCtx)) return this._takeDamageGo(args);
+    const by=_dmgBy, h0=this.hp, l0=this._fanLives, S={v:this, mat:null, da:0}; _dmgBy=null; _dlStk.push(S);
+    try{ return this._takeDamageGo(args); }
+    finally{ _dlStk.pop();
+      const m=Math.max(0, S.mat!=null ? S.mat : (l0!==this._fanLives ? h0 : h0-this.hp-S.da));
+      if(m>0){ _dlGhi(this, m, by||args[1]); for(let i=_dlStk.length-1;i>=0;i--) if(_dlStk[i].v===this){ _dlStk[i].da+=m; break; } } }
+  }
+  _takeDamageGo(args){
     if(bjDuel && !bjDuel.xong && (bjDuel.b===this || bjDuel.j===this)) return;   // ⚔️ đang ĐỌ TAY: không ai mất máu vì chuyện khác, 2 con cùng tan ở cú cuối
     if(typeof jtStop!=='undefined' && jtStop && jtStop.f===this && jtStop.t>=0) return;   // ⭐ Jotaro Cat đang dừng thời gian: thế giới đứng yên, không gì chạm được Jotaro
     if(this._realType){ const rt=this._realType; this._realType=null; this.type=rt;   // 🔒 đang khoá: xử lý dame dưới đúng loại thật
@@ -4516,8 +4526,7 @@ class Fighter {
     //    nhắm vào CHÍNH NHÂN VẬT NÀY. Dame mà quân triệu hồi của nó hứng hộ KHÔNG được cộng vào đây
     //    (xem _summonTakeDamage/_dmgSoldier), nếu không TAKEN sẽ vọt cao vô lý so với thanh máu.
     if(attacker && attacker.team!=null && dmg>0 && _matchStats[this.team]){ _matchStats[this.team].attempted += dmg; }
-    // 👥 2vs2 / ⭐ Commenter: TAKEN tách riêng theo TỪNG NGƯỜI (this luôn là Fighter thật đang bị đánh, không lo nhầm) — mỗi team có thể nhiều người (2vs2 luôn 2, Commenter có thể 2-4 do thu phục) nên bảng kết quả cần tách, không gộp chung
-    if((duoCtx||fanCtx) && attacker && attacker.team!=null && dmg>0) this._duoTaken=(this._duoTaken||0)+dmg;
+    // 👥 2vs2 / ⭐ Commenter: DEALT / TAKEN từng người ghi theo MÁU THẬT ở takeDamage() → _dlGhi
     // 🐌 GARY: đang trong hoạt ảnh biến hình khổng lồ → miễn nhiễm hoàn toàn, không thể bị giết giữa chừng.
     // ⚠️ phải chặn Ở ĐÂY (đầu hàm), KHÔNG phải ở khu vực kiểm tra chết phía dưới — dưới đó máu đã bị trừ mất rồi.
     if(this.type==='gary' && (this._gMorphT||0)>0 && dmg>0 && !_susEjectKill) return;
@@ -4723,6 +4732,7 @@ class Fighter {
       if(_next){
         spawnParticles(_next.x,_next.y,'#4fc3f7',14,false,true);
         this.x=_next.x; this.y=_next.y; this.vx=_next.vx; this.vy=_next.vy;
+        { const _S=_dlStk[_dlStk.length-1]; if(_S) _S.mat=this.hp; }   // 📒 mất trọn máu thân cũ
         this.hp=_next.hp;
         // 🖼️ GIỮ NGUYÊN HÌNH của con vừa nhảy sang: engine chỉ cho phép đúng 1 Fighter/đội nên phải "mượn xác"
         // đồng đội, nhưng nếu vẫn vẽ bằng avatar thì nhìn như con sống sót BIẾN THÀNH con đại diện — sai hẳn ý
@@ -4745,6 +4755,7 @@ class Fighter {
       if(_nx){
         spawnParticles(this.x,this.y,'#ffb74d',10,false,true);
         this.x=_nx.x; this.y=_nx.y; this.vx=_nx.vx; this.vy=_nx.vy;
+        { const _S=_dlStk[_dlStk.length-1]; if(_S) _S.mat=this.hp; }   // 📒 mất trọn máu thân cũ
         this.hp=_nx.hp; this.maxHp=_nx.maxHp; this.size=_nx.size;
         _nx.dead=true; _nx.hp=0;
         this.flash=8;
@@ -4755,12 +4766,13 @@ class Fighter {
     // Đang ở dạng tách mà con cầm dao ăn đòn chí mạng, con kia còn sống → nhảy sang thân con kia; cả đội chỉ
     // chết khi CẢ HAI con đều gục (engine chỉ chấp nhận đúng 1 Fighter/đội nên phải làm kiểu đổi thân như vậy).
     if(this.type==='capybara' && !this.dead && (this.hp-dmg)<=0 && !_susEjectKill){
-      if(this._cbFused){ _cbSplit(this); return; }
+      if(this._cbFused){ const _S=_dlStk[_dlStk.length-1]; if(_S) _S.mat=this.hp; _cbSplit(this); return; }
       const _cbOther=capybaraKnives.find(k=>k.owner===this && !k.dead && k.hp>0);
       if(_cbOther){
         this._cbLostBody=true;                 // mất 1 con → vĩnh viễn hết cửa hợp lại
         spawnParticles(this.x,this.y,'#c9a86a',16,false,true);
         this.x=_cbOther.x; this.y=_cbOther.y; this.vx=_cbOther.vx; this.vy=_cbOther.vy;
+        { const _S=_dlStk[_dlStk.length-1]; if(_S) _S.mat=this.hp; }   // 📒 mất trọn máu thân cũ
         this.hp=_cbOther.hp;
         // ⚠️ thân sống sót phải GIỮ NGUYÊN là CON CẦM DAO: kế thừa cả ảnh, cỡ thân và đòn chém của nó.
         // Thiếu 3 dòng này thì con không dao gục xong, con cầm dao trên màn hình đột nhiên biến thành con không dao
@@ -4823,6 +4835,7 @@ class Fighter {
       return;
     }
     { const _h0=this.hp, _sa=(!isTrue && dmg>0 && (this._wzShield||0)>0) ? Math.min(this._wzShield,dmg) : 0; if(_sa) this._wzShield-=_sa; this.hp=Math.max(0,this.hp-(dmg-_sa));   // 🛡️ (anh 12/12) khiên (Wizard hô YSNP) ăn đòn TRƯỚC máu — đòn vẫn hiện số / nháy / văng như thường
+      { const _S=_dlStk[_dlStk.length-1]; if(_S && _S.v===this) _S.mat=_h0-this.hp; }   // 📒 máu thật của đúng đòn này
       if(this.type==='battlecat' && dmg>0 && !isBurn && !isDot) _btcOnHit(this); if(this.type==='alottadameguy') this._ldTaken=(this._ldTaken||0)+(_h0-this.hp);
       if(this.type==='gigachadcat') _gkOnHurt(this,_h0-this.hp,attacker,isBurn||isDot);   // 😼 dame thật vừa nhận → sóng âm
       if(attacker && _FR_TYPES.has(attacker.type)) attacker._frDealt=(attacker._frDealt||0)+(_h0-this.hp); }   // 🐈‍⬛ đếm dame THỰC Friend gây ra   // 🪚 đếm máu THỰC mất → đủ 250 thì rút cưa
@@ -4854,7 +4867,6 @@ class Fighter {
     // 📊 thống kê trận đấu: dame gây ra + số đòn (không tính DOT là 1 "đòn") theo TEAM của người gây dame — dùng cho bảng so sánh cuối trận
     if(this.type==='lasercat' && dmg>0 && !isBurn && !isDot && attacker && attacker!==this) _lzHurt(this);   // 🔴 bị địch đánh: mắt tắt, nạp lại 2s
     if(attacker && attacker.team!=null && dmg>0){ _matchStats[attacker.team].dmg+=dmg; if(!isBurn) _matchStats[attacker.team].hits++; }
-    if((duoCtx||fanCtx) && attacker && dmg>0){ const _duoAtkF=_duoResolveAttacker(attacker); if(_duoAtkF) _duoAtkF._duoDealt=(_duoAtkF._duoDealt||0)+dmg; }
     // 🥊 chống kẹt nảy tường: hễ chạm được địch (gây dame) → reset streak nảy tường không trúng của kẻ tấn công
     if(attacker && dmg>0) attacker._meleeBounceStreak=0;
     if(this.type==='grumpycat' && !isBurn) _grumpyRage(this,6); // 😾 ăn đòn +6 nộ (tăng 20%)

@@ -42,7 +42,7 @@ function _holyTick(){
     for(const z of holyFires){ if(z.team===u.team) continue; if(Math.hypot(u.x-z.x,u.y-z.y) < z.r+(u.size||20)*0.35){ F=z; break; } }
     if(!F){ u._hwCD=0; continue; }                                     // ra khỏi lửa → hết mất máu
     u._holyFireT=3;                                                    // lửa trắng bám người lúc còn đứng trong vùng
-    if((u._hwCD=(u._hwCD||0)-1)<=0){ u._hwCD=tk; u.takeDamage(Math.round(HW_DPS*HL_TICK_S), F.owner&&!F.owner.dead?F.owner:{team:F.team,x:F.x,y:F.y}, false, true, '', null, true); }
+    if((u._hwCD=(u._hwCD||0)-1)<=0){ u._hwCD=tk; u.takeDamage(Math.round(HW_DPS*HL_TICK_S), F.owner&&!F.owner.dead?F.owner:{team:F.team,x:F.x,y:F.y,owner:F.owner}, false, true, '', null, true); }
   }
 }
 // 🔥 vệt LỬA TRẮNG kiểu LỬA HẠT: mặt đất chỉ có quầng sáng rất mềm (không viền cứng), lửa là hàng trăm đốm sáng mềm cộng sáng

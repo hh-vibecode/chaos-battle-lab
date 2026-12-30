@@ -249,7 +249,7 @@ function _scScream(f){
   const targets=foes.map(u=>({x:u.x,y:u.y,s:u.size||20}));   // chốt vị trí TRƯỚC khi bị đẩy văng
   const push=D*(D<50?0.18:D<=120?0.3:0.35);   // 📶 <50 đẩy nhẹ · 50-120 mạnh hơn · >120 mạnh nhất
   for(const u of foes){ const dx=u.x-f.x, dy=u.y-f.y, d=Math.hypot(dx,dy)||1;
-    u.vx=(u.vx||0)+dx/d*push; u.vy=(u.vy||0)+dy/d*push; if(fighters.includes(u)) u._screamPushed=true;
+    u.vx=(u.vx||0)+dx/d*push; u.vy=(u.vy||0)+dy/d*push; if(fighters.includes(u)){ u._screamPushed=true; u._screamBy=f; }
     u.takeDamage(D, f); }
   playSample('scream_attack', D<50?0.55:0.9);
   _scEchoSlam(f, D, targets);   // 🌋 VFX kiểu Echo Slam theo mức D

@@ -112,8 +112,11 @@ function cdpClient(wsUrl) {
   }
 
   const TEAM = opt('--team', '') ? opt('--team').split(':').map(t => t.split(',')) : null;   // 👥 --team a1,a2,a3:b1,b2,b3 = TEAM BATTLE 3vs3 (như render-match --team)
+  // ⭐ --fan <commenter> --vs a+b+c,d+e+f = COMMENTER BATTLE (30/12): mỗi cụm nối bằng "+" là đội 3 meme · --vs all = chia cả roster thành cụm 3 · --buff '{"dmgMul":1.25,"lives":2}' = buff bánh quay
+  const FAN = has('--fan') ? ME : '', FBUFF = JSON.parse(opt('--buff', '{}'));
   let list = TEAM ? ['team'] : vsArg.split(',').filter(Boolean);
-  if (vsArg === 'all') { const t = await openTab(); list = await t.ev(`roster.map(c=>c.charKey).filter(k=>k&&k!==${JSON.stringify(ME)}&&k!=='trainingdummy'&&k!=='fanchar')`); await t.close(); }
+  if (vsArg === 'all') { const t = await openTab(); list = await t.ev(`roster.map(c=>c.charKey).filter(k=>k&&k!==${JSON.stringify(ME)}&&k!=='trainingdummy'&&k!=='fanchar')`); await t.close();
+    if (FAN) { list = list.filter(k => k !== 'flyingcat' && k !== 'loooongcat'); while (list.length % 3) list.push(list[list.length % 7]); list = Array.from({ length: list.length / 3 }, (_, i) => list.slice(i * 3, i * 3 + 3).join('+')); } }
   const jobs = []; for (const o of list) for (let i = 0; i < N; i++) jobs.push([o, SEED + i]);
   console.log(`⚡ ${ME} vs ${list.length > 6 ? list.length + ' meme' : list.join(', ')} · ${jobs.length} trận · sân ${ARENA || 'mặc định'}${SONG ? ' · bài ' + opt('--song') : ''}${INJECT ? ' · inject ' + path.basename(opt('--inject')) : ''} · ${DRAW ? 'có vẽ' : 'tắt vẽ'} · song song ${PAR}`);
 
@@ -128,9 +131,13 @@ function cdpClient(wsUrl) {
     const t = await openTab(); const t0 = Date.now();
     try {
       await t.ev(`window.__leanMiss=new Set(); 1`);
-      await t.call(core.PAGE_PICK, TEAM ? { A: TEAM[0][0], B: TEAM[1][0], cw: CW, DUO: false, TA: TEAM[0], TB: TEAM[1], FFA: null, TEAM } : { A: ME, B, cw: CW, DUO: false, TA: [ME], TB: [B], FFA: null });
+      const foes = FAN ? B.split('+') : [];
+      if (FAN) await t.call(({ ME, foes, buff }) => { const n = k => roster.findIndex(c => c.charKey === k), idx = foes.map(n); if (idx.some(i => i < 0)) throw new Error('không thấy meme: ' + foes.join(','));
+        _fanPickKey = ME; const ri = _fanEnsureRoster(ME); if (ri == null) throw new Error('không thấy commenter ' + ME);
+        _fanFoeN = foes.length; _fanIdxs = [ri, ...idx]; fanBuff = { hpAdd: 0, dmgMul: 1, spdMul: 1, recruit: 0, lives: 1, invTicks: 0, ...buff }; _fwRes = []; _fwSpun = 0; _fanEnterBattle(); }, { ME, foes, buff: FBUFF });
+      else await t.call(core.PAGE_PICK, TEAM ? { A: TEAM[0][0], B: TEAM[1][0], cw: CW, DUO: false, TA: TEAM[0], TB: TEAM[1], FFA: null, TEAM } : { A: ME, B, cw: CW, DUO: false, TA: [ME], TB: [B], FFA: null });
       const groups = [...new Set(['misc', ...(TEAM ? TEAM.flat() : []), ...(TEAM && TEAM.flat().includes('summonercat') ? ['__smn'] : []), ...(more || []), ...(extraGroups[B] || [])])];
-      await t.ev(`(async()=>{ const gs=[...new Set([${JSON.stringify(ME)},${JSON.stringify(B)},...${JSON.stringify(groups)}].flatMap(g=>g==='__smn'?(typeof SMN_POOL!=='undefined'?SMN_POOL:[]):g==='team'?[]:[g]))]; await Promise.all(gs.map(g=>ASSETS.loadChar(g).catch(()=>{})));
+      await t.ev(`(async()=>{ const gs=[...new Set([${JSON.stringify(FAN ? 'fanchar' : ME)},${JSON.stringify(FAN ? 'fanchar' : B)},...${JSON.stringify(foes)},...${JSON.stringify(groups)}].flatMap(g=>g==='__smn'?(typeof SMN_POOL!=='undefined'?SMN_POOL:[]):g==='team'?[]:[g]))]; await Promise.all(gs.map(g=>ASSETS.loadChar(g).catch(()=>{})));
         await document.fonts.ready; for(let i=0;i<600 && ![...document.images].every(im=>im.complete);i++) await new Promise(r=>setTimeout(r,100)); return 1; })()`);
       await t.call(core.PAGE_MUSIC, { DURS });
       await t.ev(`window.__STEP=${core.STEP}; window.__RESULT=${core.RESULT}; 1`);
@@ -149,9 +156,10 @@ function cdpClient(wsUrl) {
           if(done===null){ await new Promise(r=>{ const mc=new MessageChannel(); mc.port1.onmessage=()=>r(); mc.port2.postMessage(0); }); continue; }   // 👥 Team Battle đang nạp ảnh quân mới
           const a=side(0), b=side(1); if(a&&b) tr.push([+__vt.toFixed(2), Math.max(0,Math.round(a.hp)), Math.max(0,Math.round(b.hp))]);
           if(o.dummy && a && a.dead) break;
-          if(done || __vt>=o.MAX) break;
+          if(done || __vt>=o.MAX || (loop._fanDone && (o.fanEnd=(o.fanEnd||0)+1)>4)) break;   // ⭐ Commenter Battle: hết trận = _fanDone (không có _koTimer) → chạy thêm 1 giây
+
           if(tr.length%16===0) await new Promise(r=>{ const mc=new MessageChannel(); mc.port1.onmessage=()=>r(); mc.port2.postMessage(0); }); }   // nhường luồng ~240 khung/lần như render-match (KHÔNG dùng setTimeout: đã thành đồng hồ ảo)
-        const R=__RESULT(); R.dealt=Math.round((_matchStats[0]&&_matchStats[0].dmg)||0); R.tr=tr;
+        const R=__RESULT(); if(fanCtx && loop._fanDone){ const a0=fighters.some(f=>f.team===0&&!f.dead), a1=fighters.some(f=>f.team===1&&!f.dead); R.win=a0&&!a1?'a':a1&&!a0?'b':null; } R.dealt=Math.round((_matchStats[0]&&_matchStats[0].dmg)||0); R.tr=tr;
         const act=new Set(ASSETS.status().active); R.miss=[...window.__leanMiss].filter(g=>!act.has(g));
         if(o.extra){ try{ R.extra=(0,eval)(o.extra); }catch(e){ R.extra='extra: '+e.message; } }
         return R; })()`);

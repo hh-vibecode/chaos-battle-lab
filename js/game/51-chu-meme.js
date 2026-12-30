@@ -379,10 +379,26 @@ let _matchStats=Array.from({length:8},()=>({dmg:0,hits:0,healed:0,attempted:0}))
 function _duoResolveAttacker(attacker){
   if(!attacker || attacker.team==null) return null;
   if(attacker.slotIdx!=null) return attacker; // đã là Fighter thật (đòn cận chiến luôn vậy)
+  if(attacker.owner && attacker.owner.slotIdx!=null) return attacker.owner;   // 📒 (30/12) quân / xe / phân thân ghi rõ CHỦ → khỏi đoán (chủ đã gục vẫn đúng chủ)
   let best=null, bestD=Infinity;
   for(const f of fighters){ if(f.team!==attacker.team || f.dead) continue; const d=(f.x-attacker.x)**2+(f.y-attacker.y)**2; if(d<bestD){ best=f; bestD=d; } }
   return best;
 }
+// 📒 SỔ DAME của bảng kết quả Commenter Battle + 2vs2 (30/12, anh: "update cho chuẩn nhất có thể"):
+//    DEALT = máu THẬT lấy của ĐỊCH (meme + quân triệu hồi) · TAKEN = máu THẬT của mình bị mất. Không tính phần dư của đòn kết liễu,
+//    đòn bị chặn / miễn nhiễm / khiên đỡ, đòn trúng chính mình hay đồng đội (chỉ vào TAKEN của con ăn đòn).
+//    Đòn không tiện ghi người đánh vào attacker (attacker=null có chủ ý: bẫy nhảy, lửa sàn, va tường…) → gọi _dmgTu(chủ) NGAY TRƯỚC takeDamage.
+//    Soát: tools/x/lab/so-dame.js (docs/notes/so-dame.md).
+let _dmgBy=null, _dlStk=[];
+function _dmgTu(src){ if(duoCtx||fanCtx) _dmgBy=src||null; }
+function _dlChu(src){ let f=_duoResolveAttacker(src); if(f && f._nlGoc && !fighters.includes(f)) f=f._nlGoc; return f && f._smnOwner ? f._smnOwner : f; }   // quân của Summoner Cat → công của Summoner · đạn Larry bắn lúc hoá meme mà tới nơi sau khi hiện nguyên hình → công của Larry
+function _dlGhi(v,mat,src,quan){ if(!(duoCtx||fanCtx) || !(mat>0)) return;
+  if(!quan && v._smnOwner) quan=true;   // quân Summoner Cat hứng đòn: không phải chủ mất máu
+  if(!quan) v._duoTaken=(v._duoTaken||0)+mat;
+  else if(v.owner && v.owner.slotIdx!=null && (cryCats.includes(v)||dogeClones.includes(v)||capybaraKnives.includes(v))) v.owner._duoTaken=(v.owner._duoTaken||0)+mat;   // thân thứ 2, 3 của CHÍNH meme đó (Crying Cat, Infinity Doge, Capybara) chứ không phải quân
+  const f=_dlChu(src); if(f && f.team!==v.team) f._duoDealt=(f._duoDealt||0)+mat; }
+// giết thẳng (hp=0 không qua takeDamage): gọi TRƯỚC khi gán máu về 0
+function _dlGiet(v,src,quan){ _dlGhi(v,Math.max(0,v.hp||0),src,quan); }
 let commanderSoldiers=[]; // Commander Cat army
 let batSwarm=[]; // Bat Cat bats (đã bỏ — Bat Cat giờ ném boomerang, xem batRangs)
 // 🦇 BOOMERANG DƠI của Bat Cat: bay vòng cung (lệch trái/phải lúc ném) rồi bẻ lái dần về địch — càng bay lâu bẻ

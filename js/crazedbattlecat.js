@@ -103,7 +103,7 @@ function _cbcAwaken(c) { c.lv = 1; c.maxHp = c.baseHp + BTC_AW_HP; c.hp = c.maxH
 
 // ───────── ĐÒN CỦA QUÂN (gọi mỗi bước từ _btcWorldTick khi không bị khống chế)
 const _cbcDmg = c => Math.max(1, Math.round(CBC_T[c.kind].dmg * (c.mul || 1) * _btcDm(c)));
-const _cbcSrc = c => ({ team: c.team, x: c.x, y: c.y });
+const _cbcSrc = c => ({ team: c.team, x: c.x, y: c.y, owner: c.owner });
 function _cbcArea(c, x, y, R, d, kb) { let n = 0; for (const o of _btcFoes(c.team)) { const dx = o.x - x, dy = o.y - y; if (Math.hypot(dx, dy) > R + (o.size || 20)) continue; n++; _btcHit(o, d, _cbcSrc(c)); if (fighters.includes(o)) _btcPush(o, Math.atan2(dy, dx), kb); } return n; }
 function _cbcAct(c, top) { const D = CBC_T[c.kind], A = c.ac;
   if (!A) { if (c._atkCD > 0) return; const o = _btcNear(c, D.R ? c.size * D.R : c.size + MELEE_REACH); if (!o) return;

@@ -459,7 +459,8 @@ function _fineDogTick(frozen){
         if(!u || u.dead || (u.hp!==undefined && u.hp<=0)) return;
         if(typeof u.takeDamage!=='function') return;
         const _d = laDog ? Math.max(1, Math.round(_dmgNac/3)) : _dmgNac;
-        u.takeDamage(_d, null, false, true, '🔥', null, true);
+        _dmgTu(dog);   // 📒 lửa sàn: công của Fine Dog
+        u.takeDamage(_d, null, false, true, '🔥', null, true); _dmgBy=null;   // quân đang bất tử bỏ qua đòn → không để sót tên chủ sang đòn sau
       };
       for(const arr of _hpSummonArrays()) for(const u of arr) _anDon(u, false);
       for(const f of fighters) _anDon(f, f===dog);   // ⚠️ summon trước, fighter sau
@@ -667,7 +668,7 @@ function _rickrollTick(frozen){
             _rrSpawnRollText(f.x, f.y, f.size);   // 💥 chữ nổ kiểu truyện tranh, xem _rrRollTextsTick()
             // 🕺 khoá tại chỗ cho tới hết nhạc: dùng CHUNG this.stun (đã tự chặn moveLogic()/doAbility() sẵn có trong
             // update()) + _rrDanceT riêng để tính sát thương mỗi giây/thời lượng hiệu ứng — cả nạn nhân LẪN Rick đều dính
-            f.stun=Math.max(f.stun,RICKROLL_DANCE_TICKS); f._rrDanceT=RICKROLL_DANCE_TICKS;
+            f.stun=Math.max(f.stun,RICKROLL_DANCE_TICKS); f._rrDanceT=RICKROLL_DANCE_TICKS; f._rrBy=rr;
             rr.stun=Math.max(rr.stun,RICKROLL_DANCE_TICKS); rr._rrDanceT=RICKROLL_DANCE_TICKS; rr._rrIsRick=true;
             addShake(6,10);
             spawnParticles(box.x,box.y,'#e8452a',16,false,true);

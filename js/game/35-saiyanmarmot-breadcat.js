@@ -145,8 +145,8 @@ function _bcWorldTick(){
   if(B.t===BC_BANG_AT){   // 🌟 hút xong: tối đen, sinh ra 1 vì sao (vũ trụ mới) — xoá sổ mọi địch còn sót
     bcStarT=tick;   // (anh 16/12) không còn pha vì sao tích lực → bỏ tiếng ầm dâng trước nổ, nổ luôn
     // xoá sổ như Hollow Purple: không xác, không mảnh vỡ · anh dặn 5/11: XUYÊN MỌI skill bất tử / cứu mạng / tách thân (dùng cờ của Sus Cat — _susEject)
-    for(const u of fighters) if(u!==f && !u.dead && u.team!==f.team){ u._mwErased=true; try{ _stopFighterSfx(u); }catch(e){} _susEject(u,f); if(!u.dead){ u.hp=0; u.dead=true; u._deathTick=tick; } }
-    for(const u of _summonFoes(f.team)){ _susEject(u,f); if(!u.dead){ u.hp=0; u.dead=true; } }
+    for(const u of fighters) if(u!==f && !u.dead && u.team!==f.team){ u._mwErased=true; try{ _stopFighterSfx(u); }catch(e){} _susEject(u,f); if(!u.dead){ _dlGiet(u,f); u.hp=0; u.dead=true; u._deathTick=tick; } }
+    for(const u of _summonFoes(f.team)){ _susEject(u,f); if(!u.dead){ _dlGiet(u,f,true); u.hp=0; u.dead=true; } }
     try{ if(B.snd){ B.snd.pause(); } }catch(e){}
     bcToasts=bcToasts.filter(q=>q.f!==f); bananaPeels.length=0; pdPeels.length=0; B.fused=true; }   // trắng xoá: không còn đồ vật nào trên sân
   bcDark = B.t<BC_SPIN_T ? 0.65*_bcStage(B.t,0.25,1) : 0;   // sau Big Bang là màn TRẮNG (_bcWhiteDraw), không còn sân tối

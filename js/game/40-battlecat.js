@@ -141,7 +141,7 @@ function _btcPunchTick(c){ const P=c.pn, o=P.o;
   if(P.t===0 || P.t===BTC_PUNCH_GAP){ const n=P.t?1:0, side=n?-1:1, a=o?Math.atan2(o.y-c.y,o.x-c.x):c._lastAngle;
     c.lg={t:0,a,side}; c.vx+=Math.cos(a)*3; c.vy+=Math.sin(a)*3; playSample('se_whoosh_fast',0.25,0.2);
     if(o && !o.dead && o.hp>0 && Math.hypot(o.x-c.x,o.y-c.y) < (c.size+(o.size||20)+MELEE_REACH)*1.6){
-      _btcHit(o,Math.round(BTC_PUNCH_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y}); _btcPush(o,a,BTC_PUNCH_KB[n]);
+      _btcHit(o,Math.round(BTC_PUNCH_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner}); _btcPush(o,a,BTC_PUNCH_KB[n]);
       btcFx.push({k:'shove',x:o.x-Math.cos(a)*(o.size||20)*0.8,y:o.y-Math.sin(a)*(o.size||20)*0.8,a,side,n,t:0,T:16,s:c.size});
       playSample('se_punch_heavy',n?0.75:0.6,0.3); addShake(n?3:2,n?6:4); } }
   if(++P.t>BTC_PUNCH_GAP+BTC_PUNCH_T) c.pn=null; }
@@ -150,13 +150,13 @@ function _btcLegTick(c){ const K=c.kick; c.vx*=0.6; c.vy*=0.6; K.t++;
   if(K.t===Math.round(BTC_LEG_T*0.45)){ let hit=false;
     for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; let da=Math.atan2(dy,dx)-K.a; da=Math.atan2(Math.sin(da),Math.cos(da));
       if(d>c.size*BTC_LEG_R+(o.size||20) || (Math.abs(da)>0.6 && d>c.size+(o.size||20))) continue; hit=true;
-      _btcHit(o,Math.round(BTC_LEG_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y}); _btcPush(o,K.a,BTC_LEG_KB); btcFx.push({k:'spark',x:o.x-dx/d*(o.size||20)*0.6,y:o.y-dy/d*(o.size||20)*0.6,a:K.a,big:true,t:0,T:14,s:c.size}); }
+      _btcHit(o,Math.round(BTC_LEG_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner}); _btcPush(o,K.a,BTC_LEG_KB); btcFx.push({k:'spark',x:o.x-dx/d*(o.size||20)*0.6,y:o.y-dy/d*(o.size||20)*0.6,a:K.a,big:true,t:0,T:14,s:c.size}); }
     playSample(hit?'se_punch_heavy':'se_whoosh_fast',hit?0.7:0.3,0.3); if(hit) addShake(6,9); }
   if(K.t>=BTC_LEG_T){ c.kick=null; c._atkCD=BTC_LEG_CD; } }
 // 🦍 Titan dậm đất
 function _btcTitanTick(c){ const S=c.st; S.t++; c.vx*=0.6; c.vy*=0.6;
   if(S.t===BTC_TITAN_WIND){ const R=c.size*1.7; let hit=false;
-    for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(o.size||20)) continue; hit=true; _btcHit(o,Math.round(BTC_TITAN_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y});
+    for(const o of _btcFoes(c.team)){ const dx=o.x-c.x, dy=o.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(o.size||20)) continue; hit=true; _btcHit(o,Math.round(BTC_TITAN_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner});
       if(fighters.includes(o)) _btcPush(o,Math.atan2(dy,dx),BTC_TITAN_KB); }
     btcFx.push({k:'stomp',x:c.x,y:c.y+c.size*0.95,s:c.size,t:0,T:Math.round(0.6*BTC_TPS),seed:tick%97}); playSample('hit_heavy',hit?0.75:0.5,0.4); addShake(hit?11:6,hit?15:9); c.sq=12; }
   if(S.t>=BTC_TITAN_WIND+Math.round(0.2*BTC_TPS)){ c.st=null; c._atkCD=BTC_TITAN_CD; } }
@@ -166,11 +166,11 @@ const BTC_BA_SPD=1.25, _baT=f=>Math.round(f/30/BTC_BA_SPD*BTC_TPS);
 const BTC_BA_P=[_baT(7),_baT(21)], BTC_BA_X=_baT(77), BTC_BA_END=_baT(91), BTC_BA_PUNCH=80, BTC_BA_BOOM=200, BTC_BA_KB=14;
 function _btcBahaATick(c){ const B=c.ba, o=B.o; B.t++; c.vx*=0.5; c.vy*=0.5;
   if(B.t===BTC_BA_P[0] || B.t===BTC_BA_P[1]){
-    if(o && !o.dead && o.hp>0 && Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.6){ const a=Math.atan2(o.y-c.y,o.x-c.x); _btcHit(o,Math.round(BTC_BA_PUNCH*_btcDm(c)),{team:c.team,x:c.x,y:c.y});
+    if(o && !o.dead && o.hp>0 && Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.6){ const a=Math.atan2(o.y-c.y,o.x-c.x); _btcHit(o,Math.round(BTC_BA_PUNCH*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner});
       if(fighters.includes(o)) _btcPush(o,a,3); btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5,y:o.y-Math.sin(a)*(o.size||20)*0.4,a,big:true,t:0,T:14,s:c.size}); playSample('se_punch_heavy',0.7,0.25); addShake(5,7); }
     else playSample('se_whoosh_fast',0.3,0.2); }
   if(B.t===BTC_BA_X){ const R=c.size*2.4; let hit=false;   // 💥 nổ tím
-    for(const u of _btcFoes(c.team)){ const dx=u.x-c.x, dy=u.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(u.size||20)) continue; hit=true; _btcHit(u,Math.round(BTC_BA_BOOM*_btcDm(c)),{team:c.team,x:c.x,y:c.y});
+    for(const u of _btcFoes(c.team)){ const dx=u.x-c.x, dy=u.y-c.y, d=Math.hypot(dx,dy)||1; if(d>R+(u.size||20)) continue; hit=true; _btcHit(u,Math.round(BTC_BA_BOOM*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner});
       if(fighters.includes(u)) _btcPush(u,Math.atan2(dy,dx),BTC_BA_KB); }
     playSample('btc_crit',hit?0.9:0.6,0.6); playSample('hit_heavy',0.6,0.35); addShake(hit?14:8,hit?18:10); c.sq=10; }
   if(B.t>=BTC_BA_END){ c.ba=null; c._atkCD=Math.round(0.5*BTC_TPS); } }
@@ -178,7 +178,7 @@ function _btcBahaATick(c){ const B=c.ba, o=B.o; B.t++; c.vx*=0.5; c.vy*=0.5;
 function _btcBahaTick(c){ const F=c.fl, o=F.o; F.t++;
   if(!o || o.dead || o.hp<=0){ c.fl=null; c._atkCD=Math.round(0.4*BTC_TPS); return; }
   if(F.t%BTC_BAHA_GAP===1){ const a=Math.atan2(o.y-c.y,o.x-c.x), last=F.n===BTC_BAHA_N-1; c.lg={t:0,a,side:F.n%2?1:-1};
-    if(Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.4){ _btcHit(o,Math.round(BTC_BAHA_HIT*_btcDm(c)),{team:c.team,x:c.x,y:c.y});
+    if(Math.hypot(o.x-c.x,o.y-c.y)<(c.size+(o.size||20)+MELEE_REACH)*1.4){ _btcHit(o,Math.round(BTC_BAHA_HIT*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner});
       if(fighters.includes(o)) _btcPush(o,a,last?BTC_BAHA_KB:1.2);
       btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.5+(_btcH(tick)-0.5)*o.size*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.4+(_btcH(tick*3)-0.5)*o.size*0.6,a,big:last,t:0,T:last?16:10,s:c.size});
       playSample(last?'se_punch_heavy':'se_punch_high',last?0.8:0.35,0.2); if(last) addShake(6,9); }
@@ -222,7 +222,7 @@ function _btcWorldTick(){
           else if(c.kind==='bahamut'){ if(_btcForm(c).ak) c.ba={t:0,o}; else c.fl={t:0,n:0,o}; c.vx*=0.2; c.vy*=0.2; }   // thức tỉnh: đòn THẬT của game (đấm → nổ tím → gồng)
           else if(c.kind==='leg') c.kick={t:0,a,x:o.x,y:o.y};
           else if(c.kind==='macho'){ c.pn={t:0,o}; c._atkCD=BTC_MACHO_CD; _btcPunchTick(c); }
-          else if(c.kind==='cancan'){ c._atkCD=BTC_CAN_CD; c.ck=BTC_CAN_T; c.kn=(c.kn||0)+1; _btcHit(o,Math.round(BTC_CAN_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y}); _btcPush(o,a,c.kn%4?BTC_CAN_KB:BTC_CAN_KB*3);   // 💃 cú thứ 4 đá văng
+          else if(c.kind==='cancan'){ c._atkCD=BTC_CAN_CD; c.ck=BTC_CAN_T; c.kn=(c.kn||0)+1; _btcHit(o,Math.round(BTC_CAN_DMG*_btcDm(c)),{team:c.team,x:c.x,y:c.y,owner:c.owner}); _btcPush(o,a,c.kn%4?BTC_CAN_KB:BTC_CAN_KB*3);   // 💃 cú thứ 4 đá văng
             btcFx.push({k:'spark',x:o.x-Math.cos(a)*(o.size||20)*0.6,y:o.y-Math.sin(a)*(o.size||20)*0.6-c.size*0.3,a,big:c.kn%4===0,t:0,T:11,s:c.size*0.9}); playSample(c.kn%4?'se_punch_high':'se_punch_heavy',c.kn%4?0.4:0.65,0.25); }
           else { c._atkCD=BTC_WALL_CD; c.wn=(c.wn||0)+1; c.lg={t:0,a,side:c.wn%2?1:-1}; c.at0=c.born; _btcPush(o,a,BTC_WALL_KB*_btcDm(c));   // 🧱 nghiêng cả bức tường húc đẩy địch lùi — KHÔNG có dame (anh 03/12)
             btcFx.push({k:'shove',x:o.x-Math.cos(a)*(o.size||20)*0.8,y:o.y-Math.sin(a)*(o.size||20)*0.8,a,side:c.lg.side,n:0,t:0,T:14,s:c.size}); playSample('se_punch_heavy',0.45,0.25); addShake(3,5); }
@@ -256,7 +256,7 @@ function _btcGodTick(){ if(!btcGod) return; const G=btcGod, ms=performance.now()
   if(!G.dead) battleFreezeTimer=Math.max(battleFreezeTimer,2);
   if(!G.meow && ms>=BTC_GOD_IN){ G.meow=true; playSample('btc_meow',1.0,null,0.7); }                                     // "meow" trầm của thần
   if(!G.cut && ms>=BTC_GOD_CUT){ G.cut=true; playSample('btc_crit',0.55,null,0.7); }                                     // cắt sang bích hoạ
-  while(G.n<8 && ms>=BTC_GOD_TOUCH+G.n*BTC_GOD_STEP){ G.n++; o.hp=Math.max(1,Math.round(G.hp0*(1-G.n/8.5)));             // chạm: máu tụt từng nấc (lúc vữa bong)
+  while(G.n<8 && ms>=BTC_GOD_TOUCH+G.n*BTC_GOD_STEP){ G.n++; { const _h=Math.max(1,Math.round(G.hp0*(1-G.n/8.5))); _dlGhi(o,o.hp-_h,G.f); o.hp=_h; }             // chạm: máu tụt từng nấc (lúc vữa bong)
     if(G.n===1){ playSample('btc_crit',1.0); addShake(16,18); } }
   if(!G.crk && ms>=BTC_GOD_TOUCH+300){ G.crk=true; playSample('btc_savage',1.0,null,0.75); }   // tan biến
   if(!G.dead && ms>=BTC_GOD_KILL){ G.dead=true; _susEject(o,G.f); addShake(18,24); }

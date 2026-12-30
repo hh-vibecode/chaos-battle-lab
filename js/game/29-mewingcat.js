@@ -24,8 +24,8 @@ function _ivTick(){ const q=ivV; if(!q || q.killed) return; const f=q.f, ms=perf
   if(!q.s2 && ms>=IV_T.ring0){ q.s2=true; playSample('ep3_shine',0.95); playSample('se_aura',0.5,2.6); }   // hố đen mở · lãnh địa ngân
   q.foes.forEach((u,i)=>{ if(!q.snd.has(u) && ms>=IV_T.dis0+i*IV_T.disStep){ q.snd.add(u); playSample('se_whoosh_fast',0.85); } });   // mỗi meme bắt đầu rã
   if(ms>=_ivKillAt(q)){ q.killed=true; playSample('kn_boom_low',0.9);
-    for(const u of q.foes){ if(u.dead) continue; u._mwErased=true; _stopFighterSfx(u); _forceKill(u,f); if(!u.dead){ u.hp=0; u.dead=true; u._deathTick=tick; } }
-    for(const arr of _hpSummonArrays()) for(const s2 of arr){ if(s2 && !s2.dead && s2.team!==f.team){ s2.hp=0; s2.dead=true; } }
+    for(const u of q.foes){ if(u.dead) continue; u._mwErased=true; _stopFighterSfx(u); _forceKill(u,f); if(!u.dead){ _dlGiet(u,f); u.hp=0; u.dead=true; u._deathTick=tick; } }
+    for(const arr of _hpSummonArrays()) for(const s2 of arr){ if(s2 && !s2.dead && s2.team!==f.team){ _dlGiet(s2,f,true); s2.hp=0; s2.dead=true; } }
     battleFreezeTimer=0; _mwUnhush(q); } }
 const _ivTintC=new Map();
 function _ivTint(S,col){ const k=S.img.src+'|'+S.sx+'|'+S.sy+'|'+col; let c=_ivTintC.get(k); if(c) return c;

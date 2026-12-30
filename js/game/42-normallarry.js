@@ -80,7 +80,7 @@ function _nlRemote(f,N){ let c;
 // ◀◀ REWIND (anh 07/12: "rút lùi theo thời gian thật, chuẩn, không tua nhanh"): mỗi nhịp chụp lại CẢ SÂN (meme, đạn, quân triệu hồi, vật thể skill);
 //    tua = phát ngược từng bản chụp đúng 1 nhịp / 1 nhịp → 3s tua mất đúng 3s, ai cũng đi lùi, đạn bay ngược về chủ, quân vừa gọi chui lại, máu / hồi chiêu / stack về mốc cũ.
 //    Giữ nguyên (không tua): trạng thái điều khiển + VOL+ của Larry (_nl), hạt / chữ bay. Đang hoá meme (VS) thì không ghi (lịch sử xoá).
-const NL_REW_SKIP=new Set(['_nlMorph','_nlMcv','_nl','_nlVis','_nlPauseT','_nlMuteT','_nlRewT','_nlAway','_nlOv','_nlHost','_nlT','_nlOff','_nlOffDone']);
+const NL_REW_SKIP=new Set(['_nlMorph','_nlMcv','_nl','_nlVis','_nlPauseT','_nlMuteT','_nlRewT','_nlAway','_nlOv','_nlHost','_nlT','_nlOff','_nlOffDone','_duoDealt','_duoTaken']);
 function _nlRewArrs(){ return [fighters, projectiles, bombs, rfHands, duoWords, vbBees,
   acFx, airCracks, alienUfos, apples, arDust, arPoofs, arStoneBits, bananaPeels, batRangs, batSwarm, bbFx, bbSum, bcFx, bcToasts, blackHoles, bongoRings, btcCats, btcFx, bxFx, bxQuake, cdvPlants, cdvBury, cdvSuns, cdvLobs, cdvToss, cdvFx,
   capybaraKnives, cars, ccFx, ccKibs, cdgDust, clapFx, cmBul, cmFx, cnCooks, cnPans, cnTexts, commanderSoldiers, coughBlobs, coughGerms, cryCats, cvFx, cxFx, cxGhosts, dawaeSwarm,
@@ -169,11 +169,12 @@ function _nlMorphFrame(L){ const M=L._nlMorph; if(!M) return null; const ok=im=>
 function _nlTransformNow(L,key){ const idx=fighters.indexOf(L); if(idx<0) return; const slot=NL_SLOT0+NL_POOL.indexOf(key);
   const m=new Fighter(slot,L.team,L.x,L.y);
   m.maxHp=L.maxHp; m.hp=L.hp; m._hpTrail=L._hpTrail; m._entryTimer=0; m._introLock=6; m.vx=0; m.vy=0; m._nlHost=L; m._nlT=NL_VS_T;
+  m._duoDealt=L._duoDealt; m._duoTaken=L._duoTaken; m._nlGoc=L;   // 📒 sổ dame đi theo Larry qua dạng hoá
   _nlStack(m); L._nlAway=m; fighters[idx]=m;
   _nlHudSave(L); _nlHudName(L,m.name);   // 📺 HUD tiêu đề: "<meme> ⚔ <địch>"
   spawnParticles(m.x,m.y,'#e8f4ff',14,false,true); }
 function _nlRevert(m,morph){ const L=m._nlHost; if(!L) return null; const i=fighters.indexOf(m); _stopFighterSfx(m);
-  L.x=m.x; L.y=m.y; L.vx=0; L.vy=0; L.stun=0; L.hp=Math.max(1,Math.min(L.maxHp,Math.round(m.hp))); L._hpTrail=m._hpTrail; L._nlAway=null; L._nlMorph=null;
+  L.x=m.x; L.y=m.y; L.vx=0; L.vy=0; L.stun=0; L.hp=Math.max(1,Math.min(L.maxHp,Math.round(m.hp))); L._hpTrail=m._hpTrail; L._nlAway=null; L._nlMorph=null; L._duoDealt=m._duoDealt; L._duoTaken=m._duoTaken;
   m._nlHost=null; m.dead=true; if(i>=0) fighters[i]=L; _nlCleanup(m); const N=_nlSt(L); N.rem=NL_REM_T;
   const A=avatarImgs[m.slotIdx], B=avatarImgs[L.slotIdx], sc=c=>((CHAR_DEFS[c]||{}).size||44);
   if(morph && A && A.complete && A.naturalWidth && B && B.complete && B.naturalWidth){   // 🫠 hết 5s: bẹo hình rồi nặn lại thành Larry (0.8s), tên HUD xáo về "Normal Larry"

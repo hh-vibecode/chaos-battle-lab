@@ -55,7 +55,7 @@ function _feBombTick(f,foes){ const B=f._feBomb; if(B.ph==='chg'){ if(B._tk===ti
   if(B.ph==='boom'){ if(B.t===FE_BOOM_KILL*FE_BOOM_TPF){   // ☠️ cháy trắng: KẾT LIỄU MỌI ĐỊCH + vỡ sàn (khuất sau ánh nổ)
       const _ft0=floatTexts.length;
       for(const u of foes){ if(u._blLW){ u._blLW=null; u._blLWDone=true; u._blGone=true; }   // 😱 Beluga: khuất sau cutscene, không cảnh chết
-        u.takeDamage(99999,f,false,false,'',null,false,true); if(fighters.includes(u) && !u.dead){ u.hp=0; u.takeDamage(1,f,false,false,'',null,false,true); } }
+        u.takeDamage(99999,f,false,false,'',null,false,true); if(fighters.includes(u) && !u.dead){ _dlGiet(u,f); u.hp=0; u.takeDamage(1,f,false,false,'',null,false,true); } }
       floatTexts.splice(_ft0);   // (anh 01/12) không hiện số sát thương ảo của đòn kết liễu
       if(!bxIsle){ const K={x:W/2,y:H/2,r:Math.min(W,H)*0.36}; _floorShatter(B.x,B.y,Math.hypot(W,H)*1.1,{n:56,hold:1e6,crack:6,keep:K});
         const sd=(tick*13)%997, P=[]; for(let i=0;i<26;i++){ const an=i/26*6.283, j=0.86+0.26*_skH(sd+i*3.7)+(i%2?-0.06:0.04); P.push([Math.cos(an)*W*0.375*j, Math.sin(an)*H*0.375*j]); }   // mảng giữa NHAM NHỞ ~3/4 sân

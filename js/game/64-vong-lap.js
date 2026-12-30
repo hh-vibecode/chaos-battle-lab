@@ -1370,7 +1370,7 @@ function loop(){
             k.vx*=0.8; k.vy*=0.8;
             if(k.cooldown<=0 && k.stvKind){ _stvMinionHit(k,kEn); }   // 🗿🐔 Iron Golem / Chicken Jockey của Steve
             else if(k.cooldown<=0){
-              kEn.takeDamage(k.dmg||75, kOwner||{team:k.team,x:k.x,y:k.y});   // 🧞 thần đèn nhỏ: 50
+              kEn.takeDamage(k.dmg||75, kOwner||{team:k.team,x:k.x,y:k.y,owner:k.owner});   // 🧞 thần đèn nhỏ: 50
               k.cooldown=(k._kcRageTimer||0)>0?30:60; k._atkTimer=18; k.flash=6; // rage: x2 tốc đánh (cooldown giảm nửa)
               addShake(3,5); _hitParticles(kEn.x,kEn.y,'#c9a86a',5);
               playSample('king_knight_hit',0.6); // ⚔️ tiếng chém — punch2 (uỵch) đã bị tắt toàn cục, Knight cần tiếng riêng khi đánh trúng
@@ -1845,7 +1845,7 @@ function loop(){
         dc._facingRight=(dEn.x-dc.x)>0;
         // VA vào địch → 60 dame (không có đòn đánh riêng nào khác)
         if(dc._hitCD<=0 && Math.hypot(dEn.x-dc.x,dEn.y-dc.y) < dc.size+dEn.size+_idReach(dc)){
-          dEn.takeDamage(ID_DMG,{team:dc.team,x:dc.x,y:dc.y});
+          dEn.takeDamage(ID_DMG,{team:dc.team,x:dc.x,y:dc.y,owner:dc.owner});
           dc._hitCD=40;
           playSample('infdoge_bonk',0.85);
         }
@@ -2023,7 +2023,7 @@ function loop(){
           const _ccDanh=(u)=>{
             if(!u || u.dead || u.team===cc.team || (u.hp!==undefined && u.hp<=0)) return;
             if(Math.hypot(u.x-cc.x, u.y-cc.y) >= cc.size+u.size+MELEE_REACH) return;
-            u.takeDamage(40, {team:cc.team, x:cc.x, y:cc.y});
+            u.takeDamage(40, {team:cc.team, x:cc.x, y:cc.y, owner:cc.owner});
             _hitParticles(u.x,u.y,'#4fc3f7',6,false,true);
             _ccTrung=true;
           };
@@ -2420,7 +2420,7 @@ function loop(){
         ck._facingRight = _cdx>0;
         ck._nearEnemy = _cd<(ck.size+ckEn.size+22);
         if(ck._throwCD<=0 && _cd<(ck.size+ckEn.size+16)){
-          ckEn.takeDamage(45, {team:ck.team, x:ck.x, y:ck.y});
+          ckEn.takeDamage(45, {team:ck.team, x:ck.x, y:ck.y, owner:ck.owner});
           ck._throwCD=48; ck.flash=6;
           // cơ chế góc y hệt Bibilabu: VFX xuất phát từ RÌA thân về phía địch, CHỈ lật ngang theo hướng quay mặt
           const _cbDir = (ckEn.x<ck.x) ? -1 : 1;
@@ -2715,7 +2715,7 @@ function loop(){
       if(s.team===bh.team||s.dead||s.hp<=0) return;
       const dx2=bh.x-s.x, dy2=bh.y-s.y, d2=Math.sqrt(dx2*dx2+dy2*dy2)||1;
       const pullStr=(d2<_bhT1?0.5:d2<_bhT2?0.1:0.05)*_bk; s.vx+=dx2/d2*pullStr; s.vy+=dy2/d2*pullStr;
-      if(tick%15===0){ const pd=Math.round((d2<_bhT1?30:d2<_bhT2?8:2)*_bd); _dmgSoldier(s,pd,'#9c27b0',undefined,undefined,undefined,undefined,bh.team); }
+      if(tick%15===0){ const pd=Math.round((d2<_bhT1?30:d2<_bhT2?8:2)*_bd); _dmgSoldier(s,pd,'#9c27b0',undefined,undefined,undefined,undefined,bh.team,bh.owner); }
     });
     // 🌀 hút cả lính Commander/clone Naruto/bản thể Drooling/tượng đá Mewing — coi như char thường, không riêng gì lính German
     for(const _arr of [commanderSoldiers, dogeKnights, mewingStatues, capybaraKnives, cryCats, dogeClones, mspClones, evilSouls, btcCats, cdvPlants, sjSh]){
@@ -3951,8 +3951,8 @@ function loop(){
         else if(ss._tPh==='shoot'){
           ss._tLen=_td*Math.min(1,ss._tT/7);
           if(ss._tT===7){
-            if(_ssIsSoldier && !ss._tgtRef) _dmgSoldier(_tg,SUS_TONGUE_DMG,'#ff7043',ss.x,ss.y,undefined,undefined,ss.team);
-            else if(germanSoldiers.includes(_tg)) _dmgSoldier(_tg,SUS_TONGUE_DMG,'#ff7043',ss.x,ss.y,undefined,undefined,ss.team);
+            if(_ssIsSoldier && !ss._tgtRef) _dmgSoldier(_tg,SUS_TONGUE_DMG,'#ff7043',ss.x,ss.y,undefined,undefined,ss.team,ss.owner);
+            else if(germanSoldiers.includes(_tg)) _dmgSoldier(_tg,SUS_TONGUE_DMG,'#ff7043',ss.x,ss.y,undefined,undefined,ss.team,ss.owner);
             else { _tg.takeDamage(SUS_TONGUE_DMG, ss.owner); _tg.vx=(_tg.vx||0)-_tdx/_td*9; _tg.vy=(_tg.vy||0)-_tdy/_td*9; }   // 🪝 kéo giật về phía imposter
             _susSlashFx(_tg.x,_tg.y,ss._tA,_tg.size*1.1); addShake(6,9);
             ss._tPh='ret'; ss._tT=0; ss._tLen0=ss._tLen; }
@@ -3982,7 +3982,7 @@ function loop(){
       // Contact
       if(_sdist<ss.size+_ssTgt.size+MELEE_REACH){
         // helper: gây dame đúng kiểu (fighter dùng takeDamage, lính dùng _dmgSoldier)
-        const _hitTgt=(amt,clr,fx)=>{ if(_ssIsSoldier){ _dmgSoldier(_ssTgt,amt,clr,ss.x,ss.y,undefined,undefined,ss.team); } else { _ssTgt.takeDamage(amt,ss.owner,false,false,'',fx||null); } };
+        const _hitTgt=(amt,clr,fx)=>{ if(_ssIsSoldier){ _dmgSoldier(_ssTgt,amt,clr,ss.x,ss.y,undefined,undefined,ss.team,ss.owner); } else { _ssTgt.takeDamage(amt,ss.owner,false,false,'',fx||null); } };
         if(ss.type==='imp_melee'){
           _hitTgt(180,'#ce93d8','Blood Batch 1_Sprite'); // kiếm SUS imposter → red hit 1
           _hitParticles(_ssTgt.x,_ssTgt.y,'#ce93d8',8);
@@ -4175,7 +4175,7 @@ function loop(){
           if(!car._trLast) car._trLast=new Map();
           const _lh=car._trLast.get(u);
           if(_lh===undefined || car._fr-_lh>=DRV_TRAIN_HIT_FR){ car._trLast.set(u,car._fr);   // ⏱️ còn tiếp xúc thì cứ 0.5s ăn thêm 100
-            u.takeDamage(car.dmg, car.owner&&!car.owner.dead?car.owner:{team:car.team,x:car.x,y:car.y});
+            u.takeDamage(car.dmg, car.owner&&!car.owner.dead?car.owner:{team:car.team,x:car.x,y:car.y,owner:car.owner});
             _hitParticles(u.x,u.y,'#ff8f00',10); addShake(6,9); }
           u.x=Math.max(us,Math.min(W-us,u.x+car.vx)); u.vx=0; u.vy=0;   // bị cuốn theo đúng tốc tàu (kể cả đang choáng); kẹt tường thì bị ép dính tại đó
           if(_isF) u._trDragT=3;
@@ -4183,7 +4183,7 @@ function loop(){
         }
         if(car._hitSet.has(u)) continue;
         car._hitSet.add(u);
-        u.takeDamage(car.dmg, {team:car.team,x:car.x,y:car.y});
+        u.takeDamage(car.dmg, {team:car.team,x:car.x,y:car.y,owner:car.owner});
         const hitAng=car.vx>0?0:Math.PI;
         u.vx=Math.cos(hitAng)*38; u.vy=Math.sin(hitAng)*22-10;
         if(_isF){ u._slammed=true; airCracks.push({x:u.x,y:u.y,angle:hitAng,life:26,maxLife:26,size:us*3.0,seed:Array.from({length:32},()=>Math.random())}); }

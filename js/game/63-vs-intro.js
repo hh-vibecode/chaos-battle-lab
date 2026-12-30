@@ -455,7 +455,7 @@ function _rbFinisherTick(){
         f._rbFinisherPhase='done';
         // không nổ mảnh vụn (_spawnDeathShards) nữa — chỉ cần thu nhỏ dần rồi biến mất êm, đúng yêu cầu; cũng bỏ luôn tiếng K.O cho êm xuyên suốt
         if(e && !e.dead && (_fanSkillOf(e)||{}).noInsta){ e._rbShrinkFrac=0; e.takeDamage(999,f); }   // 🗡️ InaudibleDisc miễn hố đen
-        else if(e && !e.dead){ e.x=f._rbFinisherX; e.y=f._rbFinisherY; e.hp=0; e.dead=true; addShake(10,14); }
+        else if(e && !e.dead){ e.x=f._rbFinisherX; e.y=f._rbFinisherY; _dlGiet(e,f); e.hp=0; e.dead=true; addShake(10,14); }
       }
     }
   }

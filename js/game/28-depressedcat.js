@@ -190,8 +190,8 @@ function _psTick(){
     for(let i=projectiles.length-1;i>=0;i--){ const p=projectiles[i]; if(Math.hypot(p.x-q.cx,p.y-q.cy)<q.R) projectiles.splice(i,1); }
     if(!psCrater && u>0.15) psCrater=_psMakeCrater(Math.min(W,H)*0.47);
     if(u>=1 && !q.killed){ q.killed=true;
-      for(const u2 of fighters){ if(u2.team===f.team || u2.dead || (typeof _cgdSpare==='function' && _cgdSpare(q,u2))) continue; u2._mwErased=true; _stopFighterSfx(u2); _forceKill(u2,f); if(!u2.dead){ u2.hp=0; u2.dead=true; u2._deathTick=tick; } }
-      for(const arr of _hpSummonArrays()) for(const s2 of arr){ if(s2 && !s2.dead){ s2.hp=0; s2.dead=true; } } }
+      for(const u2 of fighters){ if(u2.team===f.team || u2.dead || (typeof _cgdSpare==='function' && _cgdSpare(q,u2))) continue; u2._mwErased=true; _stopFighterSfx(u2); _forceKill(u2,f); if(!u2.dead){ _dlGiet(u2,f); u2.hp=0; u2.dead=true; u2._deathTick=tick; } }
+      for(const arr of _hpSummonArrays()) for(const s2 of arr){ if(s2 && !s2.dead){ _dlGiet(s2,f,true); s2.hp=0; s2.dead=true; } } }
   }
   for(let i=psShards.length-1;i>=0;i--){ const d=psShards[i]; d.t++;   // 🧱 tảng vỡ văng ra theo hướng sóng, xoay, chậm dần rồi nằm im
     d.x+=d.vx; d.y+=d.vy; d.vx*=d.fr; d.vy*=d.fr; d.rot+=d.vr; d.vr*=0.92;
@@ -294,7 +294,7 @@ function _psDraw(){
         for(let k=0;k<26;k++) _psCut(u.x+(Math.random()-0.5)*u.size*1.4, u.y+(Math.random()-0.5)*u.size*1.4, u.size*(0.22+Math.random()*0.22), q.cx, q.cy, 1.2+Math.random()*2, 0.85, true);
         u._mwErased=true; playSample('death_break',1.1); } }
     for(const arr of _hpSummonArrays()) for(const s2 of arr){ if(!s2 || s2.dead || q.hitSet.has(s2)) continue;
-      if(Math.hypot(s2.x-q.cx,s2.y-q.cy) < q.R+(s2.size||20)*0.5){ q.hitSet.add(s2); for(let k=0;k<8;k++) _psCut(s2.x+(Math.random()-0.5)*(s2.size||20), s2.y+(Math.random()-0.5)*(s2.size||20), (s2.size||20)*0.4, q.cx, q.cy, 1.5, 0.85, true); s2.hp=0; s2.dead=true; } }
+      if(Math.hypot(s2.x-q.cx,s2.y-q.cy) < q.R+(s2.size||20)*0.5){ q.hitSet.add(s2); for(let k=0;k<8;k++) _psCut(s2.x+(Math.random()-0.5)*(s2.size||20), s2.y+(Math.random()-0.5)*(s2.size||20), (s2.size||20)*0.4, q.cx, q.cy, 1.5, 0.85, true); _dlGiet(s2,f,true); s2.hp=0; s2.dead=true; } }
   }
   // 👁️ RINNEGAN: vòng tròn đồng tâm tím sáng trên đôi mắt của bóng đen
   if(q.sil>0.05 && ms<PS_T.settle){ const E=_psEyesW(f), L=f._lastSprite;
@@ -504,7 +504,7 @@ function _mwPurpleTick(){
       const dx=ox-u.x, dy=oy-u.y, d=Math.hypot(dx,dy)||1, PR=q.R*4.5;
       if(d<PR){ const k=1-d/PR, pull=1.5+k*k*9;   // 🌪️ lại gần cầu là bị cuốn vào: kéo về tâm + xoáy vòng
         u.x+=dx/d*pull+(-dy/d)*pull*0.6; u.y+=dy/d*pull+(dx/d)*pull*0.6; }
-      if(hit(u.x,u.y,(u.size||20)*0.55) || d<q.R*0.9){ q.shatterAt=(q.shatterAt||[]).concat([[u.x,u.y,(u.size||20)]]); u.hp=0; u.dead=true; _mwDust(u.x,u.y,(u.size||20)*1.2,18); } }
+      if(hit(u.x,u.y,(u.size||20)*0.55) || d<q.R*0.9){ q.shatterAt=(q.shatterAt||[]).concat([[u.x,u.y,(u.size||20)]]); _dlGiet(u,f,true); u.hp=0; u.dead=true; _mwDust(u.x,u.y,(u.size||20)*1.2,18); } }
     for(let i=projectiles.length-1;i>=0;i--){ const p=projectiles[i]; if(hit(p.x,p.y,p.size||4)) projectiles.splice(i,1); }   // đạn đang bay
     const C=_fxCoverRect(1.25), m=q.R*2;
     if(ox<C[0]-m || ox>C[0]+C[2]+m || oy<C[1]-m || oy>C[1]+C[3]+m){ q.done=true; q.endT=now; }
@@ -513,7 +513,7 @@ function _mwPurpleTick(){
   if(q.done && now-q.endT>=MW_AFTER_MS){
     _mwTravelStop();   // ✅ kết thúc: thời gian chạy lại, chốt chết các meme đã bị xoá
     battleFreezeTimer=0; mwPurple=null; mwShards=[];
-    for(const u of q.kill){ _stopFighterSfx(u); _forceKill(u,f); if(!u.dead){ u.hp=0; u.dead=true; u._deathTick=tick; } }
+    for(const u of q.kill){ _stopFighterSfx(u); _forceKill(u,f); if(!u.dead){ _dlGiet(u,f); u.hp=0; u.dead=true; u._deathTick=tick; } }
     _mwUnhush(q);   // 🔊 meme còn sống phát tiếp
     f._mwGojo=!fighters.some(u=>u!==f && u.team!==f.team && !u.dead);   // 🏆 thắng bằng Hollow Purple → giữ luôn dáng Gojo
   }
