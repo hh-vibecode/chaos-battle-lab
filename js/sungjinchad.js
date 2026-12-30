@@ -3,7 +3,7 @@
 //   (anh 28/12 "vẽ thêm các pose đi") + 6 dáng GPT vẽ từ ảnh gốc, khung 960×800 khớp chỗ tai với ảnh gốc: khoanh tay · che mặt · vuốt tóc · chỉnh cổ áo · quay lưng · đưa tay gọi bóng.
 //   Khung 10 tách nền → SJ_IDLE.
 // Hắn không đấm phát nào: chỉ đứng tạo dáng, BÓNG CỦA CHÍNH ĐỐI THỦ đánh thay. Bộ chiêu anh chốt 28/12:
-//   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: mỗi ô 8 phách nhạc = 3 phách giật (vọt 1 bước, đổi dáng) + 5 phách đi liền mạch, theo nhịp nhạc (sj_beat = GOAT, 170 BPM). MỖI CÚ GIẬT +53 aura (GAIN), không giật thì không tăng.
+//   • AURA FARM: VỪA ĐI VỪA GIẬT kiểu edit CapCut (anh 28/12), QUAY MẶT CHỖ KHÁC: mỗi ô 4 phách nhạc = 2 phách giật (vọt 1 bước, đổi dáng) + 2 phách đi liền mạch, theo nhịp nhạc (sj_beat = NO ERA AMOR, 103.2 BPM). MỖI CÚ GIẬT +67 aura (GAIN), không giật thì không tăng.
 //   • (anh 28/12 "bỏ tấn công bằng cằm đi, thế mới cân được") KHÔNG có đòn nào của chính hắn: mọi dame do bóng gây ra.
 //   • ARISE (anh 28/12: "thành skill bình thường"): 5s 1 lần, gọi 1 BÓNG, tối đa 4. Bóng = MEME ĐÃ THUA HẮN trên leaderboard (SJ_THUA, js/sungjinchad-bong.js, make.js tự ghi); chưa đủ 3 con thì lấp bằng LÍNH BÓNG TỐI thường (SJ_KIEM · SJ_GIAO · SJ_CUNG bắn tên từ xa).
 //   • HẠNG E → S (anh 28/12): aura không bị tiêu, chỉ mất khi bị choáng. D bóng chạy nhanh · C bóng đánh nhanh · B Arise 3.5s · A gọi 2 bóng / lần · S LÃNH ĐỊA: aura trùm cả sân chừng nào còn giữ hạng S, KHÔNG làm chậm địch (anh 29/12), ARISE nâng cấp: lính mọc lên LIÊN TỤC từ xa (0.4s 1 con), lao tới chém 1 phát rồi tan (anh 29/12). Mốc: SJ.RANK.
@@ -13,7 +13,7 @@
 // Số dame / giây trong SJ là Claude TỰ ĐẶT. (anh 29/12) LÍNH BÓNG CÓ MÁU + ĐI LẠI NHƯ 1 MEME THƯỜNG (chạy thẳng, nảy tường, chạm địch thì đánh rồi bật ra), KHÔNG bám địch; chỉ khi LÃNH ĐỊA mở mới đeo bám. Là quân triệu hồi có máu (_hpSummonArrays): ăn mọi dame + hiệu ứng. Riêng bóng trồi lên cắn 1 phát rồi tan của lãnh địa (tam) không có máu.
 // Đồng hồ = bước logic (_egTps() bước / giây thật) → sim.js / render-match ra cùng trận. KHÔNG dùng Math.random (băm theo số thứ tự).
 // Nạp TRƯỚC game.js → mọi thứ của game chỉ gọi BÊN TRONG hàm.
-const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, STUN_CH_S: 0.25, QUE: 200, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, LD_XA: 0.42, LD_LAO: 15, GAIN: 53, WALK: 2.1, BPM: 170, O: 8, G: 3, VIS: 1.2,
+const SJ = { RANK: [0, 200, 400, 600, 800, 1000], ARISE_S: 5, ARISE_B_S: 3.5, AR1_S: 1.5, STUN_S: 0.45, STUN_CH_S: 0.25, QUE: 200, LD_AR_S: 0.4, LD_MIN_S: 3, LD_RISE_S: 0.22, LD_XA: 0.42, LD_LAO: 15, GAIN: 67, WALK: 2.1, BPM: 96 * 60 / 55.8241875, O: 4, G: 2, VIS: 1.2,
   STEP: 40, MAX: 4, WAIT_S: 0.3, RISE_S: 0.45, BITE: 20, LD_BITE: 25, BITE_S: 1, LD_BITE_S: 0.5, SPD: 2.9,
   MAX_A: 4, EMB_S: 1.3, EMB_CD_S: 4,
   RUT_HP: 100, RUT_S: 0.6,
@@ -67,10 +67,10 @@ function _sjTick(f) { const B = _sjS(f);
   if (B.mus0 == null) { B.mus0 = tick; B.lech = true; } if (B.lech) { B.lech = false; B.bu = false; _sjNhac(B); }   // nhạc vào ngay; vừa hết choáng thì căn lại cho drop rơi đúng lúc đủ 1000
   const e = _sjMain(f); if (!e) return;
   if (Math.abs(e.x - f.x) > f.size * 0.35) f._sjF = e.x > f.x;   // quay mặt ra chỗ khác (địch đi ngang qua đầu thì không lật liên tục)
-  { const nh = 3600 / SJ.BPM, d = Math.max(0, tick - B.mus0 - 0.09 * nh), b = Math.floor(d / nh), i = b % SJ.O, o = Math.floor(b / SJ.O); B.gi = i < SJ.G; B.pose = o * SJ.G + (B.gi ? i : SJ.G - 1); B.poseT = d - (B.gi ? b : o * SJ.O + SJ.G - 1) * nh; B.di4 = d / nh / 2; }   // ô 8 phách: GIẬT · GIẬT · GIẬT (3 cú dồn đầu ô của bài) · đi 5 phách (nhún 2 phách 1 bước). Nhạc dựng cho phách rơi trễ 0.09 phách so với đầu file. pose = số cú giật, poseT = khung từ cú giật gần nhất
+  { const nh = 3600 / SJ.BPM, d = Math.max(0, tick - B.mus0 - 0.09 * nh), b = Math.floor(d / nh), i = b % SJ.O, o = Math.floor(b / SJ.O); B.gi = i < SJ.G; B.pose = o * SJ.G + (B.gi ? i : SJ.G - 1); B.poseT = d - (B.gi ? b : o * SJ.O + SJ.G - 1) * nh; B.di4 = d / nh; }   // ô 4 phách: GIẬT · GIẬT · đi · đi. Nhạc dựng cho phách rơi trễ 0.09 phách so với đầu file. pose = số cú giật, poseT = khung từ cú giật gần nhất
   _sjBuoc(f, B);
   // 🌑 ARISE: 5s 1 lần (hạng A: 2 bóng), chỉ gọi trong đoạn đi để không nuốt mất cú giật
-  if (!(B.arCd > 0) && !B.gi && B.poseT < 3.9 * 3600 / SJ.BPM) { const mx = B.rk >= 4 ? SJ.MAX_A : SJ.MAX, n = Math.min(B.rk >= 4 ? 2 : 1, mx - _sjMine(f).length); if (n > 0) { B.arCd = _sjT(B.rk >= 3 ? SJ.ARISE_B_S : SJ.ARISE_S); B.nAr++; B.ar = _sjT(SJ.WAIT_S + SJ.RISE_S);
+  if (!(B.arCd > 0) && !B.gi && B.poseT < 1.9 * 3600 / SJ.BPM) { const mx = B.rk >= 4 ? SJ.MAX_A : SJ.MAX, n = Math.min(B.rk >= 4 ? 2 : 1, mx - _sjMine(f).length); if (n > 0) { B.arCd = _sjT(B.rk >= 3 ? SJ.ARISE_B_S : SJ.ARISE_S); B.nAr++; B.ar = _sjT(SJ.WAIT_S + SJ.RISE_S);
     for (let i = 0; i < n; i++) sjSh.push(_sjLinh(f, { e, src: e, q: B.nQ++, x: e.x + (n > 1 ? (i ? 1 : -1) * e.size * 0.8 : 0), y: e.y, ph: 'wait', cam: i > 0 })); return; } }
   // 🌑 LÃNH ĐỊA: bóng trồi lên liên tục quanh địch
   // (anh 29/12 "lính bóng tối của lãnh địa mọc lên sẽ lao từ xa tới tấn công r biến mất"): mọc cách địch ~0.42 bề ngang sân, bên nào chật thì sang bên đối diện
@@ -79,11 +79,11 @@ function _sjTick(f) { const B = _sjS(f);
     sjSh.push(_sjLinh(f, { e, src: e, q: B.nQ++, tam: true, x: bx, y: by, ph: 'rise', fl: bx > e.x })); }
 }
 
-// 🎵 NHẠC = GOAT – WUYS (anh 30/12 "thay bài này cho bài cũ, thay lại chuẩn drop, vẫn áp rule như bài cũ"; trước là PASSO BEM SOLTO). Luật giữ nguyên: "k chỉnh nhạc, nó mất hay", "1k đúng lúc drop". 1 file NGUYÊN BẢN chạy liền mạch: 48 phách dạo + 128 phách drop.
-//    Nhịp giật = nhịp thật của bài (SJ.BPM), ô SJ.O phách có SJ.G cú giật đầu ô, mỗi cú +53 aura → cú thứ 19 = đủ 1000 = đúng phách 48 = bài tự vào DROP (giây 17.0).
+// 🎵 NHẠC = NO ERA AMOR (Super Slowed) – DJ Asul, ĐÃ BỎ GIỌNG HÁT (anh 30/12 "cut lời nhé, t thích beat thôi, hết thì loop lại, ít nhất 40s"; trước là GOAT, PASSO BEM SOLTO). Luật giữ nguyên: "k chỉnh nhạc, nó mất hay", "1k đúng lúc drop". 1 file chạy liền mạch: 28 phách nền + 128 phách drop (90.7s).
+//    Nhịp giật = nhịp thật của bài (SJ.BPM), ô SJ.O phách có SJ.G cú giật đầu ô, mỗi cú +67 aura → cú thứ 15 = đủ 1000 = đúng phách 28 = bài tự vào DROP (giây 16.3).
 //    (anh 30/12 "đoạn drop lặp đi lặp lại, khi bị tụt aura chỉ cần giảm sound với bass đi") ĐÃ QUA DROP thì bài chạy liền mạch, KHÔNG BAO GIỜ tua lại: tụt aura → đổi sang sj_beat_nho (cùng bài, cùng vị trí, nhỏ hơn ~7 dB, bỏ bass), đủ lại 1000 → đổi về sj_beat.
 //    CHƯA tới drop mà bị choáng: nhạc cũng chỉ nhỏ đi, hồi lại thì tính còn mấy cú giật nữa mới đủ 1000 rồi tua bài tới chỗ mà drop rơi ĐÚNG cú giật đó. Cắt lại file: tools/x/nhac-sungjinchad.py
-const SJ_DROP = 48;   // drop ở phách thứ 48 của file
+const SJ_DROP = 28;   // drop ở phách thứ 28 của file
 function _sjNhac(B) { if (B.drop && B.mus) return; const nh = 3600 / SJ.BPM, x = Math.max(-0.09, (tick - B.mus0) / nh - 0.09); let pos = SJ_DROP;
   if (B.aura >= SJ.RANK[5]) { if (B.mus) return; }
   else { let n = Math.ceil((SJ.RANK[5] - B.aura) / SJ.GAIN), b = Math.max(0, Math.floor(x)); if (!(b % SJ.O < SJ.G && (x - b) * nh < 8 && B.bk !== Math.floor(b / SJ.O) * SJ.G + b % SJ.O)) b++; for (;; b++) if (b % SJ.O < SJ.G && --n <= 0) break; pos = SJ_DROP + x - b; }
@@ -105,7 +105,7 @@ function _sjAura(f, B, n) { const M = SJ.RANK[5]; if (n > 0 && B.aura >= M) retu
 function _sjQue(f, B, hard) { B.nEmb++; const had = B.aura; const mat = Math.min(B.aura, SJ.QUE); _sjAura(f, B, -mat);   // (anh 29/12) choáng giờ chỉ giảm 200 aura, không còn mất nửa
   B.emb = _sjT(hard ? SJ.EMB_S : 0.4); B.embCd = _sjT(SJ.EMB_CD_S); if (had > 0) _sjTxt(f, `-${Math.round(mat)} AURA`, '#ff5a5a', true); playSample('sj_que', hard ? 0.8 : 0.5);
   B.ldH = 0;   // (anh 29/12 "choáng cái vỡ sân") choáng kiểu nào lãnh địa cũng vỡ NGAY
-  if (!B.drop) { const a = B.mus; if (a && !B.nho && a.currentTime < (SJ_DROP - 6) * 60 / SJ.BPM) _sjPhat(B, true, a.currentTime); else if (a) _sjMusOff(B); B.mus0 = null; B.bk = -1; }   // sát drop quá thì tắt hẳn, kẻo drop vang lên lúc đang choáng
+  if (!B.drop) { const a = B.mus; if (a && !B.nho && a.currentTime < (SJ_DROP - 4) * 60 / SJ.BPM) _sjPhat(B, true, a.currentTime); else if (a) _sjMusOff(B); B.mus0 = null; B.bk = -1; }   // sát drop quá thì tắt hẳn, kẻo drop vang lên lúc đang choáng
   if (hard) _sjDrop(f); }
 function _sjDrop(f) { for (const s of sjSh) if (s.f === f && s.ph !== 'out') { s.ph = 'out'; s.t = 0; s.hp = 0; } }
 // 🗡️ LÍNH BÓNG = 1 MEME: hp = 0 tới lúc đứng dậy xong (chưa ai nhắm được), đứng dậy là có đủ máu
