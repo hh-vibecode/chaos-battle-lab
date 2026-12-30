@@ -285,7 +285,7 @@ const SJ_TO = 420, SJ_TX = 236, SJ_TY = 408, SJ_TBD = 330;   // ô khung · gi�
 function _sjTuong(f, B, S) { if (!SJ.T_ON) return; let g = B.tg;
   if (S && (!g || g.ph === 'tan')) { const e = _sjMain(f), b = f.size * SJ.T_K, c = f.x < W / 2 ? 1 : -1, m = b * 0.75, x = Math.max(m, Math.min(W - m, f.x + c * b * 0.85)); g = B.tg = { x, y: Math.max(b * 0.6, Math.min(H - b * 0.55, f.y)), size: f.size * 1.3, ph: 'cho', t: 0, cd: 0, atk: 0, n: 0, lean: 0, fl: e ? e.x < x : c < 0, sd: ++sjSeq, flash: 0 }; }
   if (!g) return; g.t++;
-  if (g.ph !== 'tan' && (f.dead || (!S && !_sjKo()))) { if (g.ph === 'cho') { B.tg = null; return; } g.ph = 'tan'; g.t = 0; }   // lãnh địa mất là tan ngay
+  if (g.ph !== 'tan' && (f.dead || !S)) { if (g.ph === 'cho') { B.tg = null; return; } g.ph = 'tan'; g.t = 0; }   // lãnh địa mất là tan ngay
   if (g.ph === 'tan') { if (g.t > _sjT(SJ.T_TAN_S)) B.tg = null; return; }
   if (g.ph === 'cho') { if (g.t >= _sjT(SJ.T_CHO_S)) { g.ph = 'len'; g.t = 0; playSample('se_whoosh_fast', 0.45, 0.4); } return; }   // đợi cú nổ 1000 aura tan bớt
   if (g.ph === 'len') { if (g.t === _sjT(SJ.T_ROI_S)) { const K = f.size * SJ.T_K / SJ_TBD, kx = g.x + (g.fl ? -1 : 1) * (347 - SJ_TX) * K, ky = g.y + f.size * SJ.T_K * 0.48; g.kx = kx; playSample('kn_boom_low', 0.5, 0.8); playSample('se_sword_clash', 0.35, 0.6); addShake(8, 5); if (typeof _fdAdd === 'function') _fdAdd('pit', kx, ky, f.size * 0.42, g.sd); spawnParticles(kx, ky, '#4aa8ff', 10, false, false); }

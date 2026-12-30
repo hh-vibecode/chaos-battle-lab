@@ -11,6 +11,7 @@ description: TEST NHANH / DÒ SEED 1vs1 — giả lập hàng chục trận bằ
 - `--vs all` cả roster · `--n` số seed mỗi cặp · `--seed 11` seed bắt đầu · `--max 90` giây ảo tối đa
 - Dò seed để QUAY: đưa CÙNG tham số sẽ dùng khi quay — `--arena xmas` · `--song electricguitarcat=guitar_yousayrun` · `--inject tools/x/tl-inject.js`
 - `--par 2` chạy 2 trận cùng lúc · `--draw` vẫn vẽ (để soát; mặc định tắt vẽ, logic trận y nguyên)
+- ⚠️ (30/12) KHÔNG chạy 2 lệnh `sim.js` CÙNG LÚC: chúng dùng chung 1 trình duyệt ngầm (cổng 9456), lệnh xong trước tắt luôn trình duyệt → lệnh kia đứng chờ mãi, tưởng game treo. Cần nhanh thì 1 lệnh + `--par 2`.
 - `--extra "<js>"` in thêm số liệu cuối trận, vd `"JSON.stringify([_matchStats[0].dmg,_matchStats[1].dmg])"` · `--force "<js>"` chạy ngay sau START (ép trạng thái — trận không còn tự nhiên)
 - Đo dame: `--immortal` (cả 2 vô hạn máu, 25s) · `--dps` (bù nhìn bất tử). Chuẩn ~1000–1200 dame / 22–25s.
 - Xong là tự tắt trình duyệt ngầm (`--keep` để giữ; tắt tay: `sim.js --stop`).
