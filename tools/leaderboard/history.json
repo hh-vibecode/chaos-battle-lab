@@ -3749,6 +3749,28 @@
    "t": 29.4,
    "src": "render",
    "at": "2026-12-30T07:06:54.287Z"
+  },
+  {
+   "title": "Sung Jin-Chad vs Doge",
+   "k": "sung jin chad vs doge",
+   "win": [
+    "sungjinchad"
+   ],
+   "seed": 4,
+   "t": 28.3,
+   "src": "render",
+   "at": "2026-12-30T07:29:19.425Z"
+  },
+  {
+   "title": "Gigacat vs Sung Jin-Chad",
+   "k": "gigacat vs sung jin chad",
+   "win": [
+    "sungjinchad"
+   ],
+   "seed": 1,
+   "t": 27.8,
+   "src": "render",
+   "at": "2026-12-30T07:32:30.913Z"
   }
  ]
 }
