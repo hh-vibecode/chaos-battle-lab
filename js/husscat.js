@@ -6,9 +6,9 @@
 //        ⭐ ĐIỂM NHẤN: nhấc bổng địch đặt lên đòn tạ làm TẠ, cuốn 3 cái (LIGHT WEIGHT BABY) kèm nhãn cân nặng rồi ném vào tường.
 // Ảnh: phase 2 + 3 GPT vẽ theo hình anh duyệt (tools/x/husscat-khung.py cắt). Anh dặn "làm sao cho hài là đc", "để ý buff size là đc". Mọi con số là Claude TỰ ĐẶT.
 const HS = { R2: 15, R3: 27, SC: [0, 1, 1.24, 1.56], VIS: 1.16, UP_S: 0.6,
-  DMG1: 35, SPIN_S: 0.36, FLOP_S: 0.26, SPIN_D: 270,
-  DMG2: 80, BUMP: 25, FLY_SPD: 17, RUN_K: 1.75, LOST_S: 1.1,
-  BPM: 129.8, DMG3: 65, SLAM_R: 2.35, CURL: 20, WALL: 120, THROW_SPD: 25, GRAB_CD_S: 4.6, GRAB_R: 2.0 };
+  DMG1: 40, SPIN_S: 0.36, FLOP_S: 0.26, SPIN_D: 270,
+  DMG2: 100, BUMP: 30, FLY_SPD: 17, RUN_K: 1.75, LOST_S: 1.1,
+  BPM: 129.8, DMG3: 70, SLAM_R: 2.35, CURL: 20, WALL: 140, THROW_SPD: 25, GRAB_CD_S: 4.6, GRAB_R: 2.0 };
 const HS_BAR = [0.277, -0.18, -0.583, 0.365];   // độ cao đòn tạ (phần của chiều cao thân, từ tâm thân) ở 4 dáng: hạ · ngực · quá đầu · đập sàn
 const HS_IMG = { A: [], B: [], E: [] };
 (function () { const nap = (k, ten, m) => { const im = new Image(); im._hsk = m; im.src = 'assets/img/husscat/HC_' + ten + '.webp'; return im; };
