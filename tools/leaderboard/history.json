@@ -3853,6 +3853,18 @@
    "src": "render",
    "arena": "noel",
    "at": "2026-12-30T13:38:17.696Z"
+  },
+  {
+   "title": "huss-test",
+   "k": "huss test",
+   "win": [
+    "husscat"
+   ],
+   "seed": 8,
+   "t": 29.2,
+   "src": "render",
+   "arena": "space",
+   "at": "2026-12-31T09:48:15.040Z"
   }
  ]
 }

@@ -28,10 +28,10 @@
 
 ## 🏋️ Huss Huss Huss Cat (`husscat`, 31/12/2026) — `js/husscat.js` (`HS` / `_hss*`)
 - 1 con lớn dần 3 phase (anh: KHÔNG phải 3 con khác nhau). Mỗi tiếng HUSS = 1 rep, đếm dưới chân; 15 rep lên phase 2, 27 rep lên phase 3. Cỡ ×1 → ×1.24 → ×1.56 (`HS.SC`). Choáng thì không tập được. Mỗi lần lên phase +150 máu, cả máu tối đa (`HS.HP`).
-- Phase 1 còi (ảnh gốc từ clip): HUSS x3 → tạ kéo cả người xoay vòng bay vào địch 50, té sấp. Phase 2: HUSS x3 → ném tạ BOOMERANG 100 + văng, tạ vòng về tay, tập tiếp (KHÔNG chạy đi nhặt).
+- Phase 1 còi: HUSS x3 → tạ kéo cả người xoay vòng bay vào địch 50, té sấp. Phase 2: HUSS x3 → ném tạ BOOMERANG 100 + văng, tạ vòng về tay, tập tiếp (KHÔNG chạy đi nhặt).
 - Phase 3 (anh 31/12 "phase 3 mới quăng tạ"): theo nhạc HUSS PHONK (129.8 BPM) nâng 3 phách, phách 4 QUĂNG CẢ ĐÒN TẠ, trúng địch 120 rồi cắm nghiêng xuống sàn → lao đi lấy tạ.
 - ⭐ Điểm nhấn: trên đường lao mà vớ được địch thì cầm địch lên làm TẠ, đẩy vai 3 cái (20 mỗi cái, LIGHT WEIGHT BABY) + cân điện tử chạy số cân đùa theo từng meme (`HS_KG`, meme mới thêm 1 dòng), ném vào tường 140, rồi đi lấy tạ tiếp. Mỗi lần quăng bắt được tối đa 1 lần.
-- Hình: phase 1 = clip gốc phóng nét (`tools/x/husscat-net.py`, Real-ESRGAN, không vẽ lại); phase 2 + 3 = 3 tấm 4 dáng GPT (`docs/notes/img/husscat-tam2|3|4.webp`, tấm 4 = phase 3 tay không) → `husscat-net.py` → `husscat-khung.py --net`. Ghép tay chân bằng code đã bỏ.
+- Hình (anh duyệt 31/12 "hình auke r"): cả 3 phase GPT vẽ lại cho nét, CÙNG 1 CON, 4 tấm 4 dáng `docs/notes/img/husscat-tam1…4.webp` (tấm 4 = phase 3 tay không) + quả tạ rời `husscat-ta.webp` → `tools/x/husscat-khung.py`. Phase 1 không còn dùng 35 khung clip gốc, thay bằng 4 dáng + lắc người theo bên nâng tạ. Ghép tay chân bằng code đã bỏ.
 - VFX (anh "chữ chiếc trông đơn giản quá"): shader `HS_FS` hơi thở HUSS phì ra miệng / tai · sàn thật nảy lên khi tạ cắm · bụi cuộn · tia lửa sắt; chữ nổi khối 2 tông `_hssNoi`; đếm rep = đòn tạ dưới chân, 3 rep lắp thêm 1 cặp bánh `_hssDon`.
 - Dame anh chốt 31/12: P1 50 / P2 100 / P3 120, mỗi lần biến hình +150 máu. Đo bản này: 1633 dame / 25s với Pop Cat bất tử (chuẩn ~1000), thắng Huh Cat 7/8, Boxing Cat 4/4 → đang MẠNH, anh chê thì hạ `HS` (WALL / CURL trước).
 - LeSunshine: bỏ tiếng + chữ HUSS, thay bằng tiếng giày rít sàn (`lb_squeak`).

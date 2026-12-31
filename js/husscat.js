@@ -1,6 +1,6 @@
 // 🏋️ ===== HUSS HUSS HUSS CAT (anh 31/12/2026) — khối HS* / _hs* =====
 // 1 con duy nhất lớn dần qua 3 phase, mỗi tiếng HUSS = 1 cái nâng tạ (REPS, đếm dưới chân). Bị choáng thì không tập được.
-//   phase 1 còi: ẢNH GỐC từ clip meme (35 khung). HUSS x3 rồi vung tạ, tạ nặng hơn người nên tạ kéo nó xoay vòng bay vào địch rồi té.
+//   phase 1 còi (31/12: cả 3 phase vẽ lại cho nét, mỗi phase 4 dáng, cắt bằng tools/x/husscat-khung.py). HUSS x3 rồi vung tạ, tạ nặng hơn người nên tạ kéo nó xoay vòng bay vào địch rồi té.
 //   phase 2 hơi đô: HUSS x3 rồi ném tạ kiểu BOOMERANG, tạ vòng về tay là tập tiếp.
 //   phase 3 lực sĩ: nhạc HUSS HUSS HUSS PHONK (129.8 BPM), nâng 3 phách, phách 4 QUĂNG CẢ ĐÒN TẠ: trúng địch rồi cắm xuống sàn.
 //   ⭐ xong lao tới lấy tạ, vớ được địch trên đường thì cầm địch lên làm tạ (đẩy vai 3 cái), ném vào tường, rồi đi lấy tạ tiếp.
@@ -12,7 +12,7 @@ const HS = { R2: 15, R3: 27, SC: [0, 1, 1.24, 1.56], VIS: 1.16, UP_S: 0.6, HP: 1
 const HS_BAR = [-0.166, -0.61];   // độ cao nắm tay (phần của chiều cao thân, từ tâm thân) ở dáng tay ngang ngực · giơ quá đầu
 const HS_IMG = { A: [], B: [], E: [], G: [] };
 (function () { const nap = (k, ten, m) => { const im = new Image(); im._hsk = m; im.src = 'assets/img/husscat/HC_' + ten + '.webp'; return im; };
-  for (let i = 0; i < 35; i++) HS_IMG.A.push(nap('A', 'A' + String(i).padStart(2, '0'), 1.03)); for (let i = 0; i < 4; i++) { HS_IMG.B.push(nap('B', 'B' + i, 800 / 708)); HS_IMG.E.push(nap('E', 'E' + i, 1010 / 657)); HS_IMG.G.push(nap('G', 'G' + i, 1010 / 657)); } HS_IMG.TA = nap('T', 'TA', 1); HS_IMG.DON = nap('T', 'DON', 1); })();
+  for (let i = 0; i < 4; i++) { HS_IMG.A.push(nap('A', 'A' + i, 1.03)); HS_IMG.B.push(nap('B', 'B' + i, 800 / 708)); HS_IMG.E.push(nap('E', 'E' + i, 1010 / 657)); HS_IMG.G.push(nap('G', 'G' + i, 1010 / 657)); } HS_IMG.TA = nap('T', 'TA', 1); HS_IMG.DON = nap('T', 'DON', 1); })();
 // 🏷️ cân nặng của địch lúc bị đem làm tạ (đùa)
 const HS_KG = { doge: '7KG OF WOW', popcat: '2KG, MOSTLY MOUTH', huhcat: 'HUH? KG', maxwell: '0KG, HE IS FLAT', chillguy: 'TOO CHILL TO WEIGH', gigachad: '100KG OF JAWLINE', gigachadcat: '90KG OF JAWLINE', pianocat: 'PIANO NOT INCLUDED', lebronsunshine: '113KG OF SUNSHINE', chonkydog: 'ERROR: TOO CHONKY', cheems: '3KG OF CHEEMSBURGER', boxingcat: 'A PUNCHING BAG', germancat: '4KG OF GERMAN', sungjinchad: '1000 AURA = 0KG', droolingcat: '2 CATS, 1 REP', larry: 'NORMAL KG', normallarry: 'NORMAL KG', bruceleecat: 'BE WATER: 60KG', wizardcat: 'YOU SHALL NOT REP', unchillguy: 'NOT CHILL, 50KG', ricardo: '80KG OF FLEX', floppa: 'BIG FLOPPA, SMALL KG', crazydavecat: 'POT: 1KG, CAT: 3KG', willemdafoe: 'LOOKING UP: 70KG', battlecat: '75 CENTS' };
 const HS_KG0 = ['WARM UP SET', 'LIGHT WEIGHT', '0.5KG', 'EMPTY BAR', 'KIDS SECTION'];
@@ -131,7 +131,7 @@ function _hssSteer(f) { const B = f._hs; if (!B || (f.stun || 0) > 0 || _hitMul(
 
 // ───────── KHUNG + DÁNG
 function _hssFrame(f) { const B = f._hs; if (B && _hardCC(f) && _hssOk(B.imc)) return B.imc; let im;
-  if (!B || B.ph === 1) { const n = 35, k = !B ? 0 : B.act === 'huss' || B.act === 'win' ? Math.floor(B.fr / 4 * _hssU()) % n : 6; im = HS_IMG.A[k]; }
+  if (!B || B.ph === 1) im = HS_IMG.A[!B ? 1 : B.act === 'win' ? [0, 1, 2, 1][Math.floor(B.fr / 9) % 4] : B.act === 'cc' || B.act === 'flop' ? 3 : B.act === 'spin' ? 0 : B.pop > 0 ? (B.reps % 2 ? 0 : 2) : 1];
   else if (B.ph === 2) im = HS_IMG.B[B.act === 'up' ? 1 : B.act === 'nem' ? (B.t < _hssT(0.17) ? 0 : 3) : B.act === 'cho' ? 3 : B.act === 'win' ? [0, 1, 2, 1][Math.floor(B.fr / 9) % 4] : B.pop > 0 ? (B.reps % 2 ? 0 : 2) : 1];
   else { let k = 0, kho = !!_hssRoi(f); if (B.act === 'cc') k = kho ? 1 : 0; else if (B.act === 'up') k = B.t < _hssT(HS.UP_S * 0.45) ? 0 : 2; else if (B.act === 'win') k = kho ? 1 + Math.floor(B.fr / 10) % 2 : Math.floor(B.fr / 10) % 2 ? 1 : 0;
     else if (B.act === 'bench') { kho = true; k = _hssBarY(f, B) / _hssH(f) > -0.38 ? 1 : 2; } else if (B.act === 'quang') { kho = B.t >= _hssT(0.15); k = kho ? 3 : 2; } else if (B.act === 'lay') { kho = true; k = B.nemT > 0 || B.t < 4 ? 3 : 0; }
@@ -147,7 +147,7 @@ function _hssPose0(f, B) { const s = f.size, c = B.fl ? -1 : 1;
   if (B.act === 'quang') { const R = _hssT(0.15), k = B.t < R ? -B.t / R : 1; return [1, 1, c * s * 0.18 * k, k > 0 ? s * 0.06 : -s * 0.05, c * 0.2 * k]; }   // ngả ra lấy đà rồi quăng
   if (B.act === 'lay' && !(B.nemT > 0)) return [1, 1, 0, -Math.abs(Math.sin(B.fr * 0.42)) * s * 0.16, c * 0.12 + Math.sin(B.fr * 0.42) * 0.07];   // chân ngắn mà lao ầm ầm
   if (B.ph === 3 && B.act !== 'win') { const q = B.sq / 9; return [1 + 0.1 * q, 1 - 0.12 * q, 0, s * 0.12 * q, 0]; }
-  const p = B.pop / 7; return [1 + 0.05 * p, 1 - 0.05 * p, 0, s * 0.04 * p, 0]; }
+  const p = B.pop / 7, lac = B.ph === 1 ? (B.act === 'win' ? Math.sin(B.fr * 0.35) * 0.06 : (B.reps % 2 ? 1 : -1) * 0.09 * Math.sin(p * Math.PI)) : 0; return [1 + 0.05 * p, 1 - 0.05 * p, 0, s * 0.04 * p, lac]; }   // còi: nâng tạ bên nào lắc cả người theo bên đó
 // 🏋️ địch đang bị làm tạ: nằm vắt ngang · bị ném: lộn vòng
 function _hssHeldRot(o) { if (o._hssHeld) { const B = o._hssHeld._hs; return B ? (B.dir || 1) * Math.PI / 2 : 0; } return o._hssFly ? o._hssFly.d * (Math.PI / 2 + o._hssFly.t * 0.34) : 0; }
 
