@@ -428,12 +428,27 @@ function spawnPoisonParticles(x,y,count=8){
 //    Chỉ nhân vào bước chạy THƯỜNG (cuối moveLogic) → chiêu lướt / bay / bám tường riêng của từng meme không bị đụng. Không dùng Math.random.
 const HR_K=0.0165, HR_MAX=3.2, HR_DECAY=0.95, HR_MIN=25, HR_SLOW=0.35, HR_SLOW_CD=42;
 const HR_IMMUNE=new Set(['trainingdummy','evillarry','loooongcat','angrycat']);   // 🛡️ (anh 03/12: "con có cơ chế đặc biệt vẫn phải giữ") miễn đẩy lùi cả trận: Larry đi đường ngôi sao · Long Cat thân tường · Angry Cat bám tường (Gigachad khổng lồ / Berserk <30% / Chonky 5% ở dưới)
-// 🏋️ (anh 31/12) ĐỘ NẶNG theo dạng biến hình: 1 = như mọi meme · nhẹ hơn thì trúng đòn văng xa hơn · nặng thì chỉ nhích, thân đụng địch là địch bị hất. Con mới muốn có → thêm 1 nhánh ở đây
-function _doNang(f){ return f.type==='husscat' && f._hs ? HS.NANG[f._hs.ph] : 1; }
+// 🏋️ (anh 31/12 "áp full nhé") ĐỘ NẶNG theo dạng biến hình: 1 = như mọi meme · nhẹ hơn thì trúng đòn văng xa hơn · nặng thì chỉ nhích, từ 2 trở lên thân đụng địch là địch bị hất.
+//    Số ≈ (to gấp mấy lần)³, trần 5. Meme biến hình mới → thêm 1 dòng ở đây. Đã có luật riêng nên không kê: Chonky (cột cứng), Berserk <30% máu, THE LORD, Trollge (bò tường)
+const NANG={
+  husscat: f=>f._hs ? HS.NANG[f._hs.ph] : 1,
+  gigachad: f=>_gcBig(f) ? 5 : 1,                          // Titan (vốn đã miễn đẩy lùi, giờ đi tới đâu hất tới đó)
+  gigachadcat: f=>_gkGiga(f) ? 4 : 1,                      // Gigacat hoá Gigachad
+  unchillguy: f=>f._uc && f._uc.form===1 ? 5 : 1,          // CHAOS to gấp đôi
+  friendeldritch: ()=>5,                                   // Giant Friend to gấp đôi từ đầu trận
+  doge: f=>f.dogeBuffed ? 3 : 1,                           // Buff Doge
+  trollface: f=>f._tfNightmare && !f._tg ? 4 : 1,          // dạng nhện
+  mechaniccat: f=>f._gd && f._gd.on ? 4 : 1,               // Gundam (sắt)
+  grumpycat: f=>f._rageActive ? 1.8 : 1,                   // RAGE to ×1.3
+  vampirecat: f=>f._vampBatForm ? 1.5 : 1,                 // Dơi Khổng Lồ ×1.2
+  floppa: f=>f._fp ? Math.min(4,Math.pow(1+FP.FOOD_GROW,3*(f._fp.nE||0))) : 1,   // mỗi bát ăn to thêm 10%
+  yuki: f=>Math.min(4,Math.pow(1+YK_FISH_GROW,3*(f._ykFishN||0))),               // mỗi con cá to thêm 3%
+};
+function _doNang(f){ const g=NANG[f.type]; return g ? g(f) : 1; }
 function _hrNang(f,m){ const w=_doNang(f); return w===1 ? m : Math.min(w<1 ? 4 : HR_MAX, 1+(m-1)/w); }
 function _nangHat(f1,f2,nx,ny){ const w1=_doNang(f1), w2=_doNang(f2); if(w1===w2) return;   // con nặng gấp ≥2 lần chạm thân → con nhẹ bật ra
-  const o=w1>w2 ? f2 : f1, c=w1>w2 ? f1 : f2, d=w1>w2 ? 1 : -1; if(Math.max(w1,w2)/Math.min(w1,w2)<2 || !fighters.includes(o) || !fighters.includes(c) || o.team===c.team || HR_IMMUNE.has(o.type) || _hardCC(o) || _hardCC(c) || c.stun>0 || (o.type==='gigachad' && _gcBig(o)) || (o.type==='chonkydog' && o._cdgPhase) || tick-(o._nangT??-999)<42 || _hitMul(o)>1.6) return;
-  o._nangT=tick; const v=Math.max(Math.hypot(o.vx,o.vy),(o.topSpeed||5)*_soloMoveMul()*0.6); o.vx=nx*d*v; o.vy=ny*d*v; o._lastAngle=Math.atan2(ny*d,nx*d); o._hrM=2.4; o._hrT=tick; if(c._hs) _hssHuc(c,o); }
+  const o=w1>w2 ? f2 : f1, c=w1>w2 ? f1 : f2, d=w1>w2 ? 1 : -1; if(Math.max(w1,w2)/Math.min(w1,w2)<2 || !fighters.includes(o) || !fighters.includes(c) || o.team===c.team || HR_IMMUNE.has(o.type) || _hardCC(o) || _hardCC(c) || c.stun>0 || (o.type==='gigachad' && _gcBig(o)) || (o.type==='chonkydog' && o._cdgPhase) || tick-(o._nangT??-999)<42 || _hitMul(o)>1.6 || o._tfVictim || (c._uc && c._uc.act) || (o._arKbT||0)>0 || o._screamPushed || (o._dawaeExecT||0)>0 || o._njGen || o._mmHeld) return;   // đang bị chiêu khác cầm / đẩy, hoặc đang ngậm mồi: để chiêu đó lo
+  o._nangT=tick; const v=Math.max(Math.hypot(o.vx,o.vy),(o.topSpeed||5)*_soloMoveMul()*0.6); o.vx=nx*d*v; o.vy=ny*d*v; o._lastAngle=Math.atan2(ny*d,nx*d); o._hrM=2.4; o._hrT=tick; if(c._hs) _hssHuc(c,o); else { playSample('hit_light',0.55); addShake(4,5); spawnParticles((c.x+o.x)/2,Math.max(c.y,o.y)+o.size*0.5,'#cfc6d8',5); } }
 function _hitReact(f,dmg,atk){
   if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || f._mk || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || HR_IMMUNE.has(f.type) || f._snHeld || f._tfSwallowed || (f._dawaeExecT||0)>0 || f._njGen || f._mmHeld || f._acHeld) return;   // đang bị chiêu khác cầm: để chiêu đó lo
   if((f.type==='gigachad' && _gcBig(f)) || (f.type==='berserkcat' && f.hp<f.maxHp*BK_UNSTOP_HP)) return;   // miễn đẩy lùi như mọi đòn khác

@@ -34,6 +34,7 @@ description: Danh sách việc khi THÊM MEME MỚI (hoặc đổi hẳn skill m
 - [ ] Mảng thế giới mới (hiệu ứng, vật thể) → khai báo `let` + reset ở CẢ 3 dòng reset (tìm `njSmoke=[]; mmFly=[]` — dùng Edit replace_all).
 - [ ] **Quân triệu hồi có máu = 1 meme**: skill gây dame/hiệu ứng phải trúng cả `_summonFoes(team)` / `_hitSummonsArea(...)`.
       Meme mới CÓ quân triệu hồi có máu → thêm vào `_hpSummonArrays()`, `get enemy()`, reset mảng, `takeDamage` gọi `_summonTakeDamage`.
+      Meme mới CÓ BIẾN HÌNH to / nhỏ đi → thêm 1 dòng vào bảng `NANG` (js/game/59-truoc-fighter.js): độ nặng ≈ (to gấp mấy lần)³, trần 5; từ 2 trở lên đụng ai người đó bật ra. Đòn tự đẩy địch bằng `_hrM` thì gói qua `_hrNang(o, m)`.
 - [ ] Dame làm tròn chục hoặc chia hết cho 5 (trừ con đặc biệt) — anh 31/12
 - [ ] Meme mới BẮN ĐẠN bằng hệ riêng (không dùng mảng `projectiles`) → thêm 1 dòng vào `CV_SYS` để vùng Force của Catvader bắt được
       (`arr`, `ok`, `dmg`, `pos` nếu vị trí vẽ khác x,y). Dùng `projectiles` chung thì không cần.

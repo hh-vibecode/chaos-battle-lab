@@ -72,7 +72,7 @@ function _wdHit(ev, o, dmg, x, y, m, st) { if (!_wdSong(o) || _wdKo()) return fa
   return true; }
 function _wdDay(o, x, y, m) { if (o.dead || _hardCC(o) || HR_IMMUNE.has(o.type) || o._tfSwallowed || (typeof _ccImmune === 'function' && _ccImmune(o)) || (o.type === 'gigachad' && _gcBig(o))) return;
   const dx = o.x - x, dy = o.y - y, a = Math.hypot(dx, dy) > 1 ? Math.atan2(dy, dx) : _wdH(o.slotIdx || 1) * 6.28, sp = Math.max(Math.hypot(o.vx || 0, o.vy || 0), (o.topSpeed || 5) * _soloMoveMul() * 0.5);
-  o.vx = Math.cos(a) * sp; o.vy = Math.sin(a) * sp; o._lastAngle = a; o._hrM = m; o._hrT = tick; }
+  o.vx = Math.cos(a) * sp; o.vy = Math.sin(a) * sp; o._lastAngle = a; o._hrM = _hrNang(o, m); o._hrT = tick; }
 // mọi con trong vòng R: địch trước, hắn sau (không để cả hai cùng gục 1 nhịp)
 function _wdVung(ev, x, y, R, d0, d1, m, st) { const L = _wdAll().filter(o => !ev.hit.has(o)).sort((a, b) => (a.team === ev.f.team) - (b.team === ev.f.team));
   for (const o of L) { const d = Math.max(0, Math.hypot(o.x - x, o.y - y) - (o.size || 20) * 0.6); if (d > R) continue; const k = d / R; ev.hit.add(o); _wdHit(ev, o, d0 + (d1 - d0) * k, x, y, 1 + (m - 1) * (1 - 0.35 * k), st); } }
