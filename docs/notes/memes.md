@@ -27,11 +27,11 @@
   Công cụ cài thêm ở `D:\tools\` (codex-cli, codex-home, yt-dlp + deno). File lớn (video, ảnh nháp) KHÔNG để ổ C.
 
 ## 🏋️ Huss Huss Huss Cat (`husscat`, 31/12/2026) — `js/husscat.js` (`HS` / `_hss*`)
-- 1 con lớn dần 3 phase (anh: KHÔNG phải 3 con khác nhau). Mỗi tiếng HUSS = 1 rep, đếm dưới chân; 15 rep lên phase 2, 27 rep lên phase 3. Cỡ ×1 → ×1.24 → ×1.56 (`HS.SC`). Choáng thì không tập được.
-- Phase 1 còi (ảnh gốc từ clip): HUSS x3 → tạ kéo cả người xoay vòng bay vào địch 40, té sấp. Phase 2: ném tạ 100 + văng, chạy lon ton nhặt lại, húc 30. Phase 3: tạ thanh theo nhạc HUSS PHONK (129.8 BPM), phách 4 đập sàn 70.
+- 1 con lớn dần 3 phase (anh: KHÔNG phải 3 con khác nhau). Mỗi tiếng HUSS = 1 rep, đếm dưới chân; 15 rep lên phase 2, 27 rep lên phase 3. Cỡ ×1 → ×1.24 → ×1.56 (`HS.SC`). Choáng thì không tập được. Mỗi lần lên phase +150 máu, cả máu tối đa (`HS.HP`).
+- Phase 1 còi (ảnh gốc từ clip): HUSS x3 → tạ kéo cả người xoay vòng bay vào địch 50, té sấp. Phase 2: ném tạ 100 + văng, chạy lon ton nhặt lại, húc 30. Phase 3: tạ thanh theo nhạc HUSS PHONK (129.8 BPM), phách 4 đập sàn 120.
 - ⭐ Điểm nhấn: phase 3 mỗi 4.6s nhấc địch đặt lên đòn làm TẠ, cuốn 3 cái (20 mỗi cái, LIGHT WEIGHT BABY) + nhãn cân nặng đùa theo từng meme (`HS_KG`, meme mới thêm 1 dòng), ném vào tường 140.
 - Hình phase 2 + 3: 2 tấm 4 dáng GPT vẽ theo hình anh duyệt, cắt bằng `tools/x/husscat-khung.py`. Ghép tay chân bằng code đã bỏ (anh: "mất công quá", "vẽ luôn đi cho lẹ").
-- Đo 31/12 sau khi anh bảo "mạnh hơn tí, nhớ làm tròn số": 1355 dame / 25s với Pop Cat bất tử, thắng Huh Cat 2/6 (bản đầu 1275 và 0/4).
+- Dame anh chốt 31/12: P1 50 / P2 100 / P3 120, mỗi lần biến hình +150 máu. Đo: 1570 dame / 25s với Pop Cat bất tử (chuẩn ~1000), thắng Huh Cat 8/8 seed, Boxing Cat 1/2 → đang MẠNH, anh chê thì hạ `HS` trước.
 - LeSunshine: bỏ tiếng + chữ HUSS, thay bằng tiếng giày rít sàn (`lb_squeak`).
 
 ## 🪨 Sân đấu mới (30/10/2026) — sân đá tím lơ lửng kiểu TFT + nền trời vũ trụ

@@ -5,10 +5,11 @@
 //   phase 3 lực sĩ + tạ thanh: nhạc HUSS HUSS HUSS PHONK (129.8 BPM), phách 1 2 3 nâng, phách 4 đập tạ xuống sàn.
 //        ⭐ ĐIỂM NHẤN: nhấc bổng địch đặt lên đòn tạ làm TẠ, cuốn 3 cái (LIGHT WEIGHT BABY) kèm nhãn cân nặng rồi ném vào tường.
 // Ảnh: phase 2 + 3 GPT vẽ theo hình anh duyệt (tools/x/husscat-khung.py cắt). Anh dặn "làm sao cho hài là đc", "để ý buff size là đc". Mọi con số là Claude TỰ ĐẶT.
-const HS = { R2: 15, R3: 27, SC: [0, 1, 1.24, 1.56], VIS: 1.16, UP_S: 0.6,
-  DMG1: 40, SPIN_S: 0.36, FLOP_S: 0.26, SPIN_D: 270,
+const HS = { R2: 15, R3: 27, SC: [0, 1, 1.24, 1.56], VIS: 1.16, UP_S: 0.6, HP: 150,   // (anh 31/12) dame 3 phase 50 / 100 / 120, mỗi lần biến hình +150 máu (cả máu tối đa)
+ 
+  DMG1: 50, SPIN_S: 0.36, FLOP_S: 0.26, SPIN_D: 270,
   DMG2: 100, BUMP: 30, FLY_SPD: 17, RUN_K: 1.75, LOST_S: 1.1,
-  BPM: 129.8, DMG3: 70, SLAM_R: 2.35, CURL: 20, WALL: 140, THROW_SPD: 25, GRAB_CD_S: 4.6, GRAB_R: 2.0 };
+  BPM: 129.8, DMG3: 120, SLAM_R: 2.35, CURL: 20, WALL: 140, THROW_SPD: 25, GRAB_CD_S: 4.6, GRAB_R: 2.0 };
 const HS_BAR = [0.277, -0.18, -0.583, 0.365];   // độ cao đòn tạ (phần của chiều cao thân, từ tâm thân) ở 4 dáng: hạ · ngực · quá đầu · đập sàn
 const HS_IMG = { A: [], B: [], E: [] };
 (function () { const nap = (k, ten, m) => { const im = new Image(); im._hsk = m; im.src = 'assets/img/husscat/HC_' + ten + '.webp'; return im; };
@@ -44,10 +45,10 @@ function _hssTick(f) {
   if (B.act === 'cc') { _hssSet(B, 'huss'); if (B.ph === 3) B.act = 'lift'; }
   B.t++; B.fr++;
   // 💪 đủ số cái nâng → lên phase
-  if (B.act !== 'up' && ((B.ph === 1 && B.reps >= HS.R2) || (B.ph === 2 && B.reps >= HS.R3)) && (B.act === 'huss' && B.t <= 1)) { B.ph++; _hssSet(B, 'up'); f.vx *= 0.2; f.vy *= 0.2; hsFx.push({ k: 'bui', x: f.x, y: f.y + f.size, s: f.size * 1.6, t: 0, T: _hssT(0.45), sd: ++hsSeq });
+  if (B.act !== 'up' && ((B.ph === 1 && B.reps >= HS.R2) || (B.ph === 2 && B.reps >= HS.R3)) && (B.act === 'huss' && B.t <= 1)) { B.ph++; f.maxHp += HS.HP; f.hp += HS.HP; floatTexts.push(_ftFollow({ x: f.x, y: f.y - f.size, text: '+' + HS.HP, color: '#69f0ae', life: 48, isDmg: true }, f)); _hssSet(B, 'up'); f.vx *= 0.2; f.vy *= 0.2; hsFx.push({ k: 'bui', x: f.x, y: f.y + f.size, s: f.size * 1.6, t: 0, T: _hssT(0.45), sd: ++hsSeq });
     if (B.ph === 2) { playSample('hss_clank', 0.9); _hssTxt(f, 'NEWBIE GAINS', '#ffe27a', true, _hssT(1.1)); addShake(4, 6); }
     else { hsTa = hsTa.filter(q => q.own !== f); playSample('hss_yeah', 1.0); playSample('hss_slam', 0.7); _hssTxt(f, 'LEG DAYS: 0', '#ff8f6b', true, _hssT(1.3)); addShake(9, 10); B.cdG = _hssT(1.6); } }
-  if (B.act === 'up') { f.vx *= 0.6; f.vy *= 0.6; if (B.t >= _hssT(HS.UP_S)) { _hssSet(B, B.ph === 3 ? 'lift' : 'huss'); if (B.ph === 3) { B.m0 = tick; const a = B.mus = playSample('hss_phonk', 0.6) || null; if (a) a.loop = true; } } return; }
+  if (B.act === 'up') { f.vx *= 0.6; f.vy *= 0.6; if (B.t >= _hssT(HS.UP_S)) { _hssSet(B, B.ph === 3 ? 'lift' : 'huss'); } return; }
   const e = _hssFoe(f); if (e && B.act !== 'spin') B.fl = e.x < f.x;
   if (B.ph === 3) { _hssLift(f, B, e); return; }
   if (B.act === 'huss') { if (B.t === 1) playSample('hss_huss', 0.95); if (B.t === 4 || B.t === 13 || B.t === 22) _hssRep(f, B); if (B.t >= 32 && e) _hssSet(B, B.ph === 1 ? 'spin' : 'nem'); return; }
@@ -69,6 +70,7 @@ function _hssTick(f) {
 
 // 🏋️ phase 3: mọi thứ theo phách nhạc. x = số phách (lẻ) từ lúc nhạc vào
 function _hssLift(f, B, e) { if (B.cdG > 0) B.cdG--;
+  if (B.m0 == null) { B.m0 = tick; const a = B.mus = playSample('hss_phonk', 0.6) || null; if (a) a.loop = true; }   // nhạc vào ở nhịp nâng đầu tiên (kể cả khi vừa bị choáng giữa lúc biến hình)
   const x = (tick - B.m0) / _hssNh(), b = Math.floor(x), moi = B.bi !== b; if (B.bi == null) B.b0 = b; B.bi = b;
   if (B.act === 'bench') { _hssBench(f, B, x, moi); return; }
   B.act = 'lift'; if (!moi) return; const p = b % 4;

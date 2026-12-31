@@ -75,6 +75,7 @@ function loadRoster(){
   roster = roster.filter(c=>c.charKey!=='droolcat' && c.charKey!=='williamdafoe');   // 😱 William Dafoe đã bị xoá khỏi game   // 💦 Drooling Cat đã GỘP vào Pop Cat → xoá ô cũ khỏi kho
   // (đã bỏ bước đổi 'droolingcat' → 'wetcat' trên roster đã lưu: giờ Drooling Cat là nhân vật RIÊNG, nhận lại skill vũng dãi cũ của Wet Cat)
   roster.forEach(c=>{ if(c.charKey==='samuraicheems' && ['Samurai Cheems','Joninn Cheems','Jonin Cheems'].includes(c.name)) c.name='Samurai Cheems - The Exiled'; });   // ⚔️ (anh 15/12) Joninn Cheems → Samurai Cheems - The Exiled (roster đã lưu vẫn giữ tên cũ)
+  roster.forEach(c=>{ if(c.charKey==='husscat' && c.name==='Huss Cat') c.name='Huss Huss Huss Cat'; });   // 🏋️ anh đặt tên 31/12
   roster.forEach(c=>{ if(c.charKey==='gigachadcat' && c.name==='Gigachad Cat') c.name='Gigacat'; });   // 😼 anh đổi tên Gigachad Cat → Gigacat (26/11) — roster đã lưu vẫn giữ tên cũ
   roster.forEach(c=>{ if(c.charKey==='mewingcat' && c.name==='Mewing Cat') c.name='Mewing Cat - Never Skip Mewing Day'; });   // 😤 thêm hậu tố vào tên Mewing Cat (roster đã lưu vẫn giữ tên cũ)
   roster.forEach(c=>{ if(c.charKey==='saiyanmarmot' && c.name==='Saiyan Marmot') c.name='Scream Marmot - The Last Saiyan'; });   // 🦫 đổi tên + biệt danh dưới tên (anh dặn 31/10)
