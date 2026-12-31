@@ -90,7 +90,7 @@ function _hssCam(q) { q.ph = 'san'; q.x = q.gx; q.y = q.gy; q.rot = q.r1; hsSeq+
 function _hssLay(f, B, x) { const q = _hssRoi(f); if (!q || B.t > _hssT(HS.LAY_S)) { if (q) hsTa.splice(hsTa.indexOf(q), 1); B.act = 'lift'; B.ln = 0; return; }
   B.fl = q.x < f.x; if (q.ph !== 'san') return;
   B.bmp = B.bmp || new Map(); for (const o of [...fighters.filter(o => o.team !== f.team && !o.dead && o.hp > 0 && !_sdGone(o)), ..._summonFoes(f.team)]) { if (Math.hypot(o.x - f.x, o.y - f.y) > f.size * 1.15 + (o.size || 20) + 8) continue;
-    if (!B.da && !_hssNo(o) && !_ccChan(o)) { B.da = true; _hssSet(B, 'bench'); B.x0 = x; B.e = o; B.ex = o.x; B.ey = o.y; o._hssHeld = f; o.vx = o.vy = 0; B.c = 0; B.dir = f.x < W / 2 ? 1 : -1; playSample('hss_light', 1.0); _hssTxt(f, HS_KG[o.type] || HS_KG0[(o.type.length + o.type.charCodeAt(0)) % HS_KG0.length], 0, true, _hssT(1.45)); return; }
+    if (!B.da && !_hssNo(o) && !_ccChan(o)) { B.da = true; _hssSet(B, 'bench'); B.x0 = x; B.e = o; B.ex = o.x; B.ey = o.y; o._hssHeld = f; o.vx = o.vy = 0; B.c = 0; B.dir = f.x < W / 2 ? 1 : -1; playSample('hss_light', 1.0); _hssTxt(f, (o.dogeBuffed && '700KG OF WOW') || HS_KG[o.type] || HS_KG0[(o.type.length + o.type.charCodeAt(0)) % HS_KG0.length], 0, true, _hssT(1.45)); return; }
     if (tick - (B.bmp.get(o) ?? -999) > _hssT(0.9)) { B.bmp.set(o, tick); _hssDmg(f, o, HS.BUMP); playSample('hit_light', 0.5); } }
   if (Math.hypot(q.x - f.x, q.y - f.y - f.size * 0.6) < f.size * 0.95) { hsTa.splice(hsTa.indexOf(q), 1); playSample('hss_clank', 0.9); addShake(4, 5); hsFx.push({ k: 'bui', x: q.x, y: q.y, s: f.size * 0.8, t: 0, T: _hssT(0.4), sd: ++hsSeq }); B.sq = 9; B.ln = 0; _hssSet(B, 'lift'); } }
 // ⭐ địch làm tạ: nằm vắt ngang 2 nắm tay, đẩy vai 3 cái trong ~2 phách rưỡi rồi ném vào tường (cả màn ≤1.45s)
@@ -202,12 +202,21 @@ function _hssCan(q, x, y) { const u = q.t / q.T, t = q.t / _egTps(), n = 17, em 
   ctx.save(); ctx.translate(x, y); ctx.scale(z, z); ctx.globalAlpha = u < 0.86 ? 1 : (1 - u) / 0.14; const v = (a, b, c, d, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(a, b, c, d, r); else ctx.rect(a, b, c, d); };
   const G = ctx.createLinearGradient(0, -h / 2, 0, h / 2); G.addColorStop(0, '#f4f2f8'); G.addColorStop(0.5, '#a9a6b8'); G.addColorStop(1, '#6d6a7e'); v(-w / 2 - 5, -h / 2 - 4, w + 10, h + 8, 6); ctx.fillStyle = '#170d1c'; ctx.fill(); v(-w / 2 - 3, -h / 2 - 2, w + 6, h + 4, 5); ctx.fillStyle = G; ctx.fill(); v(-w / 2, -h / 2 + 1, w, h - 2, 3); ctx.fillStyle = '#0d1f14'; ctx.fill();
   ctx.font = PXF(n); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; const mau = t < 0.34 ? '#ffd34d' : '#8dff6a'; const A = ctx.globalAlpha; ctx.globalAlpha = A * 0.2; ctx.strokeStyle = mau; ctx.lineWidth = 4; ctx.strokeText(s, 0, 1.5); ctx.globalAlpha = A; ctx.fillStyle = mau; ctx.fillText(s, 0, 1.5); ctx.restore(); }
-// 🏋️ đếm rep = đòn tạ dưới chân: cứ 3 rep lắp thêm 1 cặp bánh, số ở giữa
-const HS_BANH = ['#e8433a', '#3b7be0', '#f3c22d', '#3fae5a', '#f2eef7'];
-function _hssDon(f, B) { const x = f.x, y = _footY(f) + 11, c = Math.min(10, Math.floor(B.reps / 3)), giua = 21, bw = 4.4, z = 1 + 0.10 * B.pop / 7, moi = B.reps % 3 === 0 && B.reps <= 30 ? B.pop / 7 : 0; ctx.save(); ctx.translate(x, y); ctx.scale(z, z);
-  const dai = giua + c * bw + 7; ctx.fillStyle = '#170d1c'; ctx.fillRect(-dai - 1, -3, dai * 2 + 2, 6); ctx.fillStyle = '#c9c6d6'; ctx.fillRect(-dai, -2, dai * 2, 4); ctx.fillStyle = '#ffffff'; ctx.fillRect(-dai, -2, dai * 2, 1.3);
-  for (let i = 0; i < c; i++) for (const d of [-1, 1]) { const h = 17 - (i % 5) * 1.7, X = d * (giua + (i + 0.5) * bw + (i === c - 1 ? moi * 12 : 0)), m = HS_BANH[i % 5]; ctx.fillStyle = '#170d1c'; ctx.fillRect(X - bw / 2 - 0.7, -h / 2 - 1.2, bw + 1.4, h + 2.4); ctx.fillStyle = m; ctx.fillRect(X - bw / 2 + 0.2, -h / 2, bw - 0.4, h); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(X - bw / 2 + 0.2, -h / 2, bw - 0.4, h * 0.22); }
-  _hssNoi(String(B.reps), 0, -0.5, 19 * (1 + 0.25 * B.pop / 7), B.ph, 9, { a: 1, nhip: 0 }); ctx.restore(); }
+// 🏋️ THANH BIẾN HÌNH dưới chân (anh 31/12 "gọn gàng dễ nhìn dễ hiểu, đến mốc biến hình thì phải theo dạng fill đầy"): hình đòn tạ, ruột nạp đầy dần theo số cái nâng tới lần biến hình kế.
+//    Đầy = chớp sáng rồi biến hình, sang phase mới nạp lại từ 0 · phase 3 đầy sẵn, ghi MAX. Không số, không bánh nhiều màu.
+const HS_NAP = [null, ['#4fa8ff', '#a9dcff'], ['#ff9d1c', '#ffe072'], ['#f2351d', '#ff8a5c']];
+function _hssDon(f, B) { const up = B.act === 'up', ph = up ? B.ph - 1 : B.ph, k = up || ph === 3 ? 1 : ph === 1 ? B.reps / HS.R2 : (B.reps - HS.R2) / (HS.R3 - HS.R2), dich = Math.max(0, Math.min(1, k));
+  if (B.napP !== ph) { B.napP = ph; if (ph < 3) B.nap = 0; } B.nap = (B.nap || 0) + (dich - (B.nap || 0)) * 0.25; if (dich - B.nap < 0.004) B.nap = dich;
+  const w = f.size * HP_BAR_W, h = 9, C = HS_NAP[ph], day = dich >= 1 && ph < 3, z = 1 + 0.06 * B.pop / 7; ctx.save(); ctx.translate(f.x, _footY(f) + 11); ctx.scale(z, z);
+  const v = (x, y, a, b, r) => { ctx.beginPath(); ctx.roundRect(x, y, a, b, r); ctx.fill(); }, tam = [[w / 2 + 2, 5, 21], [w / 2 + 8, 4, 14]];   // mỗi đầu 2 bánh sắt: to trong, nhỏ ngoài
+  ctx.fillStyle = '#0a0c14'; v(-w / 2 - 15.5, -3, w + 31, 6, 2); for (const d of [-1, 1]) for (const [x, a, b] of tam) v(d > 0 ? x - 1.6 : -x - a - 1.6, -b / 2 - 1.6, a + 3.2, b + 3.2, 2.6);
+  ctx.fillStyle = '#d9d6e4'; v(-w / 2 - 14, -1.5, w + 28, 3, 1.5); for (const d of [-1, 1]) for (const [x, a, b] of tam) v(d > 0 ? x : -x - a, -b / 2, a, b, 1.6);
+  ctx.fillStyle = '#0a0c14'; v(-w / 2 - 1.6, -h / 2 - 1.6, w + 3.2, h + 3.2, 3); ctx.fillStyle = '#3b4054'; ctx.fillRect(-w / 2, -h / 2, w, h);
+  const fw = w * B.nap; if (fw > 0.5) { const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, C[1]); g.addColorStop(0.5, C[0]); g.addColorStop(1, C[0]); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, fw, h);
+    if (B.pop > 0 && ph < 3 && !day) { ctx.fillStyle = `rgba(255,255,255,${0.75 * B.pop / 7})`; ctx.fillRect(-w / 2 + Math.max(0, fw - 7), -h / 2, Math.min(7, fw), h); }   // mép vừa nạp thêm loé trắng
+    if (day) { ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.35 * Math.sin(tick * 0.55)})`; ctx.fillRect(-w / 2, -h / 2, w, h); } }   // đầy: chớp, sắp biến hình
+  if (ph === 3) { ctx.font = PXF(8); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 2.6; ctx.strokeStyle = '#0a0c14'; ctx.strokeText('MAX', 0.5, 0.8); ctx.fillStyle = '#ffffff'; ctx.fillText('MAX', 0.5, 0.8); }
+  ctx.restore(); }
 function _hssDrawOver() { const G = _hssGl();
   for (const q of hsTa) if (q.ph !== 'san') { if (q.vet) for (let i = q.vet.length - 1; i > 0; i--) { const v = q.vet[i]; ctx.save(); ctx.globalAlpha = 0.34 * (1 - i / q.vet.length); _hssVeTa({ don: q.don, x: v[0], s: q.s * (1 - i * 0.03) }, v[1], v[2]); ctx.restore(); } _hssVeTa(q, q.y, q.rot); }   // vệt nhoè của tạ đang bay
   if (G) for (const q of hsFx) { const k = q.t / q.T;

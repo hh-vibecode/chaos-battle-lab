@@ -521,7 +521,7 @@ class Fighter {
     this.rageFlash=Math.max(0,this.rageFlash-1);
     this.dogeTransformFlash=Math.max(0,this.dogeTransformFlash-1);
     if(this.type==='doge') _dogeTick(this);   // 🐕 timer hoạt ảnh biến hình / lấy đà đấm / xì hơi
-    if(this.type==='doge' && this.dogeBuffed && !this.dead){
+    if(this.type==='doge' && this.dogeBuffed && !this.dead && !this._hssHeld && !this._hssFly){   // 🏋️ đang bị Huss Cat bê / ném: đồng hồ dừng, không xẹp ngay trên tay
       this._dogeBuffTimer=Math.max(0,(this._dogeBuffTimer||0)-1);
       if(this._dogeBuffTimer<=0) this._dogeRevert();
     }
@@ -7387,7 +7387,7 @@ class Fighter {
     const br=bh/2; // pill border radius
 
     // Doge: thanh đếm 0-5 đòn ăn được trước lúc biến hình; đang biến hình thì đổi thành đếm ngược 10s
-    if(this.type==='doge'){ if(this.dogeBuffed) _gaugePaint(this,(this._dogeBuffTimer||0)/600,'#ff5252','#ffdd00'); else _gaugePaint(this,(this._dogeHitCount||0)/5,'#ff6600','#ffdd00'); }
+    if(this.type==='doge' && !this._hssHeld){ if(this.dogeBuffed) _gaugePaint(this,(this._dogeBuffTimer||0)/600,'#ff5252','#ffdd00'); else _gaugePaint(this,(this._dogeHitCount||0)/5,'#ff6600','#ffdd00'); }
     // 😾 GRUMPY CAT: thanh nộ DƯỚI thanh máu
     if(this.type==='grumpycat') _gaugePaint(this,(this._rage||0)/100,'#ff9800','#ff1744',this._rageActive?0.3+0.3*Math.sin(tick*0.5):0);
     // 💚 FAN BATTLE: số mạng còn lại hiện thành mấy trái tim nhỏ ngay trên thanh máu
