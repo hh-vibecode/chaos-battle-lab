@@ -18,8 +18,9 @@ const BL_SIT = {
   husscat: [
     { when: (e, b) => b._hssHeld === e, say: ['am i a dumbbell now', 'pls put me down', 'how much do i weigh'], red: ['🤬🏋️ I AM NOT GYM EQUIPMENT', '😭⬇️ PUT ME DOWN RIGHT NOW'] },
     { when: e => !!e._hs && e._hs.act === 'flop', say: ['did the dumbbell just win', 'r u ok down there'], red: ['😂🏋️ LOST TO HIS OWN DUMBBELL'] },
-    { when: e => !!e._hs && e._hs.act === 'fetch', say: ['did u drop something', 'dont throw it if u need it'], red: ['🙄🏃 GO FETCH UR DUMBBELL'] },
-    { when: e => !!e._hs && e._hs.ph === 3, say: ['when did u get so big', 'ur legs did not come with u', 'pls stop dropping that'], red: ['🤬🔊 STOP SLAMMING THE WEIGHTS', '😡🦵 TRAIN UR LEGS'] },
+    { when: e => !!e._hs && e._hs.act === 'lay', say: ['did u drop something', 'dont throw it if u need it'], red: ['🙄🏃 GO FETCH UR BARBELL'] },
+    { when: e => !!e._hs && e._hs.act === 'cho', say: ['is that a boomerang', 'why did it come back'], red: ['🤨🪃 DUMBBELLS DO NOT DO THAT'] },
+    { when: e => !!e._hs && e._hs.ph === 3, say: ['when did u get so big', 'ur legs did not come with u', 'pls stop dropping that'], red: ['🤬🔊 STOP THROWING THE WEIGHTS', '😡🦵 TRAIN UR LEGS'] },
     { when: e => !!e._hs && e._hs.ph === 2, say: ['r u getting bigger', 'u were smaller 5 seconds ago'] },
   ],
   willemdafoe: [
