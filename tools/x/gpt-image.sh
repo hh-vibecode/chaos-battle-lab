@@ -29,9 +29,14 @@ codex="${CODEX_BIN:-}"
 for c in /d/tools/codex-cli/pkg/bin/codex.exe "$HOME/.codex-cli/pkg/bin/codex.exe"; do if [[ -z "$codex" && -x "$c" ]]; then codex="$c"; fi; done
 if [[ -z "$codex" ]]; then codex="$(command -v codex || true)"; fi
 if [[ -z "$codex" ]]; then echo "gpt-image: chưa cài codex (Mac: brew install codex · PC: D:/tools/codex-cli/pkg/bin/codex.exe, gói đủ codex-package)" >&2; exit 127; fi
-# PC: dữ liệu Codex (đăng nhập + ảnh vẽ ra) để ở D:/tools/codex-home (ổ C gần đầy, chuyển 9/11/2026)
-if [[ -z "${CODEX_HOME:-}" && -d /d/tools/codex-home ]]; then export CODEX_HOME="D:/tools/codex-home"; fi
-codex_home_u="${CODEX_HOME:-$HOME/.codex}"; if command -v cygpath >/dev/null 2>&1; then codex_home_u="$(cygpath -u "$codex_home_u")"; fi
+# (31/12/2026) 2 TÀI KHOẢN ChatGPT, mỗi tài khoản 1 thư mục riêng; tài khoản 2 (gói Plus) dùng trước, hết lượt thì tự sang tài khoản 1.
+# PC: D:/tools/codex-home-2 → D:/tools/codex-home · Mac: ~/.codex-2 → ~/.codex. Đặt sẵn CODEX_HOME = chỉ dùng đúng tài khoản đó.
+# Đăng nhập tài khoản 2 trên máy mới (1 lần, KHÔNG chép auth.json giữa 2 máy): mkdir -p ~/.codex-2 && CODEX_HOME=~/.codex-2 codex login --device-auth
+homes=()
+if [[ -n "${CODEX_HOME:-}" ]]; then homes=("$CODEX_HOME")
+elif [[ -d /d/tools ]]; then for h in D:/tools/codex-home-2 D:/tools/codex-home; do if [[ -f "$h/auth.json" ]]; then homes+=("$h"); fi; done
+elif [[ -f "$HOME/.codex-2/auth.json" ]]; then homes=("$HOME/.codex-2" "$HOME/.codex"); fi
+if [[ -z "${homes[*]:-}" ]]; then homes=("$HOME/.codex"); fi
 
 topath() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }   # exe Windows không hiểu /c/...
 abs() { (cd "$(dirname "$1")" && echo "$(pwd)/$(basename "$1")"); }
@@ -69,6 +74,9 @@ Requirements:
 t0=$(date +%s)
 # Codex tự lưu ảnh vào ~/.codex/generated_images/<session id>/ (Windows chạy chế độ chỉ đọc → không bắt nó ghi file) → lấy ảnh mới nhất ở đó
 ve() { "$codex" exec --skip-git-repo-check -s workspace-write "$@" -c model_reasoning_effort="$effort" -C "$(topath "$workdir")" "$full_prompt" ${img_args[@]+"${img_args[@]}"} </dev/null >"$log" 2>&1 || true; }
+img=""
+for h in "${homes[@]}"; do
+export CODEX_HOME="$h"; codex_home_u="$h"; if command -v cygpath >/dev/null 2>&1; then codex_home_u="$(cygpath -u "$h")"; fi
 ve
 # (18/12) Codex tự đổi model mặc định sang loại gói ChatGPT không dùng được → vẽ lại bằng model chạy được (đổi bằng CODEX_MODEL)
 if grep -q "model is not supported" "$log"; then ve -m "${CODEX_MODEL:-gpt-6-luna}"; fi
@@ -76,6 +84,9 @@ sid="$(grep -m1 -oE 'session id: [0-9a-f-]+' "$log" | sed 's/session id: //' || 
 gen="$codex_home_u/generated_images/$sid"
 img=""; [[ -n "$sid" && -d "$gen" ]] && img="$(ls -t "$gen"/*.png 2>/dev/null | head -n 1 || true)"
 [[ -n "$img" ]] || img="$(ls -t "$workdir"/*.png 2>/dev/null | head -n 1 || true)"
+if [[ -n "$img" ]] || ! grep -qi "usage limit" "$log"; then break; fi
+echo "gpt-image: tài khoản $(basename "$h") hết lượt → thử tài khoản kế" >&2
+done
 if [[ -z "$img" || ! -f "$img" ]]; then
   echo "gpt-image: không ra ảnh (hết quota / bị từ chối nội dung / lỗi mạng?). 30 dòng cuối log:" >&2; tail -n 30 "$log" >&2; echo "(log: $log)" >&2; exit 1
 fi
