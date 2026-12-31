@@ -26,6 +26,14 @@
   (anh chạy `D:\tools\hoan-tat-chuyen-o-D.cmd` sau khi đóng VS Code — chép nốt, xoá bản ổ C, tạo lối tắt) → mở VS Code / lịch sử chat Claude theo đường dẫn Desktop như cũ.
   Công cụ cài thêm ở `D:\tools\` (codex-cli, codex-home, yt-dlp + deno). File lớn (video, ảnh nháp) KHÔNG để ổ C.
 
+## 🏋️ Huss Huss Huss Cat (`husscat`, 31/12/2026) — `js/husscat.js` (`HS` / `_hss*`)
+- 1 con lớn dần 3 phase (anh: KHÔNG phải 3 con khác nhau). Mỗi tiếng HUSS = 1 rep, đếm dưới chân; 15 rep lên phase 2, 27 rep lên phase 3. Cỡ ×1 → ×1.24 → ×1.56 (`HS.SC`). Choáng thì không tập được.
+- Phase 1 còi (ảnh gốc từ clip): HUSS x3 → tạ kéo cả người xoay vòng bay vào địch 35, té sấp. Phase 2: ném tạ 80 + văng, chạy lon ton nhặt lại, húc 25. Phase 3: tạ thanh theo nhạc HUSS PHONK (129.8 BPM), phách 4 đập sàn 65.
+- ⭐ Điểm nhấn: phase 3 mỗi 4.6s nhấc địch đặt lên đòn làm TẠ, cuốn 3 cái (20 mỗi cái, LIGHT WEIGHT BABY) + nhãn cân nặng đùa theo từng meme (`HS_KG`, meme mới thêm 1 dòng), ném vào tường 120.
+- Hình phase 2 + 3: 2 tấm 4 dáng GPT vẽ theo hình anh duyệt, cắt bằng `tools/x/husscat-khung.py`. Ghép tay chân bằng code đã bỏ (anh: "mất công quá", "vẽ luôn đi cho lẹ").
+- Đo 31/12: 1077 rồi 1275 dame / 25s với Pop Cat bất tử; thua Huh Cat 0/4 nhưng sát (còn 15, 80, 80, 360 máu). Mọi con số là Claude tự đặt.
+- LeSunshine: bỏ tiếng + chữ HUSS, thay bằng tiếng giày rít sàn (`lb_squeak`).
+
 ## 🪨 Sân đấu mới (30/10/2026) — sân đá tím lơ lửng kiểu TFT + nền trời vũ trụ
 - Nền ngoài sân: `_skyDraw` (trời tím than + tinh vân bake sẵn; sao lấp lánh + sao băng tính theo `tick`). Sân: `_floorBuild/_floorDraw` (mặt sân + gờ + khối đá đảo bay + pha lê góc), viền nạm: `_buildArenaEdge` (vạch line + hạt đá quý).
 - ⚠️ **KHÔNG BAO GIỜ tô 1 màu phẳng `PAPER_BG` để "xoá"/"khoét" sàn** (sàn có hoạ tiết → lộ mảng). Dùng:
@@ -167,7 +175,7 @@
   Đuôi `LC_TAIL` (ngắn, chỉ nhỉnh hơn chân sau) + khúc thân lặp `LC_BODY` cắt từ 1 ảnh GPT nhìn từ trên xuống; thân gầy 15% (`LC_BODY_K=0.85`); lát ở khúc cua nới rộng theo độ gắt (hết răng lược). Tiếng cắn `lc_chomp`. Info: "Nokia 1280 called. It wants its snake back."
 
 ## ☀️ LeSunshine (`lebronsunshine`, 12/11/2026) — khối `LB_*` / `_lb*` trong js/game.js
-- ✅ (anh 30/11) vs TROLL FACE: bị NUỐT = CC CỨNG, ngắt hết (chài bóng / đập / úp rổ); trong bụng tới lượt chiêu thì CHỈ còn tiếng `lb_huss` + chữ HUSS văng ra từ MIỆNG Troll Face (`lbFx` huss có `m`). Bị NHỔ thì bay thẳng tới khi ĐẬP TƯỜNG (mọi meme: nhánh `_tfSpitT` xét đầu tiên trong moveLogic, không doAbility lúc bay, chốt 240 nhịp thay 45), cả 2 đều vào `_hardCC`.
+- ✅ (anh 30/11) vs TROLL FACE: bị NUỐT = CC CỨNG, ngắt hết (chài bóng / đập / úp rổ); trong bụng tới lượt chiêu thì CHỈ còn tiếng bóng nảy (31/12: tiếng + chữ HUSS đã trả cho Huss Cat). Bị NHỔ thì bay thẳng tới khi ĐẬP TƯỜNG (mọi meme: nhánh `_tfSpitT` xét đầu tiên trong moveLogic, không doAbility lúc bay, chốt 240 nhịp thay 45), cả 2 đều vào `_hardCC`.
   Đang bay lên ÚP RỔ (`_lbLeap`) thì Troll Face KHÔNG nuốt được → cú úp rổ gây dame trước. Dạng MẶT TRỜI giữ như cũ (bị nuốt vẫn đốt, nhổ ra không bay). Troll Face: ngậm 1.5s (trước 2s), hồi nuốt 3.5s (trước 4s) cho trận nhanh hơn.
   Trận Troll Face vs LeSunshine quay lại seed 8 → Lô 29-11.
 - Thường: nửa người cầu thủ ném bóng (ảnh GPT `LB_THROW`, hoạt cảnh lấy đà/bật tới bằng code) · bóng trúng 3 lần → mặt meme (`LB_FACE`) gom sáng 0.9s → loé trắng (`LB_FLARE` nền đen, cộng sáng) → địch loá 2.5s, CHỈ có tiếng hiệu ứng

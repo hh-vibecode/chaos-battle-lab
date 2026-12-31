@@ -11,6 +11,7 @@ const CV_FORCE_CD=300, CV_FORCE_HOLD=60, CV_FORCE_SPD=1.35, CV_SLOW=0.0005;   //
 const CV_SYS=[
   {arr:()=>cdvLobs,         dmg:o=>o.dmg, r:o=>o.r, pos:o=>({x:o.x, y:o.y-Math.sin(o.t/o.T*Math.PI)*o.h})},   // 🌱 quả thanh long băng của Crazy Dave Cat
   {arr:()=>stvShots,         dmg:o=>o.dmg||STV_PEARL_DMG},   // ⛏️ tên / ngọc Ender / khối ném của Steve
+  {arr:()=>hsTa, ok:o=>o.ph==='fly', dmg:()=>HS.DMG2, r:o=>o.r},   // 🏋️ tạ ném của Huss Cat
   {arr:()=>cnPans,          dmg:()=>CN_PAN_DMG},
   {arr:()=>gdQi,            dmg:o=>o.dmg, r:o=>o.r, ang:o=>o.a},
   {arr:()=>lbBalls,         dmg:()=>LB_BALL_DMG, r:o=>o.r},   // 🏀 bóng rổ LeSunshine   // ⚔️ kiếm khí Gundam đỏ (Mechanic Cat mẫu 2)

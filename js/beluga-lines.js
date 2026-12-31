@@ -15,6 +15,13 @@ const BL_SIT = {
     { when: () => _dlN.k > 0.2, say: ['why did the shark leave', 'the water is looking at me', 'how deep is this'], red: ['😱🌊 THERE IS SOMETHING UNDER ME'] },
     { when: () => dlTua.length > 0, say: ['why does the drool have arms', 'who is slapping me'], red: ['🤬🐙 STOP SLAPPING ME'] },
   ],
+  husscat: [
+    { when: (e, b) => b._hssHeld === e, say: ['am i a dumbbell now', 'pls put me down', 'how much do i weigh'], red: ['🤬🏋️ I AM NOT GYM EQUIPMENT', '😭⬇️ PUT ME DOWN RIGHT NOW'] },
+    { when: e => !!e._hs && e._hs.act === 'flop', say: ['did the dumbbell just win', 'r u ok down there'], red: ['😂🏋️ LOST TO HIS OWN DUMBBELL'] },
+    { when: e => !!e._hs && e._hs.act === 'fetch', say: ['did u drop something', 'dont throw it if u need it'], red: ['🙄🏃 GO FETCH UR DUMBBELL'] },
+    { when: e => !!e._hs && e._hs.ph === 3, say: ['when did u get so big', 'ur legs did not come with u', 'pls stop dropping that'], red: ['🤬🔊 STOP SLAMMING THE WEIGHTS', '😡🦵 TRAIN UR LEGS'] },
+    { when: e => !!e._hs && e._hs.ph === 2, say: ['r u getting bigger', 'u were smaller 5 seconds ago'] },
+  ],
   willemdafoe: [
     { when: e => wdEv.some(q => q.f === e && q.k === 'tau' && q.ra > 0), say: ['why is there a green cat with a gun', 'did that cat just come out of a rocket'], red: ['🤬👽 WHO GAVE THE ALIEN A GUN'] },
     { when: e => wdEv.some(q => q.f === e && q.k === 'mat' && q.t > 40), say: ['the sky is looking at me', 'can u ask the sky to blink'], red: ['😱👁️ TELL THE SKY TO STOP STARING'] },
@@ -108,6 +115,7 @@ function _blRedPick(b, e) {
   const fr = arr.filter(x => !u.has(x)); if (!fr.length) return null; const x = fr[Math.floor(Math.random() * fr.length)]; u.add(x); return x; }
 
 const BL_RED = {
+  husscat: ['😤💨 STOP BREATHING SO LOUD', '🤬🏋️ THIS IS NOT A GYM', '🙄💧 WIPE UR CHIN FIRST'],
   willemdafoe: ['😡☝️ THERE IS NOTHING UP THERE', '🤡🙄 even his own sky hates him', '💢😱 U BRING BAD LUCK MISTER'],
   sungjinchad: ['😡🕶️ TURN AROUND AND FIGHT', '🤡📉 fake aura detected', '💢🧍 STANDING IS NOT A SKILL'],
   popcat: ['🤡💀 ur whole moveset is opening ur mouth', '😤👄 pop pop pop shut UP', '🤮💢 mouth breather gameplay fr'],

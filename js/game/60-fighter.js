@@ -369,6 +369,7 @@ class Fighter {
     if(this.type==='crazydavecat') _cdvTick(this);   // 🍳 mặt trời rơi · mua cây · gõ nồi (js/crazydavecat.js)
     if(this.type==='unchillguy') _ucTick(this);   // 🐺 Chill Guy dậm đất hoá chaos · cào · tốc biến · CRASHOUT (js/unchillguy.js)
     if(this.type==='lasercat') _lzTick(this);   // 🔴 nạp 2s → 2 tia zigzag từ mắt (js/lasercat.js)
+    if(this.type==='husscat') _hssTick(this);   // 🏋️ mỗi HUSS 1 rep, 3 phase (js/husscat.js)
     if(this.type==='willemdafoe') _wdTick(this);   // 😱 nhìn lên → sự kiện khủng bố (js/willemdafoe.js)
     if(this.type==='sungjinchad') _sjTick(this);   // 🕶️ farm aura · Arise · lãnh địa (js/sungjinchad.js)
     if(this.type==='berserkcat') _bkgTick(this);   // 😾🗡️ mỗi 6s cắm kiếm gầm 2s: kéo địch, hồi máu (js/berserk-gam.js)
@@ -1256,6 +1257,7 @@ class Fighter {
     if(this.type==='chiyochichi' && !(this._entryTimer>0)){ _cySwim(this); return; }   // (anh 20/12: đang nhập trận thì đứng như meme khác, không bơi vọt ra giữa sân) 🟡🏊 bơi trong sân: 2 tay phẩy đẩy người trôi, không bao giờ chạm cạnh (js/chiyochichi.js)
     if(this.type==='crazydavecat') _cdvSteer(this);   // 🍳 chạy đi nhặt mặt trời
     if(this.type==='unchillguy'){ if(_ucMove(this)){ this.vx=0; this.vy=0; return; } _ucSteer(this); }   // 🐺 mở trận / tốc biến / CRASHOUT: _ucTick tự lo vị trí · còn lại áp sát địch
+    if(this.type==='husscat'){ if(_hssMove(this)){ this.vx=0; this.vy=0; return; } _hssSteer(this); }   // 🏋️ xoay theo tạ / nâng / ném: tự lo vị trí · còn lại áp sát địch, chạy nhặt tạ
     if(this.type==='willemdafoe'){ const m=_wdMove(this); if(m===1){ this.vx*=0.6; this.vy*=0.6; } if(m===2){ this.x+=this.vx; this.y+=this.vy; } if(m) return; }   // 😱 đang nhìn lên: chôn chân · 2 = chạy khỏi vùng đỏ
     if(this.type==='sungjinchad' && _sjMove(this)){ this.vx=0; this.vy=0; return; }   // 🕶️ tự bước giật theo phách nhạc
     if(this.type==='berserkcat' && _bkgOn(this)){ this.vx=0; this.vy=0; return; }   // 🗡️ đang gầm: đứng tại chỗ
@@ -1921,6 +1923,7 @@ class Fighter {
     if(this.type==='crazydavecat') return;   // 🍳 cây đánh hộ (_cdvPlantTick), Dave chỉ gõ nồi khi chạm
     if(this.type==='unchillguy') return;   // 🐺 đánh bằng _ucTick
     if(this.type==='lasercat') return;   // 🔴 chỉ bắn laser bằng _lzTick
+    if(this.type==='husscat') return;   // 🏋️ đánh bằng _hssTick
     if(this.type==='willemdafoe') return;   // 😱 đánh bằng _wdTick
     if(this.type==='sungjinchad') return;   // 🕶️ không tự đánh: bóng đánh thay
     if(this.type==='floppa') return;   // 🐈 đòn chạm / Fury đánh bằng _fpTick
@@ -5063,6 +5066,8 @@ class Fighter {
     if(this.type==='jotarocat'){ const _jp=_jtPose(this); if(_jp){ scaleX*=_jp[0]; scaleY*=_jp[1]; offX+=_jp[2]; offY+=_jp[3]; rotation+=_jp[4]; } }   // ⭐ ưỡn người lúc hô · chúi tới lúc lướt / đấm
     if(this._jtFly) rotation+=this._jtFly.rot||0;   // ⭐ bị Star Platinum đấm bay: lộn vòng
     if(this.type==='lasercat'){ const _lq=_lzPose(this); if(_lq){ scaleX*=_lq[0]; scaleY*=_lq[1]; offX+=_lq[2]; offY+=_lq[3]; rotation+=_lq[4]; } }   // 🔴 gồng nạp · giật lùi rồi chúi về phía địch lúc bắn
+    if(this.type==='husscat'){ const _hq=_hssPose(this); if(_hq){ scaleX*=_hq[0]; scaleY*=_hq[1]; offX+=_hq[2]; offY+=_hq[3]; rotation+=_hq[4]; } }   // 🏋️ nhún theo rep · xoay theo tạ · té
+    if(this._hssHeld||this._hssFly) rotation+=_hssHeldRot(this);   // 🏋️ đang bị Huss Cat đem làm tạ / ném vào tường
     if(this.type==='willemdafoe'){ const _wq=_wdPose(this); if(_wq){ scaleX*=_wq[0]; scaleY*=_wq[1]; offX+=_wq[2]; offY+=_wq[3]; rotation+=_wq[4]; } }   // 😱 run, rướn cổ
     if(this.type==='sungjinchad'){ const _sq=_sjPose(this); if(_sq){ scaleX*=_sq[0]; scaleY*=_sq[1]; offX+=_sq[2]; offY+=_sq[3]; rotation+=_sq[4]; } }   // 🕶️ đổi dáng · liếc · phẩy tay · quê
     if(this.type==='floppa'){ const _fq=_fpPose(this); if(_fq){ scaleX*=_fq[0]; scaleY*=_fq[1]; offX+=_fq[2]; offY+=_fq[3]; rotation+=_fq[4]; } }   // 🐈 chồm tát · cúi ăn · ngẩng meow
@@ -5138,6 +5143,7 @@ class Fighter {
     else if(this.type==='feuerkatze') this._fkLockFace=undefined;
     if(this.type==='samuraicheems' && this._smFaceAway && smCine && smCine.e) shouldFaceLeft = smCine.e.x > this.x;
     if(this.type==='samuraicheems' && this._jyFaceAway && jyEx && jyEx.e) shouldFaceLeft = jyEx.e.x > this.x;   // ⚔️ lướt xong: đứng quay LƯNG lại địch   // ⚔️ đứng quay LƯNG lại với địch
+    if(this.type==='husscat' && this._hs && this._hs.fl!=null) shouldFaceLeft=this._hs.fl;   // 🏋️ quay theo hướng vung / ném / chạy nhặt tạ
     if(this.type==='unchillguy' && this._uc && this._uc.fl!=null) shouldFaceLeft=this._uc.fl;   // 🐺 quay theo hướng lao / đòn đang ra
     if(this.type==='angrycat' && _acClinging(this)) shouldFaceLeft=this._ac.left;   // 😾 ảnh gốc có cột ở bên phải → bám tường TRÁI thì lật cho tay bám quay vào tường, tay giơ quay ra sân
     if(this.type==='scootercat'){ if(Math.abs(this.vx)>0.4) this._scFaceL=this.vx<0; if(this._scFaceL!==undefined) shouldFaceLeft=this._scFaceL; }   // 🛵 xe quay đầu theo hướng đang chạy, không theo địch
@@ -5681,6 +5687,7 @@ class Fighter {
     } else if(this.type==='mitten' && MT_IMG.idle.naturalWidth){ img=_mtFrame(this);   // ♟️ "dehydrated Mittens" (LEVY CHILL) · GRANDMASTER mắt đỏ
     } else if(this.type==='unchillguy' && UC_IMG.CHILL.naturalWidth){ img=_ucFrame(this);   // 🐺 Chill Guy thường → bóng mực → chaos
     } else if(this.type==='lasercat' && LZ_IMG.idle.naturalWidth){ img=_lzFrame(this);   // 🔴 mắt đỏ dần theo mức nạp
+    } else if(this.type==='husscat' && _hssFrame(this)){ img=_hssFrame(this);
     } else if(this.type==='willemdafoe' && _wdFrame(this)){ img=_wdFrame(this);
     } else if(this.type==='sungjinchad' && _sjFrame(this)){ img=_sjFrame(this);
     } else if(this.type==='floppa' && FP_IMG.idle.naturalWidth){ img=_fpFrame(this);   // 🐈 ảnh gốc: thường · há miệng (meow / ăn) · nhe nanh (đánh)
@@ -5890,7 +5897,7 @@ class Fighter {
       if(_FR_TYPES.has(this.type) && (this._frBites||0)>0 && !((img._frames||1)>1)) img=_frBloody(img,Math.min(6,this._frBites));
       if(this._cxDents && this._cxDents.length && !((img._frames||1)>1)) img=_cxDented(this,img);   // 🥊 bị Cat.exe húc lúc lag: mặt méo lõm + bầm   // 🩸 răng Friend dính máu + vụn thịt, càng cắn nhiều càng đẫm
       if(this._nlMorph){ const _mi=_nlMorphFrame(this); if(_mi) img=_mi; }   // 🫠 Larry đang bẹo hình / nặn thành meme khác (khung dựng mỗi nhịp)
-      const _avMul = (this.type==='willemdafoe' && img && img._wdv) ? WD.VIS : (this.type==='sungjinchad' && img && img._sjv) ? SJ.VIS*img._sjk : (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
+      const _avMul = (this.type==='husscat' && img && img._hsk) ? HS.VIS*img._hsk : (this.type==='willemdafoe' && img && img._wdv) ? WD.VIS : (this.type==='sungjinchad' && img && img._sjv) ? SJ.VIS*img._sjk : (this.type==='robbierotten' && _robWide(img)!==1) ? _robWide(img)   // 🎺 khung cười / cầm chuối rộng hơn → thân bằng khung đứng
                    : this.type==='crazydavecat' ? CDV_VIS   // 🍳 ảnh rộng vì cán nồi → phóng bù cho thân đúng cỡ
                    : (this.type==='unchillguy' && img && img._ucv) ? UC_VIS   // 🐺 khung chung chừa chỗ cho bờm / tay vươn → phóng bù
                    : this.type==='lasercat' ? LZ.VIS   // 🔴
@@ -7603,7 +7610,7 @@ class Fighter {
     // 💬 bong bóng thoại — vẽ cho MỌI nhân vật có this._cgSay (Chill Guy, Fine Dog...), xem _drawSayBubble()
     this._drawSayBubble(s);
     // VFX sao choáng (dùng chung mọi nhân vật gây stun) — vẽ SAU CÙNG (sau thanh máu) để không bao giờ bị đè che mất
-    const _fakeStun = !!this._dlVuc||!!this._swKen||((this._jtStopT||0)>0)||!!this._jtFly||((this._mwlTrance||0)>0)||((this._flatT||0)>0)||((this._popCoughT||0)>0)||((this._mlemFreezeT||0)>0)||(this._fkCough>0)||((this._cnCookT||0)>0)||((this._fkSaluteNow||0)>0)||(this.type==='germancat'&&this.germanSpeechTimer>0)||(this.type==='snoozecat'&&this.snoozeActive>0)||(this.type==='thevoid'&&this.stun<=10)||(this.type==='bananacat'&&(this._cryTimer||0)>0)||this._rrDanceT>0||_arIsChick(this)||_arIsStone(this);   // 🐔 đang là gà: không hiện sao choáng
+    const _fakeStun = !!this._hssHeld||!!this._hssFly||!!this._dlVuc||!!this._swKen||((this._jtStopT||0)>0)||!!this._jtFly||((this._mwlTrance||0)>0)||((this._flatT||0)>0)||((this._popCoughT||0)>0)||((this._mlemFreezeT||0)>0)||(this._fkCough>0)||((this._cnCookT||0)>0)||((this._fkSaluteNow||0)>0)||(this.type==='germancat'&&this.germanSpeechTimer>0)||(this.type==='snoozecat'&&this.snoozeActive>0)||(this.type==='thevoid'&&this.stun<=10)||(this.type==='bananacat'&&(this._cryTimer||0)>0)||this._rrDanceT>0||_arIsChick(this)||_arIsStone(this);   // 🐔 đang là gà: không hiện sao choáng
     if(this.stun>0 && !_fakeStun && STUN_VFX_IMG.complete && STUN_VFX_IMG.naturalWidth){
       const _stCols=STUN_VFX_IMG._cols, _stRows=STUN_VFX_IMG._rows, _stFrames=STUN_VFX_IMG._frames;
       const _stFw=STUN_VFX_IMG.naturalWidth/_stCols, _stFh=STUN_VFX_IMG.naturalHeight/_stRows;

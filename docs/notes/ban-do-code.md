@@ -10,9 +10,9 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 2: IDLE ANIMATIONS
 - 3: Custom effect images (Doge fire burst, Giga Chad crack)
 
-## [03-bang-meme.js](../../js/game/03-bang-meme.js) — 140 dòng
+## [03-bang-meme.js](../../js/game/03-bang-meme.js) — 141 dòng
 
-## [04-roster.js](../../js/game/04-roster.js) — 780 dòng
+## [04-roster.js](../../js/game/04-roster.js) — 781 dòng
 - 2: ROSTER (localStorage)
 - 120: ROSTER UI
 - 255: ADD CHAR MODAL
@@ -28,10 +28,10 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 146: 🏆 LEADERBOARD: thắng/thua/hoà theo từng nhân vật trong roster (lưu bền qua storage)
 - 155: 📝 UPDATE NOTE: nhật ký thay đổi hàng tuần, gắn với 1 nhân vật (avatar+tên tự kèm theo)
 
-## [07-am-thanh.js](../../js/game/07-am-thanh.js) — 816 dòng
+## [07-am-thanh.js](../../js/game/07-am-thanh.js) — 817 dòng
 - 2: SOUND ENGINE
 - 8: AUDIO SAMPLES
-- 645: ƯU TIÊN SOUND ULTIMATE: phát qua bus RIÊNG (không bị lặn theo _mixGain) + tự làm lặn tạm mọi sound khác trong lúc nó phát
+- 646: ƯU TIÊN SOUND ULTIMATE: phát qua bus RIÊNG (không bị lặn theo _mixGain) + tự làm lặn tạm mọi sound khác trong lúc nó phát
 
 ## [08-loi-game.js](../../js/game/08-loi-game.js) — 319 dòng
 - 2: GAME ENGINE
@@ -64,7 +64,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [17-droolingcat.js](../../js/game/17-droolingcat.js) — 272 dòng
 - 1: 🤤💧 DROOLING CAT — DÃI NHỎ TỪ MỒM, ĐỌNG THÀNH VŨNG NƯỚC (piranha → cá mập)
 
-## [17b-dl-duoi-nuoc.js](../../js/game/17b-dl-duoi-nuoc.js) — 209 dòng
+## [17b-dl-duoi-nuoc.js](../../js/game/17b-dl-duoi-nuoc.js) — 207 dòng
 - 1: 🦈🌊 DROOLING CATS — THỨ Ở DƯỚI NƯỚC (anh 30/12/2026)
 
 ## [18-wetcat.js](../../js/game/18-wetcat.js) — 109 dòng
@@ -118,15 +118,15 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [33-friend-eldritch.js](../../js/game/33-friend-eldritch.js) — 339 dòng
 - 1: 👁️ FRIEND - ELDRITCH APOCALYPSE (anh thiết kế 11/11)
 
-## [34-lesunshine.js](../../js/game/34-lesunshine.js) — 306 dòng
+## [34-lesunshine.js](../../js/game/34-lesunshine.js) — 300 dòng
 - 1: ☀️ LESUNSHINE — làm lại 12/11 theo anh
-- 49: 🏐 HUSS HUSS HUSS → ĐẬP BÓNG (anh 26/11, meme "in this town everybody goes out partying except me")
+- 49: 🏐 CHÀI BÓNG → ĐẬP BÓNG (anh 26/11)
 
 ## [35-saiyanmarmot-breadcat.js](../../js/game/35-saiyanmarmot-breadcat.js) — 494 dòng
 - 1: 🦫 SAIYAN MARMOT — "AAAAAAAH! Power level: through the wall."
 - 15: 🍞 BREAD CAT — "The Infinity Cosmic Power" (anh thiết kế 2/11/2026)
 
-## [36-catvader.js](../../js/game/36-catvader.js) — 177 dòng
+## [36-catvader.js](../../js/game/36-catvader.js) — 178 dòng
 - 1: ⚔️ CATVADER — THE FORCE: GIỮ ĐẠN GIỮA KHÔNG TRUNG
 
 ## [37-ninjacat-catexe.js](../../js/game/37-ninjacat-catexe.js) — 271 dòng
@@ -173,7 +173,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [50-flyingcat.js](../../js/game/50-flyingcat.js) — 698 dòng
 - 2: 🦅🛰️ FLYING CAT (làm lại) — 3 VỆ TINH
 
-## [51-chu-meme.js](../../js/game/51-chu-meme.js) — 407 dòng
+## [51-chu-meme.js](../../js/game/51-chu-meme.js) — 410 dòng
 
 ## [52-clappingcat.js](../../js/game/52-clappingcat.js) — 168 dòng
 - 1: 👏 CLAPPING CAT
@@ -185,7 +185,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 1: 🎹 PIANO CAT: chơi Rush E + phân tích cao độ (FFT) để bắn nốt
 - 48: 🕯️🐙 EVIL LARRY — NGHI LỄ HIẾN TẾ (anh 20/12: "nâng cấp vfx evil larry, tham khảo hiệu ứng hiến tế trong Cult of the Lamb")
 
-## [55-nen-troi-san.js](../../js/game/55-nen-troi-san.js) — 843 dòng
+## [55-nen-troi-san.js](../../js/game/55-nen-troi-san.js) — 844 dòng
 - 2: 🌌 NỀN TRỜI + 🪨 SÂN ĐÁ LƠ LỬNG (anh dựng lại 30/10, kiểu sân TFT)
 - 298: 🪨💥 SÀN VỠ RƠI XUỐNG VŨ TRỤ
 
@@ -207,7 +207,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 - 2: Gán VFX từ KHO (VFX Library) cho nhân vật theo TÊN
 - 222: Random Tournament: 2 panel 2 bên console (tên giải+season bên trái, info meme→CTA like/sub bên phải)
 
-## [60-fighter.js](../../js/game/60-fighter.js) — 7651 dòng
+## [60-fighter.js](../../js/game/60-fighter.js) — 7658 dòng
 
 ## [61-san-dau.js](../../js/game/61-san-dau.js) — 221 dòng
 - 48: ARENA
@@ -219,7 +219,7 @@ Code game = các mảnh `js/game/*.js` ghép theo thứ tự `js/game/parts.json
 ## [63-vs-intro.js](../../js/game/63-vs-intro.js) — 524 dòng
 - 2: VS INTRO
 
-## [64-vong-lap.js](../../js/game/64-vong-lap.js) — 4938 dòng
+## [64-vong-lap.js](../../js/game/64-vong-lap.js) — 4941 dòng
 
 ## [65-random-tournament.js](../../js/game/65-random-tournament.js) — 603 dòng
 - 35: 🎲 RANDOM TOURNAMENT (8 nhân vật random, tự chơi tới chung kết)

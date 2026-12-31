@@ -969,6 +969,7 @@ function loop(){
   _smnDrawCasts();  // 📖 vòng ma thuật + meme đang trồi lên (dưới meme)
   _mwlDrawUnder(); // 🦉 bóng đổ lúc bay · dấu chân cú
   _fdDraw();       // 🪨 vết vỡ sàn đá (Blender) — viền gãy, sóng chấn…
+  _hssDrawUnder();   // 🏋️ Huss Cat: tạ nằm trên sàn, bóng tạ bay, bụi
   _wdDrawUnder();   // 😱 Willem Dafoe: lỗ sàn, góc bị chém, bóng vật rơi, con mắt trời
   _gkDrawUnder();  // 😼🕳️ hố lõi đá sau khi bị nhổ lớp mặt sàn
   _stvDrawUnder(); // ⛏️ lỗ đào trên sàn · vũng dung nham · chân đèn hiệu
@@ -1068,6 +1069,7 @@ function loop(){
       _rfWorldTick();    // 👁️ Friend Raid: 2 tay bóng tối / chuyển phase / chiêu phase 2
       _mmWorldTick();    // 🦫 Saiyan Marmot: giữ / bắn bay / ghim tường / văng khỏi sàn — chốt vị trí SAU va chạm thân
       _cdvWorldTick();   // 🍳 mặt trời · cây · nấm nổ · mép mảng sàn 60% (SAU mọi lực đẩy)
+      _hssWorldTick();   // 🏋️ tạ bay / rơi · địch bị đem làm tạ / ném vào tường
       _wdWorldTick();    // 😱 6 sự kiện khủng bố + chặn không đứng trên chỗ mất sàn
       _mkWorldTick();    // 📡 Morse chúa tể: ghim đầu ở mép sàn + dấu Morse chạy / chạm địch
       _fkHoGhim();       // 😷 quân triệu hồi đang ho: đứng tại chỗ, rung theo cơn ho
@@ -1076,7 +1078,7 @@ function loop(){
       _gameTickAccum -= 1;
     }
     _lzDrawUnder(); _swDrawUnder();   // 🔴 đoạn tia Laser Cat vòng sau lưng: vẽ SAU khi cập nhật vị trí, NGAY TRƯỚC nhân vật (vẽ sớm hơn là lệch khỏi góc nối)
-    (fighters.some(f=>f._mk||f._uc) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk&&!_ucFront(f)),fighters.filter(f=>_ucFront(f))) : fighters).forEach(f=>f.draw());   // 🐺 Unchill Guy đang ra đòn: vẽ nổi trên địch   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
+    (fighters.some(f=>f._mk||f._uc||f._hssHeld) ? fighters.filter(f=>f._mk).concat(fighters.filter(f=>!f._mk&&!_ucFront(f)&&!f._hssHeld),fighters.filter(f=>_ucFront(f)||f._hssHeld)) : fighters).forEach(f=>f.draw());   // 🐺 Unchill Guy đang ra đòn: vẽ nổi trên địch   // 📡 đầu Morse khổng lồ vẽ trước: không che địch
   }
   _elTentDraw(true);   // 🐙 Evil Larry: xúc tu phía trước quấn ngang người nạn nhân (trên meme)
   _btcDrawCats();      // 🐱 Wall Cat / Crazed Macho Cat
@@ -1118,6 +1120,7 @@ function loop(){
   _ucDrawOver();       // 🐺 vệt vuốt · mực bắn · đá văng · HE'S NOT CHILL ANYMORE / CRASHOUT
   _swDrawOver();       // 🕸️ mảng tơ dính trên người bị Spider Cat va
   _lzDrawOver();       // 🔴 2 tia laser từ mắt Laser Cat
+  _hssDrawOver();      // 🏋️ tạ đang bay · chữ HUSS · nhãn cân nặng · REPS dưới chân
   _wdDrawOver();       // 😱 vật rơi, nổ, Alien Cat, mỏ neo, tia
   _sjDrawOver();       // 🕶️ bóng phía trước · thanh aura dưới chân · chữ MOG / ARISE
   _bkgDrawOver();      // 😾 sóng gầm

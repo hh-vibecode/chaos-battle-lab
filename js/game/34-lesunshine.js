@@ -1,5 +1,5 @@
 // ===================== ☀️ LESUNSHINE — làm lại 12/11 theo anh =====================
-//  • (anh 26/11) BỎ ném bóng thường; loé sáng chạy theo giờ 8s/lần (không còn đếm 3 lần trúng) — xem HUSS / đập bóng bên dưới
+//  • (anh 26/11) BỎ ném bóng thường; loé sáng chạy theo giờ 8s/lần (không còn đếm 3 lần trúng) — xem đập bóng bên dưới
 //  • dạng THƯỜNG (cũ): nửa người cầu thủ (GPT vẽ) ném bóng rổ 40 / 1.5s — hoạt cảnh ngả người lấy đà → bật tới (code từ 1 ảnh: GPT chặn vẽ thêm tư thế người nổi tiếng)
 //  • bóng TRÚNG địch đủ 3 lần → hoá MẶT MEME, gom sáng 0.9s → LOÉ CỰC MẠNH (ảnh loé GPT cộng sáng + trắng xoá) → mọi địch LOÁ 2.5s → về dạng thường
 //    lúc này CHỈ có tiếng hiệu ứng (anh dặn: bài hát chỉ phát khi hoá mặt trời)
@@ -12,13 +12,13 @@ function _lbTick(f){
   if(f.dead) return;
   if(f._lbBallCD===undefined){ f._lbBallCD=40; f._lbHits=0; f._lbMeme=0; f._lbThrowT=0; }
   // 😏 (anh 30/11) bị Troll Face NUỐT / đang bay vì bị NHỔ = CC CỨNG: ngắt hết (chài bóng, đập, úp rổ). Trong bụng tới lượt chiêu
-  //    (hoặc đang chài dở thì bị nuốt) → CHỈ còn tiếng huss + chữ HUSS văng ra từ MIỆNG Troll Face, không dame.
+  //    (hoặc đang chài dở thì bị nuốt) → CHỈ còn tiếng bóng nảy, không dame.
   if(!f._lbSun){ const sw=f._tfSwallowed && !f._tfSwallowed.dead && f._tfSwallowed._tfVictim===f ? f._tfSwallowed : null;   // ☀️ dạng MẶT TRỜI giữ như cũ (ghim giữa sân, vẫn đốt)
     if(sw || (f._tfSpitT||0)>0){ const mid=(f._lbSpT||0)>0 || !!f._lbLeap;
       f._lbLeap=null; f._lbSpT=0; f._lbSpTg=null; f._lbThrowT=0; f.vx=0; f.vy=0;
       if(f._lbSpCD===undefined) f._lbSpCD=LB_SP_FIRST;
       if(f._lbSpCD>0) f._lbSpCD--;
-      if(sw && (mid || f._lbSpCD<=0)){ f._lbSpCD=LB_SP_CD; playSample('lb_huss',0.95); [4,13,22].forEach((d,n)=>lbFx.push({k:'huss',f,m:sw,t:-d,T:34,n})); }
+      if(sw && (mid || f._lbSpCD<=0)){ f._lbSpCD=LB_SP_CD; playSample('lb_dribble',0.5,0.25); }
       return; } }
   const foes=[...fighters.filter(o=>o.team!==f.team && !o.dead), ..._summonFoes(f.team)];
   if(f._lbLeap){ if(f._lbSun) f._lbLeap=null; else { _lbLeapTick(f); return; } }   // 🏀 đang bay úp rổ
@@ -43,11 +43,11 @@ function _lbTick(f){
   if(f._lbSpT>0){ _lbSpikeTick(f,foes); return; }   // 🏐 đang chài bóng / đập bóng: không ném thường
   if(f._lbThrowT>0){ f._lbThrowT--; if(LB_THROW_T-f._lbThrowT===LB_THROW_REL) _lbRelease(f,foes); return; }   // 🏀 hoạt cảnh ném: bóng rời tay đúng khung bật người tới
   // ✨ (anh 27/11) BỎ chiêu loé sáng làm địch choáng (8s/lần) — LeSunshine chỉ còn chài bóng + đập / úp rổ
-  if(f._lbSpCD<=0 && foes.length){ f._lbSpCD=LB_SP_CD; f._lbSpT=1; return; }   // 🏐 mỗi 4s: chài bóng + HUSS HUSS HUSS → đập bóng thẳng mặt
+  if(f._lbSpCD<=0 && foes.length){ f._lbSpCD=LB_SP_CD; f._lbSpT=1; return; }   // 🏐 mỗi 4s: chài bóng → đập bóng thẳng mặt
   // (anh 26/11) BỎ ném bóng thường 40 dame / 1.5s — LeSunshine chỉ còn đập bóng
 }
-// ===================== 🏐 HUSS HUSS HUSS → ĐẬP BÓNG (anh 26/11, meme "in this town everybody goes out partying except me") =====================
-//  mỗi 4s: đứng chài bóng qua lại 2 tay (bóng nảy sàn giữa 2 tay) kèm tiếng "huss huss huss" → nhảy lên tung bóng → ĐẬP kiểu đập bóng chuyền:
+// ===================== 🏐 CHÀI BÓNG → ĐẬP BÓNG (anh 26/11) =====================
+//  mỗi 4s: đứng chài bóng qua lại 2 tay (bóng nảy sàn giữa 2 tay) kèm tiếng giày rít → nhảy lên tung bóng → ĐẬP kiểu đập bóng chuyền:
 //  CẢ TRẬN KHỰNG HÌNH (hitStopFrames) với khung impact ở tay → bóng bắn thẳng MẶT địch gần nhất (bám mục tiêu) 150 dame + đẩy lùi.
 //  Toạ độ 2 bàn tay đo từ ảnh LB_THROW (622×600, vẽ 2·size × 1.25): tay duỗi trước ≈ px(440,225), tay trước ngực ≈ px(205,290).
 const LB_FLASH_CD=480, LB_SP_CD=240, LB_SP_FIRST=150, LB_SP_X=22, LB_SP_NX=4, LB_SP_DRIB=LB_SP_X*LB_SP_NX, LB_SP_TOSS=14, LB_SP_SLAM=LB_SP_DRIB+LB_SP_TOSS+1, LB_SP_END=LB_SP_SLAM+12,
@@ -75,7 +75,7 @@ function _lbSpikeTick(f,foes){ const t=f._lbSpT, s=f.size;
   f.vx*=0.2; f.vy*=0.2;
   if(t===1){ let e=null, bd=1e9; for(const u of foes){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d<bd){ bd=d; e=u; } } f._lbSpTg=e; if(e) f._lastFacingLeft=e.x<f.x;
     f._lbSpN=(f._lbSpN||0)+1; f._lbDunk=(f._lbSpN%2===0); }   // 🏀 (anh 26/11) 2 cú LUÂN PHIÊN: lần lẻ ĐẬP THẲNG (bóng chuyền) · lần chẵn SLAM DUNK (úp rổ)
-  if(t===2 || t===LB_SP_X*2+2){ playSample('lb_huss',0.95); [4,13,22].forEach((d,n)=>lbFx.push({k:'huss',f,t:-d,T:34,n})); }   // "HUSS" phả ra miệng đúng 3 nhịp thở
+  if(t===2 || t===LB_SP_X*2+2){ playSample('lb_squeak',0.55); }   // giày rít sàn lúc đổi tay (anh 31/12: tiếng HUSS trả về cho Huss Cat)
   if(t<=LB_SP_DRIB && (t-1)%LB_SP_X===Math.round(LB_SP_X*0.5)){ playSample('lb_dribble',0.55,0.25); const B=_lbSpBall(f); if(B) lbFx.push({k:'dust',x:B.x,y:B.y+LB_SP_R*0.8,t:0,T:16}); }   // bóng chạm sàn
   if(t===LB_SP_DRIB+1) playSample('se_whoosh_fast',0.3);   // bật nhảy tung bóng
   if(t===LB_SP_SLAM){ const B=_lbSpBall({...f,_lbSpT:LB_SP_SLAM-1}); let e=f._lbSpTg; if(!e || e.dead || e.hp<=0){ e=null; let bd=1e9; for(const u of foes){ const d=Math.hypot(u.x-f.x,u.y-f.y); if(d<bd){ bd=d; e=u; } } }
@@ -164,13 +164,7 @@ function _lbHoopBoard(q){ ctx.save(); const X=_lbHoopXf(q); if(X){ const R=X.R, 
     ctx.fillStyle='#8a8a8a'; ctx.fillRect(-R*0.12,-R*0.25,R*0.24,R*0.3); }   // giá đỡ vành
   ctx.restore(); }
 function _lbSpFx(q,u,C){ ctx.save();
-  if(q.k==='huss' && q.m){ const T=q.m; if(T.dead){ ctx.restore(); return; } const s=T.size, d=q.n-1, mx=T.x, my=T.y+s*0.22, x=mx+d*s*(0.25+0.95*u), y=my-s*(0.15+1.35*u)+Math.abs(d)*s*0.25*u;   // 😏 trong bụng Troll Face: chữ VĂNG RA TỪ MIỆNG nó (toả trái / thẳng / phải)
-    ctx.globalAlpha=Math.max(0,u<0.15?u/0.15:1-(u-0.15)/0.85); ctx.font=`900 ${Math.round(s*0.3)}px Impact, Arial Black, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.lineWidth=s*0.075; ctx.strokeStyle='#2a1600'; ctx.strokeText('HUSS',x,y); ctx.fillStyle='#fff4d6'; ctx.fillText('HUSS',x,y); }
-  else if(q.k==='huss'){ const f=q.f; if(!f || f.dead){ ctx.restore(); return; } const fc=_lbFace(f), s=f.size, P=_lbSpPose(f), x=f.x+P.ox+(q.n-1)*s*0.75*fc-fc*s*0.15, y=f.y+P.oy-s*1.75-(q.n%2)*s*0.28-u*s*0.55;   // 3 chữ toả 3 chỗ TRÊN thanh máu, bay lên rồi tan
-    ctx.globalAlpha=Math.max(0,u<0.2?u/0.2:1-(u-0.2)/0.8); ctx.font=`900 ${Math.round(s*0.36)}px Impact, Arial Black, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.lineWidth=s*0.09; ctx.strokeStyle='#2a1600'; ctx.strokeText('HUSS',x,y); ctx.fillStyle='#fff4d6'; ctx.fillText('HUSS',x,y); }
-  else if(q.k==='dust'){ const a=Math.max(0,0.32*(1-u)); ctx.fillStyle=`rgba(190,170,140,${a})`;
+  if(q.k==='dust'){ const a=Math.max(0,0.32*(1-u)); ctx.fillStyle=`rgba(190,170,140,${a})`;
     for(const d of [-1,1]){ ctx.beginPath(); ctx.ellipse(q.x+d*(6+18*u),q.y,8+10*u,3+3*u,0,0,Math.PI*2); ctx.fill(); } }
   else if(q.k==='spike'){ const FZ=LB_SP_FREEZE, frz=q.t<FZ, out=frz?0:(q.t-FZ)/(q.T-FZ), x=q.x, y=q.y, seed=Math.floor(q.t/2);
     if(q.t<2){ ctx.fillStyle='rgba(255,252,235,0.75)'; ctx.fillRect(C[0],C[1],C[2],C[3]); }   // chớp trắng đúng cú đập
