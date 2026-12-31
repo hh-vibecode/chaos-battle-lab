@@ -40,7 +40,7 @@ function _cyKB(f, o, k) { const a = Math.atan2(o.y - f.y, o.x - f.x), u = _cyU()
 function _cyKnock(u, a, dmg) {
   if (!u || u.dead || u.hp <= 0 || (typeof bossCtx !== 'undefined' && bossCtx) || _hardCC(u) || HR_IMMUNE.has(u.type) || (u._arKbT || 0) > 0) return;
   if ((u.type === 'gigachad' && typeof _gcBig === 'function' && _gcBig(u)) || (u.type === 'berserkcat' && u.hp < u.maxHp * BK_UNSTOP_HP)) return;
-  const m = Math.min(HR_MAX, 1 + HR_K * dmg); if (m <= _hitMul(u)) return;
+  const m = _hrNang(u, Math.min(HR_MAX, 1 + HR_K * dmg)); if (m <= _hitMul(u)) return;
   const sp = Math.max(Math.hypot(u.vx, u.vy), (u.topSpeed || 5) * _soloMoveMul() * 0.5);
   u.vx = Math.cos(a) * sp; u.vy = Math.sin(a) * sp; u._lastAngle = a; u._hrM = m; u._hrT = tick; }
 function _cyReach(f, o) { return Math.hypot(o.x - f.x, o.y - f.y) - f.size - (o.size || 20); }

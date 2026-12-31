@@ -358,7 +358,7 @@ function _bounceFighters(){
       const nx=dx/d, ny=dy/d, ov=minD-d;
       // 🐶🗼 Chonky đang hoá to thì đứng trơ như cột: không bị tách/đẩy, người kia lãnh trọn phần tách
       const _im1=f1._cdvPlant || f1._gcmFix || (f1.type==='chonkydog' && f1._cdgPhase), _im2=f2._cdvPlant || f2._gcmFix || (f2.type==='chonkydog' && f2._cdgPhase);   // 🌱 cây Crazy Dave: cắm rễ, không xê
-      const w1=_im1?0:(_im2?1:0.5), w2=_im2?0:(_im1?1:0.5);
+      const _n1=_doNang(f1), _n2=_doNang(f2), w1=_im1?0:(_im2?1:_n1===_n2?0.5:_n2/(_n1+_n2)), w2=_im2?0:(_im1?1:_n1===_n2?0.5:_n1/(_n1+_n2));   // 🏋️ nặng thì ít bị đẩy
       f1.x-=nx*ov*w1; f1.y-=ny*ov*w1; // tách về đúng điểm chạm (không đè)
       f2.x+=nx*ov*w2; f2.y+=ny*ov*w2;
       // 🧱 GHÌ LẠI TRONG SÀN. Lực tách ở trên đẩy đi đúng bằng phần chồng nhau, mà phần đó = tổng 2 bán kính:
@@ -369,6 +369,7 @@ function _bounceFighters(){
       const R=0.45; // nảy nhẹ: chỉ đảo thành phần vận tốc HƯỚNG VÀO nhau
       const v1n=f1.vx*nx+f1.vy*ny; if(v1n>0){ f1.vx-=(1+R)*v1n*nx; f1.vy-=(1+R)*v1n*ny; }
       const v2n=f2.vx*nx+f2.vy*ny; if(v2n<0){ f2.vx-=(1+R)*v2n*nx; f2.vy-=(1+R)*v2n*ny; }
+      _nangHat(f1,f2,nx,ny);   // 🏋️ con nặng hất con nhẹ
       // 🕷️ Spider Cat: chạm bất kỳ ai (đồng minh/địch/lính) đều bị bật lại RẤT xa + tăng vĩnh viễn 0.4 tốc di chuyển (không giới hạn);
       // CHỈ khi va trúng ĐỊCH và thật sự gây dame thì mới hồi 10 HP — dame va chạm tăng theo đúng phần tốc đã cộng dồn (tốc hiện tại - tốc gốc)
       for(const [sp,other,dx0,dy0] of [[f1,f2,-nx,-ny],[f2,f1,nx,ny]]){

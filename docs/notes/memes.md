@@ -30,10 +30,12 @@
 - 1 con lớn dần 3 phase (anh: KHÔNG phải 3 con khác nhau). Mỗi tiếng HUSS = 1 rep, đếm dưới chân; 15 rep lên phase 2, 27 rep lên phase 3. Cỡ ×1 → ×1.24 → ×1.56 (`HS.SC`). Choáng thì không tập được. Mỗi lần lên phase +150 máu, cả máu tối đa (`HS.HP`).
 - Phase 1 còi: HUSS x3 → tạ kéo cả người xoay vòng bay vào địch 50, té sấp. Phase 2: HUSS x3 → ném tạ BOOMERANG 100 + văng, tạ vòng về tay, tập tiếp (KHÔNG chạy đi nhặt).
 - Phase 3 (anh 31/12 "phase 3 mới quăng tạ"): theo nhạc HUSS PHONK (129.8 BPM) nâng 3 phách, phách 4 QUĂNG CẢ ĐÒN TẠ, trúng địch 120 rồi cắm nghiêng xuống sàn → lao đi lấy tạ.
-- ⭐ Điểm nhấn: trên đường lao mà vớ được địch thì cầm địch lên làm TẠ, đẩy vai 3 cái (20 mỗi cái, LIGHT WEIGHT BABY) + cân điện tử chạy số cân đùa theo từng meme (`HS_KG`, meme mới thêm 1 dòng), ném vào tường 140, rồi đi lấy tạ tiếp. Mỗi lần quăng bắt được tối đa 1 lần.
+- ⭐ Điểm nhấn: trên đường lao mà vớ được địch thì cầm địch lên làm TẠ, đẩy vai 3 cái (20 mỗi cái, LIGHT WEIGHT BABY) + cân điện tử chạy số cân đùa theo từng meme (`HS_KG`, meme mới thêm 1 dòng), ném vào tường 100, rồi đi lấy tạ tiếp. Mỗi lần quăng bắt được tối đa 1 lần.
 - Hình (anh duyệt 31/12 "hình auke r"): cả 3 phase GPT vẽ lại cho nét, CÙNG 1 CON, 4 tấm 4 dáng `docs/notes/img/husscat-tam1…4.webp` (tấm 4 = phase 3 tay không) + quả tạ rời `husscat-ta.webp` → `tools/x/husscat-khung.py`. Phase 1 không còn dùng 35 khung clip gốc, thay bằng 4 dáng + lắc người theo bên nâng tạ. Ghép tay chân bằng code đã bỏ.
 - VFX (anh "chữ chiếc trông đơn giản quá"): shader `HS_FS` hơi thở HUSS phì ra miệng / tai · sàn thật nảy lên khi tạ cắm · bụi cuộn · tia lửa sắt; chữ nổi khối 2 tông `_hssNoi`; đếm rep = đòn tạ dưới chân, 3 rep lắp thêm 1 cặp bánh `_hssDon`.
-- Dame anh chốt 31/12: P1 50 / P2 100 / P3 120, mỗi lần biến hình +150 máu. Đo bản này: 1633 dame / 25s với Pop Cat bất tử (chuẩn ~1000), thắng Huh Cat 7/8, Boxing Cat 4/4 → đang MẠNH, anh chê thì hạ `HS` (WALL / CURL trước).
+- 🏋️ ĐỘ NẶNG theo phase (anh duyệt 31/12): `HS.NANG` 0.6 / 1 / 4 → còi bị đánh văng xa, lực sĩ chỉ nhích nhẹ và đụng ai người đó bật ra (`_nangHat`). Hàm chung `_doNang(f)` ở js/game/59-truoc-fighter.js: con biến hình khác muốn có độ nặng → thêm 1 nhánh ở đó.
+- 🗣️ Giọng HUSS mỗi form 1 kiểu (anh 31/12), đều làm từ giọng gốc của meme: còi `hss_huss1` (cao, mỏng, cái thứ 3 đuối run) · đô vừa `hss_huss` (gốc) · lực sĩ `hss_h3` (trầm, dày), quăng tạ `hss_h3to` (gồng dài).
+- Dame anh chốt 31/12: P1 50 / P2 100 / P3 120, ném tường 100, mỗi lần biến hình +150 máu. Đo sau khi thêm độ nặng: ~1390 dame / 25s với Pop Cat bất tử, thắng Huh Cat 5/8, Boxing Cat 4/6.
 - LeSunshine: bỏ tiếng + chữ HUSS, thay bằng tiếng giày rít sàn (`lb_squeak`).
 
 ## 🪨 Sân đấu mới (30/10/2026) — sân đá tím lơ lửng kiểu TFT + nền trời vũ trụ

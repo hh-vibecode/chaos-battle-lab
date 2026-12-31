@@ -3865,6 +3865,18 @@
    "src": "render",
    "arena": "space",
    "at": "2026-12-31T09:48:15.040Z"
+  },
+  {
+   "title": "huss-bx",
+   "k": "huss bx",
+   "win": [
+    "husscat"
+   ],
+   "seed": 4,
+   "t": 25.3,
+   "src": "render",
+   "arena": "space",
+   "at": "2026-12-31T10:05:38.603Z"
   }
  ]
 }

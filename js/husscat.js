@@ -8,7 +8,8 @@ const HS = { R2: 15, R3: 27, SC: [0, 1, 1.24, 1.56], VIS: 1.16, UP_S: 0.6, HP: 1
  
   DMG1: 50, SPIN_S: 0.36, FLOP_S: 0.26, SPIN_D: 270,
   DMG2: 100, BOOM_S: 0.95, BOOM_D: 270,
-  BPM: 129.8, DMG3: 120, NEM_SPD: 21, LAY_K: 2.3, LAY_S: 3, BUMP: 30, CURL: 20, WALL: 140, THROW_SPD: 25 };
+  BPM: 129.8, DMG3: 120, NEM_SPD: 21, LAY_K: 2.3, LAY_S: 3, BUMP: 30, CURL: 20, WALL: 100, THROW_SPD: 25,
+  NANG: [0, 0.6, 1, 4] };   // 🏋️ (anh 31/12) độ nặng 3 phase: còi bị đánh văng xa · thường · lực sĩ chỉ nhích nhẹ, đụng ai người đó bật ra
 const HS_BAR = [-0.166, -0.61];   // độ cao nắm tay (phần của chiều cao thân, từ tâm thân) ở dáng tay ngang ngực · giơ quá đầu
 const HS_IMG = { A: [], B: [], E: [], G: [] };
 (function () { const nap = (k, ten, m) => { const im = new Image(); im._hsk = m; im.src = 'assets/img/husscat/HC_' + ten + '.webp'; return im; };
@@ -54,7 +55,8 @@ function _hssTick(f) {
   if (B.act === 'up') { f.vx *= 0.6; f.vy *= 0.6; if (B.t >= _hssT(HS.UP_S)) { _hssSet(B, B.ph === 3 ? 'lift' : 'huss'); } return; }
   const e = _hssFoe(f); if (e && B.act !== 'spin') B.fl = e.x < f.x;
   if (B.ph === 3) { _hssLift(f, B, e); return; }
-  if (B.act === 'huss') { if (B.t === 1) playSample('hss_huss', 0.95); if (B.t === 4 || B.t === 13 || B.t === 22) _hssRep(f, B); if (B.t >= 32 && e) _hssSet(B, B.ph === 1 ? 'spin' : 'nem'); return; }
+  if (B.act === 'huss') { if (B.t === 1) B.ph === 1 ? playSample('hss_huss1', 0.8) : playSample('hss_huss', 0.95, null, 0.96);   // 🗣️ (anh 31/12) mỗi form 1 giọng: còi mỏng hụt hơi · đô vừa giọng gốc · lực sĩ trầm dày (hss_h3), quăng tạ gồng dài (hss_h3to)
+    if (B.t === 4 || B.t === 13 || B.t === 22) _hssRep(f, B); if (B.t >= 32 && e) _hssSet(B, B.ph === 1 ? 'spin' : 'nem'); return; }
   if (B.ph === 1) {
     if (B.act === 'spin') { const T = _hssT(HS.SPIN_S); if (B.t === 1) { B.a = e ? Math.atan2(e.y - f.y, e.x - f.x) : 0; B.dir = Math.cos(B.a) >= 0 ? 1 : -1; B.fl = B.dir < 0; B.sp = e ? Math.min(HS.SPIN_D, Math.hypot(e.x - f.x, e.y - f.y)) / T : 0; B.hit = false; playSample('se_whoosh_fast', 0.45, 0.4); }
       const m = f.size; f.x = Math.max(m, Math.min(W - m, f.x + Math.cos(B.a) * B.sp)); f.y = Math.max(m, Math.min(H - m, f.y + Math.sin(B.a) * B.sp)); f.vx = f.vy = 0;
@@ -76,10 +78,10 @@ function _hssLift(f, B, e) {
   if (B.act === 'quang') { f.vx *= 0.6; f.vy *= 0.6; const R = _hssT(0.15); if (B.t === R) _hssQuang(f, B, e); if (B.t >= R + _hssT(0.16)) { _hssSet(B, 'lay'); B.da = false; } return; }
   if (B.act === 'lay') { _hssLay(f, B, x); return; }
   B.act = 'lift'; if (!moi) return; if ((B.ln || 0) >= 3) { if (e) { B.ln = 0; _hssSet(B, 'quang'); } return; }
-  B.ln = (B.ln || 0) + 1; playSample('hss_h1', 0.5); _hssRep(f, B); }
+  B.ln = (B.ln || 0) + 1; playSample('hss_h3', 0.85); _hssRep(f, B); }
 // 🏋️ quăng cả đòn tạ
 function _hssQuang(f, B, e) { const d = B.fl ? -1 : 1, s = f.size, x = f.x + d * s * 0.5, y = f.y - _hssH(f) * 0.42, a = e ? Math.atan2(e.y - y, e.x - x) : d > 0 ? 0 : Math.PI, v = HS.NEM_SPD * _hssU();
-  hsTa.push({ don: 1, own: f, team: f.team, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: s * 0.75, s, rot: 0, ph: 'fly', t: 0 }); playSample('se_whoosh_fast', 0.9, 0.45); playSample('hss_h1', 0.9); addShake(5, 6); }
+  hsTa.push({ don: 1, own: f, team: f.team, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: s * 0.75, s, rot: 0, ph: 'fly', t: 0 }); playSample('se_whoosh_fast', 0.9, 0.45); playSample('hss_h3to', 1.0); addShake(5, 6); }
 // tạ sắp cắm xuống chỗ (gx, gy)
 function _hssRoiXuong(q, gx, gy) { const m = q.s * 0.7, v = q.vx < 0 ? -1 : 1; q.ph = 'cam'; q.t = 0; q.T = _hssT(0.17); q.x0 = q.x; q.y0 = q.y; q.gx = Math.max(v > 0 ? q.s * 1.35 : m, Math.min(W - (v < 0 ? q.s * 1.35 : m), gx)); q.gy = Math.max(q.s * 2.1, Math.min(H - m * 0.4, gy)); q.r1 = v * 1.02; q.r0 = q.r1 - v * 2.2; }   // đòn tạ dựng nghiêng nằm trọn trong sân, không chọc lên tên trận
 function _hssCam(q) { q.ph = 'san'; q.x = q.gx; q.y = q.gy; q.rot = q.r1; hsSeq++; playSample('hss_slam', 1.0); addShake(11, 9); _fdAdd('pit', q.x, q.y, q.s * 0.85, hsSeq * 977 + 13);
@@ -94,7 +96,7 @@ function _hssLay(f, B, x) { const q = _hssRoi(f); if (!q || B.t > _hssT(HS.LAY_S
 // ⭐ địch làm tạ: nằm vắt ngang 2 nắm tay, đẩy vai 3 cái trong ~2 phách rưỡi rồi ném vào tường (cả màn ≤1.45s)
 function _hssBench(f, B, x) { const e = B.e, q = x - B.x0; f.vx = f.vy = 0;
   if (!e || e.dead || e.hp <= 0 || e._hssHeld !== f) { _hssTha(f, B); _hssSet(B, 'lay'); return; }
-  const c = Math.floor((q - 0.35) / 0.72); if (q > 0.35 && c >= B.c && B.c < 3) { B.c++; playSample('hss_h1', 0.8); _hssRep(f, B); _hssDmg(f, e, HS.CURL); if (e.dead || e.hp <= 0) return; }
+  const c = Math.floor((q - 0.35) / 0.72); if (q > 0.35 && c >= B.c && B.c < 3) { B.c++; playSample('hss_h3', 1.0); _hssRep(f, B); _hssDmg(f, e, HS.CURL); if (e.dead || e.hp <= 0) return; }
   if (q >= 3.05) { const d = B.dir; _hssTha(f, B); _hssSet(B, 'lay'); B.nemT = _hssT(0.2); B.fl = d < 0; e.x = Math.max(e.size, Math.min(W - e.size, f.x + d * f.size * 0.4)); e.y = Math.max(e.size, Math.min(H - e.size, f.y - f.size * 0.6)); playSample('se_whoosh_fast', 0.8, 0.45); addShake(6, 6);
     if (_ccChan(e)) { _hssDmg(f, e, HS.WALL); return; } e._hssFly = { own: f, d, t: 0, vy: ((e.y < H * 0.5 ? 1 : -1) * 0.12) }; } }
 function _hssBarY(f, B) { const h = _hssH(f), q = (tick - B.m0) / _hssNh() - B.x0, ez = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }; let v;
@@ -123,6 +125,7 @@ function _hssWorldTick() {
     if (v.x < m || v.x > W - m || F.t > _hssT(0.6)) { v.x = Math.max(m, Math.min(W - m, v.x)); v._hssFly = null; _gcEdgeBreak(F.d < 0 ? 'l' : 'r', Math.max(0, Math.min(GC_EDGE_N - 1, Math.floor(v.y / H * GC_EDGE_N))), F.own); addShake(13, 11); playSample('se_wall_break', 0.7, 0.6);
       _hssDmg(F.own, v, HS.WALL); if (!v.dead && !_ccChan(v)) v.stun = Math.max(v.stun || 0, _hssT(0.3)); hsFx.push({ k: 'cham', x: v.x + F.d * m * 0.7, y: v.y, s: v.size * 1.5, t: 0, T: _hssT(0.36), sd: ++hsSeq }); } } }
 
+function _hssHuc(f, o) { playSample('hit_light', 0.55); addShake(4, 5); f._hs.sq = Math.max(f._hs.sq, 4); hsFx.push({ k: 'bui', x: (f.x + o.x) / 2, y: Math.max(f.y, o.y) + f.size * 0.5, s: f.size * 0.75, t: 0, T: _hssT(0.4), sd: ++hsSeq }); }   // thân lực sĩ hất địch
 // ───────── ĐI LẠI: 1 = tự lo vị trí / đứng tại chỗ
 function _hssMove(f) { const B = f._hs; return !!B && !(f._entryTimer > 0) && (B.act === 'spin' || B.act === 'flop' || B.act === 'up' || B.act === 'nem' || B.act === 'quang' || B.act === 'bench' || (B.ph === 3 && B.sq > 0)); }
 function _hssSteer(f) { const B = f._hs; if (!B || (f.stun || 0) > 0 || _hitMul(f) > 1.2 || f._entryTimer > 0) return; let gx, gy, k = 0.75; const q = B.act === 'lay' && _hssRoi(f);

@@ -428,12 +428,18 @@ function spawnPoisonParticles(x,y,count=8){
 //    Chỉ nhân vào bước chạy THƯỜNG (cuối moveLogic) → chiêu lướt / bay / bám tường riêng của từng meme không bị đụng. Không dùng Math.random.
 const HR_K=0.0165, HR_MAX=3.2, HR_DECAY=0.95, HR_MIN=25, HR_SLOW=0.35, HR_SLOW_CD=42;
 const HR_IMMUNE=new Set(['trainingdummy','evillarry','loooongcat','angrycat']);   // 🛡️ (anh 03/12: "con có cơ chế đặc biệt vẫn phải giữ") miễn đẩy lùi cả trận: Larry đi đường ngôi sao · Long Cat thân tường · Angry Cat bám tường (Gigachad khổng lồ / Berserk <30% / Chonky 5% ở dưới)
+// 🏋️ (anh 31/12) ĐỘ NẶNG theo dạng biến hình: 1 = như mọi meme · nhẹ hơn thì trúng đòn văng xa hơn · nặng thì chỉ nhích, thân đụng địch là địch bị hất. Con mới muốn có → thêm 1 nhánh ở đây
+function _doNang(f){ return f.type==='husscat' && f._hs ? HS.NANG[f._hs.ph] : 1; }
+function _hrNang(f,m){ const w=_doNang(f); return w===1 ? m : Math.min(w<1 ? 4 : HR_MAX, 1+(m-1)/w); }
+function _nangHat(f1,f2,nx,ny){ const w1=_doNang(f1), w2=_doNang(f2); if(w1===w2) return;   // con nặng gấp ≥2 lần chạm thân → con nhẹ bật ra
+  const o=w1>w2 ? f2 : f1, c=w1>w2 ? f1 : f2, d=w1>w2 ? 1 : -1; if(Math.max(w1,w2)/Math.min(w1,w2)<2 || !fighters.includes(o) || !fighters.includes(c) || o.team===c.team || HR_IMMUNE.has(o.type) || _hardCC(o) || _hardCC(c) || c.stun>0 || (o.type==='gigachad' && _gcBig(o)) || (o.type==='chonkydog' && o._cdgPhase) || tick-(o._nangT??-999)<42 || _hitMul(o)>1.6) return;
+  o._nangT=tick; const v=Math.max(Math.hypot(o.vx,o.vy),(o.topSpeed||5)*_soloMoveMul()*0.6); o.vx=nx*d*v; o.vy=ny*d*v; o._lastAngle=Math.atan2(ny*d,nx*d); o._hrM=2.4; o._hrT=tick; if(c._hs) _hssHuc(c,o); }
 function _hitReact(f,dmg,atk){
   if(!(dmg>=HR_MIN) || !atk || atk===f || atk.x===undefined || f.dead || f.hp<=0 || bossCtx || f._mk || _hardCC(f) || _arIsStone(f) || (f._arKbT||0)>0 || f._screamPushed || HR_IMMUNE.has(f.type) || f._snHeld || f._tfSwallowed || (f._dawaeExecT||0)>0 || f._njGen || f._mmHeld || f._acHeld) return;   // đang bị chiêu khác cầm: để chiêu đó lo
   if((f.type==='gigachad' && _gcBig(f)) || (f.type==='berserkcat' && f.hp<f.maxHp*BK_UNSTOP_HP)) return;   // miễn đẩy lùi như mọi đòn khác
   const dx=f.x-atk.x, dy=f.y-atk.y, d=Math.hypot(dx,dy), near=atk.takeDamage && d-f.size-(atk.size||20)<=MELEE_REACH+20;   // đạn bay truyền attacker giả {team,x,y} → đòn xa
-  if(!near){ if(tick-(f._hrSlowT??-999)<HR_SLOW_CD || _hitMul(f)>1) return; f._hrSlowT=tick; f._hrM=HR_SLOW; f._hrT=tick; return; }
-  let m=Math.min(HR_MAX,1+HR_K*dmg); if(f.type==='chonkydog' && !f._cdgPhase) m=1+(m-1)*0.05;
+  if(!near){ if(tick-(f._hrSlowT??-999)<HR_SLOW_CD || _hitMul(f)>1) return; f._hrSlowT=tick; { const w=_doNang(f); f._hrM=w>1 ? 1-(1-HR_SLOW)/w : HR_SLOW; } f._hrT=tick; return; }
+  let m=Math.min(HR_MAX,1+HR_K*dmg); if(f.type==='chonkydog' && !f._cdgPhase) m=1+(m-1)*0.05; m=_hrNang(f,m);
   if(m<=_hitMul(f)) return;   // đang văng mạnh hơn: giữ nguyên
   const a=d>1?Math.atan2(dy,dx):(f._lastAngle||0), sp=Math.max(Math.hypot(f.vx,f.vy),(f.topSpeed||5)*_soloMoveMul()*0.5);
   f.vx=Math.cos(a)*sp; f.vy=Math.sin(a)*sp; f._lastAngle=a; f._hrM=m; f._hrT=tick; }

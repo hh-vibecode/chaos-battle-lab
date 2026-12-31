@@ -3697,9 +3697,33 @@
    ],
    "tai": null
   },
-  "hss_h1": {
-   "file": "assets/audio/hss_h1.mp3",
-   "dai": 0.24,
+  "hss_huss1": {
+   "file": "assets/audio/hss_huss1.mp3",
+   "dai": 0.91,
+   "moTa": "",
+   "loai": "?",
+   "chu": "hss",
+   "nhac": false,
+   "dung": [
+    "husscat"
+   ],
+   "tai": null
+  },
+  "hss_h3": {
+   "file": "assets/audio/hss_h3.mp3",
+   "dai": 0.31,
+   "moTa": "",
+   "loai": "?",
+   "chu": "hss",
+   "nhac": false,
+   "dung": [
+    "husscat"
+   ],
+   "tai": null
+  },
+  "hss_h3to": {
+   "file": "assets/audio/hss_h3to.mp3",
+   "dai": 0.37,
    "moTa": "",
    "loai": "?",
    "chu": "hss",
