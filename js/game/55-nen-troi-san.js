@@ -717,7 +717,15 @@ function _gcCamBox(f){ if(!f || f.dead || f.type!=='gigachad' || !_gcBig(f)) ret
 function _gcCamFitZ(x0,y0,x1,y1){ const p=24; return Math.min((_viewW||W)/((x1-x0)+p*2), (_viewH||H)/((y1-y0)+p*2)); }
 const SOLO_CAM_Z=1.039;   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn — chỉ phóng lúc vẽ, trận không đổi   // 📐 (anh 03/12: "cho bằng Spenn hết") mặt sân 1vs1 chiếm 97.8% bề ngang khung như Spenn (zoom 1 = 94%) — chỉ phóng lúc vẽ, trận không đổi
 const CAM_PAN_K=0.08;   // Spenn bám 0.05 nhưng 2 con của họ gần như không đứng im → cam trượt trung vị 0.23 sân/s; meme mình hay đứng tung chiêu nên phải bám chặt hơn mới ra cùng tốc
+// 🎥 (anh 31/12 "địch ra khỏi tầm nhìn phải chủ động zoom cam bắt luôn chứ, cam phải nhìn các meme") KHÔNG MEME NÀO ĐƯỢC LỌT KHUNG:
+//    đón trước hướng con đang bay nhanh / sắp bị ném → sắp chạm mép khung thì lùi máy ra NHANH, hết thì từ từ về cỡ thường · con vừa chết vẫn giữ trong khung tới lúc vỡ xong (CAM_CHET) rồi mới áp sát con thắng.
+const CAM_ZMIN=0.72, CAM_DON=9, CAM_CHET=45; let _camN=0, _camGiu=0;
+function _camDon(f){   // chỗ con này sắp tới (CAM_DON nhịp nữa), chỉ tính khi bay nhanh; nhảy hẳn chỗ khác (dịch chuyển) thì không đoán
+  const q=f._camP, dx=q?f.x-q[0]:0, dy=q?f.y-q[1]:0, d=Math.hypot(dx,dy); f._camP=[f.x,f.y]; const s=f.size, kep=(v,m)=>Math.max(Math.min(s,m/2),Math.min(Math.max(m-s,m/2),v));
+  const h=f._hssHeld && f._hssHeld._hs; if(h && h.c>=2) return {x:h.dir<0?s:W-s, y:f.y, s};   // 🏋️ Huss Cat đẩy tới cái thứ 2: mở máy sẵn về phía tường sắp ném
+  return !f.dead && d>7 && d<120 ? {x:kep(f.x+dx*CAM_DON,W), y:kep(f.y+dy*CAM_DON,H), s} : null; }
 function _camUpdate(){
+  _camN++;
   if(!_camInit){ _camX=W/2; _camY=H/2; _camZ=(duoCtx||ffa3Ctx||fanCtx||bossCtx)?1:SOLO_CAM_Z; _camInit=true; }
   if(typeof _jtCam==='function' && _jtCam()) return;   // ⭐ Jotaro Cat đấm địch văng xuyên viền: máy lùi rộng thấy cả sân + con đang bay
   if(typeof _cyCam==='function' && _cyCam()) return;   // ☄️ Chiyo-chichi vút lên trời / lao xuống: máy quay theo sát (sân tụt khỏi khung rồi trồi lại)
@@ -810,12 +818,14 @@ function _camUpdate(){
   if(typeof _ucCam==='function' && _ucCam()) return;   // 🐺 Unchill Guy đang hoá chaos: đẩy nhẹ vào
   if(fighters.length<2) return;
   // ngắm MỌI người còn sống (2 ở 1vs1, 4 ở Fan Battle). Chết sạch thì giữ khung ở người cuối cùng.
-  let _live=fighters.filter(f=>!f.dead);
+  for(const f of fighters) if(f.dead){ if(f._camChet==null) f._camChet=_camN; } else f._camChet=null;
+  let _live=fighters.filter(f=>!f.dead || _camN-f._camChet<CAM_CHET);
   if(!_live.length) _live=fighters.slice();
   const A=_live[0], B=_live[_live.length-1];
   // 👻 gom CẢ QUÂN TRIỆU HỒI vào khung ngắm (ma của Scared Dog, lính/tượng/dao...) — nếu chỉ bám fighter thì
   // đám triệu hồi bay ra ngoài khung, không thấy chúng đánh nhau.
-  const _pts=_live.map(f=>({x:f.x,y:f.y,s:f.size}));
+  const _pts=_live.map(f=>({x:f.x,y:f.y,s:f.size})), _giu=[];
+  for(const f of _live){ const d=_camDon(f); if(d) _pts.push(d); if(_sdGone(f) || f.size>W*0.3) continue; const X=Math.max(-20,Math.min(W+20,f.x)), Y=Math.max(-20,Math.min(H+20,f.y)); _giu.push({x:X,y:Y,s:f.size,that:1}); if(d) _giu.push(d); }
   for(const g of scaredGhosts) _pts.push({x:g.x,y:g.y,s:g.size});
   for(const arr of _hpSummonArrays()) for(const u of arr){ if(!u.dead&&u.hp>0) _pts.push({x:u.x,y:u.y,s:u.size}); }
   let _x0=Infinity,_y0=Infinity,_x1=-Infinity,_y1=-Infinity;
@@ -838,7 +848,12 @@ function _camUpdate(){
   // nhìn như camera không hề chạy (đúng lỗi đã gặp). Thả tự do thì khung sàn trượt/tràn mép y như game tham chiếu;
   // phần lộ ra ngoài sàn đã có nền + viền vẽ sẵn trong canvas lo (xem chỗ gọi _camUpdate trong loop()).
   const k=(duoCtx||ffa3Ctx||fanCtx||bossCtx) ? 0.05 : CAM_PAN_K;   // 🎥 1vs1 bám nhanh hơn (anh 03/12: "cam mình bị chậm")
-  _camZ+=(z-_camZ)*k; _camX+=(midX-_camX)*k; _camY+=(midY-_camY)*k;
+  // zoom lớn nhất mà mọi meme còn lọt khung: zm = chừa lề (thân nghiêng, thanh máu, thanh dưới chân) · zc = mép cứng, không bao giờ được cắt vào thân
+  const _vw=(_viewW||W)/2, _vh=(_viewH||H)/2, _do=()=>{ let zm=9, zc=9; for(const p of _giu){ const dx=Math.abs(p.x-_camX), dy=p.y-_camY; zm=Math.min(zm, _vw/(dx+p.s*1.25+8), _vh/(Math.max(p.s+50-dy, dy+p.s*1.28+30))); if(p.that) zc=Math.min(zc, _vw/(dx+p.s*1.05)); } return [zm,zc]; };
+  const kp=_do()[0]<_camZ ? Math.max(k,0.14) : k; _camX+=(midX-_camX)*kp; _camY+=(midY-_camY)*kp;
+  const [zm,zc]=_do(), zt=Math.max(Math.min(z,CAM_ZMIN), Math.min(z,zm));
+  if(zt<_camZ-0.002){ _camZ+=Math.max(-0.028,(zt-_camZ)*0.22); _camGiu=18; } else if(_camGiu>0) _camGiu--; else _camZ+=(zt-_camZ)*Math.min(k,0.05);
+  if(_camZ>zc) _camZ=Math.max(Math.min(z,CAM_ZMIN), zc, _camZ-0.03);
 }
 
 function addShake(str,dur){ if(str>screenShake.str){ screenShake={x:0,y:0,dur,str}; } }

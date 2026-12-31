@@ -7,7 +7,7 @@
 | Tốc chạy thường | 0.42 sân/s | 0.425 | 0.425 (giữ; hệ số riêng từng meme giữ nguyên) |
 | Thời gian đứng im | 3% | 2–40% tuỳ meme (tung chiêu) | giữ, là bản sắc chiêu |
 | Nhân vật cao (khung 720×1280) | 165px | 146px | ~163px (`SHORTS_SIZE_K` 0.79 × `SHORTS_VIS_K` 1.045, phần sau chỉ phóng hình) |
-| Zoom | không zoom | 0.98–1.06 | 1vs1 không zoom |
+| Zoom | không zoom | 0.98–1.06 | 1vs1 cỡ thường không zoom; từ 31/12 lùi ra khi có meme sắp lọt khung (tới 0.72) |
 | Cam trượt (trung vị) | 0.23 sân/s | ~0.18 | ~0.21 (`CAM_PAN_K` 0.08) |
 | Sân trong khung | 97.8% bề ngang | 94% | 97.5% (`SOLO_CAM_Z` 1.039; anh: "cho bằng nó hết") |
 
