@@ -7,6 +7,8 @@ description: Claude TỰ VẼ ẢNH bằng GPT Image qua Codex CLI (gói ChatGPT
 
 > ⭐⭐ (anh 17/12) VẼ KEY ANIME: đọc `prompts/CAU-LENH-CHINH.md` + mở mẫu đạt `tools/anime2d/ref/fin2/key1g_tach.webp` TRƯỚC. Ít nét, nền trống, đếm rõ số nét; hình dày đặc = trông AI = vẽ lại.
 
+> 🔑 (31/12) Codex hết lượt → vẽ bằng khoá API: `tools/x/gpt-api.py` (chỗ để khoá + cách lấy cho Mac: dòng 🔑 trong CLAUDE.md, mục Ảnh / VFX).
+
 ## Quy trình anh chốt (9/11/2026) cho MEME MỚI
 1. Anh đưa **ảnh meme gốc** (ảnh mạng, mờ, dính nền cũng được).
 2. Em **vẽ lại đúng con đó trên phông xanh + tăng chất lượng** (`--ref ảnh_gốc --green`).
